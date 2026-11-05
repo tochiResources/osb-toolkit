@@ -51,7 +51,7 @@
     "devDependencies": {
         "@commitlint/cli": "^21.2.2",
         "@commitlint/config-conventional": "^21.2.2",
-        "@deltabox/toolchain": "^2.1.1",
+        "@deltabox/toolchain": "^2.3.4",
         "@mermaid-js/mermaid-cli": "^12.0.0",
         "@openapitools/openapi-generator-cli": "^2.41.0",
         "@types/node": "catalog:",

@@ -559,9 +559,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@deltabox/toolchain@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "@deltabox/toolchain@npm:2.1.1"
+"@deltabox/toolchain@npm:^2.3.4":
+  version: 2.3.4
+  resolution: "@deltabox/toolchain@npm:2.3.4"
   dependencies:
     "@clack/prompts": "npm:^1.8.1"
     commander: "npm:^14.0.0"
@@ -575,13 +575,22 @@ __metadata:
     untyped: "npm:^2.0.0"
     zod: "npm:^4.3.0"
   peerDependencies:
+    "@dprint/types": ">=0.4"
+    eslint: ">=9"
+    prettier: ">=3"
     vite-plus: ">=1"
   peerDependenciesMeta:
+    "@dprint/types":
+      optional: true
+    eslint:
+      optional: true
+    prettier:
+      optional: true
     vite-plus:
       optional: true
   bin:
     dbx: dist/cli/index.js
-  checksum: 10c0/1d1cf878d92a7f453a4c9abcaab3e1956fc5cc99154739d27bd98b8de5a3e972effeef2550de6b184c831d75ae4100e849fcf6b0d068201eca45b74d806d8bc9
+  checksum: 10c0/2ba68434e3f3b473cc6c5a3c376d57d81b7799ce4734a7d10514c1d5e1b4e6a888dc35b0de35080a58303a9df400184b04f93afc1ba4dcfa51633977258bc877
   languageName: node
   linkType: hard
 
@@ -2404,7 +2413,7 @@ __metadata:
   dependencies:
     "@commitlint/cli": "npm:^21.2.2"
     "@commitlint/config-conventional": "npm:^21.2.2"
-    "@deltabox/toolchain": "npm:^2.1.1"
+    "@deltabox/toolchain": "npm:^2.3.4"
     "@mermaid-js/mermaid-cli": "npm:^12.0.0"
     "@openapitools/openapi-generator-cli": "npm:^2.41.0"
     "@types/node": "catalog:"
