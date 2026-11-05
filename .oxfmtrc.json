@@ -21,54 +21,32 @@
     "vueIndentScriptAndStyle": false,
     "sortPackageJson": false,
     "ignorePatterns": [
-        "/vite.config.ts",
-        "docs/reference/api/**",
         "**/node_modules/**",
+        "**/.git/**",
+        "**/.dbx/**",
         "**/dist/**",
+        "**/build/**",
+        "**/out/**",
+        "**/coverage/**",
         "**/.turbo/**",
+        "**/.yarn/**",
+        "**/.next/**",
+        "**/.cache/**",
+        "**/.output/**",
+        "**/.vite/**",
+        "**/.nyc_output/**",
+        "**/*.tsbuildinfo",
+        "**/.nuxt/**",
+        "**/.svelte-kit/**",
         "**/.generated/**",
         "**/generated/**",
-        "packages/*/src/lib/**",
-        "**/conformance/golden/**",
-        "**/extensions/**",
-        "packages/*/src/build/**",
-        "packages/native/wasm/**",
-        "**/.vitepress/cache/**",
-        "**/.vitepress/dist/**",
-        "*.json",
-        "docs/*/*.json",
-        "**/tsconfig*.json",
+        "**/*.json",
         "**/*.yml",
         "**/*.yaml",
-        "**/CHANGELOG.md"
-    ],
-    "sortImports": {
-        "groups": [
-            "builtin",
-            "external",
-            [
-                "custom0",
-                "internal"
-            ],
-            [
-                "parent",
-                "sibling",
-                "index"
-            ]
-        ],
-        "internalPattern": [
-            "~/",
-            "@/"
-        ],
-        "newlinesBetween": true,
-        "sortPackageJson": false,
-        "customGroups": [
-            {
-                "groupName": "custom0",
-                "elementNamePattern": [
-                    "@tochii/**"
-                ]
-            }
-        ]
-    }
+        "**/*.lock",
+        "**/*.min.*",
+        "**/CHANGELOG.md",
+        "CHANGELOG.proposed.md",
+        "**/vite.config.ts"
+    ]
 }

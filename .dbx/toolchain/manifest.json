@@ -9,8 +9,7 @@
         "commitlint.config.mjs",
         "packages/native/tsconfig.json",
         "packages/sdk/tsconfig.json",
-        "tsconfig.json",
-        "vite.config.ts"
+        "tsconfig.json"
     ],
     "origins": {
         ".github/workflows/changelog.yml": "created",
@@ -22,7 +21,6 @@
         "commitlint.config.mjs": "created",
         "packages/native/tsconfig.json": "created",
         "packages/sdk/tsconfig.json": "created",
-        "tsconfig.json": "created",
-        "vite.config.ts": "adopted"
+        "tsconfig.json": "created"
     }
 }

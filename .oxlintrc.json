@@ -1,19 +1,27 @@
 {
     "$schema": "./node_modules/oxlint/configuration_schema.json",
     "ignorePatterns": [
-        "docs/reference/api/**",
         "**/node_modules/**",
+        "**/.git/**",
+        "**/.dbx/**",
         "**/dist/**",
+        "**/build/**",
+        "**/out/**",
+        "**/coverage/**",
         "**/.turbo/**",
+        "**/.yarn/**",
+        "**/.next/**",
+        "**/.cache/**",
+        "**/.output/**",
+        "**/.vite/**",
+        "**/.nyc_output/**",
+        "**/*.tsbuildinfo",
+        "**/.nuxt/**",
+        "**/.svelte-kit/**",
         "**/.generated/**",
         "**/generated/**",
-        "packages/*/src/lib/**",
-        "**/conformance/golden/**",
-        "**/extensions/**",
-        "packages/*/src/build/**",
-        "packages/native/wasm/**",
-        "**/.vitepress/cache/**",
-        "**/.vitepress/dist/**"
+        "**/*.min.*",
+        "**/vendor/**"
     ],
     "rules": {
         "jsx-a11y/alt-text": "off",
@@ -41,12 +49,6 @@
         "no-var": "warn",
         "prefer-const": "warn",
         "prefer-exponentiation-operator": "off",
-        "prefer-template": "off",
-        "jsx-a11y/prefer-tag-over-role": "warn",
-        "jsx-a11y/label-has-associated-control": "off",
-        "unicorn/no-static-only-class": "off",
-        "react-hooks/exhaustive-deps": "off",
-        "oxc/no-accumulating-spread": "off",
-        "unicorn/prefer-node-protocol": "off"
+        "prefer-template": "off"
     }
 }
