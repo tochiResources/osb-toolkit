@@ -21,7 +21,7 @@
         "jsx-a11y/click-events-have-key-events": "off",
         "react/button-has-type": "off",
         "react/react-in-jsx-scope": "off",
-        "react-hooks/exhaustive-deps": "off",
+        "react/exhaustive-deps": "off",
         "typescript/no-empty-object-type": "off",
         "typescript/no-explicit-any": "off",
         "typescript/no-non-null-assertion": "off",
@@ -45,6 +45,7 @@
         "jsx-a11y/prefer-tag-over-role": "warn",
         "jsx-a11y/label-has-associated-control": "off",
         "unicorn/no-static-only-class": "off",
+        "react-hooks/exhaustive-deps": "off",
         "oxc/no-accumulating-spread": "off",
         "unicorn/prefer-node-protocol": "off"
     }

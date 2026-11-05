@@ -6,8 +6,6 @@
         ".husky/commit-msg",
         ".oxfmtrc.json",
         ".oxlintrc.json",
-        ".vscode/extensions.json",
-        ".vscode/settings.json",
         "commitlint.config.mjs",
         "packages/native/tsconfig.json",
         "packages/sdk/tsconfig.json",
@@ -21,12 +19,10 @@
         ".husky/commit-msg": "created",
         ".oxfmtrc.json": "created",
         ".oxlintrc.json": "created",
-        ".vscode/extensions.json": "created",
-        ".vscode/settings.json": "created",
         "commitlint.config.mjs": "created",
         "packages/native/tsconfig.json": "created",
         "packages/sdk/tsconfig.json": "created",
         "tsconfig.json": "created",
-        "vite.config.ts": "created"
+        "vite.config.ts": "adopted"
     }
 }
