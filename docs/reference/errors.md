@@ -22,14 +22,14 @@ import { ErrorCode, TochiResError } from '@tochii/errors';
 import { ResponseError, osb } from '@tochii/osb-sdk-js';
 
 try {
-    await osb.audio.fft({ path: 'missing.wav' });
+  await osb.audio.fft({ path: 'missing.wav' });
 } catch (error) {
-    if (error instanceof TochiResError) {
-        console.error(error.code, error.category, error.message);
-    }
-    if (error instanceof ResponseError) {
-        console.error(error.response.status);
-    }
+  if (error instanceof TochiResError) {
+    console.error(error.code, error.category, error.message);
+  }
+  if (error instanceof ResponseError) {
+    console.error(error.response.status);
+  }
 }
 ```
 

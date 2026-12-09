@@ -25,32 +25,32 @@ export * from './types';
  * color-space and 2D scene helpers.
  */
 export interface Helpers {
-    /** Calls any helper by name (`keyframe.*`, `scene3d.*`, `command.*`, `origin.*`, `color.*`, `scene2d.*`). */
-    call<T = unknown>(name: string, input?: unknown): Promise<T>;
-    keyframe: KeyframeHelpers;
-    command: CommandHelpers;
-    origin: OriginHelpers;
-    easing: EasingHelpers;
-    timeline: TimelineHelpers;
-    color: ColorHelpers;
-    scene2d: Scene2dHelpers;
-    scene3d: Scene3dHelpers;
+  /** Calls any helper by name (`keyframe.*`, `scene3d.*`, `command.*`, `origin.*`, `color.*`, `scene2d.*`). */
+  call<T = unknown>(name: string, input?: unknown): Promise<T>;
+  keyframe: KeyframeHelpers;
+  command: CommandHelpers;
+  origin: OriginHelpers;
+  easing: EasingHelpers;
+  timeline: TimelineHelpers;
+  color: ColorHelpers;
+  scene2d: Scene2dHelpers;
+  scene3d: Scene3dHelpers;
 }
 
 /** Builds the shared helper client over the generated `helper` client. */
 export function createHelpers(api: HelpersAPI): Helpers {
-    const call = async <T>(name: string, input?: unknown): Promise<T> =>
-        (await api.call({ name, input: input ?? {} })).value as T;
+  const call = async <T>(name: string, input?: unknown): Promise<T> =>
+    (await api.call({ name, input: input ?? {} })).value as T;
 
-    return {
-        call,
-        keyframe: createKeyframeHelpers(call),
-        command: createCommandHelpers(call),
-        origin: createOriginHelpers(call),
-        easing: createEasingHelpers(call),
-        timeline: createTimelineHelpers(call),
-        color: createColorHelpers(call),
-        scene2d: createScene2dHelpers(call),
-        scene3d: createScene3dHelpers(call),
-    };
+  return {
+    call,
+    keyframe: createKeyframeHelpers(call),
+    command: createCommandHelpers(call),
+    origin: createOriginHelpers(call),
+    easing: createEasingHelpers(call),
+    timeline: createTimelineHelpers(call),
+    color: createColorHelpers(call),
+    scene2d: createScene2dHelpers(call),
+    scene3d: createScene3dHelpers(call),
+  };
 }

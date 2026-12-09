@@ -13,7 +13,7 @@ export type { FetchAPI } from '../lib/runtime';
 
 /** Builds the `Core` surface over a transport (defaults to the native bridge). */
 export function createCore(configuration: Configuration = nativeConfiguration()): CoreClient {
-    return new CoreClient(new CoreAPI(configuration));
+  return new CoreClient(new CoreAPI(configuration));
 }
 
 /** The default `Core` surface, bound to the stateless native bridge. */

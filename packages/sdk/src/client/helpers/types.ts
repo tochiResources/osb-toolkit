@@ -13,7 +13,7 @@
  * the segment from that keyframe to the next (omitted means linear).
  */
 export interface Channel {
-    keys: { time: number; value: number[]; easing?: string }[];
+  keys: { time: number; value: number[]; easing?: string }[];
 }
 
 /** Which component an axis-aware helper acts on. `w` is a color's alpha. */
@@ -21,11 +21,11 @@ export type Axis = 'x' | 'y' | 'z' | 'w';
 
 /** How `flatten` reduces a channel. */
 export interface FlattenOptions {
-    axis?: Axis;
-    /** `mean` (default), `first`, `last` or `value`. */
-    mode?: 'mean' | 'first' | 'last' | 'value';
-    /** The constant when `mode` is `value`. */
-    value?: number;
+  axis?: Axis;
+  /** `mean` (default), `first`, `last` or `value`. */
+  mode?: 'mean' | 'first' | 'last' | 'value';
+  /** The constant when `mode` is `value`. */
+  value?: number;
 }
 
 /** A bridge executor bound to one helper namespace: `call('x.y', input)`. */

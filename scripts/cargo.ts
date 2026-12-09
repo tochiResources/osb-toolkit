@@ -34,189 +34,186 @@ const hashes = new Set<string>();
 // the wrapped compiler (e.g. `clippy -- -D warnings`).
 const separator = args.indexOf('--');
 const cargoArgs =
-    separator === -1
-        ? [...args, '--message-format=json-render-diagnostics']
-        : [
-              ...args.slice(0, separator),
-              '--message-format=json-render-diagnostics',
-              ...args.slice(separator),
-          ];
+  separator === -1
+    ? [...args, '--message-format=json-render-diagnostics']
+    : [
+        ...args.slice(0, separator),
+        '--message-format=json-render-diagnostics',
+        ...args.slice(separator),
+      ];
 const child = spawn(cargo, cargoArgs, {
-    cwd: root,
-    stdio: ['inherit', 'pipe', 'inherit'],
+  cwd: root,
+  stdio: ['inherit', 'pipe', 'inherit'],
 });
 
 createInterface({ input: child.stdout }).on('line', line => {
-    let message: { reason?: string; filenames?: string[]; out_dir?: string } | undefined;
-    if (line.startsWith('{')) {
-        try {
-            message = JSON.parse(line) as typeof message;
-        } catch {
-            message = undefined;
-        }
+  let message: { reason?: string; filenames?: string[]; out_dir?: string } | undefined;
+  if (line.startsWith('{')) {
+    try {
+      message = JSON.parse(line) as typeof message;
+    } catch {
+      message = undefined;
     }
-    if (message) {
-        // A cargo JSON message: collect artifact hashes, never print it.
-        if (message.reason === 'compiler-artifact' && Array.isArray(message.filenames)) {
-            for (const file of message.filenames) {
-                const match = HASH.exec(file);
-                if (match) {
-                    hashes.add(match[1]);
-                }
-            }
-        } else if (
-            message.reason === 'build-script-executed' &&
-            typeof message.out_dir === 'string'
-        ) {
-            // A build script owns two hashed dirs - the compiled script and its
-            // `out/` - with different hashes; keep the output dir too.
-            const match = HASH.exec(message.out_dir);
-            if (match) {
-                hashes.add(match[1]);
-            }
+  }
+  if (message) {
+    // A cargo JSON message: collect artifact hashes, never print it.
+    if (message.reason === 'compiler-artifact' && Array.isArray(message.filenames)) {
+      for (const file of message.filenames) {
+        const match = HASH.exec(file);
+        if (match) {
+          hashes.add(match[1]);
         }
-        return;
+      }
+    } else if (message.reason === 'build-script-executed' && typeof message.out_dir === 'string') {
+      // A build script owns two hashed dirs - the compiled script and its
+      // `out/` - with different hashes; keep the output dir too.
+      const match = HASH.exec(message.out_dir);
+      if (match) {
+        hashes.add(match[1]);
+      }
     }
-    // Not a cargo message (build progress goes to stderr; test-harness output comes
-    // here): pass it through unchanged.
-    process.stdout.write(`${line}\n`);
+    return;
+  }
+  // Not a cargo message (build progress goes to stderr; test-harness output comes
+  // here): pass it through unchanged.
+  process.stdout.write(`${line}\n`);
 });
 
 child.on('close', code => {
-    if (pruneEnabled && code === 0) {
-        try {
-            prune();
-        } catch (error) {
-            console.error(
-                `rust: cache prune skipped (${error instanceof Error ? error.message : error})`
-            );
-        }
+  if (pruneEnabled && code === 0) {
+    try {
+      prune();
+    } catch (error) {
+      console.error(
+        `rust: cache prune skipped (${error instanceof Error ? error.message : error})`
+      );
     }
-    process.exit(code ?? 1);
+  }
+  process.exit(code ?? 1);
 });
 
 function prune(): void {
-    const manifestPath = join(root, 'target', '.osbtk-live.json');
-    const key = args.join(' ');
+  const manifestPath = join(root, 'target', '.osbtk-live.json');
+  const key = args.join(' ');
 
-    let records: Array<{ key: string; hashes: string[] }> = [];
-    if (existsSync(manifestPath)) {
-        try {
-            records = JSON.parse(readFileSync(manifestPath, 'utf8')) as typeof records;
-        } catch {
-            records = [];
-        }
+  let records: Array<{ key: string; hashes: string[] }> = [];
+  if (existsSync(manifestPath)) {
+    try {
+      records = JSON.parse(readFileSync(manifestPath, 'utf8')) as typeof records;
+    } catch {
+      records = [];
     }
-    records = records.filter(record => record.key !== key);
-    records.push({ key, hashes: [...hashes] });
-    records = records.slice(-keepBuilds);
-    const live = new Set(records.flatMap(record => record.hashes));
-    writeFileSync(manifestPath, JSON.stringify(records), 'utf8');
+  }
+  records = records.filter(record => record.key !== key);
+  records.push({ key, hashes: [...hashes] });
+  records = records.slice(-keepBuilds);
+  const live = new Set(records.flatMap(record => record.hashes));
+  writeFileSync(manifestPath, JSON.stringify(records), 'utf8');
 
-    let removed = 0;
-    let bytes = 0;
+  let removed = 0;
+  let bytes = 0;
 
-    const remove = (path: string): void => {
-        try {
-            if (process.env.OSBTK_RUST_DEBUG) {
-                console.error(`  remove ${path}`);
-            }
-            bytes += dirSize(path);
-            rmSync(path, { recursive: true, force: true });
-            removed += 1;
-        } catch {
-            // A file may vanish mid-walk; ignore.
-        }
-    };
+  const remove = (path: string): void => {
+    try {
+      if (process.env.OSBTK_RUST_DEBUG) {
+        console.error(`  remove ${path}`);
+      }
+      bytes += dirSize(path);
+      rmSync(path, { recursive: true, force: true });
+      removed += 1;
+    } catch {
+      // A file may vanish mid-walk; ignore.
+    }
+  };
 
-    const pruned = new Set<string>();
+  const pruned = new Set<string>();
 
-    const pruneHashed = (dir: string): void => {
-        for (const entry of readdirSync(dir, { withFileTypes: true })) {
-            const match = HASH.exec(entry.name);
-            if (match && !live.has(match[1])) {
-                pruned.add(match[1]);
-                remove(join(dir, entry.name));
-            }
-        }
-    };
+  const pruneHashed = (dir: string): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const match = HASH.exec(entry.name);
+      if (match && !live.has(match[1])) {
+        pruned.add(match[1]);
+        remove(join(dir, entry.name));
+      }
+    }
+  };
 
-    // Pass 1: drop the stale `deps`/`build` artifacts (the big files).
-    const walk = (dir: string): void => {
-        let entries;
-        try {
-            entries = readdirSync(dir, { withFileTypes: true });
-        } catch {
-            return;
-        }
-        for (const entry of entries) {
-            if (!entry.isDirectory()) {
-                continue;
-            }
-            const path = join(dir, entry.name);
-            if (entry.name === 'deps' || entry.name === 'build') {
-                pruneHashed(path);
-                continue;
-            }
-            if (entry.name === '.fingerprint' || entry.name === 'incremental') {
-                continue;
-            }
-            walk(path);
-        }
-    };
-    walk(join(root, 'target'));
+  // Pass 1: drop the stale `deps`/`build` artifacts (the big files).
+  const walk = (dir: string): void => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (!entry.isDirectory()) {
+        continue;
+      }
+      const path = join(dir, entry.name);
+      if (entry.name === 'deps' || entry.name === 'build') {
+        pruneHashed(path);
+        continue;
+      }
+      if (entry.name === '.fingerprint' || entry.name === 'incremental') {
+        continue;
+      }
+      walk(path);
+    }
+  };
+  walk(join(root, 'target'));
 
-    // Pass 2: drop the fingerprints of the units we just pruned, so cargo does not
-    // treat them as fresh while their artifact is gone (which would fail the next
-    // build). Fingerprints of units that were NOT pruned are left alone - notably a
-    // top-level crate, whose fingerprint hash is not derivable from its unhashed
-    // output name.
-    const dropFingerprints = (dir: string): void => {
-        let entries;
-        try {
-            entries = readdirSync(dir, { withFileTypes: true });
-        } catch {
-            return;
+  // Pass 2: drop the fingerprints of the units we just pruned, so cargo does not
+  // treat them as fresh while their artifact is gone (which would fail the next
+  // build). Fingerprints of units that were NOT pruned are left alone - notably a
+  // top-level crate, whose fingerprint hash is not derivable from its unhashed
+  // output name.
+  const dropFingerprints = (dir: string): void => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (!entry.isDirectory()) {
+        continue;
+      }
+      const path = join(dir, entry.name);
+      if (entry.name === '.fingerprint') {
+        for (const fp of readdirSync(path, { withFileTypes: true })) {
+          const match = HASH.exec(fp.name);
+          if (match && pruned.has(match[1])) {
+            remove(join(path, fp.name));
+          }
         }
-        for (const entry of entries) {
-            if (!entry.isDirectory()) {
-                continue;
-            }
-            const path = join(dir, entry.name);
-            if (entry.name === '.fingerprint') {
-                for (const fp of readdirSync(path, { withFileTypes: true })) {
-                    const match = HASH.exec(fp.name);
-                    if (match && pruned.has(match[1])) {
-                        remove(join(path, fp.name));
-                    }
-                }
-                continue;
-            }
-            if (entry.name === 'deps' || entry.name === 'build' || entry.name === 'incremental') {
-                continue;
-            }
-            dropFingerprints(path);
-        }
-    };
-    dropFingerprints(join(root, 'target'));
-    console.error(
-        `rust: cache pruned (${removed} stale entries, ${(bytes / 1024 / 1024).toFixed(0)} MB) after "${key}"`
-    );
+        continue;
+      }
+      if (entry.name === 'deps' || entry.name === 'build' || entry.name === 'incremental') {
+        continue;
+      }
+      dropFingerprints(path);
+    }
+  };
+  dropFingerprints(join(root, 'target'));
+  console.error(
+    `rust: cache pruned (${removed} stale entries, ${(bytes / 1024 / 1024).toFixed(0)} MB) after "${key}"`
+  );
 }
 
 function dirSize(path: string): number {
-    let total = 0;
-    for (const entry of readdirSync(path, { withFileTypes: true })) {
-        const child = join(path, entry.name);
-        try {
-            if (entry.isDirectory()) {
-                total += dirSize(child);
-            } else if (entry.isFile()) {
-                total += statSync(child).size;
-            }
-        } catch {
-            // A file may vanish mid-walk; ignore.
-        }
+  let total = 0;
+  for (const entry of readdirSync(path, { withFileTypes: true })) {
+    const child = join(path, entry.name);
+    try {
+      if (entry.isDirectory()) {
+        total += dirSize(child);
+      } else if (entry.isFile()) {
+        total += statSync(child).size;
+      }
+    } catch {
+      // A file may vanish mid-walk; ignore.
     }
-    return total;
+  }
+  return total;
 }

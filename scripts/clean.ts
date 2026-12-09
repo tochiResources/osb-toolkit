@@ -14,94 +14,94 @@ const rustOnly = args.has('--rust');
 const incrementalOnly = args.has('--incremental');
 const ifLarge = args.has('--if-large');
 const maxMb = Number(
-    args.has('--max-mb')
-        ? process.argv[process.argv.indexOf('--max-mb') + 1]
-        : (process.env.OSBTK_RUST_CACHE_MAX_MB ?? 12288)
+  args.has('--max-mb')
+    ? process.argv[process.argv.indexOf('--max-mb') + 1]
+    : (process.env.OSBTK_RUST_CACHE_MAX_MB ?? 12288)
 );
 
 let removed = 0;
 let bytes = 0;
 
 function dirSize(path: string): number {
-    let total = 0;
-    for (const entry of readdirSync(path, { withFileTypes: true })) {
-        const child = join(path, entry.name);
-        try {
-            if (entry.isDirectory()) {
-                total += dirSize(child);
-            } else if (entry.isFile()) {
-                total += statSync(child).size;
-            }
-        } catch {
-            // A file may vanish mid-walk; ignore.
-        }
+  let total = 0;
+  for (const entry of readdirSync(path, { withFileTypes: true })) {
+    const child = join(path, entry.name);
+    try {
+      if (entry.isDirectory()) {
+        total += dirSize(child);
+      } else if (entry.isFile()) {
+        total += statSync(child).size;
+      }
+    } catch {
+      // A file may vanish mid-walk; ignore.
     }
-    return total;
+  }
+  return total;
 }
 
 function remove(relative: string): void {
-    const path = join(root, relative);
-    if (!existsSync(path)) {
-        return;
-    }
-    let size = 0;
-    try {
-        size = statSync(path).isDirectory() ? dirSize(path) : statSync(path).size;
-    } catch {
-        size = 0;
-    }
-    rmSync(path, { recursive: true, force: true });
-    removed += 1;
-    bytes += size;
-    console.log(`clean: removed ${relative} (${(size / 1024 / 1024).toFixed(1)} MB)`);
+  const path = join(root, relative);
+  if (!existsSync(path)) {
+    return;
+  }
+  let size = 0;
+  try {
+    size = statSync(path).isDirectory() ? dirSize(path) : statSync(path).size;
+  } catch {
+    size = 0;
+  }
+  rmSync(path, { recursive: true, force: true });
+  removed += 1;
+  bytes += size;
+  console.log(`clean: removed ${relative} (${(size / 1024 / 1024).toFixed(1)} MB)`);
 }
 
 /** Removes `<parent>/<child>/<name>` for every grandchild name in `names`. */
 function removeNestedChildren(parent: string, names: ReadonlySet<string>): void {
-    const path = join(root, parent);
-    if (!existsSync(path)) {
-        return;
+  const path = join(root, parent);
+  if (!existsSync(path)) {
+    return;
+  }
+  for (const entry of readdirSync(path, { withFileTypes: true })) {
+    if (!entry.isDirectory()) {
+      continue;
     }
-    for (const entry of readdirSync(path, { withFileTypes: true })) {
-        if (!entry.isDirectory()) {
-            continue;
-        }
-        for (const name of names) {
-            remove(join(parent, entry.name, name));
-        }
+    for (const name of names) {
+      remove(join(parent, entry.name, name));
     }
+  }
 }
 
 /** Removes every directory named `name` anywhere below `relative`. */
 function removeNamedRecursive(relative: string, name: string): void {
-    const path = join(root, relative);
-    if (!existsSync(path)) {
-        return;
+  const path = join(root, relative);
+  if (!existsSync(path)) {
+    return;
+  }
+  for (const entry of readdirSync(path, { withFileTypes: true })) {
+    if (!entry.isDirectory()) {
+      continue;
     }
-    for (const entry of readdirSync(path, { withFileTypes: true })) {
-        if (!entry.isDirectory()) {
-            continue;
-        }
-        const child = join(relative, entry.name);
-        if (entry.name === name) {
-            remove(child);
-        } else {
-            removeNamedRecursive(child, name);
-        }
+    const child = join(relative, entry.name);
+    if (entry.name === name) {
+      remove(child);
+    } else {
+      removeNamedRecursive(child, name);
     }
+  }
 }
 
 /** Removes `<parent>/<child>/target` for every child of `parent`. */
 function removeNestedTargets(parent: string): void {
-    const path = join(root, parent);
-    if (!existsSync(path)) {
-        return;
+  const path = join(root, parent);
+  if (!existsSync(path)) {
+    return;
+  }
+  for (const entry of readdirSync(path, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      remove(join(parent, entry.name, 'target'));
     }
-    for (const entry of readdirSync(path, { withFileTypes: true })) {
-        if (entry.isDirectory()) {
-            remove(join(parent, entry.name, 'target'));
-        }
-    }
+  }
 }
 
 // A size guard: flush the whole Rust cache only when it grows past a threshold,
@@ -109,68 +109,68 @@ function removeNestedTargets(parent: string): void {
 // artifacts under `target/*/deps`) cannot fill the disk. Wired as a `pre` hook on
 // the Rust-building scripts; tune with `--max-mb <n>` or `OSBTK_RUST_CACHE_MAX_MB`.
 if (ifLarge) {
-    const target = join(root, 'target');
-    if (existsSync(target)) {
-        const mb = dirSize(target) / 1024 / 1024;
-        if (mb > maxMb) {
-            remove('target');
-            console.log(`clean: Rust target was ${mb.toFixed(0)} MB (> ${maxMb} MB); flushed`);
-        } else {
-            console.log(`clean: Rust target ${mb.toFixed(0)} MB (<= ${maxMb} MB); kept`);
-        }
+  const target = join(root, 'target');
+  if (existsSync(target)) {
+    const mb = dirSize(target) / 1024 / 1024;
+    if (mb > maxMb) {
+      remove('target');
+      console.log(`clean: Rust target was ${mb.toFixed(0)} MB (> ${maxMb} MB); flushed`);
+    } else {
+      console.log(`clean: Rust target ${mb.toFixed(0)} MB (<= ${maxMb} MB); kept`);
     }
-    console.log(
-        `clean: done - removed ${removed} directories (~${(bytes / 1024 / 1024).toFixed(1)} MB)`
-    );
-    process.exit(0);
+  }
+  console.log(
+    `clean: done - removed ${removed} directories (~${(bytes / 1024 / 1024).toFixed(1)} MB)`
+  );
+  process.exit(0);
 }
 
 // Rust: the root workspace target and every standalone example crate's target.
 if (incrementalOnly) {
-    // The per-crate incremental cache is the largest and fastest-growing
-    // artifact; flushing just it reclaims most of the space without forcing a
-    // full recompile of dependencies.
-    for (const profile of existsSync(join(root, 'target'))
-        ? readdirSync(join(root, 'target'), { withFileTypes: true })
-        : []) {
-        if (profile.isDirectory()) {
-            remove(join('target', profile.name, 'incremental'));
-        }
+  // The per-crate incremental cache is the largest and fastest-growing
+  // artifact; flushing just it reclaims most of the space without forcing a
+  // full recompile of dependencies.
+  for (const profile of existsSync(join(root, 'target'))
+    ? readdirSync(join(root, 'target'), { withFileTypes: true })
+    : []) {
+    if (profile.isDirectory()) {
+      remove(join('target', profile.name, 'incremental'));
     }
+  }
 } else {
-    remove('target');
-    for (const entry of existsSync(root) ? readdirSync(root, { withFileTypes: true }) : []) {
-        if (entry.isDirectory() && entry.name.startsWith('dist-')) {
-            removeNestedTargets(entry.name);
-        }
+  remove('target');
+  for (const entry of existsSync(root) ? readdirSync(root, { withFileTypes: true }) : []) {
+    if (entry.isDirectory() && entry.name.startsWith('dist-')) {
+      removeNestedTargets(entry.name);
     }
+  }
 }
 
 if (!rustOnly && !incrementalOnly) {
-    // Native binding build outputs.
-    remove('packages/native/wasm');
-    removeNestedChildren('bindings/csharp', new Set(['bin', 'obj']));
-    removeNestedTargets('bindings/csharp');
-    remove('bindings/java/target');
-    remove('bindings/cpp/test/build');
+  // Native binding build outputs.
+  remove('packages/native/wasm');
+  removeNestedChildren('bindings/csharp', new Set(['bin', 'obj']));
+  removeNestedTargets('bindings/csharp');
+  remove('bindings/java/target');
+  remove('bindings/cpp/test/build');
 
-    // .NET helper and test projects outside the bindings tree.
-    removeNestedChildren('tools', new Set(['bin', 'obj']));
+  // .NET helper and test projects outside the bindings tree.
+  removeNestedChildren('tools', new Set(['bin', 'obj']));
 
-    // JS/TS build outputs and caches.
-    removeNestedChildren('packages', new Set(['dist']));
-    removeNestedChildren('apps', new Set(['dist']));
-    remove('docs/dist');
-    remove('docs/.vitepress/dist');
-    remove('docs/.vitepress/cache');
-    remove('.turbo');
-    remove('node_modules/.vite');
-    remove('.yarn/install-state.gz');
+  // JS/TS build outputs and caches.
+  removeNestedChildren('packages', new Set(['dist']));
+  removeNestedChildren('apps', new Set(['dist']));
+  remove('docs/dist');
+  remove('docs/.vitepress/dist');
+  remove('docs/.vitepress/cache');
+  remove('.turbo');
+  remove('node_modules/.vite');
+  remove('.yarn/install-state.gz');
 
-    // Python bytecode caches.
-    removeNamedRecursive('bindings/python', '__pycache__');
+  // Python bytecode caches.
+  removeNamedRecursive('bindings/python', '__pycache__');
 }
 
 console.log(
-    `clean: done - removed ${removed} directories (~${(bytes / 1024 / 1024).toFixed(1)} MB)`
+  `clean: done - removed ${removed} directories (~${(bytes / 1024 / 1024).toFixed(1)} MB)`
 );

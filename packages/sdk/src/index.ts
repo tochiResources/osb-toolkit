@@ -9,9 +9,9 @@ export * from './core';
 export { FetchError, RequiredError, ResponseError } from './lib/runtime';
 export type { BridgeExec } from './interceptor';
 export {
-    bridgeFetch,
-    nativeConfiguration,
-    nativeFetch,
-    runtimeConfiguration,
-    runtimeFetch,
+  bridgeFetch,
+  nativeConfiguration,
+  nativeFetch,
+  runtimeConfiguration,
+  runtimeFetch,
 } from './interceptor';

@@ -10,13 +10,13 @@ import { generateTypeScript } from './typescript';
 
 /** Regenerates the OpenAPI contract and every per-language SDK from it. */
 export function generate(): void {
-    writeSpec();
-    generateCSharp();
-    generateTypeScript();
-    generatePython();
-    generateGo();
-    generateJava();
-    generateRust();
-    generateCpp();
-    generateDocs();
+  writeSpec();
+  generateCSharp();
+  generateTypeScript();
+  generatePython();
+  generateGo();
+  generateJava();
+  generateRust();
+  generateCpp();
+  generateDocs();
 }

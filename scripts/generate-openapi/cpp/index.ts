@@ -6,5 +6,5 @@ import { emitCppClean } from '../clean';
  * and `yarn openapi` owns the checked-in copy.
  */
 export function generateCpp(): void {
-    emitCppClean();
+  emitCppClean();
 }

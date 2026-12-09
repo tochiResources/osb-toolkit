@@ -20,25 +20,25 @@ export type BridgeExec = (request: unknown) => unknown;
  * back as a non-2xx response, so the generated client raises them.
  */
 export function bridgeFetch(exec: BridgeExec): FetchAPI {
-    return async (url, init) => {
-        const href = typeof url === 'string' ? url : url instanceof URL ? url.href : url.url;
-        const path = new URL(href, 'http://osbtk.invalid').pathname;
-        const op = path.split('/').filter(Boolean).pop() ?? '';
-        const body =
-            typeof init?.body === 'string' && init.body.length > 0
-                ? (JSON.parse(init.body) as Record<string, unknown>)
-                : {};
-        try {
-            const response = exec({ ...body, op });
-            return jsonResponse(
-                isError(response) ? response : (response ?? null),
-                isError(response) ? 400 : 200
-            );
-        } catch (error) {
-            const message = error instanceof Error ? error.message : String(error);
-            return jsonResponse({ error: message }, 500);
-        }
-    };
+  return async (url, init) => {
+    const href = typeof url === 'string' ? url : url instanceof URL ? url.href : url.url;
+    const path = new URL(href, 'http://osbtk.invalid').pathname;
+    const op = path.split('/').filter(Boolean).pop() ?? '';
+    const body =
+      typeof init?.body === 'string' && init.body.length > 0
+        ? (JSON.parse(init.body) as Record<string, unknown>)
+        : {};
+    try {
+      const response = exec({ ...body, op });
+      return jsonResponse(
+        isError(response) ? response : (response ?? null),
+        isError(response) ? 400 : 200
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      return jsonResponse({ error: message }, 500);
+    }
+  };
 }
 
 /**
@@ -47,7 +47,7 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
  * helpers and the 3D bake.
  */
 export function nativeFetch(): FetchAPI {
-    return bridgeFetch(request => native.exec(request));
+  return bridgeFetch(request => native.exec(request));
 }
 
 /**
@@ -55,26 +55,26 @@ export function nativeFetch(): FetchAPI {
  * storyboard runtime surface (`Generator`/`Layer`/`Sprite` and the loaded audio).
  */
 export function runtimeFetch(handle: { exec(request: unknown): unknown }): FetchAPI {
-    return bridgeFetch(request => handle.exec(request));
+  return bridgeFetch(request => handle.exec(request));
 }
 
 /** A `Configuration` whose transport is the stateless native bridge. */
 export function nativeConfiguration(): Configuration {
-    return new Configuration({ fetchApi: nativeFetch() });
+  return new Configuration({ fetchApi: nativeFetch() });
 }
 
 /** A `Configuration` whose transport is a live runtime handle's bridge. */
 export function runtimeConfiguration(handle: { exec(request: unknown): unknown }): Configuration {
-    return new Configuration({ fetchApi: runtimeFetch(handle) });
+  return new Configuration({ fetchApi: runtimeFetch(handle) });
 }
 
 function isError(value: unknown): value is { error: unknown } {
-    return typeof value === 'object' && value !== null && 'error' in value;
+  return typeof value === 'object' && value !== null && 'error' in value;
 }
 
 function jsonResponse(value: unknown, status: number): Response {
-    return new Response(JSON.stringify(value), {
-        status,
-        headers: { 'Content-Type': 'application/json' },
-    });
+  return new Response(JSON.stringify(value), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
 }

@@ -7,21 +7,21 @@ const errorsEnd = 'export const COLLECTION_FORMATS = {';
 
 /** Makes the generated runtime errors typed `TochiResError`s. */
 export function extendTypeScriptErrors(runtimePath: string): void {
-    let text = readFileSync(runtimePath, 'utf8');
-    const start = text.indexOf(errorsStart);
-    const end = text.indexOf(errorsEnd);
-    if (start === -1 || end === -1) {
-        throw new Error(`openapi: could not find the runtime error classes in ${runtimePath}`);
-    }
+  let text = readFileSync(runtimePath, 'utf8');
+  const start = text.indexOf(errorsStart);
+  const end = text.indexOf(errorsEnd);
+  if (start === -1 || end === -1) {
+    throw new Error(`openapi: could not find the runtime error classes in ${runtimePath}`);
+  }
 
-    text = `${text.slice(0, start)}${typedErrors}\n${text.slice(end)}`;
-    if (!text.includes("from '@tochii/errors'")) {
-        text = text.replace(
-            '/* eslint-disable */\n',
-            "/* eslint-disable */\nimport { ErrorCode, TochiResError } from '@tochii/errors';\n"
-        );
-    }
-    writeFileSync(runtimePath, text, 'utf8');
+  text = `${text.slice(0, start)}${typedErrors}\n${text.slice(end)}`;
+  if (!text.includes("from '@tochii/errors'")) {
+    text = text.replace(
+      '/* eslint-disable */\n',
+      "/* eslint-disable */\nimport { ErrorCode, TochiResError } from '@tochii/errors';\n"
+    );
+  }
+  writeFileSync(runtimePath, text, 'utf8');
 }
 
 /** The typed replacements for the three generated runtime error classes. */
