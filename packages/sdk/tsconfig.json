@@ -1,7 +1,24 @@
 {
     "extends": "./tsconfig.default.json",
+    "include": [
+        "src",
+        "tests",
+        "tsdown.config.ts",
+        "vitest.config.ts",
+        "../../package.json"
+    ],
     "compilerOptions": {
         "composite": false,
-        "paths": {}
+        "paths": {
+            "@tochii/osb-toolkit-native/*": [
+                "../native/src/*"
+            ],
+            "@tochii/osb-toolkit-native": [
+                "../native/src/index.ts"
+            ],
+            "@tochii/osb-toolkit-docs/*": [
+                "../../docs/src/*"
+            ]
+        }
     }
 }
