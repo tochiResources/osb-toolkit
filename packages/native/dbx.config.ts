@@ -10,6 +10,8 @@ export default defineConfig({
       packageManager: 'yarn',
       packageManagerVersion: '4.17.1',
     },
-    vite: { config: false },
+    vite: {
+      test: { environment: 'node', include: ['tests/**/*.test.ts'] },
+    },
   },
 });

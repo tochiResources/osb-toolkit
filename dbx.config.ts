@@ -21,6 +21,7 @@ export default defineConfig({
         ignorePatterns: [
           ...DEFAULT_FMT_IGNORE_PATTERNS,
           '/vite.config.ts',
+          '**/vite.config.ts',
           'docs/reference/api/**',
           '**/node_modules/**',
           '**/dist/**',
