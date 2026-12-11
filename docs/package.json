@@ -8,16 +8,14 @@
         "dev": "vitepress dev",
         "build": "vitepress build --outDir dist",
         "preview": "vitepress preview --outDir dist",
-        "test": "vitest run --passWithNoTests",
+        "test": "vp test run --passWithNoTests",
         "typecheck": "tsc -p tsconfig.json --noEmit"
     },
     "devDependencies": {
         "@types/node": "catalog:",
         "tsx": "catalog:",
         "typescript": "catalog:",
-        "vite": "catalog:",
-        "vitepress": "^1.6.3",
-        "vitest": "catalog:"
+        "vitepress": "^1.6.3"
     },
     "packageManager": "yarn@4.17.1",
     "engines": {

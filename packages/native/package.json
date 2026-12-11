@@ -15,13 +15,12 @@
     "scripts": {
         "build:wasm": "node -e \"const fs=require('node:fs');fs.rmSync('wasm',{recursive:true,force:true})\" && tsx ../../scripts/cargo.ts build -p osb-wasm --target wasm32-unknown-unknown --release && wasm-bindgen --target nodejs --out-dir wasm --out-name osb_wasm ../../target/wasm32-unknown-unknown/release/osb_wasm.wasm && node -e \"require('node:fs').writeFileSync('wasm/package.json',JSON.stringify({type:'commonjs'}))\"",
         "build": "yarn build:wasm",
-        "test": "yarn build:wasm && vitest run",
+        "test": "yarn build:wasm && vp test run",
         "typecheck": "yarn build:wasm && tsc -p tsconfig.build.json --noEmit"
     },
     "devDependencies": {
         "@types/node": "catalog:",
-        "typescript": "catalog:",
-        "vitest": "catalog:"
+        "typescript": "catalog:"
     },
     "types": "./src/index.ts",
     "exports": {

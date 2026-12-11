@@ -12,8 +12,8 @@
         "directory": "packages/sdk"
     },
     "scripts": {
-        "build": "tsdown --config-loader unrun",
-        "test": "yarn workspace @tochii/osb-toolkit-native build:wasm && vitest run",
+        "build": "vp pack",
+        "test": "yarn workspace @tochii/osb-toolkit-native build:wasm && vp test run",
         "typecheck": "tsc -p tsconfig.build.json --noEmit"
     },
     "dependencies": {
@@ -22,11 +22,8 @@
     },
     "devDependencies": {
         "@types/node": "catalog:",
-        "tsdown": "catalog:",
         "tsx": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-        "vitest": "catalog:"
+        "typescript": "catalog:"
     },
     "publishConfig": {
         "access": "public"
