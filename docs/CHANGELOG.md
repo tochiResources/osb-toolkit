@@ -1,8 +1,69 @@
 # Changelog
 
-## 0.7.0 (December 2026)
+## 0.8.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+<ul>
+<li>
+<details>
+<summary>Regenerate SDKs with the scene class surface (<a href="https://github.com/tochiResources/osb-toolkit/commit/1fa046904a0f4ef177cf160cc25ce52999d2bbf8">#1fa0469</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Regenerate the OpenAPI contract, generated models, clean clients, bindings and docs for the expanded scene/object/helper tree. Update the clean emitters for the new tags and the TypeScript/C# collisions, expose the generated classes from both entry surfaces, and add TS/C# regression coverage for scene generation, object parsing and text layout.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+<ul>
+<li>
+<details>
+<summary>Harden storyboards, optimization and SDK bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/22543b29da9ec64a0d65df03eecaec350d17e3c9">#22543b2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Fix runtime command/loop/parameter sampling, optimizer merging and HSB export, diagnostics overlap/event handling, 2D scene inheritance/validation and sprite transforms, and 3D bake/mesh/loop/retime defects. Fix beatmap slider repeats, timing lookups, combo assignment and .osu export formatting. Align native bridge parameter fallback, scene2d bake embedding, Rust SDK scene defaults, and generated clean/SDK Optimize wrappers and docs; add regression and rich export coverage across SDKs.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+<ul>
+<li>
+<details>
+<summary>Finalize the scene surface and clean checks (<a href="https://github.com/tochiResources/osb-toolkit/commit/0808bbaaecac7f7695424f3fb98969428a2e3894">#0808bba</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Document the 3D scene/object/generator/text surface, drop the now-unused TypeScript option guards, and fix the test assertions so dbx check is warning-free. The final plan/bug-log status and all validation suites are green.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Docs
+- Update feature cards ([#2ebc3d4](https://github.com/tochiResources/osb-toolkit/commit/2ebc3d4) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.7.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -17,9 +78,6 @@
 - Flatten loop groups during optimization ([#d881983](https://github.com/tochiResources/osb-toolkit/commit/d881983) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.6.1 (December 2026)
 

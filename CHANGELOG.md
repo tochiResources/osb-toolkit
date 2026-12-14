@@ -1,8 +1,125 @@
 # Changelog
 
-## 0.7.0 (December 2026)
+## 0.8.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+<ul>
+<li>
+<details>
+<summary>Regenerate SDKs with the scene class surface (<a href="https://github.com/tochiResources/osb-toolkit/commit/1fa046904a0f4ef177cf160cc25ce52999d2bbf8">#1fa0469</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Regenerate the OpenAPI contract, generated models, clean clients, bindings and docs for the expanded scene/object/helper tree. Update the clean emitters for the new tags and the TypeScript/C# collisions, expose the generated classes from both entry surfaces, and add TS/C# regression coverage for scene generation, object parsing and text layout.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Implement the expanded bridge operations (<a href="https://github.com/tochiResources/osb-toolkit/commit/facab11910b543d99b6dd252e3ef2b12827876d5">#facab11</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Implement scene/object factories, generator scene generation and transactions, camera/object state, parser/subdivision/procedural/text operations, math/curve/diagnostics additions, beatmap/control-point values and animation/sample runtime ops. Add native coverage and retire the legacy runtime bakeScene op.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Expose the scene and helper class contract (<a href="https://github.com/tochiResources/osb-toolkit/commit/ade8cabc42c5a80b0525a1267f5559a257392e01">#ade8cab</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Add the scene/object value classes, generator factories and transactions, runtime storyboarding classes, helper namespace tags, stateless math, curve flattening, model diagnostics, parser/subdivision/procedural/text operations and state models to the OpenAPI contract. Add contract inventory coverage and native dispatch for the stateless additions.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Complete the 3D scene input model (<a href="https://github.com/tochiResources/osb-toolkit/commit/a9e312bd515ced23cbcf7ea21ad0b06b25b3fc8f">#a9e312b</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Represent group nodes, sprites, lines, triangles and meshes in the plain 3D input, carry node color/opacity/inheritance and distance fade, and support perspective or orthographic scene cameras. Preserve the sprite-only compatibility path and add runtime tests for the new object kinds and camera selection.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+<ul>
+<li>
+<details>
+<summary>Align the remaining SDK bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/e5ad34553a82ba2236c68bb9b31fa340d56b57d6">#e5ad345</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Update the generated Rust tests and emitters, fix C++ runtime option generation, make Go and Java clean clients handle the new bound Animation and optional sample handles, and regenerate the remaining bindings. All Rust, TypeScript, C#, C++, Python, Go, Java and WASM suites now pass.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Harden storyboards, optimization and SDK bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/22543b29da9ec64a0d65df03eecaec350d17e3c9">#22543b2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Fix runtime command/loop/parameter sampling, optimizer merging and HSB export, diagnostics overlap/event handling, 2D scene inheritance/validation and sprite transforms, and 3D bake/mesh/loop/retime defects. Fix beatmap slider repeats, timing lookups, combo assignment and .osu export formatting. Align native bridge parameter fallback, scene2d bake embedding, Rust SDK scene defaults, and generated clean/SDK Optimize wrappers and docs; add regression and rich export coverage across SDKs.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+<ul>
+<li>
+<details>
+<summary>Finalize the scene surface and clean checks (<a href="https://github.com/tochiResources/osb-toolkit/commit/0808bbaaecac7f7695424f3fb98969428a2e3894">#0808bba</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Document the 3D scene/object/generator/text surface, drop the now-unused TypeScript option guards, and fix the test assertions so dbx check is warning-free. The final plan/bug-log status and all validation suites are green.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>CI</summary>
+
+<ul>
+<li>
+<details>
+<summary>Install wasm toolchain before build (<a href="https://github.com/tochiResources/osb-toolkit/commit/62ed5a26a164ade609d5bdaa6a796c2f04446e9c">#62ed5a2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- The generated CI ran yarn build before adding the wasm32-unknown-unknown target or wasm-bindgen-cli, but the native workspace build task builds the WASM package. Install the target via the Rust toolchain action and install the pinned wasm-bindgen CLI in the pre-steps so build, typecheck, test and all later binding steps work.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Docs
+- Update feature cards ([#2ebc3d4](https://github.com/tochiResources/osb-toolkit/commit/2ebc3d4) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.7.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -25,9 +142,6 @@
 - Share command merging with the optimizer ([#34a21f3](https://github.com/tochiResources/osb-toolkit/commit/34a21f3) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.6.1 (December 2026)
 
