@@ -37,20 +37,26 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ImageOptions" /> class.
         /// </summary>
+        /// <param name="bevel">Apply an inner bevel to the alpha edges..</param>
         /// <param name="blur">Gaussian blur sigma..</param>
         /// <param name="brightness">Brightness in &#x60;-1.0..&#x3D;1.0&#x60;..</param>
         /// <param name="contrast">Contrast in &#x60;-1.0..&#x3D;1.0&#x60;..</param>
         /// <param name="crop">Crop to a rectangle..</param>
         /// <param name="dilate">Morphological dilation radius..</param>
+        /// <param name="dropShadow">Draw a drop shadow behind the image..</param>
         /// <param name="edge">Apply a Sobel edge filter..</param>
         /// <param name="erode">Morphological erosion radius..</param>
         /// <param name="flipHorizontal">Mirror horizontally..</param>
         /// <param name="flipVertical">Mirror vertically..</param>
         /// <param name="gamma">Gamma adjustment (&#x60;&gt;1&#x60; darkens, &#x60;&lt;1&#x60; lightens)..</param>
+        /// <param name="glow">Draw a glow behind the image..</param>
+        /// <param name="gradientMap">Remap luminance between two colours..</param>
         /// <param name="grayscale">Convert to grayscale..</param>
         /// <param name="invert">Invert the colours..</param>
         /// <param name="median">Median-filter radius in pixels..</param>
         /// <param name="noise">Deterministic monochrome noise amount in &#x60;0.0..&#x3D;1.0&#x60;..</param>
+        /// <param name="outline">Draw an outline behind the image..</param>
+        /// <param name="pattern">Overlay a repeating pattern..</param>
         /// <param name="pixelate">Pixelate block size..</param>
         /// <param name="posterize">Posterize levels per channel..</param>
         /// <param name="resizeHeight">Resize to this height (the width is derived when omitted)..</param>
@@ -58,22 +64,28 @@ namespace tochiRes.osbTK.Model
         /// <param name="rotate">Rotate by degrees (rounded to a multiple of 90)..</param>
         /// <param name="sharpen">Unsharp-mask sigma..</param>
         /// <param name="threshold">Luma threshold in &#x60;0.0..&#x3D;1.0&#x60; (black/white output)..</param>
-        public ImageOptions(double? blur = default, double? brightness = default, double? contrast = default, ImageCrop crop = default, int? dilate = default, bool? edge = default, int? erode = default, bool? flipHorizontal = default, bool? flipVertical = default, double? gamma = default, bool? grayscale = default, bool? invert = default, int? median = default, double? noise = default, int? pixelate = default, int? posterize = default, int? resizeHeight = default, int? resizeWidth = default, double? rotate = default, double? sharpen = default, double? threshold = default)
+        public ImageOptions(ImageBevel bevel = default, double? blur = default, double? brightness = default, double? contrast = default, ImageCrop crop = default, int? dilate = default, ImageDropShadow dropShadow = default, bool? edge = default, int? erode = default, bool? flipHorizontal = default, bool? flipVertical = default, double? gamma = default, ImageGlow glow = default, ImageGradientMap gradientMap = default, bool? grayscale = default, bool? invert = default, int? median = default, double? noise = default, ImageOutline outline = default, ImagePattern pattern = default, int? pixelate = default, int? posterize = default, int? resizeHeight = default, int? resizeWidth = default, double? rotate = default, double? sharpen = default, double? threshold = default)
         {
+            this.Bevel = bevel;
             this.Blur = blur;
             this.Brightness = brightness;
             this.Contrast = contrast;
             this.Crop = crop;
             this.Dilate = dilate;
+            this.DropShadow = dropShadow;
             this.Edge = edge;
             this.Erode = erode;
             this.FlipHorizontal = flipHorizontal;
             this.FlipVertical = flipVertical;
             this.Gamma = gamma;
+            this.Glow = glow;
+            this.GradientMap = gradientMap;
             this.Grayscale = grayscale;
             this.Invert = invert;
             this.Median = median;
             this.Noise = noise;
+            this.Outline = outline;
+            this.Pattern = pattern;
             this.Pixelate = pixelate;
             this.Posterize = posterize;
             this.ResizeHeight = resizeHeight;
@@ -82,6 +94,13 @@ namespace tochiRes.osbTK.Model
             this.Sharpen = sharpen;
             this.Threshold = threshold;
         }
+
+        /// <summary>
+        /// Apply an inner bevel to the alpha edges.
+        /// </summary>
+        /// <value>Apply an inner bevel to the alpha edges.</value>
+        [DataMember(Name = "bevel", EmitDefaultValue = true)]
+        public ImageBevel Bevel { get; set; }
 
         /// <summary>
         /// Gaussian blur sigma.
@@ -119,6 +138,13 @@ namespace tochiRes.osbTK.Model
         public int? Dilate { get; set; }
 
         /// <summary>
+        /// Draw a drop shadow behind the image.
+        /// </summary>
+        /// <value>Draw a drop shadow behind the image.</value>
+        [DataMember(Name = "dropShadow", EmitDefaultValue = true)]
+        public ImageDropShadow DropShadow { get; set; }
+
+        /// <summary>
         /// Apply a Sobel edge filter.
         /// </summary>
         /// <value>Apply a Sobel edge filter.</value>
@@ -154,6 +180,20 @@ namespace tochiRes.osbTK.Model
         public double? Gamma { get; set; }
 
         /// <summary>
+        /// Draw a glow behind the image.
+        /// </summary>
+        /// <value>Draw a glow behind the image.</value>
+        [DataMember(Name = "glow", EmitDefaultValue = true)]
+        public ImageGlow Glow { get; set; }
+
+        /// <summary>
+        /// Remap luminance between two colours.
+        /// </summary>
+        /// <value>Remap luminance between two colours.</value>
+        [DataMember(Name = "gradientMap", EmitDefaultValue = true)]
+        public ImageGradientMap GradientMap { get; set; }
+
+        /// <summary>
         /// Convert to grayscale.
         /// </summary>
         /// <value>Convert to grayscale.</value>
@@ -180,6 +220,20 @@ namespace tochiRes.osbTK.Model
         /// <value>Deterministic monochrome noise amount in &#x60;0.0..&#x3D;1.0&#x60;.</value>
         [DataMember(Name = "noise", EmitDefaultValue = true)]
         public double? Noise { get; set; }
+
+        /// <summary>
+        /// Draw an outline behind the image.
+        /// </summary>
+        /// <value>Draw an outline behind the image.</value>
+        [DataMember(Name = "outline", EmitDefaultValue = true)]
+        public ImageOutline Outline { get; set; }
+
+        /// <summary>
+        /// Overlay a repeating pattern.
+        /// </summary>
+        /// <value>Overlay a repeating pattern.</value>
+        [DataMember(Name = "pattern", EmitDefaultValue = true)]
+        public ImagePattern Pattern { get; set; }
 
         /// <summary>
         /// Pixelate block size.
@@ -238,20 +292,26 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ImageOptions {\n");
+            sb.Append("  Bevel: ").Append(Bevel).Append("\n");
             sb.Append("  Blur: ").Append(Blur).Append("\n");
             sb.Append("  Brightness: ").Append(Brightness).Append("\n");
             sb.Append("  Contrast: ").Append(Contrast).Append("\n");
             sb.Append("  Crop: ").Append(Crop).Append("\n");
             sb.Append("  Dilate: ").Append(Dilate).Append("\n");
+            sb.Append("  DropShadow: ").Append(DropShadow).Append("\n");
             sb.Append("  Edge: ").Append(Edge).Append("\n");
             sb.Append("  Erode: ").Append(Erode).Append("\n");
             sb.Append("  FlipHorizontal: ").Append(FlipHorizontal).Append("\n");
             sb.Append("  FlipVertical: ").Append(FlipVertical).Append("\n");
             sb.Append("  Gamma: ").Append(Gamma).Append("\n");
+            sb.Append("  Glow: ").Append(Glow).Append("\n");
+            sb.Append("  GradientMap: ").Append(GradientMap).Append("\n");
             sb.Append("  Grayscale: ").Append(Grayscale).Append("\n");
             sb.Append("  Invert: ").Append(Invert).Append("\n");
             sb.Append("  Median: ").Append(Median).Append("\n");
             sb.Append("  Noise: ").Append(Noise).Append("\n");
+            sb.Append("  Outline: ").Append(Outline).Append("\n");
+            sb.Append("  Pattern: ").Append(Pattern).Append("\n");
             sb.Append("  Pixelate: ").Append(Pixelate).Append("\n");
             sb.Append("  Posterize: ").Append(Posterize).Append("\n");
             sb.Append("  ResizeHeight: ").Append(ResizeHeight).Append("\n");

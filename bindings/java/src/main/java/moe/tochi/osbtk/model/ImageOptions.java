@@ -21,7 +21,13 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.ImageBevel;
 import moe.tochi.osbtk.model.ImageCrop;
+import moe.tochi.osbtk.model.ImageDropShadow;
+import moe.tochi.osbtk.model.ImageGlow;
+import moe.tochi.osbtk.model.ImageGradientMap;
+import moe.tochi.osbtk.model.ImageOutline;
+import moe.tochi.osbtk.model.ImagePattern;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -53,6 +59,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ImageOptions {
+  public static final String SERIALIZED_NAME_BEVEL = "bevel";
+  @SerializedName(SERIALIZED_NAME_BEVEL)
+  @javax.annotation.Nullable
+  private ImageBevel bevel;
+
   public static final String SERIALIZED_NAME_BLUR = "blur";
   @SerializedName(SERIALIZED_NAME_BLUR)
   @javax.annotation.Nullable
@@ -77,6 +88,11 @@ public class ImageOptions {
   @SerializedName(SERIALIZED_NAME_DILATE)
   @javax.annotation.Nullable
   private Integer dilate;
+
+  public static final String SERIALIZED_NAME_DROP_SHADOW = "dropShadow";
+  @SerializedName(SERIALIZED_NAME_DROP_SHADOW)
+  @javax.annotation.Nullable
+  private ImageDropShadow dropShadow;
 
   public static final String SERIALIZED_NAME_EDGE = "edge";
   @SerializedName(SERIALIZED_NAME_EDGE)
@@ -103,6 +119,16 @@ public class ImageOptions {
   @javax.annotation.Nullable
   private Double gamma;
 
+  public static final String SERIALIZED_NAME_GLOW = "glow";
+  @SerializedName(SERIALIZED_NAME_GLOW)
+  @javax.annotation.Nullable
+  private ImageGlow glow;
+
+  public static final String SERIALIZED_NAME_GRADIENT_MAP = "gradientMap";
+  @SerializedName(SERIALIZED_NAME_GRADIENT_MAP)
+  @javax.annotation.Nullable
+  private ImageGradientMap gradientMap;
+
   public static final String SERIALIZED_NAME_GRAYSCALE = "grayscale";
   @SerializedName(SERIALIZED_NAME_GRAYSCALE)
   @javax.annotation.Nullable
@@ -122,6 +148,16 @@ public class ImageOptions {
   @SerializedName(SERIALIZED_NAME_NOISE)
   @javax.annotation.Nullable
   private Double noise;
+
+  public static final String SERIALIZED_NAME_OUTLINE = "outline";
+  @SerializedName(SERIALIZED_NAME_OUTLINE)
+  @javax.annotation.Nullable
+  private ImageOutline outline;
+
+  public static final String SERIALIZED_NAME_PATTERN = "pattern";
+  @SerializedName(SERIALIZED_NAME_PATTERN)
+  @javax.annotation.Nullable
+  private ImagePattern pattern;
 
   public static final String SERIALIZED_NAME_PIXELATE = "pixelate";
   @SerializedName(SERIALIZED_NAME_PIXELATE)
@@ -160,6 +196,25 @@ public class ImageOptions {
 
   public ImageOptions() {
   }
+
+  public ImageOptions bevel(@javax.annotation.Nullable ImageBevel bevel) {
+    this.bevel = bevel;
+    return this;
+  }
+
+  /**
+   * Apply an inner bevel to the alpha edges.
+   * @return bevel
+   */
+  @javax.annotation.Nullable
+  public ImageBevel getBevel() {
+    return bevel;
+  }
+
+  public void setBevel(@javax.annotation.Nullable ImageBevel bevel) {
+    this.bevel = bevel;
+  }
+
 
   public ImageOptions blur(@javax.annotation.Nullable Double blur) {
     this.blur = blur;
@@ -254,6 +309,25 @@ public class ImageOptions {
 
   public void setDilate(@javax.annotation.Nullable Integer dilate) {
     this.dilate = dilate;
+  }
+
+
+  public ImageOptions dropShadow(@javax.annotation.Nullable ImageDropShadow dropShadow) {
+    this.dropShadow = dropShadow;
+    return this;
+  }
+
+  /**
+   * Draw a drop shadow behind the image.
+   * @return dropShadow
+   */
+  @javax.annotation.Nullable
+  public ImageDropShadow getDropShadow() {
+    return dropShadow;
+  }
+
+  public void setDropShadow(@javax.annotation.Nullable ImageDropShadow dropShadow) {
+    this.dropShadow = dropShadow;
   }
 
 
@@ -353,6 +427,44 @@ public class ImageOptions {
   }
 
 
+  public ImageOptions glow(@javax.annotation.Nullable ImageGlow glow) {
+    this.glow = glow;
+    return this;
+  }
+
+  /**
+   * Draw a glow behind the image.
+   * @return glow
+   */
+  @javax.annotation.Nullable
+  public ImageGlow getGlow() {
+    return glow;
+  }
+
+  public void setGlow(@javax.annotation.Nullable ImageGlow glow) {
+    this.glow = glow;
+  }
+
+
+  public ImageOptions gradientMap(@javax.annotation.Nullable ImageGradientMap gradientMap) {
+    this.gradientMap = gradientMap;
+    return this;
+  }
+
+  /**
+   * Remap luminance between two colours.
+   * @return gradientMap
+   */
+  @javax.annotation.Nullable
+  public ImageGradientMap getGradientMap() {
+    return gradientMap;
+  }
+
+  public void setGradientMap(@javax.annotation.Nullable ImageGradientMap gradientMap) {
+    this.gradientMap = gradientMap;
+  }
+
+
   public ImageOptions grayscale(@javax.annotation.Nullable Boolean grayscale) {
     this.grayscale = grayscale;
     return this;
@@ -427,6 +539,44 @@ public class ImageOptions {
 
   public void setNoise(@javax.annotation.Nullable Double noise) {
     this.noise = noise;
+  }
+
+
+  public ImageOptions outline(@javax.annotation.Nullable ImageOutline outline) {
+    this.outline = outline;
+    return this;
+  }
+
+  /**
+   * Draw an outline behind the image.
+   * @return outline
+   */
+  @javax.annotation.Nullable
+  public ImageOutline getOutline() {
+    return outline;
+  }
+
+  public void setOutline(@javax.annotation.Nullable ImageOutline outline) {
+    this.outline = outline;
+  }
+
+
+  public ImageOptions pattern(@javax.annotation.Nullable ImagePattern pattern) {
+    this.pattern = pattern;
+    return this;
+  }
+
+  /**
+   * Overlay a repeating pattern.
+   * @return pattern
+   */
+  @javax.annotation.Nullable
+  public ImagePattern getPattern() {
+    return pattern;
+  }
+
+  public void setPattern(@javax.annotation.Nullable ImagePattern pattern) {
+    this.pattern = pattern;
   }
 
 
@@ -577,20 +727,26 @@ public class ImageOptions {
       return false;
     }
     ImageOptions imageOptions = (ImageOptions) o;
-    return Objects.equals(this.blur, imageOptions.blur) &&
+    return Objects.equals(this.bevel, imageOptions.bevel) &&
+        Objects.equals(this.blur, imageOptions.blur) &&
         Objects.equals(this.brightness, imageOptions.brightness) &&
         Objects.equals(this.contrast, imageOptions.contrast) &&
         Objects.equals(this.crop, imageOptions.crop) &&
         Objects.equals(this.dilate, imageOptions.dilate) &&
+        Objects.equals(this.dropShadow, imageOptions.dropShadow) &&
         Objects.equals(this.edge, imageOptions.edge) &&
         Objects.equals(this.erode, imageOptions.erode) &&
         Objects.equals(this.flipHorizontal, imageOptions.flipHorizontal) &&
         Objects.equals(this.flipVertical, imageOptions.flipVertical) &&
         Objects.equals(this.gamma, imageOptions.gamma) &&
+        Objects.equals(this.glow, imageOptions.glow) &&
+        Objects.equals(this.gradientMap, imageOptions.gradientMap) &&
         Objects.equals(this.grayscale, imageOptions.grayscale) &&
         Objects.equals(this.invert, imageOptions.invert) &&
         Objects.equals(this.median, imageOptions.median) &&
         Objects.equals(this.noise, imageOptions.noise) &&
+        Objects.equals(this.outline, imageOptions.outline) &&
+        Objects.equals(this.pattern, imageOptions.pattern) &&
         Objects.equals(this.pixelate, imageOptions.pixelate) &&
         Objects.equals(this.posterize, imageOptions.posterize) &&
         Objects.equals(this.resizeHeight, imageOptions.resizeHeight) &&
@@ -606,7 +762,7 @@ public class ImageOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(blur, brightness, contrast, crop, dilate, edge, erode, flipHorizontal, flipVertical, gamma, grayscale, invert, median, noise, pixelate, posterize, resizeHeight, resizeWidth, rotate, sharpen, threshold);
+    return Objects.hash(bevel, blur, brightness, contrast, crop, dilate, dropShadow, edge, erode, flipHorizontal, flipVertical, gamma, glow, gradientMap, grayscale, invert, median, noise, outline, pattern, pixelate, posterize, resizeHeight, resizeWidth, rotate, sharpen, threshold);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -620,20 +776,26 @@ public class ImageOptions {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ImageOptions {\n");
+    sb.append("    bevel: ").append(toIndentedString(bevel)).append("\n");
     sb.append("    blur: ").append(toIndentedString(blur)).append("\n");
     sb.append("    brightness: ").append(toIndentedString(brightness)).append("\n");
     sb.append("    contrast: ").append(toIndentedString(contrast)).append("\n");
     sb.append("    crop: ").append(toIndentedString(crop)).append("\n");
     sb.append("    dilate: ").append(toIndentedString(dilate)).append("\n");
+    sb.append("    dropShadow: ").append(toIndentedString(dropShadow)).append("\n");
     sb.append("    edge: ").append(toIndentedString(edge)).append("\n");
     sb.append("    erode: ").append(toIndentedString(erode)).append("\n");
     sb.append("    flipHorizontal: ").append(toIndentedString(flipHorizontal)).append("\n");
     sb.append("    flipVertical: ").append(toIndentedString(flipVertical)).append("\n");
     sb.append("    gamma: ").append(toIndentedString(gamma)).append("\n");
+    sb.append("    glow: ").append(toIndentedString(glow)).append("\n");
+    sb.append("    gradientMap: ").append(toIndentedString(gradientMap)).append("\n");
     sb.append("    grayscale: ").append(toIndentedString(grayscale)).append("\n");
     sb.append("    invert: ").append(toIndentedString(invert)).append("\n");
     sb.append("    median: ").append(toIndentedString(median)).append("\n");
     sb.append("    noise: ").append(toIndentedString(noise)).append("\n");
+    sb.append("    outline: ").append(toIndentedString(outline)).append("\n");
+    sb.append("    pattern: ").append(toIndentedString(pattern)).append("\n");
     sb.append("    pixelate: ").append(toIndentedString(pixelate)).append("\n");
     sb.append("    posterize: ").append(toIndentedString(posterize)).append("\n");
     sb.append("    resizeHeight: ").append(toIndentedString(resizeHeight)).append("\n");
@@ -659,7 +821,7 @@ public class ImageOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("blur", "brightness", "contrast", "crop", "dilate", "edge", "erode", "flipHorizontal", "flipVertical", "gamma", "grayscale", "invert", "median", "noise", "pixelate", "posterize", "resizeHeight", "resizeWidth", "rotate", "sharpen", "threshold"));
+    openapiFields = new HashSet<String>(Arrays.asList("bevel", "blur", "brightness", "contrast", "crop", "dilate", "dropShadow", "edge", "erode", "flipHorizontal", "flipVertical", "gamma", "glow", "gradientMap", "grayscale", "invert", "median", "noise", "outline", "pattern", "pixelate", "posterize", "resizeHeight", "resizeWidth", "rotate", "sharpen", "threshold"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -686,9 +848,33 @@ public class ImageOptions {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `bevel`
+      if (jsonObj.get("bevel") != null && !jsonObj.get("bevel").isJsonNull()) {
+        ImageBevel.validateJsonElement(jsonObj.get("bevel"));
+      }
       // validate the optional field `crop`
       if (jsonObj.get("crop") != null && !jsonObj.get("crop").isJsonNull()) {
         ImageCrop.validateJsonElement(jsonObj.get("crop"));
+      }
+      // validate the optional field `dropShadow`
+      if (jsonObj.get("dropShadow") != null && !jsonObj.get("dropShadow").isJsonNull()) {
+        ImageDropShadow.validateJsonElement(jsonObj.get("dropShadow"));
+      }
+      // validate the optional field `glow`
+      if (jsonObj.get("glow") != null && !jsonObj.get("glow").isJsonNull()) {
+        ImageGlow.validateJsonElement(jsonObj.get("glow"));
+      }
+      // validate the optional field `gradientMap`
+      if (jsonObj.get("gradientMap") != null && !jsonObj.get("gradientMap").isJsonNull()) {
+        ImageGradientMap.validateJsonElement(jsonObj.get("gradientMap"));
+      }
+      // validate the optional field `outline`
+      if (jsonObj.get("outline") != null && !jsonObj.get("outline").isJsonNull()) {
+        ImageOutline.validateJsonElement(jsonObj.get("outline"));
+      }
+      // validate the optional field `pattern`
+      if (jsonObj.get("pattern") != null && !jsonObj.get("pattern").isJsonNull()) {
+        ImagePattern.validateJsonElement(jsonObj.get("pattern"));
       }
   }
 

@@ -33,7 +33,10 @@ pub use diagnostics::{Diagnostic, DiagnosticCode, DiagnosticReport, DiagnosticSe
 pub use doc::{openapi, openapi_json, OsbTKApi};
 pub use enums::{Easing, HitObjectKind, OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
 pub use helper::{HelperRequest, HelperResult};
-pub use image::{ImageCrop, ImageInfo, ImageOptions, ImageProcessRequest, PathRequest};
+pub use image::{
+    ImageBevel, ImageColor, ImageCrop, ImageDropShadow, ImageGlow, ImageGradientMap, ImageInfo,
+    ImageOptions, ImageOutline, ImagePattern, ImagePatternKind, ImageProcessRequest, PathRequest,
+};
 pub use image_gen::{RenderShapesRequest, RgbaColor, Shape, ShapeKind};
 pub use mapset::{Beatmap, ControlPoint, HitObject};
 pub use math::{Box2, Color4, Matrix4, Quaternion, Vector2, Vector3, Vector4};

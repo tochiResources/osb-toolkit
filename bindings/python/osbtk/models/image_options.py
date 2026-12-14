@@ -20,7 +20,13 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.image_bevel import ImageBevel
 from osbtk.models.image_crop import ImageCrop
+from osbtk.models.image_drop_shadow import ImageDropShadow
+from osbtk.models.image_glow import ImageGlow
+from osbtk.models.image_gradient_map import ImageGradientMap
+from osbtk.models.image_outline import ImageOutline
+from osbtk.models.image_pattern import ImagePattern
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,20 +35,26 @@ class ImageOptions(BaseModel):
     """
     Fine-grained image processing options (all optional; applied in order).
     """ # noqa: E501
+    bevel: Optional[ImageBevel] = Field(default=None, description="Apply an inner bevel to the alpha edges.")
     blur: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Gaussian blur sigma.")
     brightness: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Brightness in `-1.0..=1.0`.")
     contrast: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Contrast in `-1.0..=1.0`.")
     crop: Optional[ImageCrop] = Field(default=None, description="Crop to a rectangle.")
     dilate: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Morphological dilation radius.")
+    drop_shadow: Optional[ImageDropShadow] = Field(default=None, description="Draw a drop shadow behind the image.", alias="dropShadow")
     edge: Optional[StrictBool] = Field(default=None, description="Apply a Sobel edge filter.")
     erode: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Morphological erosion radius.")
     flip_horizontal: Optional[StrictBool] = Field(default=None, description="Mirror horizontally.", alias="flipHorizontal")
     flip_vertical: Optional[StrictBool] = Field(default=None, description="Mirror vertically.", alias="flipVertical")
     gamma: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Gamma adjustment (`>1` darkens, `<1` lightens).")
+    glow: Optional[ImageGlow] = Field(default=None, description="Draw a glow behind the image.")
+    gradient_map: Optional[ImageGradientMap] = Field(default=None, description="Remap luminance between two colours.", alias="gradientMap")
     grayscale: Optional[StrictBool] = Field(default=None, description="Convert to grayscale.")
     invert: Optional[StrictBool] = Field(default=None, description="Invert the colours.")
     median: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Median-filter radius in pixels.")
     noise: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deterministic monochrome noise amount in `0.0..=1.0`.")
+    outline: Optional[ImageOutline] = Field(default=None, description="Draw an outline behind the image.")
+    pattern: Optional[ImagePattern] = Field(default=None, description="Overlay a repeating pattern.")
     pixelate: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Pixelate block size.")
     posterize: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Posterize levels per channel.")
     resize_height: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Resize to this height (the width is derived when omitted).", alias="resizeHeight")
@@ -50,7 +62,7 @@ class ImageOptions(BaseModel):
     rotate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Rotate by degrees (rounded to a multiple of 90).")
     sharpen: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Unsharp-mask sigma.")
     threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Luma threshold in `0.0..=1.0` (black/white output).")
-    __properties: ClassVar[List[str]] = ["blur", "brightness", "contrast", "crop", "dilate", "edge", "erode", "flipHorizontal", "flipVertical", "gamma", "grayscale", "invert", "median", "noise", "pixelate", "posterize", "resizeHeight", "resizeWidth", "rotate", "sharpen", "threshold"]
+    __properties: ClassVar[List[str]] = ["bevel", "blur", "brightness", "contrast", "crop", "dilate", "dropShadow", "edge", "erode", "flipHorizontal", "flipVertical", "gamma", "glow", "gradientMap", "grayscale", "invert", "median", "noise", "outline", "pattern", "pixelate", "posterize", "resizeHeight", "resizeWidth", "rotate", "sharpen", "threshold"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,9 +103,32 @@ class ImageOptions(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of bevel
+        if self.bevel:
+            _dict['bevel'] = self.bevel.to_dict()
         # override the default output from pydantic by calling `to_dict()` of crop
         if self.crop:
             _dict['crop'] = self.crop.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of drop_shadow
+        if self.drop_shadow:
+            _dict['dropShadow'] = self.drop_shadow.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of glow
+        if self.glow:
+            _dict['glow'] = self.glow.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of gradient_map
+        if self.gradient_map:
+            _dict['gradientMap'] = self.gradient_map.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of outline
+        if self.outline:
+            _dict['outline'] = self.outline.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of pattern
+        if self.pattern:
+            _dict['pattern'] = self.pattern.to_dict()
+        # set to None if bevel (nullable) is None
+        # and model_fields_set contains the field
+        if self.bevel is None and "bevel" in self.model_fields_set:
+            _dict['bevel'] = None
+
         # set to None if blur (nullable) is None
         # and model_fields_set contains the field
         if self.blur is None and "blur" in self.model_fields_set:
@@ -118,6 +153,11 @@ class ImageOptions(BaseModel):
         # and model_fields_set contains the field
         if self.dilate is None and "dilate" in self.model_fields_set:
             _dict['dilate'] = None
+
+        # set to None if drop_shadow (nullable) is None
+        # and model_fields_set contains the field
+        if self.drop_shadow is None and "drop_shadow" in self.model_fields_set:
+            _dict['dropShadow'] = None
 
         # set to None if edge (nullable) is None
         # and model_fields_set contains the field
@@ -144,6 +184,16 @@ class ImageOptions(BaseModel):
         if self.gamma is None and "gamma" in self.model_fields_set:
             _dict['gamma'] = None
 
+        # set to None if glow (nullable) is None
+        # and model_fields_set contains the field
+        if self.glow is None and "glow" in self.model_fields_set:
+            _dict['glow'] = None
+
+        # set to None if gradient_map (nullable) is None
+        # and model_fields_set contains the field
+        if self.gradient_map is None and "gradient_map" in self.model_fields_set:
+            _dict['gradientMap'] = None
+
         # set to None if grayscale (nullable) is None
         # and model_fields_set contains the field
         if self.grayscale is None and "grayscale" in self.model_fields_set:
@@ -163,6 +213,16 @@ class ImageOptions(BaseModel):
         # and model_fields_set contains the field
         if self.noise is None and "noise" in self.model_fields_set:
             _dict['noise'] = None
+
+        # set to None if outline (nullable) is None
+        # and model_fields_set contains the field
+        if self.outline is None and "outline" in self.model_fields_set:
+            _dict['outline'] = None
+
+        # set to None if pattern (nullable) is None
+        # and model_fields_set contains the field
+        if self.pattern is None and "pattern" in self.model_fields_set:
+            _dict['pattern'] = None
 
         # set to None if pixelate (nullable) is None
         # and model_fields_set contains the field
@@ -211,20 +271,26 @@ class ImageOptions(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "bevel": ImageBevel.from_dict(obj["bevel"]) if obj.get("bevel") is not None else None,
             "blur": obj.get("blur"),
             "brightness": obj.get("brightness"),
             "contrast": obj.get("contrast"),
             "crop": ImageCrop.from_dict(obj["crop"]) if obj.get("crop") is not None else None,
             "dilate": obj.get("dilate"),
+            "dropShadow": ImageDropShadow.from_dict(obj["dropShadow"]) if obj.get("dropShadow") is not None else None,
             "edge": obj.get("edge"),
             "erode": obj.get("erode"),
             "flipHorizontal": obj.get("flipHorizontal"),
             "flipVertical": obj.get("flipVertical"),
             "gamma": obj.get("gamma"),
+            "glow": ImageGlow.from_dict(obj["glow"]) if obj.get("glow") is not None else None,
+            "gradientMap": ImageGradientMap.from_dict(obj["gradientMap"]) if obj.get("gradientMap") is not None else None,
             "grayscale": obj.get("grayscale"),
             "invert": obj.get("invert"),
             "median": obj.get("median"),
             "noise": obj.get("noise"),
+            "outline": ImageOutline.from_dict(obj["outline"]) if obj.get("outline") is not None else None,
+            "pattern": ImagePattern.from_dict(obj["pattern"]) if obj.get("pattern") is not None else None,
             "pixelate": obj.get("pixelate"),
             "posterize": obj.get("posterize"),
             "resizeHeight": obj.get("resizeHeight"),

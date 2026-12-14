@@ -18,6 +18,48 @@ pub struct ImageInfo {
     pub height: u32,
     /// The format (e.g. `PNG`), inferred from the path.
     pub format: String,
+    /// The decoded colour type (e.g. `Rgba8`).
+    pub color: String,
+    /// Whether the image carries an alpha channel.
+    pub alpha: bool,
+    /// The number of frames (1 for still images, the frame count for animations).
+    pub frames: u32,
+}
+
+/// An 8-bit RGBA colour.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ImageColor {
+    /// The red channel.
+    pub r: u8,
+    /// The green channel.
+    pub g: u8,
+    /// The blue channel.
+    pub b: u8,
+    /// The alpha channel.
+    pub a: u8,
+}
+
+impl ImageColor {
+    /// Opaque black.
+    pub const BLACK: ImageColor = ImageColor {
+        r: 0,
+        g: 0,
+        b: 0,
+        a: 255,
+    };
+    /// Opaque white.
+    pub const WHITE: ImageColor = ImageColor {
+        r: 255,
+        g: 255,
+        b: 255,
+        a: 255,
+    };
+
+    /// The colour's channels as `[r, g, b, a]`.
+    pub fn as_array(self) -> [u8; 4] {
+        [self.r, self.g, self.b, self.a]
+    }
 }
 
 /// A crop rectangle.
@@ -32,6 +74,91 @@ pub struct ImageCrop {
     pub width: u32,
     /// The height.
     pub height: u32,
+}
+
+/// A gradient map: luminance is mapped from [`black`](Self::black) to
+/// [`white`](Self::white), preserving the source alpha.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ImageGradientMap {
+    /// The colour mapped to black.
+    pub black: ImageColor,
+    /// The colour mapped to white.
+    pub white: ImageColor,
+}
+
+/// A drop shadow drawn behind the image.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ImageDropShadow {
+    /// The horizontal offset in pixels.
+    pub offset_x: i32,
+    /// The vertical offset in pixels.
+    pub offset_y: i32,
+    /// The Gaussian blur radius.
+    pub blur: u32,
+    /// The shadow colour.
+    pub color: ImageColor,
+}
+
+/// A glow drawn behind the image.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ImageGlow {
+    /// The Gaussian blur radius.
+    pub radius: u32,
+    /// The glow colour.
+    pub color: ImageColor,
+}
+
+/// An outline drawn behind the image.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ImageOutline {
+    /// The outline width in pixels.
+    pub width: u32,
+    /// The outline colour.
+    pub color: ImageColor,
+}
+
+/// An inner bevel applied to the image's alpha edges.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ImageBevel {
+    /// The bevel strength in `0..=255`.
+    pub strength: u8,
+    /// The highlight colour (lit from the top-left).
+    pub highlight: ImageColor,
+    /// The shadow colour (away from the light).
+    pub shadow: ImageColor,
+}
+
+/// The repeating pattern kinds that can be overlaid.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub enum ImagePatternKind {
+    /// Alternating squares.
+    Checker,
+    /// Thin lines on both axes.
+    Grid,
+    /// A dot grid.
+    Dots,
+    /// Diagonal stripes.
+    Stripes,
+}
+
+/// A pattern overlaid on the image.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ImagePattern {
+    /// The pattern kind.
+    pub kind: ImagePatternKind,
+    /// The cell size in pixels.
+    pub size: u32,
+    /// The pattern colour.
+    pub color: ImageColor,
+    /// The pattern opacity in `0.0..=1.0`.
+    pub opacity: f64,
 }
 
 /// Fine-grained image processing options (all optional; applied in order).
@@ -101,6 +228,24 @@ pub struct ImageOptions {
     /// Deterministic monochrome noise amount in `0.0..=1.0`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub noise: Option<f64>,
+    /// Remap luminance between two colours.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gradient_map: Option<ImageGradientMap>,
+    /// Overlay a repeating pattern.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pattern: Option<ImagePattern>,
+    /// Apply an inner bevel to the alpha edges.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bevel: Option<ImageBevel>,
+    /// Draw an outline behind the image.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub outline: Option<ImageOutline>,
+    /// Draw a glow behind the image.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glow: Option<ImageGlow>,
+    /// Draw a drop shadow behind the image.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub drop_shadow: Option<ImageDropShadow>,
 }
 
 /// An image processing request: read `path`, apply `options`, write `output`.

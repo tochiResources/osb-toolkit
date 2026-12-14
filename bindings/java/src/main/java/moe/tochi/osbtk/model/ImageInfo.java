@@ -51,10 +51,25 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ImageInfo {
+  public static final String SERIALIZED_NAME_ALPHA = "alpha";
+  @SerializedName(SERIALIZED_NAME_ALPHA)
+  @javax.annotation.Nonnull
+  private Boolean alpha;
+
+  public static final String SERIALIZED_NAME_COLOR = "color";
+  @SerializedName(SERIALIZED_NAME_COLOR)
+  @javax.annotation.Nonnull
+  private String color;
+
   public static final String SERIALIZED_NAME_FORMAT = "format";
   @SerializedName(SERIALIZED_NAME_FORMAT)
   @javax.annotation.Nonnull
   private String format;
+
+  public static final String SERIALIZED_NAME_FRAMES = "frames";
+  @SerializedName(SERIALIZED_NAME_FRAMES)
+  @javax.annotation.Nonnull
+  private Integer frames;
 
   public static final String SERIALIZED_NAME_HEIGHT = "height";
   @SerializedName(SERIALIZED_NAME_HEIGHT)
@@ -68,6 +83,44 @@ public class ImageInfo {
 
   public ImageInfo() {
   }
+
+  public ImageInfo alpha(@javax.annotation.Nonnull Boolean alpha) {
+    this.alpha = alpha;
+    return this;
+  }
+
+  /**
+   * Whether the image carries an alpha channel.
+   * @return alpha
+   */
+  @javax.annotation.Nonnull
+  public Boolean getAlpha() {
+    return alpha;
+  }
+
+  public void setAlpha(@javax.annotation.Nonnull Boolean alpha) {
+    this.alpha = alpha;
+  }
+
+
+  public ImageInfo color(@javax.annotation.Nonnull String color) {
+    this.color = color;
+    return this;
+  }
+
+  /**
+   * The decoded colour type (e.g. &#x60;Rgba8&#x60;).
+   * @return color
+   */
+  @javax.annotation.Nonnull
+  public String getColor() {
+    return color;
+  }
+
+  public void setColor(@javax.annotation.Nonnull String color) {
+    this.color = color;
+  }
+
 
   public ImageInfo format(@javax.annotation.Nonnull String format) {
     this.format = format;
@@ -85,6 +138,26 @@ public class ImageInfo {
 
   public void setFormat(@javax.annotation.Nonnull String format) {
     this.format = format;
+  }
+
+
+  public ImageInfo frames(@javax.annotation.Nonnull Integer frames) {
+    this.frames = frames;
+    return this;
+  }
+
+  /**
+   * The number of frames (1 for still images, the frame count for animations).
+   * minimum: 0
+   * @return frames
+   */
+  @javax.annotation.Nonnull
+  public Integer getFrames() {
+    return frames;
+  }
+
+  public void setFrames(@javax.annotation.Nonnull Integer frames) {
+    this.frames = frames;
   }
 
 
@@ -138,21 +211,27 @@ public class ImageInfo {
       return false;
     }
     ImageInfo imageInfo = (ImageInfo) o;
-    return Objects.equals(this.format, imageInfo.format) &&
+    return Objects.equals(this.alpha, imageInfo.alpha) &&
+        Objects.equals(this.color, imageInfo.color) &&
+        Objects.equals(this.format, imageInfo.format) &&
+        Objects.equals(this.frames, imageInfo.frames) &&
         Objects.equals(this.height, imageInfo.height) &&
         Objects.equals(this.width, imageInfo.width);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(format, height, width);
+    return Objects.hash(alpha, color, format, frames, height, width);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ImageInfo {\n");
+    sb.append("    alpha: ").append(toIndentedString(alpha)).append("\n");
+    sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
+    sb.append("    frames: ").append(toIndentedString(frames)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("}");
@@ -173,10 +252,10 @@ public class ImageInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("format", "height", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("alpha", "color", "format", "frames", "height", "width"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("format", "height", "width"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("alpha", "color", "format", "frames", "height", "width"));
   }
 
   /**
@@ -207,6 +286,9 @@ public class ImageInfo {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (!jsonObj.get("color").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `color` to be a primitive type in the JSON string but got `%s`", jsonObj.get("color").toString()));
+      }
       if (!jsonObj.get("format").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `format` to be a primitive type in the JSON string but got `%s`", jsonObj.get("format").toString()));
       }

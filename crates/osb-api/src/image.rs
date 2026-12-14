@@ -6,7 +6,10 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-pub use osb_image::{ImageCrop, ImageInfo, ImageOptions, ImageProcessRequest};
+pub use osb_image::{
+    ImageBevel, ImageColor, ImageCrop, ImageDropShadow, ImageGlow, ImageGradientMap, ImageInfo,
+    ImageOptions, ImageOutline, ImagePattern, ImagePatternKind, ImageProcessRequest,
+};
 
 /// A request carrying a single file path.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]

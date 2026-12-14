@@ -72,9 +72,17 @@ from osbtk.models.helper_request import HelperRequest
 from osbtk.models.helper_result import HelperResult
 from osbtk.models.hit_object import HitObject
 from osbtk.models.hit_object_kind import HitObjectKind
+from osbtk.models.image_bevel import ImageBevel
+from osbtk.models.image_color import ImageColor
 from osbtk.models.image_crop import ImageCrop
+from osbtk.models.image_drop_shadow import ImageDropShadow
+from osbtk.models.image_glow import ImageGlow
+from osbtk.models.image_gradient_map import ImageGradientMap
 from osbtk.models.image_info import ImageInfo
 from osbtk.models.image_options import ImageOptions
+from osbtk.models.image_outline import ImageOutline
+from osbtk.models.image_pattern import ImagePattern
+from osbtk.models.image_pattern_kind import ImagePatternKind
 from osbtk.models.image_process_request import ImageProcessRequest
 from osbtk.models.import_osb_result import ImportOsbResult
 from osbtk.models.in_screen_bounds_request import InScreenBoundsRequest

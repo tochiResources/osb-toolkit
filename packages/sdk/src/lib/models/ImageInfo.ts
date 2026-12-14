@@ -20,9 +20,21 @@ import { mapValues } from '../runtime';
  */
 export interface ImageInfo {
     /**
+     * Whether the image carries an alpha channel.
+     */
+    alpha: boolean;
+    /**
+     * The decoded colour type (e.g. `Rgba8`).
+     */
+    color: string;
+    /**
      * The format (e.g. `PNG`), inferred from the path.
      */
     format: string;
+    /**
+     * The number of frames (1 for still images, the frame count for animations).
+     */
+    frames: number;
     /**
      * The image height in pixels.
      */
@@ -37,7 +49,10 @@ export interface ImageInfo {
  * Check if a given object implements the ImageInfo interface.
  */
 export function instanceOfImageInfo(value: object): value is ImageInfo {
+    if (!('alpha' in value) || value['alpha'] === undefined) return false;
+    if (!('color' in value) || value['color'] === undefined) return false;
     if (!('format' in value) || value['format'] === undefined) return false;
+    if (!('frames' in value) || value['frames'] === undefined) return false;
     if (!('height' in value) || value['height'] === undefined) return false;
     if (!('width' in value) || value['width'] === undefined) return false;
     return true;
@@ -53,7 +68,10 @@ export function ImageInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
+        'alpha': json['alpha'],
+        'color': json['color'],
         'format': json['format'],
+        'frames': json['frames'],
         'height': json['height'],
         'width': json['width'],
     };
@@ -70,7 +88,10 @@ export function ImageInfoToJSONTyped(value?: ImageInfo | null, ignoreDiscriminat
 
     return {
         
+        'alpha': value['alpha'],
+        'color': value['color'],
         'format': value['format'],
+        'frames': value['frames'],
         'height': value['height'],
         'width': value['width'],
     };

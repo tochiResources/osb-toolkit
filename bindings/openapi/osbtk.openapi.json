@@ -4009,6 +4009,67 @@
           "Hold"
         ]
       },
+      "ImageBevel": {
+        "type": "object",
+        "description": "An inner bevel applied to the image's alpha edges.",
+        "required": [
+          "strength",
+          "highlight",
+          "shadow"
+        ],
+        "properties": {
+          "highlight": {
+            "$ref": "#/components/schemas/ImageColor",
+            "description": "The highlight colour (lit from the top-left)."
+          },
+          "shadow": {
+            "$ref": "#/components/schemas/ImageColor",
+            "description": "The shadow colour (away from the light)."
+          },
+          "strength": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The bevel strength in `0..=255`.",
+            "minimum": 0
+          }
+        }
+      },
+      "ImageColor": {
+        "type": "object",
+        "description": "An 8-bit RGBA colour.",
+        "required": [
+          "r",
+          "g",
+          "b",
+          "a"
+        ],
+        "properties": {
+          "a": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The alpha channel.",
+            "minimum": 0
+          },
+          "b": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The blue channel.",
+            "minimum": 0
+          },
+          "g": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The green channel.",
+            "minimum": 0
+          },
+          "r": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The red channel.",
+            "minimum": 0
+          }
+        }
+      },
       "ImageCrop": {
         "type": "object",
         "description": "A crop rectangle.",
@@ -4045,18 +4106,105 @@
           }
         }
       },
+      "ImageDropShadow": {
+        "type": "object",
+        "description": "A drop shadow drawn behind the image.",
+        "required": [
+          "offsetX",
+          "offsetY",
+          "blur",
+          "color"
+        ],
+        "properties": {
+          "blur": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The Gaussian blur radius.",
+            "minimum": 0
+          },
+          "color": {
+            "$ref": "#/components/schemas/ImageColor",
+            "description": "The shadow colour."
+          },
+          "offsetX": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The horizontal offset in pixels."
+          },
+          "offsetY": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The vertical offset in pixels."
+          }
+        }
+      },
+      "ImageGlow": {
+        "type": "object",
+        "description": "A glow drawn behind the image.",
+        "required": [
+          "radius",
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/ImageColor",
+            "description": "The glow colour."
+          },
+          "radius": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The Gaussian blur radius.",
+            "minimum": 0
+          }
+        }
+      },
+      "ImageGradientMap": {
+        "type": "object",
+        "description": "A gradient map: luminance is mapped from [`black`](Self::black) to\n[`white`](Self::white), preserving the source alpha.",
+        "required": [
+          "black",
+          "white"
+        ],
+        "properties": {
+          "black": {
+            "$ref": "#/components/schemas/ImageColor",
+            "description": "The colour mapped to black."
+          },
+          "white": {
+            "$ref": "#/components/schemas/ImageColor",
+            "description": "The colour mapped to white."
+          }
+        }
+      },
       "ImageInfo": {
         "type": "object",
         "description": "Image metadata.",
         "required": [
           "width",
           "height",
-          "format"
+          "format",
+          "color",
+          "alpha",
+          "frames"
         ],
         "properties": {
+          "alpha": {
+            "type": "boolean",
+            "description": "Whether the image carries an alpha channel."
+          },
+          "color": {
+            "type": "string",
+            "description": "The decoded colour type (e.g. `Rgba8`)."
+          },
           "format": {
             "type": "string",
             "description": "The format (e.g. `PNG`), inferred from the path."
+          },
+          "frames": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The number of frames (1 for still images, the frame count for animations).",
+            "minimum": 0
           },
           "height": {
             "type": "integer",
@@ -4076,6 +4224,17 @@
         "type": "object",
         "description": "Fine-grained image processing options (all optional; applied in order).",
         "properties": {
+          "bevel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ImageBevel",
+                "description": "Apply an inner bevel to the alpha edges."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "blur": {
             "type": [
               "number",
@@ -4120,6 +4279,17 @@
             "description": "Morphological dilation radius.",
             "minimum": 0
           },
+          "dropShadow": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ImageDropShadow",
+                "description": "Draw a drop shadow behind the image."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "edge": {
             "type": [
               "boolean",
@@ -4158,6 +4328,28 @@
             "format": "double",
             "description": "Gamma adjustment (`>1` darkens, `<1` lightens)."
           },
+          "glow": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ImageGlow",
+                "description": "Draw a glow behind the image."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gradientMap": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ImageGradientMap",
+                "description": "Remap luminance between two colours."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "grayscale": {
             "type": [
               "boolean",
@@ -4188,6 +4380,28 @@
             ],
             "format": "double",
             "description": "Deterministic monochrome noise amount in `0.0..=1.0`."
+          },
+          "outline": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ImageOutline",
+                "description": "Draw an outline behind the image."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pattern": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ImagePattern",
+                "description": "Overlay a repeating pattern."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "pixelate": {
             "type": [
@@ -4250,6 +4464,67 @@
             "description": "Luma threshold in `0.0..=1.0` (black/white output)."
           }
         }
+      },
+      "ImageOutline": {
+        "type": "object",
+        "description": "An outline drawn behind the image.",
+        "required": [
+          "width",
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/ImageColor",
+            "description": "The outline colour."
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The outline width in pixels.",
+            "minimum": 0
+          }
+        }
+      },
+      "ImagePattern": {
+        "type": "object",
+        "description": "A pattern overlaid on the image.",
+        "required": [
+          "kind",
+          "size",
+          "color",
+          "opacity"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/ImageColor",
+            "description": "The pattern colour."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ImagePatternKind",
+            "description": "The pattern kind."
+          },
+          "opacity": {
+            "type": "number",
+            "format": "double",
+            "description": "The pattern opacity in `0.0..=1.0`."
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The cell size in pixels.",
+            "minimum": 0
+          }
+        }
+      },
+      "ImagePatternKind": {
+        "type": "string",
+        "description": "The repeating pattern kinds that can be overlaid.",
+        "enum": [
+          "checker",
+          "grid",
+          "dots",
+          "stripes"
+        ]
       },
       "ImageProcessRequest": {
         "type": "object",

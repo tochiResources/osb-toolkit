@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// ImageOptions : Fine-grained image processing options (all optional; applied in order).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ImageOptions {
+    /// Apply an inner bevel to the alpha edges.
+    #[serde(
+        rename = "bevel",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bevel: Option<Option<Box<models::ImageBevel>>>,
     /// Gaussian blur sigma.
     #[serde(
         rename = "blur",
@@ -54,6 +62,14 @@ pub struct ImageOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub dilate: Option<Option<i32>>,
+    /// Draw a drop shadow behind the image.
+    #[serde(
+        rename = "dropShadow",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub drop_shadow: Option<Option<Box<models::ImageDropShadow>>>,
     /// Apply a Sobel edge filter.
     #[serde(
         rename = "edge",
@@ -94,6 +110,22 @@ pub struct ImageOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub gamma: Option<Option<f64>>,
+    /// Draw a glow behind the image.
+    #[serde(
+        rename = "glow",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub glow: Option<Option<Box<models::ImageGlow>>>,
+    /// Remap luminance between two colours.
+    #[serde(
+        rename = "gradientMap",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gradient_map: Option<Option<Box<models::ImageGradientMap>>>,
     /// Convert to grayscale.
     #[serde(
         rename = "grayscale",
@@ -126,6 +158,22 @@ pub struct ImageOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub noise: Option<Option<f64>>,
+    /// Draw an outline behind the image.
+    #[serde(
+        rename = "outline",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub outline: Option<Option<Box<models::ImageOutline>>>,
+    /// Overlay a repeating pattern.
+    #[serde(
+        rename = "pattern",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pattern: Option<Option<Box<models::ImagePattern>>>,
     /// Pixelate block size.
     #[serde(
         rename = "pixelate",
@@ -188,20 +236,26 @@ impl ImageOptions {
     /// Fine-grained image processing options (all optional; applied in order).
     pub fn new() -> ImageOptions {
         ImageOptions {
+            bevel: None,
             blur: None,
             brightness: None,
             contrast: None,
             crop: None,
             dilate: None,
+            drop_shadow: None,
             edge: None,
             erode: None,
             flip_horizontal: None,
             flip_vertical: None,
             gamma: None,
+            glow: None,
+            gradient_map: None,
             grayscale: None,
             invert: None,
             median: None,
             noise: None,
+            outline: None,
+            pattern: None,
             pixelate: None,
             posterize: None,
             resize_height: None,

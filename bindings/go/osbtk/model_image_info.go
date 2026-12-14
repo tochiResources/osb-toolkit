@@ -21,8 +21,14 @@ var _ MappedNullable = &ImageInfo{}
 
 // ImageInfo Image metadata.
 type ImageInfo struct {
+	// Whether the image carries an alpha channel.
+	Alpha bool `json:"alpha"`
+	// The decoded colour type (e.g. `Rgba8`).
+	Color string `json:"color"`
 	// The format (e.g. `PNG`), inferred from the path.
 	Format string `json:"format"`
+	// The number of frames (1 for still images, the frame count for animations).
+	Frames int32 `json:"frames"`
 	// The image height in pixels.
 	Height int32 `json:"height"`
 	// The image width in pixels.
@@ -35,9 +41,12 @@ type _ImageInfo ImageInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewImageInfo(format string, height int32, width int32) *ImageInfo {
+func NewImageInfo(alpha bool, color string, format string, frames int32, height int32, width int32) *ImageInfo {
 	this := ImageInfo{}
+	this.Alpha = alpha
+	this.Color = color
 	this.Format = format
+	this.Frames = frames
 	this.Height = height
 	this.Width = width
 	return &this
@@ -49,6 +58,54 @@ func NewImageInfo(format string, height int32, width int32) *ImageInfo {
 func NewImageInfoWithDefaults() *ImageInfo {
 	this := ImageInfo{}
 	return &this
+}
+
+// GetAlpha returns the Alpha field value
+func (o *ImageInfo) GetAlpha() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Alpha
+}
+
+// GetAlphaOk returns a tuple with the Alpha field value
+// and a boolean to check if the value has been set.
+func (o *ImageInfo) GetAlphaOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Alpha, true
+}
+
+// SetAlpha sets field value
+func (o *ImageInfo) SetAlpha(v bool) {
+	o.Alpha = v
+}
+
+// GetColor returns the Color field value
+func (o *ImageInfo) GetColor() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Color
+}
+
+// GetColorOk returns a tuple with the Color field value
+// and a boolean to check if the value has been set.
+func (o *ImageInfo) GetColorOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Color, true
+}
+
+// SetColor sets field value
+func (o *ImageInfo) SetColor(v string) {
+	o.Color = v
 }
 
 // GetFormat returns the Format field value
@@ -73,6 +130,30 @@ func (o *ImageInfo) GetFormatOk() (*string, bool) {
 // SetFormat sets field value
 func (o *ImageInfo) SetFormat(v string) {
 	o.Format = v
+}
+
+// GetFrames returns the Frames field value
+func (o *ImageInfo) GetFrames() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Frames
+}
+
+// GetFramesOk returns a tuple with the Frames field value
+// and a boolean to check if the value has been set.
+func (o *ImageInfo) GetFramesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Frames, true
+}
+
+// SetFrames sets field value
+func (o *ImageInfo) SetFrames(v int32) {
+	o.Frames = v
 }
 
 // GetHeight returns the Height field value
@@ -133,7 +214,10 @@ func (o ImageInfo) MarshalJSON() ([]byte, error) {
 
 func (o ImageInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["alpha"] = o.Alpha
+	toSerialize["color"] = o.Color
 	toSerialize["format"] = o.Format
+	toSerialize["frames"] = o.Frames
 	toSerialize["height"] = o.Height
 	toSerialize["width"] = o.Width
 	return toSerialize, nil
@@ -144,7 +228,10 @@ func (o *ImageInfo) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"alpha",
+		"color",
 		"format",
+		"frames",
 		"height",
 		"width",
 	}

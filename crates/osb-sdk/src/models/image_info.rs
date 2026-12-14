@@ -14,9 +14,18 @@ use serde::{Deserialize, Serialize};
 /// ImageInfo : Image metadata.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ImageInfo {
+    /// Whether the image carries an alpha channel.
+    #[serde(rename = "alpha")]
+    pub alpha: bool,
+    /// The decoded colour type (e.g. `Rgba8`).
+    #[serde(rename = "color")]
+    pub color: String,
     /// The format (e.g. `PNG`), inferred from the path.
     #[serde(rename = "format")]
     pub format: String,
+    /// The number of frames (1 for still images, the frame count for animations).
+    #[serde(rename = "frames")]
+    pub frames: i32,
     /// The image height in pixels.
     #[serde(rename = "height")]
     pub height: i32,
@@ -27,9 +36,19 @@ pub struct ImageInfo {
 
 impl ImageInfo {
     /// Image metadata.
-    pub fn new(format: String, height: i32, width: i32) -> ImageInfo {
+    pub fn new(
+        alpha: bool,
+        color: String,
+        format: String,
+        frames: i32,
+        height: i32,
+        width: i32,
+    ) -> ImageInfo {
         ImageInfo {
+            alpha,
+            color,
             format,
+            frames,
             height,
             width,
         }

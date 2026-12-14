@@ -13,6 +13,27 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ImageDropShadow } from './ImageDropShadow';
+import {
+    ImageDropShadowFromJSON,
+    ImageDropShadowFromJSONTyped,
+    ImageDropShadowToJSON,
+    ImageDropShadowToJSONTyped,
+} from './ImageDropShadow';
+import type { ImageOutline } from './ImageOutline';
+import {
+    ImageOutlineFromJSON,
+    ImageOutlineFromJSONTyped,
+    ImageOutlineToJSON,
+    ImageOutlineToJSONTyped,
+} from './ImageOutline';
+import type { ImagePattern } from './ImagePattern';
+import {
+    ImagePatternFromJSON,
+    ImagePatternFromJSONTyped,
+    ImagePatternToJSON,
+    ImagePatternToJSONTyped,
+} from './ImagePattern';
 import type { ImageCrop } from './ImageCrop';
 import {
     ImageCropFromJSON,
@@ -20,6 +41,27 @@ import {
     ImageCropToJSON,
     ImageCropToJSONTyped,
 } from './ImageCrop';
+import type { ImageBevel } from './ImageBevel';
+import {
+    ImageBevelFromJSON,
+    ImageBevelFromJSONTyped,
+    ImageBevelToJSON,
+    ImageBevelToJSONTyped,
+} from './ImageBevel';
+import type { ImageGlow } from './ImageGlow';
+import {
+    ImageGlowFromJSON,
+    ImageGlowFromJSONTyped,
+    ImageGlowToJSON,
+    ImageGlowToJSONTyped,
+} from './ImageGlow';
+import type { ImageGradientMap } from './ImageGradientMap';
+import {
+    ImageGradientMapFromJSON,
+    ImageGradientMapFromJSONTyped,
+    ImageGradientMapToJSON,
+    ImageGradientMapToJSONTyped,
+} from './ImageGradientMap';
 
 /**
  * Fine-grained image processing options (all optional; applied in order).
@@ -27,6 +69,10 @@ import {
  * @interface ImageOptions
  */
 export interface ImageOptions {
+    /**
+     * Apply an inner bevel to the alpha edges.
+     */
+    bevel?: ImageBevel | null;
     /**
      * Gaussian blur sigma.
      */
@@ -48,6 +94,10 @@ export interface ImageOptions {
      */
     dilate?: number | null;
     /**
+     * Draw a drop shadow behind the image.
+     */
+    dropShadow?: ImageDropShadow | null;
+    /**
      * Apply a Sobel edge filter.
      */
     edge?: boolean | null;
@@ -68,6 +118,14 @@ export interface ImageOptions {
      */
     gamma?: number | null;
     /**
+     * Draw a glow behind the image.
+     */
+    glow?: ImageGlow | null;
+    /**
+     * Remap luminance between two colours.
+     */
+    gradientMap?: ImageGradientMap | null;
+    /**
      * Convert to grayscale.
      */
     grayscale?: boolean | null;
@@ -83,6 +141,14 @@ export interface ImageOptions {
      * Deterministic monochrome noise amount in `0.0..=1.0`.
      */
     noise?: number | null;
+    /**
+     * Draw an outline behind the image.
+     */
+    outline?: ImageOutline | null;
+    /**
+     * Overlay a repeating pattern.
+     */
+    pattern?: ImagePattern | null;
     /**
      * Pixelate block size.
      */
@@ -130,20 +196,26 @@ export function ImageOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
+        'bevel': json['bevel'] === undefined ? undefined : json['bevel'] === null ? null : ImageBevelFromJSON(json['bevel']),
         'blur': json['blur'] === undefined ? undefined : json['blur'] === null ? null : json['blur'],
         'brightness': json['brightness'] === undefined ? undefined : json['brightness'] === null ? null : json['brightness'],
         'contrast': json['contrast'] === undefined ? undefined : json['contrast'] === null ? null : json['contrast'],
         'crop': json['crop'] === undefined ? undefined : json['crop'] === null ? null : ImageCropFromJSON(json['crop']),
         'dilate': json['dilate'] === undefined ? undefined : json['dilate'] === null ? null : json['dilate'],
+        'dropShadow': json['dropShadow'] === undefined ? undefined : json['dropShadow'] === null ? null : ImageDropShadowFromJSON(json['dropShadow']),
         'edge': json['edge'] === undefined ? undefined : json['edge'] === null ? null : json['edge'],
         'erode': json['erode'] === undefined ? undefined : json['erode'] === null ? null : json['erode'],
         'flipHorizontal': json['flipHorizontal'] === undefined ? undefined : json['flipHorizontal'] === null ? null : json['flipHorizontal'],
         'flipVertical': json['flipVertical'] === undefined ? undefined : json['flipVertical'] === null ? null : json['flipVertical'],
         'gamma': json['gamma'] === undefined ? undefined : json['gamma'] === null ? null : json['gamma'],
+        'glow': json['glow'] === undefined ? undefined : json['glow'] === null ? null : ImageGlowFromJSON(json['glow']),
+        'gradientMap': json['gradientMap'] === undefined ? undefined : json['gradientMap'] === null ? null : ImageGradientMapFromJSON(json['gradientMap']),
         'grayscale': json['grayscale'] === undefined ? undefined : json['grayscale'] === null ? null : json['grayscale'],
         'invert': json['invert'] === undefined ? undefined : json['invert'] === null ? null : json['invert'],
         'median': json['median'] === undefined ? undefined : json['median'] === null ? null : json['median'],
         'noise': json['noise'] === undefined ? undefined : json['noise'] === null ? null : json['noise'],
+        'outline': json['outline'] === undefined ? undefined : json['outline'] === null ? null : ImageOutlineFromJSON(json['outline']),
+        'pattern': json['pattern'] === undefined ? undefined : json['pattern'] === null ? null : ImagePatternFromJSON(json['pattern']),
         'pixelate': json['pixelate'] === undefined ? undefined : json['pixelate'] === null ? null : json['pixelate'],
         'posterize': json['posterize'] === undefined ? undefined : json['posterize'] === null ? null : json['posterize'],
         'resizeHeight': json['resizeHeight'] === undefined ? undefined : json['resizeHeight'] === null ? null : json['resizeHeight'],
@@ -165,20 +237,26 @@ export function ImageOptionsToJSONTyped(value?: ImageOptions | null, ignoreDiscr
 
     return {
         
+        'bevel': ImageBevelToJSON(value['bevel']),
         'blur': value['blur'],
         'brightness': value['brightness'],
         'contrast': value['contrast'],
         'crop': ImageCropToJSON(value['crop']),
         'dilate': value['dilate'],
+        'dropShadow': ImageDropShadowToJSON(value['dropShadow']),
         'edge': value['edge'],
         'erode': value['erode'],
         'flipHorizontal': value['flipHorizontal'],
         'flipVertical': value['flipVertical'],
         'gamma': value['gamma'],
+        'glow': ImageGlowToJSON(value['glow']),
+        'gradientMap': ImageGradientMapToJSON(value['gradientMap']),
         'grayscale': value['grayscale'],
         'invert': value['invert'],
         'median': value['median'],
         'noise': value['noise'],
+        'outline': ImageOutlineToJSON(value['outline']),
+        'pattern': ImagePatternToJSON(value['pattern']),
         'pixelate': value['pixelate'],
         'posterize': value['posterize'],
         'resizeHeight': value['resizeHeight'],

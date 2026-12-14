@@ -32,6 +32,9 @@ pub fn render(request: &RenderShapesRequest) -> Result<ImageInfo, String> {
         width,
         height,
         format: extension(&request.output),
+        color: "Rgba8".to_string(),
+        alpha: true,
+        frames: 1,
     })
 }
 

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -28,10 +28,13 @@ class ImageInfo(BaseModel):
     """
     Image metadata.
     """ # noqa: E501
+    alpha: StrictBool = Field(description="Whether the image carries an alpha channel.")
+    color: StrictStr = Field(description="The decoded colour type (e.g. `Rgba8`).")
     format: StrictStr = Field(description="The format (e.g. `PNG`), inferred from the path.")
+    frames: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of frames (1 for still images, the frame count for animations).")
     height: Annotated[int, Field(strict=True, ge=0)] = Field(description="The image height in pixels.")
     width: Annotated[int, Field(strict=True, ge=0)] = Field(description="The image width in pixels.")
-    __properties: ClassVar[List[str]] = ["format", "height", "width"]
+    __properties: ClassVar[List[str]] = ["alpha", "color", "format", "frames", "height", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,7 +87,10 @@ class ImageInfo(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "alpha": obj.get("alpha"),
+            "color": obj.get("color"),
             "format": obj.get("format"),
+            "frames": obj.get("frames"),
             "height": obj.get("height"),
             "width": obj.get("width")
         })

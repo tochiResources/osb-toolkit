@@ -19,6 +19,8 @@ var _ MappedNullable = &ImageOptions{}
 
 // ImageOptions Fine-grained image processing options (all optional; applied in order).
 type ImageOptions struct {
+	// Apply an inner bevel to the alpha edges.
+	Bevel NullableImageBevel `json:"bevel,omitempty"`
 	// Gaussian blur sigma.
 	Blur NullableFloat64 `json:"blur,omitempty"`
 	// Brightness in `-1.0..=1.0`.
@@ -29,6 +31,8 @@ type ImageOptions struct {
 	Crop NullableImageCrop `json:"crop,omitempty"`
 	// Morphological dilation radius.
 	Dilate NullableInt32 `json:"dilate,omitempty"`
+	// Draw a drop shadow behind the image.
+	DropShadow NullableImageDropShadow `json:"dropShadow,omitempty"`
 	// Apply a Sobel edge filter.
 	Edge NullableBool `json:"edge,omitempty"`
 	// Morphological erosion radius.
@@ -39,6 +43,10 @@ type ImageOptions struct {
 	FlipVertical NullableBool `json:"flipVertical,omitempty"`
 	// Gamma adjustment (`>1` darkens, `<1` lightens).
 	Gamma NullableFloat64 `json:"gamma,omitempty"`
+	// Draw a glow behind the image.
+	Glow NullableImageGlow `json:"glow,omitempty"`
+	// Remap luminance between two colours.
+	GradientMap NullableImageGradientMap `json:"gradientMap,omitempty"`
 	// Convert to grayscale.
 	Grayscale NullableBool `json:"grayscale,omitempty"`
 	// Invert the colours.
@@ -47,6 +55,10 @@ type ImageOptions struct {
 	Median NullableInt32 `json:"median,omitempty"`
 	// Deterministic monochrome noise amount in `0.0..=1.0`.
 	Noise NullableFloat64 `json:"noise,omitempty"`
+	// Draw an outline behind the image.
+	Outline NullableImageOutline `json:"outline,omitempty"`
+	// Overlay a repeating pattern.
+	Pattern NullableImagePattern `json:"pattern,omitempty"`
 	// Pixelate block size.
 	Pixelate NullableInt32 `json:"pixelate,omitempty"`
 	// Posterize levels per channel.
@@ -78,6 +90,49 @@ func NewImageOptions() *ImageOptions {
 func NewImageOptionsWithDefaults() *ImageOptions {
 	this := ImageOptions{}
 	return &this
+}
+
+// GetBevel returns the Bevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetBevel() ImageBevel {
+	if o == nil || IsNil(o.Bevel.Get()) {
+		var ret ImageBevel
+		return ret
+	}
+	return *o.Bevel.Get()
+}
+
+// GetBevelOk returns a tuple with the Bevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetBevelOk() (*ImageBevel, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Bevel.Get(), o.Bevel.IsSet()
+}
+
+// HasBevel returns a boolean if a field has been set.
+func (o *ImageOptions) HasBevel() bool {
+	if o != nil && o.Bevel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBevel gets a reference to the given NullableImageBevel and assigns it to the Bevel field.
+func (o *ImageOptions) SetBevel(v ImageBevel) {
+	o.Bevel.Set(&v)
+}
+
+// SetBevelNil sets the value for Bevel to be an explicit nil
+func (o *ImageOptions) SetBevelNil() {
+	o.Bevel.Set(nil)
+}
+
+// UnsetBevel ensures that no value is present for Bevel, not even an explicit nil
+func (o *ImageOptions) UnsetBevel() {
+	o.Bevel.Unset()
 }
 
 // GetBlur returns the Blur field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -295,6 +350,49 @@ func (o *ImageOptions) UnsetDilate() {
 	o.Dilate.Unset()
 }
 
+// GetDropShadow returns the DropShadow field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetDropShadow() ImageDropShadow {
+	if o == nil || IsNil(o.DropShadow.Get()) {
+		var ret ImageDropShadow
+		return ret
+	}
+	return *o.DropShadow.Get()
+}
+
+// GetDropShadowOk returns a tuple with the DropShadow field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetDropShadowOk() (*ImageDropShadow, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DropShadow.Get(), o.DropShadow.IsSet()
+}
+
+// HasDropShadow returns a boolean if a field has been set.
+func (o *ImageOptions) HasDropShadow() bool {
+	if o != nil && o.DropShadow.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDropShadow gets a reference to the given NullableImageDropShadow and assigns it to the DropShadow field.
+func (o *ImageOptions) SetDropShadow(v ImageDropShadow) {
+	o.DropShadow.Set(&v)
+}
+
+// SetDropShadowNil sets the value for DropShadow to be an explicit nil
+func (o *ImageOptions) SetDropShadowNil() {
+	o.DropShadow.Set(nil)
+}
+
+// UnsetDropShadow ensures that no value is present for DropShadow, not even an explicit nil
+func (o *ImageOptions) UnsetDropShadow() {
+	o.DropShadow.Unset()
+}
+
 // GetEdge returns the Edge field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ImageOptions) GetEdge() bool {
 	if o == nil || IsNil(o.Edge.Get()) {
@@ -510,6 +608,92 @@ func (o *ImageOptions) UnsetGamma() {
 	o.Gamma.Unset()
 }
 
+// GetGlow returns the Glow field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetGlow() ImageGlow {
+	if o == nil || IsNil(o.Glow.Get()) {
+		var ret ImageGlow
+		return ret
+	}
+	return *o.Glow.Get()
+}
+
+// GetGlowOk returns a tuple with the Glow field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetGlowOk() (*ImageGlow, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Glow.Get(), o.Glow.IsSet()
+}
+
+// HasGlow returns a boolean if a field has been set.
+func (o *ImageOptions) HasGlow() bool {
+	if o != nil && o.Glow.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGlow gets a reference to the given NullableImageGlow and assigns it to the Glow field.
+func (o *ImageOptions) SetGlow(v ImageGlow) {
+	o.Glow.Set(&v)
+}
+
+// SetGlowNil sets the value for Glow to be an explicit nil
+func (o *ImageOptions) SetGlowNil() {
+	o.Glow.Set(nil)
+}
+
+// UnsetGlow ensures that no value is present for Glow, not even an explicit nil
+func (o *ImageOptions) UnsetGlow() {
+	o.Glow.Unset()
+}
+
+// GetGradientMap returns the GradientMap field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetGradientMap() ImageGradientMap {
+	if o == nil || IsNil(o.GradientMap.Get()) {
+		var ret ImageGradientMap
+		return ret
+	}
+	return *o.GradientMap.Get()
+}
+
+// GetGradientMapOk returns a tuple with the GradientMap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetGradientMapOk() (*ImageGradientMap, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GradientMap.Get(), o.GradientMap.IsSet()
+}
+
+// HasGradientMap returns a boolean if a field has been set.
+func (o *ImageOptions) HasGradientMap() bool {
+	if o != nil && o.GradientMap.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGradientMap gets a reference to the given NullableImageGradientMap and assigns it to the GradientMap field.
+func (o *ImageOptions) SetGradientMap(v ImageGradientMap) {
+	o.GradientMap.Set(&v)
+}
+
+// SetGradientMapNil sets the value for GradientMap to be an explicit nil
+func (o *ImageOptions) SetGradientMapNil() {
+	o.GradientMap.Set(nil)
+}
+
+// UnsetGradientMap ensures that no value is present for GradientMap, not even an explicit nil
+func (o *ImageOptions) UnsetGradientMap() {
+	o.GradientMap.Unset()
+}
+
 // GetGrayscale returns the Grayscale field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ImageOptions) GetGrayscale() bool {
 	if o == nil || IsNil(o.Grayscale.Get()) {
@@ -680,6 +864,92 @@ func (o *ImageOptions) SetNoiseNil() {
 // UnsetNoise ensures that no value is present for Noise, not even an explicit nil
 func (o *ImageOptions) UnsetNoise() {
 	o.Noise.Unset()
+}
+
+// GetOutline returns the Outline field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetOutline() ImageOutline {
+	if o == nil || IsNil(o.Outline.Get()) {
+		var ret ImageOutline
+		return ret
+	}
+	return *o.Outline.Get()
+}
+
+// GetOutlineOk returns a tuple with the Outline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetOutlineOk() (*ImageOutline, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Outline.Get(), o.Outline.IsSet()
+}
+
+// HasOutline returns a boolean if a field has been set.
+func (o *ImageOptions) HasOutline() bool {
+	if o != nil && o.Outline.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOutline gets a reference to the given NullableImageOutline and assigns it to the Outline field.
+func (o *ImageOptions) SetOutline(v ImageOutline) {
+	o.Outline.Set(&v)
+}
+
+// SetOutlineNil sets the value for Outline to be an explicit nil
+func (o *ImageOptions) SetOutlineNil() {
+	o.Outline.Set(nil)
+}
+
+// UnsetOutline ensures that no value is present for Outline, not even an explicit nil
+func (o *ImageOptions) UnsetOutline() {
+	o.Outline.Unset()
+}
+
+// GetPattern returns the Pattern field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetPattern() ImagePattern {
+	if o == nil || IsNil(o.Pattern.Get()) {
+		var ret ImagePattern
+		return ret
+	}
+	return *o.Pattern.Get()
+}
+
+// GetPatternOk returns a tuple with the Pattern field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetPatternOk() (*ImagePattern, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Pattern.Get(), o.Pattern.IsSet()
+}
+
+// HasPattern returns a boolean if a field has been set.
+func (o *ImageOptions) HasPattern() bool {
+	if o != nil && o.Pattern.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPattern gets a reference to the given NullableImagePattern and assigns it to the Pattern field.
+func (o *ImageOptions) SetPattern(v ImagePattern) {
+	o.Pattern.Set(&v)
+}
+
+// SetPatternNil sets the value for Pattern to be an explicit nil
+func (o *ImageOptions) SetPatternNil() {
+	o.Pattern.Set(nil)
+}
+
+// UnsetPattern ensures that no value is present for Pattern, not even an explicit nil
+func (o *ImageOptions) UnsetPattern() {
+	o.Pattern.Unset()
 }
 
 // GetPixelate returns the Pixelate field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -993,6 +1263,9 @@ func (o ImageOptions) MarshalJSON() ([]byte, error) {
 
 func (o ImageOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Bevel.IsSet() {
+		toSerialize["bevel"] = o.Bevel.Get()
+	}
 	if o.Blur.IsSet() {
 		toSerialize["blur"] = o.Blur.Get()
 	}
@@ -1007,6 +1280,9 @@ func (o ImageOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Dilate.IsSet() {
 		toSerialize["dilate"] = o.Dilate.Get()
+	}
+	if o.DropShadow.IsSet() {
+		toSerialize["dropShadow"] = o.DropShadow.Get()
 	}
 	if o.Edge.IsSet() {
 		toSerialize["edge"] = o.Edge.Get()
@@ -1023,6 +1299,12 @@ func (o ImageOptions) ToMap() (map[string]interface{}, error) {
 	if o.Gamma.IsSet() {
 		toSerialize["gamma"] = o.Gamma.Get()
 	}
+	if o.Glow.IsSet() {
+		toSerialize["glow"] = o.Glow.Get()
+	}
+	if o.GradientMap.IsSet() {
+		toSerialize["gradientMap"] = o.GradientMap.Get()
+	}
 	if o.Grayscale.IsSet() {
 		toSerialize["grayscale"] = o.Grayscale.Get()
 	}
@@ -1034,6 +1316,12 @@ func (o ImageOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Noise.IsSet() {
 		toSerialize["noise"] = o.Noise.Get()
+	}
+	if o.Outline.IsSet() {
+		toSerialize["outline"] = o.Outline.Get()
+	}
+	if o.Pattern.IsSet() {
+		toSerialize["pattern"] = o.Pattern.Get()
 	}
 	if o.Pixelate.IsSet() {
 		toSerialize["pixelate"] = o.Pixelate.Get()

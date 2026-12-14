@@ -42,20 +42,45 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ImageInfo" /> class.
         /// </summary>
+        /// <param name="alpha">Whether the image carries an alpha channel. (required).</param>
+        /// <param name="color">The decoded colour type (e.g. &#x60;Rgba8&#x60;). (required).</param>
         /// <param name="format">The format (e.g. &#x60;PNG&#x60;), inferred from the path. (required).</param>
+        /// <param name="frames">The number of frames (1 for still images, the frame count for animations). (required).</param>
         /// <param name="height">The image height in pixels. (required).</param>
         /// <param name="width">The image width in pixels. (required).</param>
-        public ImageInfo(string format = default, int height = default, int width = default)
+        public ImageInfo(bool alpha = default, string color = default, string format = default, int frames = default, int height = default, int width = default)
         {
+            this.Alpha = alpha;
+            // to ensure "color" is required (not null)
+            if (color == null)
+            {
+                throw new ArgumentNullException("color is a required property for ImageInfo and cannot be null");
+            }
+            this.Color = color;
             // to ensure "format" is required (not null)
             if (format == null)
             {
                 throw new ArgumentNullException("format is a required property for ImageInfo and cannot be null");
             }
             this.Format = format;
+            this.Frames = frames;
             this.Height = height;
             this.Width = width;
         }
+
+        /// <summary>
+        /// Whether the image carries an alpha channel.
+        /// </summary>
+        /// <value>Whether the image carries an alpha channel.</value>
+        [DataMember(Name = "alpha", IsRequired = true, EmitDefaultValue = true)]
+        public bool Alpha { get; set; }
+
+        /// <summary>
+        /// The decoded colour type (e.g. &#x60;Rgba8&#x60;).
+        /// </summary>
+        /// <value>The decoded colour type (e.g. &#x60;Rgba8&#x60;).</value>
+        [DataMember(Name = "color", IsRequired = true, EmitDefaultValue = true)]
+        public string Color { get; set; }
 
         /// <summary>
         /// The format (e.g. &#x60;PNG&#x60;), inferred from the path.
@@ -63,6 +88,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The format (e.g. &#x60;PNG&#x60;), inferred from the path.</value>
         [DataMember(Name = "format", IsRequired = true, EmitDefaultValue = true)]
         public string Format { get; set; }
+
+        /// <summary>
+        /// The number of frames (1 for still images, the frame count for animations).
+        /// </summary>
+        /// <value>The number of frames (1 for still images, the frame count for animations).</value>
+        [DataMember(Name = "frames", IsRequired = true, EmitDefaultValue = true)]
+        public int Frames { get; set; }
 
         /// <summary>
         /// The image height in pixels.
@@ -86,7 +118,10 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ImageInfo {\n");
+            sb.Append("  Alpha: ").Append(Alpha).Append("\n");
+            sb.Append("  Color: ").Append(Color).Append("\n");
             sb.Append("  Format: ").Append(Format).Append("\n");
+            sb.Append("  Frames: ").Append(Frames).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("}\n");
@@ -109,6 +144,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Frames (int) minimum
+            if (this.Frames < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Frames, must be a value greater than or equal to 0.", new [] { "Frames" });
+            }
+
             // Height (int) minimum
             if (this.Height < (int)0)
             {

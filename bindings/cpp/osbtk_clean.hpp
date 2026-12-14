@@ -46,6 +46,28 @@ inline Json call(const Library& library, const std::string& op, const std::strin
 
 } // namespace detail
 
+/// An 8-bit RGBA colour.
+struct ImageColor {
+    /// The alpha channel.
+    int a = 0;
+    /// The blue channel.
+    int b = 0;
+    /// The green channel.
+    int g = 0;
+    /// The red channel.
+    int r = 0;
+};
+
+/// An inner bevel applied to the image's alpha edges.
+struct ImageBevel {
+    /// The highlight colour (lit from the top-left).
+    ImageColor highlight = {};
+    /// The shadow colour (away from the light).
+    ImageColor shadow = {};
+    /// The bevel strength in `0..=255`.
+    int strength = 0;
+};
+
 /// A crop rectangle.
 struct ImageCrop {
     /// The height.
@@ -58,8 +80,57 @@ struct ImageCrop {
     int y = 0;
 };
 
+/// A drop shadow drawn behind the image.
+struct ImageDropShadow {
+    /// The Gaussian blur radius.
+    int blur = 0;
+    /// The shadow colour.
+    ImageColor color = {};
+    /// The horizontal offset in pixels.
+    int offset_x = 0;
+    /// The vertical offset in pixels.
+    int offset_y = 0;
+};
+
+/// A glow drawn behind the image.
+struct ImageGlow {
+    /// The glow colour.
+    ImageColor color = {};
+    /// The Gaussian blur radius.
+    int radius = 0;
+};
+
+/// A gradient map: luminance is mapped from [`black`](Self::black) to [`white`](Self::white), preserving the source alpha.
+struct ImageGradientMap {
+    /// The colour mapped to black.
+    ImageColor black = {};
+    /// The colour mapped to white.
+    ImageColor white = {};
+};
+
+/// An outline drawn behind the image.
+struct ImageOutline {
+    /// The outline colour.
+    ImageColor color = {};
+    /// The outline width in pixels.
+    int width = 0;
+};
+
+/// A pattern overlaid on the image.
+struct ImagePattern {
+    /// The pattern colour.
+    ImageColor color = {};
+    /// The pattern kind.
+    std::string kind = "";
+    /// The pattern opacity in `0.0..=1.0`.
+    double opacity = 0.0;
+    /// The cell size in pixels.
+    int size = 0;
+};
+
 /// Fine-grained image processing options (all optional; applied in order).
 struct ImageOptions {
+    std::optional<ImageBevel> bevel;
     /// Gaussian blur sigma.
     std::optional<double> blur;
     /// Brightness in `-1.0..=1.0`.
@@ -69,6 +140,7 @@ struct ImageOptions {
     std::optional<ImageCrop> crop;
     /// Morphological dilation radius.
     std::optional<int> dilate;
+    std::optional<ImageDropShadow> drop_shadow;
     /// Apply a Sobel edge filter.
     std::optional<bool> edge;
     /// Morphological erosion radius.
@@ -79,6 +151,8 @@ struct ImageOptions {
     std::optional<bool> flip_vertical;
     /// Gamma adjustment (`>1` darkens, `<1` lightens).
     std::optional<double> gamma;
+    std::optional<ImageGlow> glow;
+    std::optional<ImageGradientMap> gradient_map;
     /// Convert to grayscale.
     std::optional<bool> grayscale;
     /// Invert the colours.
@@ -87,6 +161,8 @@ struct ImageOptions {
     std::optional<int> median;
     /// Deterministic monochrome noise amount in `0.0..=1.0`.
     std::optional<double> noise;
+    std::optional<ImageOutline> outline;
+    std::optional<ImagePattern> pattern;
     /// Pixelate block size.
     std::optional<int> pixelate;
     /// Posterize levels per channel.
@@ -565,12 +641,50 @@ struct TimeOptions {
     double time = 0.0;
 };
 
+inline std::string json(const ImageColor& value);
+inline std::string json(const ImageBevel& value);
 inline std::string json(const ImageCrop& value);
+inline std::string json(const ImageDropShadow& value);
+inline std::string json(const ImageGlow& value);
+inline std::string json(const ImageGradientMap& value);
+inline std::string json(const ImageOutline& value);
+inline std::string json(const ImagePattern& value);
 inline std::string json(const ImageOptions& value);
 inline std::string json(const RgbaColor& value);
 inline std::string json(const Shape& value);
 inline std::string json(const std::vector<sdk::Vector2>& value);
 inline std::string json(const std::vector<Shape>& value);
+
+inline std::string json(const ImageColor& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", std::to_string(value.a));
+    add("b", std::to_string(value.b));
+    add("g", std::to_string(value.g));
+    add("r", std::to_string(value.r));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ImageBevel& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("highlight", json(value.highlight));
+    add("shadow", json(value.shadow));
+    add("strength", std::to_string(value.strength));
+    body += "}";
+    return body;
+}
 
 inline std::string json(const ImageCrop& value) {
     std::string body = "{";
@@ -588,6 +702,80 @@ inline std::string json(const ImageCrop& value) {
     return body;
 }
 
+inline std::string json(const ImageDropShadow& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("blur", std::to_string(value.blur));
+    add("color", json(value.color));
+    add("offsetX", std::to_string(value.offset_x));
+    add("offsetY", std::to_string(value.offset_y));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ImageGlow& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("radius", std::to_string(value.radius));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ImageGradientMap& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("black", json(value.black));
+    add("white", json(value.white));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ImageOutline& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("width", std::to_string(value.width));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ImagePattern& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("kind", sdk::detail::quote(value.kind));
+    add("opacity", sdk::detail::number(value.opacity));
+    add("size", std::to_string(value.size));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const ImageOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -596,20 +784,26 @@ inline std::string json(const ImageOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.bevel) add("bevel", json(*value.bevel));
     if (value.blur) add("blur", sdk::detail::number(*value.blur));
     if (value.brightness) add("brightness", sdk::detail::number(*value.brightness));
     if (value.contrast) add("contrast", sdk::detail::number(*value.contrast));
     if (value.crop) add("crop", json(*value.crop));
     if (value.dilate) add("dilate", std::to_string(*value.dilate));
+    if (value.drop_shadow) add("dropShadow", json(*value.drop_shadow));
     if (value.edge) add("edge", (*value.edge ? "true" : "false"));
     if (value.erode) add("erode", std::to_string(*value.erode));
     if (value.flip_horizontal) add("flipHorizontal", (*value.flip_horizontal ? "true" : "false"));
     if (value.flip_vertical) add("flipVertical", (*value.flip_vertical ? "true" : "false"));
     if (value.gamma) add("gamma", sdk::detail::number(*value.gamma));
+    if (value.glow) add("glow", json(*value.glow));
+    if (value.gradient_map) add("gradientMap", json(*value.gradient_map));
     if (value.grayscale) add("grayscale", (*value.grayscale ? "true" : "false"));
     if (value.invert) add("invert", (*value.invert ? "true" : "false"));
     if (value.median) add("median", std::to_string(*value.median));
     if (value.noise) add("noise", sdk::detail::number(*value.noise));
+    if (value.outline) add("outline", json(*value.outline));
+    if (value.pattern) add("pattern", json(*value.pattern));
     if (value.pixelate) add("pixelate", std::to_string(*value.pixelate));
     if (value.posterize) add("posterize", std::to_string(*value.posterize));
     if (value.resize_height) add("resizeHeight", std::to_string(*value.resize_height));
