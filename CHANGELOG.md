@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.3.0 (December 2026)
+## 0.3.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Refactors</summary>
+
+#### Codegen
+- Finish the Go clean naming pass ([#df48a52](https://github.com/tochiResources/osb-toolkit/commit/df48a52) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.3.0 (December 2026)
 
 <details>
 <summary><strong>BREAKING CHANGES</strong></summary>
@@ -40,9 +53,6 @@
 - Share transform timeline composition ([#0361f2f](https://github.com/tochiResources/osb-toolkit/commit/0361f2f) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.2.0 (December 2026)
 
