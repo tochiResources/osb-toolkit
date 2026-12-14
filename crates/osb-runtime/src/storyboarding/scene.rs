@@ -9,7 +9,9 @@
 //! command sets - the 2D counterpart of the 3D bake.
 
 use crate::animations::keyframes::{Axis, Channel, FlattenMode};
-use crate::animations::timeline::Timeline;
+use crate::animations::timeline::{
+    is_empty_all, reverse_all, scale_time_all, shift_all, time_range_of, Timeline,
+};
 use crate::animations::{Easing, KeyframedValue};
 use crate::math::{Color4, Vec2};
 
@@ -212,23 +214,14 @@ impl TransformTimeline2d {
 
     /// The timeline's occupied `[start, end]` range across its fields.
     pub fn time_range(&self) -> Option<(f64, f64)> {
-        let mut range: Option<(f64, f64)> = None;
-        for timeline in [
+        time_range_of(&[
             &self.position,
             &self.scale,
             &self.rotation,
             &self.opacity,
             &self.color,
             &self.anchor,
-        ] {
-            if let Some((start, end)) = timeline.time_range() {
-                range = Some(match range {
-                    Some((lo, hi)) => (lo.min(start), hi.max(end)),
-                    None => (start, end),
-                });
-            }
-        }
-        range
+        ])
     }
 
     /// The timeline's natural duration (last time minus first time).
@@ -238,44 +231,63 @@ impl TransformTimeline2d {
 
     /// Whether every field is empty.
     pub fn is_empty(&self) -> bool {
-        self.position.clip_count() == 0
-            && self.scale.clip_count() == 0
-            && self.rotation.clip_count() == 0
-            && self.opacity.clip_count() == 0
-            && self.color.clip_count() == 0
-            && self.anchor.clip_count() == 0
+        is_empty_all(&[
+            &self.position,
+            &self.scale,
+            &self.rotation,
+            &self.opacity,
+            &self.color,
+            &self.anchor,
+        ])
     }
 
     /// Shifts every field in time.
     pub fn shift(&mut self, delta: f64) -> &mut Self {
-        self.position.shift(delta);
-        self.scale.shift(delta);
-        self.rotation.shift(delta);
-        self.opacity.shift(delta);
-        self.color.shift(delta);
-        self.anchor.shift(delta);
+        shift_all(
+            &mut [
+                &mut self.position,
+                &mut self.scale,
+                &mut self.rotation,
+                &mut self.opacity,
+                &mut self.color,
+                &mut self.anchor,
+            ],
+            delta,
+        );
         self
     }
 
     /// Scales every field in time about `anchor`.
     pub fn scale_time(&mut self, factor: f64, anchor: f64) -> &mut Self {
-        self.position.scale(factor, anchor);
-        self.scale.scale(factor, anchor);
-        self.rotation.scale(factor, anchor);
-        self.opacity.scale(factor, anchor);
-        self.color.scale(factor, anchor);
-        self.anchor.scale(factor, anchor);
+        scale_time_all(
+            &mut [
+                &mut self.position,
+                &mut self.scale,
+                &mut self.rotation,
+                &mut self.opacity,
+                &mut self.color,
+                &mut self.anchor,
+            ],
+            factor,
+            anchor,
+        );
         self
     }
 
     /// Reverses every field in time about `[start, end]`.
     pub fn reverse(&mut self, start: f64, end: f64) -> &mut Self {
-        self.position.reverse(start, end);
-        self.scale.reverse(start, end);
-        self.rotation.reverse(start, end);
-        self.opacity.reverse(start, end);
-        self.color.reverse(start, end);
-        self.anchor.reverse(start, end);
+        reverse_all(
+            &mut [
+                &mut self.position,
+                &mut self.scale,
+                &mut self.rotation,
+                &mut self.opacity,
+                &mut self.color,
+                &mut self.anchor,
+            ],
+            start,
+            end,
+        );
         self
     }
 }

@@ -11,7 +11,9 @@
 
 use std::collections::BTreeMap;
 
-use crate::animations::timeline::Timeline;
+use crate::animations::timeline::{
+    reverse_all, scale_time_all, shift_all, time_range_of, Timeline,
+};
 use crate::animations::KeyframedValue;
 use crate::math::{Color4, Matrix4, Quaternion, Vec2, Vec3};
 use crate::storyboarding::{Node2d, OsbLayer, OsbOrigin};
@@ -308,8 +310,7 @@ impl TransformTimeline3d {
 
     /// The timeline's occupied `[start, end]` range across its fields.
     pub fn time_range(&self) -> Option<(f64, f64)> {
-        let mut range: Option<(f64, f64)> = None;
-        for timeline in [
+        time_range_of(&[
             &self.position,
             &self.scale,
             &self.rotation,
@@ -317,15 +318,7 @@ impl TransformTimeline3d {
             &self.z_depth,
             &self.color,
             &self.opacity,
-        ] {
-            if let Some((start, end)) = timeline.time_range() {
-                range = Some(match range {
-                    Some((lo, hi)) => (lo.min(start), hi.max(end)),
-                    None => (start, end),
-                });
-            }
-        }
-        range
+        ])
     }
 
     /// The timeline's natural duration (last time minus first time).
@@ -335,37 +328,54 @@ impl TransformTimeline3d {
 
     /// Shifts every field in time.
     pub fn shift(&mut self, delta: f64) -> &mut Self {
-        self.position.shift(delta);
-        self.scale.shift(delta);
-        self.rotation.shift(delta);
-        self.pivot.shift(delta);
-        self.z_depth.shift(delta);
-        self.color.shift(delta);
-        self.opacity.shift(delta);
+        shift_all(
+            &mut [
+                &mut self.position,
+                &mut self.scale,
+                &mut self.rotation,
+                &mut self.pivot,
+                &mut self.z_depth,
+                &mut self.color,
+                &mut self.opacity,
+            ],
+            delta,
+        );
         self
     }
 
     /// Scales every field in time about `anchor`.
     pub fn scale_time(&mut self, factor: f64, anchor: f64) -> &mut Self {
-        self.position.scale(factor, anchor);
-        self.scale.scale(factor, anchor);
-        self.rotation.scale(factor, anchor);
-        self.pivot.scale(factor, anchor);
-        self.z_depth.scale(factor, anchor);
-        self.color.scale(factor, anchor);
-        self.opacity.scale(factor, anchor);
+        scale_time_all(
+            &mut [
+                &mut self.position,
+                &mut self.scale,
+                &mut self.rotation,
+                &mut self.pivot,
+                &mut self.z_depth,
+                &mut self.color,
+                &mut self.opacity,
+            ],
+            factor,
+            anchor,
+        );
         self
     }
 
     /// Reverses every field in time about `[start, end]`.
     pub fn reverse(&mut self, start: f64, end: f64) -> &mut Self {
-        self.position.reverse(start, end);
-        self.scale.reverse(start, end);
-        self.rotation.reverse(start, end);
-        self.pivot.reverse(start, end);
-        self.z_depth.reverse(start, end);
-        self.color.reverse(start, end);
-        self.opacity.reverse(start, end);
+        reverse_all(
+            &mut [
+                &mut self.position,
+                &mut self.scale,
+                &mut self.rotation,
+                &mut self.pivot,
+                &mut self.z_depth,
+                &mut self.color,
+                &mut self.opacity,
+            ],
+            start,
+            end,
+        );
         self
     }
 }

@@ -286,6 +286,47 @@ pub fn flush_timeline(timeline: &Timeline) -> Timeline {
     timeline.flush()
 }
 
+/// The union of several timelines' occupied ranges (the transform-timeline
+/// composition shared by the 2D and 3D projections).
+pub fn time_range_of(timelines: &[&Timeline]) -> Option<(f64, f64)> {
+    let mut range: Option<(f64, f64)> = None;
+    for timeline in timelines {
+        if let Some((start, end)) = timeline.time_range() {
+            range = Some(match range {
+                Some((lo, hi)) => (lo.min(start), hi.max(end)),
+                None => (start, end),
+            });
+        }
+    }
+    range
+}
+
+/// Whether every timeline is empty.
+pub fn is_empty_all(timelines: &[&Timeline]) -> bool {
+    timelines.iter().all(|timeline| timeline.clip_count() == 0)
+}
+
+/// Shifts several timelines in time.
+pub fn shift_all(timelines: &mut [&mut Timeline], delta: f64) {
+    for timeline in timelines {
+        timeline.shift(delta);
+    }
+}
+
+/// Scales several timelines in time about `anchor`.
+pub fn scale_time_all(timelines: &mut [&mut Timeline], factor: f64, anchor: f64) {
+    for timeline in timelines {
+        timeline.scale(factor, anchor);
+    }
+}
+
+/// Reverses several timelines in time about `[start, end]`.
+pub fn reverse_all(timelines: &mut [&mut Timeline], start: f64, end: f64) {
+    for timeline in timelines {
+        timeline.reverse(start, end);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -296,6 +337,20 @@ mod tests {
         kv.add(0.0, 0.0);
         kv.add(100.0, 1.0);
         Channel::Scalar(kv)
+    }
+
+    #[test]
+    fn transform_helpers_compose_multiple_timelines() {
+        let mut a = Timeline::new();
+        a.add(ramp(), 0.0);
+        let mut b = Timeline::new();
+        b.add(ramp(), 100.0);
+        assert_eq!(time_range_of(&[&a, &b]), Some((0.0, 200.0)));
+        shift_all(&mut [&mut a, &mut b], 50.0);
+        assert_eq!(time_range_of(&[&a, &b]), Some((50.0, 250.0)));
+        scale_time_all(&mut [&mut a, &mut b], 2.0, 0.0);
+        reverse_all(&mut [&mut a, &mut b], 0.0, 600.0);
+        assert!(time_range_of(&[&a, &b]).is_some());
     }
 
     #[test]
