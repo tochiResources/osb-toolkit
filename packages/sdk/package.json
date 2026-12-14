@@ -1,6 +1,6 @@
 {
     "name": "@tochii/osb-sdk-js",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "description": "Typed TypeScript SDK over the osbTK native engine (section 5.13, M21): OpenAPI-generated models and clients driven through the WASM bridge.",
     "type": "module",
     "license": "MIT",
