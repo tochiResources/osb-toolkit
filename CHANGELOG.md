@@ -1,8 +1,29 @@
 # Changelog
 
-## 0.3.1 (December 2026)
+## 0.4.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+- Type the easing and timeline helpers for Go, Java and C++ ([#6268096](https://github.com/tochiResources/osb-toolkit/commit/6268096) by [T0chi](https://github.com/T0chi))
+- Add look-at, billboard and trail scene helpers ([#8b95a0c](https://github.com/tochiResources/osb-toolkit/commit/8b95a0c) by [T0chi](https://github.com/T0chi))
+- Apply easing and retiming to whole 3D scenes ([#a6309f5](https://github.com/tochiResources/osb-toolkit/commit/a6309f5) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Tests</summary>
+
+- Add cross-language easing and timeline golden vectors ([#42141d4](https://github.com/tochiResources/osb-toolkit/commit/42141d4) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.3.1 (December 2026)
 
 <details>
 <summary>Refactors</summary>
@@ -11,9 +32,6 @@
 - Finish the Go clean naming pass ([#df48a52](https://github.com/tochiResources/osb-toolkit/commit/df48a52) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.3.0 (December 2026)
 
