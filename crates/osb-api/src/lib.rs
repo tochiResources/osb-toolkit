@@ -16,9 +16,12 @@ pub mod math;
 pub mod math_ops;
 pub mod media;
 pub mod model;
+pub mod object3d;
 pub mod optimize;
 pub mod request;
 pub mod response;
+pub mod runtime_classes;
+pub mod scene_ops;
 pub mod storyboard;
 pub mod storyboarding2d;
 pub mod storyboarding3d;
@@ -54,6 +57,13 @@ pub use media::{
     StoryboardVideoRequest,
 };
 pub use model::{AnimationMeta, Handle, LayerHandle, SpriteInfo, SpriteState};
+pub use object3d::{
+    Camera3dState, GeneratedSpriteOutput, GlyphAtlasInput, GlyphInput, ObjParseOptionsInput,
+    ParseBytesRequest, ParseObjRequest, ParsedMeshResult, PlacedGlyphOutput,
+    ProjectionContextInput, SpriteGenerateRequest, SpriteManifestResult, SpriteProjectionInput,
+    SubSpriteOutput, SubdivisionRequest, SubdivisionResult, TextLayoutRequest, TextLayoutResult,
+    TextOptionsInput, UpAxis,
+};
 pub use optimize::{
     OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
     OptimizeResult, OptimizeStats, OptimizeStoryboardRequest,
@@ -73,6 +83,17 @@ pub use response::{
     LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult,
     SegmentCleanResult, SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult,
     VersionResult,
+};
+pub use runtime_classes::{
+    BeatmapBpmResult, BeatmapCountResult, BeatmapTimeRequest, ControlPointBpmResult,
+    ControlPointInheritedResult, ControlPointValueRequest, FrameIndexResult,
+    OptionalControlPointResult,
+};
+pub use scene_ops::{
+    Camera3dCreateRequest, Line3dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest,
+    Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest,
+    Node3dTimeRangeRequest, SceneCreateRequest, SceneGenerateRequest, SceneInput, SceneKind,
+    Sprite3dCreateRequest, TimeRangeResult, Triangle3dCreateRequest,
 };
 pub use storyboard::{
     CommandValue, ParameterValue, Storyboard, StoryboardCommand, StoryboardCommandKind,

@@ -55,6 +55,23 @@ pub fn storyboarding3d_helper(value: &Value) -> String {
     helper(value)
 }
 
+/// Runs a helper through a specific namespace. An unprefixed `name` is scoped to
+/// `prefix`; an already-scoped name is passed through unchanged.
+pub fn namespace_helper(value: &Value, prefix: &str) -> String {
+    let mut request = value.clone();
+    if let Some(object) = request.as_object_mut() {
+        let name = object
+            .get("name")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string();
+        if !name.is_empty() && !name.contains('.') {
+            object.insert("name".to_string(), json!(format!("{prefix}.{name}")));
+        }
+    }
+    helper(&request)
+}
+
 /// The legacy `storyboardHelper` op: an unprefixed name is treated as a
 /// `command.*` helper.
 pub fn storyboard_helper(value: &Value) -> String {

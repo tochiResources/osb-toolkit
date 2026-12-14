@@ -53,8 +53,10 @@ pub fn exec(request: &str) -> String {
         "Audio.fft" => fft_op(&value),
         "Core.applyEasing" => crate::json::apply_easing(&value),
         "Core.easingValue" => easing_value(&value),
+        "Core.math" => crate::math_ops::math_op(&value),
         "math" => crate::math_ops::math_op(&value),
         "Curve.length" => curve_length_op(&value),
+        "Curve.flatten" => curve_flatten_op(&value),
         "Curve.boundingBox" => curve_bounding_box_op(&value),
         "Curve.point" => curve_point_op(&value),
         "Curve.tangent" => curve_tangent_op(&value),
@@ -72,6 +74,8 @@ pub fn exec(request: &str) -> String {
         "Curve.lineIntersect" => line_intersect_op(&value),
         "Diagnostics.diagnoseOsb" => diagnose_osb_op(&value),
         "Diagnostics.diagnoseOsu" => diagnose_osu_op(&value),
+        "Diagnostics.diagnoseStoryboard" => diagnose_storyboard_model_op(&value),
+        "Diagnostics.diagnoseBeatmap" => diagnose_beatmap_model_op(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
         "Optimize.optimizeStoryboard" => optimize_storyboard_op(&value),
         "Optimize.optimizeOsu" => optimize_osu_op(&value),
@@ -89,6 +93,12 @@ pub fn exec(request: &str) -> String {
         "Helpers.keyframes" => crate::helpers::storyboarding3d_helper(&value),
         "Helpers.commands" => crate::helpers::storyboard_helper(&value),
         "Helpers.call" => crate::helpers::helper(&value),
+        "Keyframe.call" => crate::helpers::namespace_helper(&value, "keyframe"),
+        "Timeline.call" => crate::helpers::namespace_helper(&value, "timeline"),
+        "Color.call" => crate::helpers::namespace_helper(&value, "color"),
+        "Command.call" => crate::helpers::namespace_helper(&value, "command"),
+        "Origin.call" => crate::helpers::namespace_helper(&value, "origin"),
+        "Easing.call" => crate::helpers::namespace_helper(&value, "easing"),
         other => error_json(&format!("unknown op: {other}")),
     }
 }
@@ -226,6 +236,19 @@ fn curve_length_op(value: &Value) -> String {
     match curve_from_spec(&request.curve) {
         Ok(curve) => to_json(&ScalarResult {
             value: curve.length(),
+        }),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn curve_flatten_op(value: &Value) -> String {
+    let request: CurveRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match curve_from_spec(&request.curve) {
+        Ok(curve) => to_json(&PointListResult {
+            points: curve.flatten().into_iter().map(Into::into).collect(),
         }),
         Err(error) => error_json(&error),
     }
@@ -479,6 +502,26 @@ fn diagnose_osu_op(value: &Value) -> String {
         }
         Err(error) => error_json(&error.to_string()),
     }
+}
+
+fn diagnose_storyboard_model_op(value: &Value) -> String {
+    let request: osb_api::storyboard::Storyboard = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let storyboard = request.to_runtime();
+    let diagnostics = osb_runtime::diagnostics::diagnose_storyboard(&storyboard);
+    to_json(&osb_runtime::diagnostics::summarize(diagnostics))
+}
+
+fn diagnose_beatmap_model_op(value: &Value) -> String {
+    let request: Beatmap = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let beatmap = request.to_runtime();
+    let diagnostics = osb_runtime::diagnostics::diagnose_beatmap(&beatmap);
+    to_json(&osb_runtime::diagnostics::summarize(diagnostics))
 }
 
 fn optimize_osb_op(value: &Value) -> String {

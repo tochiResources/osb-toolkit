@@ -20,11 +20,16 @@ use crate::mapset::{
     Beatmap, ControlPoint, ExportOsuRequest, ExportOsuResult, OszExportRequest, OszImportRequest,
 };
 use crate::math::{Box2, Vector2};
+use crate::math_ops::{MathRequest, MathResult};
 use crate::media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
     StoryboardVideoRequest,
 };
-use crate::model::{Handle, LayerHandle, SpriteInfo, SpriteState};
+use crate::model::{AnimationMeta, Handle, LayerHandle, SpriteInfo, SpriteState};
+use crate::object3d::{
+    Camera3dState, ParseBytesRequest, ParseObjRequest, SpriteGenerateRequest, SpriteManifestResult,
+    SubdivisionRequest, SubdivisionResult, TextLayoutRequest, TextLayoutResult,
+};
 use crate::optimize::{
     OptimizeOsuRequest, OptimizeOsuResult, OptimizeRequest, OptimizeResult,
     OptimizeStoryboardRequest,
@@ -43,14 +48,29 @@ use crate::response::{
     OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult, SegmentCleanResult,
     SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, VersionResult,
 };
+use crate::runtime_classes::{
+    BeatmapBpmResult, BeatmapCountResult, BeatmapTimeRequest, ControlPointBpmResult,
+    ControlPointInheritedResult, ControlPointValueRequest, FrameIndexResult,
+    OptionalControlPointResult,
+};
+use crate::scene_ops::{
+    Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dStateRequest,
+    GeneratorCameraCreateRequest, GeneratorNodeCreateRequest, GeneratorSpriteCreateRequest,
+    Line3dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest,
+    Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
+    Object2dState, Object2dStateRequest, Object3dState, Object3dStateRequest, SceneCameraValue,
+    SceneCreateRequest, SceneGenerateRequest, SceneInput, SceneNodeValue, Sprite3dCreateRequest,
+    TimeRangeResult, Triangle3dCreateRequest,
+};
 use crate::storyboard::Storyboard;
 use crate::storyboarding2d::{
-    Node2dInput, Scene2dAddChildRequest, Scene2dCreateNodeRequest, Scene2dCreateSpriteRequest,
-    Scene2dGenerateRequest, Scene2dInput, Scene2dTimeRangeRequest, Scene2dTimeRangeResult,
+    Camera2dInput, Node2dInput, Scene2dAddChildRequest, Scene2dCreateNodeRequest,
+    Scene2dCreateSpriteRequest, Scene2dGenerateRequest, Scene2dInput, Scene2dTimeRangeRequest,
+    Scene2dTimeRangeResult,
 };
 use crate::storyboarding3d::{
-    BakedStoryboard, Node3dInput, Scene3dAddChildRequest, Scene3dCreateSpriteRequest, Scene3dInput,
-    Scene3dTimeRangeRequest, Scene3dTimeRangeResult,
+    BakedStoryboard, Camera3dInput, Node3dInput, Scene3dAddChildRequest,
+    Scene3dCreateSpriteRequest, Scene3dInput, Scene3dTimeRangeRequest, Scene3dTimeRangeResult,
 };
 use crate::OszManifest;
 
@@ -135,6 +155,7 @@ pub(crate) fn generate_scene3d() {}
     path = "/bridge/Scene3d.createNode",
     tag = "Scene3d",
     operation_id = "Scene3d.createNode",
+    request_body = Node3dCreateRequest,
     responses((status = 200, description = "A new 3D node", body = Node3dInput))
 )]
 #[allow(dead_code)]
@@ -969,3 +990,736 @@ pub(crate) fn helper() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn storyboard_helper() {}
+
+// -- scene/object value classes --------------------------------------------
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createLayer",
+    tag = "Generator",
+    operation_id = "Generator.createLayer",
+    request_body = LayerHandleRequest,
+    responses((status = 200, description = "The layer handle", body = LayerHandle))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_layer() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getLayer",
+    tag = "Generator",
+    operation_id = "Generator.getLayer",
+    request_body = LayerHandleRequest,
+    responses((status = 200, description = "The layer handle", body = LayerHandle))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_layer() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createSegment",
+    tag = "Generator",
+    operation_id = "Generator.createSegment",
+    request_body = SegmentRequest,
+    responses((status = 200, description = "The new segment handle", body = LayerHandle))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_segment() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createScene",
+    tag = "Generator",
+    operation_id = "Generator.createScene",
+    request_body = SceneCreateRequest,
+    responses((status = 200, description = "An empty scene value", body = SceneInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_scene() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createWorld",
+    tag = "Generator",
+    operation_id = "Generator.createWorld",
+    request_body = SceneCreateRequest,
+    responses((status = 200, description = "An empty world value", body = SceneInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_world() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.generateScene",
+    tag = "Generator",
+    operation_id = "Generator.generateScene",
+    request_body = SceneGenerateRequest,
+    responses((status = 200, description = "The baked storyboard model", body = Storyboard))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_generate_scene() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createNode",
+    tag = "Generator",
+    operation_id = "Generator.createNode",
+    request_body = GeneratorNodeCreateRequest,
+    responses((status = 200, description = "A new 2D or 3D node value", body = SceneNodeValue))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_node() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createSprite",
+    tag = "Generator",
+    operation_id = "Generator.createSprite",
+    request_body = GeneratorSpriteCreateRequest,
+    responses((status = 200, description = "A new 2D or 3D sprite node value", body = SceneNodeValue))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_sprite() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createCamera",
+    tag = "Generator",
+    operation_id = "Generator.createCamera",
+    request_body = GeneratorCameraCreateRequest,
+    responses((status = 200, description = "A new 2D or 3D camera value", body = SceneCameraValue))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_camera() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createLine",
+    tag = "Generator",
+    operation_id = "Generator.createLine",
+    request_body = Line3dCreateRequest,
+    responses((status = 200, description = "A new 3D line node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_line() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createTriangle",
+    tag = "Generator",
+    operation_id = "Generator.createTriangle",
+    request_body = Triangle3dCreateRequest,
+    responses((status = 200, description = "A new 3D triangle node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_triangle() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createMesh",
+    tag = "Generator",
+    operation_id = "Generator.createMesh",
+    request_body = Mesh3dCreateRequest,
+    responses((status = 200, description = "A new 3D mesh node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_mesh() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.generate",
+    tag = "Generator",
+    operation_id = "Generator.generate",
+    responses((status = 200, description = "The built storyboard model", body = Storyboard))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_generate() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.beginTransaction",
+    tag = "Generator",
+    operation_id = "Generator.beginTransaction",
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_begin_transaction() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.commitTransaction",
+    tag = "Generator",
+    operation_id = "Generator.commitTransaction",
+    responses((status = 200, description = "Whether a transaction was committed", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_commit_transaction() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.rollbackTransaction",
+    tag = "Generator",
+    operation_id = "Generator.rollbackTransaction",
+    responses((status = 200, description = "Whether a transaction was rolled back", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_rollback_transaction() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Object3d.addChild",
+    tag = "Object3d",
+    operation_id = "Object3d.addChild",
+    request_body = Node3dAddChildRequest,
+    responses((status = 200, description = "The updated 3D node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn object3d_add_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Node3d.create",
+    tag = "Node3d",
+    operation_id = "Node3d.create",
+    request_body = Node3dCreateRequest,
+    responses((status = 200, description = "An empty 3D group node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn node3d_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Node3d.addChild",
+    tag = "Node3d",
+    operation_id = "Node3d.addChild",
+    request_body = Node3dAddChildRequest,
+    responses((status = 200, description = "The updated 3D node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn node3d_add_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Node3d.timeRange",
+    tag = "Node3d",
+    operation_id = "Node3d.timeRange",
+    request_body = Node3dTimeRangeRequest,
+    responses((status = 200, description = "The node's keyframed span", body = TimeRangeResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn node3d_time_range() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Object3d.stateAt",
+    tag = "Object3d",
+    operation_id = "Object3d.stateAt",
+    request_body = Object3dStateRequest,
+    responses((status = 200, description = "The sampled 3D object state", body = Object3dState))
+)]
+#[allow(dead_code)]
+pub(crate) fn object3d_state_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Camera3d.stateAt",
+    tag = "Camera3d",
+    operation_id = "Camera3d.stateAt",
+    request_body = Camera3dStateRequest,
+    responses((status = 200, description = "The sampled 3D camera", body = Camera3dState))
+)]
+#[allow(dead_code)]
+pub(crate) fn camera3d_state_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Object2d.stateAt",
+    tag = "Object2d",
+    operation_id = "Object2d.stateAt",
+    request_body = Object2dStateRequest,
+    responses((status = 200, description = "The sampled 2D object state", body = Object2dState))
+)]
+#[allow(dead_code)]
+pub(crate) fn object2d_state_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Camera2d.stateAt",
+    tag = "Camera2d",
+    operation_id = "Camera2d.stateAt",
+    request_body = Camera2dStateRequest,
+    responses((status = 200, description = "The sampled 2D camera", body = Camera2dState))
+)]
+#[allow(dead_code)]
+pub(crate) fn camera2d_state_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Sprite3d.create",
+    tag = "Sprite3d",
+    operation_id = "Sprite3d.create",
+    request_body = Sprite3dCreateRequest,
+    responses((status = 200, description = "A new 3D sprite node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite3d_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Line3d.create",
+    tag = "Line3d",
+    operation_id = "Line3d.create",
+    request_body = Line3dCreateRequest,
+    responses((status = 200, description = "A new 3D line node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn line3d_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Triangle3d.create",
+    tag = "Triangle3d",
+    operation_id = "Triangle3d.create",
+    request_body = Triangle3dCreateRequest,
+    responses((status = 200, description = "A new 3D triangle node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn triangle3d_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Mesh3d.create",
+    tag = "Mesh3d",
+    operation_id = "Mesh3d.create",
+    request_body = Mesh3dCreateRequest,
+    responses((status = 200, description = "A new 3D mesh node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn mesh3d_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Camera3d.create",
+    tag = "Camera3d",
+    operation_id = "Camera3d.create",
+    request_body = Camera3dCreateRequest,
+    responses((status = 200, description = "A new 3D camera value", body = Camera3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn camera3d_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene3d.createLine",
+    tag = "Scene3d",
+    operation_id = "Scene3d.createLine",
+    request_body = Line3dCreateRequest,
+    responses((status = 200, description = "A new 3D line node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene3d_create_line() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene3d.createTriangle",
+    tag = "Scene3d",
+    operation_id = "Scene3d.createTriangle",
+    request_body = Triangle3dCreateRequest,
+    responses((status = 200, description = "A new 3D triangle node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene3d_create_triangle() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene3d.createMesh",
+    tag = "Scene3d",
+    operation_id = "Scene3d.createMesh",
+    request_body = Mesh3dCreateRequest,
+    responses((status = 200, description = "A new 3D mesh node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene3d_create_mesh() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene3d.createCamera",
+    tag = "Scene3d",
+    operation_id = "Scene3d.createCamera",
+    request_body = Camera3dCreateRequest,
+    responses((status = 200, description = "A new 3D camera value", body = Camera3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene3d_create_camera() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Object2d.addChild",
+    tag = "Object2d",
+    operation_id = "Object2d.addChild",
+    request_body = Node2dAddChildRequest,
+    responses((status = 200, description = "The updated 2D node", body = Node2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn object2d_add_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Node2d.create",
+    tag = "Node2d",
+    operation_id = "Node2d.create",
+    request_body = Node2dCreateRequest,
+    responses((status = 200, description = "An empty 2D group node", body = Node2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn node2d_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Node2d.addChild",
+    tag = "Node2d",
+    operation_id = "Node2d.addChild",
+    request_body = Node2dAddChildRequest,
+    responses((status = 200, description = "The updated 2D node", body = Node2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn node2d_add_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Node2d.timeRange",
+    tag = "Node2d",
+    operation_id = "Node2d.timeRange",
+    request_body = Node2dTimeRangeRequest,
+    responses((status = 200, description = "The node's keyframed span", body = TimeRangeResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn node2d_time_range() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Sprite2d.create",
+    tag = "Sprite2d",
+    operation_id = "Sprite2d.create",
+    request_body = Scene2dCreateSpriteRequest,
+    responses((status = 200, description = "A new 2D sprite node", body = Node2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite2d_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Camera2d.create",
+    tag = "Camera2d",
+    operation_id = "Camera2d.create",
+    responses((status = 200, description = "A new 2D camera value", body = Camera2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn camera2d_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.createCamera",
+    tag = "Scene2d",
+    operation_id = "Scene2d.createCamera",
+    responses((status = 200, description = "A new 2D camera value", body = Camera2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene2d_create_camera() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Core.math",
+    tag = "Core",
+    operation_id = "Core.math",
+    request_body = MathRequest,
+    responses((status = 200, description = "The stateless math result", body = MathResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn core_math() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Curve.flatten",
+    tag = "Curve",
+    operation_id = "Curve.flatten",
+    request_body = CurveRequest,
+    responses((status = 200, description = "The flattened polyline", body = PointListResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn curve_flatten() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Diagnostics.diagnoseStoryboard",
+    tag = "Diagnostics",
+    operation_id = "Diagnostics.diagnoseStoryboard",
+    request_body = Storyboard,
+    responses((status = 200, description = "Diagnostics for the storyboard model", body = DiagnosticReport))
+)]
+#[allow(dead_code)]
+pub(crate) fn diagnose_storyboard_model() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Diagnostics.diagnoseBeatmap",
+    tag = "Diagnostics",
+    operation_id = "Diagnostics.diagnoseBeatmap",
+    request_body = Beatmap,
+    responses((status = 200, description = "Diagnostics for the beatmap model", body = DiagnosticReport))
+)]
+#[allow(dead_code)]
+pub(crate) fn diagnose_beatmap_model() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.call",
+    tag = "Keyframe",
+    operation_id = "Keyframe.call",
+    request_body = HelperRequest,
+    responses((status = 200, description = "The keyframe helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_call() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.call",
+    tag = "Timeline",
+    operation_id = "Timeline.call",
+    request_body = HelperRequest,
+    responses((status = 200, description = "The timeline helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_call() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.call",
+    tag = "Color",
+    operation_id = "Color.call",
+    request_body = HelperRequest,
+    responses((status = 200, description = "The color helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_call() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.call",
+    tag = "Command",
+    operation_id = "Command.call",
+    request_body = HelperRequest,
+    responses((status = 200, description = "The command helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_call() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Origin.call",
+    tag = "Origin",
+    operation_id = "Origin.call",
+    request_body = HelperRequest,
+    responses((status = 200, description = "The origin helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn origin_call() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.call",
+    tag = "Easing",
+    operation_id = "Easing.call",
+    request_body = HelperRequest,
+    responses((status = 200, description = "The easing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_call() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Object3d.parseObj",
+    tag = "Object3d",
+    operation_id = "Object3d.parseObj",
+    request_body = ParseObjRequest,
+    responses((status = 200, description = "The parsed mesh node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn object3d_parse_obj() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Object3d.parseStl",
+    tag = "Object3d",
+    operation_id = "Object3d.parseStl",
+    request_body = ParseBytesRequest,
+    responses((status = 200, description = "The parsed mesh node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn object3d_parse_stl() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Object3d.parseGltf",
+    tag = "Object3d",
+    operation_id = "Object3d.parseGltf",
+    request_body = ParseBytesRequest,
+    responses((status = 200, description = "The parsed mesh node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn object3d_parse_gltf() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Subdivision.sprite",
+    tag = "Subdivision",
+    operation_id = "Subdivision.sprite",
+    request_body = SubdivisionRequest,
+    responses((status = 200, description = "The subdivision cells", body = SubdivisionResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn subdivision_sprite() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Procedural.generate",
+    tag = "Procedural",
+    operation_id = "Procedural.generate",
+    request_body = SpriteGenerateRequest,
+    responses((status = 200, description = "The generated sprite manifest", body = SpriteManifestResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn procedural_generate() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Text.layout",
+    tag = "Text",
+    operation_id = "Text.layout",
+    request_body = TextLayoutRequest,
+    responses((status = 200, description = "The laid-out glyphs", body = TextLayoutResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn text_layout() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Text.plane",
+    tag = "Text",
+    operation_id = "Text.plane",
+    request_body = TextLayoutRequest,
+    responses((status = 200, description = "A text node ready for a scene", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn text_plane() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Animation.info",
+    tag = "Animation",
+    operation_id = "Animation.info",
+    request_body = HandleRequest,
+    responses((status = 200, description = "The sprite's animation metadata", body = AnimationMeta))
+)]
+#[allow(dead_code)]
+pub(crate) fn animation_info() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Animation.frameAt",
+    tag = "Animation",
+    operation_id = "Animation.frameAt",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The active animation frame", body = FrameIndexResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn animation_frame_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sample.create",
+    tag = "Sample",
+    operation_id = "Sample.create",
+    request_body = CreateSampleRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sample_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.timingPointAt",
+    tag = "Beatmap",
+    operation_id = "Beatmap.timingPointAt",
+    request_body = BeatmapTimeRequest,
+    responses((status = 200, description = "The active red timing point", body = ControlPoint))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_timing_point_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.controlPointAt",
+    tag = "Beatmap",
+    operation_id = "Beatmap.controlPointAt",
+    request_body = BeatmapTimeRequest,
+    responses((status = 200, description = "The active control point, if any", body = OptionalControlPointResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_control_point_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.bpmAt",
+    tag = "Beatmap",
+    operation_id = "Beatmap.bpmAt",
+    request_body = BeatmapTimeRequest,
+    responses((status = 200, description = "The BPM at the time", body = BeatmapBpmResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_bpm_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.beatDurationAt",
+    tag = "Beatmap",
+    operation_id = "Beatmap.beatDurationAt",
+    request_body = BeatmapTimeRequest,
+    responses((status = 200, description = "The beat duration at the time", body = BeatmapBpmResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_beat_duration_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.hitObjectCount",
+    tag = "Beatmap",
+    operation_id = "Beatmap.hitObjectCount",
+    request_body = Beatmap,
+    responses((status = 200, description = "The number of hit objects", body = BeatmapCountResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_hit_object_count() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/ControlPoint.bpm",
+    tag = "ControlPoint",
+    operation_id = "ControlPoint.bpm",
+    request_body = ControlPointValueRequest,
+    responses((status = 200, description = "The BPM for the control point", body = ControlPointBpmResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn control_point_bpm() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/ControlPoint.isInherited",
+    tag = "ControlPoint",
+    operation_id = "ControlPoint.isInherited",
+    request_body = ControlPointValueRequest,
+    responses((status = 200, description = "Whether the control point is inherited", body = ControlPointInheritedResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn control_point_is_inherited() {}

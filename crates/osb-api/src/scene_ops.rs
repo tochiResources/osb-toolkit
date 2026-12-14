@@ -1,0 +1,322 @@
+//! Scene and object value operations: the class-scoped factories/operations for
+//! the 2D/3D object hierarchy, plus the generator's scene and transaction
+//! surface. These are value-in/value-out requests; the runtime remains the
+//! source of truth for construction and baking.
+
+use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
+
+use crate::enums::{OsbLayer, OsbOrigin};
+use crate::math::{Color4, Matrix4, Vector2, Vector3};
+use crate::storyboarding2d::{Camera2dInput, Node2dInput, Scene2dInput};
+use crate::storyboarding3d::{Camera3dInput, Node3dInput, Scene3dInput};
+
+/// The dimension of an empty scene created by the generator.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub enum SceneKind {
+    /// A 2D scene.
+    Scene2d,
+    /// A 3D scene.
+    Scene3d,
+}
+
+/// A 2D-or-3D scene value. Exactly one field is expected.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct SceneInput {
+    /// A 2D scene.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scene2d: Option<Scene2dInput>,
+    /// A 3D scene.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scene3d: Option<Scene3dInput>,
+}
+
+/// A `Generator.createScene` request: the scene dimension.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct SceneCreateRequest {
+    /// The dimension of the empty scene.
+    pub kind: SceneKind,
+}
+
+/// A `Generator.generateScene` request: the scene to bake.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct SceneGenerateRequest {
+    /// The 2D or 3D scene.
+    pub scene: SceneInput,
+}
+
+/// A 2D-or-3D node value returned by the common generator factories.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct SceneNodeValue {
+    /// A 2D node.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub node2d: Option<Node2dInput>,
+    /// A 3D node.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub node3d: Option<Node3dInput>,
+}
+
+/// A 2D-or-3D camera value returned by the common generator factories.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct SceneCameraValue {
+    /// A 2D camera.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub camera2d: Option<Camera2dInput>,
+    /// A 3D camera.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub camera3d: Option<Camera3dInput>,
+}
+
+/// A `Generator.createNode` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorNodeCreateRequest {
+    /// The scene dimension.
+    pub dimension: SceneKind,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+}
+
+/// A `Generator.createSprite` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorSpriteCreateRequest {
+    /// The scene dimension.
+    pub dimension: SceneKind,
+    /// The sprite texture path.
+    pub texture_path: String,
+    /// The 2D anchor origin (used for `scene2d`).
+    #[serde(default)]
+    pub origin: Option<OsbOrigin>,
+    /// The 3D anchor origin id (used for `scene3d`).
+    #[serde(default)]
+    pub origin3d: Option<u8>,
+    /// Whether the sprite composites additively.
+    #[serde(default)]
+    pub additive: Option<bool>,
+}
+
+/// A `Generator.createCamera` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorCameraCreateRequest {
+    /// The scene dimension.
+    pub dimension: SceneKind,
+    /// The 3D projection kind (ignored for 2D cameras).
+    #[serde(default)]
+    pub kind: Option<crate::storyboarding3d::Camera3dKind>,
+}
+
+/// A `Node3d.create` request: an empty group node.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+pub struct Node3dCreateRequest {
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer this node writes to.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+}
+
+/// A `Node3d.addChild` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Node3dAddChildRequest {
+    /// The node to update.
+    pub node: Node3dInput,
+    /// The child to append.
+    pub child: Node3dInput,
+}
+
+/// A `Node3d.timeRange` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Node3dTimeRangeRequest {
+    /// The node to inspect.
+    pub node: Node3dInput,
+}
+
+/// A keyframed span (`None` when a node has no keys).
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+pub struct TimeRangeResult {
+    /// The earliest keyframe time.
+    #[serde(default)]
+    pub start: Option<f64>,
+    /// The latest keyframe time.
+    #[serde(default)]
+    pub end: Option<f64>,
+}
+
+/// A sampled 3D object state.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dState {
+    /// The accumulated world transform.
+    pub world_transform: Matrix4,
+    /// The inherited tint.
+    pub color: Color4,
+    /// The inherited opacity.
+    pub opacity: f64,
+    /// Accumulated Euler rotation in radians.
+    pub rotation_xyz: Vector3,
+    /// Accumulated painter's-algorithm depth.
+    pub z_depth: f64,
+    /// The world-transform determinant (negative means mirrored).
+    pub determinant: f64,
+}
+
+/// A sampled 2D object state.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dState {
+    /// Sampled translation.
+    pub position: Vector2,
+    /// Sampled per-axis scale.
+    pub scale: Vector2,
+    /// Sampled rotation in radians.
+    pub rotation: f64,
+    /// Sampled opacity.
+    pub opacity: f64,
+    /// Sampled tint.
+    pub color: Color4,
+    /// Sampled anchor offset.
+    pub anchor: Vector2,
+}
+
+/// A sampled 2D camera state.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera2dState {
+    /// Sampled camera position.
+    pub position: Vector2,
+    /// Sampled zoom.
+    pub zoom: Vector2,
+    /// Sampled roll.
+    pub rotation: f64,
+    /// Sampled anchor.
+    pub anchor: Vector2,
+}
+
+/// A request to sample a 3D node.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Object3dStateRequest {
+    /// The node to sample.
+    pub node: Node3dInput,
+    /// The sample time in milliseconds.
+    pub time: f64,
+}
+
+/// A request to sample a 2D node.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Object2dStateRequest {
+    /// The node to sample.
+    pub node: Node2dInput,
+    /// The sample time in milliseconds.
+    pub time: f64,
+}
+
+/// A request to sample a 3D camera.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Camera3dStateRequest {
+    /// The camera to sample.
+    pub camera: Camera3dInput,
+    /// The sample time in milliseconds.
+    pub time: f64,
+}
+
+/// A request to sample a 2D camera.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Camera2dStateRequest {
+    /// The camera to sample.
+    pub camera: Camera2dInput,
+    /// The sample time in milliseconds.
+    pub time: f64,
+}
+
+/// A `Sprite3d.create` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Sprite3dCreateRequest {
+    /// The sprite texture path.
+    pub texture_path: String,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// Whether the sprite composites additively.
+    #[serde(default)]
+    pub additive: Option<bool>,
+}
+
+/// A `Line3d.create` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Line3dCreateRequest {
+    /// The line texture path.
+    pub texture_path: String,
+    /// The line anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
+/// A `Triangle3d.create` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Triangle3dCreateRequest {
+    /// The triangle texture path.
+    pub texture_path: String,
+    /// The triangle anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
+/// A `Mesh3d.create` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+pub struct Mesh3dCreateRequest {
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+}
+
+/// A `Camera3d.create` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+pub struct Camera3dCreateRequest {
+    /// The camera projection (default perspective).
+    #[serde(default)]
+    pub kind: Option<crate::storyboarding3d::Camera3dKind>,
+}
+
+/// A `Node2d.create` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+pub struct Node2dCreateRequest {
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer this node writes to.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+}
+
+/// A `Node2d.addChild` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Node2dAddChildRequest {
+    /// The node to update.
+    pub node: Node2dInput,
+    /// The child to append.
+    pub child: Node2dInput,
+}
+
+/// A `Node2d.timeRange` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Node2dTimeRangeRequest {
+    /// The node to inspect.
+    pub node: Node2dInput,
+}
