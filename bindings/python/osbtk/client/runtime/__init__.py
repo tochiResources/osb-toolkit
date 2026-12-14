@@ -7,6 +7,7 @@ from .control_point import ControlPoint
 from .generator import Generator
 from .helpers import Helpers
 from .layer import Layer
+from .line2d import Line2d
 from .line3d import Line3d
 from .mesh3d import Mesh3d
 from .node2d import Node2d
@@ -21,4 +22,4 @@ from .sprite2d import Sprite2d
 from .sprite3d import Sprite3d
 from .triangle3d import Triangle3d
 
-__all__ = ["Animation", "Audio", "Beatmap", "Camera2d", "Camera3d", "ControlPoint", "Generator", "Helpers", "Layer", "Line3d", "Mesh3d", "Node2d", "Node3d", "Object2d", "Object3d", "Sample", "Scene2d", "Scene3d", "Sprite", "Sprite2d", "Sprite3d", "Triangle3d"]
+__all__ = ["Animation", "Audio", "Beatmap", "Camera2d", "Camera3d", "ControlPoint", "Generator", "Helpers", "Layer", "Line2d", "Line3d", "Mesh3d", "Node2d", "Node3d", "Object2d", "Object3d", "Sample", "Scene2d", "Scene3d", "Sprite", "Sprite2d", "Sprite3d", "Triangle3d"]

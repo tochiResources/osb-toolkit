@@ -70,6 +70,28 @@ pub struct Sprite2dInput {
     pub commands: Vec<StoryboardCommand>,
 }
 
+/// A line/capsule leaf inside a 2D scene.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Line2dInput {
+    /// The line texture path (relative to the mapset).
+    pub texture_path: String,
+    /// The texture anchor origin.
+    pub origin: OsbOrigin,
+    /// The line start point in local coordinates.
+    #[serde(default)]
+    pub start: Option<Channel2d>,
+    /// The line end point in local coordinates.
+    #[serde(default)]
+    pub end: Option<Channel2d>,
+    /// The line thickness in pixels.
+    #[serde(default)]
+    pub thickness: Option<Channel2d>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
 /// A timeline keyframe: a time, a value vector and an optional easing id.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
@@ -149,6 +171,9 @@ pub struct Node2dInput {
     /// A sprite leaf; absent for a group node.
     #[serde(default)]
     pub sprite: Option<Sprite2dInput>,
+    /// A line leaf; absent for other node kinds.
+    #[serde(default)]
+    pub line: Option<Line2dInput>,
     /// The node's per-field transform timeline.
     #[serde(default)]
     pub timeline: Option<TransformTimeline2dInput>,

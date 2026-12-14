@@ -84,6 +84,8 @@ type ClientAPI struct {
 
 	LayerAPI *LayerService
 
+	Line2dAPI *Line2dService
+
 	Line3dAPI *Line3dService
 
 	MediaAPI *MediaService
@@ -161,6 +163,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.ImageGenAPI = (*ImageGenService)(&c.common)
 	c.KeyframeAPI = (*KeyframeService)(&c.common)
 	c.LayerAPI = (*LayerService)(&c.common)
+	c.Line2dAPI = (*Line2dService)(&c.common)
 	c.Line3dAPI = (*Line3dService)(&c.common)
 	c.MediaAPI = (*MediaService)(&c.common)
 	c.Mesh3dAPI = (*Mesh3dService)(&c.common)

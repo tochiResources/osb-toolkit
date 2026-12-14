@@ -396,6 +396,16 @@ type LayerHandleOptions struct {
 	Name string
 }
 
+// A `Line2d.create` request.
+type Line2dCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The line anchor origin.
+	Origin *osbtk.OsbOrigin
+	// The line texture path.
+	TexturePath string
+}
+
 // A `Line3d.create` request.
 type Line3dCreateOptions struct {
 	// The texture size used for scale conversion.

@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.Line2dInput;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Sprite2dInput;
 import moe.tochi.osbtk.model.Transform2dInput;
@@ -82,6 +83,11 @@ public class Node2dInput {
   @SerializedName(SERIALIZED_NAME_LAYER)
   @javax.annotation.Nullable
   private OsbLayer layer;
+
+  public static final String SERIALIZED_NAME_LINE = "line";
+  @SerializedName(SERIALIZED_NAME_LINE)
+  @javax.annotation.Nullable
+  private Line2dInput line;
 
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -209,6 +215,25 @@ public class Node2dInput {
   }
 
 
+  public Node2dInput line(@javax.annotation.Nullable Line2dInput line) {
+    this.line = line;
+    return this;
+  }
+
+  /**
+   * A line leaf; absent for other node kinds.
+   * @return line
+   */
+  @javax.annotation.Nullable
+  public Line2dInput getLine() {
+    return line;
+  }
+
+  public void setLine(@javax.annotation.Nullable Line2dInput line) {
+    this.line = line;
+  }
+
+
   public Node2dInput name(@javax.annotation.Nullable String name) {
     this.name = name;
     return this;
@@ -300,6 +325,7 @@ public class Node2dInput {
         Objects.equals(this.inheritsOpacity, node2dInput.inheritsOpacity) &&
         Objects.equals(this.inheritsTransform, node2dInput.inheritsTransform) &&
         Objects.equals(this.layer, node2dInput.layer) &&
+        Objects.equals(this.line, node2dInput.line) &&
         Objects.equals(this.name, node2dInput.name) &&
         Objects.equals(this.sprite, node2dInput.sprite) &&
         Objects.equals(this.timeline, node2dInput.timeline) &&
@@ -312,7 +338,7 @@ public class Node2dInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(children, inheritsColor, inheritsOpacity, inheritsTransform, layer, name, sprite, timeline, transform);
+    return Objects.hash(children, inheritsColor, inheritsOpacity, inheritsTransform, layer, line, name, sprite, timeline, transform);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -331,6 +357,7 @@ public class Node2dInput {
     sb.append("    inheritsOpacity: ").append(toIndentedString(inheritsOpacity)).append("\n");
     sb.append("    inheritsTransform: ").append(toIndentedString(inheritsTransform)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
+    sb.append("    line: ").append(toIndentedString(line)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    timeline: ").append(toIndentedString(timeline)).append("\n");
@@ -353,7 +380,7 @@ public class Node2dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "name", "sprite", "timeline", "transform"));
+    openapiFields = new HashSet<String>(Arrays.asList("children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "name", "sprite", "timeline", "transform"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -397,6 +424,10 @@ public class Node2dInput {
       // validate the optional field `layer`
       if (jsonObj.get("layer") != null && !jsonObj.get("layer").isJsonNull()) {
         OsbLayer.validateJsonElement(jsonObj.get("layer"));
+      }
+      // validate the optional field `line`
+      if (jsonObj.get("line") != null && !jsonObj.get("line").isJsonNull()) {
+        Line2dInput.validateJsonElement(jsonObj.get("line"));
       }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));

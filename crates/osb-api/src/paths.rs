@@ -57,11 +57,12 @@ use crate::runtime_classes::{
 use crate::scene_ops::{
     Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dStateRequest,
     GeneratorCameraCreateRequest, GeneratorNodeCreateRequest, GeneratorSegmentRequest,
-    GeneratorSpriteCreateRequest, Line3dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest,
-    Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest,
-    Node3dTimeRangeRequest, Object2dState, Object2dStateRequest, Object3dState,
-    Object3dStateRequest, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest, SceneInput,
-    SceneNodeValue, Sprite3dCreateRequest, TimeRangeResult, Triangle3dCreateRequest,
+    GeneratorSpriteCreateRequest, Line2dCreateRequest, Line3dCreateRequest, Mesh3dCreateRequest,
+    Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest,
+    Node3dCreateRequest, Node3dTimeRangeRequest, Object2dState, Object2dStateRequest,
+    Object3dState, Object3dStateRequest, SceneCameraValue, SceneCreateRequest,
+    SceneGenerateRequest, SceneInput, SceneNodeValue, Sprite3dCreateRequest, TimeRangeResult,
+    Triangle3dCreateRequest,
 };
 use crate::storyboard::Storyboard;
 use crate::storyboarding2d::{
@@ -1264,6 +1265,17 @@ pub(crate) fn camera2d_state_at() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn sprite3d_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Line2d.create",
+    tag = "Line2d",
+    operation_id = "Line2d.create",
+    request_body = Line2dCreateRequest,
+    responses((status = 200, description = "A new 2D line node", body = Node2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn line2d_create() {}
 
 #[utoipa::path(
     post,

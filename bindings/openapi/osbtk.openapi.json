@@ -1513,6 +1513,36 @@
         }
       }
     },
+    "/bridge/Line2d.create": {
+      "post": {
+        "tags": [
+          "Line2d"
+        ],
+        "operationId": "Line2d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Line2dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 2D line node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Line3d.create": {
       "post": {
         "tags": [
@@ -7800,6 +7830,103 @@
           }
         }
       },
+      "Line2dCreateRequest": {
+        "type": "object",
+        "description": "A `Line2d.create` request.",
+        "required": [
+          "texturePath"
+        ],
+        "properties": {
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The texture size used for scale conversion."
+          },
+          "origin": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbOrigin",
+                "description": "The line anchor origin."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The line texture path."
+          }
+        }
+      },
+      "Line2dInput": {
+        "type": "object",
+        "description": "A line/capsule leaf inside a 2D scene.",
+        "required": [
+          "texturePath",
+          "origin"
+        ],
+        "properties": {
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The texture size used for scale conversion."
+          },
+          "end": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The line end point in local coordinates."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The texture anchor origin."
+          },
+          "start": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The line start point in local coordinates."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The line texture path (relative to the mapset)."
+          },
+          "thickness": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The line thickness in pixels."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
       "Line3dCreateRequest": {
         "type": "object",
         "description": "A `Line3d.create` request.",
@@ -8131,6 +8258,17 @@
               {
                 "$ref": "#/components/schemas/OsbLayer",
                 "description": "The osu! layer this node's sprites are written to."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "line": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Line2dInput",
+                "description": "A line leaf; absent for other node kinds."
               },
               {
                 "type": "null"

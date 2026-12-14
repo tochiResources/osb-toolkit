@@ -823,6 +823,27 @@ public sealed class LayerHandleOptions
 }
 
 /// <summary>
+/// A `Line2d.create` request.
+/// </summary>
+public sealed class Line2dCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// The line anchor origin.
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The line texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
 /// A `Line3d.create` request.
 /// </summary>
 public sealed class Line3dCreateOptions

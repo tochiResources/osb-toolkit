@@ -66,6 +66,7 @@ pub fn exec(request: &str) -> String {
         "Node2d.timeRange" => crate::scene_ops::node2d_time_range(&value),
         "Sprite3d.create" => crate::scene_ops::sprite3d_create(&value),
         "Sprite2d.create" => crate::scene_ops::sprite2d_create(&value),
+        "Line2d.create" => crate::scene_ops::line2d_create(&value),
         "Line3d.create" => crate::scene_ops::line3d_create(&value),
         "Triangle3d.create" => crate::scene_ops::triangle3d_create(&value),
         "Mesh3d.create" => crate::scene_ops::mesh3d_create(&value),

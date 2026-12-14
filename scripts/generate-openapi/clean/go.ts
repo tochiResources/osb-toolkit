@@ -445,6 +445,7 @@ const clientkitRuntime = new Set([
   'Camera2d',
   'Camera3d',
   'ControlPoint',
+  'Line2d',
   'Line3d',
   'Mesh3d',
   'Node2d',

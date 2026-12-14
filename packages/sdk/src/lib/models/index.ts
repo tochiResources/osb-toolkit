@@ -109,6 +109,8 @@ export * from './Keyframe3';
 export * from './Keyframe4';
 export * from './LayerHandle';
 export * from './LayerHandleRequest';
+export * from './Line2dCreateRequest';
+export * from './Line2dInput';
 export * from './Line3dCreateRequest';
 export * from './LineCap';
 export * from './LineIntersectRequest';

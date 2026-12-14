@@ -427,6 +427,16 @@ class LayerHandleOptions:
     name: str
 
 @dataclass
+class Line2dCreateOptions:
+    """A `Line2d.create` request."""
+    # The line texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The line anchor origin.
+    origin: Optional[OsbOrigin] = None
+
+@dataclass
 class Line3dCreateOptions:
     """A `Line3d.create` request."""
     # The line texture path.

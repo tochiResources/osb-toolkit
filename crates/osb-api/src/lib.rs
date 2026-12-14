@@ -91,17 +91,18 @@ pub use runtime_classes::{
     DiagnosticsReportResult, FrameIndexResult, OptionalControlPointResult,
 };
 pub use scene_ops::{
-    Camera3dCreateRequest, GeneratorSegmentRequest, Line3dCreateRequest, Mesh3dCreateRequest,
-    Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest,
-    Node3dCreateRequest, Node3dTimeRangeRequest, SceneCreateRequest, SceneGenerateRequest,
-    SceneInput, SceneKind, Sprite3dCreateRequest, TimeRangeResult, Triangle3dCreateRequest,
+    Camera3dCreateRequest, GeneratorSegmentRequest, Line2dCreateRequest, Line3dCreateRequest,
+    Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest,
+    Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest, SceneCreateRequest,
+    SceneGenerateRequest, SceneInput, SceneKind, Sprite3dCreateRequest, TimeRangeResult,
+    Triangle3dCreateRequest,
 };
 pub use storyboard::{
     CommandValue, ParameterValue, Storyboard, StoryboardCommand, StoryboardCommandKind,
     StoryboardLayer, StoryboardLoop, StoryboardSample, StoryboardSprite, StoryboardTrigger,
 };
 pub use storyboarding2d::{
-    Camera2dInput, Channel2d, Keyframe2d, Node2dInput, Scene2dAddChildRequest,
+    Camera2dInput, Channel2d, Keyframe2d, Line2dInput, Node2dInput, Scene2dAddChildRequest,
     Scene2dCreateNodeRequest, Scene2dCreateSpriteRequest, Scene2dGenerateRequest, Scene2dInput,
     Scene2dTimeRangeRequest, Scene2dTimeRangeResult, Sprite2dInput, TimelineClipInput,
     TimelineInput, TimelineKeyInput, Transform2dInput, TransformTimeline2dInput,

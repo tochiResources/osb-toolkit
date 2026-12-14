@@ -40,6 +40,7 @@ type Client struct {
 	ControlPoint *cleanruntime.ControlPoint
 	Generator    *cleanruntime.Generator
 	Helpers      *cleanruntime.Helpers
+	Line2d       *cleanruntime.Line2d
 	Line3d       *cleanruntime.Line3d
 	Mesh3d       *cleanruntime.Mesh3d
 	Node2d       *cleanruntime.Node2d
@@ -88,6 +89,7 @@ func New() (*Client, error) {
 		ControlPoint: cleanruntime.NewControlPoint(api.ControlPointAPI),
 		Generator:    cleanruntime.NewGenerator(api.GeneratorAPI),
 		Helpers:      cleanruntime.NewHelpers(api.HelpersAPI),
+		Line2d:       cleanruntime.NewLine2d(api.Line2dAPI),
 		Line3d:       cleanruntime.NewLine3d(api.Line3dAPI),
 		Mesh3d:       cleanruntime.NewMesh3d(api.Mesh3dAPI),
 		Node2d:       cleanruntime.NewNode2d(api.Node2dAPI),

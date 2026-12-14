@@ -29,6 +29,8 @@ type Node2dInput struct {
 	InheritsTransform NullableBool `json:"inheritsTransform,omitempty"`
 	// The osu! layer this node's sprites are written to.
 	Layer NullableOsbLayer `json:"layer,omitempty"`
+	// A line leaf; absent for other node kinds.
+	Line NullableLine2dInput `json:"line,omitempty"`
 	// A label for debugging.
 	Name NullableString `json:"name,omitempty"`
 	// A sprite leaf; absent for a group node.
@@ -260,6 +262,49 @@ func (o *Node2dInput) UnsetLayer() {
 	o.Layer.Unset()
 }
 
+// GetLine returns the Line field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node2dInput) GetLine() Line2dInput {
+	if o == nil || IsNil(o.Line.Get()) {
+		var ret Line2dInput
+		return ret
+	}
+	return *o.Line.Get()
+}
+
+// GetLineOk returns a tuple with the Line field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node2dInput) GetLineOk() (*Line2dInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Line.Get(), o.Line.IsSet()
+}
+
+// HasLine returns a boolean if a field has been set.
+func (o *Node2dInput) HasLine() bool {
+	if o != nil && o.Line.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLine gets a reference to the given NullableLine2dInput and assigns it to the Line field.
+func (o *Node2dInput) SetLine(v Line2dInput) {
+	o.Line.Set(&v)
+}
+
+// SetLineNil sets the value for Line to be an explicit nil
+func (o *Node2dInput) SetLineNil() {
+	o.Line.Set(nil)
+}
+
+// UnsetLine ensures that no value is present for Line, not even an explicit nil
+func (o *Node2dInput) UnsetLine() {
+	o.Line.Unset()
+}
+
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Node2dInput) GetName() string {
 	if o == nil || IsNil(o.Name.Get()) {
@@ -456,6 +501,9 @@ func (o Node2dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Layer.IsSet() {
 		toSerialize["layer"] = o.Layer.Get()
+	}
+	if o.Line.IsSet() {
+		toSerialize["line"] = o.Line.Get()
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()

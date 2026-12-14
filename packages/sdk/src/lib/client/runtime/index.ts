@@ -7,6 +7,7 @@ export { ControlPoint } from './ControlPoint';
 export { Generator } from './Generator';
 export { Helpers } from './Helpers';
 export { Layer } from './Layer';
+export { Line2d } from './Line2d';
 export { Line3d } from './Line3d';
 export { Mesh3d } from './Mesh3d';
 export { Node2d } from './Node2d';

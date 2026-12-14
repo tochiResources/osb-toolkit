@@ -241,11 +241,21 @@ public class SdkTests
                 TexturePath = "sb/dot.png",
             }
         );
-        Scene2dInput scene = Entry.Scene2d.AddChild(sprite, new Scene2dInput(root: root));
+        Scene2dInput withSprite = Entry.Scene2d.AddChild(sprite, new Scene2dInput(root: root));
+        Node2dInput line = Entry.Line2d.Create(
+            new Line2dCreateOptions
+            {
+                TexturePath = "sb/line.png",
+                Origin = OsbOrigin.CentreLeft,
+                BitmapSize = [100, 100],
+            }
+        );
+        Assert.NotNull(line.Line);
+        Scene2dInput scene = Entry.Scene2d.AddChild(line, withSprite);
         Scene2dTimeRangeResult range = Entry.Scene2d.TimeRange(scene);
         Assert.NotNull(range);
         Storyboard storyboard = Entry.Scene2d.Generate(scene);
-        Assert.Single(storyboard.Layers.SelectMany(layer => layer.Sprites));
+        Assert.Equal(2, storyboard.Layers.SelectMany(layer => layer.Sprites).Count());
     }
 
     [Fact]

@@ -9,6 +9,7 @@ import {
   HelpersAPI,
   ImageAPI,
   ImageGenAPI,
+  Line2dAPI,
   MediaAPI,
   Object2dAPI,
   Object3dAPI,
@@ -25,6 +26,7 @@ import {
   Generator as GeneratorClient,
   Image,
   ImageGen,
+  Line2d,
   Media,
   Object2d,
   Object3d,
@@ -47,6 +49,7 @@ export {
   Diagnostics,
   Image,
   ImageGen,
+  Line2d,
   Media,
   Optimize,
   Scene2d,
@@ -108,6 +111,8 @@ export interface Client {
   media: Media;
   /** The 2D scene library: bake a `Scene2d` into a storyboard. */
   scene2d: Scene2d;
+  /** The 2D line value library. */
+  line2d: Line2d;
   /** The 3D scene library: generate 2D command spans from a `Scene3d`. */
   scene3d: Scene3d;
   /** The 2D object-value library. */
@@ -141,6 +146,7 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     imageGen: new ImageGen(new ImageGenAPI(configuration)),
     media: new Media(new MediaAPI(configuration)),
     scene2d: new Scene2d(new Scene2dAPI(configuration)),
+    line2d: new Line2d(new Line2dAPI(configuration)),
     scene3d: new Scene3d(new Scene3dAPI(configuration)),
     object2d: new Object2d(new Object2dAPI(configuration)),
     object3d: new Object3d(new Object3dAPI(configuration)),

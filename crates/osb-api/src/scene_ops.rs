@@ -275,6 +275,20 @@ pub struct Line3dCreateRequest {
     pub bitmap_size: Option<[f64; 2]>,
 }
 
+/// A `Line2d.create` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Line2dCreateRequest {
+    /// The line texture path.
+    pub texture_path: String,
+    /// The line anchor origin.
+    #[serde(default)]
+    pub origin: Option<OsbOrigin>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
 /// A `Triangle3d.create` request.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

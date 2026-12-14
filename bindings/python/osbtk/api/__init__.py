@@ -19,6 +19,7 @@ from osbtk.api.image_api import ImageAPI
 from osbtk.api.image_gen_api import ImageGenAPI
 from osbtk.api.keyframe_api import KeyframeAPI
 from osbtk.api.layer_api import LayerAPI
+from osbtk.api.line2d_api import Line2dAPI
 from osbtk.api.line3d_api import Line3dAPI
 from osbtk.api.media_api import MediaAPI
 from osbtk.api.mesh3d_api import Mesh3dAPI

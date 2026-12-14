@@ -27,6 +27,13 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from './OsbLayer';
+import type { Line2dInput } from './Line2dInput';
+import {
+    Line2dInputFromJSON,
+    Line2dInputFromJSONTyped,
+    Line2dInputToJSON,
+    Line2dInputToJSONTyped,
+} from './Line2dInput';
 import type { Transform2dInput } from './Transform2dInput';
 import {
     Transform2dInputFromJSON,
@@ -69,6 +76,10 @@ export interface Node2dInput {
      */
     layer?: OsbLayer | null;
     /**
+     * A line leaf; absent for other node kinds.
+     */
+    line?: Line2dInput | null;
+    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -110,6 +121,7 @@ export function Node2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'inheritsOpacity': json['inheritsOpacity'] === undefined ? undefined : json['inheritsOpacity'] === null ? null : json['inheritsOpacity'],
         'inheritsTransform': json['inheritsTransform'] === undefined ? undefined : json['inheritsTransform'] === null ? null : json['inheritsTransform'],
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'line': json['line'] === undefined ? undefined : json['line'] === null ? null : Line2dInputFromJSON(json['line']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : Sprite2dInputFromJSON(json['sprite']),
         'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline2dInputFromJSON(json['timeline']),
@@ -133,6 +145,7 @@ export function Node2dInputToJSONTyped(value?: Node2dInput | null, ignoreDiscrim
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsTransform': value['inheritsTransform'],
         'layer': OsbLayerToJSON(value['layer']),
+        'line': Line2dInputToJSON(value['line']),
         'name': value['name'],
         'sprite': Sprite2dInputToJSON(value['sprite']),
         'timeline': TransformTimeline2dInputToJSON(value['timeline']),

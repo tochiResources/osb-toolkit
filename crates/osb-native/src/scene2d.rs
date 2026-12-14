@@ -115,4 +115,30 @@ mod tests {
         assert!(output.contains("sb/dot.png"), "output: {output}");
         assert!(!output.contains("\"error\""), "output: {output}");
     }
+
+    #[test]
+    fn generates_a_2d_line() {
+        let value = serde_json::json!({
+            "input": {
+                "root": {
+                    "children": [{
+                        "line": {
+                            "texturePath": "sb/line.png",
+                            "origin": "CentreLeft",
+                            "start": { "keys": [{ "time": 0, "value": [10, 20] }] },
+                            "end": { "keys": [{ "time": 0, "value": [110, 20] }] },
+                            "thickness": { "keys": [{ "time": 0, "value": [4] }] },
+                            "bitmapSize": [100, 100]
+                        }
+                    }]
+                },
+                "startTime": 0,
+                "endTime": 16
+            }
+        });
+        let output = generate_scene2d(&value);
+        assert!(!output.contains("\"error\""), "output: {output}");
+        assert!(output.contains("sb/line.png"), "output: {output}");
+        assert!(output.contains("\"scale\""), "output: {output}");
+    }
 }

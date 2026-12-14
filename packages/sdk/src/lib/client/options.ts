@@ -888,6 +888,28 @@ export function isLayerHandleOptions(value: unknown): value is LayerHandleOption
 }
 
 /**
+ * A `Line2d.create` request.
+ */
+export interface Line2dCreateOptions {
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The line anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The line texture path.
+     */
+    texturePath: string;
+}
+
+export function isLine2dCreateOptions(value: unknown): value is Line2dCreateOptions {
+    return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
  * A `Line3d.create` request.
  */
 export interface Line3dCreateOptions {

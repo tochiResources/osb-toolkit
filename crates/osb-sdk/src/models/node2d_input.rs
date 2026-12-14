@@ -49,6 +49,14 @@ pub struct Node2dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub layer: Option<Option<models::OsbLayer>>,
+    /// A line leaf; absent for other node kinds.
+    #[serde(
+        rename = "line",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub line: Option<Option<Box<models::Line2dInput>>>,
     /// A label for debugging.
     #[serde(
         rename = "name",
@@ -92,6 +100,7 @@ impl Node2dInput {
             inherits_opacity: None,
             inherits_transform: None,
             layer: None,
+            line: None,
             name: None,
             sprite: None,
             timeline: None,

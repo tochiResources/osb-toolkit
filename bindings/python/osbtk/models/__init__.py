@@ -122,6 +122,8 @@ from osbtk.models.keyframe3 import Keyframe3
 from osbtk.models.keyframe4 import Keyframe4
 from osbtk.models.layer_handle import LayerHandle
 from osbtk.models.layer_handle_request import LayerHandleRequest
+from osbtk.models.line2d_create_request import Line2dCreateRequest
+from osbtk.models.line2d_input import Line2dInput
 from osbtk.models.line3d_create_request import Line3dCreateRequest
 from osbtk.models.line_cap import LineCap
 from osbtk.models.line_intersect_request import LineIntersectRequest

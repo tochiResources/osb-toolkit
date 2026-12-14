@@ -43,6 +43,11 @@ pub trait Object2d: std::fmt::Debug + Send + Sync {
         None
     }
 
+    /// The line leaf attached to this object, if any.
+    fn line(&self) -> Option<&Line2d> {
+        None
+    }
+
     /// This object's transform node, if it has one (every built-in object does).
     fn node(&self) -> Option<&Node2d> {
         None
@@ -529,6 +534,106 @@ impl Object2d for Sprite2d {
     }
 }
 
+/// A line/capsule leaf: a [`Node2d`] plus animated start/end/thickness.
+#[derive(Debug, Clone)]
+pub struct Line2d {
+    /// The line's transform node.
+    pub node: Node2d,
+    /// The line texture path (relative to the mapset).
+    pub texture_path: String,
+    /// The texture anchor origin.
+    pub origin: OsbOrigin,
+    /// The line start point in local coordinates.
+    pub start: Channel,
+    /// The line end point in local coordinates.
+    pub end: Channel,
+    /// The line thickness in pixels.
+    pub thickness: Channel,
+    /// The texture size the line's length/thickness scale against.
+    pub bitmap_size: Vec2,
+}
+
+impl Line2d {
+    /// A line from `(0, 0)` to `(1, 0)` with unit thickness.
+    pub fn new(texture_path: impl Into<String>, origin: OsbOrigin) -> Self {
+        Line2d {
+            node: Node2d::default(),
+            texture_path: texture_path.into(),
+            origin,
+            start: constant_vec2(Vec2::ZERO),
+            end: constant_vec2(Vec2::new(1.0, 0.0)),
+            thickness: constant_scalar(1.0),
+            bitmap_size: Vec2::new(1.0, 1.0),
+        }
+    }
+}
+
+impl Object2d for Line2d {
+    fn name(&self) -> &str {
+        &self.node.name
+    }
+    fn layer(&self) -> Option<OsbLayer> {
+        self.node.layer
+    }
+    fn children(&self) -> &[Box<dyn Object2d>] {
+        &self.node.children
+    }
+    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object2d>> {
+        &mut self.node.children
+    }
+    fn clone_box(&self) -> Box<dyn Object2d> {
+        Box::new(self.clone())
+    }
+    fn line(&self) -> Option<&Line2d> {
+        Some(self)
+    }
+    fn node(&self) -> Option<&Node2d> {
+        Some(&self.node)
+    }
+    fn node_mut(&mut self) -> Option<&mut Node2d> {
+        Some(&mut self.node)
+    }
+    fn position_at(&self, time: f64) -> Vec2 {
+        self.node.position_at(time)
+    }
+    fn scale_at(&self, time: f64) -> Vec2 {
+        self.node.scale_at(time)
+    }
+    fn rotation_at(&self, time: f64) -> f64 {
+        self.node.rotation_at(time)
+    }
+    fn opacity_at(&self, time: f64) -> f64 {
+        self.node.opacity_at(time)
+    }
+    fn color_at(&self, time: f64) -> Color4 {
+        self.node.color_at(time)
+    }
+    fn anchor_at(&self, time: f64) -> Vec2 {
+        self.node.anchor_at(time)
+    }
+    fn inherits_transform(&self) -> bool {
+        self.node.inherits_transform
+    }
+    fn inherits_opacity(&self) -> bool {
+        self.node.inherits_opacity
+    }
+    fn inherits_color(&self) -> bool {
+        self.node.inherits_color
+    }
+    fn transform_range(&self) -> Option<(f64, f64)> {
+        let mut range = self.node.own_time_range();
+        for channel in [&self.start, &self.end, &self.thickness] {
+            if let Some((start, end)) = channel.time_range() {
+                range = Some(match range {
+                    Some((lo, hi)) => (lo.min(start), hi.max(end)),
+                    None => (start, end),
+                });
+            }
+        }
+        range
+    }
+}
+
 fn child_flatten(object: &mut dyn Object2d, axis: Option<Axis>, mode: FlattenMode) {
     if let Some(node) = object.node_mut() {
         node.flatten(axis, mode);
@@ -787,9 +892,7 @@ impl Scene2d {
         collect_leaves(&self.root, None, &mut Vec::new(), &mut leaves);
         leaves
             .into_iter()
-            .map(|(chain, sprite, layer)| {
-                resolve_leaf(camera, &chain, sprite, layer, &times, options)
-            })
+            .map(|(chain, leaf, layer)| resolve_leaf(camera, &chain, leaf, layer, &times, options))
             .collect()
     }
 
@@ -860,8 +963,14 @@ impl Scene2d {
     }
 }
 
-/// A leaf's chain of objects, its sprite and its inherited osu! layer.
-type Leaf<'a> = (Vec<&'a dyn Object2d>, &'a Sprite2d, OsbLayer);
+/// A leaf: a sprite or line, plus its object chain and inherited osu! layer.
+#[derive(Clone, Copy)]
+enum Leaf2d<'a> {
+    Sprite(&'a Sprite2d),
+    Line(&'a Line2d),
+}
+
+type Leaf<'a> = (Vec<&'a dyn Object2d>, Leaf2d<'a>, OsbLayer);
 
 fn collect_leaves<'a>(
     object: &'a dyn Object2d,
@@ -872,7 +981,13 @@ fn collect_leaves<'a>(
     let layer = object.layer().or(inherited_layer);
     chain.push(object);
     if let Some(sprite) = object.sprite() {
-        out.push((chain.clone(), sprite, layer.unwrap_or_default()));
+        out.push((
+            chain.clone(),
+            Leaf2d::Sprite(sprite),
+            layer.unwrap_or_default(),
+        ));
+    } else if let Some(line) = object.line() {
+        out.push((chain.clone(), Leaf2d::Line(line), layer.unwrap_or_default()));
     }
     for child in object.children() {
         collect_leaves(child.as_ref(), layer, chain, out);
@@ -880,14 +995,60 @@ fn collect_leaves<'a>(
     chain.pop();
 }
 
+fn compose_chain(camera: &Camera2d, chain: &[&dyn Object2d], time: f64) -> (Affine2, f64, Color4) {
+    // The camera is the root of the scene; then the chain of node transforms
+    // (each composed with its timeline), ending at the leaf's own node. A
+    // node's inherits-* flags control whether its own contribution is passed on
+    // to its children.
+    let mut parent_world = camera.view_at(time);
+    let mut parent_opacity = 1.0;
+    let mut parent_color = Color4::WHITE;
+    let mut final_world = parent_world;
+    let mut final_opacity = parent_opacity;
+    let mut final_color = parent_color;
+    let last = chain.len().saturating_sub(1);
+    for (index, object) in chain.iter().enumerate() {
+        let own_world = parent_world.mul(&local_of(*object, time));
+        let own_opacity = parent_opacity * object.opacity_at(time);
+        let own_color = multiply_color(parent_color, object.color_at(time));
+        if index == last {
+            final_world = own_world;
+            final_opacity = own_opacity;
+            final_color = own_color;
+        }
+        parent_world = if object.inherits_transform() {
+            own_world
+        } else {
+            parent_world
+        };
+        parent_opacity = if object.inherits_opacity() {
+            own_opacity
+        } else {
+            parent_opacity
+        };
+        parent_color = if object.inherits_color() {
+            own_color
+        } else {
+            parent_color
+        };
+    }
+    (final_world, final_opacity, final_color)
+}
+
 fn resolve_leaf(
     camera: &Camera2d,
     chain: &[&dyn Object2d],
-    sprite: &Sprite2d,
+    leaf: Leaf2d,
     layer: OsbLayer,
     times: &[f64],
     options: &Scene2dOptions,
 ) -> ResolvedChannels2d {
+    let sprite = match leaf {
+        Leaf2d::Sprite(sprite) => sprite,
+        Leaf2d::Line(line) => {
+            return resolve_line(camera, chain, line, layer, times, options);
+        }
+    };
     let mut position = KeyframedValue::new();
     let mut scale = KeyframedValue::new();
     let mut rotation = KeyframedValue::new();
@@ -895,43 +1056,7 @@ fn resolve_leaf(
     let mut color = KeyframedValue::new();
 
     for &time in times {
-        // The camera is the root of the scene; then the chain of node transforms
-        // (each composed with its timeline), ending at the sprite's own node.
-        // A node's inherits-* flags control whether its own contribution is
-        // passed on to its children.
-        let mut parent_world = camera.view_at(time);
-        let mut parent_opacity = 1.0;
-        let mut parent_color = Color4::WHITE;
-        let mut final_world = parent_world;
-        let mut final_opacity = parent_opacity;
-        let mut final_color = parent_color;
-        let last = chain.len().saturating_sub(1);
-        for (index, object) in chain.iter().enumerate() {
-            let own_world = parent_world.mul(&local_of(*object, time));
-            let own_opacity = parent_opacity * object.opacity_at(time);
-            let own_color = multiply_color(parent_color, object.color_at(time));
-            if index == last {
-                final_world = own_world;
-                final_opacity = own_opacity;
-                final_color = own_color;
-            }
-            parent_world = if object.inherits_transform() {
-                own_world
-            } else {
-                parent_world
-            };
-            parent_opacity = if object.inherits_opacity() {
-                own_opacity
-            } else {
-                parent_opacity
-            };
-            parent_color = if object.inherits_color() {
-                own_color
-            } else {
-                parent_color
-            };
-        }
-
+        let (final_world, final_opacity, final_color) = compose_chain(camera, chain, time);
         // The sprite's local origin (its pivot) is at the sprite's `anchor`, which
         // the renderer resolves as `origin + anchor`; the resolved position is that
         // pivot in world space.
@@ -981,6 +1106,61 @@ fn resolve_leaf(
         color,
         extra_commands,
         time_range,
+    }
+}
+
+fn resolve_line(
+    camera: &Camera2d,
+    chain: &[&dyn Object2d],
+    line: &Line2d,
+    layer: OsbLayer,
+    times: &[f64],
+    options: &Scene2dOptions,
+) -> ResolvedChannels2d {
+    let mut position = KeyframedValue::new();
+    let mut scale = KeyframedValue::new();
+    let mut rotation = KeyframedValue::new();
+    let mut opacity = KeyframedValue::new();
+    let mut color = KeyframedValue::new();
+
+    for &time in times {
+        let (final_world, final_opacity, final_color) = compose_chain(camera, chain, time);
+        let start = final_world.apply(line.start.vec2_at(time).unwrap_or(Vec2::ZERO));
+        let end = final_world.apply(line.end.vec2_at(time).unwrap_or(Vec2::ZERO));
+        let delta = end - start;
+        let length = delta.length().max(f64::EPSILON);
+        let thickness = line.thickness.scalar_at(time).unwrap_or(1.0);
+        position.add(time, start);
+        scale.add(
+            time,
+            Vec2::new(length / line.bitmap_size.x.max(1.0), thickness),
+        );
+        rotation.add(time, delta.y.atan2(delta.x));
+        opacity.add(time, final_opacity);
+        color.add(time, final_color);
+    }
+
+    position.simplify_2d(options.tolerance_2d, options.decimals);
+    scale.simplify_2d(options.tolerance_2d, options.decimals);
+    rotation.simplify_1d(options.tolerance_1d, options.decimals);
+    opacity.simplify_1d(options.tolerance_1d, options.decimals);
+    color.simplify_color(options.tolerance_1d, options.decimals);
+
+    ResolvedChannels2d {
+        texture_path: line.texture_path.clone(),
+        origin: line.origin,
+        layer,
+        additive: false,
+        position,
+        scale,
+        rotation,
+        opacity,
+        color,
+        extra_commands: Vec::new(),
+        time_range: (
+            times.first().copied().unwrap_or(0.0),
+            times.last().copied().unwrap_or(0.0),
+        ),
     }
 }
 
@@ -1282,6 +1462,34 @@ mod tests {
         // The node moves +50 and its timeline adds +30 in the node's local space.
         let end = sample_move(&resolved[0].commands, 100.0);
         assert!((end.x - 80.0).abs() < 1e-4, "end = {end:?}");
+    }
+
+    #[test]
+    fn a_line_leaf_resolves_to_a_stretched_sprite() {
+        let mut line = Line2d::new("sb/line.png", OsbOrigin::CentreLeft);
+        line.start = constant_vec2(Vec2::new(10.0, 20.0));
+        line.end = constant_vec2(Vec2::new(110.0, 20.0));
+        line.thickness = constant_scalar(4.0);
+        line.bitmap_size = Vec2::new(100.0, 100.0);
+
+        let mut root = Node2d::default();
+        root.add(Box::new(line));
+        let scene = Scene2d::from_root(root);
+        let resolved = scene.resolve(&Scene2dOptions::default());
+        assert_eq!(resolved.len(), 1);
+        assert_eq!(resolved[0].texture_path, "sb/line.png");
+        assert_eq!(resolved[0].origin, OsbOrigin::CentreLeft);
+        let start = sample_move(&resolved[0].commands, 0.0);
+        assert!((start.x - 10.0).abs() < 1e-6);
+        assert!((start.y - 20.0).abs() < 1e-6);
+        let scale = resolved[0]
+            .commands
+            .iter()
+            .find(|(kind, _)| *kind == CommandType::ScaleVec)
+            .map(|(_, command)| command.value_at(0.0).as_vec2())
+            .expect("a scale command");
+        assert!((scale.x - 1.0).abs() < 1e-6);
+        assert!((scale.y - 4.0).abs() < 1e-6);
     }
 
     #[test]

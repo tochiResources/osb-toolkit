@@ -18,6 +18,7 @@ export * from './ImageAPI';
 export * from './ImageGenAPI';
 export * from './KeyframeAPI';
 export * from './LayerAPI';
+export * from './Line2dAPI';
 export * from './Line3dAPI';
 export * from './MediaAPI';
 export * from './Mesh3dAPI';
