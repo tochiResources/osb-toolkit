@@ -1,8 +1,20 @@
 # Changelog
 
-## 0.3.0 (December 2026)
+## 0.6.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+- Add typed sprite command helpers to the generated clients ([#5163994](https://github.com/tochiResources/osb-toolkit/commit/5163994) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.3.0 (December 2026)
 
 <details>
 <summary><strong>BREAKING CHANGES</strong></summary>
@@ -23,9 +35,6 @@
 - Add typed Scene2d.generate ([#dd6995d](https://github.com/tochiResources/osb-toolkit/commit/dd6995d) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.2.0 (December 2026)
 
