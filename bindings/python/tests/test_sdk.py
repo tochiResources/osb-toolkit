@@ -14,8 +14,12 @@ from osbtk.models import (
     CreateSpriteRequest,
     CurveKind,
     CurveSpec,
+    Node2dInput,
     OptimizeOptionsInput,
+    OsbOrigin,
     RgbaColor,
+    Scene2dInput,
+    Sprite2dInput,
     Shape,
     ShapeKind,
     SpriteTimeRequest,
@@ -135,6 +139,23 @@ class SdkTests(unittest.TestCase):
         )
         self.assertAlmostEqual(scaled["keys"][1]["value"][0], 6.0, 6)
         self.assertAlmostEqual(scaled["keys"][1]["value"][1], 8.0, 6)
+
+    def test_bakes_a_typed_2d_scene(self) -> None:
+        scene = Scene2dInput(
+            root=Node2dInput(
+                children=[
+                    Node2dInput(
+                        sprite=Sprite2dInput(
+                            texture_path="sb/dot.png", origin=OsbOrigin.CENTRE
+                        )
+                    )
+                ]
+            ),
+            start_time=0.0,
+            end_time=100.0,
+        )
+        storyboard = osb.scene2d.generate(scene)
+        self.assertEqual(1, sum(len(layer.sprites) for layer in storyboard.layers))
 
     def test_drives_the_curve_library(self) -> None:
         curve = CurveSpec(

@@ -35,6 +35,7 @@ use crate::response::{
     SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, VersionResult,
 };
 use crate::storyboard::Storyboard;
+use crate::storyboarding2d::Scene2dGenerateRequest;
 use crate::storyboarding3d::BakedStoryboard;
 
 #[utoipa::path(
@@ -46,6 +47,17 @@ use crate::storyboarding3d::BakedStoryboard;
 )]
 #[allow(dead_code)]
 pub(crate) fn version() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.generate",
+    tag = "Scene2d",
+    operation_id = "Scene2d.generate",
+    request_body = Scene2dGenerateRequest,
+    responses((status = 200, description = "The baked 2D storyboard", body = Storyboard))
+)]
+#[allow(dead_code)]
+pub(crate) fn generate_scene2d() {}
 
 #[utoipa::path(
     post,

@@ -67,4 +67,8 @@ public static partial class osb
     /// <summary>The 3D scene library: generate 2D command spans from a scene.</summary>
     public static Client.Runtime.Scene3d Scene3d { get; } =
         new(new Scene3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 2D scene library: bake a scene into a storyboard.</summary>
+    public static Client.Runtime.Scene2d Scene2d { get; } =
+        new(new Scene2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 }

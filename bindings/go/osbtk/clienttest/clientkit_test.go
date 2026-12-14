@@ -30,6 +30,35 @@ func TestComposedStatelessClient(t *testing.T) {
 	}
 }
 
+func TestComposedScene2dClient(t *testing.T) {
+	client, err := clientkit.New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	sprite := osbtk.NewSprite2dInput(osbtk.OSBORIGIN_CENTRE, "sb/dot.png")
+	scene := osbtk.Scene2dInput{
+		Root: &osbtk.Node2dInput{
+			Children: []osbtk.Node2dInput{{
+				Sprite: *osbtk.NewNullableSprite2dInput(sprite),
+			}},
+		},
+	}
+	storyboard, _, err := client.Scene2d.Generate(
+		context.Background(),
+		clean.Scene2dGenerateOptions{Input: scene},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sprites := 0
+	for _, layer := range storyboard.Layers {
+		sprites += len(layer.Sprites)
+	}
+	if sprites != 1 {
+		t.Fatalf("sprites: %d", sprites)
+	}
+}
+
 func TestComposedHelpersAcceptStructuredInput(t *testing.T) {
 	client, err := clientkit.New()
 	if err != nil {

@@ -28,7 +28,9 @@ from osbtk.models.baked_value_one_of2 import BakedValueOneOf2
 from osbtk.models.beatmap import Beatmap
 from osbtk.models.bool_result import BoolResult
 from osbtk.models.box2 import Box2
+from osbtk.models.camera2d_input import Camera2dInput
 from osbtk.models.camera3d_input import Camera3dInput
+from osbtk.models.channel2d import Channel2d
 from osbtk.models.color4 import Color4
 from osbtk.models.command_kind import CommandKind
 from osbtk.models.command_request import CommandRequest
@@ -78,12 +80,14 @@ from osbtk.models.import_osb_result import ImportOsbResult
 from osbtk.models.in_screen_bounds_request import InScreenBoundsRequest
 from osbtk.models.keyframe1 import Keyframe1
 from osbtk.models.keyframe2 import Keyframe2
+from osbtk.models.keyframe2d import Keyframe2d
 from osbtk.models.keyframe3 import Keyframe3
 from osbtk.models.layer_handle import LayerHandle
 from osbtk.models.layer_handle_request import LayerHandleRequest
 from osbtk.models.line_intersect_request import LineIntersectRequest
 from osbtk.models.load_beatmap_result import LoadBeatmapResult
 from osbtk.models.media_info import MediaInfo
+from osbtk.models.node2d_input import Node2dInput
 from osbtk.models.node3d_input import Node3dInput
 from osbtk.models.ok_result import OkResult
 from osbtk.models.optimize_options_input import OptimizeOptionsInput
@@ -107,6 +111,8 @@ from osbtk.models.random_result import RandomResult
 from osbtk.models.render_shapes_request import RenderShapesRequest
 from osbtk.models.rgba_color import RgbaColor
 from osbtk.models.scalar_result import ScalarResult
+from osbtk.models.scene2d_generate_request import Scene2dGenerateRequest
+from osbtk.models.scene2d_input import Scene2dInput
 from osbtk.models.scene3d_generate_request import Scene3dGenerateRequest
 from osbtk.models.scene3d_input import Scene3dInput
 from osbtk.models.segment_add_index_request import SegmentAddIndexRequest
@@ -119,6 +125,7 @@ from osbtk.models.segment_reverse_depth_request import SegmentReverseDepthReques
 from osbtk.models.shape import Shape
 from osbtk.models.shape_kind import ShapeKind
 from osbtk.models.simplify_request import SimplifyRequest
+from osbtk.models.sprite2d_input import Sprite2dInput
 from osbtk.models.sprite_count_result import SpriteCountResult
 from osbtk.models.sprite_info import SpriteInfo
 from osbtk.models.sprite_state import SpriteState
@@ -135,6 +142,7 @@ from osbtk.models.storyboard_sprite import StoryboardSprite
 from osbtk.models.storyboard_trigger import StoryboardTrigger
 from osbtk.models.text_request import TextRequest
 from osbtk.models.time_request import TimeRequest
+from osbtk.models.transform2d_input import Transform2dInput
 from osbtk.models.vector2 import Vector2
 from osbtk.models.vector3 import Vector3
 from osbtk.models.vector4 import Vector4

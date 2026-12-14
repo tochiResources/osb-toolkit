@@ -54,6 +54,7 @@ import moe.tochi.osbtk.model.ParseOsbResult;
 import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.RenderShapesRequest;
+import moe.tochi.osbtk.model.Scene2dInput;
 import moe.tochi.osbtk.model.Scene3dInput;
 import moe.tochi.osbtk.model.SimplifyRequest;
 import moe.tochi.osbtk.model.TextRequest;
@@ -771,6 +772,20 @@ public final class osb {
         /** Reads FFT magnitudes from a `.wav` file. */
         public static FftResult fft(FftRequest request) throws ApiException {
             return CLIENT.fft(request.getPath(), request.getMagnitudes(), request.getTime());
+        }
+    }
+
+    /** The 2D scene library: bake a scene into a storyboard. */
+    public static final class Scene2d {
+        private static final moe.tochi.osbtk.client.runtime.Scene2d CLIENT =
+                new moe.tochi.osbtk.client.runtime.Scene2d(
+                        new moe.tochi.osbtk.api.Scene2dAPI(statelessClient()));
+
+        private Scene2d() {}
+
+        /** Bakes a 2D scene into a storyboard. */
+        public static Storyboard generate(Scene2dInput scene) throws ApiException {
+            return CLIENT.generate(scene);
         }
     }
 

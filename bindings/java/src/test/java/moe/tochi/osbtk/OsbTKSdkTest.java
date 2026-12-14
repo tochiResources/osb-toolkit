@@ -30,10 +30,14 @@ import moe.tochi.osbtk.model.OptimizeResult;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.RenderShapesRequest;
 import moe.tochi.osbtk.model.RgbaColor;
+import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.ShapeKind;
+import moe.tochi.osbtk.model.Sprite2dInput;
 import moe.tochi.osbtk.model.SpriteState;
 import moe.tochi.osbtk.model.SpriteTimeRequest;
+import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import moe.tochi.osbtk.model.Vector2;
@@ -128,6 +132,29 @@ class OsbTKSdkTest {
             SpriteState state = sprite.stateAt(SpriteTimeOptions.builder().time(500.0).build());
             assertEquals(50.0, state.getPosition().getX(), 0.1);
         }
+    }
+
+    @Test
+    void bakesATyped2dScene() throws Exception {
+        Scene2dInput scene =
+                new Scene2dInput()
+                        .root(
+                                new Node2dInput()
+                                        .children(
+                                                List.of(
+                                                        new Node2dInput()
+                                                                .sprite(
+                                                                        new Sprite2dInput()
+                                                                                .texturePath("sb/dot.png")
+                                                                                .origin(OsbOrigin.CENTRE)))))
+                        .startTime(0.0)
+                        .endTime(100.0);
+        Storyboard storyboard = osb.Scene2d.generate(scene);
+        int sprites =
+                storyboard.getLayers().stream()
+                        .mapToInt(layer -> layer.getSprites().size())
+                        .sum();
+        assertEquals(1, sprites);
     }
 
     @Test

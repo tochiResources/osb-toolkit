@@ -1073,6 +1073,36 @@
         }
       }
     },
+    "/bridge/Scene2d.generate": {
+      "post": {
+        "tags": [
+          "Scene2d"
+        ],
+        "operationId": "Scene2d.generate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene2dGenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The baked 2D storyboard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Storyboard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Scene3d.generate": {
       "post": {
         "tags": [
@@ -2421,6 +2451,56 @@
           }
         }
       },
+      "Camera2dInput": {
+        "type": "object",
+        "description": "A 2D camera: pan, zoom, roll and anchor channels.",
+        "properties": {
+          "anchor": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Camera anchor."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Camera translation."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rotation": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Camera roll in radians."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "zoom": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Camera zoom."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
       "Camera3dInput": {
         "type": "object",
         "description": "A keyframed perspective camera.",
@@ -2512,6 +2592,22 @@
               "$ref": "#/components/schemas/Keyframe1"
             },
             "description": "Vertical FOV keyframes (radians)."
+          }
+        }
+      },
+      "Channel2d": {
+        "type": "object",
+        "description": "A keyframed channel.",
+        "required": [
+          "keys"
+        ],
+        "properties": {
+          "keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe2d"
+            },
+            "description": "The keyframes, ordered by time."
           }
         }
       },
@@ -3940,6 +4036,40 @@
           }
         }
       },
+      "Keyframe2d": {
+        "type": "object",
+        "description": "A keyframe with a scalar, vector or color value.",
+        "required": [
+          "time",
+          "value"
+        ],
+        "properties": {
+          "easing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The easing applied from this keyframe to the next."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The keyframe time in milliseconds."
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The value components (`[x, y]`, `[x, y, z]`, a color, ...)."
+          }
+        }
+      },
       "Keyframe3": {
         "type": "object",
         "description": "A keyframed 3D value.",
@@ -4082,6 +4212,80 @@
             "format": "int32",
             "description": "The video width in pixels (`0` for audio-only).",
             "minimum": 0
+          }
+        }
+      },
+      "Node2dInput": {
+        "type": "object",
+        "description": "A node in a plain 2D scene tree.",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node2dInput"
+            },
+            "description": "Child nodes."
+          },
+          "inheritsColor": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether children inherit this node's tint."
+          },
+          "inheritsOpacity": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether children inherit this node's opacity."
+          },
+          "inheritsTransform": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether children inherit this node's transform."
+          },
+          "layer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The osu! layer this node's sprites are written to."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          },
+          "sprite": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Sprite2dInput",
+                "description": "A sprite leaf; absent for a group node."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transform": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Transform2dInput",
+                "description": "The node's static transform channels."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -4620,6 +4824,63 @@
           }
         }
       },
+      "Scene2dGenerateRequest": {
+        "type": "object",
+        "description": "A `Scene2d.generate` request: a plain 2D scene.",
+        "required": [
+          "input"
+        ],
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/Scene2dInput",
+            "description": "The 2D scene."
+          }
+        }
+      },
+      "Scene2dInput": {
+        "type": "object",
+        "description": "A plain 2D scene: a node tree, a camera and a time range.",
+        "properties": {
+          "camera": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Camera2dInput",
+                "description": "The camera."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The bake end time in milliseconds."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          },
+          "root": {
+            "$ref": "#/components/schemas/Node2dInput",
+            "description": "The root node."
+          },
+          "startTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The bake start time in milliseconds."
+          }
+        }
+      },
       "Scene3dGenerateRequest": {
         "type": "object",
         "description": "A `Scene3d.generate` request: a plain 3D scene.",
@@ -4888,6 +5149,38 @@
             "type": "number",
             "format": "double",
             "description": "The maximum deviation to allow."
+          }
+        }
+      },
+      "Sprite2dInput": {
+        "type": "object",
+        "description": "A sprite leaf inside a 2D scene.",
+        "required": [
+          "texturePath",
+          "origin"
+        ],
+        "properties": {
+          "additive": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the sprite composites additively."
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The sprite's command list."
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The sprite anchor origin."
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The texture path (relative to the mapset)."
           }
         }
       },
@@ -5478,6 +5771,78 @@
             "type": "number",
             "format": "double",
             "description": "The time in milliseconds."
+          }
+        }
+      },
+      "Transform2dInput": {
+        "type": "object",
+        "description": "A node's static transform channels.",
+        "properties": {
+          "anchor": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The rotation/scale pivot."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "color": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Tint color."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "opacity": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Opacity in `0..=1`."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Translation in storyboard pixels."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rotation": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Rotation in radians."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scale": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Per-axis scale."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },

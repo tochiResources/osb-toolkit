@@ -18,6 +18,7 @@ mod helpers;
 mod json;
 mod math_ops;
 mod runtime;
+mod scene2d;
 
 pub use bake::{bake_scene_to_json, bake_to_json};
 pub use exec::exec;

@@ -60,6 +60,37 @@ fn drives_the_clean_core_and_library_clients() {
 }
 
 #[test]
+fn bakes_a_typed_2d_scene() {
+    let client = Client::new();
+    let scene = models::Scene2dInput {
+        root: Some(Box::new(models::Node2dInput {
+            children: Some(vec![models::Node2dInput {
+                sprite: Some(Some(Box::new(models::Sprite2dInput {
+                    texture_path: "sb/dot.png".to_string(),
+                    origin: models::OsbOrigin::Centre,
+                    ..Default::default()
+                }))),
+                ..Default::default()
+            }]),
+            ..Default::default()
+        })),
+        start_time: Some(Some(0.0)),
+        end_time: Some(Some(0.0)),
+        ..Default::default()
+    };
+    let storyboard = client
+        .scene2d
+        .generate(Scene2dGenerateOptions { input: scene })
+        .unwrap();
+    let sprites: usize = storyboard
+        .layers
+        .iter()
+        .map(|layer| layer.sprites.len())
+        .sum();
+    assert_eq!(sprites, 1);
+}
+
+#[test]
 fn drives_the_clean_runtime_clients() {
     let mut runtime = Runtime::new(640.0, 480.0);
     {

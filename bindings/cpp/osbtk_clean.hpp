@@ -414,6 +414,12 @@ struct RenderShapesOptions {
     std::optional<RgbaColor> background;
 };
 
+/// A `Scene2d.generate` request: a plain 2D scene.
+struct Scene2dGenerateOptions {
+    /// The 2D scene as JSON.
+    std::string input_json = "{}";
+};
+
 /// A `Scene3d.generate` request: a plain 3D scene.
 struct Scene3dGenerateOptions {
     /// The 3D scene as JSON.
@@ -921,6 +927,20 @@ private:
     sdk::Media impl_;
 };
 
+/// The clean `Scene2d` client.
+class Scene2d {
+public:
+    explicit Scene2d(const Library& library) : library_(&library) {}
+
+    /// A `Scene2d.generate` request: a plain 2D scene.
+    Json generate(const Scene2dGenerateOptions& options) const {
+        return detail::call(*library_, "Scene2d.generate", "{\"input\":" + options.input_json + "}");
+    }
+
+private:
+    const Library* library_;
+};
+
 /// The clean `Scene3d` client.
 class Scene3d {
 public:
@@ -1213,6 +1233,7 @@ public:
           image(library),
           image_gen(library),
           media(library),
+          scene2d(library),
           scene3d(library),
           helpers(library) {}
 
@@ -1225,6 +1246,7 @@ public:
     Image image;
     ImageGen image_gen;
     Media media;
+    Scene2d scene2d;
     Scene3d scene3d;
     Helpers helpers;
 };

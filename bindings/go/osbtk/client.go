@@ -72,6 +72,8 @@ type ClientAPI struct {
 
 	ParsingAPI *ParsingAPIService
 
+	Scene2dAPI *Scene2dAPIService
+
 	Scene3dAPI *Scene3dAPIService
 
 	SpriteAPI *SpriteAPIService
@@ -105,6 +107,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.MediaAPI = (*MediaAPIService)(&c.common)
 	c.OptimizeAPI = (*OptimizeAPIService)(&c.common)
 	c.ParsingAPI = (*ParsingAPIService)(&c.common)
+	c.Scene2dAPI = (*Scene2dAPIService)(&c.common)
 	c.Scene3dAPI = (*Scene3dAPIService)(&c.common)
 	c.SpriteAPI = (*SpriteAPIService)(&c.common)
 

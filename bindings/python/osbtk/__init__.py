@@ -24,6 +24,7 @@ from osbtk.api.layer_api import LayerAPI
 from osbtk.api.media_api import MediaAPI
 from osbtk.api.optimize_api import OptimizeAPI
 from osbtk.api.parsing_api import ParsingAPI
+from osbtk.api.scene2d_api import Scene2dAPI
 from osbtk.api.scene3d_api import Scene3dAPI
 from osbtk.api.sprite_api import SpriteAPI
 from osbtk.api_client import ApiClient
@@ -39,6 +40,7 @@ from osbtk.client import (
     Media,
     Optimize,
     Parsing,
+    Scene2d,
     Scene3d,
 )
 from osbtk.libraries import Helpers, Storyboarding, Storyboarding3d
@@ -80,6 +82,7 @@ class _Osb:
     image = Image(ImageAPI(STATELESS))
     image_gen = ImageGen(ImageGenAPI(STATELESS))
     media = Media(MediaAPI(STATELESS))
+    scene2d = Scene2d(Scene2dAPI(STATELESS))
     scene3d = Scene3d(Scene3dAPI(STATELESS))
 
     def version(self) -> str:

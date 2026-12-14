@@ -24,6 +24,7 @@ const cppCleanTags = [
   'Image',
   'ImageGen',
   'Media',
+  'Scene2d',
   'Scene3d',
   'Helpers',
 ] as const;
@@ -80,6 +81,14 @@ const fieldOverrides: Record<string, CppField[]> = {
       type: 'std::string',
       default: '"{}"',
       doc: 'The helper input as a JSON object.',
+    },
+  ],
+  Scene2dGenerateRequest: [
+    {
+      name: 'input_json',
+      type: 'std::string',
+      default: '"{}"',
+      doc: 'The 2D scene as JSON.',
     },
   ],
   Scene3dGenerateRequest: [
@@ -727,6 +736,8 @@ function cppBody(tag: string, op: Operation): string {
       return 'impl_.extract_audio(options.input, options.output);';
     case 'Optimize.optimizeOsb':
       return 'return impl_.optimize_osb(options.text, options.deduplicate);';
+    case 'Scene2d.generate':
+      return 'return detail::call(*library_, "Scene2d.generate", "{\\"input\\":" + options.input_json + "}");';
     case 'Scene3d.generate':
       return 'return impl_.generate(options.input_json);';
     default:
@@ -858,6 +869,8 @@ function cppConstructor(tag: string): string {
       ].join('\n');
     case 'Helpers':
       return '    explicit Helpers(const Library& library) : library_(&library), impl_(library) {}';
+    case 'Scene2d':
+      return '    explicit Scene2d(const Library& library) : library_(&library) {}';
     default:
       return `    explicit ${cppClassName(tag)}(const Library& library) : impl_(library) {}`;
   }
@@ -875,6 +888,8 @@ function cppPrivateMembers(tag: string): string {
       return '    const Library* library_;\n    sdk::Scene3d::Helpers impl_;';
     case 'ImageGen':
       return '    sdk::ImageGen impl_;';
+    case 'Scene2d':
+      return '    const Library* library_;';
     default:
       return `    sdk::${tag} impl_;`;
   }

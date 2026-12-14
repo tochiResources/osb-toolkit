@@ -33,6 +33,7 @@ pub fn exec(request: &str) -> String {
         "Core.version" => to_json(&VersionResult {
             version: env!("CARGO_PKG_VERSION").to_string(),
         }),
+        "Scene2d.generate" => crate::scene2d::generate_scene2d(&value),
         "Scene3d.generate" => bake(&value),
         "Parsing.parseOsu" | "Core.parseOsu" => parse_osu_op(&value),
         "Parsing.parseOsb" | "Core.parseOsb" => parse_osb_op(&value),

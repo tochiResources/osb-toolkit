@@ -12,5 +12,6 @@ export * from './LayerAPI';
 export * from './MediaAPI';
 export * from './OptimizeAPI';
 export * from './ParsingAPI';
+export * from './Scene2dAPI';
 export * from './Scene3dAPI';
 export * from './SpriteAPI';

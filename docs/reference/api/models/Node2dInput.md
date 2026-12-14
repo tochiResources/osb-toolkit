@@ -1,0 +1,16 @@
+# Node2dInput
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+| **children** | [**List**](Node2dInput.md) | Child nodes. | [optional] [default to null] |
+| **inheritsColor** | **Boolean** | Whether children inherit this node&#39;s tint. | [optional] [default to null] |
+| **inheritsOpacity** | **Boolean** | Whether children inherit this node&#39;s opacity. | [optional] [default to null] |
+| **inheritsTransform** | **Boolean** | Whether children inherit this node&#39;s transform. | [optional] [default to null] |
+| **layer** | [**OsbLayer**](OsbLayer.md) | The osu! layer this node&#39;s sprites are written to. | [optional] [default to null] |
+| **name** | **String** | A label for debugging. | [optional] [default to null] |
+| **sprite** | [**Sprite2dInput**](Sprite2dInput.md) | A sprite leaf; absent for a group node. | [optional] [default to null] |
+| **transform** | [**Transform2dInput**](Transform2dInput.md) | The node&#39;s static transform channels. | [optional] [default to null] |
+
+
+

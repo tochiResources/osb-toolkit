@@ -1071,7 +1071,7 @@ fn camera2d_json(camera: &Camera2d) -> Value {
     })
 }
 
-fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
+pub(crate) fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
     let root = value
         .get("root")
         .map(parse_node2d_base)
@@ -1100,7 +1100,7 @@ fn scene2d_json(scene: &Scene2d) -> Value {
     })
 }
 
-fn scene2d_options_from(options: &Value) -> Scene2dOptions {
+pub(crate) fn scene2d_options_from(options: &Value) -> Scene2dOptions {
     Scene2dOptions {
         start_time: number(options, "startTime", 0.0),
         end_time: number(options, "endTime", 0.0),

@@ -7,6 +7,7 @@ import type { OsbLoopType } from '../models/OsbLoopType';
 import type { OsbOrigin } from '../models/OsbOrigin';
 import type { ParameterType } from '../models/ParameterType';
 import type { RgbaColor } from '../models/RgbaColor';
+import type { Scene2dInput } from '../models/Scene2dInput';
 import type { Scene3dInput } from '../models/Scene3dInput';
 import type { Shape } from '../models/Shape';
 import type { Vector2 } from '../models/Vector2';
@@ -673,6 +674,20 @@ export interface RenderShapesOptions {
 
 export function isRenderShapesOptions(value: unknown): value is RenderShapesOptions {
     return typeof value === 'object' && value !== null && 'height' in value && 'output' in value && 'shapes' in value && 'width' in value;
+}
+
+/**
+ * A `Scene2d.generate` request: a plain 2D scene.
+ */
+export interface Scene2dGenerateOptions {
+    /**
+     * The 2D scene.
+     */
+    input: Scene2dInput;
+}
+
+export function isScene2dGenerateOptions(value: unknown): value is Scene2dGenerateOptions {
+    return typeof value === 'object' && value !== null && 'input' in value;
 }
 
 /**

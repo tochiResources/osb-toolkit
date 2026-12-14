@@ -15,7 +15,9 @@
 - [Beatmap](./Beatmap.md)
 - [BoolResult](./BoolResult.md)
 - [Box2](./Box2.md)
+- [Camera2dInput](./Camera2dInput.md)
 - [Camera3dInput](./Camera3dInput.md)
+- [Channel2d](./Channel2d.md)
 - [Color4](./Color4.md)
 - [CommandKind](./CommandKind.md)
 - [CommandRequest](./CommandRequest.md)
@@ -65,12 +67,14 @@
 - [InScreenBoundsRequest](./InScreenBoundsRequest.md)
 - [Keyframe1](./Keyframe1.md)
 - [Keyframe2](./Keyframe2.md)
+- [Keyframe2d](./Keyframe2d.md)
 - [Keyframe3](./Keyframe3.md)
 - [LayerHandleRequest](./LayerHandleRequest.md)
 - [LayerHandle](./LayerHandle.md)
 - [LineIntersectRequest](./LineIntersectRequest.md)
 - [LoadBeatmapResult](./LoadBeatmapResult.md)
 - [MediaInfo](./MediaInfo.md)
+- [Node2dInput](./Node2dInput.md)
 - [Node3dInput](./Node3dInput.md)
 - [OkResult](./OkResult.md)
 - [OptimizeOptionsInput](./OptimizeOptionsInput.md)
@@ -94,6 +98,8 @@
 - [RenderShapesRequest](./RenderShapesRequest.md)
 - [RgbaColor](./RgbaColor.md)
 - [ScalarResult](./ScalarResult.md)
+- [Scene2dGenerateRequest](./Scene2dGenerateRequest.md)
+- [Scene2dInput](./Scene2dInput.md)
 - [Scene3dGenerateRequest](./Scene3dGenerateRequest.md)
 - [Scene3dInput](./Scene3dInput.md)
 - [SegmentAddIndexRequest](./SegmentAddIndexRequest.md)
@@ -106,6 +112,7 @@
 - [ShapeKind](./ShapeKind.md)
 - [Shape](./Shape.md)
 - [SimplifyRequest](./SimplifyRequest.md)
+- [Sprite2dInput](./Sprite2dInput.md)
 - [SpriteCountResult](./SpriteCountResult.md)
 - [SpriteInfo](./SpriteInfo.md)
 - [SpriteState](./SpriteState.md)
@@ -122,6 +129,7 @@
 - [Storyboard](./Storyboard.md)
 - [TextRequest](./TextRequest.md)
 - [TimeRequest](./TimeRequest.md)
+- [Transform2dInput](./Transform2dInput.md)
 - [Vector2](./Vector2.md)
 - [Vector3](./Vector3.md)
 - [Vector4](./Vector4.md)
@@ -166,6 +174,7 @@ directly (shown as `—`).
 | [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
+| [`Scene2dGenerateRequest`](./Scene2dGenerateRequest.md) | `Scene2dGenerateOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene3dGenerateRequest`](./Scene3dGenerateRequest.md) | `Scene3dGenerateOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`SegmentAddIndexRequest`](./SegmentAddIndexRequest.md) | `SegmentAddIndexOptions` | [`Layer`](../runtime/Layer.md) |
 | [`SegmentChangePositionRequest`](./SegmentChangePositionRequest.md) | `SegmentChangePositionOptions` | [`Layer`](../runtime/Layer.md) |

@@ -24,6 +24,7 @@ const rustCleanTags = [
   'ImageGen',
   'Media',
   'Optimize',
+  'Scene2d',
   'Scene3d',
 ] as const;
 
@@ -185,6 +186,8 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::encode_video(models::EncodeVideoRequest {\n            codec: options.codec.map(Some),\n            crf: options.crf.map(Some),\n            fps: options.fps,\n            input_pattern: options.input_pattern,\n            output: options.output,\n        })';
     case 'Media.extractAudio':
       return 'crate::Client::extract_audio(&options.input, &options.output)';
+    case 'Scene2d.generate':
+      return 'crate::Client::generate_scene2d(options.input)';
     case 'Scene3d.generate':
       return 'crate::Client::generate_scene3d(options.input)';
     case 'Helpers.call':

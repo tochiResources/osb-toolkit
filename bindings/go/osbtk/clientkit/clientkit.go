@@ -29,6 +29,7 @@ type Client struct {
 	Audio     *cleanruntime.Audio
 	Generator *cleanruntime.Generator
 	Helpers   *cleanruntime.Helpers
+	Scene2d   *cleanruntime.Scene2d
 	Scene3d   *cleanruntime.Scene3d
 
 	Diagnostics *libraries.Diagnostics
@@ -52,6 +53,7 @@ func New() (*Client, error) {
 		Audio:       cleanruntime.NewAudio(api.AudioAPI),
 		Generator:   cleanruntime.NewGenerator(api.GeneratorAPI),
 		Helpers:     cleanruntime.NewHelpers(api.HelpersAPI),
+		Scene2d:     cleanruntime.NewScene2d(api.Scene2dAPI),
 		Scene3d:     cleanruntime.NewScene3d(api.Scene3dAPI),
 		Diagnostics: libraries.NewDiagnostics(api.DiagnosticsAPI),
 		Image:       libraries.NewImage(api.ImageAPI),

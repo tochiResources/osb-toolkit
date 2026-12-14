@@ -20,6 +20,7 @@ pub mod optimize;
 pub mod request;
 pub mod response;
 pub mod storyboard;
+pub mod storyboarding2d;
 pub mod storyboarding3d;
 
 mod doc;
@@ -60,6 +61,10 @@ pub use response::{
 pub use storyboard::{
     CommandValue, ParameterValue, Storyboard, StoryboardCommand, StoryboardCommandKind,
     StoryboardLayer, StoryboardLoop, StoryboardSample, StoryboardSprite, StoryboardTrigger,
+};
+pub use storyboarding2d::{
+    Camera2dInput, Channel2d, Keyframe2d, Node2dInput, Scene2dGenerateRequest, Scene2dInput,
+    Sprite2dInput, Transform2dInput,
 };
 pub use storyboarding3d::{
     BakeOptionsInput, BakedCommand, BakedSprite, BakedStoryboard, BakedValue, Camera3dInput,

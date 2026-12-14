@@ -1,5 +1,7 @@
 using Newtonsoft.Json.Linq;
 
+using System.Linq;
+
 using TochiRes.Errors;
 
 using tochiRes.osbTK.Client;
@@ -183,6 +185,25 @@ public class SdkTests
 
         Assert.Equal(50.0, sprite.PositionAt(500).X, 4);
         Assert.Equal(1, runtime.SpriteCount);
+    }
+
+    [Fact]
+    public void BakesATyped2dScene()
+    {
+        Scene2dInput scene = new(
+            root: new Node2dInput(
+                children:
+                [
+                    new Node2dInput(
+                        sprite: new Sprite2dInput(texturePath: "sb/dot.png", origin: OsbOrigin.Centre)
+                    ),
+                ]
+            ),
+            startTime: 0,
+            endTime: 100
+        );
+        Storyboard storyboard = Entry.Scene2d.Generate(scene);
+        Assert.Single(storyboard.Layers.SelectMany(layer => layer.Sprites));
     }
 
     [Fact]

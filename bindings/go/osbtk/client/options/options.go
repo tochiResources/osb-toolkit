@@ -310,6 +310,12 @@ type RenderShapesOptions struct {
 	Width int32
 }
 
+// A `Scene2d.generate` request: a plain 2D scene.
+type Scene2dGenerateOptions struct {
+	// The 2D scene.
+	Input osbtk.Scene2dInput
+}
+
 // A `Scene3d.generate` request: a plain 3D scene.
 type Scene3dGenerateOptions struct {
 	// The 3D scene.

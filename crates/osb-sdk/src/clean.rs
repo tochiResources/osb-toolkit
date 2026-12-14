@@ -340,6 +340,13 @@ pub struct RenderShapesOptions {
     pub background: Option<models::RgbaColor>,
 }
 
+/// A `Scene2d.generate` request: a plain 2D scene.
+#[derive(Clone, Debug)]
+pub struct Scene2dGenerateOptions {
+    /// The 2D scene.
+    pub input: models::Scene2dInput,
+}
+
 /// A `Scene3d.generate` request: a plain 3D scene.
 #[derive(Clone, Debug)]
 pub struct Scene3dGenerateOptions {
@@ -647,6 +654,15 @@ pub struct Optimize;
 impl Optimize {
     pub fn optimize_osb(&self, options: OptimizeOptions) -> Result<models::OptimizeResult, Error> {
         crate::Client::optimize_osb(&options.text, options.options)
+    }
+}
+
+/// The clean `Scene2d` client.
+pub struct Scene2d;
+
+impl Scene2d {
+    pub fn generate(&self, options: Scene2dGenerateOptions) -> Result<models::Storyboard, Error> {
+        crate::Client::generate_scene2d(options.input)
     }
 }
 
@@ -1043,6 +1059,7 @@ pub struct Client {
     pub image_gen: ImageGen,
     pub media: Media,
     pub optimize: Optimize,
+    pub scene2d: Scene2d,
     pub scene3d: Scene3d,
 }
 
@@ -1065,6 +1082,7 @@ impl Client {
             image_gen: ImageGen,
             media: Media,
             optimize: Optimize,
+            scene2d: Scene2d,
             scene3d: Scene3d,
         }
     }

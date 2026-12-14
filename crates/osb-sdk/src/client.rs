@@ -6,8 +6,8 @@ use crate::models::{
     BakedStoryboard, Beatmap, BoolResult, Box2, CurveSpec, DiagnosticReport, Easing, EasingResult,
     EncodeVideoRequest, ExtractFramesRequest, FftResult, FrameResult, ImageInfo, ImageOptions,
     MediaInfo, OptimizeOptionsInput, OptimizeResult, OptionalPointResult, OsbOrigin,
-    ParseOsbResult, PointListResult, RenderShapesRequest, ScalarResult, Scene3dInput, Vector2,
-    VersionResult,
+    ParseOsbResult, PointListResult, RenderShapesRequest, ScalarResult, Scene2dInput, Scene3dInput,
+    Storyboard, Vector2, VersionResult,
 };
 
 /// The stateless SDK entry point: version, parsing, easing, FFT and the 3D bake.
@@ -70,6 +70,11 @@ impl Client {
     /// Bakes a 3D scene into a 2D storyboard (`Scene3d.generate`).
     pub fn generate_scene3d(scene: Scene3dInput) -> Result<BakedStoryboard, Error> {
         call(json!({ "op": "Scene3d.generate", "input": scene }))
+    }
+
+    /// Bakes a plain 2D scene into a storyboard (`Scene2d.generate`).
+    pub fn generate_scene2d(scene: Scene2dInput) -> Result<Storyboard, Error> {
+        call(json!({ "op": "Scene2d.generate", "input": scene }))
     }
 
     /// The arc length of a curve.

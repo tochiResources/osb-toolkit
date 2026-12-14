@@ -652,6 +652,17 @@ public sealed class RenderShapesOptions
 }
 
 /// <summary>
+/// A `Scene2d.generate` request: a plain 2D scene.
+/// </summary>
+public sealed class Scene2dGenerateOptions
+{
+    /// <summary>
+    /// The 2D scene.
+    /// </summary>
+    public Scene2dInput Input { get; set; }
+}
+
+/// <summary>
 /// A `Scene3d.generate` request: a plain 3D scene.
 /// </summary>
 public sealed class Scene3dGenerateOptions

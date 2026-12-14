@@ -12,6 +12,7 @@ from ..models.osb_loop_type import OsbLoopType
 from ..models.osb_origin import OsbOrigin
 from ..models.parameter_type import ParameterType
 from ..models.rgba_color import RgbaColor
+from ..models.scene2d_input import Scene2dInput
 from ..models.scene3d_input import Scene3dInput
 from ..models.shape import Shape
 from ..models.vector2 import Vector2
@@ -321,6 +322,12 @@ class RenderShapesOptions:
     output: str
     # The background colour (default transparent).
     background: Optional[RgbaColor] = None
+
+@dataclass
+class Scene2dGenerateOptions:
+    """A `Scene2d.generate` request: a plain 2D scene."""
+    # The 2D scene.
+    input: Scene2dInput
 
 @dataclass
 class Scene3dGenerateOptions:

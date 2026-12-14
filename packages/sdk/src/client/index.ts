@@ -10,9 +10,19 @@ import {
   ImageGenAPI,
   MediaAPI,
   OptimizeAPI,
+  Scene2dAPI,
   Scene3dAPI,
 } from '../lib';
-import { Audio, Diagnostics, Image, ImageGen, Media, Optimize, Scene3d } from '../lib/client';
+import {
+  Audio,
+  Diagnostics,
+  Image,
+  ImageGen,
+  Media,
+  Optimize,
+  Scene2d,
+  Scene3d,
+} from '../lib/client';
 import { createHelpers, type Helpers } from './helpers';
 import { createIO, type IO } from './io';
 
@@ -27,6 +37,7 @@ export {
   ImageGen,
   Media,
   Optimize,
+  Scene2d,
   Scene3d,
   Layer,
   Sprite,
@@ -61,6 +72,8 @@ export interface Client {
   imageGen: ImageGen;
   /** The media library: probing, frame extraction/encoding and audio. */
   media: Media;
+  /** The 2D scene library: bake a `Scene2d` into a storyboard. */
+  scene2d: Scene2d;
   /** The 3D scene library: generate 2D command spans from a `Scene3d`. */
   scene3d: Scene3d;
   /** The file-operations library (`osb-core`): the toolkit's filesystem API. */
@@ -82,6 +95,7 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     image: new Image(new ImageAPI(configuration)),
     imageGen: new ImageGen(new ImageGenAPI(configuration)),
     media: new Media(new MediaAPI(configuration)),
+    scene2d: new Scene2d(new Scene2dAPI(configuration)),
     scene3d: new Scene3d(new Scene3dAPI(configuration)),
     io: createIO(),
   };

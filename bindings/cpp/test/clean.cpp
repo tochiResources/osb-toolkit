@@ -121,6 +121,12 @@ int main() {
         return fail("clean scene3d generate");
     }
 
+    osbtk::sdk::Json scene2d = clean.scene2d.generate(
+        {R"({"root":{"children":[{"sprite":{"texturePath":"sb/dot.png","origin":"Centre"}}]},"startTime":0,"endTime":100})"});
+    if (scene2d.find("layers") == nullptr) {
+        return fail("clean scene2d generate");
+    }
+
     osbtk::clean::RenderShapesOptions shapes;
     shapes.width = 32;
     shapes.height = 32;
