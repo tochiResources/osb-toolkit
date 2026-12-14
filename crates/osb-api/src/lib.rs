@@ -86,7 +86,7 @@ pub use storyboarding2d::{
 };
 pub use storyboarding3d::{
     BakeOptionsInput, BakedCommand, BakedSprite, BakedStoryboard, BakedValue, Camera3dInput,
-    CommandKind, Keyframe1, Keyframe2, Keyframe3, Node3dInput, Scene3dAddChildRequest,
-    Scene3dCreateSpriteRequest, Scene3dInput, Scene3dTimeRangeRequest, Scene3dTimeRangeResult,
-    TransformTimeline3dInput,
+    Camera3dKind, CommandKind, Keyframe1, Keyframe2, Keyframe3, Keyframe4, MeshFaceInput,
+    Node3dInput, Node3dKind, Scene3dAddChildRequest, Scene3dCreateSpriteRequest, Scene3dInput,
+    Scene3dTimeRangeRequest, Scene3dTimeRangeResult, TransformTimeline3dInput,
 };

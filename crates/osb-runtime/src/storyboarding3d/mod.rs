@@ -48,14 +48,15 @@ pub mod subdivide;
 pub mod text;
 pub mod world;
 
-pub use camera::{CameraState, DofSample, OrthographicCamera, PerspectiveCamera};
+pub use camera::{Camera, Camera3d, CameraState, DofSample, OrthographicCamera, PerspectiveCamera};
 pub use clip::{clip_near, in_front, to_clip};
 pub use gltf::parse_gltf;
 pub use helpers::{
     orbit, path_follow, pulse, scatter, spin, stagger, tumble, Axis, Channel, FlattenMode,
 };
 pub use input::{
-    bake_input, build_scene, Bake3dInput, CameraInput, NodeInput, OptionsInput, TimelineClipInput,
+    bake_input, build_camera, build_scene, build_scene_with_camera, Bake3dInput, CameraInput,
+    CameraKind, Keyframe4, MeshFaceInput, NodeInput, NodeKind, OptionsInput, TimelineClipInput,
     TimelineInput, TimelineKeyInput, TransformTimeline3dInput,
 };
 pub use mesh::{Face, LineSegment, MeshData, MeshSprite, Quad, Triangle};

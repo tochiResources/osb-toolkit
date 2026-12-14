@@ -2,7 +2,7 @@ use crate::animations::KeyframedValue;
 use crate::math::{Color4, Vec2};
 use crate::storyboarding::{OsbLayer, OsbOrigin};
 
-use crate::storyboarding3d::camera::{CameraState, PerspectiveCamera};
+use crate::storyboarding3d::camera::{Camera, CameraState};
 use crate::storyboarding3d::node::{state_of, LeafMeta, Object3d, Object3dState, SpriteState};
 use crate::storyboarding3d::optimize::{
     spans_1d, spans_2d, spans_color, BakedCommand, CommandKind,
@@ -177,11 +177,7 @@ pub struct BakedStoryboard {
 
 /// Projects `root` through `camera` and simplifies the per-sprite screenspace
 /// channels.
-pub fn bake(
-    root: &dyn Object3d,
-    camera: &PerspectiveCamera,
-    options: &BakeOptions,
-) -> BakedStoryboard {
+pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> BakedStoryboard {
     let mut meta = Vec::new();
     collect_leaves(root, &mut meta);
     if meta.is_empty() {

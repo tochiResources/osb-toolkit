@@ -77,6 +77,60 @@ pub struct DofSample {
     pub blur_px: f64,
 }
 
+/// A sampled 3D camera.
+pub trait Camera: Send + Sync {
+    /// Samples the camera at `time`.
+    fn state_at(&self, time: f64) -> CameraState;
+}
+
+impl Camera for PerspectiveCamera {
+    fn state_at(&self, time: f64) -> CameraState {
+        PerspectiveCamera::state_at(self, time)
+    }
+}
+
+impl Camera for OrthographicCamera {
+    fn state_at(&self, time: f64) -> CameraState {
+        OrthographicCamera::state_at(self, time)
+    }
+}
+
+/// A scene camera: perspective or orthographic.
+#[derive(Debug, Clone)]
+pub enum Camera3d {
+    /// A perspective camera.
+    Perspective(PerspectiveCamera),
+    /// An orthographic/axonometric camera.
+    Orthographic(OrthographicCamera),
+}
+
+impl Default for Camera3d {
+    fn default() -> Self {
+        Camera3d::Perspective(PerspectiveCamera::default())
+    }
+}
+
+impl From<PerspectiveCamera> for Camera3d {
+    fn from(camera: PerspectiveCamera) -> Self {
+        Camera3d::Perspective(camera)
+    }
+}
+
+impl From<OrthographicCamera> for Camera3d {
+    fn from(camera: OrthographicCamera) -> Self {
+        Camera3d::Orthographic(camera)
+    }
+}
+
+impl Camera for Camera3d {
+    fn state_at(&self, time: f64) -> CameraState {
+        match self {
+            Camera3d::Perspective(camera) => camera.state_at(time),
+            Camera3d::Orthographic(camera) => camera.state_at(time),
+        }
+    }
+}
+
 impl PerspectiveCamera {
     pub fn aspect_ratio(&self) -> f64 {
         self.resolution.x / self.resolution.y

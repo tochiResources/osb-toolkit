@@ -1,6 +1,6 @@
 use osb_runtime::storyboarding::Scene2dOptions;
 use osb_runtime::storyboarding3d::{
-    build_scene, Bake3dInput, BakedCommand, BakedSprite, BakedStoryboard, World3d,
+    build_scene_with_camera, Bake3dInput, BakedCommand, BakedSprite, BakedStoryboard, World3d,
 };
 use serde::Serialize;
 
@@ -51,7 +51,7 @@ pub fn bake_to_json(input: &str) -> String {
         Ok(input) => input,
         Err(error) => return error_json(&error.to_string()),
     };
-    let (mut root, camera, options) = build_scene(&input);
+    let (mut root, camera, options) = build_scene_with_camera(&input);
     if let Err(error) = crate::scene3d::attach_scene2d(&mut root, &input.nodes) {
         return error_json(&error);
     }

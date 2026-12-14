@@ -10,7 +10,7 @@ pub fn generate_scene3d(value: &Value) -> String {
         Ok(input) => input,
         Err(error) => return error_json(&error.to_string()),
     };
-    let (mut root, camera, options) = build_scene(&input);
+    let (mut root, camera, options) = build_scene_with_camera(&input);
     if let Err(error) = attach_scene2d(&mut root, &input.nodes) {
         return error_json(&error);
     }
@@ -45,7 +45,7 @@ pub(crate) fn attach_scene2d(
 use serde_json::{json, Value};
 
 use osb_runtime::storyboarding::Scene2dOptions;
-use osb_runtime::storyboarding3d::{build_scene, Bake3dInput, NodeInput, World3d};
+use osb_runtime::storyboarding3d::{build_scene_with_camera, Bake3dInput, NodeInput, World3d};
 
 use crate::helpers::parse_scene2d;
 use crate::{error_json, to_json};

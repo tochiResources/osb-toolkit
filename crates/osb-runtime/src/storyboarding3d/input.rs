@@ -9,11 +9,20 @@ use crate::animations::keyframes::Channel;
 use crate::animations::timeline::Timeline;
 use crate::animations::{Easing, KeyframedValue};
 use crate::math::{Color4, Vec2, Vec3};
-use crate::storyboarding::OsbOrigin;
+use crate::storyboarding::{OsbLayer, OsbOrigin};
 
-use super::camera::PerspectiveCamera;
-use super::node::{Node3d, Object3d, RotationMode, Sprite3d, TransformTimeline3d};
+use super::camera::{Camera3d, OrthographicCamera, PerspectiveCamera};
+use super::mesh::Face;
+use super::node::{
+    Line3d, Mesh3d, Node3d, Object3d, RotationMode, Sprite3d, TransformTimeline3d, Triangle3d,
+};
 use super::scene::{bake, BakeOptions, BakedStoryboard};
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+pub struct Keyframe4 {
+    pub time: f64,
+    pub value: [f64; 4],
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Keyframe3 {
@@ -33,10 +42,50 @@ pub struct Keyframe1 {
     pub value: f64,
 }
 
-/// A sprite node in a plain 3D input tree.
+/// The kind of object in a plain 3D input tree.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum NodeKind {
+    /// A transform-only group node.
+    Group,
+    /// A textured sprite leaf.
+    Sprite,
+    /// A line/capsule.
+    Line,
+    /// A filled triangle.
+    Triangle,
+    /// An indexed mesh.
+    Mesh,
+}
+
+/// One face in a plain mesh input.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct MeshFaceInput {
+    #[serde(default)]
+    pub indices: Vec<u32>,
+    #[serde(default)]
+    pub material: Option<String>,
+}
+
+/// An object node in a plain 3D input tree.
+///
+/// `sprite`-only nodes remain supported for compatibility. New callers set
+/// `kind` (or the corresponding object fields) to build a group, sprite, line,
+/// triangle or mesh.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct NodeInput {
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer this object's sprites are written to.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// The object kind; omitted inputs are inferred from their fields.
+    #[serde(default)]
+    pub kind: Option<NodeKind>,
+    /// The sprite texture path (required for a sprite, optional otherwise).
+    #[serde(default)]
     pub sprite: String,
     #[serde(default)]
     pub origin: Option<u8>,
@@ -67,9 +116,43 @@ pub struct NodeInput {
     #[serde(default)]
     pub z_depth: Vec<Keyframe1>,
     #[serde(default)]
+    pub color: Vec<Keyframe4>,
+    #[serde(default)]
+    pub opacity: Vec<Keyframe1>,
+    #[serde(default)]
+    pub inherits_color: Option<bool>,
+    #[serde(default)]
+    pub inherits_opacity: Option<bool>,
+    #[serde(default)]
     pub inherits_rotation: Option<bool>,
     #[serde(default)]
     pub inherits_z_depth: Option<bool>,
+    #[serde(default)]
+    pub use_distance_fade: Option<bool>,
+    /// The line start point.
+    #[serde(default)]
+    pub start: Vec<Keyframe3>,
+    /// The line end point.
+    #[serde(default)]
+    pub end: Vec<Keyframe3>,
+    /// The line thickness.
+    #[serde(default)]
+    pub thickness: Vec<Keyframe1>,
+    /// The triangle points `[p0, p1, p2]`.
+    #[serde(default)]
+    pub points: Vec<Vec<Keyframe3>>,
+    /// Mesh vertices.
+    #[serde(default)]
+    pub vertices: Vec<crate::math::Vec3>,
+    /// Mesh faces.
+    #[serde(default)]
+    pub faces: Vec<MeshFaceInput>,
+    /// Material name -> sprite path.
+    #[serde(default)]
+    pub materials: std::collections::BTreeMap<String, String>,
+    /// The sprite bitmap size used for primitive scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
     /// An optional per-field timeline, composed as an extra local transform.
     #[serde(default)]
     pub timeline: Option<TransformTimeline3dInput>,
@@ -78,6 +161,17 @@ pub struct NodeInput {
     pub scene2d: Option<serde_json::Value>,
     #[serde(default)]
     pub children: Vec<NodeInput>,
+}
+
+/// Which projection a 3D camera uses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub enum CameraKind {
+    /// A perspective projection.
+    #[default]
+    Perspective,
+    /// An orthographic/axonometric projection.
+    Orthographic,
 }
 
 /// A plain keyframe in a timeline clip's channel: its component count (the
@@ -131,10 +225,13 @@ pub struct TransformTimeline3dInput {
     pub opacity: TimelineInput,
 }
 
-/// A keyframed perspective camera in a plain 3D input.
+/// A keyframed 3D camera in a plain 3D input.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct CameraInput {
+    /// The projection kind (default perspective).
+    #[serde(default)]
+    pub kind: Option<CameraKind>,
     #[serde(default)]
     pub position: Vec<Keyframe3>,
     #[serde(default)]
@@ -148,7 +245,14 @@ pub struct CameraInput {
     #[serde(default)]
     pub near_clip: Vec<Keyframe1>,
     #[serde(default)]
+    pub near_fade: Vec<Keyframe1>,
+    #[serde(default)]
+    pub far_fade: Vec<Keyframe1>,
+    #[serde(default)]
     pub far_clip: Vec<Keyframe1>,
+    /// The orthographic view height in world units.
+    #[serde(default)]
+    pub view_height: Vec<Keyframe1>,
     /// Camera roll about the view direction, in radians.
     #[serde(default)]
     pub roll: Vec<Keyframe1>,
@@ -604,111 +708,294 @@ impl Bake3dInput {
 
 /// Builds the scene tree, camera and options from plain input.
 pub fn build_scene(input: &Bake3dInput) -> (Node3d, PerspectiveCamera, BakeOptions) {
-    let mut camera = PerspectiveCamera::default();
-    let c = &input.camera;
-    if let Some(resolution) = c.resolution {
-        camera.resolution = Vec2::new(resolution[0], resolution[1]);
-    }
-    for kf in &c.position {
-        camera.position_x.add(kf.time, kf.value[0]);
-        camera.position_y.add(kf.time, kf.value[1]);
-        camera.position_z.add(kf.time, kf.value[2]);
-    }
-    for kf in &c.target {
-        camera
-            .target_position
-            .add(kf.time, Vec3::new(kf.value[0], kf.value[1], kf.value[2]));
-    }
-    for kf in &c.up {
-        camera
-            .up
-            .add(kf.time, Vec3::new(kf.value[0], kf.value[1], kf.value[2]));
-    }
-    for kf in &c.vertical_fov {
-        camera.vertical_fov.add(kf.time, kf.value);
-    }
-    for kf in &c.horizontal_fov {
-        camera.horizontal_fov.add(kf.time, kf.value);
-    }
-    for kf in &c.near_clip {
-        camera.near_clip.add(kf.time, kf.value);
-    }
-    for kf in &c.far_clip {
-        camera.far_clip.add(kf.time, kf.value);
-    }
-    for kf in &c.roll {
-        camera.roll.add(kf.time, kf.value);
-    }
-    for kf in &c.dof_focus {
-        camera.dof_focus.add(kf.time, kf.value);
-    }
-    for kf in &c.dof_range {
-        camera.dof_range.add(kf.time, kf.value);
-    }
-    for kf in &c.dof_max_blur {
-        camera.dof_max_blur.add(kf.time, kf.value);
-    }
+    let camera = build_perspective_camera(&input.camera);
+    let (root, _, options) = build_scene_parts(input, Camera3d::Perspective(camera.clone()));
+    (root, camera, options)
+}
 
-    let o = &input.options;
-    let mut options = BakeOptions::default();
-    if let Some(v) = o.start_time {
-        options.start_time = v;
-    }
-    if let Some(v) = o.end_time {
-        options.end_time = v;
-    }
-    if let Some(v) = o.time_step {
-        options.time_step = v;
-    }
-    if let Some(v) = o.tolerance_2d {
-        options.tolerance_2d = v;
-    }
-    if let Some(v) = o.tolerance_1d {
-        options.tolerance_1d = v;
-    }
-    if let Some(v) = o.decimals {
-        options.decimals = v;
-    }
-    if let Some(v) = o.multithreaded {
-        options.multithreaded = v;
-    }
-    if let Some(v) = o.adaptive_sampling {
-        options.adaptive_sampling = v;
-    }
-    if let Some(v) = o.adaptive_tolerance_px {
-        options.adaptive_tolerance_px = v;
-    }
-    if let Some(v) = o.depth_sort {
-        options.depth_sort = v;
-    }
-    if let Some(v) = o.depth_buckets {
-        options.depth_buckets = v;
-    }
+/// Builds a scene with the camera kind selected by the input.
+pub fn build_scene_with_camera(input: &Bake3dInput) -> (Node3d, Camera3d, BakeOptions) {
+    let camera = build_camera(&input.camera);
+    build_scene_parts(input, camera)
+}
 
+fn build_scene_parts(input: &Bake3dInput, camera: Camera3d) -> (Node3d, Camera3d, BakeOptions) {
     let mut root = Node3d::default();
     for node in &input.nodes {
         root.add(build_node(node));
     }
-    (root, camera, options)
+    (root, camera, build_options(&input.options))
+}
+
+fn build_options(input: &OptionsInput) -> BakeOptions {
+    let mut options = BakeOptions::default();
+    if let Some(v) = input.start_time {
+        options.start_time = v;
+    }
+    if let Some(v) = input.end_time {
+        options.end_time = v;
+    }
+    if let Some(v) = input.time_step {
+        options.time_step = v;
+    }
+    if let Some(v) = input.tolerance_2d {
+        options.tolerance_2d = v;
+    }
+    if let Some(v) = input.tolerance_1d {
+        options.tolerance_1d = v;
+    }
+    if let Some(v) = input.decimals {
+        options.decimals = v;
+    }
+    if let Some(v) = input.multithreaded {
+        options.multithreaded = v;
+    }
+    if let Some(v) = input.adaptive_sampling {
+        options.adaptive_sampling = v;
+    }
+    if let Some(v) = input.adaptive_tolerance_px {
+        options.adaptive_tolerance_px = v;
+    }
+    if let Some(v) = input.depth_sort {
+        options.depth_sort = v;
+    }
+    if let Some(v) = input.depth_buckets {
+        options.depth_buckets = v;
+    }
+    options
+}
+
+/// Builds the camera selected by the input.
+pub fn build_camera(input: &CameraInput) -> Camera3d {
+    match input.kind.unwrap_or_default() {
+        CameraKind::Perspective => Camera3d::Perspective(build_perspective_camera(input)),
+        CameraKind::Orthographic => Camera3d::Orthographic(build_orthographic_camera(input)),
+    }
+}
+
+fn build_perspective_camera(input: &CameraInput) -> PerspectiveCamera {
+    let mut camera = PerspectiveCamera::default();
+    apply_camera_common(
+        input,
+        &mut camera.resolution,
+        &mut camera.position_x,
+        &mut camera.position_y,
+        &mut camera.position_z,
+        &mut camera.target_position,
+        &mut camera.up,
+        &mut camera.near_clip,
+        &mut camera.near_fade,
+        &mut camera.far_fade,
+        &mut camera.far_clip,
+        &mut camera.roll,
+        &mut camera.dof_focus,
+        &mut camera.dof_range,
+        &mut camera.dof_max_blur,
+    );
+    for kf in &input.vertical_fov {
+        camera.vertical_fov.add(kf.time, kf.value);
+    }
+    for kf in &input.horizontal_fov {
+        camera.horizontal_fov.add(kf.time, kf.value);
+    }
+    camera
+}
+
+fn build_orthographic_camera(input: &CameraInput) -> OrthographicCamera {
+    let mut camera = OrthographicCamera::default();
+    let mut near_fade = KeyframedValue::new();
+    let mut far_fade = KeyframedValue::new();
+    apply_camera_common(
+        input,
+        &mut camera.resolution,
+        &mut camera.position_x,
+        &mut camera.position_y,
+        &mut camera.position_z,
+        &mut camera.target_position,
+        &mut camera.up,
+        &mut camera.near_clip,
+        &mut near_fade,
+        &mut far_fade,
+        &mut camera.far_clip,
+        &mut camera.roll,
+        &mut camera.dof_focus,
+        &mut camera.dof_range,
+        &mut camera.dof_max_blur,
+    );
+    for kf in &input.view_height {
+        camera.view_height.add(kf.time, kf.value);
+    }
+    camera
+}
+
+#[allow(clippy::too_many_arguments)]
+fn apply_camera_common(
+    input: &CameraInput,
+    resolution: &mut Vec2,
+    position_x: &mut KeyframedValue<f64>,
+    position_y: &mut KeyframedValue<f64>,
+    position_z: &mut KeyframedValue<f64>,
+    target: &mut KeyframedValue<Vec3>,
+    up: &mut KeyframedValue<Vec3>,
+    near_clip: &mut KeyframedValue<f64>,
+    near_fade: &mut KeyframedValue<f64>,
+    far_fade: &mut KeyframedValue<f64>,
+    far_clip: &mut KeyframedValue<f64>,
+    roll: &mut KeyframedValue<f64>,
+    dof_focus: &mut KeyframedValue<f64>,
+    dof_range: &mut KeyframedValue<f64>,
+    dof_max_blur: &mut KeyframedValue<f64>,
+) {
+    if let Some(value) = input.resolution {
+        *resolution = Vec2::new(value[0], value[1]);
+    }
+    for kf in &input.position {
+        position_x.add(kf.time, kf.value[0]);
+        position_y.add(kf.time, kf.value[1]);
+        position_z.add(kf.time, kf.value[2]);
+    }
+    for kf in &input.target {
+        target.add(kf.time, Vec3::new(kf.value[0], kf.value[1], kf.value[2]));
+    }
+    for kf in &input.up {
+        up.add(kf.time, Vec3::new(kf.value[0], kf.value[1], kf.value[2]));
+    }
+    for kf in &input.near_clip {
+        near_clip.add(kf.time, kf.value);
+    }
+    for kf in &input.near_fade {
+        near_fade.add(kf.time, kf.value);
+    }
+    for kf in &input.far_fade {
+        far_fade.add(kf.time, kf.value);
+    }
+    for kf in &input.far_clip {
+        far_clip.add(kf.time, kf.value);
+    }
+    for kf in &input.roll {
+        roll.add(kf.time, kf.value);
+    }
+    for kf in &input.dof_focus {
+        dof_focus.add(kf.time, kf.value);
+    }
+    for kf in &input.dof_range {
+        dof_range.add(kf.time, kf.value);
+    }
+    for kf in &input.dof_max_blur {
+        dof_max_blur.add(kf.time, kf.value);
+    }
 }
 
 fn build_node(input: &NodeInput) -> Box<dyn Object3d> {
-    let origin = OsbOrigin::from_index(input.origin.unwrap_or(4) as usize);
-    let mut sprite = Sprite3d::new(input.sprite.clone(), origin);
-    sprite.additive = input.additive.unwrap_or(false);
-    sprite.rotation_mode = parse_rotation_mode(input.rotation_mode.as_deref());
-    sprite.frames = input.frames.clone();
-    sprite.frame_delay = input.frame_delay.unwrap_or(0.0);
-    for kf in &input.sprite_scale {
-        sprite
-            .sprite_scale
-            .add(kf.time, Vec2::new(kf.value[0], kf.value[1]));
+    let node = build_node_base(input);
+    match node_kind(input) {
+        NodeKind::Group => {
+            let mut node = node;
+            add_children(&mut node, &input.children);
+            Box::new(node)
+        }
+        NodeKind::Sprite => {
+            let mut sprite = Sprite3d::new(input.sprite.clone(), node_origin(input));
+            sprite.additive = input.additive.unwrap_or(false);
+            sprite.rotation_mode = parse_rotation_mode(input.rotation_mode.as_deref());
+            sprite.frames = input.frames.clone();
+            sprite.frame_delay = input.frame_delay.unwrap_or(0.0);
+            sprite.use_distance_fade = input.use_distance_fade.unwrap_or(true);
+            for kf in &input.sprite_scale {
+                sprite
+                    .sprite_scale
+                    .add(kf.time, Vec2::new(kf.value[0], kf.value[1]));
+            }
+            for kf in &input.sprite_rotation {
+                sprite.sprite_rotation.add(kf.time, kf.value);
+            }
+            sprite.node = node;
+            add_children(&mut sprite.node, &input.children);
+            Box::new(sprite)
+        }
+        NodeKind::Line => {
+            let mut line = Line3d::new(input.sprite.clone(), node_origin(input));
+            line.use_distance_fade = input.use_distance_fade.unwrap_or(true);
+            line.bitmap_size = bitmap_size(input);
+            for kf in &input.start {
+                line.start
+                    .add(kf.time, Vec3::new(kf.value[0], kf.value[1], kf.value[2]));
+            }
+            for kf in &input.end {
+                line.end
+                    .add(kf.time, Vec3::new(kf.value[0], kf.value[1], kf.value[2]));
+            }
+            for kf in &input.thickness {
+                line.thickness.add(kf.time, kf.value);
+            }
+            line.node = node;
+            add_children(&mut line.node, &input.children);
+            Box::new(line)
+        }
+        NodeKind::Triangle => {
+            let mut triangle = Triangle3d::new(input.sprite.clone(), node_origin(input));
+            triangle.bitmap_size = bitmap_size(input);
+            for (index, point) in input.points.iter().take(3).enumerate() {
+                for kf in point {
+                    triangle.points[index]
+                        .add(kf.time, Vec3::new(kf.value[0], kf.value[1], kf.value[2]));
+                }
+            }
+            triangle.node = node;
+            add_children(&mut triangle.node, &input.children);
+            Box::new(triangle)
+        }
+        NodeKind::Mesh => {
+            let mut mesh = Mesh3d::new();
+            mesh.node = node;
+            mesh.vertices = input.vertices.clone();
+            mesh.faces = input
+                .faces
+                .iter()
+                .map(|face| Face {
+                    indices: face.indices.clone(),
+                    material: face.material.clone(),
+                })
+                .collect();
+            mesh.materials = input.materials.clone();
+            mesh.bitmap_size = bitmap_size(input);
+            add_children(&mut mesh.node, &input.children);
+            Box::new(mesh)
+        }
     }
-    for kf in &input.sprite_rotation {
-        sprite.sprite_rotation.add(kf.time, kf.value);
-    }
+}
 
-    let mut node = Node3d::default();
+fn node_kind(input: &NodeInput) -> NodeKind {
+    if let Some(kind) = input.kind {
+        return kind;
+    }
+    if !input.start.is_empty() || !input.end.is_empty() || !input.thickness.is_empty() {
+        NodeKind::Line
+    } else if !input.points.is_empty() {
+        NodeKind::Triangle
+    } else if !input.vertices.is_empty() || !input.faces.is_empty() {
+        NodeKind::Mesh
+    } else if input.sprite.is_empty() {
+        NodeKind::Group
+    } else {
+        NodeKind::Sprite
+    }
+}
+
+fn node_origin(input: &NodeInput) -> OsbOrigin {
+    OsbOrigin::from_index(input.origin.unwrap_or(4) as usize)
+}
+
+fn bitmap_size(input: &NodeInput) -> Vec2 {
+    input
+        .bitmap_size
+        .map(|size| Vec2::new(size[0], size[1]))
+        .unwrap_or(Vec2::ONE)
+}
+
+fn build_node_base(input: &NodeInput) -> Node3d {
+    let mut node = Node3d::new(input.name.clone().unwrap_or_default());
+    node.layer = input.layer;
     for kf in &input.position {
         node.position
             .add(kf.time, Vec3::new(kf.value[0], kf.value[1], kf.value[2]));
@@ -728,16 +1015,29 @@ fn build_node(input: &NodeInput) -> Box<dyn Object3d> {
     for kf in &input.z_depth {
         node.z_depth.add(kf.time, kf.value);
     }
+    for kf in &input.color {
+        node.color.add(
+            kf.time,
+            Color4::new(kf.value[0], kf.value[1], kf.value[2], kf.value[3]),
+        );
+    }
+    for kf in &input.opacity {
+        node.opacity.add(kf.time, kf.value);
+    }
+    node.inherits_color = input.inherits_color.unwrap_or(true);
+    node.inherits_opacity = input.inherits_opacity.unwrap_or(true);
     node.inherits_rotation = input.inherits_rotation.unwrap_or(true);
     node.inherits_z_depth = input.inherits_z_depth.unwrap_or(true);
     if let Some(timeline) = &input.timeline {
         node.timeline = Some(build_transform_timeline3d(timeline));
     }
-    sprite.node = node;
-    for child in &input.children {
-        sprite.node.add(build_node(child));
+    node
+}
+
+fn add_children(node: &mut Node3d, children: &[NodeInput]) {
+    for child in children {
+        node.add(build_node(child));
     }
-    Box::new(sprite)
 }
 
 /// Builds a runtime [`Channel`] from plain timeline keys; the first key's value
@@ -833,7 +1133,7 @@ fn parse_rotation_mode(value: Option<&str>) -> RotationMode {
 
 /// Builds and bakes plain 3D input.
 pub fn bake_input(input: &Bake3dInput) -> BakedStoryboard {
-    let (root, camera, options) = build_scene(input);
+    let (root, camera, options) = build_scene_with_camera(input);
     bake(&root, &camera, &options)
 }
 
@@ -943,6 +1243,126 @@ mod tests {
         let timeline = scene.nodes[0].timeline.as_ref().unwrap();
         assert_eq!(timeline.scale.clips[0].start, 100.0);
         assert_eq!(timeline.scale.clips[0].keys.last().unwrap().time, 100.0);
+    }
+
+    #[test]
+    fn builds_a_real_group_node_from_an_empty_sprite() {
+        let input: Bake3dInput = serde_json::from_str(
+            r#"{ "nodes": [{ "sprite": "" }], "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }] } }"#,
+        )
+        .unwrap();
+        let (root, _, _) = build_scene_with_camera(&input);
+        assert_eq!(root.children.len(), 1);
+        assert_eq!(root.children[0].name(), "");
+        assert!(root.children[0].children().is_empty());
+        assert!(bake_input(&input).sprites.is_empty());
+    }
+
+    #[test]
+    fn builds_line_triangle_and_mesh_objects() {
+        let input: Bake3dInput = serde_json::from_str(
+            r#"{
+                "nodes": [
+                    {
+                        "kind": "line", "sprite": "sb/line.png", "bitmapSize": [64, 8],
+                        "start": [{ "time": 0, "value": [-100, 0, 0] }],
+                        "end": [{ "time": 0, "value": [100, 0, 0] }],
+                        "thickness": [{ "time": 0, "value": 8 }]
+                    },
+                    {
+                        "kind": "triangle", "sprite": "sb/triangle.png", "bitmapSize": [64, 64],
+                        "points": [
+                            [{ "time": 0, "value": [-100, -100, 0] }],
+                            [{ "time": 0, "value": [100, -100, 0] }],
+                            [{ "time": 0, "value": [0, 100, 0] }]
+                        ]
+                    },
+                    {
+                        "kind": "mesh", "sprite": "sb/mesh.png", "bitmapSize": [64, 64],
+                        "vertices": [[-100, -100, 0], [100, -100, 0], [0, 100, 0]],
+                        "faces": [{ "indices": [0, 1, 2], "material": "" }],
+                        "materials": { "": "sb/mesh.png" }
+                    }
+                ],
+                "camera": { "position": [{ "time": 0, "value": [0, 0, 500] }] },
+                "options": { "endTime": 0 }
+            }"#,
+        )
+        .unwrap();
+        let baked = bake_input(&input);
+        let paths: Vec<&str> = baked
+            .sprites
+            .iter()
+            .map(|sprite| sprite.sprite_path.as_str())
+            .collect();
+        assert!(paths.contains(&"sb/line.png"));
+        assert!(
+            paths
+                .iter()
+                .filter(|path| **path == "sb/triangle.png")
+                .count()
+                >= 2
+        );
+        assert!(paths.contains(&"sb/mesh.png"));
+    }
+
+    #[test]
+    fn node_color_opacity_and_inheritance_reach_the_bake() {
+        let input: Bake3dInput = serde_json::from_str(
+            r#"{
+                "nodes": [{
+                    "sprite": "sb/dot.png",
+                    "color": [{ "time": 0, "value": [0.5, 0.25, 1.0, 1.0] }],
+                    "opacity": [{ "time": 0, "value": 0.5 }],
+                    "children": [{
+                        "sprite": "sb/child.png",
+                        "opacity": [{ "time": 0, "value": 0.5 }],
+                        "inheritsOpacity": true
+                    }]
+                }],
+                "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }] },
+                "options": { "endTime": 0 }
+            }"#,
+        )
+        .unwrap();
+        let baked = bake_input(&input);
+        let root = baked
+            .sprites
+            .iter()
+            .find(|sprite| sprite.sprite_path == "sb/dot.png")
+            .unwrap();
+        let child = baked
+            .sprites
+            .iter()
+            .find(|sprite| sprite.sprite_path == "sb/child.png")
+            .unwrap();
+        let color = root.color.value_at(0.0).unwrap();
+        assert!((color.r - 0.5).abs() < 1e-6);
+        assert!((root.opacity.value_at(0.0).unwrap() - 0.5).abs() < 1e-6);
+        assert!((child.color.value_at(0.0).unwrap().r - 0.5).abs() < 1e-6);
+        assert!((child.opacity.value_at(0.0).unwrap() - 0.25).abs() < 1e-6);
+    }
+
+    #[test]
+    fn selects_an_orthographic_camera() {
+        let input: Bake3dInput = serde_json::from_str(
+            r#"{
+                "nodes": [{ "sprite": "sb/dot.png" }],
+                "camera": {
+                    "kind": "orthographic",
+                    "position": [{ "time": 0, "value": [0, 0, 5] }],
+                    "viewHeight": [{ "time": 0, "value": 480 }]
+                },
+                "options": { "endTime": 0 }
+            }"#,
+        )
+        .unwrap();
+        let (_, camera, _) = build_scene_with_camera(&input);
+        assert!(matches!(camera, Camera3d::Orthographic(_)));
+        let baked = bake_input(&input);
+        let position = baked.sprites[0].position.value_at(0.0).unwrap();
+        assert!((position.x - 427.0).abs() < 1.0);
+        assert!((position.y - 240.0).abs() < 1.0);
     }
 
     #[test]

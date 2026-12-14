@@ -18,7 +18,7 @@ use crate::storyboarding::{
     Scene2d, Scene2dOptions, Storyboard,
 };
 
-use super::camera::PerspectiveCamera;
+use super::camera::{Camera3d, PerspectiveCamera};
 use super::node::{Node3d, Object3d, RotationMode, Sprite3d};
 use super::optimize::{BakedCommand, BakedValue, CommandKind};
 use super::scene::{bake, BakeOptions, BakedStoryboard};
@@ -30,8 +30,8 @@ pub struct World3d {
     pub name: String,
     /// The world's root node.
     pub root: Node3d,
-    /// The world's camera.
-    pub camera: PerspectiveCamera,
+    /// The world's camera (perspective or orthographic).
+    pub camera: Camera3d,
     /// The world's start time (used when the bake options leave the range open).
     pub start_time: f64,
     /// The world's end time.
@@ -43,7 +43,7 @@ impl Default for World3d {
         World3d {
             name: String::new(),
             root: Node3d::default(),
-            camera: PerspectiveCamera::default(),
+            camera: Camera3d::default(),
             start_time: 0.0,
             end_time: 0.0,
         }
@@ -51,8 +51,18 @@ impl Default for World3d {
 }
 
 impl World3d {
-    /// A world rooted at `root` with `camera`.
+    /// A world rooted at `root` with a perspective `camera`.
     pub fn new(root: Node3d, camera: PerspectiveCamera) -> Self {
+        World3d {
+            root,
+            camera: camera.into(),
+            ..World3d::default()
+        }
+    }
+
+    /// A world rooted at `root` with an explicit (perspective or orthographic)
+    /// camera.
+    pub fn from_camera(root: Node3d, camera: Camera3d) -> Self {
         World3d {
             root,
             camera,

@@ -590,7 +590,7 @@ fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, String> {
             let bake_input: osb_runtime::storyboarding3d::input::Bake3dInput =
                 serde_json::from_value(world_value.clone()).map_err(|error| error.to_string())?;
             let (mut root, camera, options) =
-                osb_runtime::storyboarding3d::input::build_scene(&bake_input);
+                osb_runtime::storyboarding3d::input::build_scene_with_camera(&bake_input);
             crate::scene3d::attach_scene2d(&mut root, &bake_input.nodes)?;
             let world = osb_runtime::storyboarding3d::World3d {
                 root,
@@ -641,7 +641,7 @@ pub(crate) fn build_storyboard_scene(
             let bake_input: osb_runtime::storyboarding3d::input::Bake3dInput =
                 serde_json::from_value(world.clone()).map_err(|error| error.to_string())?;
             let (mut root, camera, _) =
-                osb_runtime::storyboarding3d::input::build_scene(&bake_input);
+                osb_runtime::storyboarding3d::input::build_scene_with_camera(&bake_input);
             crate::scene3d::attach_scene2d(&mut root, &bake_input.nodes)?;
             scene.worlds3d.push(osb_runtime::storyboarding3d::World3d {
                 root,

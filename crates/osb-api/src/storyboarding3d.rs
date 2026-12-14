@@ -4,8 +4,55 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::math::{Color4, Vector2};
+use crate::enums::OsbLayer;
+use crate::math::{Color4, Vector2, Vector3};
 use crate::storyboarding2d::{Scene2dInput, TimelineInput};
+
+/// A keyframed RGBA colour.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Keyframe4 {
+    /// The keyframe time in milliseconds.
+    pub time: f64,
+    /// The value `[r, g, b, a]`.
+    pub value: [f64; 4],
+}
+
+/// The kind of object in a plain 3D scene tree.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub enum Node3dKind {
+    /// A transform-only group node.
+    Group,
+    /// A textured sprite leaf.
+    Sprite,
+    /// A line/capsule.
+    Line,
+    /// A filled triangle.
+    Triangle,
+    /// An indexed mesh.
+    Mesh,
+}
+
+/// Which projection a 3D camera uses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub enum Camera3dKind {
+    /// A perspective projection.
+    Perspective,
+    /// An orthographic/axonometric projection.
+    Orthographic,
+}
+
+/// One face in a plain mesh input.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct MeshFaceInput {
+    /// The triangle/quad vertex indices.
+    #[serde(default)]
+    pub indices: Vec<u32>,
+    /// The material name (mapped by the node's `materials`).
+    #[serde(default)]
+    pub material: Option<String>,
+}
 
 /// A keyframed scalar.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
@@ -61,11 +108,25 @@ pub struct TransformTimeline3dInput {
     pub opacity: TimelineInput,
 }
 
-/// A node in a plain 3D scene tree.
+/// An object node in a plain 3D scene tree.
+///
+/// A sprite-only node (`sprite` plus optional sprite fields) remains the
+/// compatibility shape. Set `kind` or the corresponding primitive fields to
+/// build a group, line, triangle or mesh.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dInput {
-    /// The sprite texture path.
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer this object's sprites are written to.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// The object kind; omitted inputs are inferred from their fields.
+    #[serde(default)]
+    pub kind: Option<Node3dKind>,
+    /// The sprite texture path (required for a sprite, optional otherwise).
+    #[serde(default)]
     pub sprite: String,
     /// The sprite anchor origin id (`0..8`).
     #[serde(default)]
@@ -103,12 +164,51 @@ pub struct Node3dInput {
     /// Painter's-algorithm depth keyframes.
     #[serde(default)]
     pub z_depth: Vec<Keyframe1>,
+    /// Tint colour keyframes.
+    #[serde(default)]
+    pub color: Vec<Keyframe4>,
+    /// Opacity keyframes.
+    #[serde(default)]
+    pub opacity: Vec<Keyframe1>,
+    /// Whether the node inherits its parent's tint.
+    #[serde(default)]
+    pub inherits_color: Option<bool>,
+    /// Whether the node inherits its parent's opacity.
+    #[serde(default)]
+    pub inherits_opacity: Option<bool>,
     /// Whether the node inherits its parent's rotation.
     #[serde(default)]
     pub inherits_rotation: Option<bool>,
     /// Whether the node inherits its parent's depth.
     #[serde(default)]
     pub inherits_z_depth: Option<bool>,
+    /// Whether distance fade applies to the node's sprite leaves.
+    #[serde(default)]
+    pub use_distance_fade: Option<bool>,
+    /// The line start point.
+    #[serde(default)]
+    pub start: Vec<Keyframe3>,
+    /// The line end point.
+    #[serde(default)]
+    pub end: Vec<Keyframe3>,
+    /// The line thickness.
+    #[serde(default)]
+    pub thickness: Vec<Keyframe1>,
+    /// The triangle points `[p0, p1, p2]`.
+    #[serde(default)]
+    pub points: Vec<Vec<Keyframe3>>,
+    /// Mesh vertices.
+    #[serde(default)]
+    pub vertices: Vec<Vector3>,
+    /// Mesh faces.
+    #[serde(default)]
+    pub faces: Vec<MeshFaceInput>,
+    /// Material name -> sprite path.
+    #[serde(default)]
+    pub materials: std::collections::BTreeMap<String, String>,
+    /// The sprite bitmap size used for primitive scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
     /// The node's per-field transform timeline.
     #[serde(default)]
     pub timeline: Option<TransformTimeline3dInput>,
@@ -123,10 +223,13 @@ pub struct Node3dInput {
     pub scene2d: Option<Box<Scene2dInput>>,
 }
 
-/// A keyframed perspective camera.
+/// A keyframed 3D camera (perspective or orthographic).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dInput {
+    /// The projection kind (default perspective).
+    #[serde(default)]
+    pub kind: Option<Camera3dKind>,
     /// Camera position keyframes.
     #[serde(default)]
     pub position: Vec<Keyframe3>,
@@ -145,9 +248,18 @@ pub struct Camera3dInput {
     /// Near-clip keyframes.
     #[serde(default)]
     pub near_clip: Vec<Keyframe1>,
+    /// Near-fade keyframes.
+    #[serde(default)]
+    pub near_fade: Vec<Keyframe1>,
+    /// Far-fade keyframes.
+    #[serde(default)]
+    pub far_fade: Vec<Keyframe1>,
     /// Far-clip keyframes.
     #[serde(default)]
     pub far_clip: Vec<Keyframe1>,
+    /// Orthographic view-height keyframes in world units.
+    #[serde(default)]
+    pub view_height: Vec<Keyframe1>,
     /// Camera roll keyframes (radians).
     #[serde(default)]
     pub roll: Vec<Keyframe1>,
