@@ -159,6 +159,8 @@ fn probes_and_extracts_media() {
         output_dir: directory.join("frames").to_str().unwrap().to_string(),
         fps: Some(Some(5.0)),
         start: None,
+        end: None,
+        pixel_format: None,
         count: Some(Some(2)),
         width: None,
         height: None,
@@ -653,4 +655,31 @@ fn resolves_a_2d_scene_from_the_top() {
     let json = serde_json::to_value(move_command).unwrap();
     assert_eq!(json["start"]["value"]["x"], 15.0);
     assert_eq!(json["start"]["value"]["y"], 25.0);
+}
+
+#[test]
+fn exports_osu_and_osz_archives() {
+    let text = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n\n[Metadata]\nTitle:Roundtrip\nArtist:A\nCreator:C\nVersion:V\n\n[TimingPoints]\n0,500,4,2,1,100,1,0\n\n[HitObjects]\n256,192,1000,1,0\n";
+    let beatmap = osb_sdk::Client::parse_beatmap(text).unwrap();
+    let exported = osb_sdk::Client::export_osu(beatmap).unwrap();
+    assert!(exported.text.contains("AudioFilename: song.mp3"));
+    assert!(exported.text.contains("Title:Roundtrip"));
+
+    let directory = osb_core::io::temp_dir().join("osbtk-sdk-osz");
+    osb_core::io::create_dir_all(&directory).unwrap();
+    let osu_path = directory.join("roundtrip.osu");
+    std::fs::write(&osu_path, &exported.text).unwrap();
+    let archive = directory.join("roundtrip.osz");
+    let manifest = osb_sdk::Client::export_osz(
+        archive.to_str().unwrap(),
+        vec![osu_path.to_str().unwrap().to_string()],
+    )
+    .unwrap();
+    assert_eq!(manifest.files, vec!["roundtrip.osu".to_string()]);
+    let imported = osb_sdk::Client::import_osz(
+        archive.to_str().unwrap(),
+        directory.join("extracted").to_str().unwrap(),
+    )
+    .unwrap();
+    assert!(imported.osu_text.is_some());
 }

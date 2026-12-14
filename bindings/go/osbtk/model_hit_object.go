@@ -29,6 +29,8 @@ type HitObject struct {
 	Kind HitObjectKind `json:"kind"`
 	// Whether the object starts a new combo.
 	NewCombo bool `json:"newCombo"`
+	// Slider geometry, when the object is a slider.
+	Slider NullableSliderData `json:"slider,omitempty"`
 	// The stacking height used for visual offsets.
 	StackHeight int32 `json:"stackHeight"`
 	// The object's start time in milliseconds.
@@ -162,6 +164,49 @@ func (o *HitObject) SetNewCombo(v bool) {
 	o.NewCombo = v
 }
 
+// GetSlider returns the Slider field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *HitObject) GetSlider() SliderData {
+	if o == nil || IsNil(o.Slider.Get()) {
+		var ret SliderData
+		return ret
+	}
+	return *o.Slider.Get()
+}
+
+// GetSliderOk returns a tuple with the Slider field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *HitObject) GetSliderOk() (*SliderData, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Slider.Get(), o.Slider.IsSet()
+}
+
+// HasSlider returns a boolean if a field has been set.
+func (o *HitObject) HasSlider() bool {
+	if o != nil && o.Slider.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSlider gets a reference to the given NullableSliderData and assigns it to the Slider field.
+func (o *HitObject) SetSlider(v SliderData) {
+	o.Slider.Set(&v)
+}
+
+// SetSliderNil sets the value for Slider to be an explicit nil
+func (o *HitObject) SetSliderNil() {
+	o.Slider.Set(nil)
+}
+
+// UnsetSlider ensures that no value is present for Slider, not even an explicit nil
+func (o *HitObject) UnsetSlider() {
+	o.Slider.Unset()
+}
+
 // GetStackHeight returns the StackHeight field value
 func (o *HitObject) GetStackHeight() int32 {
 	if o == nil {
@@ -272,6 +317,9 @@ func (o HitObject) ToMap() (map[string]interface{}, error) {
 	toSerialize["endTime"] = o.EndTime
 	toSerialize["kind"] = o.Kind
 	toSerialize["newCombo"] = o.NewCombo
+	if o.Slider.IsSet() {
+		toSerialize["slider"] = o.Slider.Get()
+	}
 	toSerialize["stackHeight"] = o.StackHeight
 	toSerialize["startTime"] = o.StartTime
 	toSerialize["x"] = o.X

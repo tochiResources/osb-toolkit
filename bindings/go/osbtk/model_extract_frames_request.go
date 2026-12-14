@@ -23,6 +23,8 @@ var _ MappedNullable = &ExtractFramesRequest{}
 type ExtractFramesRequest struct {
 	// The maximum number of frames to extract.
 	Count NullableInt32 `json:"count,omitempty"`
+	// The end time in seconds (exclusive).
+	End NullableFloat64 `json:"end,omitempty"`
 	// The sampling rate (frames per second); defaults to the source rate.
 	Fps NullableFloat64 `json:"fps,omitempty"`
 	// Scale frames to this height.
@@ -31,6 +33,8 @@ type ExtractFramesRequest struct {
 	Input string `json:"input"`
 	// The directory to write frames into.
 	OutputDir string `json:"outputDir"`
+	// The output pixel format (default `png` for frames).
+	PixelFormat NullableString `json:"pixelFormat,omitempty"`
 	// The start time in seconds.
 	Start NullableFloat64 `json:"start,omitempty"`
 	// Scale frames to this width.
@@ -99,6 +103,49 @@ func (o *ExtractFramesRequest) SetCountNil() {
 // UnsetCount ensures that no value is present for Count, not even an explicit nil
 func (o *ExtractFramesRequest) UnsetCount() {
 	o.Count.Unset()
+}
+
+// GetEnd returns the End field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ExtractFramesRequest) GetEnd() float64 {
+	if o == nil || IsNil(o.End.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.End.Get()
+}
+
+// GetEndOk returns a tuple with the End field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ExtractFramesRequest) GetEndOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.End.Get(), o.End.IsSet()
+}
+
+// HasEnd returns a boolean if a field has been set.
+func (o *ExtractFramesRequest) HasEnd() bool {
+	if o != nil && o.End.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEnd gets a reference to the given NullableFloat64 and assigns it to the End field.
+func (o *ExtractFramesRequest) SetEnd(v float64) {
+	o.End.Set(&v)
+}
+
+// SetEndNil sets the value for End to be an explicit nil
+func (o *ExtractFramesRequest) SetEndNil() {
+	o.End.Set(nil)
+}
+
+// UnsetEnd ensures that no value is present for End, not even an explicit nil
+func (o *ExtractFramesRequest) UnsetEnd() {
+	o.End.Unset()
 }
 
 // GetFps returns the Fps field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -235,6 +282,49 @@ func (o *ExtractFramesRequest) SetOutputDir(v string) {
 	o.OutputDir = v
 }
 
+// GetPixelFormat returns the PixelFormat field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ExtractFramesRequest) GetPixelFormat() string {
+	if o == nil || IsNil(o.PixelFormat.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PixelFormat.Get()
+}
+
+// GetPixelFormatOk returns a tuple with the PixelFormat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ExtractFramesRequest) GetPixelFormatOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PixelFormat.Get(), o.PixelFormat.IsSet()
+}
+
+// HasPixelFormat returns a boolean if a field has been set.
+func (o *ExtractFramesRequest) HasPixelFormat() bool {
+	if o != nil && o.PixelFormat.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPixelFormat gets a reference to the given NullableString and assigns it to the PixelFormat field.
+func (o *ExtractFramesRequest) SetPixelFormat(v string) {
+	o.PixelFormat.Set(&v)
+}
+
+// SetPixelFormatNil sets the value for PixelFormat to be an explicit nil
+func (o *ExtractFramesRequest) SetPixelFormatNil() {
+	o.PixelFormat.Set(nil)
+}
+
+// UnsetPixelFormat ensures that no value is present for PixelFormat, not even an explicit nil
+func (o *ExtractFramesRequest) UnsetPixelFormat() {
+	o.PixelFormat.Unset()
+}
+
 // GetStart returns the Start field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ExtractFramesRequest) GetStart() float64 {
 	if o == nil || IsNil(o.Start.Get()) {
@@ -334,6 +424,9 @@ func (o ExtractFramesRequest) ToMap() (map[string]interface{}, error) {
 	if o.Count.IsSet() {
 		toSerialize["count"] = o.Count.Get()
 	}
+	if o.End.IsSet() {
+		toSerialize["end"] = o.End.Get()
+	}
 	if o.Fps.IsSet() {
 		toSerialize["fps"] = o.Fps.Get()
 	}
@@ -342,6 +435,9 @@ func (o ExtractFramesRequest) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["input"] = o.Input
 	toSerialize["outputDir"] = o.OutputDir
+	if o.PixelFormat.IsSet() {
+		toSerialize["pixelFormat"] = o.PixelFormat.Get()
+	}
 	if o.Start.IsSet() {
 		toSerialize["start"] = o.Start.Get()
 	}

@@ -46,6 +46,95 @@ inline Json call(const Library& library, const std::string& op, const std::strin
 
 } // namespace detail
 
+/// The geometry a slider needs to be written back to `.osu`.
+struct SliderData {
+    /// The control points.
+    std::vector<sdk::Vector2> control_points = {};
+    /// The curve type (`linear`, `bezier`, `catmull` or `perfect`).
+    std::string curve_type = "";
+    /// The pixel length.
+    double pixel_length = 0.0;
+    /// The repeat count.
+    int repeats = 0;
+};
+
+/// A single beatmap hit object.
+struct HitObject {
+    /// The combo color assigned to the object.
+    sdk::Color4 color = {};
+    /// The object's end time in milliseconds (equal to `start_time` for circles).
+    double end_time = 0.0;
+    /// The object kind.
+    std::string kind = "";
+    /// Whether the object starts a new combo.
+    bool new_combo = false;
+    std::optional<SliderData> slider;
+    /// The stacking height used for visual offsets.
+    int stack_height = 0;
+    /// The object's start time in milliseconds.
+    double start_time = 0.0;
+    /// Horizontal position in osu! pixels.
+    double x = 0.0;
+    /// Vertical position in osu! pixels.
+    double y = 0.0;
+};
+
+/// A timing or difficulty control point.
+struct ControlPoint {
+    /// Beat duration in milliseconds (only meaningful on red lines).
+    double beat_duration = 0.0;
+    /// Tempo in beats per minute derived from the beat duration.
+    double bpm = 0.0;
+    /// The osu! effect flags bitfield.
+    int effect_flags = 0;
+    /// Whether the first bar line is omitted.
+    bool omit_first_bar_line = false;
+    /// Slider velocity multiplier (`1.0` on red lines).
+    double speed_multiplier = 0.0;
+    /// The point's start time in milliseconds.
+    double time = 0.0;
+    /// Whether this is a red (uninherited) line.
+    bool timing_change = false;
+};
+
+/// A parsed beatmap: metadata, difficulty, control points and hit objects.
+struct Beatmap {
+    /// Approach rate.
+    double approach_rate = 0.0;
+    /// The map artist.
+    std::string artist = "";
+    /// The audio filename referenced by the map.
+    std::string audio_filename = "";
+    /// The map's background filename from `[Events]`, if any.
+    std::optional<std::string> background_path;
+    /// Circle size.
+    double circle_size = 0.0;
+    /// Combo colors from `[Colours]` (empty when the map has none).
+    std::vector<sdk::Color4> combo_colors = {};
+    /// The map creator.
+    std::string creator = "";
+    /// The `.osu` format version.
+    int format_version = 0;
+    /// The map's hit objects.
+    std::vector<HitObject> hit_objects = {};
+    /// The ruleset mode (`0` = osu!standard, `1` = taiko, `2` = catch, `3` = mania).
+    int mode = 0;
+    /// Overall difficulty.
+    double overall_difficulty = 0.0;
+    /// Slider velocity multiplier.
+    double slider_multiplier = 0.0;
+    /// Slider tick rate.
+    double slider_tick_rate = 0.0;
+    /// Stack leniency.
+    double stack_leniency = 0.0;
+    /// The map's control points.
+    std::vector<ControlPoint> timing_points = {};
+    /// The map title.
+    std::string title = "";
+    /// The difficulty name.
+    std::string version = "";
+};
+
 /// An 8-bit RGBA colour.
 struct ImageColor {
     /// The alpha channel.
@@ -422,6 +511,14 @@ struct EncodeVideoOptions {
     std::optional<std::string> codec;
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     std::optional<int> crf;
+    /// The output pixel format (default `yuv420p`).
+    std::optional<std::string> pixel_format;
+};
+
+/// A request to export a beatmap as `.osu` text.
+struct ExportOsuOptions {
+    /// The beatmap to serialize.
+    Beatmap beatmap = {};
 };
 
 /// An audio-extraction request (media -> audio file).
@@ -440,6 +537,8 @@ struct ExtractFramesOptions {
     std::string output_dir = "";
     /// The start time in seconds.
     std::optional<double> start;
+    /// The end time in seconds (exclusive).
+    std::optional<double> end;
     /// The sampling rate (frames per second); defaults to the source rate.
     std::optional<double> fps;
     /// The maximum number of frames to extract.
@@ -448,6 +547,8 @@ struct ExtractFramesOptions {
     std::optional<int> width;
     /// Scale frames to this height.
     std::optional<int> height;
+    /// The output pixel format (default `png` for frames).
+    std::optional<std::string> pixel_format;
 };
 
 /// An FFT request against a `.wav` file.
@@ -544,6 +645,22 @@ struct OptimizeOptions {
     std::string text = "";
     /// Whether to deduplicate commands.
     bool deduplicate = false;
+};
+
+/// An `.osz` export request.
+struct OszExportOptions {
+    /// The output `.osz` path.
+    std::string output = "";
+    /// The files to pack (they are stored under their base names).
+    std::vector<std::string> files = {};
+};
+
+/// An `.osz` import request.
+struct OszImportOptions {
+    /// The `.osz` path.
+    std::string path = "";
+    /// The directory to extract into.
+    std::string output_dir = "";
 };
 
 /// A request carrying a single file path.
@@ -695,6 +812,36 @@ struct StartTriggerGroupOptions {
     int group = 0;
 };
 
+/// A storyboard-to-video export request.
+struct StoryboardVideoOptions {
+    /// The `.osb` storyboard text.
+    std::string text = "";
+    /// The directory textures are resolved against.
+    std::string resource_dir = "";
+    /// The output video path.
+    std::string output = "";
+    /// An optional audio track to mux.
+    std::optional<std::string> audio_path;
+    /// The output width in pixels.
+    int width = 0;
+    /// The output height in pixels.
+    int height = 0;
+    /// The storyboard playfield width (default `640`).
+    std::optional<double> resolution_x;
+    /// The storyboard playfield height (default `480`).
+    std::optional<double> resolution_y;
+    /// The frame rate (default `60`).
+    std::optional<double> fps;
+    /// The start time in seconds.
+    std::optional<double> start;
+    /// The end time in seconds (defaults to the storyboard's duration).
+    std::optional<double> end;
+    /// The output pixel format (default `yuv420p`).
+    std::optional<std::string> pixel_format;
+    /// The constant-rate-factor quality (`0`-`51`; lower is better).
+    std::optional<int> crf;
+};
+
 /// A polyline stroking request.
 struct StrokeOptions {
     /// Whether the centreline is closed (default `false`).
@@ -717,6 +864,10 @@ struct TimeOptions {
     double time = 0.0;
 };
 
+inline std::string json(const SliderData& value);
+inline std::string json(const HitObject& value);
+inline std::string json(const ControlPoint& value);
+inline std::string json(const Beatmap& value);
 inline std::string json(const ImageColor& value);
 inline std::string json(const ImageBevel& value);
 inline std::string json(const ImageCrop& value);
@@ -731,9 +882,101 @@ inline std::string json(const LinearGradient& value);
 inline std::string json(const PatternFill& value);
 inline std::string json(const Shape& value);
 inline std::string json(const std::vector<sdk::Vector2>& value);
+inline std::string json(const std::vector<sdk::Color4>& value);
+inline std::string json(const std::vector<HitObject>& value);
+inline std::string json(const std::vector<ControlPoint>& value);
 inline std::string json(const std::vector<double>& value);
 inline std::string json(const std::vector<std::string>& value);
 inline std::string json(const std::vector<Shape>& value);
+
+inline std::string json(const sdk::Color4& value) {
+        return "{\"r\":" + sdk::detail::number(value.r) + ",\"g\":" + sdk::detail::number(value.g) + ",\"b\":" + sdk::detail::number(value.b) + ",\"a\":" + sdk::detail::number(value.a) + "}";
+    }
+
+inline std::string json(const SliderData& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("controlPoints", json(value.control_points));
+    add("curveType", sdk::detail::quote(value.curve_type));
+    add("pixelLength", sdk::detail::number(value.pixel_length));
+    add("repeats", std::to_string(value.repeats));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const HitObject& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("endTime", sdk::detail::number(value.end_time));
+    add("kind", sdk::detail::quote(value.kind));
+    add("newCombo", (value.new_combo ? "true" : "false"));
+    if (value.slider) add("slider", json(*value.slider));
+    add("stackHeight", std::to_string(value.stack_height));
+    add("startTime", sdk::detail::number(value.start_time));
+    add("x", sdk::detail::number(value.x));
+    add("y", sdk::detail::number(value.y));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ControlPoint& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("beatDuration", sdk::detail::number(value.beat_duration));
+    add("bpm", sdk::detail::number(value.bpm));
+    add("effectFlags", std::to_string(value.effect_flags));
+    add("omitFirstBarLine", (value.omit_first_bar_line ? "true" : "false"));
+    add("speedMultiplier", sdk::detail::number(value.speed_multiplier));
+    add("time", sdk::detail::number(value.time));
+    add("timingChange", (value.timing_change ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Beatmap& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("approachRate", sdk::detail::number(value.approach_rate));
+    add("artist", sdk::detail::quote(value.artist));
+    add("audioFilename", sdk::detail::quote(value.audio_filename));
+    if (value.background_path) add("backgroundPath", sdk::detail::quote(*value.background_path));
+    add("circleSize", sdk::detail::number(value.circle_size));
+    add("comboColors", json(value.combo_colors));
+    add("creator", sdk::detail::quote(value.creator));
+    add("formatVersion", std::to_string(value.format_version));
+    add("hitObjects", json(value.hit_objects));
+    add("mode", std::to_string(value.mode));
+    add("overallDifficulty", sdk::detail::number(value.overall_difficulty));
+    add("sliderMultiplier", sdk::detail::number(value.slider_multiplier));
+    add("sliderTickRate", sdk::detail::number(value.slider_tick_rate));
+    add("stackLeniency", sdk::detail::number(value.stack_leniency));
+    add("timingPoints", json(value.timing_points));
+    add("title", sdk::detail::quote(value.title));
+    add("version", sdk::detail::quote(value.version));
+    body += "}";
+    return body;
+}
 
 inline std::string json(const ImageColor& value) {
     std::string body = "{";
@@ -977,6 +1220,24 @@ inline std::string json(const std::vector<sdk::Vector2>& value) {
     });
 }
 
+inline std::string json(const std::vector<sdk::Color4>& value) {
+    return detail::array_json(value, [](const sdk::Color4& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<HitObject>& value) {
+    return detail::array_json(value, [](const HitObject& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<ControlPoint>& value) {
+    return detail::array_json(value, [](const ControlPoint& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<double>& value) {
     return detail::array_json(value, [](const double& item) {
         return sdk::detail::number(item);
@@ -1024,6 +1285,20 @@ inline std::string request_json(const EncodeVideoOptions& value) {
     add("fps", sdk::detail::number(value.fps));
     if (value.codec) add("codec", sdk::detail::quote(*value.codec));
     if (value.crf) add("crf", std::to_string(*value.crf));
+    if (value.pixel_format) add("pixelFormat", sdk::detail::quote(*value.pixel_format));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ExportOsuOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("beatmap", json(value.beatmap));
     body += "}";
     return body;
 }
@@ -1039,10 +1314,12 @@ inline std::string request_json(const ExtractFramesOptions& value) {
     add("input", sdk::detail::quote(value.input));
     add("outputDir", sdk::detail::quote(value.output_dir));
     if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.end) add("end", sdk::detail::number(*value.end));
     if (value.fps) add("fps", sdk::detail::number(*value.fps));
     if (value.count) add("count", std::to_string(*value.count));
     if (value.width) add("width", std::to_string(*value.width));
     if (value.height) add("height", std::to_string(*value.height));
+    if (value.pixel_format) add("pixelFormat", sdk::detail::quote(*value.pixel_format));
     body += "}";
     return body;
 }
@@ -1062,6 +1339,34 @@ inline std::string request_json(const ImageProcessOptions& value) {
     return body;
 }
 
+inline std::string request_json(const OszExportOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("output", sdk::detail::quote(value.output));
+    add("files", json(value.files));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const OszImportOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("path", sdk::detail::quote(value.path));
+    add("outputDir", sdk::detail::quote(value.output_dir));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const RenderShapesOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -1076,6 +1381,31 @@ inline std::string request_json(const RenderShapesOptions& value) {
     add("shapes", json(value.shapes));
     if (value.background) add("background", json(*value.background));
     if (value.supersample) add("supersample", std::to_string(*value.supersample));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const StoryboardVideoOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("text", sdk::detail::quote(value.text));
+    add("resourceDir", sdk::detail::quote(value.resource_dir));
+    add("output", sdk::detail::quote(value.output));
+    if (value.audio_path) add("audioPath", sdk::detail::quote(*value.audio_path));
+    add("width", std::to_string(value.width));
+    add("height", std::to_string(value.height));
+    if (value.resolution_x) add("resolutionX", sdk::detail::number(*value.resolution_x));
+    if (value.resolution_y) add("resolutionY", sdk::detail::number(*value.resolution_y));
+    if (value.fps) add("fps", sdk::detail::number(*value.fps));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.pixel_format) add("pixelFormat", sdk::detail::quote(*value.pixel_format));
+    if (value.crf) add("crf", std::to_string(*value.crf));
     body += "}";
     return body;
 }
@@ -1216,6 +1546,21 @@ class Parsing {
 public:
     explicit Parsing(const Library& library) : impl_(library), curve_(library) {}
 
+    /// A request to export a beatmap as `.osu` text.
+    Json export_osu(const ExportOsuOptions& options) const {
+        return impl_.export_osu(request_json(options));
+    }
+
+    /// An `.osz` export request.
+    Json export_osz(const OszExportOptions& options) const {
+        return impl_.export_osz(request_json(options));
+    }
+
+    /// An `.osz` import request.
+    Json import_osz(const OszImportOptions& options) const {
+        return impl_.import_osz(request_json(options));
+    }
+
     /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
     Json parse_osb(const TextOptions& options) const {
         return impl_.parse_osb(options.text);
@@ -1354,6 +1699,11 @@ public:
     /// An image-sequence encoding request (frames -> video).
     Json encode_video(const EncodeVideoOptions& options) const {
         return impl_.encode_video(request_json(options));
+    }
+
+    /// A storyboard-to-video export request.
+    Json export_storyboard(const StoryboardVideoOptions& options) const {
+        return impl_.export_storyboard(request_json(options));
     }
 
     /// An audio-extraction request (media -> audio file).

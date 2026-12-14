@@ -52,6 +52,8 @@
 - [EllipseRequest](./EllipseRequest.md)
 - [EncodeVideoRequest](./EncodeVideoRequest.md)
 - [ErrorResult](./ErrorResult.md)
+- [ExportOsuRequest](./ExportOsuRequest.md)
+- [ExportOsuResult](./ExportOsuResult.md)
 - [ExtractAudioRequest](./ExtractAudioRequest.md)
 - [ExtractFramesRequest](./ExtractFramesRequest.md)
 - [FftRequest](./FftRequest.md)
@@ -104,6 +106,9 @@
 - [OsbLayer](./OsbLayer.md)
 - [OsbLoopType](./OsbLoopType.md)
 - [OsbOrigin](./OsbOrigin.md)
+- [OszExportRequest](./OszExportRequest.md)
+- [OszImportRequest](./OszImportRequest.md)
+- [OszManifest](./OszManifest.md)
 - [ParameterType](./ParameterType.md)
 - [ParameterValue](./ParameterValue.md)
 - [ParameterValue_oneOf](./ParameterValue_oneOf.md)
@@ -142,6 +147,7 @@
 - [ShapePatternKind](./ShapePatternKind.md)
 - [Shape](./Shape.md)
 - [SimplifyRequest](./SimplifyRequest.md)
+- [SliderData](./SliderData.md)
 - [Sprite2dInput](./Sprite2dInput.md)
 - [SpriteCountResult](./SpriteCountResult.md)
 - [SpriteInfo](./SpriteInfo.md)
@@ -156,6 +162,7 @@
 - [StoryboardSample](./StoryboardSample.md)
 - [StoryboardSprite](./StoryboardSprite.md)
 - [StoryboardTrigger](./StoryboardTrigger.md)
+- [StoryboardVideoRequest](./StoryboardVideoRequest.md)
 - [Storyboard](./Storyboard.md)
 - [StrokeRequest](./StrokeRequest.md)
 - [TextRequest](./TextRequest.md)
@@ -192,6 +199,7 @@ directly (shown as `—`).
 | [`EasingValueRequest`](./EasingValueRequest.md) | `EasingValueOptions` | [`Core`](../core/Core.md) |
 | [`EllipseRequest`](./EllipseRequest.md) | `EllipseOptions` | [`Curve`](../core/Curve.md) |
 | [`EncodeVideoRequest`](./EncodeVideoRequest.md) | `EncodeVideoOptions` | [`Media`](../libraries/Media.md) |
+| [`ExportOsuRequest`](./ExportOsuRequest.md) | `ExportOsuOptions` | [`Parsing`](../core/Parsing.md) |
 | [`ExtractAudioRequest`](./ExtractAudioRequest.md) | `ExtractAudioOptions` | [`Media`](../libraries/Media.md) |
 | [`ExtractFramesRequest`](./ExtractFramesRequest.md) | `ExtractFramesOptions` | [`Media`](../libraries/Media.md) |
 | [`FftRequest`](./FftRequest.md) | `FftOptions` | [`Audio`](../runtime/Audio.md) |
@@ -205,6 +213,8 @@ directly (shown as `—`).
 | [`LayerHandleRequest`](./LayerHandleRequest.md) | `LayerHandleOptions` | [`Generator`](../runtime/Generator.md) |
 | [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Curve`](../core/Curve.md) |
 | [`OptimizeRequest`](./OptimizeRequest.md) | `OptimizeOptions` | [`Optimize`](../libraries/Optimize.md) |
+| [`OszExportRequest`](./OszExportRequest.md) | `OszExportOptions` | [`Parsing`](../core/Parsing.md) |
+| [`OszImportRequest`](./OszImportRequest.md) | `OszImportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
@@ -225,6 +235,7 @@ directly (shown as `—`).
 | [`SpriteTimeRequest`](./SpriteTimeRequest.md) | `SpriteTimeOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`StartLoopGroupRequest`](./StartLoopGroupRequest.md) | `StartLoopGroupOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`StartTriggerGroupRequest`](./StartTriggerGroupRequest.md) | `StartTriggerGroupOptions` | [`Sprite`](../runtime/Sprite.md) |
+| [`StoryboardVideoRequest`](./StoryboardVideoRequest.md) | `StoryboardVideoOptions` | [`Media`](../libraries/Media.md) |
 | [`StrokeRequest`](./StrokeRequest.md) | `StrokeOptions` | [`Curve`](../core/Curve.md) |
 | [`TextRequest`](./TextRequest.md) | `TextOptions` | [`Diagnostics`](../libraries/Diagnostics.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
 | [`TimeRequest`](./TimeRequest.md) | `TimeOptions` | [`Generator`](../runtime/Generator.md) |

@@ -77,6 +77,11 @@ public class EncodeVideoRequest {
   @javax.annotation.Nonnull
   private String output;
 
+  public static final String SERIALIZED_NAME_PIXEL_FORMAT = "pixelFormat";
+  @SerializedName(SERIALIZED_NAME_PIXEL_FORMAT)
+  @javax.annotation.Nullable
+  private String pixelFormat;
+
   public EncodeVideoRequest() {
   }
 
@@ -176,6 +181,25 @@ public class EncodeVideoRequest {
   }
 
 
+  public EncodeVideoRequest pixelFormat(@javax.annotation.Nullable String pixelFormat) {
+    this.pixelFormat = pixelFormat;
+    return this;
+  }
+
+  /**
+   * The output pixel format (default &#x60;yuv420p&#x60;).
+   * @return pixelFormat
+   */
+  @javax.annotation.Nullable
+  public String getPixelFormat() {
+    return pixelFormat;
+  }
+
+  public void setPixelFormat(@javax.annotation.Nullable String pixelFormat) {
+    this.pixelFormat = pixelFormat;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -190,7 +214,8 @@ public class EncodeVideoRequest {
         Objects.equals(this.crf, encodeVideoRequest.crf) &&
         Objects.equals(this.fps, encodeVideoRequest.fps) &&
         Objects.equals(this.inputPattern, encodeVideoRequest.inputPattern) &&
-        Objects.equals(this.output, encodeVideoRequest.output);
+        Objects.equals(this.output, encodeVideoRequest.output) &&
+        Objects.equals(this.pixelFormat, encodeVideoRequest.pixelFormat);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -199,7 +224,7 @@ public class EncodeVideoRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(codec, crf, fps, inputPattern, output);
+    return Objects.hash(codec, crf, fps, inputPattern, output, pixelFormat);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -218,6 +243,7 @@ public class EncodeVideoRequest {
     sb.append("    fps: ").append(toIndentedString(fps)).append("\n");
     sb.append("    inputPattern: ").append(toIndentedString(inputPattern)).append("\n");
     sb.append("    output: ").append(toIndentedString(output)).append("\n");
+    sb.append("    pixelFormat: ").append(toIndentedString(pixelFormat)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -236,7 +262,7 @@ public class EncodeVideoRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("codec", "crf", "fps", "inputPattern", "output"));
+    openapiFields = new HashSet<String>(Arrays.asList("codec", "crf", "fps", "inputPattern", "output", "pixelFormat"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("fps", "inputPattern", "output"));
@@ -278,6 +304,9 @@ public class EncodeVideoRequest {
       }
       if (!jsonObj.get("output").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `output` to be a primitive type in the JSON string but got `%s`", jsonObj.get("output").toString()));
+      }
+      if ((jsonObj.get("pixelFormat") != null && !jsonObj.get("pixelFormat").isJsonNull()) && !jsonObj.get("pixelFormat").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pixelFormat` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pixelFormat").toString()));
       }
   }
 

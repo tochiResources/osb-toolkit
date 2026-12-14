@@ -16,10 +16,13 @@ use crate::diagnostics::DiagnosticReport;
 use crate::helper::{HelperRequest, HelperResult};
 use crate::image::{ImageInfo, ImageProcessRequest, PathRequest};
 use crate::image_gen::{AtlasRequest, AtlasResult, RenderShapesRequest};
-use crate::mapset::{Beatmap, ControlPoint};
+use crate::mapset::{
+    Beatmap, ControlPoint, ExportOsuRequest, ExportOsuResult, OszExportRequest, OszImportRequest,
+};
 use crate::math::{Box2, Vector2};
 use crate::media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
+    StoryboardVideoRequest,
 };
 use crate::model::{Handle, LayerHandle, SpriteInfo, SpriteState};
 use crate::optimize::{OptimizeRequest, OptimizeResult};
@@ -46,6 +49,7 @@ use crate::storyboarding3d::{
     BakedStoryboard, Node3dInput, Scene3dAddChildRequest, Scene3dCreateSpriteRequest, Scene3dInput,
     Scene3dTimeRangeRequest, Scene3dTimeRangeResult,
 };
+use crate::OszManifest;
 
 #[utoipa::path(
     post,
@@ -187,6 +191,39 @@ pub(crate) fn parse_osu() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn parse_osb() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Parsing.exportOsu",
+    tag = "Parsing",
+    operation_id = "Parsing.exportOsu",
+    request_body = ExportOsuRequest,
+    responses((status = 200, description = "The serialized .osu text", body = ExportOsuResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn export_osu() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Parsing.importOsz",
+    tag = "Parsing",
+    operation_id = "Parsing.importOsz",
+    request_body = OszImportRequest,
+    responses((status = 200, description = "The extracted archive manifest", body = OszManifest))
+)]
+#[allow(dead_code)]
+pub(crate) fn import_osz() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Parsing.exportOsz",
+    tag = "Parsing",
+    operation_id = "Parsing.exportOsz",
+    request_body = OszExportRequest,
+    responses((status = 200, description = "The written archive manifest", body = OszManifest))
+)]
+#[allow(dead_code)]
+pub(crate) fn export_osz() {}
 
 #[utoipa::path(
     post,
@@ -841,6 +878,17 @@ pub(crate) fn encode_video() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn extract_audio() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Media.exportStoryboard",
+    tag = "Media",
+    operation_id = "Media.exportStoryboard",
+    request_body = StoryboardVideoRequest,
+    responses((status = 200, description = "The exported video's metadata", body = MediaInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn export_storyboard() {}
 
 #[utoipa::path(
     post,

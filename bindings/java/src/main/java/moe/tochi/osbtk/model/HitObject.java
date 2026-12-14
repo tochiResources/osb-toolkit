@@ -23,6 +23,8 @@ import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.HitObjectKind;
+import moe.tochi.osbtk.model.SliderData;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -72,6 +74,11 @@ public class HitObject {
   @SerializedName(SERIALIZED_NAME_NEW_COMBO)
   @javax.annotation.Nonnull
   private Boolean newCombo;
+
+  public static final String SERIALIZED_NAME_SLIDER = "slider";
+  @SerializedName(SERIALIZED_NAME_SLIDER)
+  @javax.annotation.Nullable
+  private SliderData slider;
 
   public static final String SERIALIZED_NAME_STACK_HEIGHT = "stackHeight";
   @SerializedName(SERIALIZED_NAME_STACK_HEIGHT)
@@ -172,6 +179,25 @@ public class HitObject {
   }
 
 
+  public HitObject slider(@javax.annotation.Nullable SliderData slider) {
+    this.slider = slider;
+    return this;
+  }
+
+  /**
+   * Slider geometry, when the object is a slider.
+   * @return slider
+   */
+  @javax.annotation.Nullable
+  public SliderData getSlider() {
+    return slider;
+  }
+
+  public void setSlider(@javax.annotation.Nullable SliderData slider) {
+    this.slider = slider;
+  }
+
+
   public HitObject stackHeight(@javax.annotation.Nonnull Integer stackHeight) {
     this.stackHeight = stackHeight;
     return this;
@@ -262,15 +288,27 @@ public class HitObject {
         Objects.equals(this.endTime, hitObject.endTime) &&
         Objects.equals(this.kind, hitObject.kind) &&
         Objects.equals(this.newCombo, hitObject.newCombo) &&
+        Objects.equals(this.slider, hitObject.slider) &&
         Objects.equals(this.stackHeight, hitObject.stackHeight) &&
         Objects.equals(this.startTime, hitObject.startTime) &&
         Objects.equals(this.x, hitObject.x) &&
         Objects.equals(this.y, hitObject.y);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(color, endTime, kind, newCombo, stackHeight, startTime, x, y);
+    return Objects.hash(color, endTime, kind, newCombo, slider, stackHeight, startTime, x, y);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -281,6 +319,7 @@ public class HitObject {
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    newCombo: ").append(toIndentedString(newCombo)).append("\n");
+    sb.append("    slider: ").append(toIndentedString(slider)).append("\n");
     sb.append("    stackHeight: ").append(toIndentedString(stackHeight)).append("\n");
     sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     sb.append("    x: ").append(toIndentedString(x)).append("\n");
@@ -303,7 +342,7 @@ public class HitObject {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("color", "endTime", "kind", "newCombo", "stackHeight", "startTime", "x", "y"));
+    openapiFields = new HashSet<String>(Arrays.asList("color", "endTime", "kind", "newCombo", "slider", "stackHeight", "startTime", "x", "y"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("color", "endTime", "kind", "newCombo", "stackHeight", "startTime", "x", "y"));
@@ -341,6 +380,10 @@ public class HitObject {
       Color4.validateJsonElement(jsonObj.get("color"));
       // validate the required field `kind`
       HitObjectKind.validateJsonElement(jsonObj.get("kind"));
+      // validate the optional field `slider`
+      if (jsonObj.get("slider") != null && !jsonObj.get("slider").isJsonNull()) {
+        SliderData.validateJsonElement(jsonObj.get("slider"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

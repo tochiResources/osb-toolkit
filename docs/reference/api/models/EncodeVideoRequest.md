@@ -10,6 +10,7 @@
 | **fps** | **Double** | The frame rate. | [default to null] |
 | **inputPattern** | **String** | The input filename pattern (e.g. &#x60;frames/frame_%04d.png&#x60;). | [default to null] |
 | **output** | **String** | The output video path. | [default to null] |
+| **pixelFormat** | **String** | The output pixel format (default &#x60;yuv420p&#x60;). | [optional] [default to null] |
 
 
 

@@ -28,6 +28,11 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.ExportOsuRequest;
+import moe.tochi.osbtk.model.ExportOsuResult;
+import moe.tochi.osbtk.model.OszExportRequest;
+import moe.tochi.osbtk.model.OszImportRequest;
+import moe.tochi.osbtk.model.OszManifest;
 import moe.tochi.osbtk.model.ParseOsbResult;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.SimplifyRequest;
@@ -76,6 +81,387 @@ public class ParsingAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for exportOsu
+     * @param exportOsuRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The serialized .osu text </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call exportOsuCall(@javax.annotation.Nonnull ExportOsuRequest exportOsuRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = exportOsuRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Parsing.exportOsu";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call exportOsuValidateBeforeCall(@javax.annotation.Nonnull ExportOsuRequest exportOsuRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'exportOsuRequest' is set
+        if (exportOsuRequest == null) {
+            throw new ApiException("Missing the required parameter 'exportOsuRequest' when calling exportOsu(Async)");
+        }
+
+        return exportOsuCall(exportOsuRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param exportOsuRequest  (required)
+     * @return ExportOsuResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The serialized .osu text </td><td>  -  </td></tr>
+     </table>
+     */
+    public ExportOsuResult exportOsu(@javax.annotation.Nonnull ExportOsuRequest exportOsuRequest) throws ApiException {
+        ApiResponse<ExportOsuResult> localVarResp = _exportOsuWithHttpInfo(exportOsuRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param exportOsuRequest  (required)
+     * @return ApiResponse&lt;ExportOsuResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The serialized .osu text </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ExportOsuResult> _exportOsuWithHttpInfo(@javax.annotation.Nonnull ExportOsuRequest exportOsuRequest) throws ApiException {
+        okhttp3.Call localVarCall = exportOsuValidateBeforeCall(exportOsuRequest, null);
+        Type localVarReturnType = new TypeToken<ExportOsuResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param exportOsuRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The serialized .osu text </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call exportOsuAsync(@javax.annotation.Nonnull ExportOsuRequest exportOsuRequest, final ApiCallback<ExportOsuResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = exportOsuValidateBeforeCall(exportOsuRequest, _callback);
+        Type localVarReturnType = new TypeToken<ExportOsuResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for exportOsz
+     * @param oszExportRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written archive manifest </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call exportOszCall(@javax.annotation.Nonnull OszExportRequest oszExportRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = oszExportRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Parsing.exportOsz";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call exportOszValidateBeforeCall(@javax.annotation.Nonnull OszExportRequest oszExportRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'oszExportRequest' is set
+        if (oszExportRequest == null) {
+            throw new ApiException("Missing the required parameter 'oszExportRequest' when calling exportOsz(Async)");
+        }
+
+        return exportOszCall(oszExportRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param oszExportRequest  (required)
+     * @return OszManifest
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written archive manifest </td><td>  -  </td></tr>
+     </table>
+     */
+    public OszManifest exportOsz(@javax.annotation.Nonnull OszExportRequest oszExportRequest) throws ApiException {
+        ApiResponse<OszManifest> localVarResp = _exportOszWithHttpInfo(oszExportRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param oszExportRequest  (required)
+     * @return ApiResponse&lt;OszManifest&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written archive manifest </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OszManifest> _exportOszWithHttpInfo(@javax.annotation.Nonnull OszExportRequest oszExportRequest) throws ApiException {
+        okhttp3.Call localVarCall = exportOszValidateBeforeCall(oszExportRequest, null);
+        Type localVarReturnType = new TypeToken<OszManifest>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param oszExportRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written archive manifest </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call exportOszAsync(@javax.annotation.Nonnull OszExportRequest oszExportRequest, final ApiCallback<OszManifest> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = exportOszValidateBeforeCall(oszExportRequest, _callback);
+        Type localVarReturnType = new TypeToken<OszManifest>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for importOsz
+     * @param oszImportRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The extracted archive manifest </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call importOszCall(@javax.annotation.Nonnull OszImportRequest oszImportRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = oszImportRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Parsing.importOsz";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call importOszValidateBeforeCall(@javax.annotation.Nonnull OszImportRequest oszImportRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'oszImportRequest' is set
+        if (oszImportRequest == null) {
+            throw new ApiException("Missing the required parameter 'oszImportRequest' when calling importOsz(Async)");
+        }
+
+        return importOszCall(oszImportRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param oszImportRequest  (required)
+     * @return OszManifest
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The extracted archive manifest </td><td>  -  </td></tr>
+     </table>
+     */
+    public OszManifest importOsz(@javax.annotation.Nonnull OszImportRequest oszImportRequest) throws ApiException {
+        ApiResponse<OszManifest> localVarResp = _importOszWithHttpInfo(oszImportRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param oszImportRequest  (required)
+     * @return ApiResponse&lt;OszManifest&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The extracted archive manifest </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OszManifest> _importOszWithHttpInfo(@javax.annotation.Nonnull OszImportRequest oszImportRequest) throws ApiException {
+        okhttp3.Call localVarCall = importOszValidateBeforeCall(oszImportRequest, null);
+        Type localVarReturnType = new TypeToken<OszManifest>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param oszImportRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The extracted archive manifest </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call importOszAsync(@javax.annotation.Nonnull OszImportRequest oszImportRequest, final ApiCallback<OszManifest> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = importOszValidateBeforeCall(oszImportRequest, _callback);
+        Type localVarReturnType = new TypeToken<OszManifest>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for parseOsb
      * @param textRequest  (required)

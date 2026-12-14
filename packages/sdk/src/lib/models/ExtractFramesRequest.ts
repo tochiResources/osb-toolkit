@@ -24,6 +24,10 @@ export interface ExtractFramesRequest {
      */
     count?: number | null;
     /**
+     * The end time in seconds (exclusive).
+     */
+    end?: number | null;
+    /**
      * The sampling rate (frames per second); defaults to the source rate.
      */
     fps?: number | null;
@@ -39,6 +43,10 @@ export interface ExtractFramesRequest {
      * The directory to write frames into.
      */
     outputDir: string;
+    /**
+     * The output pixel format (default `png` for frames).
+     */
+    pixelFormat?: string | null;
     /**
      * The start time in seconds.
      */
@@ -69,10 +77,12 @@ export function ExtractFramesRequestFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'fps': json['fps'] === undefined ? undefined : json['fps'] === null ? null : json['fps'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'input': json['input'],
         'outputDir': json['outputDir'],
+        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : json['pixelFormat'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
         'width': json['width'] === undefined ? undefined : json['width'] === null ? null : json['width'],
     };
@@ -90,10 +100,12 @@ export function ExtractFramesRequestToJSONTyped(value?: ExtractFramesRequest | n
     return {
         
         'count': value['count'],
+        'end': value['end'],
         'fps': value['fps'],
         'height': value['height'],
         'input': value['input'],
         'outputDir': value['outputDir'],
+        'pixelFormat': value['pixelFormat'],
         'start': value['start'],
         'width': value['width'],
     };

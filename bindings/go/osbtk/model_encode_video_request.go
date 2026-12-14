@@ -31,6 +31,8 @@ type EncodeVideoRequest struct {
 	InputPattern string `json:"inputPattern"`
 	// The output video path.
 	Output string `json:"output"`
+	// The output pixel format (default `yuv420p`).
+	PixelFormat NullableString `json:"pixelFormat,omitempty"`
 }
 
 type _EncodeVideoRequest EncodeVideoRequest
@@ -213,6 +215,49 @@ func (o *EncodeVideoRequest) SetOutput(v string) {
 	o.Output = v
 }
 
+// GetPixelFormat returns the PixelFormat field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EncodeVideoRequest) GetPixelFormat() string {
+	if o == nil || IsNil(o.PixelFormat.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PixelFormat.Get()
+}
+
+// GetPixelFormatOk returns a tuple with the PixelFormat field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EncodeVideoRequest) GetPixelFormatOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PixelFormat.Get(), o.PixelFormat.IsSet()
+}
+
+// HasPixelFormat returns a boolean if a field has been set.
+func (o *EncodeVideoRequest) HasPixelFormat() bool {
+	if o != nil && o.PixelFormat.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPixelFormat gets a reference to the given NullableString and assigns it to the PixelFormat field.
+func (o *EncodeVideoRequest) SetPixelFormat(v string) {
+	o.PixelFormat.Set(&v)
+}
+
+// SetPixelFormatNil sets the value for PixelFormat to be an explicit nil
+func (o *EncodeVideoRequest) SetPixelFormatNil() {
+	o.PixelFormat.Set(nil)
+}
+
+// UnsetPixelFormat ensures that no value is present for PixelFormat, not even an explicit nil
+func (o *EncodeVideoRequest) UnsetPixelFormat() {
+	o.PixelFormat.Unset()
+}
+
 func (o EncodeVideoRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -232,6 +277,9 @@ func (o EncodeVideoRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["fps"] = o.Fps
 	toSerialize["inputPattern"] = o.InputPattern
 	toSerialize["output"] = o.Output
+	if o.PixelFormat.IsSet() {
+		toSerialize["pixelFormat"] = o.PixelFormat.Get()
+	}
 	return toSerialize, nil
 }
 

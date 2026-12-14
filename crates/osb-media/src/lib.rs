@@ -6,10 +6,13 @@
 //! replace the CLI calls later without changing this surface.
 
 pub mod types;
+mod video;
 
 pub use types::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
+    StoryboardVideoRequest,
 };
+pub use video::export_storyboard_video;
 
 use std::path::Path;
 use std::process::Command;
@@ -90,6 +93,10 @@ pub fn extract_frames(request: &ExtractFramesRequest) -> Result<FrameResult, Str
         command.args(["-ss", &format!("{start}")]);
     }
     command.args(["-i", &request.input]);
+    if let Some(end) = request.end {
+        let start = request.start.unwrap_or(0.0);
+        command.args(["-t", &format!("{}", (end - start).max(0.0))]);
+    }
     let mut filters = Vec::new();
     if let Some(fps) = request.fps {
         filters.push(format!("fps={fps}"));
@@ -107,6 +114,9 @@ pub fn extract_frames(request: &ExtractFramesRequest) -> Result<FrameResult, Str
     }
     if !filters.is_empty() {
         command.args(["-vf", &filters.join(",")]);
+    }
+    if let Some(pixel_format) = &request.pixel_format {
+        command.args(["-pix_fmt", pixel_format]);
     }
     if let Some(count) = request.count {
         command.args(["-frames:v", &count.to_string()]);
@@ -152,7 +162,7 @@ pub fn encode_video(request: &EncodeVideoRequest) -> Result<MediaInfo, String> {
         "-c:v",
         &codec,
         "-pix_fmt",
-        "yuv420p",
+        request.pixel_format.as_deref().unwrap_or("yuv420p"),
     ]);
     if let Some(crf) = request.crf {
         command.args(["-crf", &crf.to_string()]);
@@ -241,6 +251,8 @@ mod tests {
             output_dir: frames_dir.to_str().unwrap().to_string(),
             fps: Some(5.0),
             start: None,
+            end: None,
+            pixel_format: None,
             count: Some(3),
             width: None,
             height: None,
@@ -255,6 +267,7 @@ mod tests {
             fps: 5.0,
             codec: None,
             crf: Some(28),
+            pixel_format: None,
         })
         .unwrap();
         assert_eq!(encoded.width, 64);
@@ -266,5 +279,42 @@ mod tests {
             return;
         }
         assert!(media_info("does-not-exist.mp4").is_err());
+    }
+}
+
+#[cfg(test)]
+mod video_tests {
+    use super::*;
+
+    #[test]
+    fn exports_a_storyboard_to_video() {
+        if !available() {
+            return;
+        }
+        let directory = osb_core::io::temp_dir().join("osbtk-media-video");
+        osb_core::io::create_dir_all(&directory).unwrap();
+        image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]))
+            .save(directory.join("dot.png"))
+            .unwrap();
+        let output = directory.join("storyboard.mp4");
+        let info = export_storyboard_video(&StoryboardVideoRequest {
+            text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,500,1,1\n"
+                .to_string(),
+            resource_dir: directory.to_str().unwrap().to_string(),
+            output: output.to_str().unwrap().to_string(),
+            audio_path: None,
+            width: 32,
+            height: 32,
+            resolution_x: None,
+            resolution_y: None,
+            fps: Some(5.0),
+            start: None,
+            end: Some(0.4),
+            pixel_format: None,
+            crf: Some(30),
+        })
+        .unwrap();
+        assert_eq!(info.width, 32);
+        assert!(output.exists());
     }
 }

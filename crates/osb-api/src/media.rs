@@ -4,4 +4,5 @@
 
 pub use osb_media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
+    StoryboardVideoRequest,
 };

@@ -43,13 +43,15 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="ExtractFramesRequest" /> class.
         /// </summary>
         /// <param name="count">The maximum number of frames to extract..</param>
+        /// <param name="end">The end time in seconds (exclusive)..</param>
         /// <param name="fps">The sampling rate (frames per second); defaults to the source rate..</param>
         /// <param name="height">Scale frames to this height..</param>
         /// <param name="input">The input media path. (required).</param>
         /// <param name="outputDir">The directory to write frames into. (required).</param>
+        /// <param name="pixelFormat">The output pixel format (default &#x60;png&#x60; for frames)..</param>
         /// <param name="start">The start time in seconds..</param>
         /// <param name="width">Scale frames to this width..</param>
-        public ExtractFramesRequest(int? count = default, double? fps = default, int? height = default, string input = default, string outputDir = default, double? start = default, int? width = default)
+        public ExtractFramesRequest(int? count = default, double? end = default, double? fps = default, int? height = default, string input = default, string outputDir = default, string pixelFormat = default, double? start = default, int? width = default)
         {
             // to ensure "input" is required (not null)
             if (input == null)
@@ -64,8 +66,10 @@ namespace tochiRes.osbTK.Model
             }
             this.OutputDir = outputDir;
             this.Count = count;
+            this.End = end;
             this.Fps = fps;
             this.Height = height;
+            this.PixelFormat = pixelFormat;
             this.Start = start;
             this.Width = width;
         }
@@ -76,6 +80,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The maximum number of frames to extract.</value>
         [DataMember(Name = "count", EmitDefaultValue = true)]
         public int? Count { get; set; }
+
+        /// <summary>
+        /// The end time in seconds (exclusive).
+        /// </summary>
+        /// <value>The end time in seconds (exclusive).</value>
+        [DataMember(Name = "end", EmitDefaultValue = true)]
+        public double? End { get; set; }
 
         /// <summary>
         /// The sampling rate (frames per second); defaults to the source rate.
@@ -106,6 +117,13 @@ namespace tochiRes.osbTK.Model
         public string OutputDir { get; set; }
 
         /// <summary>
+        /// The output pixel format (default &#x60;png&#x60; for frames).
+        /// </summary>
+        /// <value>The output pixel format (default &#x60;png&#x60; for frames).</value>
+        [DataMember(Name = "pixelFormat", EmitDefaultValue = true)]
+        public string PixelFormat { get; set; }
+
+        /// <summary>
         /// The start time in seconds.
         /// </summary>
         /// <value>The start time in seconds.</value>
@@ -128,10 +146,12 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class ExtractFramesRequest {\n");
             sb.Append("  Count: ").Append(Count).Append("\n");
+            sb.Append("  End: ").Append(End).Append("\n");
             sb.Append("  Fps: ").Append(Fps).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Input: ").Append(Input).Append("\n");
             sb.Append("  OutputDir: ").Append(OutputDir).Append("\n");
+            sb.Append("  PixelFormat: ").Append(PixelFormat).Append("\n");
             sb.Append("  Start: ").Append(Start).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("}\n");

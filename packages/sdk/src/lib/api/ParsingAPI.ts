@@ -19,6 +19,31 @@ import {
     BeatmapToJSON,
 } from '../models/Beatmap';
 import {
+    type ExportOsuRequest,
+    ExportOsuRequestFromJSON,
+    ExportOsuRequestToJSON,
+} from '../models/ExportOsuRequest';
+import {
+    type ExportOsuResult,
+    ExportOsuResultFromJSON,
+    ExportOsuResultToJSON,
+} from '../models/ExportOsuResult';
+import {
+    type OszExportRequest,
+    OszExportRequestFromJSON,
+    OszExportRequestToJSON,
+} from '../models/OszExportRequest';
+import {
+    type OszImportRequest,
+    OszImportRequestFromJSON,
+    OszImportRequestToJSON,
+} from '../models/OszImportRequest';
+import {
+    type OszManifest,
+    OszManifestFromJSON,
+    OszManifestToJSON,
+} from '../models/OszManifest';
+import {
     type ParseOsbResult,
     ParseOsbResultFromJSON,
     ParseOsbResultToJSON,
@@ -38,6 +63,27 @@ import {
     TextRequestFromJSON,
     TextRequestToJSON,
 } from '../models/TextRequest';
+
+export interface ApiParsingAPIExportOsuOperationRequest {
+    /**
+     * 
+     */
+    exportOsuRequest: ExportOsuRequest;
+}
+
+export interface ApiParsingAPIExportOszRequest {
+    /**
+     * 
+     */
+    oszExportRequest: OszExportRequest;
+}
+
+export interface ApiParsingAPIImportOszRequest {
+    /**
+     * 
+     */
+    oszImportRequest: OszImportRequest;
+}
 
 export interface ApiParsingAPIParseOsbRequest {
     /**
@@ -64,6 +110,141 @@ export interface ApiParsingAPISimplifyOperationRequest {
  * 
  */
 export class ParsingAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for exportOsu without sending the request
+     */
+    protected async _exportOsuRequestOpts(requestParameters: ApiParsingAPIExportOsuOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['exportOsuRequest'] == null) {
+            throw new runtime.RequiredError(
+                'exportOsuRequest',
+                'Required parameter "exportOsuRequest" was null or undefined when calling exportOsu().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Parsing.exportOsu`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ExportOsuRequestToJSON(requestParameters['exportOsuRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _exportOsuRaw(requestParameters: ApiParsingAPIExportOsuOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ExportOsuResult>> {
+        const requestOptions = await this._exportOsuRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ExportOsuResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async exportOsu(exportOsuRequest: ExportOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ExportOsuResult> {
+        const response = await this._exportOsuRaw({ exportOsuRequest: exportOsuRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for exportOsz without sending the request
+     */
+    protected async _exportOszRequestOpts(requestParameters: ApiParsingAPIExportOszRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['oszExportRequest'] == null) {
+            throw new runtime.RequiredError(
+                'oszExportRequest',
+                'Required parameter "oszExportRequest" was null or undefined when calling exportOsz().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Parsing.exportOsz`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OszExportRequestToJSON(requestParameters['oszExportRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _exportOszRaw(requestParameters: ApiParsingAPIExportOszRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OszManifest>> {
+        const requestOptions = await this._exportOszRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OszManifestFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async exportOsz(oszExportRequest: OszExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OszManifest> {
+        const response = await this._exportOszRaw({ oszExportRequest: oszExportRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for importOsz without sending the request
+     */
+    protected async _importOszRequestOpts(requestParameters: ApiParsingAPIImportOszRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['oszImportRequest'] == null) {
+            throw new runtime.RequiredError(
+                'oszImportRequest',
+                'Required parameter "oszImportRequest" was null or undefined when calling importOsz().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Parsing.importOsz`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OszImportRequestToJSON(requestParameters['oszImportRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _importOszRaw(requestParameters: ApiParsingAPIImportOszRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OszManifest>> {
+        const requestOptions = await this._importOszRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OszManifestFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async importOsz(oszImportRequest: OszImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OszManifest> {
+        const response = await this._importOszRaw({ oszImportRequest: oszImportRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for parseOsb without sending the request

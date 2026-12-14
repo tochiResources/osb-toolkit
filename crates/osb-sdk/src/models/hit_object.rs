@@ -26,6 +26,14 @@ pub struct HitObject {
     /// Whether the object starts a new combo.
     #[serde(rename = "newCombo")]
     pub new_combo: bool,
+    /// Slider geometry, when the object is a slider.
+    #[serde(
+        rename = "slider",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub slider: Option<Option<Box<models::SliderData>>>,
     /// The stacking height used for visual offsets.
     #[serde(rename = "stackHeight")]
     pub stack_height: i32,
@@ -57,6 +65,7 @@ impl HitObject {
             end_time,
             kind,
             new_combo,
+            slider: None,
             stack_height,
             start_time,
             x,

@@ -206,6 +206,15 @@ pub struct EncodeVideoOptions {
     pub codec: Option<String>,
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     pub crf: Option<i32>,
+    /// The output pixel format (default `yuv420p`).
+    pub pixel_format: Option<String>,
+}
+
+/// A request to export a beatmap as `.osu` text.
+#[derive(Clone, Debug)]
+pub struct ExportOsuOptions {
+    /// The beatmap to serialize.
+    pub beatmap: models::Beatmap,
 }
 
 /// An audio-extraction request (media -> audio file).
@@ -226,10 +235,14 @@ pub struct ExtractFramesOptions {
     pub output_dir: String,
     /// The maximum number of frames to extract.
     pub count: Option<i32>,
+    /// The end time in seconds (exclusive).
+    pub end: Option<f64>,
     /// The sampling rate (frames per second); defaults to the source rate.
     pub fps: Option<f64>,
     /// Scale frames to this height.
     pub height: Option<i32>,
+    /// The output pixel format (default `png` for frames).
+    pub pixel_format: Option<String>,
     /// The start time in seconds.
     pub start: Option<f64>,
     /// Scale frames to this width.
@@ -340,6 +353,24 @@ pub struct OptimizeOptions {
     pub options: models::OptimizeOptionsInput,
     /// The `.osb` storyboard text.
     pub text: String,
+}
+
+/// An `.osz` export request.
+#[derive(Clone, Debug)]
+pub struct OszExportOptions {
+    /// The files to pack (they are stored under their base names).
+    pub files: Vec<String>,
+    /// The output `.osz` path.
+    pub output: String,
+}
+
+/// An `.osz` import request.
+#[derive(Clone, Debug)]
+pub struct OszImportOptions {
+    /// The directory to extract into.
+    pub output_dir: String,
+    /// The `.osz` path.
+    pub path: String,
 }
 
 /// A request carrying a single file path.
@@ -511,6 +542,37 @@ pub struct StartTriggerGroupOptions {
     pub group: i32,
 }
 
+/// A storyboard-to-video export request.
+#[derive(Clone, Debug)]
+pub struct StoryboardVideoOptions {
+    /// The output height in pixels.
+    pub height: i32,
+    /// The output video path.
+    pub output: String,
+    /// The directory textures are resolved against.
+    pub resource_dir: String,
+    /// The `.osb` storyboard text.
+    pub text: String,
+    /// The output width in pixels.
+    pub width: i32,
+    /// An optional audio track to mux.
+    pub audio_path: Option<String>,
+    /// The constant-rate-factor quality (`0`-`51`; lower is better).
+    pub crf: Option<i32>,
+    /// The end time in seconds (defaults to the storyboard's duration).
+    pub end: Option<f64>,
+    /// The frame rate (default `60`).
+    pub fps: Option<f64>,
+    /// The output pixel format (default `yuv420p`).
+    pub pixel_format: Option<String>,
+    /// The storyboard playfield width (default `640`).
+    pub resolution_x: Option<f64>,
+    /// The storyboard playfield height (default `480`).
+    pub resolution_y: Option<f64>,
+    /// The start time in seconds.
+    pub start: Option<f64>,
+}
+
 /// A polyline stroking request.
 #[derive(Clone, Debug)]
 pub struct StrokeOptions {
@@ -664,6 +726,18 @@ impl Curve {
 pub struct Parsing;
 
 impl Parsing {
+    pub fn export_osu(&self, options: ExportOsuOptions) -> Result<models::ExportOsuResult, Error> {
+        crate::Client::export_osu(options.beatmap)
+    }
+
+    pub fn export_osz(&self, options: OszExportOptions) -> Result<models::OszManifest, Error> {
+        crate::Client::export_osz(&options.output, options.files)
+    }
+
+    pub fn import_osz(&self, options: OszImportOptions) -> Result<models::OszManifest, Error> {
+        crate::Client::import_osz(&options.path, &options.output_dir)
+    }
+
     pub fn parse_osb(&self, options: TextOptions) -> Result<models::ParseOsbResult, Error> {
         crate::Client::parse_osb(&options.text)
     }
@@ -756,6 +830,28 @@ impl Media {
             fps: options.fps,
             input_pattern: options.input_pattern,
             output: options.output,
+            pixel_format: options.pixel_format.map(Some),
+        })
+    }
+
+    pub fn export_storyboard(
+        &self,
+        options: StoryboardVideoOptions,
+    ) -> Result<models::MediaInfo, Error> {
+        crate::Client::export_storyboard_video(models::StoryboardVideoRequest {
+            audio_path: options.audio_path.map(Some),
+            crf: options.crf.map(Some),
+            end: options.end.map(Some),
+            fps: options.fps.map(Some),
+            height: options.height,
+            output: options.output,
+            pixel_format: options.pixel_format.map(Some),
+            resolution_x: options.resolution_x.map(Some),
+            resolution_y: options.resolution_y.map(Some),
+            resource_dir: options.resource_dir,
+            start: options.start.map(Some),
+            text: options.text,
+            width: options.width,
         })
     }
 
@@ -769,10 +865,12 @@ impl Media {
     ) -> Result<models::FrameResult, Error> {
         crate::Client::extract_frames(models::ExtractFramesRequest {
             count: options.count.map(Some),
+            end: options.end.map(Some),
             fps: options.fps.map(Some),
             height: options.height.map(Some),
             input: options.input,
             output_dir: options.output_dir,
+            pixel_format: options.pixel_format.map(Some),
             start: options.start.map(Some),
             width: options.width.map(Some),
         })

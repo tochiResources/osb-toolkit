@@ -36,7 +36,45 @@ func (c *Media) EncodeVideo(ctx context.Context, options clean.EncodeVideoOption
 	if options.Crf != nil {
 		body.SetCrf(*options.Crf)
 	}
+	if options.PixelFormat != nil {
+		body.SetPixelFormat(*options.PixelFormat)
+	}
 	return c.api.EncodeVideo(ctx).EncodeVideoRequest(*body).Execute()
+}
+
+// ExportStoryboard: A storyboard-to-video export request.
+//
+// ctx: The request context.
+// options: A storyboard-to-video export request.
+//
+// returns: The exported video's metadata
+func (c *Media) ExportStoryboard(ctx context.Context, options clean.StoryboardVideoOptions) (*osbtk.MediaInfo, *http.Response, error) {
+	body := osbtk.NewStoryboardVideoRequest(options.Height, options.Output, options.ResourceDir, options.Text, options.Width)
+	if options.AudioPath != nil {
+		body.SetAudioPath(*options.AudioPath)
+	}
+	if options.Crf != nil {
+		body.SetCrf(*options.Crf)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.Fps != nil {
+		body.SetFps(*options.Fps)
+	}
+	if options.PixelFormat != nil {
+		body.SetPixelFormat(*options.PixelFormat)
+	}
+	if options.ResolutionX != nil {
+		body.SetResolutionX(*options.ResolutionX)
+	}
+	if options.ResolutionY != nil {
+		body.SetResolutionY(*options.ResolutionY)
+	}
+	if options.Start != nil {
+		body.SetStart(*options.Start)
+	}
+	return c.api.ExportStoryboard(ctx).StoryboardVideoRequest(*body).Execute()
 }
 
 // ExtractAudio: An audio-extraction request (media -> audio file).
@@ -62,11 +100,17 @@ func (c *Media) ExtractFrames(ctx context.Context, options clean.ExtractFramesOp
 	if options.Count != nil {
 		body.SetCount(*options.Count)
 	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
 	if options.Fps != nil {
 		body.SetFps(*options.Fps)
 	}
 	if options.Height != nil {
 		body.SetHeight(*options.Height)
+	}
+	if options.PixelFormat != nil {
+		body.SetPixelFormat(*options.PixelFormat)
 	}
 	if options.Start != nil {
 		body.SetStart(*options.Start)

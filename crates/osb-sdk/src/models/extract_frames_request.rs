@@ -22,6 +22,14 @@ pub struct ExtractFramesRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub count: Option<Option<i32>>,
+    /// The end time in seconds (exclusive).
+    #[serde(
+        rename = "end",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub end: Option<Option<f64>>,
     /// The sampling rate (frames per second); defaults to the source rate.
     #[serde(
         rename = "fps",
@@ -44,6 +52,14 @@ pub struct ExtractFramesRequest {
     /// The directory to write frames into.
     #[serde(rename = "outputDir")]
     pub output_dir: String,
+    /// The output pixel format (default `png` for frames).
+    #[serde(
+        rename = "pixelFormat",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pixel_format: Option<Option<String>>,
     /// The start time in seconds.
     #[serde(
         rename = "start",
@@ -67,10 +83,12 @@ impl ExtractFramesRequest {
     pub fn new(input: String, output_dir: String) -> ExtractFramesRequest {
         ExtractFramesRequest {
             count: None,
+            end: None,
             fps: None,
             height: None,
             input,
             output_dir,
+            pixel_format: None,
             start: None,
             width: None,
         }

@@ -174,8 +174,10 @@ fn parse_hit_object(line: &str, beatmap: &mut Beatmap) {
             .unwrap_or(time);
         HitObject::new(time, end_time, position, HitObjectKind::Spinner)
     } else if kind_bits & 2 != 0 {
-        let (path, end_time) = parse_slider(&fields, time, beatmap);
-        HitObject::new(time, end_time, position, HitObjectKind::Slider(path))
+        let (path, end_time, repeats) = parse_slider(&fields, time, beatmap);
+        let mut object = HitObject::new(time, end_time, position, HitObjectKind::Slider(path));
+        object.repeats = repeats;
+        object
     } else {
         HitObject::new(time, time, position, HitObjectKind::Circle)
     };
@@ -184,7 +186,7 @@ fn parse_hit_object(line: &str, beatmap: &mut Beatmap) {
     beatmap.hit_objects.push(object);
 }
 
-fn parse_slider(fields: &[&str], start_time: f64, beatmap: &Beatmap) -> (SliderPath, f64) {
+fn parse_slider(fields: &[&str], start_time: f64, beatmap: &Beatmap) -> (SliderPath, f64, u32) {
     let definition = fields.get(5).copied().unwrap_or("");
     let mut parts = definition.split('|');
     let curve_type = parts
@@ -231,7 +233,7 @@ fn parse_slider(fields: &[&str], start_time: f64, beatmap: &Beatmap) -> (SliderP
     };
 
     let path = SliderPath::new(control_points, curve_type, length);
-    (path, start_time + duration)
+    (path, start_time + duration, slides.max(1.0).round() as u32)
 }
 
 /// Parses a `.osu` file from disk.

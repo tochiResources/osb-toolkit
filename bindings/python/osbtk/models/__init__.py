@@ -65,6 +65,8 @@ from osbtk.models.easing_value_request import EasingValueRequest
 from osbtk.models.ellipse_request import EllipseRequest
 from osbtk.models.encode_video_request import EncodeVideoRequest
 from osbtk.models.error_result import ErrorResult
+from osbtk.models.export_osu_request import ExportOsuRequest
+from osbtk.models.export_osu_result import ExportOsuResult
 from osbtk.models.extract_audio_request import ExtractAudioRequest
 from osbtk.models.extract_frames_request import ExtractFramesRequest
 from osbtk.models.fft_request import FftRequest
@@ -117,6 +119,9 @@ from osbtk.models.optional_point_result import OptionalPointResult
 from osbtk.models.osb_layer import OsbLayer
 from osbtk.models.osb_loop_type import OsbLoopType
 from osbtk.models.osb_origin import OsbOrigin
+from osbtk.models.osz_export_request import OszExportRequest
+from osbtk.models.osz_import_request import OszImportRequest
+from osbtk.models.osz_manifest import OszManifest
 from osbtk.models.parameter_type import ParameterType
 from osbtk.models.parameter_value import ParameterValue
 from osbtk.models.parameter_value_one_of import ParameterValueOneOf
@@ -155,6 +160,7 @@ from osbtk.models.shape import Shape
 from osbtk.models.shape_kind import ShapeKind
 from osbtk.models.shape_pattern_kind import ShapePatternKind
 from osbtk.models.simplify_request import SimplifyRequest
+from osbtk.models.slider_data import SliderData
 from osbtk.models.sprite2d_input import Sprite2dInput
 from osbtk.models.sprite_count_result import SpriteCountResult
 from osbtk.models.sprite_info import SpriteInfo
@@ -170,6 +176,7 @@ from osbtk.models.storyboard_loop import StoryboardLoop
 from osbtk.models.storyboard_sample import StoryboardSample
 from osbtk.models.storyboard_sprite import StoryboardSprite
 from osbtk.models.storyboard_trigger import StoryboardTrigger
+from osbtk.models.storyboard_video_request import StoryboardVideoRequest
 from osbtk.models.stroke_request import StrokeRequest
 from osbtk.models.text_request import TextRequest
 from osbtk.models.time_request import TimeRequest

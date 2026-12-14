@@ -142,6 +142,12 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::parse_beatmap(&options.text)';
     case 'Parsing.parseOsb':
       return 'crate::Client::parse_osb(&options.text)';
+    case 'Parsing.exportOsu':
+      return 'crate::Client::export_osu(options.beatmap)';
+    case 'Parsing.importOsz':
+      return 'crate::Client::import_osz(&options.path, &options.output_dir)';
+    case 'Parsing.exportOsz':
+      return 'crate::Client::export_osz(&options.output, options.files)';
     case 'Core.getOriginVector':
       return 'crate::Client::get_origin_vector(options.origin, options.width, options.height)';
     case 'Core.inScreenBounds':
@@ -189,9 +195,11 @@ function rustBody(tag: string, op: Operation): string {
     case 'Media.info':
       return 'crate::Client::media_info(&options.path)';
     case 'Media.extractFrames':
-      return 'crate::Client::extract_frames(models::ExtractFramesRequest {\n            count: options.count.map(Some),\n            fps: options.fps.map(Some),\n            height: options.height.map(Some),\n            input: options.input,\n            output_dir: options.output_dir,\n            start: options.start.map(Some),\n            width: options.width.map(Some),\n        })';
+      return 'crate::Client::extract_frames(models::ExtractFramesRequest {\n            count: options.count.map(Some),\n            end: options.end.map(Some),\n            fps: options.fps.map(Some),\n            height: options.height.map(Some),\n            input: options.input,\n            output_dir: options.output_dir,\n            pixel_format: options.pixel_format.map(Some),\n            start: options.start.map(Some),\n            width: options.width.map(Some),\n        })';
     case 'Media.encodeVideo':
-      return 'crate::Client::encode_video(models::EncodeVideoRequest {\n            codec: options.codec.map(Some),\n            crf: options.crf.map(Some),\n            fps: options.fps,\n            input_pattern: options.input_pattern,\n            output: options.output,\n        })';
+      return 'crate::Client::encode_video(models::EncodeVideoRequest {\n            codec: options.codec.map(Some),\n            crf: options.crf.map(Some),\n            fps: options.fps,\n            input_pattern: options.input_pattern,\n            output: options.output,\n            pixel_format: options.pixel_format.map(Some),\n        })';
+    case 'Media.exportStoryboard':
+      return 'crate::Client::export_storyboard_video(models::StoryboardVideoRequest {\n            audio_path: options.audio_path.map(Some),\n            crf: options.crf.map(Some),\n            end: options.end.map(Some),\n            fps: options.fps.map(Some),\n            height: options.height,\n            output: options.output,\n            pixel_format: options.pixel_format.map(Some),\n            resolution_x: options.resolution_x.map(Some),\n            resolution_y: options.resolution_y.map(Some),\n            resource_dir: options.resource_dir,\n            start: options.start.map(Some),\n            text: options.text,\n            width: options.width,\n        })';
     case 'Media.extractAudio':
       return 'crate::Client::extract_audio(&options.input, &options.output)';
     case 'Scene2d.generate':

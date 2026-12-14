@@ -18,6 +18,8 @@ pub struct HitObject {
     pub end_time: f64,
     pub position: Vec2,
     pub kind: HitObjectKind,
+    /// Slider repeat count (1 for a non-repeating slider).
+    pub repeats: u32,
     pub stack_height: i32,
     /// Visual stacking offset in osu! pixels.
     pub stack_offset: Vec2,
@@ -36,6 +38,7 @@ impl HitObject {
             end_time,
             position,
             kind,
+            repeats: 1,
             stack_height: 0,
             stack_offset: Vec2::ZERO,
             color: Color4::WHITE,

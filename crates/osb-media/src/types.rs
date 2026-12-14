@@ -42,6 +42,12 @@ pub struct ExtractFramesRequest {
     /// The start time in seconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
+    /// The end time in seconds (exclusive).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// The output pixel format (default `png` for frames).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pixel_format: Option<String>,
     /// The maximum number of frames to extract.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub count: Option<u32>,
@@ -78,6 +84,49 @@ pub struct EncodeVideoRequest {
     /// The video codec (default `libx264`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub codec: Option<String>,
+    /// The constant-rate-factor quality (`0`-`51`; lower is better).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub crf: Option<u32>,
+    /// The output pixel format (default `yuv420p`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pixel_format: Option<String>,
+}
+
+/// A storyboard-to-video export request.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct StoryboardVideoRequest {
+    /// The `.osb` storyboard text.
+    pub text: String,
+    /// The directory textures are resolved against.
+    pub resource_dir: String,
+    /// The output video path.
+    pub output: String,
+    /// An optional audio track to mux.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_path: Option<String>,
+    /// The output width in pixels.
+    pub width: u32,
+    /// The output height in pixels.
+    pub height: u32,
+    /// The storyboard playfield width (default `640`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resolution_x: Option<f64>,
+    /// The storyboard playfield height (default `480`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resolution_y: Option<f64>,
+    /// The frame rate (default `60`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fps: Option<f64>,
+    /// The start time in seconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// The end time in seconds (defaults to the storyboard's duration).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// The output pixel format (default `yuv420p`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pixel_format: Option<String>,
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crf: Option<u32>,

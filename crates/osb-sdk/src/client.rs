@@ -5,10 +5,10 @@ use crate::error::Error;
 use crate::models::{
     AtlasRequest, AtlasResult, BakedStoryboard, Beatmap, BoolResult, BooleanOperation, Box2,
     ContourListResult, CurveSpec, DiagnosticReport, Easing, EasingResult, EncodeVideoRequest,
-    ExtractFramesRequest, FftResult, FitResult, FrameResult, ImageInfo, ImageOptions, MediaInfo,
-    OptimizeOptionsInput, OptimizeResult, OptionalPointResult, OsbOrigin, ParseOsbResult,
-    PointListResult, RenderShapesRequest, ScalarResult, Scene2dInput, Scene3dInput, Storyboard,
-    Vector2, VersionResult,
+    ExportOsuResult, ExtractFramesRequest, FftResult, FitResult, FrameResult, ImageInfo,
+    ImageOptions, MediaInfo, OptimizeOptionsInput, OptimizeResult, OptionalPointResult, OsbOrigin,
+    OszManifest, ParseOsbResult, PointListResult, RenderShapesRequest, ScalarResult, Scene2dInput,
+    Scene3dInput, Storyboard, StoryboardVideoRequest, Vector2, VersionResult,
 };
 
 /// The stateless SDK entry point: version, parsing, easing, FFT and the 3D bake.
@@ -28,6 +28,25 @@ impl Client {
     /// Parses a `.osb` storyboard into a summary.
     pub fn parse_osb(text: &str) -> Result<ParseOsbResult, Error> {
         call(json!({ "op": "Parsing.parseOsb", "text": text }))
+    }
+
+    /// Serializes a beatmap back to `.osu` text.
+    pub fn export_osu(beatmap: Beatmap) -> Result<ExportOsuResult, Error> {
+        call(json!({ "op": "Parsing.exportOsu", "beatmap": beatmap }))
+    }
+
+    /// Extracts an `.osz` archive.
+    pub fn import_osz(path: &str, output_dir: &str) -> Result<OszManifest, Error> {
+        call(json!({
+            "op": "Parsing.importOsz",
+            "path": path,
+            "outputDir": output_dir,
+        }))
+    }
+
+    /// Packs files into an `.osz` archive.
+    pub fn export_osz(output: &str, files: Vec<String>) -> Result<OszManifest, Error> {
+        call(json!({ "op": "Parsing.exportOsz", "output": output, "files": files }))
     }
 
     /// Applies an easing function to a normalized time in `0..1`.
@@ -360,6 +379,13 @@ impl Client {
     pub fn encode_video(request: EncodeVideoRequest) -> Result<MediaInfo, Error> {
         let mut value = serde_json::to_value(request)?;
         value["op"] = json!("Media.encodeVideo");
+        call(value)
+    }
+
+    /// Renders a storyboard to a video.
+    pub fn export_storyboard_video(request: StoryboardVideoRequest) -> Result<MediaInfo, Error> {
+        let mut value = serde_json::to_value(request)?;
+        value["op"] = json!("Media.exportStoryboard");
         call(value)
     }
 

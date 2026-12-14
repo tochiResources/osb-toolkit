@@ -57,6 +57,11 @@ public class ExtractFramesRequest {
   @javax.annotation.Nullable
   private Integer count;
 
+  public static final String SERIALIZED_NAME_END = "end";
+  @SerializedName(SERIALIZED_NAME_END)
+  @javax.annotation.Nullable
+  private Double end;
+
   public static final String SERIALIZED_NAME_FPS = "fps";
   @SerializedName(SERIALIZED_NAME_FPS)
   @javax.annotation.Nullable
@@ -76,6 +81,11 @@ public class ExtractFramesRequest {
   @SerializedName(SERIALIZED_NAME_OUTPUT_DIR)
   @javax.annotation.Nonnull
   private String outputDir;
+
+  public static final String SERIALIZED_NAME_PIXEL_FORMAT = "pixelFormat";
+  @SerializedName(SERIALIZED_NAME_PIXEL_FORMAT)
+  @javax.annotation.Nullable
+  private String pixelFormat;
 
   public static final String SERIALIZED_NAME_START = "start";
   @SerializedName(SERIALIZED_NAME_START)
@@ -107,6 +117,25 @@ public class ExtractFramesRequest {
 
   public void setCount(@javax.annotation.Nullable Integer count) {
     this.count = count;
+  }
+
+
+  public ExtractFramesRequest end(@javax.annotation.Nullable Double end) {
+    this.end = end;
+    return this;
+  }
+
+  /**
+   * The end time in seconds (exclusive).
+   * @return end
+   */
+  @javax.annotation.Nullable
+  public Double getEnd() {
+    return end;
+  }
+
+  public void setEnd(@javax.annotation.Nullable Double end) {
+    this.end = end;
   }
 
 
@@ -187,6 +216,25 @@ public class ExtractFramesRequest {
   }
 
 
+  public ExtractFramesRequest pixelFormat(@javax.annotation.Nullable String pixelFormat) {
+    this.pixelFormat = pixelFormat;
+    return this;
+  }
+
+  /**
+   * The output pixel format (default &#x60;png&#x60; for frames).
+   * @return pixelFormat
+   */
+  @javax.annotation.Nullable
+  public String getPixelFormat() {
+    return pixelFormat;
+  }
+
+  public void setPixelFormat(@javax.annotation.Nullable String pixelFormat) {
+    this.pixelFormat = pixelFormat;
+  }
+
+
   public ExtractFramesRequest start(@javax.annotation.Nullable Double start) {
     this.start = start;
     return this;
@@ -237,10 +285,12 @@ public class ExtractFramesRequest {
     }
     ExtractFramesRequest extractFramesRequest = (ExtractFramesRequest) o;
     return Objects.equals(this.count, extractFramesRequest.count) &&
+        Objects.equals(this.end, extractFramesRequest.end) &&
         Objects.equals(this.fps, extractFramesRequest.fps) &&
         Objects.equals(this.height, extractFramesRequest.height) &&
         Objects.equals(this.input, extractFramesRequest.input) &&
         Objects.equals(this.outputDir, extractFramesRequest.outputDir) &&
+        Objects.equals(this.pixelFormat, extractFramesRequest.pixelFormat) &&
         Objects.equals(this.start, extractFramesRequest.start) &&
         Objects.equals(this.width, extractFramesRequest.width);
   }
@@ -251,7 +301,7 @@ public class ExtractFramesRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, fps, height, input, outputDir, start, width);
+    return Objects.hash(count, end, fps, height, input, outputDir, pixelFormat, start, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -266,10 +316,12 @@ public class ExtractFramesRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class ExtractFramesRequest {\n");
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
+    sb.append("    end: ").append(toIndentedString(end)).append("\n");
     sb.append("    fps: ").append(toIndentedString(fps)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    input: ").append(toIndentedString(input)).append("\n");
     sb.append("    outputDir: ").append(toIndentedString(outputDir)).append("\n");
+    sb.append("    pixelFormat: ").append(toIndentedString(pixelFormat)).append("\n");
     sb.append("    start: ").append(toIndentedString(start)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("}");
@@ -290,7 +342,7 @@ public class ExtractFramesRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("count", "fps", "height", "input", "outputDir", "start", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("count", "end", "fps", "height", "input", "outputDir", "pixelFormat", "start", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("input", "outputDir"));
@@ -329,6 +381,9 @@ public class ExtractFramesRequest {
       }
       if (!jsonObj.get("outputDir").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `outputDir` to be a primitive type in the JSON string but got `%s`", jsonObj.get("outputDir").toString()));
+      }
+      if ((jsonObj.get("pixelFormat") != null && !jsonObj.get("pixelFormat").isJsonNull()) && !jsonObj.get("pixelFormat").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pixelFormat` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pixelFormat").toString()));
       }
   }
 

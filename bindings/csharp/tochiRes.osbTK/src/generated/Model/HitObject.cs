@@ -53,11 +53,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="endTime">The object&#39;s end time in milliseconds (equal to &#x60;start_time&#x60; for circles). (required).</param>
         /// <param name="kind">The object kind. (required).</param>
         /// <param name="newCombo">Whether the object starts a new combo. (required).</param>
+        /// <param name="slider">Slider geometry, when the object is a slider..</param>
         /// <param name="stackHeight">The stacking height used for visual offsets. (required).</param>
         /// <param name="startTime">The object&#39;s start time in milliseconds. (required).</param>
         /// <param name="x">Horizontal position in osu! pixels. (required).</param>
         /// <param name="y">Vertical position in osu! pixels. (required).</param>
-        public HitObject(Color4 color = default, double endTime = default, HitObjectKind kind = default, bool newCombo = default, int stackHeight = default, double startTime = default, double x = default, double y = default)
+        public HitObject(Color4 color = default, double endTime = default, HitObjectKind kind = default, bool newCombo = default, SliderData slider = default, int stackHeight = default, double startTime = default, double x = default, double y = default)
         {
             // to ensure "color" is required (not null)
             if (color == null)
@@ -72,6 +73,7 @@ namespace tochiRes.osbTK.Model
             this.StartTime = startTime;
             this.X = x;
             this.Y = y;
+            this.Slider = slider;
         }
 
         /// <summary>
@@ -94,6 +96,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Whether the object starts a new combo.</value>
         [DataMember(Name = "newCombo", IsRequired = true, EmitDefaultValue = true)]
         public bool NewCombo { get; set; }
+
+        /// <summary>
+        /// Slider geometry, when the object is a slider.
+        /// </summary>
+        /// <value>Slider geometry, when the object is a slider.</value>
+        [DataMember(Name = "slider", EmitDefaultValue = true)]
+        public SliderData Slider { get; set; }
 
         /// <summary>
         /// The stacking height used for visual offsets.
@@ -135,6 +144,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  NewCombo: ").Append(NewCombo).Append("\n");
+            sb.Append("  Slider: ").Append(Slider).Append("\n");
             sb.Append("  StackHeight: ").Append(StackHeight).Append("\n");
             sb.Append("  StartTime: ").Append(StartTime).Append("\n");
             sb.Append("  X: ").Append(X).Append("\n");

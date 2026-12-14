@@ -1,8 +1,8 @@
 import { MediaAPI } from '../../api/MediaAPI';
 import type { FrameResult } from '../../models/FrameResult';
 import type { MediaInfo } from '../../models/MediaInfo';
-import type { EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions } from '../options';
-import { isEncodeVideoOptions, isExtractAudioOptions, isExtractFramesOptions, isPathOptions } from '../options';
+import type { EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions } from '../options';
+import { isEncodeVideoOptions, isExtractAudioOptions, isPathOptions } from '../options';
 
 /**
  * The clean `Media` client.
@@ -50,16 +50,188 @@ export class Media {
     /**
      * An image-sequence encoding request (frames -> video).
      *
+     * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
+     * @param output The output video path.
+     * @param fps The frame rate.
+     * @param codec The video codec (default `libx264`).
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param pixelFormat The output pixel format (default `yuv420p`).
+     *
+     * @returns The encoded video's metadata
+     */
+    async encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null, pixelFormat: string | null): Promise<MediaInfo>;
+    /**
+     * An image-sequence encoding request (frames -> video).
+     *
      * @param options An image-sequence encoding request (frames -> video).
      *
      * @returns The encoded video's metadata
      */
     async encodeVideo(options: EncodeVideoOptions): Promise<MediaInfo>;
-    async encodeVideo(optionsOrInputPattern?: EncodeVideoOptions | string, output?: string, fps?: number, codec?: string | null, crf?: number | null): Promise<MediaInfo> {
+    async encodeVideo(optionsOrInputPattern?: EncodeVideoOptions | string, output?: string, fps?: number, codec?: string | null, crf?: number | null, pixelFormat?: string | null): Promise<MediaInfo> {
         const options: EncodeVideoOptions = isEncodeVideoOptions(optionsOrInputPattern)
             ? optionsOrInputPattern
-            : ({ inputPattern: optionsOrInputPattern, output: output, fps: fps, codec: codec, crf: crf } as EncodeVideoOptions);
+            : ({ inputPattern: optionsOrInputPattern, output: output, fps: fps, codec: codec, crf: crf, pixelFormat: pixelFormat } as EncodeVideoOptions);
         return this.api.encodeVideo(options);
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     *
+     * @returns The exported video's metadata
+     */
+    async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number): Promise<MediaInfo>;
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     *
+     * @returns The exported video's metadata
+     */
+    async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null): Promise<MediaInfo>;
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     *
+     * @returns The exported video's metadata
+     */
+    async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null): Promise<MediaInfo>;
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     *
+     * @returns The exported video's metadata
+     */
+    async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null): Promise<MediaInfo>;
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     * @param fps The frame rate (default `60`).
+     *
+     * @returns The exported video's metadata
+     */
+    async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null): Promise<MediaInfo>;
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     * @param fps The frame rate (default `60`).
+     * @param pixelFormat The output pixel format (default `yuv420p`).
+     *
+     * @returns The exported video's metadata
+     */
+    async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null): Promise<MediaInfo>;
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     * @param fps The frame rate (default `60`).
+     * @param pixelFormat The output pixel format (default `yuv420p`).
+     * @param resolutionX The storyboard playfield width (default `640`).
+     *
+     * @returns The exported video's metadata
+     */
+    async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null): Promise<MediaInfo>;
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     * @param fps The frame rate (default `60`).
+     * @param pixelFormat The output pixel format (default `yuv420p`).
+     * @param resolutionX The storyboard playfield width (default `640`).
+     * @param resolutionY The storyboard playfield height (default `480`).
+     *
+     * @returns The exported video's metadata
+     */
+    async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null): Promise<MediaInfo>;
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     * @param fps The frame rate (default `60`).
+     * @param pixelFormat The output pixel format (default `yuv420p`).
+     * @param resolutionX The storyboard playfield width (default `640`).
+     * @param resolutionY The storyboard playfield height (default `480`).
+     * @param start The start time in seconds.
+     *
+     * @returns The exported video's metadata
+     */
+    async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null, start: number | null): Promise<MediaInfo>;
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param options A storyboard-to-video export request.
+     *
+     * @returns The exported video's metadata
+     */
+    async exportStoryboard(options: StoryboardVideoOptions): Promise<MediaInfo>;
+    async exportStoryboard(optionsOrHeight?: StoryboardVideoOptions | number, output?: string, resourceDir?: string, text?: string, width?: number, audioPath?: string | null, crf?: number | null, end?: number | null, fps?: number | null, pixelFormat?: string | null, resolutionX?: number | null, resolutionY?: number | null, start?: number | null): Promise<MediaInfo> {
+        const options: StoryboardVideoOptions = isStoryboardVideoOptions(optionsOrHeight)
+            ? optionsOrHeight
+            : ({ height: optionsOrHeight, output: output, resourceDir: resourceDir, text: text, width: width, audioPath: audioPath, crf: crf, end: end, fps: fps, pixelFormat: pixelFormat, resolutionX: resolutionX, resolutionY: resolutionY, start: start } as StoryboardVideoOptions);
+        return this.api.exportStoryboard(options);
     }
 
     /**
@@ -111,50 +283,81 @@ export class Media {
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
      * @param count The maximum number of frames to extract.
-     * @param fps The sampling rate (frames per second); defaults to the source rate.
+     * @param end The end time in seconds (exclusive).
      *
      * @returns The extracted frame count
      */
-    async extractFrames(input: string, outputDir: string, count: number | null, fps: number | null): Promise<FrameResult>;
+    async extractFrames(input: string, outputDir: string, count: number | null, end: number | null): Promise<FrameResult>;
     /**
      * A frame-extraction request (video -> image sequence).
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
      * @param count The maximum number of frames to extract.
+     * @param end The end time in seconds (exclusive).
      * @param fps The sampling rate (frames per second); defaults to the source rate.
-     * @param height Scale frames to this height.
      *
      * @returns The extracted frame count
      */
-    async extractFrames(input: string, outputDir: string, count: number | null, fps: number | null, height: number | null): Promise<FrameResult>;
+    async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null): Promise<FrameResult>;
     /**
      * A frame-extraction request (video -> image sequence).
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
      * @param count The maximum number of frames to extract.
+     * @param end The end time in seconds (exclusive).
      * @param fps The sampling rate (frames per second); defaults to the source rate.
      * @param height Scale frames to this height.
+     *
+     * @returns The extracted frame count
+     */
+    async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null): Promise<FrameResult>;
+    /**
+     * A frame-extraction request (video -> image sequence).
+     *
+     * @param input The input media path.
+     * @param outputDir The directory to write frames into.
+     * @param count The maximum number of frames to extract.
+     * @param end The end time in seconds (exclusive).
+     * @param fps The sampling rate (frames per second); defaults to the source rate.
+     * @param height Scale frames to this height.
+     * @param pixelFormat The output pixel format (default `png` for frames).
+     *
+     * @returns The extracted frame count
+     */
+    async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null): Promise<FrameResult>;
+    /**
+     * A frame-extraction request (video -> image sequence).
+     *
+     * @param input The input media path.
+     * @param outputDir The directory to write frames into.
+     * @param count The maximum number of frames to extract.
+     * @param end The end time in seconds (exclusive).
+     * @param fps The sampling rate (frames per second); defaults to the source rate.
+     * @param height Scale frames to this height.
+     * @param pixelFormat The output pixel format (default `png` for frames).
      * @param start The start time in seconds.
      *
      * @returns The extracted frame count
      */
-    async extractFrames(input: string, outputDir: string, count: number | null, fps: number | null, height: number | null, start: number | null): Promise<FrameResult>;
+    async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null): Promise<FrameResult>;
     /**
      * A frame-extraction request (video -> image sequence).
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
      * @param count The maximum number of frames to extract.
+     * @param end The end time in seconds (exclusive).
      * @param fps The sampling rate (frames per second); defaults to the source rate.
      * @param height Scale frames to this height.
+     * @param pixelFormat The output pixel format (default `png` for frames).
      * @param start The start time in seconds.
      * @param width Scale frames to this width.
      *
      * @returns The extracted frame count
      */
-    async extractFrames(input: string, outputDir: string, count: number | null, fps: number | null, height: number | null, start: number | null, width: number | null): Promise<FrameResult>;
+    async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null, width: number | null): Promise<FrameResult>;
     /**
      * A frame-extraction request (video -> image sequence).
      *
@@ -163,10 +366,10 @@ export class Media {
      * @returns The extracted frame count
      */
     async extractFrames(options: ExtractFramesOptions): Promise<FrameResult>;
-    async extractFrames(optionsOrInput?: ExtractFramesOptions | string, outputDir?: string, count?: number | null, fps?: number | null, height?: number | null, start?: number | null, width?: number | null): Promise<FrameResult> {
+    async extractFrames(optionsOrInput?: ExtractFramesOptions | string, outputDir?: string, count?: number | null, end?: number | null, fps?: number | null, height?: number | null, pixelFormat?: string | null, start?: number | null, width?: number | null): Promise<FrameResult> {
         const options: ExtractFramesOptions = isExtractFramesOptions(optionsOrInput)
             ? optionsOrInput
-            : ({ input: optionsOrInput, outputDir: outputDir, count: count, fps: fps, height: height, start: start, width: width } as ExtractFramesOptions);
+            : ({ input: optionsOrInput, outputDir: outputDir, count: count, end: end, fps: fps, height: height, pixelFormat: pixelFormat, start: start, width: width } as ExtractFramesOptions);
         return this.api.extractFrames(options);
     }
 

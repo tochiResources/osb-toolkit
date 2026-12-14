@@ -39,6 +39,10 @@ export interface EncodeVideoRequest {
      * The output video path.
      */
     output: string;
+    /**
+     * The output pixel format (default `yuv420p`).
+     */
+    pixelFormat?: string | null;
 }
 
 /**
@@ -66,6 +70,7 @@ export function EncodeVideoRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         'fps': json['fps'],
         'inputPattern': json['inputPattern'],
         'output': json['output'],
+        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : json['pixelFormat'],
     };
 }
 
@@ -85,6 +90,7 @@ export function EncodeVideoRequestToJSONTyped(value?: EncodeVideoRequest | null,
         'fps': value['fps'],
         'inputPattern': value['inputPattern'],
         'output': value['output'],
+        'pixelFormat': value['pixelFormat'],
     };
 }
 

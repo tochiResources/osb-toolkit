@@ -8,10 +8,12 @@ import moe.tochi.osbtk.model.ExtractFramesRequest;
 import moe.tochi.osbtk.model.FrameResult;
 import moe.tochi.osbtk.model.MediaInfo;
 import moe.tochi.osbtk.model.PathRequest;
+import moe.tochi.osbtk.model.StoryboardVideoRequest;
 import moe.tochi.osbtk.client.EncodeVideoOptions;
 import moe.tochi.osbtk.client.ExtractAudioOptions;
 import moe.tochi.osbtk.client.ExtractFramesOptions;
 import moe.tochi.osbtk.client.PathOptions;
+import moe.tochi.osbtk.client.StoryboardVideoOptions;
 import java.util.List;
 
 /**
@@ -73,6 +75,22 @@ public final class Media {
     /**
      * An image-sequence encoding request (frames -> video).
      *
+     * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
+     * @param output The output video path.
+     * @param fps The frame rate.
+     * @param codec The video codec (default `libx264`).
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param pixelFormat The output pixel format (default `yuv420p`).
+     *
+     * @return The encoded video's metadata
+     */
+    public MediaInfo encodeVideo(String inputPattern, String output, Double fps, String codec, Integer crf, String pixelFormat) throws ApiException {
+        return encodeVideo(EncodeVideoOptions.builder().inputPattern(inputPattern).output(output).fps(fps).codec(codec).crf(crf).pixelFormat(pixelFormat).build());
+    }
+
+    /**
+     * An image-sequence encoding request (frames -> video).
+     *
      * @param options An image-sequence encoding request (frames -> video).
      *
      * @return The encoded video's metadata
@@ -83,7 +101,203 @@ public final class Media {
             .crf(options.crf)
             .fps(options.fps)
             .inputPattern(options.inputPattern)
-            .output(options.output));
+            .output(options.output)
+            .pixelFormat(options.pixelFormat));
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     *
+     * @return The exported video's metadata
+     */
+    public MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width) throws ApiException {
+        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).build());
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     *
+     * @return The exported video's metadata
+     */
+    public MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath) throws ApiException {
+        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).build());
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     *
+     * @return The exported video's metadata
+     */
+    public MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf) throws ApiException {
+        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).build());
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     *
+     * @return The exported video's metadata
+     */
+    public MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end) throws ApiException {
+        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).build());
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     * @param fps The frame rate (default `60`).
+     *
+     * @return The exported video's metadata
+     */
+    public MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps) throws ApiException {
+        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).build());
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     * @param fps The frame rate (default `60`).
+     * @param pixelFormat The output pixel format (default `yuv420p`).
+     *
+     * @return The exported video's metadata
+     */
+    public MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat) throws ApiException {
+        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).build());
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     * @param fps The frame rate (default `60`).
+     * @param pixelFormat The output pixel format (default `yuv420p`).
+     * @param resolutionX The storyboard playfield width (default `640`).
+     *
+     * @return The exported video's metadata
+     */
+    public MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX) throws ApiException {
+        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).build());
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     * @param fps The frame rate (default `60`).
+     * @param pixelFormat The output pixel format (default `yuv420p`).
+     * @param resolutionX The storyboard playfield width (default `640`).
+     * @param resolutionY The storyboard playfield height (default `480`).
+     *
+     * @return The exported video's metadata
+     */
+    public MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY) throws ApiException {
+        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).resolutionY(resolutionY).build());
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param height The output height in pixels.
+     * @param output The output video path.
+     * @param resourceDir The directory textures are resolved against.
+     * @param text The `.osb` storyboard text.
+     * @param width The output width in pixels.
+     * @param audioPath An optional audio track to mux.
+     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
+     * @param end The end time in seconds (defaults to the storyboard's duration).
+     * @param fps The frame rate (default `60`).
+     * @param pixelFormat The output pixel format (default `yuv420p`).
+     * @param resolutionX The storyboard playfield width (default `640`).
+     * @param resolutionY The storyboard playfield height (default `480`).
+     * @param start The start time in seconds.
+     *
+     * @return The exported video's metadata
+     */
+    public MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY, Double start) throws ApiException {
+        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).resolutionY(resolutionY).start(start).build());
+    }
+
+    /**
+     * A storyboard-to-video export request.
+     *
+     * @param options A storyboard-to-video export request.
+     *
+     * @return The exported video's metadata
+     */
+    public MediaInfo exportStoryboard(StoryboardVideoOptions options) throws ApiException {
+        return api.exportStoryboard(new StoryboardVideoRequest()
+            .audioPath(options.audioPath)
+            .crf(options.crf)
+            .end(options.end)
+            .fps(options.fps)
+            .height(options.height)
+            .output(options.output)
+            .pixelFormat(options.pixelFormat)
+            .resolutionX(options.resolutionX)
+            .resolutionY(options.resolutionY)
+            .resourceDir(options.resourceDir)
+            .start(options.start)
+            .text(options.text)
+            .width(options.width));
     }
 
     /**
@@ -138,12 +352,12 @@ public final class Media {
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
      * @param count The maximum number of frames to extract.
-     * @param fps The sampling rate (frames per second); defaults to the source rate.
+     * @param end The end time in seconds (exclusive).
      *
      * @return The extracted frame count
      */
-    public FrameResult extractFrames(String input, String outputDir, Integer count, Double fps) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).fps(fps).build());
+    public FrameResult extractFrames(String input, String outputDir, Integer count, Double end) throws ApiException {
+        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).build());
     }
 
     /**
@@ -152,13 +366,13 @@ public final class Media {
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
      * @param count The maximum number of frames to extract.
+     * @param end The end time in seconds (exclusive).
      * @param fps The sampling rate (frames per second); defaults to the source rate.
-     * @param height Scale frames to this height.
      *
      * @return The extracted frame count
      */
-    public FrameResult extractFrames(String input, String outputDir, Integer count, Double fps, Integer height) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).fps(fps).height(height).build());
+    public FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps) throws ApiException {
+        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).build());
     }
 
     /**
@@ -167,14 +381,49 @@ public final class Media {
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
      * @param count The maximum number of frames to extract.
+     * @param end The end time in seconds (exclusive).
      * @param fps The sampling rate (frames per second); defaults to the source rate.
      * @param height Scale frames to this height.
+     *
+     * @return The extracted frame count
+     */
+    public FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height) throws ApiException {
+        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).build());
+    }
+
+    /**
+     * A frame-extraction request (video -> image sequence).
+     *
+     * @param input The input media path.
+     * @param outputDir The directory to write frames into.
+     * @param count The maximum number of frames to extract.
+     * @param end The end time in seconds (exclusive).
+     * @param fps The sampling rate (frames per second); defaults to the source rate.
+     * @param height Scale frames to this height.
+     * @param pixelFormat The output pixel format (default `png` for frames).
+     *
+     * @return The extracted frame count
+     */
+    public FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat) throws ApiException {
+        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).build());
+    }
+
+    /**
+     * A frame-extraction request (video -> image sequence).
+     *
+     * @param input The input media path.
+     * @param outputDir The directory to write frames into.
+     * @param count The maximum number of frames to extract.
+     * @param end The end time in seconds (exclusive).
+     * @param fps The sampling rate (frames per second); defaults to the source rate.
+     * @param height Scale frames to this height.
+     * @param pixelFormat The output pixel format (default `png` for frames).
      * @param start The start time in seconds.
      *
      * @return The extracted frame count
      */
-    public FrameResult extractFrames(String input, String outputDir, Integer count, Double fps, Integer height, Double start) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).fps(fps).height(height).start(start).build());
+    public FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start) throws ApiException {
+        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).start(start).build());
     }
 
     /**
@@ -183,15 +432,17 @@ public final class Media {
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
      * @param count The maximum number of frames to extract.
+     * @param end The end time in seconds (exclusive).
      * @param fps The sampling rate (frames per second); defaults to the source rate.
      * @param height Scale frames to this height.
+     * @param pixelFormat The output pixel format (default `png` for frames).
      * @param start The start time in seconds.
      * @param width Scale frames to this width.
      *
      * @return The extracted frame count
      */
-    public FrameResult extractFrames(String input, String outputDir, Integer count, Double fps, Integer height, Double start, Integer width) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).fps(fps).height(height).start(start).width(width).build());
+    public FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start, Integer width) throws ApiException {
+        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).start(start).width(width).build());
     }
 
     /**
@@ -204,10 +455,12 @@ public final class Media {
     public FrameResult extractFrames(ExtractFramesOptions options) throws ApiException {
         return api.extractFrames(new ExtractFramesRequest()
             .count(options.count)
+            .end(options.end)
             .fps(options.fps)
             .height(options.height)
             .input(options.input)
             .outputDir(options.outputDir)
+            .pixelFormat(options.pixelFormat)
             .start(options.start)
             .width(options.width));
     }

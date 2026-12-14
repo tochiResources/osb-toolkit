@@ -20,6 +20,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from './Color4';
+import type { SliderData } from './SliderData';
+import {
+    SliderDataFromJSON,
+    SliderDataFromJSONTyped,
+    SliderDataToJSON,
+    SliderDataToJSONTyped,
+} from './SliderData';
 import type { HitObjectKind } from './HitObjectKind';
 import {
     HitObjectKindFromJSON,
@@ -50,6 +57,10 @@ export interface HitObject {
      * Whether the object starts a new combo.
      */
     newCombo: boolean;
+    /**
+     * Slider geometry, when the object is a slider.
+     */
+    slider?: SliderData | null;
     /**
      * The stacking height used for visual offsets.
      */
@@ -99,6 +110,7 @@ export function HitObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'endTime': json['endTime'],
         'kind': HitObjectKindFromJSON(json['kind']),
         'newCombo': json['newCombo'],
+        'slider': json['slider'] === undefined ? undefined : json['slider'] === null ? null : SliderDataFromJSON(json['slider']),
         'stackHeight': json['stackHeight'],
         'startTime': json['startTime'],
         'x': json['x'],
@@ -121,6 +133,7 @@ export function HitObjectToJSONTyped(value?: HitObject | null, ignoreDiscriminat
         'endTime': value['endTime'],
         'kind': HitObjectKindToJSON(value['kind']),
         'newCombo': value['newCombo'],
+        'slider': SliderDataToJSON(value['slider']),
         'stackHeight': value['stackHeight'],
         'startTime': value['startTime'],
         'x': value['x'],

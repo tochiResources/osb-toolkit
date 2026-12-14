@@ -47,7 +47,8 @@ namespace tochiRes.osbTK.Model
         /// <param name="fps">The frame rate. (required).</param>
         /// <param name="inputPattern">The input filename pattern (e.g. &#x60;frames/frame_%04d.png&#x60;). (required).</param>
         /// <param name="output">The output video path. (required).</param>
-        public EncodeVideoRequest(string codec = default, int? crf = default, double fps = default, string inputPattern = default, string output = default)
+        /// <param name="pixelFormat">The output pixel format (default &#x60;yuv420p&#x60;)..</param>
+        public EncodeVideoRequest(string codec = default, int? crf = default, double fps = default, string inputPattern = default, string output = default, string pixelFormat = default)
         {
             this.Fps = fps;
             // to ensure "inputPattern" is required (not null)
@@ -64,6 +65,7 @@ namespace tochiRes.osbTK.Model
             this.Output = output;
             this.Codec = codec;
             this.Crf = crf;
+            this.PixelFormat = pixelFormat;
         }
 
         /// <summary>
@@ -102,6 +104,13 @@ namespace tochiRes.osbTK.Model
         public string Output { get; set; }
 
         /// <summary>
+        /// The output pixel format (default &#x60;yuv420p&#x60;).
+        /// </summary>
+        /// <value>The output pixel format (default &#x60;yuv420p&#x60;).</value>
+        [DataMember(Name = "pixelFormat", EmitDefaultValue = true)]
+        public string PixelFormat { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -114,6 +123,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Fps: ").Append(Fps).Append("\n");
             sb.Append("  InputPattern: ").Append(InputPattern).Append("\n");
             sb.Append("  Output: ").Append(Output).Append("\n");
+            sb.Append("  PixelFormat: ").Append(PixelFormat).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

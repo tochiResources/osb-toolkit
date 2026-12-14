@@ -6,6 +6,53 @@ unwrapped into ordinary values.
 
 ## Methods
 
+### `exportOsu`
+
+```ts
+exportOsu(beatmap: Beatmap): ExportOsuResult
+exportOsu(options: ExportOsuOptions): ExportOsuResult
+```
+
+**Options — `ExportOsuOptions`**
+
+A request to export a beatmap as `.osu` text.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `beatmap` | `Beatmap` | yes | The beatmap to serialize. |
+
+### `exportOsz`
+
+```ts
+exportOsz(files: string[], output: string): OszManifest
+exportOsz(options: OszExportOptions): OszManifest
+```
+
+**Options — `OszExportOptions`**
+
+An `.osz` export request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `files` | `string[]` | yes | The files to pack (they are stored under their base names). |
+| `output` | `string` | yes | The output `.osz` path. |
+
+### `importOsz`
+
+```ts
+importOsz(outputDir: string, path: string): OszManifest
+importOsz(options: OszImportOptions): OszManifest
+```
+
+**Options — `OszImportOptions`**
+
+An `.osz` import request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `outputDir` | `string` | yes | The directory to extract into. |
+| `path` | `string` | yes | The `.osz` path. |
+
 ### `parseOsb`
 
 ```ts

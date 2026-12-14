@@ -26,6 +26,10 @@ public final class EncodeVideoOptions {
      * The output video path.
      */
     public final String output;
+    /**
+     * The output pixel format (default `yuv420p`).
+     */
+    public final String pixelFormat;
 
     private EncodeVideoOptions(Builder builder) {
         this.codec = builder.codec;
@@ -33,6 +37,7 @@ public final class EncodeVideoOptions {
         this.fps = builder.fps;
         this.inputPattern = builder.inputPattern;
         this.output = builder.output;
+        this.pixelFormat = builder.pixelFormat;
     }
 
     public static Builder builder() {
@@ -45,6 +50,7 @@ public final class EncodeVideoOptions {
         private Double fps;
         private String inputPattern;
         private String output;
+        private String pixelFormat;
 
         public Builder codec(String value) {
             this.codec = value;
@@ -68,6 +74,11 @@ public final class EncodeVideoOptions {
 
         public Builder output(String value) {
             this.output = value;
+            return this;
+        }
+
+        public Builder pixelFormat(String value) {
+            this.pixelFormat = value;
             return this;
         }
 

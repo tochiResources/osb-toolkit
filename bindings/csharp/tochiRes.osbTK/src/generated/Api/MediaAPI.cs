@@ -50,6 +50,23 @@ namespace tochiRes.osbTK.Api
         /// 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>MediaInfo</returns>
+        MediaInfo ExportStoryboard(StoryboardVideoRequest storyboardVideoRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>ApiResponse of MediaInfo</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractAudioRequest"></param>
         /// <returns>OkResult</returns>
         OkResult ExtractAudio(ExtractAudioRequest extractAudioRequest);
@@ -126,6 +143,28 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="encodeVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaInfo)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaInfo</returns>
+        System.Threading.Tasks.Task<MediaInfo> ExportStoryboardAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (MediaInfo)</returns>
         /// <summary>
@@ -518,6 +557,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("EncodeVideo", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>MediaInfo</returns>
+        public MediaInfo ExportStoryboard(StoryboardVideoRequest storyboardVideoRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaInfo> localVarResponse = _ExportStoryboardWithHttpInfo(storyboardVideoRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <returns>ApiResponse of MediaInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<MediaInfo> _ExportStoryboardWithHttpInfo(StoryboardVideoRequest storyboardVideoRequest)
+        {
+            // verify the required parameter 'storyboardVideoRequest' is set
+            if (storyboardVideoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'storyboardVideoRequest' when calling MediaAPI->ExportStoryboard");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = storyboardVideoRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MediaInfo>("/bridge/Media.exportStoryboard", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportStoryboard", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaInfo</returns>
+        public async System.Threading.Tasks.Task<MediaInfo> ExportStoryboardAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaInfo> localVarResponse = await _ExportStoryboardWithHttpInfoAsync(storyboardVideoRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storyboardVideoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<MediaInfo>> _ExportStoryboardWithHttpInfoAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'storyboardVideoRequest' is set
+            if (storyboardVideoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'storyboardVideoRequest' when calling MediaAPI->ExportStoryboard");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = storyboardVideoRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MediaInfo>("/bridge/Media.exportStoryboard", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportStoryboard", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

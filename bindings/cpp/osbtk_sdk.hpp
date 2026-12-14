@@ -467,6 +467,21 @@ public:
         return call("Parsing.parseOsb", "{\"text\":" + detail::quote(osb_text) + "}");
     }
 
+    /// Serializes a beatmap back to `.osu` text (the request JSON minus `op`).
+    Json export_osu(const std::string& request_json) const {
+        return call("Parsing.exportOsu", request_json);
+    }
+
+    /// Extracts an `.osz` archive (the request JSON minus `op`).
+    Json import_osz(const std::string& request_json) const {
+        return call("Parsing.importOsz", request_json);
+    }
+
+    /// Packs files into an `.osz` archive (the request JSON minus `op`).
+    Json export_osz(const std::string& request_json) const {
+        return call("Parsing.exportOsz", request_json);
+    }
+
     /// `OsbSprite.GetOriginVector`.
     Vector2 get_origin_vector(OsbOrigin origin, double width, double height) const {
         Json json = call("Core.getOriginVector", "{\"origin\":" + detail::quote(to_string(origin))
@@ -1541,6 +1556,11 @@ public:
     /// Extracts the audio track of a media file.
     Json extract_audio(const std::string& input, const std::string& output) const {
         return call("Media.extractAudio", "{\"input\":" + detail::quote(input) + ",\"output\":" + detail::quote(output) + "}");
+    }
+
+    /// Renders a storyboard to a video (the request JSON minus `op`).
+    Json export_storyboard(const std::string& request_json) const {
+        return call("Media.exportStoryboard", request_json);
     }
 
 private:

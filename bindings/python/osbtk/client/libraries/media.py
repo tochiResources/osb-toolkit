@@ -7,7 +7,8 @@ from ...models.extract_frames_request import ExtractFramesRequest
 from ...models.frame_result import FrameResult
 from ...models.media_info import MediaInfo
 from ...models.path_request import PathRequest
-from ..options import EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, to_kwargs
+from ...models.storyboard_video_request import StoryboardVideoRequest
+from ..options import EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -68,6 +69,23 @@ class Media:
         ...
 
     @overload
+    def encode_video(self, inputPattern: str, output: str, fps: float, codec: Optional[str], crf: Optional[int], pixelFormat: Optional[str]) -> MediaInfo:
+        """An image-sequence encoding request (frames -> video).
+
+        Args:
+            inputPattern: The input filename pattern (e.g. `frames/frame_%04d.png`).
+            output: The output video path.
+            fps: The frame rate.
+            codec: The video codec (default `libx264`).
+            crf: The constant-rate-factor quality (`0`-`51`; lower is better).
+            pixelFormat: The output pixel format (default `yuv420p`).
+
+        Returns:
+            The encoded video's metadata
+        """
+        ...
+
+    @overload
     def encode_video(self, options: EncodeVideoOptions) -> MediaInfo:
         """An image-sequence encoding request (frames -> video).
 
@@ -87,6 +105,207 @@ class Media:
         """
         options = args[0] if args and isinstance(args[0], EncodeVideoOptions) else EncodeVideoOptions(*args, **kwargs)
         return self._api.encode_video(EncodeVideoRequest(**to_kwargs(options)))
+
+    @overload
+    def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Args:
+            height: The output height in pixels.
+            output: The output video path.
+            resourceDir: The directory textures are resolved against.
+            text: The `.osb` storyboard text.
+            width: The output width in pixels.
+
+        Returns:
+            The exported video's metadata
+        """
+        ...
+
+    @overload
+    def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str]) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Args:
+            height: The output height in pixels.
+            output: The output video path.
+            resourceDir: The directory textures are resolved against.
+            text: The `.osb` storyboard text.
+            width: The output width in pixels.
+            audioPath: An optional audio track to mux.
+
+        Returns:
+            The exported video's metadata
+        """
+        ...
+
+    @overload
+    def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int]) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Args:
+            height: The output height in pixels.
+            output: The output video path.
+            resourceDir: The directory textures are resolved against.
+            text: The `.osb` storyboard text.
+            width: The output width in pixels.
+            audioPath: An optional audio track to mux.
+            crf: The constant-rate-factor quality (`0`-`51`; lower is better).
+
+        Returns:
+            The exported video's metadata
+        """
+        ...
+
+    @overload
+    def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float]) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Args:
+            height: The output height in pixels.
+            output: The output video path.
+            resourceDir: The directory textures are resolved against.
+            text: The `.osb` storyboard text.
+            width: The output width in pixels.
+            audioPath: An optional audio track to mux.
+            crf: The constant-rate-factor quality (`0`-`51`; lower is better).
+            end: The end time in seconds (defaults to the storyboard's duration).
+
+        Returns:
+            The exported video's metadata
+        """
+        ...
+
+    @overload
+    def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float]) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Args:
+            height: The output height in pixels.
+            output: The output video path.
+            resourceDir: The directory textures are resolved against.
+            text: The `.osb` storyboard text.
+            width: The output width in pixels.
+            audioPath: An optional audio track to mux.
+            crf: The constant-rate-factor quality (`0`-`51`; lower is better).
+            end: The end time in seconds (defaults to the storyboard's duration).
+            fps: The frame rate (default `60`).
+
+        Returns:
+            The exported video's metadata
+        """
+        ...
+
+    @overload
+    def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str]) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Args:
+            height: The output height in pixels.
+            output: The output video path.
+            resourceDir: The directory textures are resolved against.
+            text: The `.osb` storyboard text.
+            width: The output width in pixels.
+            audioPath: An optional audio track to mux.
+            crf: The constant-rate-factor quality (`0`-`51`; lower is better).
+            end: The end time in seconds (defaults to the storyboard's duration).
+            fps: The frame rate (default `60`).
+            pixelFormat: The output pixel format (default `yuv420p`).
+
+        Returns:
+            The exported video's metadata
+        """
+        ...
+
+    @overload
+    def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str], resolutionX: Optional[float]) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Args:
+            height: The output height in pixels.
+            output: The output video path.
+            resourceDir: The directory textures are resolved against.
+            text: The `.osb` storyboard text.
+            width: The output width in pixels.
+            audioPath: An optional audio track to mux.
+            crf: The constant-rate-factor quality (`0`-`51`; lower is better).
+            end: The end time in seconds (defaults to the storyboard's duration).
+            fps: The frame rate (default `60`).
+            pixelFormat: The output pixel format (default `yuv420p`).
+            resolutionX: The storyboard playfield width (default `640`).
+
+        Returns:
+            The exported video's metadata
+        """
+        ...
+
+    @overload
+    def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str], resolutionX: Optional[float], resolutionY: Optional[float]) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Args:
+            height: The output height in pixels.
+            output: The output video path.
+            resourceDir: The directory textures are resolved against.
+            text: The `.osb` storyboard text.
+            width: The output width in pixels.
+            audioPath: An optional audio track to mux.
+            crf: The constant-rate-factor quality (`0`-`51`; lower is better).
+            end: The end time in seconds (defaults to the storyboard's duration).
+            fps: The frame rate (default `60`).
+            pixelFormat: The output pixel format (default `yuv420p`).
+            resolutionX: The storyboard playfield width (default `640`).
+            resolutionY: The storyboard playfield height (default `480`).
+
+        Returns:
+            The exported video's metadata
+        """
+        ...
+
+    @overload
+    def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str], resolutionX: Optional[float], resolutionY: Optional[float], start: Optional[float]) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Args:
+            height: The output height in pixels.
+            output: The output video path.
+            resourceDir: The directory textures are resolved against.
+            text: The `.osb` storyboard text.
+            width: The output width in pixels.
+            audioPath: An optional audio track to mux.
+            crf: The constant-rate-factor quality (`0`-`51`; lower is better).
+            end: The end time in seconds (defaults to the storyboard's duration).
+            fps: The frame rate (default `60`).
+            pixelFormat: The output pixel format (default `yuv420p`).
+            resolutionX: The storyboard playfield width (default `640`).
+            resolutionY: The storyboard playfield height (default `480`).
+            start: The start time in seconds.
+
+        Returns:
+            The exported video's metadata
+        """
+        ...
+
+    @overload
+    def export_storyboard(self, options: StoryboardVideoOptions) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Args:
+            options: A storyboard-to-video export request.
+
+        Returns:
+            The exported video's metadata
+        """
+        ...
+
+    def export_storyboard(self, *args: object, **kwargs: object) -> MediaInfo:
+        """A storyboard-to-video export request.
+
+        Returns:
+            The exported video's metadata
+        """
+        options = args[0] if args and isinstance(args[0], StoryboardVideoOptions) else StoryboardVideoOptions(*args, **kwargs)
+        return self._api.export_storyboard(StoryboardVideoRequest(**to_kwargs(options)))
 
     @overload
     def extract_audio(self, input: str, output: str) -> None:
@@ -150,13 +369,29 @@ class Media:
         ...
 
     @overload
-    def extract_frames(self, input: str, outputDir: str, count: Optional[int], fps: Optional[float]) -> FrameResult:
+    def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float]) -> FrameResult:
         """A frame-extraction request (video -> image sequence).
 
         Args:
             input: The input media path.
             outputDir: The directory to write frames into.
             count: The maximum number of frames to extract.
+            end: The end time in seconds (exclusive).
+
+        Returns:
+            The extracted frame count
+        """
+        ...
+
+    @overload
+    def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float]) -> FrameResult:
+        """A frame-extraction request (video -> image sequence).
+
+        Args:
+            input: The input media path.
+            outputDir: The directory to write frames into.
+            count: The maximum number of frames to extract.
+            end: The end time in seconds (exclusive).
             fps: The sampling rate (frames per second); defaults to the source rate.
 
         Returns:
@@ -165,13 +400,14 @@ class Media:
         ...
 
     @overload
-    def extract_frames(self, input: str, outputDir: str, count: Optional[int], fps: Optional[float], height: Optional[int]) -> FrameResult:
+    def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int]) -> FrameResult:
         """A frame-extraction request (video -> image sequence).
 
         Args:
             input: The input media path.
             outputDir: The directory to write frames into.
             count: The maximum number of frames to extract.
+            end: The end time in seconds (exclusive).
             fps: The sampling rate (frames per second); defaults to the source rate.
             height: Scale frames to this height.
 
@@ -181,15 +417,35 @@ class Media:
         ...
 
     @overload
-    def extract_frames(self, input: str, outputDir: str, count: Optional[int], fps: Optional[float], height: Optional[int], start: Optional[float]) -> FrameResult:
+    def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[str]) -> FrameResult:
         """A frame-extraction request (video -> image sequence).
 
         Args:
             input: The input media path.
             outputDir: The directory to write frames into.
             count: The maximum number of frames to extract.
+            end: The end time in seconds (exclusive).
             fps: The sampling rate (frames per second); defaults to the source rate.
             height: Scale frames to this height.
+            pixelFormat: The output pixel format (default `png` for frames).
+
+        Returns:
+            The extracted frame count
+        """
+        ...
+
+    @overload
+    def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[str], start: Optional[float]) -> FrameResult:
+        """A frame-extraction request (video -> image sequence).
+
+        Args:
+            input: The input media path.
+            outputDir: The directory to write frames into.
+            count: The maximum number of frames to extract.
+            end: The end time in seconds (exclusive).
+            fps: The sampling rate (frames per second); defaults to the source rate.
+            height: Scale frames to this height.
+            pixelFormat: The output pixel format (default `png` for frames).
             start: The start time in seconds.
 
         Returns:
@@ -198,15 +454,17 @@ class Media:
         ...
 
     @overload
-    def extract_frames(self, input: str, outputDir: str, count: Optional[int], fps: Optional[float], height: Optional[int], start: Optional[float], width: Optional[int]) -> FrameResult:
+    def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[str], start: Optional[float], width: Optional[int]) -> FrameResult:
         """A frame-extraction request (video -> image sequence).
 
         Args:
             input: The input media path.
             outputDir: The directory to write frames into.
             count: The maximum number of frames to extract.
+            end: The end time in seconds (exclusive).
             fps: The sampling rate (frames per second); defaults to the source rate.
             height: Scale frames to this height.
+            pixelFormat: The output pixel format (default `png` for frames).
             start: The start time in seconds.
             width: Scale frames to this width.
 

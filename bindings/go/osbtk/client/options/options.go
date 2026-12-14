@@ -187,6 +187,14 @@ type EncodeVideoOptions struct {
 	InputPattern string
 	// The output video path.
 	Output string
+	// The output pixel format (default `yuv420p`).
+	PixelFormat *string
+}
+
+// A request to export a beatmap as `.osu` text.
+type ExportOsuOptions struct {
+	// The beatmap to serialize.
+	Beatmap osbtk.Beatmap
 }
 
 // An audio-extraction request (media -> audio file).
@@ -201,6 +209,8 @@ type ExtractAudioOptions struct {
 type ExtractFramesOptions struct {
 	// The maximum number of frames to extract.
 	Count *int32
+	// The end time in seconds (exclusive).
+	End *float64
 	// The sampling rate (frames per second); defaults to the source rate.
 	Fps *float64
 	// Scale frames to this height.
@@ -209,6 +219,8 @@ type ExtractFramesOptions struct {
 	Input string
 	// The directory to write frames into.
 	OutputDir string
+	// The output pixel format (default `png` for frames).
+	PixelFormat *string
 	// The start time in seconds.
 	Start *float64
 	// Scale frames to this width.
@@ -310,6 +322,22 @@ type OptimizeOptions struct {
 	Options osbtk.OptimizeOptionsInput
 	// The `.osb` storyboard text.
 	Text string
+}
+
+// An `.osz` export request.
+type OszExportOptions struct {
+	// The files to pack (they are stored under their base names).
+	Files []string
+	// The output `.osz` path.
+	Output string
+}
+
+// An `.osz` import request.
+type OszImportOptions struct {
+	// The directory to extract into.
+	OutputDir string
+	// The `.osz` path.
+	Path string
 }
 
 // A request carrying a single file path.
@@ -460,6 +488,36 @@ type StartTriggerGroupOptions struct {
 	Name string
 	// The trigger start time in milliseconds.
 	StartTime float64
+}
+
+// A storyboard-to-video export request.
+type StoryboardVideoOptions struct {
+	// An optional audio track to mux.
+	AudioPath *string
+	// The constant-rate-factor quality (`0`-`51`; lower is better).
+	Crf *int32
+	// The end time in seconds (defaults to the storyboard's duration).
+	End *float64
+	// The frame rate (default `60`).
+	Fps *float64
+	// The output height in pixels.
+	Height int32
+	// The output video path.
+	Output string
+	// The output pixel format (default `yuv420p`).
+	PixelFormat *string
+	// The storyboard playfield width (default `640`).
+	ResolutionX *float64
+	// The storyboard playfield height (default `480`).
+	ResolutionY *float64
+	// The directory textures are resolved against.
+	ResourceDir string
+	// The start time in seconds.
+	Start *float64
+	// The `.osb` storyboard text.
+	Text string
+	// The output width in pixels.
+	Width int32
 }
 
 // A polyline stroking request.

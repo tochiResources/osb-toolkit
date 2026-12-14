@@ -20,6 +20,53 @@ public sealed class Parsing
     public static bool InstanceOf(object value) => value is Parsing;
 
     /// <summary>
+    /// A request to export a beatmap as `.osu` text.
+    /// </summary>
+    /// <param name="Beatmap">The beatmap to serialize.</param>
+    /// <returns>The serialized .osu text</returns>
+    public ExportOsuResult ExportOsu(Beatmap Beatmap) =>
+        ExportOsu(new ExportOsuOptions { Beatmap = Beatmap });
+
+    /// <summary>
+    /// A request to export a beatmap as `.osu` text.
+    /// </summary>
+    /// <param name="options">A request to export a beatmap as `.osu` text.</param>
+    /// <returns>The serialized .osu text</returns>
+    public ExportOsuResult ExportOsu(ExportOsuOptions options) => api.ExportOsu(new ExportOsuRequest(options.Beatmap));
+
+    /// <summary>
+    /// An `.osz` export request.
+    /// </summary>
+    /// <param name="Files">The files to pack (they are stored under their base names).</param>
+    /// <param name="Output">The output `.osz` path.</param>
+    /// <returns>The written archive manifest</returns>
+    public OszManifest ExportOsz(List<string> Files, string Output) =>
+        ExportOsz(new OszExportOptions { Files = Files, Output = Output });
+
+    /// <summary>
+    /// An `.osz` export request.
+    /// </summary>
+    /// <param name="options">An `.osz` export request.</param>
+    /// <returns>The written archive manifest</returns>
+    public OszManifest ExportOsz(OszExportOptions options) => api.ExportOsz(new OszExportRequest(options.Files, options.Output));
+
+    /// <summary>
+    /// An `.osz` import request.
+    /// </summary>
+    /// <param name="OutputDir">The directory to extract into.</param>
+    /// <param name="Path">The `.osz` path.</param>
+    /// <returns>The extracted archive manifest</returns>
+    public OszManifest ImportOsz(string OutputDir, string Path) =>
+        ImportOsz(new OszImportOptions { OutputDir = OutputDir, Path = Path });
+
+    /// <summary>
+    /// An `.osz` import request.
+    /// </summary>
+    /// <param name="options">An `.osz` import request.</param>
+    /// <returns>The extracted archive manifest</returns>
+    public OszManifest ImportOsz(OszImportOptions options) => api.ImportOsz(new OszImportRequest(options.OutputDir, options.Path));
+
+    /// <summary>
     /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
     /// </summary>
     /// <param name="Text">The text payload.</param>

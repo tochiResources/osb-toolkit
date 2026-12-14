@@ -18,9 +18,10 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.color4 import Color4
 from osbtk.models.hit_object_kind import HitObjectKind
+from osbtk.models.slider_data import SliderData
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,11 +34,12 @@ class HitObject(BaseModel):
     end_time: Union[StrictFloat, StrictInt] = Field(description="The object's end time in milliseconds (equal to `start_time` for circles).", alias="endTime")
     kind: HitObjectKind = Field(description="The object kind.")
     new_combo: StrictBool = Field(description="Whether the object starts a new combo.", alias="newCombo")
+    slider: Optional[SliderData] = Field(default=None, description="Slider geometry, when the object is a slider.")
     stack_height: StrictInt = Field(description="The stacking height used for visual offsets.", alias="stackHeight")
     start_time: Union[StrictFloat, StrictInt] = Field(description="The object's start time in milliseconds.", alias="startTime")
     x: Union[StrictFloat, StrictInt] = Field(description="Horizontal position in osu! pixels.")
     y: Union[StrictFloat, StrictInt] = Field(description="Vertical position in osu! pixels.")
-    __properties: ClassVar[List[str]] = ["color", "endTime", "kind", "newCombo", "stackHeight", "startTime", "x", "y"]
+    __properties: ClassVar[List[str]] = ["color", "endTime", "kind", "newCombo", "slider", "stackHeight", "startTime", "x", "y"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +83,14 @@ class HitObject(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of color
         if self.color:
             _dict['color'] = self.color.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of slider
+        if self.slider:
+            _dict['slider'] = self.slider.to_dict()
+        # set to None if slider (nullable) is None
+        # and model_fields_set contains the field
+        if self.slider is None and "slider" in self.model_fields_set:
+            _dict['slider'] = None
+
         return _dict
 
     @classmethod
@@ -97,6 +107,7 @@ class HitObject(BaseModel):
             "endTime": obj.get("endTime"),
             "kind": obj.get("kind"),
             "newCombo": obj.get("newCombo"),
+            "slider": SliderData.from_dict(obj["slider"]) if obj.get("slider") is not None else None,
             "stackHeight": obj.get("stackHeight"),
             "startTime": obj.get("startTime"),
             "x": obj.get("x"),

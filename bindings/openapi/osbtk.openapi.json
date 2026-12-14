@@ -983,6 +983,36 @@
         }
       }
     },
+    "/bridge/Media.exportStoryboard": {
+      "post": {
+        "tags": [
+          "Media"
+        ],
+        "operationId": "Media.exportStoryboard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoryboardVideoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The exported video's metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Media.extractAudio": {
       "post": {
         "tags": [
@@ -1096,6 +1126,96 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OptimizeResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Parsing.exportOsu": {
+      "post": {
+        "tags": [
+          "Parsing"
+        ],
+        "operationId": "Parsing.exportOsu",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportOsuRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The serialized .osu text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportOsuResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Parsing.exportOsz": {
+      "post": {
+        "tags": [
+          "Parsing"
+        ],
+        "operationId": "Parsing.exportOsz",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OszExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The written archive manifest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OszManifest"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Parsing.importOsz": {
+      "post": {
+        "tags": [
+          "Parsing"
+        ],
+        "operationId": "Parsing.importOsz",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OszImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The extracted archive manifest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OszManifest"
                 }
               }
             }
@@ -3955,6 +4075,13 @@
           "output": {
             "type": "string",
             "description": "The output video path."
+          },
+          "pixelFormat": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The output pixel format (default `yuv420p`)."
           }
         }
       },
@@ -3968,6 +4095,32 @@
           "error": {
             "type": "string",
             "description": "A human-readable error message."
+          }
+        }
+      },
+      "ExportOsuRequest": {
+        "type": "object",
+        "description": "A request to export a beatmap as `.osu` text.",
+        "required": [
+          "beatmap"
+        ],
+        "properties": {
+          "beatmap": {
+            "$ref": "#/components/schemas/Beatmap",
+            "description": "The beatmap to serialize."
+          }
+        }
+      },
+      "ExportOsuResult": {
+        "type": "object",
+        "description": "The exported `.osu` text.",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The serialized `.osu` text."
           }
         }
       },
@@ -4006,6 +4159,14 @@
             "description": "The maximum number of frames to extract.",
             "minimum": 0
           },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The end time in seconds (exclusive)."
+          },
           "fps": {
             "type": [
               "number",
@@ -4030,6 +4191,13 @@
           "outputDir": {
             "type": "string",
             "description": "The directory to write frames into."
+          },
+          "pixelFormat": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The output pixel format (default `png` for frames)."
           },
           "start": {
             "type": [
@@ -4321,6 +4489,17 @@
           "newCombo": {
             "type": "boolean",
             "description": "Whether the object starts a new combo."
+          },
+          "slider": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SliderData",
+                "description": "Slider geometry, when the object is a slider."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "stackHeight": {
             "type": "integer",
@@ -5599,6 +5778,75 @@
           "BottomRight"
         ]
       },
+      "OszExportRequest": {
+        "type": "object",
+        "description": "An `.osz` export request.",
+        "required": [
+          "output",
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The files to pack (they are stored under their base names)."
+          },
+          "output": {
+            "type": "string",
+            "description": "The output `.osz` path."
+          }
+        }
+      },
+      "OszImportRequest": {
+        "type": "object",
+        "description": "An `.osz` import request.",
+        "required": [
+          "path",
+          "outputDir"
+        ],
+        "properties": {
+          "outputDir": {
+            "type": "string",
+            "description": "The directory to extract into."
+          },
+          "path": {
+            "type": "string",
+            "description": "The `.osz` path."
+          }
+        }
+      },
+      "OszManifest": {
+        "type": "object",
+        "description": "The result of importing or exporting an `.osz`.",
+        "required": [
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The archive entries (or exported files)."
+          },
+          "osbText": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The extracted/imported storyboard text, when the archive has a `.osb`."
+          },
+          "osuText": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The extracted/imported beatmap text, when the archive has a `.osu`."
+          }
+        }
+      },
       "ParameterType": {
         "type": "string",
         "description": "A sprite parameter command kind (`P` in `.osb`).",
@@ -6491,6 +6739,40 @@
           }
         }
       },
+      "SliderData": {
+        "type": "object",
+        "description": "The geometry a slider needs to be written back to `.osu`.",
+        "required": [
+          "curveType",
+          "controlPoints",
+          "repeats",
+          "pixelLength"
+        ],
+        "properties": {
+          "controlPoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vector2"
+            },
+            "description": "The control points."
+          },
+          "curveType": {
+            "type": "string",
+            "description": "The curve type (`linear`, `bezier`, `catmull` or `perfect`)."
+          },
+          "pixelLength": {
+            "type": "number",
+            "format": "double",
+            "description": "The pixel length."
+          },
+          "repeats": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The repeat count.",
+            "minimum": 0
+          }
+        }
+      },
       "Sprite2dInput": {
         "type": "object",
         "description": "A sprite leaf inside a 2D scene.",
@@ -7083,6 +7365,106 @@
             "type": "number",
             "format": "double",
             "description": "The trigger start time in milliseconds."
+          }
+        }
+      },
+      "StoryboardVideoRequest": {
+        "type": "object",
+        "description": "A storyboard-to-video export request.",
+        "required": [
+          "text",
+          "resourceDir",
+          "output",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "audioPath": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An optional audio track to mux."
+          },
+          "crf": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The constant-rate-factor quality (`0`-`51`; lower is better).",
+            "minimum": 0
+          },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The end time in seconds (defaults to the storyboard's duration)."
+          },
+          "fps": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The frame rate (default `60`)."
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The output height in pixels.",
+            "minimum": 0
+          },
+          "output": {
+            "type": "string",
+            "description": "The output video path."
+          },
+          "pixelFormat": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The output pixel format (default `yuv420p`)."
+          },
+          "resolutionX": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The storyboard playfield width (default `640`)."
+          },
+          "resolutionY": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The storyboard playfield height (default `480`)."
+          },
+          "resourceDir": {
+            "type": "string",
+            "description": "The directory textures are resolved against."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The start time in seconds."
+          },
+          "text": {
+            "type": "string",
+            "description": "The `.osb` storyboard text."
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The output width in pixels.",
+            "minimum": 0
           }
         }
       },

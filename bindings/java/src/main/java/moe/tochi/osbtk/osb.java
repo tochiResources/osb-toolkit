@@ -1320,23 +1320,30 @@ public final class osb {
         /** Extracts frames from a video into a directory. */
         public static FrameResult extractFrames(ExtractFramesRequest request) throws ApiException {
             return CLIENT.extractFrames(
-                    request.getInput(),
-                    request.getOutputDir(),
-                    request.getCount(),
-                    request.getFps(),
-                    request.getHeight(),
-                    request.getStart(),
-                    request.getWidth());
+                    moe.tochi.osbtk.client.ExtractFramesOptions.builder()
+                            .input(request.getInput())
+                            .outputDir(request.getOutputDir())
+                            .count(request.getCount())
+                            .end(request.getEnd())
+                            .fps(request.getFps())
+                            .height(request.getHeight())
+                            .pixelFormat(request.getPixelFormat())
+                            .start(request.getStart())
+                            .width(request.getWidth())
+                            .build());
         }
 
         /** Encodes an image sequence into a video. */
         public static MediaInfo encodeVideo(EncodeVideoRequest request) throws ApiException {
             return CLIENT.encodeVideo(
-                    request.getInputPattern(),
-                    request.getOutput(),
-                    request.getFps(),
-                    request.getCodec(),
-                    request.getCrf());
+                    moe.tochi.osbtk.client.EncodeVideoOptions.builder()
+                            .inputPattern(request.getInputPattern())
+                            .output(request.getOutput())
+                            .fps(request.getFps())
+                            .codec(request.getCodec())
+                            .crf(request.getCrf())
+                            .pixelFormat(request.getPixelFormat())
+                            .build());
         }
 
         /** Extracts the audio track of a media file. */

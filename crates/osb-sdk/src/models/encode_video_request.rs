@@ -39,6 +39,14 @@ pub struct EncodeVideoRequest {
     /// The output video path.
     #[serde(rename = "output")]
     pub output: String,
+    /// The output pixel format (default `yuv420p`).
+    #[serde(
+        rename = "pixelFormat",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pixel_format: Option<Option<String>>,
 }
 
 impl EncodeVideoRequest {
@@ -50,6 +58,7 @@ impl EncodeVideoRequest {
             fps,
             input_pattern,
             output,
+            pixel_format: None,
         }
     }
 }

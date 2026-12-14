@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional
 
+from ..models.beatmap import Beatmap
 from ..models.boolean_operation import BooleanOperation
 from ..models.curve_spec import CurveSpec
 from ..models.easing import Easing
@@ -204,6 +205,14 @@ class EncodeVideoOptions:
     codec: Optional[str] = None
     # The constant-rate-factor quality (`0`-`51`; lower is better).
     crf: Optional[int] = None
+    # The output pixel format (default `yuv420p`).
+    pixelFormat: Optional[str] = None
+
+@dataclass
+class ExportOsuOptions:
+    """A request to export a beatmap as `.osu` text."""
+    # The beatmap to serialize.
+    beatmap: Beatmap
 
 @dataclass
 class ExtractAudioOptions:
@@ -222,10 +231,14 @@ class ExtractFramesOptions:
     outputDir: str
     # The maximum number of frames to extract.
     count: Optional[int] = None
+    # The end time in seconds (exclusive).
+    end: Optional[float] = None
     # The sampling rate (frames per second); defaults to the source rate.
     fps: Optional[float] = None
     # Scale frames to this height.
     height: Optional[int] = None
+    # The output pixel format (default `png` for frames).
+    pixelFormat: Optional[str] = None
     # The start time in seconds.
     start: Optional[float] = None
     # Scale frames to this width.
@@ -327,6 +340,22 @@ class OptimizeOptions:
     options: OptimizeOptionsInput
     # The `.osb` storyboard text.
     text: str
+
+@dataclass
+class OszExportOptions:
+    """An `.osz` export request."""
+    # The files to pack (they are stored under their base names).
+    files: List[str]
+    # The output `.osz` path.
+    output: str
+
+@dataclass
+class OszImportOptions:
+    """An `.osz` import request."""
+    # The directory to extract into.
+    outputDir: str
+    # The `.osz` path.
+    path: str
 
 @dataclass
 class PathOptions:
@@ -477,6 +506,36 @@ class StartTriggerGroupOptions:
     endTime: float
     # The trigger group index.
     group: int
+
+@dataclass
+class StoryboardVideoOptions:
+    """A storyboard-to-video export request."""
+    # The output height in pixels.
+    height: int
+    # The output video path.
+    output: str
+    # The directory textures are resolved against.
+    resourceDir: str
+    # The `.osb` storyboard text.
+    text: str
+    # The output width in pixels.
+    width: int
+    # An optional audio track to mux.
+    audioPath: Optional[str] = None
+    # The constant-rate-factor quality (`0`-`51`; lower is better).
+    crf: Optional[int] = None
+    # The end time in seconds (defaults to the storyboard's duration).
+    end: Optional[float] = None
+    # The frame rate (default `60`).
+    fps: Optional[float] = None
+    # The output pixel format (default `yuv420p`).
+    pixelFormat: Optional[str] = None
+    # The storyboard playfield width (default `640`).
+    resolutionX: Optional[float] = None
+    # The storyboard playfield height (default `480`).
+    resolutionY: Optional[float] = None
+    # The start time in seconds.
+    start: Optional[float] = None
 
 @dataclass
 class StrokeOptions:

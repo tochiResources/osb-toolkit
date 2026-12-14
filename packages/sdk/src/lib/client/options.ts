@@ -1,3 +1,4 @@
+import type { Beatmap } from '../models/Beatmap';
 import type { BooleanOperation } from '../models/BooleanOperation';
 import type { CurveSpec } from '../models/CurveSpec';
 import type { Easing } from '../models/Easing';
@@ -408,10 +409,28 @@ export interface EncodeVideoOptions {
      * The output video path.
      */
     output: string;
+    /**
+     * The output pixel format (default `yuv420p`).
+     */
+    pixelFormat?: string | null;
 }
 
 export function isEncodeVideoOptions(value: unknown): value is EncodeVideoOptions {
     return typeof value === 'object' && value !== null && ('fps' in value && 'inputPattern' in value && 'output' in value);
+}
+
+/**
+ * A request to export a beatmap as `.osu` text.
+ */
+export interface ExportOsuOptions {
+    /**
+     * The beatmap to serialize.
+     */
+    beatmap: Beatmap;
+}
+
+export function isExportOsuOptions(value: unknown): value is ExportOsuOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value);
 }
 
 /**
@@ -441,6 +460,10 @@ export interface ExtractFramesOptions {
      */
     count?: number | null;
     /**
+     * The end time in seconds (exclusive).
+     */
+    end?: number | null;
+    /**
      * The sampling rate (frames per second); defaults to the source rate.
      */
     fps?: number | null;
@@ -456,6 +479,10 @@ export interface ExtractFramesOptions {
      * The directory to write frames into.
      */
     outputDir: string;
+    /**
+     * The output pixel format (default `png` for frames).
+     */
+    pixelFormat?: string | null;
     /**
      * The start time in seconds.
      */
@@ -681,6 +708,42 @@ export interface OptimizeOptions {
 
 export function isOptimizeOptions(value: unknown): value is OptimizeOptions {
     return typeof value === 'object' && value !== null && ('options' in value && 'text' in value);
+}
+
+/**
+ * An `.osz` export request.
+ */
+export interface OszExportOptions {
+    /**
+     * The files to pack (they are stored under their base names).
+     */
+    files: string[];
+    /**
+     * The output `.osz` path.
+     */
+    output: string;
+}
+
+export function isOszExportOptions(value: unknown): value is OszExportOptions {
+    return typeof value === 'object' && value !== null && ('files' in value && 'output' in value);
+}
+
+/**
+ * An `.osz` import request.
+ */
+export interface OszImportOptions {
+    /**
+     * The directory to extract into.
+     */
+    outputDir: string;
+    /**
+     * The `.osz` path.
+     */
+    path: string;
+}
+
+export function isOszImportOptions(value: unknown): value is OszImportOptions {
+    return typeof value === 'object' && value !== null && ('outputDir' in value && 'path' in value);
 }
 
 /**
@@ -1019,6 +1082,68 @@ export interface StartTriggerGroupOptions {
 
 export function isStartTriggerGroupOptions(value: unknown): value is StartTriggerGroupOptions {
     return typeof value === 'object' && value !== null && ('endTime' in value && 'group' in value && 'name' in value && 'startTime' in value);
+}
+
+/**
+ * A storyboard-to-video export request.
+ */
+export interface StoryboardVideoOptions {
+    /**
+     * An optional audio track to mux.
+     */
+    audioPath?: string | null;
+    /**
+     * The constant-rate-factor quality (`0`-`51`; lower is better).
+     */
+    crf?: number | null;
+    /**
+     * The end time in seconds (defaults to the storyboard's duration).
+     */
+    end?: number | null;
+    /**
+     * The frame rate (default `60`).
+     */
+    fps?: number | null;
+    /**
+     * The output height in pixels.
+     */
+    height: number;
+    /**
+     * The output video path.
+     */
+    output: string;
+    /**
+     * The output pixel format (default `yuv420p`).
+     */
+    pixelFormat?: string | null;
+    /**
+     * The storyboard playfield width (default `640`).
+     */
+    resolutionX?: number | null;
+    /**
+     * The storyboard playfield height (default `480`).
+     */
+    resolutionY?: number | null;
+    /**
+     * The directory textures are resolved against.
+     */
+    resourceDir: string;
+    /**
+     * The start time in seconds.
+     */
+    start?: number | null;
+    /**
+     * The `.osb` storyboard text.
+     */
+    text: string;
+    /**
+     * The output width in pixels.
+     */
+    width: number;
+}
+
+export function isStoryboardVideoOptions(value: unknown): value is StoryboardVideoOptions {
+    return typeof value === 'object' && value !== null && ('height' in value && 'output' in value && 'resourceDir' in value && 'text' in value && 'width' in value);
 }
 
 /**

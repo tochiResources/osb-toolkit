@@ -29,13 +29,15 @@ class ExtractFramesRequest(BaseModel):
     A frame-extraction request (video -> image sequence).
     """ # noqa: E501
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The maximum number of frames to extract.")
+    end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The end time in seconds (exclusive).")
     fps: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sampling rate (frames per second); defaults to the source rate.")
     height: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Scale frames to this height.")
     input: StrictStr = Field(description="The input media path.")
     output_dir: StrictStr = Field(description="The directory to write frames into.", alias="outputDir")
+    pixel_format: Optional[StrictStr] = Field(default=None, description="The output pixel format (default `png` for frames).", alias="pixelFormat")
     start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The start time in seconds.")
     width: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Scale frames to this width.")
-    __properties: ClassVar[List[str]] = ["count", "fps", "height", "input", "outputDir", "start", "width"]
+    __properties: ClassVar[List[str]] = ["count", "end", "fps", "height", "input", "outputDir", "pixelFormat", "start", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +83,11 @@ class ExtractFramesRequest(BaseModel):
         if self.count is None and "count" in self.model_fields_set:
             _dict['count'] = None
 
+        # set to None if end (nullable) is None
+        # and model_fields_set contains the field
+        if self.end is None and "end" in self.model_fields_set:
+            _dict['end'] = None
+
         # set to None if fps (nullable) is None
         # and model_fields_set contains the field
         if self.fps is None and "fps" in self.model_fields_set:
@@ -90,6 +97,11 @@ class ExtractFramesRequest(BaseModel):
         # and model_fields_set contains the field
         if self.height is None and "height" in self.model_fields_set:
             _dict['height'] = None
+
+        # set to None if pixel_format (nullable) is None
+        # and model_fields_set contains the field
+        if self.pixel_format is None and "pixel_format" in self.model_fields_set:
+            _dict['pixelFormat'] = None
 
         # set to None if start (nullable) is None
         # and model_fields_set contains the field
@@ -114,10 +126,12 @@ class ExtractFramesRequest(BaseModel):
 
         _obj = cls.model_validate({
             "count": obj.get("count"),
+            "end": obj.get("end"),
             "fps": obj.get("fps"),
             "height": obj.get("height"),
             "input": obj.get("input"),
             "outputDir": obj.get("outputDir"),
+            "pixelFormat": obj.get("pixelFormat"),
             "start": obj.get("start"),
             "width": obj.get("width")
         })

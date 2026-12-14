@@ -279,6 +279,10 @@ const typedSources = new Set([
   'AtlasRequest',
   'ExtractFramesRequest',
   'EncodeVideoRequest',
+  'StoryboardVideoRequest',
+  'ExportOsuRequest',
+  'OszImportRequest',
+  'OszExportRequest',
 ]);
 
 /** The member order for the typed options, matching their call sites. */
@@ -286,8 +290,36 @@ const typedOrder: Record<string, string[]> = {
   ImageProcessRequest: ['path', 'output', 'options'],
   RenderShapesRequest: ['width', 'height', 'output', 'shapes', 'background', 'supersample'],
   AtlasRequest: ['paths', 'output', 'maxWidth', 'padding'],
-  ExtractFramesRequest: ['input', 'outputDir', 'start', 'fps', 'count', 'width', 'height'],
-  EncodeVideoRequest: ['inputPattern', 'output', 'fps', 'codec', 'crf'],
+  ExtractFramesRequest: [
+    'input',
+    'outputDir',
+    'start',
+    'end',
+    'fps',
+    'count',
+    'width',
+    'height',
+    'pixelFormat',
+  ],
+  EncodeVideoRequest: ['inputPattern', 'output', 'fps', 'codec', 'crf', 'pixelFormat'],
+  StoryboardVideoRequest: [
+    'text',
+    'resourceDir',
+    'output',
+    'audioPath',
+    'width',
+    'height',
+    'resolutionX',
+    'resolutionY',
+    'fps',
+    'start',
+    'end',
+    'pixelFormat',
+    'crf',
+  ],
+  ExportOsuRequest: ['beatmap'],
+  OszImportRequest: ['path', 'outputDir'],
+  OszExportRequest: ['output', 'files'],
 };
 
 /** Models the hand-written C++ SDK already provides. */
@@ -694,6 +726,12 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.parse_beatmap(options.text);';
     case 'Parsing.parseOsb':
       return 'return impl_.parse_osb(options.text);';
+    case 'Parsing.exportOsu':
+      return 'return impl_.export_osu(request_json(options));';
+    case 'Parsing.importOsz':
+      return 'return impl_.import_osz(request_json(options));';
+    case 'Parsing.exportOsz':
+      return 'return impl_.export_osz(request_json(options));';
     case 'Core.getOriginVector':
       return 'return impl_.get_origin_vector(options.origin, options.width, options.height);';
     case 'Core.inScreenBounds':
@@ -789,6 +827,8 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.encode_video(request_json(options));';
     case 'Media.extractAudio':
       return 'impl_.extract_audio(options.input, options.output);';
+    case 'Media.exportStoryboard':
+      return 'return impl_.export_storyboard(request_json(options));';
     case 'Optimize.optimizeOsb':
       return 'return impl_.optimize_osb(options.text, options.deduplicate);';
     case 'Scene2d.generate':
@@ -1114,6 +1154,7 @@ export function emitCppClean(): void {
     ),
   ].join('\n');
   const serializerText = [
+    'inline std::string json(const sdk::Color4& value) {\n        return "{\\"r\\":" + sdk::detail::number(value.r) + ",\\"g\\":" + sdk::detail::number(value.g) + ",\\"b\\":" + sdk::detail::number(value.b) + ",\\"a\\":" + sdk::detail::number(value.a) + "}";\n    }',
     ...modelNames.map(name => emitSerializer(name, modelFields.get(name)!)),
     ...[...vectorItems.values()].map(item => emitVectorSerializer(item)),
     ...typedOptions.map(option =>

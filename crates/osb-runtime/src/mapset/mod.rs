@@ -1,14 +1,18 @@
 //! Beatmap (`.osu`) parsing and the hit-object/timing model.
 
+mod archive;
 mod beatmap;
 mod control_point;
+mod export;
 mod hitobject;
 mod parser;
 mod slider;
 mod stacking;
 
+pub use archive::{export_osz, import_osz, OszManifest};
 pub use beatmap::Beatmap;
 pub use control_point::ControlPoint;
+pub use export::export_osu;
 pub use hitobject::{HitObject, HitObjectKind};
 pub use parser::{parse_osu, parse_osu_file};
 pub use slider::{CurveType, SliderPath};

@@ -33,7 +33,8 @@ class EncodeVideoRequest(BaseModel):
     fps: Union[StrictFloat, StrictInt] = Field(description="The frame rate.")
     input_pattern: StrictStr = Field(description="The input filename pattern (e.g. `frames/frame_%04d.png`).", alias="inputPattern")
     output: StrictStr = Field(description="The output video path.")
-    __properties: ClassVar[List[str]] = ["codec", "crf", "fps", "inputPattern", "output"]
+    pixel_format: Optional[StrictStr] = Field(default=None, description="The output pixel format (default `yuv420p`).", alias="pixelFormat")
+    __properties: ClassVar[List[str]] = ["codec", "crf", "fps", "inputPattern", "output", "pixelFormat"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +85,11 @@ class EncodeVideoRequest(BaseModel):
         if self.crf is None and "crf" in self.model_fields_set:
             _dict['crf'] = None
 
+        # set to None if pixel_format (nullable) is None
+        # and model_fields_set contains the field
+        if self.pixel_format is None and "pixel_format" in self.model_fields_set:
+            _dict['pixelFormat'] = None
+
         return _dict
 
     @classmethod
@@ -100,7 +106,8 @@ class EncodeVideoRequest(BaseModel):
             "crf": obj.get("crf"),
             "fps": obj.get("fps"),
             "inputPattern": obj.get("inputPattern"),
-            "output": obj.get("output")
+            "output": obj.get("output"),
+            "pixelFormat": obj.get("pixelFormat")
         })
         return _obj
 

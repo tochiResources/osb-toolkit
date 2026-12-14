@@ -22,6 +22,39 @@ func IsParsing(value any) bool {
 	return ok
 }
 
+// ExportOsu: A request to export a beatmap as `.osu` text.
+//
+// ctx: The request context.
+// options: A request to export a beatmap as `.osu` text.
+//
+// returns: The serialized .osu text
+func (c *Parsing) ExportOsu(ctx context.Context, options clean.ExportOsuOptions) (*osbtk.ExportOsuResult, *http.Response, error) {
+	body := osbtk.NewExportOsuRequest(options.Beatmap)
+	return c.api.ExportOsu(ctx).ExportOsuRequest(*body).Execute()
+}
+
+// ExportOsz: An `.osz` export request.
+//
+// ctx: The request context.
+// options: An `.osz` export request.
+//
+// returns: The written archive manifest
+func (c *Parsing) ExportOsz(ctx context.Context, options clean.OszExportOptions) (*osbtk.OszManifest, *http.Response, error) {
+	body := osbtk.NewOszExportRequest(options.Files, options.Output)
+	return c.api.ExportOsz(ctx).OszExportRequest(*body).Execute()
+}
+
+// ImportOsz: An `.osz` import request.
+//
+// ctx: The request context.
+// options: An `.osz` import request.
+//
+// returns: The extracted archive manifest
+func (c *Parsing) ImportOsz(ctx context.Context, options clean.OszImportOptions) (*osbtk.OszManifest, *http.Response, error) {
+	body := osbtk.NewOszImportRequest(options.OutputDir, options.Path)
+	return c.api.ImportOsz(ctx).OszImportRequest(*body).Execute()
+}
+
 // ParseOsb: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // ctx: The request context.

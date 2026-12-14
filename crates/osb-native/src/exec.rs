@@ -7,11 +7,12 @@ use osb_api::response::OkResult;
 use osb_api::{
     ArcRequest, Beatmap, BoolResult, BooleanRequest, ContourListResult, CurveDistanceRequest,
     CurveKind, CurveOffsetRequest, CurvePointRequest, CurveRequest, CurveSampleRequest, CurveSpec,
-    EasingResult, EllipseRequest, EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest,
-    FftResult, FitRequest, FitResult, GetOriginVectorRequest, ImageProcessRequest,
-    InScreenBoundsRequest, LineIntersectRequest, OptimizeRequest, OptimizeResult,
-    OptionalPointResult, ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest,
-    ScalarResult, SimplifyRequest, StrokeRequest, VersionResult,
+    EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsuRequest, ExportOsuResult,
+    ExtractAudioRequest, ExtractFramesRequest, FftResult, FitRequest, FitResult,
+    GetOriginVectorRequest, ImageProcessRequest, InScreenBoundsRequest, LineIntersectRequest,
+    OptimizeRequest, OptimizeResult, OptionalPointResult, OszExportRequest, OszImportRequest,
+    ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest, ScalarResult,
+    SimplifyRequest, StoryboardVideoRequest, StrokeRequest, VersionResult,
 };
 use osb_core::curve::{Curve, Vec2};
 use osb_runtime::animations::Easing;
@@ -45,6 +46,9 @@ pub fn exec(request: &str) -> String {
         "Scene3d.timeRange" => crate::scene3d::time_range(&value),
         "Parsing.parseOsu" => parse_osu_op(&value),
         "Parsing.parseOsb" => parse_osb_op(&value),
+        "Parsing.exportOsu" => export_osu_op(&value),
+        "Parsing.importOsz" => import_osz_op(&value),
+        "Parsing.exportOsz" => export_osz_op(&value),
         "Audio.fft" => fft_op(&value),
         "Core.applyEasing" => crate::json::apply_easing(&value),
         "Core.easingValue" => easing_value(&value),
@@ -76,6 +80,7 @@ pub fn exec(request: &str) -> String {
         "Media.extractFrames" => extract_frames_op(&value),
         "Media.encodeVideo" => encode_video_op(&value),
         "Media.extractAudio" => extract_audio_op(&value),
+        "Media.exportStoryboard" => export_storyboard_op(&value),
         "Core.getOriginVector" => get_origin_vector_op(&value),
         "Core.inScreenBounds" => in_screen_bounds_op(&value),
         "Helpers.keyframes" => crate::helpers::storyboarding3d_helper(&value),
@@ -105,6 +110,39 @@ fn parse_osb_op(value: &Value) -> String {
         layer_count: storyboard.layer_count(),
         sprite_count: storyboard.sprite_count(),
     })
+}
+
+fn export_osu_op(value: &Value) -> String {
+    let request: ExportOsuRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let runtime = request.beatmap.to_runtime();
+    to_json(&ExportOsuResult {
+        text: osb_runtime::mapset::export_osu(&runtime),
+    })
+}
+
+fn import_osz_op(value: &Value) -> String {
+    let request: OszImportRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_runtime::mapset::import_osz(&request.path, &request.output_dir) {
+        Ok(manifest) => to_json(&manifest),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn export_osz_op(value: &Value) -> String {
+    let request: OszExportRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_runtime::mapset::export_osz(&request.output, &request.files) {
+        Ok(manifest) => to_json(&manifest),
+        Err(error) => error_json(&error),
+    }
 }
 
 fn easing_value(value: &Value) -> String {
@@ -543,6 +581,17 @@ fn extract_audio_op(value: &Value) -> String {
     };
     match osb_media::extract_audio(&request) {
         Ok(()) => to_json(&OkResult { ok: true }),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn export_storyboard_op(value: &Value) -> String {
+    let request: StoryboardVideoRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_media::export_storyboard_video(&request) {
+        Ok(info) => to_json(&info),
         Err(error) => error_json(&error),
     }
 }

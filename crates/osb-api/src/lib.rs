@@ -43,14 +43,19 @@ pub use image_gen::{
     AtlasFrame, AtlasRequest, AtlasResult, LineCap, LineJoin, LinearGradient, PatternFill,
     RenderShapesRequest, RgbaColor, Shape, ShapeKind, ShapePatternKind,
 };
-pub use mapset::{Beatmap, ControlPoint, HitObject};
+pub use mapset::{
+    Beatmap, ControlPoint, ExportOsuRequest, ExportOsuResult, HitObject, OszExportRequest,
+    OszImportRequest, SliderData,
+};
 pub use math::{Box2, Color4, Matrix4, Quaternion, Vector2, Vector3, Vector4};
 pub use math_ops::{MathRequest, MathResult};
 pub use media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
+    StoryboardVideoRequest,
 };
 pub use model::{AnimationMeta, Handle, LayerHandle, SpriteInfo, SpriteState};
 pub use optimize::{OptimizeOptionsInput, OptimizeRequest, OptimizeResult, OptimizeStats};
+pub use osb_runtime::mapset::OszManifest;
 pub use request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,

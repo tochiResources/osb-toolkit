@@ -48,12 +48,24 @@ import {
     PathRequestFromJSON,
     PathRequestToJSON,
 } from '../models/PathRequest';
+import {
+    type StoryboardVideoRequest,
+    StoryboardVideoRequestFromJSON,
+    StoryboardVideoRequestToJSON,
+} from '../models/StoryboardVideoRequest';
 
 export interface ApiMediaAPIEncodeVideoOperationRequest {
     /**
      * 
      */
     encodeVideoRequest: EncodeVideoRequest;
+}
+
+export interface ApiMediaAPIExportStoryboardRequest {
+    /**
+     * 
+     */
+    storyboardVideoRequest: StoryboardVideoRequest;
 }
 
 export interface ApiMediaAPIExtractAudioOperationRequest {
@@ -124,6 +136,51 @@ export class MediaAPI extends runtime.BaseAPI {
      */
     async encodeVideo(encodeVideoRequest: EncodeVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
         const response = await this._encodeVideoRaw({ encodeVideoRequest: encodeVideoRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for exportStoryboard without sending the request
+     */
+    protected async _exportStoryboardRequestOpts(requestParameters: ApiMediaAPIExportStoryboardRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['storyboardVideoRequest'] == null) {
+            throw new runtime.RequiredError(
+                'storyboardVideoRequest',
+                'Required parameter "storyboardVideoRequest" was null or undefined when calling exportStoryboard().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Media.exportStoryboard`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: StoryboardVideoRequestToJSON(requestParameters['storyboardVideoRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _exportStoryboardRaw(requestParameters: ApiMediaAPIExportStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
+        const requestOptions = await this._exportStoryboardRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MediaInfoFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async exportStoryboard(storyboardVideoRequest: StoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
+        const response = await this._exportStoryboardRaw({ storyboardVideoRequest: storyboardVideoRequest }, initOverrides);
         return await response.value();
     }
 

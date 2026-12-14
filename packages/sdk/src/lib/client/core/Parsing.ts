@@ -1,10 +1,12 @@
 import { ParsingAPI } from '../../api/ParsingAPI';
 import type { Beatmap } from '../../models/Beatmap';
+import type { ExportOsuResult } from '../../models/ExportOsuResult';
+import type { OszManifest } from '../../models/OszManifest';
 import type { ParseOsbResult } from '../../models/ParseOsbResult';
 import type { PointListResult } from '../../models/PointListResult';
 import type { Vector2 } from '../../models/Vector2';
-import type { SimplifyOptions, TextOptions } from '../options';
-import { isSimplifyOptions, isTextOptions } from '../options';
+import type { ExportOsuOptions, OszExportOptions, OszImportOptions, SimplifyOptions, TextOptions } from '../options';
+import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isSimplifyOptions, isTextOptions } from '../options';
 
 /**
  * The clean `Parsing` client.
@@ -14,6 +16,77 @@ export class Parsing {
 
     static instanceOf(value: unknown): value is Parsing {
         return value instanceof Parsing;
+    }
+
+    /**
+     * A request to export a beatmap as `.osu` text.
+     *
+     * @param beatmap The beatmap to serialize.
+     *
+     * @returns The serialized .osu text
+     */
+    async exportOsu(beatmap: Beatmap): Promise<ExportOsuResult>;
+    /**
+     * A request to export a beatmap as `.osu` text.
+     *
+     * @param options A request to export a beatmap as `.osu` text.
+     *
+     * @returns The serialized .osu text
+     */
+    async exportOsu(options: ExportOsuOptions): Promise<ExportOsuResult>;
+    async exportOsu(optionsOrBeatmap?: ExportOsuOptions | Beatmap): Promise<ExportOsuResult> {
+        const options: ExportOsuOptions = isExportOsuOptions(optionsOrBeatmap)
+            ? optionsOrBeatmap
+            : ({ beatmap: optionsOrBeatmap } as ExportOsuOptions);
+        return this.api.exportOsu(options);
+    }
+
+    /**
+     * An `.osz` export request.
+     *
+     * @param files The files to pack (they are stored under their base names).
+     * @param output The output `.osz` path.
+     *
+     * @returns The written archive manifest
+     */
+    async exportOsz(files: string[], output: string): Promise<OszManifest>;
+    /**
+     * An `.osz` export request.
+     *
+     * @param options An `.osz` export request.
+     *
+     * @returns The written archive manifest
+     */
+    async exportOsz(options: OszExportOptions): Promise<OszManifest>;
+    async exportOsz(optionsOrFiles?: OszExportOptions | string[], output?: string): Promise<OszManifest> {
+        const options: OszExportOptions = isOszExportOptions(optionsOrFiles)
+            ? optionsOrFiles
+            : ({ files: optionsOrFiles, output: output } as OszExportOptions);
+        return this.api.exportOsz(options);
+    }
+
+    /**
+     * An `.osz` import request.
+     *
+     * @param outputDir The directory to extract into.
+     * @param path The `.osz` path.
+     *
+     * @returns The extracted archive manifest
+     */
+    async importOsz(outputDir: string, path: string): Promise<OszManifest>;
+    /**
+     * An `.osz` import request.
+     *
+     * @param options An `.osz` import request.
+     *
+     * @returns The extracted archive manifest
+     */
+    async importOsz(options: OszImportOptions): Promise<OszManifest>;
+    async importOsz(optionsOrOutputDir?: OszImportOptions | string, path?: string): Promise<OszManifest> {
+        const options: OszImportOptions = isOszImportOptions(optionsOrOutputDir)
+            ? optionsOrOutputDir
+            : ({ outputDir: optionsOrOutputDir, path: path } as OszImportOptions);
+        return this.api.importOsz(options);
     }
 
     /**

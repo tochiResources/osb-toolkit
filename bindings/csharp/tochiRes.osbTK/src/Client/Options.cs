@@ -396,6 +396,22 @@ public sealed class EncodeVideoOptions
     /// The output video path.
     /// </summary>
     public string Output { get; set; }
+
+    /// <summary>
+    /// The output pixel format (default `yuv420p`).
+    /// </summary>
+    public string PixelFormat { get; set; }
+}
+
+/// <summary>
+/// A request to export a beatmap as `.osu` text.
+/// </summary>
+public sealed class ExportOsuOptions
+{
+    /// <summary>
+    /// The beatmap to serialize.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
 }
 
 /// <summary>
@@ -425,6 +441,11 @@ public sealed class ExtractFramesOptions
     public int? Count { get; set; }
 
     /// <summary>
+    /// The end time in seconds (exclusive).
+    /// </summary>
+    public double? End { get; set; }
+
+    /// <summary>
     /// The sampling rate (frames per second); defaults to the source rate.
     /// </summary>
     public double? Fps { get; set; }
@@ -443,6 +464,11 @@ public sealed class ExtractFramesOptions
     /// The directory to write frames into.
     /// </summary>
     public string OutputDir { get; set; }
+
+    /// <summary>
+    /// The output pixel format (default `png` for frames).
+    /// </summary>
+    public string PixelFormat { get; set; }
 
     /// <summary>
     /// The start time in seconds.
@@ -654,6 +680,38 @@ public sealed class OptimizeOptions
     /// The `.osb` storyboard text.
     /// </summary>
     public string Text { get; set; }
+}
+
+/// <summary>
+/// An `.osz` export request.
+/// </summary>
+public sealed class OszExportOptions
+{
+    /// <summary>
+    /// The files to pack (they are stored under their base names).
+    /// </summary>
+    public List<string> Files { get; set; }
+
+    /// <summary>
+    /// The output `.osz` path.
+    /// </summary>
+    public string Output { get; set; }
+}
+
+/// <summary>
+/// An `.osz` import request.
+/// </summary>
+public sealed class OszImportOptions
+{
+    /// <summary>
+    /// The directory to extract into.
+    /// </summary>
+    public string OutputDir { get; set; }
+
+    /// <summary>
+    /// The `.osz` path.
+    /// </summary>
+    public string Path { get; set; }
 }
 
 /// <summary>
@@ -953,6 +1011,77 @@ public sealed class StartTriggerGroupOptions
     /// The trigger start time in milliseconds.
     /// </summary>
     public double StartTime { get; set; }
+}
+
+/// <summary>
+/// A storyboard-to-video export request.
+/// </summary>
+public sealed class StoryboardVideoOptions
+{
+    /// <summary>
+    /// An optional audio track to mux.
+    /// </summary>
+    public string AudioPath { get; set; }
+
+    /// <summary>
+    /// The constant-rate-factor quality (`0`-`51`; lower is better).
+    /// </summary>
+    public int? Crf { get; set; }
+
+    /// <summary>
+    /// The end time in seconds (defaults to the storyboard's duration).
+    /// </summary>
+    public double? End { get; set; }
+
+    /// <summary>
+    /// The frame rate (default `60`).
+    /// </summary>
+    public double? Fps { get; set; }
+
+    /// <summary>
+    /// The output height in pixels.
+    /// </summary>
+    public int Height { get; set; }
+
+    /// <summary>
+    /// The output video path.
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The output pixel format (default `yuv420p`).
+    /// </summary>
+    public string PixelFormat { get; set; }
+
+    /// <summary>
+    /// The storyboard playfield width (default `640`).
+    /// </summary>
+    public double? ResolutionX { get; set; }
+
+    /// <summary>
+    /// The storyboard playfield height (default `480`).
+    /// </summary>
+    public double? ResolutionY { get; set; }
+
+    /// <summary>
+    /// The directory textures are resolved against.
+    /// </summary>
+    public string ResourceDir { get; set; }
+
+    /// <summary>
+    /// The start time in seconds.
+    /// </summary>
+    public double? Start { get; set; }
+
+    /// <summary>
+    /// The `.osb` storyboard text.
+    /// </summary>
+    public string Text { get; set; }
+
+    /// <summary>
+    /// The output width in pixels.
+    /// </summary>
+    public int Width { get; set; }
 }
 
 /// <summary>
