@@ -1,8 +1,20 @@
 # Changelog
 
-## 0.4.0 (December 2026)
+## 0.5.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+- Lay out text planes against a glyph atlas ([#8baa142](https://github.com/tochiResources/osb-toolkit/commit/8baa142) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.4.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -18,9 +30,6 @@
 - Add cross-language easing and timeline golden vectors ([#42141d4](https://github.com/tochiResources/osb-toolkit/commit/42141d4) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.3.0 (December 2026)
 
