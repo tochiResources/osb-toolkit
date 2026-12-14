@@ -142,4 +142,115 @@ public sealed class Sprite
     /// <param name="options">A sprite handle pair plus a sample time.</param>
     /// <returns>The sampled sprite state</returns>
     public SpriteState StateAt(SpriteTimeOptions options) => api.StateAt(new SpriteTimeRequest(this.layer, this.sprite, options.Time));
+
+    public void MoveX(Easing easing, double startTime, double endTime, double start, double end) =>
+        Command("moveX", startTime, endTime, easing, start, end);
+
+    public void MoveX(double startTime, double endTime, double start, double end) =>
+        MoveX(Easing.None, startTime, endTime, start, end);
+
+    public void MoveX(double time, double value) =>
+        MoveX(Easing.None, time, time, value, value);
+
+    public void MoveY(Easing easing, double startTime, double endTime, double start, double end) =>
+        Command("moveY", startTime, endTime, easing, start, end);
+
+    public void MoveY(double startTime, double endTime, double start, double end) =>
+        MoveY(Easing.None, startTime, endTime, start, end);
+
+    public void MoveY(double time, double value) =>
+        MoveY(Easing.None, time, time, value, value);
+
+    public void Scale(Easing easing, double startTime, double endTime, double start, double end) =>
+        Command("scale", startTime, endTime, easing, start, end);
+
+    public void Scale(double startTime, double endTime, double start, double end) =>
+        Scale(Easing.None, startTime, endTime, start, end);
+
+    public void Scale(double time, double value) =>
+        Scale(Easing.None, time, time, value, value);
+
+    public void Rotate(Easing easing, double startTime, double endTime, double start, double end) =>
+        Command("rotate", startTime, endTime, easing, start, end);
+
+    public void Rotate(double startTime, double endTime, double start, double end) =>
+        Rotate(Easing.None, startTime, endTime, start, end);
+
+    public void Rotate(double time, double value) =>
+        Rotate(Easing.None, time, time, value, value);
+
+    public void Fade(Easing easing, double startTime, double endTime, double start, double end) =>
+        Command("fade", startTime, endTime, easing, start, end);
+
+    public void Fade(double startTime, double endTime, double start, double end) =>
+        Fade(Easing.None, startTime, endTime, start, end);
+
+    public void Fade(double time, double value) =>
+        Fade(Easing.None, time, time, value, value);
+
+    public void Move(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command("move", startTime, endTime, easing, start, end);
+
+    public void Move(double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Move(Easing.None, startTime, endTime, start, end);
+
+    public void Move(double time, Vector2 value) =>
+        Move(Easing.None, time, time, value, value);
+
+    public void ScaleVec(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command("scaleVec", startTime, endTime, easing, start, end);
+
+    public void ScaleVec(double startTime, double endTime, Vector2 start, Vector2 end) =>
+        ScaleVec(Easing.None, startTime, endTime, start, end);
+
+    public void ScaleVec(double time, Vector2 value) =>
+        ScaleVec(Easing.None, time, time, value, value);
+
+    public void Anchor(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command("anchor", startTime, endTime, easing, start, end);
+
+    public void Anchor(double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Anchor(Easing.None, startTime, endTime, start, end);
+
+    public void Anchor(double time, Vector2 value) =>
+        Anchor(Easing.None, time, time, value, value);
+
+    public void Color(Easing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        Command("color", startTime, endTime, easing, start, end);
+
+    public void Color(double startTime, double endTime, Color4 start, Color4 end) =>
+        Color(Easing.None, startTime, endTime, start, end);
+
+    public void Color(double time, Color4 value) =>
+        Color(Easing.None, time, time, value, value);
+
+    public void ColorHsb(Easing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        Command("colorHsb", startTime, endTime, easing, start, end);
+
+    public void ColorHsb(double startTime, double endTime, Color4 start, Color4 end) =>
+        ColorHsb(Easing.None, startTime, endTime, start, end);
+
+    public void ColorHsb(double time, Color4 value) =>
+        ColorHsb(Easing.None, time, time, value, value);
+
+    public void Additive(double startTime, double endTime) =>
+        Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.Additive);
+
+    public void Additive(double time) =>
+        Additive(time, time);
+
+    public void FlipH(double startTime, double endTime) =>
+        Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.FlipHorizontal);
+
+    public void FlipH(double time) =>
+        FlipH(time, time);
+
+    public void FlipV(double startTime, double endTime) =>
+        Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.FlipVertical);
+
+    public void FlipV(double time) =>
+        FlipV(time, time);
+
+    public void Parameter(Easing easing, double startTime, double endTime, ParameterType parameter) =>
+        Command("parameter", startTime, endTime, easing, 1, 1, parameter);
 }

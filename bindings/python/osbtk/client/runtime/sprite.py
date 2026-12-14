@@ -43,7 +43,7 @@ class Sprite:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Dict[str, Any]]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any]) -> None:
         """A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 
         Args:
@@ -59,7 +59,7 @@ class Sprite:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Dict[str, Any]], end: Optional[Dict[str, Any]]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any]) -> None:
         """A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 
         Args:
@@ -76,7 +76,7 @@ class Sprite:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Dict[str, Any]], end: Optional[Dict[str, Any]], parameter: Optional[ParameterType]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType]) -> None:
         """A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 
         Args:
@@ -232,3 +232,155 @@ class Sprite:
         """
         options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
         return self._api.state_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
+
+    def move_x(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="moveX", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def move_y(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="moveY", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def scale(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="scale", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def rotate(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="rotate", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def fade(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="fade", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def move(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="move", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def scale_vec(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="scaleVec", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def anchor(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="anchor", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def color(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="color", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def color_hsb(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="colorHsb", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def additive(self, start_time: float, end_time: Optional[float] = None) -> None:
+        self.command(
+            CommandOptions(
+                kind="parameter",
+                easing=Easing.NONE,
+                startTime=start_time,
+                endTime=start_time if end_time is None else end_time,
+                start=1,
+                end=1,
+                parameter=ParameterType.ADDITIVE,
+            )
+        )
+
+    def flip_h(self, start_time: float, end_time: Optional[float] = None) -> None:
+        self.command(
+            CommandOptions(
+                kind="parameter",
+                easing=Easing.NONE,
+                startTime=start_time,
+                endTime=start_time if end_time is None else end_time,
+                start=1,
+                end=1,
+                parameter=ParameterType.FLIPHORIZONTAL,
+            )
+        )
+
+    def flip_v(self, start_time: float, end_time: Optional[float] = None) -> None:
+        self.command(
+            CommandOptions(
+                kind="parameter",
+                easing=Easing.NONE,
+                startTime=start_time,
+                endTime=start_time if end_time is None else end_time,
+                start=1,
+                end=1,
+                parameter=ParameterType.FLIPVERTICAL,
+            )
+        )
+
+    def parameter(self, easing: Easing, start_time: float, end_time: float, parameter: ParameterType) -> None:
+        self.command(CommandOptions(kind="parameter", easing=easing, startTime=start_time, endTime=end_time, start=1, end=1, parameter=parameter))

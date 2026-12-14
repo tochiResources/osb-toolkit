@@ -83,6 +83,42 @@ describe('@tochii/osb-sdk-js', () => {
     }
   });
 
+  it('exposes the typed sprite command helpers', async () => {
+    const runtime = new Runtime();
+    try {
+      const layer = await runtime.layer('Foreground');
+      const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+
+      await sprite.move(Easing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 200, y: 0 });
+      await sprite.scale(Easing.None, 0, 1000, 1, 2);
+      await sprite.scaleVec(0, { x: 1, y: 1 });
+      await sprite.rotate(0, 0.5);
+      await sprite.fade(Easing.OutQuad, 0, 400, 0, 1);
+      await sprite.color(0, { r: 1, g: 0, b: 0, a: 1 });
+      await sprite.colorHsb(0, { r: 1, g: 0, b: 0, a: 1 });
+      await sprite.anchor(0, { x: 10, y: 10 });
+      await sprite.additive(0, 100);
+      await sprite.flipH(0);
+      await sprite.flipV(0);
+      await sprite.parameter(Easing.None, 0, 0, 'Additive');
+
+      const axis = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+      await axis.moveX(0, 50);
+      await axis.moveY(0, 240);
+
+      const state = await sprite.stateAt(0);
+      expect(state.anchor.x).toBeCloseTo(10, 4);
+      expect(state.color.r).toBeCloseTo(1, 4);
+      expect(state.additive).toBe(true);
+
+      const axisState = await axis.stateAt(0);
+      expect(axisState.position.x).toBeCloseTo(50, 4);
+      expect(axisState.position.y).toBeCloseTo(240, 4);
+    } finally {
+      runtime.free();
+    }
+  });
+
   it('accepts options objects for the handle-bound clean client', async () => {
     const runtime = new Runtime();
     try {

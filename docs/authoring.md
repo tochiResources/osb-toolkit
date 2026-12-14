@@ -23,7 +23,7 @@ import { Easing, OsbOrigin, Runtime } from '@tochii/osb-sdk-js';
 const runtime = new Runtime(640, 480);
 const layer = await runtime.layer('Foreground');
 const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, { x: 320, y: 240 });
-await sprite.command('move', 0, 1000, Easing.OutQuad, { x: 320, y: 240 }, { x: 320, y: 100 });
+await sprite.move(Easing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
 await sprite.endGroup();
 
 const { text } = await runtime.generator.exportOsb();

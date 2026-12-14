@@ -133,6 +133,68 @@ function csharpRequest(tag: string, source: string, contract: Contract): string 
   return `new ${source}(${properties.join(', ')})`;
 }
 
+/** The typed command helpers on the clean `Sprite` client (the three shapes). */
+function csharpSpriteExtras(): string {
+  const scalar = (
+    name: string,
+    kind: string
+  ) => `    public void ${name}(Easing easing, double startTime, double endTime, double start, double end) =>
+        Command("${kind}", startTime, endTime, easing, start, end);
+
+    public void ${name}(double startTime, double endTime, double start, double end) =>
+        ${name}(Easing.None, startTime, endTime, start, end);
+
+    public void ${name}(double time, double value) =>
+        ${name}(Easing.None, time, time, value, value);`;
+  const vector = (
+    name: string,
+    kind: string
+  ) => `    public void ${name}(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command("${kind}", startTime, endTime, easing, start, end);
+
+    public void ${name}(double startTime, double endTime, Vector2 start, Vector2 end) =>
+        ${name}(Easing.None, startTime, endTime, start, end);
+
+    public void ${name}(double time, Vector2 value) =>
+        ${name}(Easing.None, time, time, value, value);`;
+  const color = (
+    name: string,
+    kind: string
+  ) => `    public void ${name}(Easing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        Command("${kind}", startTime, endTime, easing, start, end);
+
+    public void ${name}(double startTime, double endTime, Color4 start, Color4 end) =>
+        ${name}(Easing.None, startTime, endTime, start, end);
+
+    public void ${name}(double time, Color4 value) =>
+        ${name}(Easing.None, time, time, value, value);`;
+  const parameter = (
+    name: string,
+    parameter: string
+  ) => `    public void ${name}(double startTime, double endTime) =>
+        Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.${parameter});
+
+    public void ${name}(double time) =>
+        ${name}(time, time);`;
+  return [
+    scalar('MoveX', 'moveX'),
+    scalar('MoveY', 'moveY'),
+    scalar('Scale', 'scale'),
+    scalar('Rotate', 'rotate'),
+    scalar('Fade', 'fade'),
+    vector('Move', 'move'),
+    vector('ScaleVec', 'scaleVec'),
+    vector('Anchor', 'anchor'),
+    color('Color', 'color'),
+    color('ColorHsb', 'colorHsb'),
+    parameter('Additive', 'Additive'),
+    parameter('FlipH', 'FlipHorizontal'),
+    parameter('FlipV', 'FlipVertical'),
+    `    public void Parameter(Easing easing, double startTime, double endTime, ParameterType parameter) =>
+        Command("parameter", startTime, endTime, easing, 1, 1, parameter);`,
+  ].join('\n\n');
+}
+
 function emitCSharp(contract: Contract): void {
   const dir = join(targets.csharp, '..', 'Client');
   clear(dir);
@@ -228,7 +290,7 @@ function emitCSharp(contract: Contract): void {
       : bound
         ? `    private readonly ${tag}API api;\n    private readonly int layer;\n    private readonly int sprite;\n\n    public Sprite(SpriteAPI api, int layer, int sprite)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
         : `    private readonly ${tag}API api;\n\n    public ${tag}(${tag}API api)\n    {\n        this.api = api;\n    }`;
-    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The clean \`${tag}\` client.`, '')}public sealed class ${tag}\n{\n${member}\n\n    public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}\n}\n`;
+    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The clean \`${tag}\` client.`, '')}public sealed class ${tag}\n{\n${member}\n\n    public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.cs`), text, 'utf8');
   }
 }

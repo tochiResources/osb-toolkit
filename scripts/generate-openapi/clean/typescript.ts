@@ -199,6 +199,112 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   return `${signatures.join('\n')}\n    async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
 }
 
+/** The typed command helpers on the clean `Sprite` client (the three shapes). */
+function tsSpriteExtras(): string {
+  const point = '{ x: number; y: number }';
+  const color = '{ r: number; g: number; b: number; a: number }';
+  const scalar = (
+    name: string,
+    kind: string
+  ): string => `    async ${name}(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async ${name}(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async ${name}(time: number, value: number): Promise<void>;
+    async ${name}(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: '${kind}', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
+        } else {
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: b, end: b });
+        }
+    }`;
+  const vector = (
+    name: string,
+    kind: string
+  ): string => `    async ${name}(easing: Easing, startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
+    async ${name}(startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
+    async ${name}(time: number, value: ${point}): Promise<void>;
+    async ${name}(a: Easing | number, b: number | ${point}, c?: number | ${point}, d?: ${point}, e?: ${point}): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as ${point}, end: d });
+        } else {
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: b as ${point}, end: b as ${point} });
+        }
+    }`;
+  const rgba = (
+    name: string,
+    kind: string
+  ): string => `    async ${name}(easing: Easing, startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
+    async ${name}(startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
+    async ${name}(time: number, value: ${color}): Promise<void>;
+    async ${name}(a: Easing | number, b: number | ${color}, c?: number | ${color}, d?: ${color}, e?: ${color}): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as ${color}, end: d });
+        } else {
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: b as ${color}, end: b as ${color} });
+        }
+    }`;
+  const parameter = (
+    name: string,
+    parameter: string
+  ): string => `    async ${name}(startTime: number, endTime: number): Promise<void>;
+    async ${name}(time: number): Promise<void>;
+    async ${name}(a: number, b?: number): Promise<void> {
+        await this.command({
+            kind: 'parameter',
+            parameter: '${parameter}' as ParameterType,
+            easing: 'None' as Easing,
+            startTime: a,
+            endTime: b ?? a,
+            start: 1,
+            end: 1,
+        });
+    }`;
+  return [
+    scalar('moveX', 'moveX'),
+    scalar('moveY', 'moveY'),
+    scalar('scale', 'scale'),
+    scalar('rotate', 'rotate'),
+    scalar('fade', 'fade'),
+    vector('move', 'move'),
+    vector('scaleVec', 'scaleVec'),
+    vector('anchor', 'anchor'),
+    rgba('color', 'color'),
+    rgba('colorHsb', 'colorHsb'),
+    parameter('additive', 'Additive'),
+    parameter('flipH', 'FlipHorizontal'),
+    parameter('flipV', 'FlipVertical'),
+    `    async parameter(easing: Easing, startTime: number, endTime: number, parameter: ParameterType): Promise<void> {
+        await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: 1, end: 1 });
+    }`,
+    `    async positionAt(time: number): Promise<${point}> {
+        return (await this.stateAt(time)).position;
+    }`,
+    `    async scaleAt(time: number): Promise<${point}> {
+        return (await this.stateAt(time)).scale;
+    }`,
+    `    async rotationAt(time: number): Promise<number> {
+        return (await this.stateAt(time)).rotation;
+    }`,
+    `    async opacityAt(time: number): Promise<number> {
+        return (await this.stateAt(time)).opacity;
+    }`,
+    `    async colorAt(time: number): Promise<${color}> {
+        return (await this.stateAt(time)).color;
+    }`,
+    `    async additiveAt(time: number): Promise<boolean> {
+        return (await this.stateAt(time)).additive;
+    }`,
+    `    async setAnchor(anchor: ${point}): Promise<void> {
+        await this.anchor(0, anchor);
+    }`,
+  ].join('\n\n');
+}
+
 function emitTypeScript(contract: Contract): void {
   const dir = join(targets.typescript, 'client');
   clear(dir);
@@ -248,12 +354,13 @@ function emitTypeScript(contract: Contract): void {
       imports.push(`import { ${[...guards].sort().join(', ')} } from '../options';`);
     }
     const methods = operations.map(op => tsMethod(tag, op, optionFor(contract, op))).join('\n\n');
+    const extras = tag === 'Sprite' ? `\n\n${tsSpriteExtras()}` : '';
     const constructor = isLayer
       ? `    constructor(\n        private readonly api: LayerAPI,\n        private readonly sprites: SpriteAPI,\n        private readonly handle: number\n    ) {}`
       : bound
         ? `    constructor(\n        private readonly api: ${tag}API,\n        private readonly layer: number,\n        private readonly sprite: number\n    ) {}`
         : `    constructor(private readonly api: ${tag}API) {}`;
-    const text = `${imports.join('\n')}\n\n${jsdoc(`The clean \`${tag}\` client.`)}export class ${tag} {\n${constructor}\n\n    static instanceOf(value: unknown): value is ${tag} {\n        return value instanceof ${tag};\n    }\n\n${methods}\n}\n`;
+    const text = `${imports.join('\n')}\n\n${jsdoc(`The clean \`${tag}\` client.`)}export class ${tag} {\n${constructor}\n\n    static instanceOf(value: unknown): value is ${tag} {\n        return value instanceof ${tag};\n    }\n\n${methods}${extras}\n}\n`;
     writeFileSync(join(outDir, `${tag}.ts`), text, 'utf8');
     sections[section].push(tag);
   }

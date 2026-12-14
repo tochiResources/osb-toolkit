@@ -31,13 +31,13 @@ class CommandRequest(BaseModel):
     A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
     """ # noqa: E501
     easing: Easing = Field(description="The easing function.")
-    end: Optional[Dict[str, Any]] = Field(default=None, description="The end value (scalar, point or color).")
+    end: Optional[Any] = Field(default=None, description="The end value (scalar, point or color).")
     end_time: Union[StrictFloat, StrictInt] = Field(description="The command end time in milliseconds.", alias="endTime")
     kind: StrictStr = Field(description="The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer handle.")
     parameter: Optional[ParameterType] = Field(default=None, description="The parameter kind for a `parameter` command.")
     sprite: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sprite handle.")
-    start: Optional[Dict[str, Any]] = Field(default=None, description="The start value (scalar, point or color).")
+    start: Optional[Any] = Field(default=None, description="The start value (scalar, point or color).")
     start_time: Union[StrictFloat, StrictInt] = Field(description="The command start time in milliseconds.", alias="startTime")
     __properties: ClassVar[List[str]] = ["easing", "end", "endTime", "kind", "layer", "parameter", "sprite", "start", "startTime"]
 

@@ -56,9 +56,9 @@ depending on `kind`."""
     # The easing function.
     easing: Easing
     # The start value (scalar, point or color).
-    start: Optional[Dict[str, Any]] = None
+    start: Optional[Any] = None
     # The end value (scalar, point or color).
-    end: Optional[Dict[str, Any]] = None
+    end: Optional[Any] = None
     # The parameter kind for a `parameter` command.
     parameter: Optional[ParameterType] = None
 

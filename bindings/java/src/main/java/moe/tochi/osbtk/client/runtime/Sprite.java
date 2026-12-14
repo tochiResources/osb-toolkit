@@ -15,6 +15,8 @@ import moe.tochi.osbtk.client.CommandOptions;
 import moe.tochi.osbtk.client.SpriteTimeOptions;
 import moe.tochi.osbtk.client.StartLoopGroupOptions;
 import moe.tochi.osbtk.client.StartTriggerGroupOptions;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
 
 /**
@@ -200,5 +202,153 @@ public final class Sprite {
             .layer(this.layer)
             .sprite(this.sprite)
             .time(options.time));
+    }
+
+    public void moveX(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("moveX", startTime, endTime, easing, start, end);
+    }
+
+    public void moveX(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveX(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void moveX(Double time, Double value) throws ApiException {
+        moveX(Easing.NONE, time, time, value, value);
+    }
+
+    public void moveY(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("moveY", startTime, endTime, easing, start, end);
+    }
+
+    public void moveY(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveY(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void moveY(Double time, Double value) throws ApiException {
+        moveY(Easing.NONE, time, time, value, value);
+    }
+
+    public void scale(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("scale", startTime, endTime, easing, start, end);
+    }
+
+    public void scale(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scale(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void scale(Double time, Double value) throws ApiException {
+        scale(Easing.NONE, time, time, value, value);
+    }
+
+    public void rotate(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("rotate", startTime, endTime, easing, start, end);
+    }
+
+    public void rotate(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotate(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void rotate(Double time, Double value) throws ApiException {
+        rotate(Easing.NONE, time, time, value, value);
+    }
+
+    public void fade(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("fade", startTime, endTime, easing, start, end);
+    }
+
+    public void fade(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        fade(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void fade(Double time, Double value) throws ApiException {
+        fade(Easing.NONE, time, time, value, value);
+    }
+
+    public void move(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("move", startTime, endTime, easing, start, end);
+    }
+
+    public void move(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        move(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void move(Double time, Vector2 value) throws ApiException {
+        move(Easing.NONE, time, time, value, value);
+    }
+
+    public void scaleVec(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("scaleVec", startTime, endTime, easing, start, end);
+    }
+
+    public void scaleVec(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        scaleVec(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void scaleVec(Double time, Vector2 value) throws ApiException {
+        scaleVec(Easing.NONE, time, time, value, value);
+    }
+
+    public void anchor(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("anchor", startTime, endTime, easing, start, end);
+    }
+
+    public void anchor(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        anchor(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void anchor(Double time, Vector2 value) throws ApiException {
+        anchor(Easing.NONE, time, time, value, value);
+    }
+
+    public void color(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("color", startTime, endTime, easing, start, end);
+    }
+
+    public void color(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        color(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void color(Double time, Color4 value) throws ApiException {
+        color(Easing.NONE, time, time, value, value);
+    }
+
+    public void colorHsb(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("colorHsb", startTime, endTime, easing, start, end);
+    }
+
+    public void colorHsb(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        colorHsb(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void colorHsb(Double time, Color4 value) throws ApiException {
+        colorHsb(Easing.NONE, time, time, value, value);
+    }
+
+    public void additive(Double startTime, Double endTime) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.ADDITIVE);
+    }
+
+    public void additive(Double time) throws ApiException {
+        additive(time, time);
+    }
+
+    public void flipH(Double startTime, Double endTime) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.FLIP_HORIZONTAL);
+    }
+
+    public void flipH(Double time) throws ApiException {
+        flipH(time, time);
+    }
+
+    public void flipV(Double startTime, Double endTime) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.FLIP_VERTICAL);
+    }
+
+    public void flipV(Double time) throws ApiException {
+        flipV(time, time);
+    }
+
+    public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        command("parameter", startTime, endTime, easing, 1, 1, parameter);
     }
 }

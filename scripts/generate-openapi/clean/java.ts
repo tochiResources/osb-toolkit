@@ -175,6 +175,80 @@ function javaRequest(tag: string, source: string, contract: Contract): string {
   return `new ${source}()\n${properties}`;
 }
 
+/** The typed command helpers on the clean `Sprite` client (the three shapes). */
+function javaSpriteExtras(): string {
+  const scalar = (
+    name: string,
+    kind: string
+  ) => `    public void ${name}(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("${kind}", startTime, endTime, easing, start, end);
+    }
+
+    public void ${name}(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        ${name}(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void ${name}(Double time, Double value) throws ApiException {
+        ${name}(Easing.NONE, time, time, value, value);
+    }`;
+  const vector = (
+    name: string,
+    kind: string
+  ) => `    public void ${name}(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("${kind}", startTime, endTime, easing, start, end);
+    }
+
+    public void ${name}(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        ${name}(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void ${name}(Double time, Vector2 value) throws ApiException {
+        ${name}(Easing.NONE, time, time, value, value);
+    }`;
+  const color = (
+    name: string,
+    kind: string
+  ) => `    public void ${name}(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("${kind}", startTime, endTime, easing, start, end);
+    }
+
+    public void ${name}(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        ${name}(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    public void ${name}(Double time, Color4 value) throws ApiException {
+        ${name}(Easing.NONE, time, time, value, value);
+    }`;
+  const parameter = (
+    name: string,
+    parameter: string
+  ) => `    public void ${name}(Double startTime, Double endTime) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.${parameter});
+    }
+
+    public void ${name}(Double time) throws ApiException {
+        ${name}(time, time);
+    }`;
+  return [
+    scalar('moveX', 'moveX'),
+    scalar('moveY', 'moveY'),
+    scalar('scale', 'scale'),
+    scalar('rotate', 'rotate'),
+    scalar('fade', 'fade'),
+    vector('move', 'move'),
+    vector('scaleVec', 'scaleVec'),
+    vector('anchor', 'anchor'),
+    color('color', 'color'),
+    color('colorHsb', 'colorHsb'),
+    parameter('additive', 'ADDITIVE'),
+    parameter('flipH', 'FLIP_HORIZONTAL'),
+    parameter('flipV', 'FLIP_VERTICAL'),
+    `    public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        command("parameter", startTime, endTime, easing, 1, 1, parameter);
+    }`,
+  ].join('\n\n');
+}
+
 function emitJava(contract: Contract): void {
   const dir = join(targets.java, 'moe', 'tochi', 'osbtk', 'client');
   clear(dir);
@@ -211,6 +285,9 @@ function emitJava(contract: Contract): void {
       ...[...models].sort().map(type => `import moe.tochi.osbtk.model.${type};`),
       ...[...optionNames].sort().map(type => `import moe.tochi.osbtk.client.${type};`),
       ...(isLayer ? ['import moe.tochi.osbtk.api.SpriteAPI;'] : []),
+      ...(tag === 'Sprite'
+        ? ['import moe.tochi.osbtk.model.Color4;', 'import moe.tochi.osbtk.model.Vector2;']
+        : []),
     ];
     const methods = operations
       .map(op => {
@@ -291,7 +368,7 @@ function emitJava(contract: Contract): void {
       : bound
         ? `    private final SpriteAPI api;\n    private final int layer;\n    private final int sprite;\n\n    public Sprite(SpriteAPI api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
         : `    private final ${tag}API api;\n\n    public ${tag}(${tag}API api) {\n        this.api = api;\n    }`;
-    const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The clean \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}\n}\n`;
+    const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The clean \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.java`), text, 'utf8');
   }
 }

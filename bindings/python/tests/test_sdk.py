@@ -113,8 +113,20 @@ class SdkTests(unittest.TestCase):
                     end={"x": 100, "y": 0},
                 )
             )
+            sprite.move_x(0, 50)
+            sprite.fade(0, 100, 0, 1)
+            sprite.anchor(0, {"x": 10, "y": 10})
+            axis = layer.create_sprite(
+                CreateSpriteOptions(path="sb/dot.png", origin="Centre")
+            )
+            axis.move_x(0, 50)
+            axis.move_y(0, 240)
             state = sprite.state_at(SpriteTimeOptions(time=500))
             self.assertAlmostEqual(state.position.x, 50.0, places=4)
+            self.assertAlmostEqual(state.anchor.x, 10.0, places=4)
+            zero = axis.state_at(SpriteTimeOptions(time=0))
+            self.assertAlmostEqual(zero.position.x, 50.0, places=4)
+            self.assertAlmostEqual(zero.position.y, 240.0, places=4)
         finally:
             runtime.close()
 

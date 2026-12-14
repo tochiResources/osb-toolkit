@@ -47,7 +47,7 @@ function pythonType(property: { name: string; property: any; required: boolean }
         base = 'str';
         break;
       case 'object':
-        base = 'Dict[str, Any]';
+        base = 'Any';
         break;
       default:
         base = 'Any';
@@ -163,6 +163,62 @@ function pythonRequest(tag: string, source: string, options: boolean): string {
     return `${source}(layer=self._layer, sprite=self._sprite${options ? ', **to_kwargs(options)' : ''})`;
   }
   return options ? `${source}(**to_kwargs(options))` : `${source}()`;
+}
+
+/** The typed command helpers on the clean `Sprite` client (the three shapes). */
+function pythonSpriteExtras(): string {
+  const scalar = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="${kind}", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))`;
+  const vector = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
+        if isinstance(args[0], Easing):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = Easing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(CommandOptions(kind="${kind}", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))`;
+  const parameter = (
+    name: string,
+    parameter: string
+  ) => `    def ${name}(self, start_time: float, end_time: Optional[float] = None) -> None:
+        self.command(
+            CommandOptions(
+                kind="parameter",
+                easing=Easing.NONE,
+                startTime=start_time,
+                endTime=start_time if end_time is None else end_time,
+                start=1,
+                end=1,
+                parameter=ParameterType.${parameter},
+            )
+        )`;
+  return [
+    scalar('move_x', 'moveX'),
+    scalar('move_y', 'moveY'),
+    scalar('scale', 'scale'),
+    scalar('rotate', 'rotate'),
+    scalar('fade', 'fade'),
+    vector('move', 'move'),
+    vector('scale_vec', 'scaleVec'),
+    vector('anchor', 'anchor'),
+    vector('color', 'color'),
+    vector('color_hsb', 'colorHsb'),
+    parameter('additive', 'ADDITIVE'),
+    parameter('flip_h', 'FLIPHORIZONTAL'),
+    parameter('flip_v', 'FLIPVERTICAL'),
+    `    def parameter(self, easing: Easing, start_time: float, end_time: float, parameter: ParameterType) -> None:
+        self.command(CommandOptions(kind="parameter", easing=easing, startTime=start_time, endTime=end_time, start=1, end=1, parameter=parameter))`,
+  ].join('\n\n');
 }
 
 function emitPython(contract: Contract): void {
@@ -289,7 +345,7 @@ function emitPython(contract: Contract): void {
       : bound
         ? `    def __init__(self, api: ${tag}API, layer: int, sprite: int) -> None:\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite`
         : `    def __init__(self, api: ${tag}API) -> None:\n        self._api = api`;
-    const text = `${imports.join('\n')}\n\n\nclass ${tag}:\n    """The clean \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        return isinstance(value, ${tag})\n\n${methods}\n`;
+    const text = `${imports.join('\n')}\n\n\nclass ${tag}:\n    """The clean \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        return isinstance(value, ${tag})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : ''}\n`;
     writeFileSync(join(outDir, `${snake(tag)}.py`), text, 'utf8');
     sections[section].push(tag);
   }
