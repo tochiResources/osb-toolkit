@@ -7,12 +7,12 @@ import {
   DiagnosticsAPI,
   HelpersAPI,
   ImageAPI,
-  ImagegenAPI,
+  ImageGenAPI,
   MediaAPI,
   OptimizeAPI,
   Scene3dAPI,
 } from '../lib';
-import { Audio, Diagnostics, Image, Imagegen, Media, Optimize, Scene3d } from '../lib/client';
+import { Audio, Diagnostics, Image, ImageGen, Media, Optimize, Scene3d } from '../lib/client';
 import { createHelpers, type Helpers } from './helpers';
 import { createIO, type IO } from './io';
 
@@ -24,7 +24,7 @@ export {
   Audio,
   Diagnostics,
   Image,
-  Imagegen,
+  ImageGen,
   Media,
   Optimize,
   Scene3d,
@@ -58,7 +58,7 @@ export interface Client {
   /** The image library: decode/encode and processing. */
   image: Image;
   /** The image-generation library: draw primitive shapes. */
-  imageGen: Imagegen;
+  imageGen: ImageGen;
   /** The media library: probing, frame extraction/encoding and audio. */
   media: Media;
   /** The 3D scene library: generate 2D command spans from a `Scene3d`. */
@@ -80,7 +80,7 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     diagnostics: new Diagnostics(new DiagnosticsAPI(configuration)),
     optimize: new Optimize(new OptimizeAPI(configuration)),
     image: new Image(new ImageAPI(configuration)),
-    imageGen: new Imagegen(new ImagegenAPI(configuration)),
+    imageGen: new ImageGen(new ImageGenAPI(configuration)),
     media: new Media(new MediaAPI(configuration)),
     scene3d: new Scene3d(new Scene3dAPI(configuration)),
     io: createIO(),

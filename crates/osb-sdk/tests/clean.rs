@@ -25,7 +25,7 @@ fn drives_the_clean_core_and_library_clients() {
     };
     assert_eq!(
         client
-            .core
+            .curve
             .length(CurveOptions {
                 curve: curve.clone()
             })
@@ -34,7 +34,7 @@ fn drives_the_clean_core_and_library_clients() {
     );
     assert_eq!(
         client
-            .core
+            .curve
             .point(CurvePointOptions {
                 curve: curve.clone(),
                 t: 0.5,
@@ -46,7 +46,7 @@ fn drives_the_clean_core_and_library_clients() {
     );
     assert_eq!(
         client
-            .core
+            .curve
             .sample(CurveSampleOptions {
                 count: 3,
                 curve,

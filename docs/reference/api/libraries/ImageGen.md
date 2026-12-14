@@ -1,6 +1,6 @@
-# Imagegen
+# ImageGen
 
-The clean `Imagegen` client. Its overloads take positional values from the
+The clean `ImageGen` client. Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 

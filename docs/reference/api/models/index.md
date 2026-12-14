@@ -138,18 +138,18 @@ directly (shown as `—`).
 | Request model | Clean type | Client |
 | --- | --- | --- |
 | [`ApplyEasingRequest`](./ApplyEasingRequest.md) | `ApplyEasingOptions` | [`Core`](../core/Core.md) |
-| [`ArcRequest`](./ArcRequest.md) | `ArcOptions` | [`Core`](../core/Core.md) |
+| [`ArcRequest`](./ArcRequest.md) | `ArcOptions` | [`Curve`](../core/Curve.md) |
 | [`CommandRequest`](./CommandRequest.md) | `CommandOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`CreateAnimationRequest`](./CreateAnimationRequest.md) | `CreateAnimationOptions` | [`Layer`](../runtime/Layer.md) |
 | [`CreateSampleRequest`](./CreateSampleRequest.md) | `CreateSampleOptions` | [`Layer`](../runtime/Layer.md) |
 | [`CreateSpriteRequest`](./CreateSpriteRequest.md) | `CreateSpriteOptions` | [`Layer`](../runtime/Layer.md) |
-| [`CurveDistanceRequest`](./CurveDistanceRequest.md) | `CurveDistanceOptions` | [`Core`](../core/Core.md) |
-| [`CurveOffsetRequest`](./CurveOffsetRequest.md) | `CurveOffsetOptions` | [`Core`](../core/Core.md) |
-| [`CurvePointRequest`](./CurvePointRequest.md) | `CurvePointOptions` | [`Core`](../core/Core.md) |
-| [`CurveRequest`](./CurveRequest.md) | `CurveOptions` | [`Core`](../core/Core.md) |
-| [`CurveSampleRequest`](./CurveSampleRequest.md) | `CurveSampleOptions` | [`Core`](../core/Core.md) |
+| [`CurveDistanceRequest`](./CurveDistanceRequest.md) | `CurveDistanceOptions` | [`Curve`](../core/Curve.md) |
+| [`CurveOffsetRequest`](./CurveOffsetRequest.md) | `CurveOffsetOptions` | [`Curve`](../core/Curve.md) |
+| [`CurvePointRequest`](./CurvePointRequest.md) | `CurvePointOptions` | [`Curve`](../core/Curve.md) |
+| [`CurveRequest`](./CurveRequest.md) | `CurveOptions` | [`Curve`](../core/Curve.md) |
+| [`CurveSampleRequest`](./CurveSampleRequest.md) | `CurveSampleOptions` | [`Curve`](../core/Curve.md) |
 | [`EasingValueRequest`](./EasingValueRequest.md) | `EasingValueOptions` | [`Core`](../core/Core.md) |
-| [`EllipseRequest`](./EllipseRequest.md) | `EllipseOptions` | [`Core`](../core/Core.md) |
+| [`EllipseRequest`](./EllipseRequest.md) | `EllipseOptions` | [`Curve`](../core/Curve.md) |
 | [`EncodeVideoRequest`](./EncodeVideoRequest.md) | `EncodeVideoOptions` | [`Media`](../libraries/Media.md) |
 | [`ExtractAudioRequest`](./ExtractAudioRequest.md) | `ExtractAudioOptions` | [`Media`](../libraries/Media.md) |
 | [`ExtractFramesRequest`](./ExtractFramesRequest.md) | `ExtractFramesOptions` | [`Media`](../libraries/Media.md) |
@@ -161,21 +161,21 @@ directly (shown as `—`).
 | [`ImageProcessRequest`](./ImageProcessRequest.md) | `ImageProcessOptions` | [`Image`](../libraries/Image.md) |
 | [`InScreenBoundsRequest`](./InScreenBoundsRequest.md) | `InScreenBoundsOptions` | [`Core`](../core/Core.md) |
 | [`LayerHandleRequest`](./LayerHandleRequest.md) | `LayerHandleOptions` | [`Generator`](../runtime/Generator.md) |
-| [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Core`](../core/Core.md) |
+| [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Curve`](../core/Curve.md) |
 | [`OptimizeRequest`](./OptimizeRequest.md) | `OptimizeOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
-| [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`Imagegen`](../libraries/Imagegen.md) |
+| [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
 | [`Scene3dGenerateRequest`](./Scene3dGenerateRequest.md) | `Scene3dGenerateOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`SegmentAddIndexRequest`](./SegmentAddIndexRequest.md) | `SegmentAddIndexOptions` | [`Layer`](../runtime/Layer.md) |
 | [`SegmentChangePositionRequest`](./SegmentChangePositionRequest.md) | `SegmentChangePositionOptions` | [`Layer`](../runtime/Layer.md) |
 | [`SegmentRequest`](./SegmentRequest.md) | — | [`Layer`](../runtime/Layer.md) |
 | [`SegmentReverseDepthRequest`](./SegmentReverseDepthRequest.md) | `SegmentReverseDepthOptions` | [`Layer`](../runtime/Layer.md) |
-| [`SimplifyRequest`](./SimplifyRequest.md) | `SimplifyOptions` | [`Core`](../core/Core.md) |
+| [`SimplifyRequest`](./SimplifyRequest.md) | `SimplifyOptions` | [`Parsing`](../core/Parsing.md) |
 | [`SpriteTimeRequest`](./SpriteTimeRequest.md) | `SpriteTimeOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`StartLoopGroupRequest`](./StartLoopGroupRequest.md) | `StartLoopGroupOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`StartTriggerGroupRequest`](./StartTriggerGroupRequest.md) | `StartTriggerGroupOptions` | [`Sprite`](../runtime/Sprite.md) |
-| [`TextRequest`](./TextRequest.md) | `TextOptions` | [`Core`](../core/Core.md), [`Diagnostics`](../libraries/Diagnostics.md), [`Generator`](../runtime/Generator.md) |
+| [`TextRequest`](./TextRequest.md) | `TextOptions` | [`Diagnostics`](../libraries/Diagnostics.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
 | [`TimeRequest`](./TimeRequest.md) | `TimeOptions` | [`Generator`](../runtime/Generator.md) |
 
 ## Unwrapped results

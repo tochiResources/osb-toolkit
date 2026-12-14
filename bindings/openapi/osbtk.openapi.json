@@ -123,126 +123,6 @@
         }
       }
     },
-    "/bridge/Core.arc": {
-      "post": {
-        "tags": [
-          "Core"
-        ],
-        "operationId": "Core.arc",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ArcRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Points along a circular arc",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PointListResult"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bridge/Core.boundingBox": {
-      "post": {
-        "tags": [
-          "Core"
-        ],
-        "operationId": "Core.boundingBox",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CurveRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The curve's axis-aligned bounding box",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Box2"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bridge/Core.curvature": {
-      "post": {
-        "tags": [
-          "Core"
-        ],
-        "operationId": "Core.curvature",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CurvePointRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The curvature at `t`",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ScalarResult"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bridge/Core.distanceTo": {
-      "post": {
-        "tags": [
-          "Core"
-        ],
-        "operationId": "Core.distanceTo",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CurveDistanceRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The distance from a point to the curve",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ScalarResult"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/bridge/Core.easingValue": {
       "post": {
         "tags": [
@@ -266,36 +146,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EasingResult"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bridge/Core.ellipse": {
-      "post": {
-        "tags": [
-          "Core"
-        ],
-        "operationId": "Core.ellipse",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EllipseRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Points around an ellipse",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PointListResult"
                 }
               }
             }
@@ -363,12 +213,182 @@
         }
       }
     },
-    "/bridge/Core.length": {
+    "/bridge/Core.version": {
       "post": {
         "tags": [
           "Core"
         ],
-        "operationId": "Core.length",
+        "operationId": "Core.version",
+        "responses": {
+          "200": {
+            "description": "The runtime version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Curve.arc": {
+      "post": {
+        "tags": [
+          "Curve"
+        ],
+        "operationId": "Curve.arc",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArcRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Points along a circular arc",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointListResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Curve.boundingBox": {
+      "post": {
+        "tags": [
+          "Curve"
+        ],
+        "operationId": "Curve.boundingBox",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The curve's axis-aligned bounding box",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Box2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Curve.curvature": {
+      "post": {
+        "tags": [
+          "Curve"
+        ],
+        "operationId": "Curve.curvature",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurvePointRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The curvature at `t`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Curve.distanceTo": {
+      "post": {
+        "tags": [
+          "Curve"
+        ],
+        "operationId": "Curve.distanceTo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurveDistanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The distance from a point to the curve",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Curve.ellipse": {
+      "post": {
+        "tags": [
+          "Curve"
+        ],
+        "operationId": "Curve.ellipse",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EllipseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Points around an ellipse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointListResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Curve.length": {
+      "post": {
+        "tags": [
+          "Curve"
+        ],
+        "operationId": "Curve.length",
         "requestBody": {
           "content": {
             "application/json": {
@@ -393,12 +413,12 @@
         }
       }
     },
-    "/bridge/Core.lineIntersect": {
+    "/bridge/Curve.lineIntersect": {
       "post": {
         "tags": [
-          "Core"
+          "Curve"
         ],
-        "operationId": "Core.lineIntersect",
+        "operationId": "Curve.lineIntersect",
         "requestBody": {
           "content": {
             "application/json": {
@@ -423,12 +443,12 @@
         }
       }
     },
-    "/bridge/Core.normal": {
+    "/bridge/Curve.normal": {
       "post": {
         "tags": [
-          "Core"
+          "Curve"
         ],
-        "operationId": "Core.normal",
+        "operationId": "Curve.normal",
         "requestBody": {
           "content": {
             "application/json": {
@@ -453,12 +473,12 @@
         }
       }
     },
-    "/bridge/Core.offset": {
+    "/bridge/Curve.offset": {
       "post": {
         "tags": [
-          "Core"
+          "Curve"
         ],
-        "operationId": "Core.offset",
+        "operationId": "Curve.offset",
         "requestBody": {
           "content": {
             "application/json": {
@@ -483,72 +503,12 @@
         }
       }
     },
-    "/bridge/Core.parseOsb": {
+    "/bridge/Curve.point": {
       "post": {
         "tags": [
-          "Core"
+          "Curve"
         ],
-        "operationId": "Core.parseOsb",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TextRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The storyboard summary",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ParseOsbResult"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bridge/Core.parseOsu": {
-      "post": {
-        "tags": [
-          "Core"
-        ],
-        "operationId": "Core.parseOsu",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TextRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The parsed beatmap",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Beatmap"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bridge/Core.point": {
-      "post": {
-        "tags": [
-          "Core"
-        ],
-        "operationId": "Core.point",
+        "operationId": "Curve.point",
         "requestBody": {
           "content": {
             "application/json": {
@@ -573,12 +533,12 @@
         }
       }
     },
-    "/bridge/Core.sample": {
+    "/bridge/Curve.sample": {
       "post": {
         "tags": [
-          "Core"
+          "Curve"
         ],
-        "operationId": "Core.sample",
+        "operationId": "Curve.sample",
         "requestBody": {
           "content": {
             "application/json": {
@@ -603,42 +563,12 @@
         }
       }
     },
-    "/bridge/Core.simplify": {
+    "/bridge/Curve.tangent": {
       "post": {
         "tags": [
-          "Core"
+          "Curve"
         ],
-        "operationId": "Core.simplify",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SimplifyRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The simplified polyline",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PointListResult"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bridge/Core.tangent": {
-      "post": {
-        "tags": [
-          "Core"
-        ],
-        "operationId": "Core.tangent",
+        "operationId": "Curve.tangent",
         "requestBody": {
           "content": {
             "application/json": {
@@ -656,26 +586,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Vector2"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bridge/Core.version": {
-      "post": {
-        "tags": [
-          "Core"
-        ],
-        "operationId": "Core.version",
-        "responses": {
-          "200": {
-            "description": "The runtime version",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VersionResult"
                 }
               }
             }
@@ -893,12 +803,12 @@
         }
       }
     },
-    "/bridge/Imagegen.renderShapes": {
+    "/bridge/ImageGen.renderShapes": {
       "post": {
         "tags": [
-          "Imagegen"
+          "ImageGen"
         ],
-        "operationId": "Imagegen.renderShapes",
+        "operationId": "ImageGen.renderShapes",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1066,6 +976,96 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OptimizeResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Parsing.parseOsb": {
+      "post": {
+        "tags": [
+          "Parsing"
+        ],
+        "operationId": "Parsing.parseOsb",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The storyboard summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParseOsbResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Parsing.parseOsu": {
+      "post": {
+        "tags": [
+          "Parsing"
+        ],
+        "operationId": "Parsing.parseOsu",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The parsed beatmap",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Beatmap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Parsing.simplify": {
+      "post": {
+        "tags": [
+          "Parsing"
+        ],
+        "operationId": "Parsing.simplify",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimplifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The simplified polyline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointListResult"
                 }
               }
             }

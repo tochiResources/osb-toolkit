@@ -16,10 +16,12 @@ import type { Operation, OptionModel, OptionProperty } from './shared';
 const rustCleanTags = [
   'Audio',
   'Core',
+  'Curve',
+  'Parsing',
   'Diagnostics',
   'Helpers',
   'Image',
-  'Imagegen',
+  'ImageGen',
   'Media',
   'Optimize',
   'Scene3d',
@@ -99,39 +101,39 @@ function rustBody(tag: string, op: Operation): string {
   switch (key) {
     case 'Core.version':
       return 'crate::Client::version()';
-    case 'Core.length':
+    case 'Curve.length':
       return 'crate::Client::curve_length(options.curve)';
-    case 'Core.boundingBox':
+    case 'Curve.boundingBox':
       return 'crate::Client::curve_bounding_box(options.curve)';
-    case 'Core.point':
+    case 'Curve.point':
       return 'crate::Client::curve_point(\n            options.curve,\n            options.t,\n            options.by_arc_length.unwrap_or(false),\n        )';
-    case 'Core.tangent':
+    case 'Curve.tangent':
       return 'crate::Client::curve_tangent(options.curve, options.t)';
-    case 'Core.sample':
+    case 'Curve.sample':
       return 'crate::Client::curve_sample(\n            options.curve,\n            options.count as usize,\n            options.by_arc_length.unwrap_or(false),\n        )';
-    case 'Core.simplify':
+    case 'Parsing.simplify':
       return 'crate::Client::simplify(options.points, options.tolerance)';
-    case 'Core.normal':
+    case 'Curve.normal':
       return 'crate::Client::curve_normal(options.curve, options.t)';
-    case 'Core.curvature':
+    case 'Curve.curvature':
       return 'crate::Client::curve_curvature(options.curve, options.t)';
-    case 'Core.distanceTo':
+    case 'Curve.distanceTo':
       return 'crate::Client::curve_distance_to(options.curve, options.point)';
-    case 'Core.offset':
+    case 'Curve.offset':
       return 'crate::Client::curve_offset(options.curve, options.distance)';
-    case 'Core.arc':
+    case 'Curve.arc':
       return 'crate::Client::curve_arc(\n            options.center,\n            options.radius,\n            options.start_angle,\n            options.sweep_angle,\n            options.count.unwrap_or(64).max(0) as usize,\n        )';
-    case 'Core.ellipse':
+    case 'Curve.ellipse':
       return 'crate::Client::curve_ellipse(\n            options.center,\n            options.radius_x,\n            options.radius_y,\n            options.count.unwrap_or(64).max(0) as usize,\n        )';
-    case 'Core.lineIntersect':
+    case 'Curve.lineIntersect':
       return 'crate::Client::line_intersect(options.a1, options.a2, options.b1, options.b2)';
     case 'Core.applyEasing':
       return 'crate::Client::apply_easing(options.easing, options.t)';
     case 'Core.easingValue':
       return 'crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)';
-    case 'Core.parseOsu':
+    case 'Parsing.parseOsu':
       return 'crate::Client::parse_beatmap(&options.text)';
-    case 'Core.parseOsb':
+    case 'Parsing.parseOsb':
       return 'crate::Client::parse_osb(&options.text)';
     case 'Core.getOriginVector':
       return 'crate::Client::get_origin_vector(options.origin, options.width, options.height)';
@@ -173,7 +175,7 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::image_info(&options.path)';
     case 'Image.process':
       return 'crate::Client::image_process(&options.path, &options.output, options.options)';
-    case 'Imagegen.renderShapes':
+    case 'ImageGen.renderShapes':
       return 'crate::Client::render_shapes(models::RenderShapesRequest {\n            background: options.background.map(|value| Some(Box::new(value))),\n            height: options.height,\n            output: options.output,\n            shapes: options.shapes,\n            width: options.width,\n        })';
     case 'Media.info':
       return 'crate::Client::media_info(&options.path)';
@@ -327,7 +329,7 @@ function isRustCleanOp(_tag: string, _op: Operation): boolean {
 }
 
 function rustFieldName(tag: string): string {
-  if (tag === 'Imagegen') return 'image_gen';
+  if (tag === 'ImageGen') return 'image_gen';
   return tag.toLowerCase();
 }
 

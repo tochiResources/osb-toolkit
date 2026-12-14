@@ -276,19 +276,29 @@ function emitGoClientkit(contract: Contract): void {
   const tags = [...contract.operations.keys()].sort();
   const runtime = tags.filter(tag => clientkitRuntime.has(tag));
   const live = tags.filter(tag => runtimeLive.has(tag));
+  const coreTags = tags.filter(tag => tag === 'Core' || tag === 'Curve' || tag === 'Parsing');
+  const coreExtra = coreTags.filter(tag => tag !== 'Core');
+  const hasCore = coreTags.includes('Core');
   const libraries = tags.filter(
-    tag => tag !== 'Core' && !clientkitRuntime.has(tag) && tag !== 'Layer' && tag !== 'Sprite'
+    tag =>
+      !coreTags.includes(tag) && !clientkitRuntime.has(tag) && tag !== 'Layer' && tag !== 'Sprite'
   );
-  const hasCore = tags.includes('Core');
 
   const fields: string[] = ['\tAPI *osbtk.ClientAPI', ''];
-  if (hasCore) fields.push('\tCore *core.Core', '');
+  if (coreTags.length > 0) {
+    if (hasCore) fields.push('\tCore *core.Core');
+    for (const tag of coreExtra) fields.push(`\t${tag} *core.${tag}`);
+    fields.push('');
+  }
   for (const tag of runtime) fields.push(`\t${tag} *cleanruntime.${tag}`);
   if (runtime.length > 0 && libraries.length > 0) fields.push('');
   for (const tag of libraries) fields.push(`\t${tag} *libraries.${tag}`);
 
   const inits: string[] = ['\t\tAPI: api,'];
-  if (hasCore) inits.push('\t\tCore: core.NewCore(api.CoreAPI),');
+  if (coreTags.length > 0) {
+    if (hasCore) inits.push('\t\tCore: core.NewCore(api.CoreAPI),');
+    for (const tag of coreExtra) inits.push(`\t\t${tag}: core.New${tag}(api.${tag}API),`);
+  }
   for (const tag of runtime) inits.push(`\t\t${tag}: cleanruntime.New${tag}(api.${tag}API),`);
   for (const tag of libraries) inits.push(`\t\t${tag}: libraries.New${tag}(api.${tag}API),`);
 
@@ -297,7 +307,7 @@ function emitGoClientkit(contract: Contract): void {
     '\t"errors"',
     '',
     '\t"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"',
-    ...(hasCore
+    ...(coreTags.length > 0
       ? ['\tcore "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/core"']
       : []),
     ...(libraries.length > 0

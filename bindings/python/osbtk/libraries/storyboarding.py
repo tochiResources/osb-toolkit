@@ -7,11 +7,14 @@ from typing import Any, Dict, List, Optional
 
 from osbtk.api.core_api import CoreAPI
 from osbtk.api.helpers_api import HelpersAPI as HelpersApi
+from osbtk.api.parsing_api import ParsingAPI
 from osbtk.client.core.core import Core
+from osbtk.client.core.parsing import Parsing
 from osbtk.libraries._client import STATELESS
 from osbtk.models.helper_request import HelperRequest
 
 _core = Core(CoreAPI(STATELESS))
+_parsing = Parsing(ParsingAPI(STATELESS))
 _helpers = HelpersApi(STATELESS)
 
 
@@ -20,11 +23,11 @@ class Storyboarding:
 
     @staticmethod
     def parse_osu(text: str) -> Any:
-        return _core.parse_osu(text)
+        return _parsing.parse_osu(text)
 
     @staticmethod
     def parse_osb(text: str) -> Any:
-        return _core.parse_osb(text)
+        return _parsing.parse_osb(text)
 
     @staticmethod
     def get_origin_vector(origin: str, width: float, height: float) -> Any:

@@ -24,7 +24,7 @@ import {
     RenderShapesRequestToJSON,
 } from '../models/RenderShapesRequest';
 
-export interface ApiImagegenAPIRenderShapesOperationRequest {
+export interface ApiImageGenAPIRenderShapesOperationRequest {
     /**
      * 
      */
@@ -34,12 +34,12 @@ export interface ApiImagegenAPIRenderShapesOperationRequest {
 /**
  * 
  */
-export class ImagegenAPI extends runtime.BaseAPI {
+export class ImageGenAPI extends runtime.BaseAPI {
 
     /**
      * Creates request options for renderShapes without sending the request
      */
-    protected async _renderShapesRequestOpts(requestParameters: ApiImagegenAPIRenderShapesOperationRequest): Promise<runtime.RequestOpts> {
+    protected async _renderShapesRequestOpts(requestParameters: ApiImageGenAPIRenderShapesOperationRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['renderShapesRequest'] == null) {
             throw new runtime.RequiredError(
                 'renderShapesRequest',
@@ -54,7 +54,7 @@ export class ImagegenAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/bridge/Imagegen.renderShapes`;
+        let urlPath = `/bridge/ImageGen.renderShapes`;
 
         return {
             path: urlPath,
@@ -67,7 +67,7 @@ export class ImagegenAPI extends runtime.BaseAPI {
 
     /**
      */
-    protected async _renderShapesRaw(requestParameters: ApiImagegenAPIRenderShapesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
+    protected async _renderShapesRaw(requestParameters: ApiImageGenAPIRenderShapesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
         const requestOptions = await this._renderShapesRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 

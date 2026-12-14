@@ -4,7 +4,7 @@ The `osb-sdk` crate generates `crates/osb-sdk/src/clean.rs`: one `<X>Options`
 struct per request and one client per tag.
 
 - Stateless tags (`Core`, `Audio`, `Diagnostics`, `Helpers`, `Image`,
-  `Imagegen`, `Media`, `Optimize`, `Scene3d`) are fields on
+  `ImageGen`, `Media`, `Optimize`, `Scene3d`) are fields on
   `clean::Client`.
 - The handle-bound `Generator`, `Layer` and `Sprite` clients live behind
   `clean::Runtime`, which owns the hand-written `Runtime`.

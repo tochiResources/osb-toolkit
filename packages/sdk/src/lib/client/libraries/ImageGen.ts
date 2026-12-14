@@ -1,4 +1,4 @@
-import { ImagegenAPI } from '../../api/ImagegenAPI';
+import { ImageGenAPI } from '../../api/ImageGenAPI';
 import type { ImageInfo } from '../../models/ImageInfo';
 import type { RgbaColor } from '../../models/RgbaColor';
 import type { Shape } from '../../models/Shape';
@@ -6,13 +6,13 @@ import type { RenderShapesOptions } from '../options';
 import { isRenderShapesOptions } from '../options';
 
 /**
- * The clean `Imagegen` client.
+ * The clean `ImageGen` client.
  */
-export class Imagegen {
-    constructor(private readonly api: ImagegenAPI) {}
+export class ImageGen {
+    constructor(private readonly api: ImageGenAPI) {}
 
-    static instanceOf(value: unknown): value is Imagegen {
-        return value instanceof Imagegen;
+    static instanceOf(value: unknown): value is ImageGen {
+        return value instanceof ImageGen;
     }
 
     /**

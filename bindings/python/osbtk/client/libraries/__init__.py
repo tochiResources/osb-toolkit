@@ -1,7 +1,7 @@
 from .diagnostics import Diagnostics
 from .image import Image
-from .imagegen import Imagegen
+from .image_gen import ImageGen
 from .media import Media
 from .optimize import Optimize
 
-__all__ = ["Diagnostics", "Image", "Imagegen", "Media", "Optimize"]
+__all__ = ["Diagnostics", "Image", "ImageGen", "Media", "Optimize"]

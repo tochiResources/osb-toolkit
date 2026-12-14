@@ -34,31 +34,31 @@ pub fn exec(request: &str) -> String {
             version: env!("CARGO_PKG_VERSION").to_string(),
         }),
         "Scene3d.generate" => bake(&value),
-        "Core.parseOsu" => parse_osu_op(&value),
-        "Core.parseOsb" => parse_osb_op(&value),
+        "Parsing.parseOsu" | "Core.parseOsu" => parse_osu_op(&value),
+        "Parsing.parseOsb" | "Core.parseOsb" => parse_osb_op(&value),
         "Audio.fft" => fft_op(&value),
         "Core.applyEasing" => crate::json::apply_easing(&value),
         "Core.easingValue" => easing_value(&value),
         "math" => crate::math_ops::math_op(&value),
-        "Core.length" => curve_length_op(&value),
-        "Core.boundingBox" => curve_bounding_box_op(&value),
-        "Core.point" => curve_point_op(&value),
-        "Core.tangent" => curve_tangent_op(&value),
-        "Core.sample" => curve_sample_op(&value),
-        "Core.simplify" => simplify_op(&value),
-        "Core.normal" => curve_normal_op(&value),
-        "Core.curvature" => curve_curvature_op(&value),
-        "Core.distanceTo" => curve_distance_to_op(&value),
-        "Core.offset" => curve_offset_op(&value),
-        "Core.arc" => curve_arc_op(&value),
-        "Core.ellipse" => curve_ellipse_op(&value),
-        "Core.lineIntersect" => line_intersect_op(&value),
+        "Curve.length" | "Core.length" => curve_length_op(&value),
+        "Curve.boundingBox" | "Core.boundingBox" => curve_bounding_box_op(&value),
+        "Curve.point" | "Core.point" => curve_point_op(&value),
+        "Curve.tangent" | "Core.tangent" => curve_tangent_op(&value),
+        "Curve.sample" | "Core.sample" => curve_sample_op(&value),
+        "Parsing.simplify" | "Core.simplify" => simplify_op(&value),
+        "Curve.normal" | "Core.normal" => curve_normal_op(&value),
+        "Curve.curvature" | "Core.curvature" => curve_curvature_op(&value),
+        "Curve.distanceTo" | "Core.distanceTo" => curve_distance_to_op(&value),
+        "Curve.offset" | "Core.offset" => curve_offset_op(&value),
+        "Curve.arc" | "Core.arc" => curve_arc_op(&value),
+        "Curve.ellipse" | "Core.ellipse" => curve_ellipse_op(&value),
+        "Curve.lineIntersect" | "Core.lineIntersect" => line_intersect_op(&value),
         "Diagnostics.diagnoseOsb" => diagnose_osb_op(&value),
         "Diagnostics.diagnoseOsu" => diagnose_osu_op(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
         "Image.info" => image_info_op(&value),
         "Image.process" => image_process_op(&value),
-        "Imagegen.renderShapes" => render_shapes_op(&value),
+        "ImageGen.renderShapes" | "Imagegen.renderShapes" => render_shapes_op(&value),
         "Media.info" => media_info_op(&value),
         "Media.extractFrames" => extract_frames_op(&value),
         "Media.encodeVideo" => encode_video_op(&value),
@@ -81,7 +81,7 @@ fn bake(value: &Value) -> String {
 
 fn parse_osu_op(value: &Value) -> String {
     let Some(text) = value.get("text").and_then(Value::as_str) else {
-        return error_json("Core.parseOsu requires `text`");
+        return error_json("Parsing.parseOsu requires `text`");
     };
     match parse_osu(text) {
         Ok(beatmap) => to_json(&Beatmap::from(&beatmap)),
@@ -91,7 +91,7 @@ fn parse_osu_op(value: &Value) -> String {
 
 fn parse_osb_op(value: &Value) -> String {
     let Some(text) = value.get("text").and_then(Value::as_str) else {
-        return error_json("Core.parseOsb requires `text`");
+        return error_json("Parsing.parseOsb requires `text`");
     };
     let mut storyboard = Storyboard::new();
     osb_runtime::storyboarding::import_osb(&mut storyboard, text);

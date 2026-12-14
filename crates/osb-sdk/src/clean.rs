@@ -428,6 +428,35 @@ impl Core {
         crate::Client::apply_easing(options.easing, options.t)
     }
 
+    pub fn easing_value(&self, options: EasingValueOptions) -> Result<f64, Error> {
+        crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)
+    }
+
+    pub fn get_origin_vector(
+        &self,
+        options: GetOriginVectorOptions,
+    ) -> Result<models::Vector2, Error> {
+        crate::Client::get_origin_vector(options.origin, options.width, options.height)
+    }
+
+    pub fn in_screen_bounds(&self, options: InScreenBoundsOptions) -> Result<bool, Error> {
+        crate::Client::in_screen_bounds(
+            options.position,
+            options.size,
+            options.rotation,
+            options.origin,
+        )
+    }
+
+    pub fn version(&self) -> Result<String, Error> {
+        crate::Client::version()
+    }
+}
+
+/// The clean `Curve` client.
+pub struct Curve;
+
+impl Curve {
     pub fn arc(&self, options: ArcOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_arc(
             options.center,
@@ -450,32 +479,12 @@ impl Core {
         crate::Client::curve_distance_to(options.curve, options.point)
     }
 
-    pub fn easing_value(&self, options: EasingValueOptions) -> Result<f64, Error> {
-        crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)
-    }
-
     pub fn ellipse(&self, options: EllipseOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_ellipse(
             options.center,
             options.radius_x,
             options.radius_y,
             options.count.unwrap_or(64).max(0) as usize,
-        )
-    }
-
-    pub fn get_origin_vector(
-        &self,
-        options: GetOriginVectorOptions,
-    ) -> Result<models::Vector2, Error> {
-        crate::Client::get_origin_vector(options.origin, options.width, options.height)
-    }
-
-    pub fn in_screen_bounds(&self, options: InScreenBoundsOptions) -> Result<bool, Error> {
-        crate::Client::in_screen_bounds(
-            options.position,
-            options.size,
-            options.rotation,
-            options.origin,
         )
     }
 
@@ -498,14 +507,6 @@ impl Core {
         crate::Client::curve_offset(options.curve, options.distance)
     }
 
-    pub fn parse_osb(&self, options: TextOptions) -> Result<models::ParseOsbResult, Error> {
-        crate::Client::parse_osb(&options.text)
-    }
-
-    pub fn parse_osu(&self, options: TextOptions) -> Result<models::Beatmap, Error> {
-        crate::Client::parse_beatmap(&options.text)
-    }
-
     pub fn point(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_point(
             options.curve,
@@ -522,16 +523,25 @@ impl Core {
         )
     }
 
-    pub fn simplify(&self, options: SimplifyOptions) -> Result<models::PointListResult, Error> {
-        crate::Client::simplify(options.points, options.tolerance)
-    }
-
     pub fn tangent(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_tangent(options.curve, options.t)
     }
+}
 
-    pub fn version(&self) -> Result<String, Error> {
-        crate::Client::version()
+/// The clean `Parsing` client.
+pub struct Parsing;
+
+impl Parsing {
+    pub fn parse_osb(&self, options: TextOptions) -> Result<models::ParseOsbResult, Error> {
+        crate::Client::parse_osb(&options.text)
+    }
+
+    pub fn parse_osu(&self, options: TextOptions) -> Result<models::Beatmap, Error> {
+        crate::Client::parse_beatmap(&options.text)
+    }
+
+    pub fn simplify(&self, options: SimplifyOptions) -> Result<models::PointListResult, Error> {
+        crate::Client::simplify(options.points, options.tolerance)
     }
 }
 
@@ -578,10 +588,10 @@ impl Image {
     }
 }
 
-/// The clean `Imagegen` client.
-pub struct Imagegen;
+/// The clean `ImageGen` client.
+pub struct ImageGen;
 
-impl Imagegen {
+impl ImageGen {
     pub fn render_shapes(&self, options: RenderShapesOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::render_shapes(models::RenderShapesRequest {
             background: options.background.map(|value| Some(Box::new(value))),
@@ -1025,10 +1035,12 @@ fn helper(op: &str, options: HelperOptions) -> Result<Value, Error> {
 pub struct Client {
     pub audio: Audio<'static>,
     pub core: Core,
+    pub curve: Curve,
+    pub parsing: Parsing,
     pub diagnostics: Diagnostics,
     pub helpers: Helpers,
     pub image: Image,
-    pub image_gen: Imagegen,
+    pub image_gen: ImageGen,
     pub media: Media,
     pub optimize: Optimize,
     pub scene3d: Scene3d,
@@ -1045,10 +1057,12 @@ impl Client {
         Client {
             audio: Audio { runtime: None },
             core: Core,
+            curve: Curve,
+            parsing: Parsing,
             diagnostics: Diagnostics,
             helpers: Helpers,
             image: Image,
-            image_gen: Imagegen,
+            image_gen: ImageGen,
             media: Media,
             optimize: Optimize,
             scene3d: Scene3d,

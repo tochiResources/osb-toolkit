@@ -36,7 +36,7 @@ export interface Contract {
   schemas: Record<string, any>;
 }
 
-const core = new Set(['Core']);
+const core = new Set(['Core', 'Curve', 'Parsing']);
 const runtime = new Set(['Audio', 'Generator', 'Helpers', 'Layer', 'Sprite', 'Scene3d']);
 
 export function sectionOf(tag: string): 'runtime' | 'core' | 'libraries' {

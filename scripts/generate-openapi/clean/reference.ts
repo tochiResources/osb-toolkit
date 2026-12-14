@@ -119,7 +119,7 @@ The \`osb-sdk\` crate generates \`crates/osb-sdk/src/clean.rs\`: one \`<X>Option
 struct per request and one client per tag.
 
 - Stateless tags (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Helpers\`, \`Image\`,
-  \`Imagegen\`, \`Media\`, \`Optimize\`, \`Scene3d\`) are fields on
+  \`ImageGen\`, \`Media\`, \`Optimize\`, \`Scene3d\`) are fields on
   \`clean::Client\`.
 - The handle-bound \`Generator\`, \`Layer\` and \`Sprite\` clients live behind
   \`clean::Runtime\`, which owns the hand-written \`Runtime\`.
@@ -156,7 +156,7 @@ const cppDoc = `# C++ clean header
 \`osbtk_sdk.hpp\`. It contains the \`<X>Options\` structs and one class per tag.
 
 - Stateless clients (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Optimize\`, \`Image\`,
-  \`Imagegen\`, \`Media\`, \`Scene3d\`, \`Helpers\`) are members of
+  \`ImageGen\`, \`Media\`, \`Scene3d\`, \`Helpers\`) are members of
   \`osbtk::clean::Client\`.
 - \`osbtk::clean::Runtime\` owns an \`sdk::Runtime\` and exposes \`generator()\`,
   \`audio()\`, \`layer(name)\` and \`sprite(layer, sprite)\`.

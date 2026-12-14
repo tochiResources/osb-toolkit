@@ -18,21 +18,21 @@ import (
 	"net/url"
 )
 
-// ImagegenAPIService ImagegenAPI service
-type ImagegenAPIService service
+// ImageGenAPIService ImageGenAPI service
+type ImageGenAPIService service
 
-type ImagegenAPIRenderShapesRequest struct {
+type ImageGenAPIRenderShapesRequest struct {
 	ctx                 context.Context
-	ApiService          *ImagegenAPIService
+	ApiService          *ImageGenAPIService
 	renderShapesRequest *RenderShapesRequest
 }
 
-func (r ImagegenAPIRenderShapesRequest) RenderShapesRequest(renderShapesRequest RenderShapesRequest) ImagegenAPIRenderShapesRequest {
+func (r ImageGenAPIRenderShapesRequest) RenderShapesRequest(renderShapesRequest RenderShapesRequest) ImageGenAPIRenderShapesRequest {
 	r.renderShapesRequest = &renderShapesRequest
 	return r
 }
 
-func (r ImagegenAPIRenderShapesRequest) Execute() (*ImageInfo, *http.Response, error) {
+func (r ImageGenAPIRenderShapesRequest) Execute() (*ImageInfo, *http.Response, error) {
 	return r.ApiService.renderShapesExecute(r)
 }
 
@@ -40,10 +40,10 @@ func (r ImagegenAPIRenderShapesRequest) Execute() (*ImageInfo, *http.Response, e
 RenderShapes Method for RenderShapes
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ImagegenAPIRenderShapesRequest
+	@return ImageGenAPIRenderShapesRequest
 */
-func (a *ImagegenAPIService) RenderShapes(ctx context.Context) ImagegenAPIRenderShapesRequest {
-	return ImagegenAPIRenderShapesRequest{
+func (a *ImageGenAPIService) RenderShapes(ctx context.Context) ImageGenAPIRenderShapesRequest {
+	return ImageGenAPIRenderShapesRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -52,7 +52,7 @@ func (a *ImagegenAPIService) RenderShapes(ctx context.Context) ImagegenAPIRender
 // Execute executes the request
 //
 //	@return ImageInfo
-func (a *ImagegenAPIService) renderShapesExecute(r ImagegenAPIRenderShapesRequest) (*ImageInfo, *http.Response, error) {
+func (a *ImageGenAPIService) renderShapesExecute(r ImageGenAPIRenderShapesRequest) (*ImageInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,12 +60,12 @@ func (a *ImagegenAPIService) renderShapesExecute(r ImagegenAPIRenderShapesReques
 		localVarReturnValue *ImageInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ImagegenAPIService.RenderShapes")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ImageGenAPIService.RenderShapes")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Imagegen.renderShapes"
+	localVarPath := localBasePath + "/bridge/ImageGen.renderShapes"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

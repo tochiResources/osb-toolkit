@@ -16,11 +16,13 @@ import type { Contract, Operation, OptionModel, OptionProperty } from './shared'
 /** The stateless tags that get a clean C++ client. */
 const cppCleanTags = [
   'Core',
+  'Curve',
+  'Parsing',
   'Audio',
   'Diagnostics',
   'Optimize',
   'Image',
-  'Imagegen',
+  'ImageGen',
   'Media',
   'Scene3d',
   'Helpers',
@@ -459,11 +461,11 @@ function indent(text: string, spaces: number): string {
 }
 
 function cppClassName(tag: string): string {
-  return tag === 'Imagegen' ? 'ImageGen' : tag;
+  return tag;
 }
 
 function cppFieldName(tag: string): string {
-  if (tag === 'Imagegen') return 'image_gen';
+  if (tag === 'ImageGen') return 'image_gen';
   return tag.toLowerCase();
 }
 
@@ -632,40 +634,40 @@ function cppBody(tag: string, op: Operation): string {
         'body += "}";',
         'return detail::call(*library_, "Core.easingValue", body).at("value").number();',
       ].join('\n');
-    case 'Core.parseOsu':
+    case 'Parsing.parseOsu':
       return 'return impl_.parse_beatmap(options.text);';
-    case 'Core.parseOsb':
+    case 'Parsing.parseOsb':
       return 'return impl_.parse_osb(options.text);';
     case 'Core.getOriginVector':
       return 'return impl_.get_origin_vector(options.origin, options.width, options.height);';
     case 'Core.inScreenBounds':
       return 'return impl_.in_screen_bounds(options.position, options.size, options.rotation, options.origin);';
-    case 'Core.length':
-      return 'return curve_.length(options.curve);';
-    case 'Core.boundingBox':
-      return 'return curve_.bounding_box(options.curve);';
-    case 'Core.point':
-      return 'return curve_.point(options.curve, options.t, options.by_arc_length);';
-    case 'Core.tangent':
-      return 'return curve_.tangent(options.curve, options.t);';
-    case 'Core.sample':
-      return 'return curve_.sample(options.curve, options.count, options.by_arc_length);';
-    case 'Core.simplify':
+    case 'Curve.length':
+      return 'return impl_.length(options.curve);';
+    case 'Curve.boundingBox':
+      return 'return impl_.bounding_box(options.curve);';
+    case 'Curve.point':
+      return 'return impl_.point(options.curve, options.t, options.by_arc_length);';
+    case 'Curve.tangent':
+      return 'return impl_.tangent(options.curve, options.t);';
+    case 'Curve.sample':
+      return 'return impl_.sample(options.curve, options.count, options.by_arc_length);';
+    case 'Parsing.simplify':
       return 'return curve_.simplify(options.points, options.tolerance);';
-    case 'Core.normal':
-      return 'return curve_.normal(options.curve, options.t);';
-    case 'Core.curvature':
-      return 'return curve_.curvature(options.curve, options.t);';
-    case 'Core.distanceTo':
-      return 'return curve_.distance_to(options.curve, options.point);';
-    case 'Core.offset':
-      return 'return curve_.offset(options.curve, options.distance);';
-    case 'Core.arc':
-      return 'return curve_.arc(options.center, options.radius, options.start_angle, options.sweep_angle, options.count);';
-    case 'Core.ellipse':
-      return 'return curve_.ellipse(options.center, options.radius_x, options.radius_y, options.count);';
-    case 'Core.lineIntersect':
-      return 'return curve_.line_intersect(options.a1, options.a2, options.b1, options.b2);';
+    case 'Curve.normal':
+      return 'return impl_.normal(options.curve, options.t);';
+    case 'Curve.curvature':
+      return 'return impl_.curvature(options.curve, options.t);';
+    case 'Curve.distanceTo':
+      return 'return impl_.distance_to(options.curve, options.point);';
+    case 'Curve.offset':
+      return 'return impl_.offset(options.curve, options.distance);';
+    case 'Curve.arc':
+      return 'return impl_.arc(options.center, options.radius, options.start_angle, options.sweep_angle, options.count);';
+    case 'Curve.ellipse':
+      return 'return impl_.ellipse(options.center, options.radius_x, options.radius_y, options.count);';
+    case 'Curve.lineIntersect':
+      return 'return impl_.line_intersect(options.a1, options.a2, options.b1, options.b2);';
     case 'Audio.fft':
       return [
         'return detail::call(*library_, "Audio.fft",',
@@ -713,7 +715,7 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.info(options.path);';
     case 'Image.process':
       return 'return impl_.process(options.path, options.output, json(options.options));';
-    case 'Imagegen.renderShapes':
+    case 'ImageGen.renderShapes':
       return 'return impl_.render_shapes(request_json(options));';
     case 'Media.info':
       return 'return impl_.info(options.path);';
@@ -846,7 +848,9 @@ function cppRuntimeBody(tag: string, op: Operation): string {
 function cppConstructor(tag: string): string {
   switch (tag) {
     case 'Core':
-      return '    explicit Core(const Library& library) : library_(&library), impl_(library), curve_(library) {}';
+      return '    explicit Core(const Library& library) : library_(&library), impl_(library) {}';
+    case 'Parsing':
+      return '    explicit Parsing(const Library& library) : impl_(library), curve_(library) {}';
     case 'Audio':
       return [
         '    explicit Audio(const Library& library) : library_(&library) {}',
@@ -862,12 +866,14 @@ function cppConstructor(tag: string): string {
 function cppPrivateMembers(tag: string): string {
   switch (tag) {
     case 'Core':
-      return '    const Library* library_;\n    sdk::Client impl_;\n    sdk::Curve curve_;';
+      return '    const Library* library_;\n    sdk::Client impl_;';
+    case 'Parsing':
+      return '    sdk::Storyboarding impl_;\n    sdk::Curve curve_;';
     case 'Audio':
       return '    const Library* library_;\n    sdk::Runtime* runtime_ = nullptr;';
     case 'Helpers':
       return '    const Library* library_;\n    sdk::Scene3d::Helpers impl_;';
-    case 'Imagegen':
+    case 'ImageGen':
       return '    sdk::ImageGen impl_;';
     default:
       return `    sdk::${tag} impl_;`;

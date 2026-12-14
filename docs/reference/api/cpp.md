@@ -4,7 +4,7 @@
 `osbtk_sdk.hpp`. It contains the `<X>Options` structs and one class per tag.
 
 - Stateless clients (`Core`, `Audio`, `Diagnostics`, `Optimize`, `Image`,
-  `Imagegen`, `Media`, `Scene3d`, `Helpers`) are members of
+  `ImageGen`, `Media`, `Scene3d`, `Helpers`) are members of
   `osbtk::clean::Client`.
 - `osbtk::clean::Runtime` owns an `sdk::Runtime` and exposes `generator()`,
   `audio()`, `layer(name)` and `sprite(layer, sprite)`.

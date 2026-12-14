@@ -1,5 +1,5 @@
 export { Diagnostics } from './Diagnostics';
 export { Image } from './Image';
-export { Imagegen } from './Imagegen';
+export { ImageGen } from './ImageGen';
 export { Media } from './Media';
 export { Optimize } from './Optimize';

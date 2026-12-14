@@ -22,7 +22,9 @@ import (
 type Client struct {
 	API *osbtk.ClientAPI
 
-	Core *core.Core
+	Core    *core.Core
+	Curve   *core.Curve
+	Parsing *core.Parsing
 
 	Audio     *cleanruntime.Audio
 	Generator *cleanruntime.Generator
@@ -31,7 +33,7 @@ type Client struct {
 
 	Diagnostics *libraries.Diagnostics
 	Image       *libraries.Image
-	Imagegen    *libraries.Imagegen
+	ImageGen    *libraries.ImageGen
 	Media       *libraries.Media
 	Optimize    *libraries.Optimize
 }
@@ -45,13 +47,15 @@ func New() (*Client, error) {
 	return &Client{
 		API:         api,
 		Core:        core.NewCore(api.CoreAPI),
+		Curve:       core.NewCurve(api.CurveAPI),
+		Parsing:     core.NewParsing(api.ParsingAPI),
 		Audio:       cleanruntime.NewAudio(api.AudioAPI),
 		Generator:   cleanruntime.NewGenerator(api.GeneratorAPI),
 		Helpers:     cleanruntime.NewHelpers(api.HelpersAPI),
 		Scene3d:     cleanruntime.NewScene3d(api.Scene3dAPI),
 		Diagnostics: libraries.NewDiagnostics(api.DiagnosticsAPI),
 		Image:       libraries.NewImage(api.ImageAPI),
-		Imagegen:    libraries.NewImagegen(api.ImagegenAPI),
+		ImageGen:    libraries.NewImageGen(api.ImageGenAPI),
 		Media:       libraries.NewMedia(api.MediaAPI),
 		Optimize:    libraries.NewOptimize(api.OptimizeAPI),
 	}, nil

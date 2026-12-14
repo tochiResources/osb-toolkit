@@ -6,18 +6,18 @@ using tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The clean `Imagegen` client.
+/// The clean `ImageGen` client.
 /// </summary>
-public sealed class Imagegen
+public sealed class ImageGen
 {
-    private readonly ImagegenAPI api;
+    private readonly ImageGenAPI api;
 
-    public Imagegen(ImagegenAPI api)
+    public ImageGen(ImageGenAPI api)
     {
         this.api = api;
     }
 
-    public static bool InstanceOf(object value) => value is Imagegen;
+    public static bool InstanceOf(object value) => value is ImageGen;
 
     /// <summary>
     /// A shape-rendering request: a canvas, a background and a shape list.

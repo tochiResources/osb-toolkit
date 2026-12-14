@@ -1,4 +1,4 @@
-> Clean SDK type: `CurveOffsetOptions` ([`Core`](../core/Core.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> Clean SDK type: `CurveOffsetOptions` ([`Curve`](../core/Curve.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # CurveOffsetRequest
 ## Properties

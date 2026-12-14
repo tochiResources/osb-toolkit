@@ -7,12 +7,14 @@ import { ErrorCode, TochiResError } from '@tochii/errors';
 
 import {
   Core,
+  Curve,
   CurveKind,
   Easing,
   Generator,
   Layer as CleanLayer,
   OsbOrigin,
   osb,
+  Parsing,
   ResponseError,
   Runtime,
   Sprite as CleanSprite,
@@ -30,13 +32,13 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('parses a beatmap into the typed model', async () => {
-    const beatmap = await Core.parseOsu({ text: OSU });
+    const beatmap = await Parsing.parseOsu({ text: OSU });
     expect(beatmap.audioFilename).toBe('song.mp3');
     expect(beatmap.hitObjects[0]?.kind).toBe('Circle');
   });
 
   it('exposes the non-runtime Core subpath', async () => {
-    const beatmap = await Core.parseOsu({ text: OSU });
+    const beatmap = await Parsing.parseOsu({ text: OSU });
     expect(beatmap.audioFilename).toBe('song.mp3');
   });
 
@@ -131,11 +133,11 @@ describe('@tochii/osb-sdk-js', () => {
         { x: 100, y: 0 },
       ],
     };
-    expect(await Core.length({ curve })).toBeCloseTo(100, 6);
-    expect((await Core.point({ curve, t: 0.5 })).x).toBeCloseTo(50, 6);
-    expect((await Core.sample({ curve, count: 3 })).points).toHaveLength(3);
-    expect((await Core.boundingBox({ curve })).max.x).toBeCloseTo(100, 6);
-    const simplified = await Core.simplify({
+    expect(await Curve.length({ curve })).toBeCloseTo(100, 6);
+    expect((await Curve.point({ curve, t: 0.5 })).x).toBeCloseTo(50, 6);
+    expect((await Curve.sample({ curve, count: 3 })).points).toHaveLength(3);
+    expect((await Curve.boundingBox({ curve })).max.x).toBeCloseTo(100, 6);
+    const simplified = await Parsing.simplify({
       points: [
         { x: 0, y: 0 },
         { x: 1, y: 0.05 },
@@ -145,13 +147,13 @@ describe('@tochii/osb-sdk-js', () => {
       tolerance: 0.1,
     });
     expect(simplified.points).toHaveLength(2);
-    expect((await Core.normal({ curve, t: 0.5 })).x).toBeCloseTo(0, 6);
-    expect(await Core.curvature({ curve, t: 0.5 })).toBeCloseTo(0, 6);
-    expect(await Core.distanceTo({ curve, point: { x: 50, y: 10 } })).toBeCloseTo(10, 6);
-    expect((await Core.offset({ curve, distance: 5 })).points).toHaveLength(2);
+    expect((await Curve.normal({ curve, t: 0.5 })).x).toBeCloseTo(0, 6);
+    expect(await Curve.curvature({ curve, t: 0.5 })).toBeCloseTo(0, 6);
+    expect(await Curve.distanceTo({ curve, point: { x: 50, y: 10 } })).toBeCloseTo(10, 6);
+    expect((await Curve.offset({ curve, distance: 5 })).points).toHaveLength(2);
     expect(
       (
-        await Core.arc({
+        await Curve.arc({
           center: { x: 0, y: 0 },
           radius: 10,
           startAngle: 0,
@@ -161,9 +163,9 @@ describe('@tochii/osb-sdk-js', () => {
       ).points
     ).toHaveLength(3);
     expect(
-      (await Core.ellipse({ center: { x: 0, y: 0 }, radiusX: 4, radiusY: 2, count: 4 })).points
+      (await Curve.ellipse({ center: { x: 0, y: 0 }, radiusX: 4, radiusY: 2, count: 4 })).points
     ).toHaveLength(4);
-    const hit = await Core.lineIntersect({
+    const hit = await Curve.lineIntersect({
       a1: { x: 0, y: 0 },
       a2: { x: 10, y: 10 },
       b1: { x: 0, y: 10 },
@@ -184,7 +186,7 @@ describe('@tochii/osb-sdk-js', () => {
       }))
     ).toBe('boolean');
     expect(
-      await Core.lineIntersect({
+      await Curve.lineIntersect({
         a1: { x: 0, y: 0 },
         a2: { x: 10, y: 0 },
         b1: { x: 0, y: 10 },

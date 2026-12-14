@@ -60,9 +60,9 @@ pub(crate) fn generate_scene3d() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.parseOsu",
-    tag = "Core",
-    operation_id = "Core.parseOsu",
+    path = "/bridge/Parsing.parseOsu",
+    tag = "Parsing",
+    operation_id = "Parsing.parseOsu",
     request_body = TextRequest,
     responses((status = 200, description = "The parsed beatmap", body = Beatmap))
 )]
@@ -71,9 +71,9 @@ pub(crate) fn parse_osu() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.parseOsb",
-    tag = "Core",
-    operation_id = "Core.parseOsb",
+    path = "/bridge/Parsing.parseOsb",
+    tag = "Parsing",
+    operation_id = "Parsing.parseOsb",
     request_body = TextRequest,
     responses((status = 200, description = "The storyboard summary", body = ParseOsbResult))
 )]
@@ -440,9 +440,9 @@ pub(crate) fn audio_duration() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.length",
-    tag = "Core",
-    operation_id = "Core.length",
+    path = "/bridge/Curve.length",
+    tag = "Curve",
+    operation_id = "Curve.length",
     request_body = CurveRequest,
     responses((status = 200, description = "The curve's arc length", body = ScalarResult))
 )]
@@ -450,9 +450,9 @@ pub(crate) fn audio_duration() {}
 pub(crate) fn curve_length() {}
 #[utoipa::path(
     post,
-    path = "/bridge/Core.boundingBox",
-    tag = "Core",
-    operation_id = "Core.boundingBox",
+    path = "/bridge/Curve.boundingBox",
+    tag = "Curve",
+    operation_id = "Curve.boundingBox",
     request_body = CurveRequest,
     responses((status = 200, description = "The curve's axis-aligned bounding box", body = Box2))
 )]
@@ -461,9 +461,9 @@ pub(crate) fn curve_bounding_box() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.point",
-    tag = "Core",
-    operation_id = "Core.point",
+    path = "/bridge/Curve.point",
+    tag = "Curve",
+    operation_id = "Curve.point",
     request_body = CurvePointRequest,
     responses((status = 200, description = "The point at `t`, parametrically or by arc length", body = Vector2))
 )]
@@ -472,9 +472,9 @@ pub(crate) fn curve_point() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.tangent",
-    tag = "Core",
-    operation_id = "Core.tangent",
+    path = "/bridge/Curve.tangent",
+    tag = "Curve",
+    operation_id = "Curve.tangent",
     request_body = CurvePointRequest,
     responses((status = 200, description = "The unit tangent at `t`", body = Vector2))
 )]
@@ -483,9 +483,9 @@ pub(crate) fn curve_tangent() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.sample",
-    tag = "Core",
-    operation_id = "Core.sample",
+    path = "/bridge/Curve.sample",
+    tag = "Curve",
+    operation_id = "Curve.sample",
     request_body = CurveSampleRequest,
     responses((status = 200, description = "`count` points along the curve", body = PointListResult))
 )]
@@ -494,9 +494,9 @@ pub(crate) fn curve_sample() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.simplify",
-    tag = "Core",
-    operation_id = "Core.simplify",
+    path = "/bridge/Parsing.simplify",
+    tag = "Parsing",
+    operation_id = "Parsing.simplify",
     request_body = SimplifyRequest,
     responses((status = 200, description = "The simplified polyline", body = PointListResult))
 )]
@@ -505,9 +505,9 @@ pub(crate) fn simplify() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.normal",
-    tag = "Core",
-    operation_id = "Core.normal",
+    path = "/bridge/Curve.normal",
+    tag = "Curve",
+    operation_id = "Curve.normal",
     request_body = CurvePointRequest,
     responses((status = 200, description = "The unit normal at `t`", body = Vector2))
 )]
@@ -516,9 +516,9 @@ pub(crate) fn curve_normal() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.curvature",
-    tag = "Core",
-    operation_id = "Core.curvature",
+    path = "/bridge/Curve.curvature",
+    tag = "Curve",
+    operation_id = "Curve.curvature",
     request_body = CurvePointRequest,
     responses((status = 200, description = "The curvature at `t`", body = ScalarResult))
 )]
@@ -527,9 +527,9 @@ pub(crate) fn curve_curvature() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.distanceTo",
-    tag = "Core",
-    operation_id = "Core.distanceTo",
+    path = "/bridge/Curve.distanceTo",
+    tag = "Curve",
+    operation_id = "Curve.distanceTo",
     request_body = CurveDistanceRequest,
     responses((status = 200, description = "The distance from a point to the curve", body = ScalarResult))
 )]
@@ -538,9 +538,9 @@ pub(crate) fn curve_distance_to() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.offset",
-    tag = "Core",
-    operation_id = "Core.offset",
+    path = "/bridge/Curve.offset",
+    tag = "Curve",
+    operation_id = "Curve.offset",
     request_body = CurveOffsetRequest,
     responses((status = 200, description = "The polyline offset along the curve's normal", body = PointListResult))
 )]
@@ -549,9 +549,9 @@ pub(crate) fn curve_offset() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.arc",
-    tag = "Core",
-    operation_id = "Core.arc",
+    path = "/bridge/Curve.arc",
+    tag = "Curve",
+    operation_id = "Curve.arc",
     request_body = ArcRequest,
     responses((status = 200, description = "Points along a circular arc", body = PointListResult))
 )]
@@ -560,9 +560,9 @@ pub(crate) fn curve_arc() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.ellipse",
-    tag = "Core",
-    operation_id = "Core.ellipse",
+    path = "/bridge/Curve.ellipse",
+    tag = "Curve",
+    operation_id = "Curve.ellipse",
     request_body = EllipseRequest,
     responses((status = 200, description = "Points around an ellipse", body = PointListResult))
 )]
@@ -571,9 +571,9 @@ pub(crate) fn curve_ellipse() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.lineIntersect",
-    tag = "Core",
-    operation_id = "Core.lineIntersect",
+    path = "/bridge/Curve.lineIntersect",
+    tag = "Curve",
+    operation_id = "Curve.lineIntersect",
     request_body = LineIntersectRequest,
     responses((status = 200, description = "The intersection point, or null", body = OptionalPointResult))
 )]
@@ -637,9 +637,9 @@ pub(crate) fn image_process() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Imagegen.renderShapes",
-    tag = "Imagegen",
-    operation_id = "Imagegen.renderShapes",
+    path = "/bridge/ImageGen.renderShapes",
+    tag = "ImageGen",
+    operation_id = "ImageGen.renderShapes",
     request_body = RenderShapesRequest,
     responses((status = 200, description = "The rendered image's metadata", body = ImageInfo))
 )]

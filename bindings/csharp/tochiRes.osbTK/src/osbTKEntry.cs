@@ -22,11 +22,19 @@ public static partial class osb
     public static string Version => NativeFacade.Version();
 
     /// <summary>
-    /// The non-runtime `Core` surface: the native version, the stateless
-    /// parsers, easing and the curve/origin math.
+    /// The non-runtime `Core` surface: the native version, easing and the
+    /// origin math.
     /// </summary>
     public static Client.Core.Core Core { get; } =
         new(new CoreAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The curve library: length, sampling, tangents and intersections.</summary>
+    public static Client.Core.Curve Curve { get; } =
+        new(new CurveAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The parsing library: `.osu`/`.osb` parsing and simplification.</summary>
+    public static Client.Core.Parsing Parsing { get; } =
+        new(new ParsingAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
     /// <summary>The audio library: FFT.</summary>
     public static Client.Runtime.Audio Audio { get; } =
@@ -49,8 +57,8 @@ public static partial class osb
         new(new ImageAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
     /// <summary>The image-generation library: draw primitive shapes.</summary>
-    public static Client.Libraries.Imagegen ImageGen { get; } =
-        new(new ImagegenAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+    public static Client.Libraries.ImageGen ImageGen { get; } =
+        new(new ImageGenAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
     /// <summary>The media library: probing, frame extraction/encoding and audio.</summary>
     public static Client.Libraries.Media Media { get; } =

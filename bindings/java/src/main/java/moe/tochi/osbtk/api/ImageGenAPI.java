@@ -36,16 +36,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ImagegenAPI {
+public class ImageGenAPI {
     private ApiClient localVarApiClient;
     private int localHostIndex;
     private String localCustomBaseUrl;
 
-    public ImagegenAPI() {
+    public ImageGenAPI() {
         this(Configuration.getDefaultApiClient());
     }
 
-    public ImagegenAPI(ApiClient apiClient) {
+    public ImageGenAPI(ApiClient apiClient) {
         this.localVarApiClient = apiClient;
     }
 
@@ -103,7 +103,7 @@ public class ImagegenAPI {
         Object localVarPostBody = renderShapesRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Imagegen.renderShapes";
+        String localVarPath = "/bridge/ImageGen.renderShapes";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

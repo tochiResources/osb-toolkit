@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from ...api.imagegen_api import ImagegenAPI
+from ...api.image_gen_api import ImageGenAPI
 from ...models.image_info import ImageInfo
 from ...models.render_shapes_request import RenderShapesRequest
 from ...models.rgba_color import RgbaColor
@@ -10,15 +10,15 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Imagegen:
-    """The clean `Imagegen` client."""
+class ImageGen:
+    """The clean `ImageGen` client."""
 
-    def __init__(self, api: ImagegenAPI) -> None:
+    def __init__(self, api: ImageGenAPI) -> None:
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
-        return isinstance(value, Imagegen)
+        return isinstance(value, ImageGen)
 
     @overload
     def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str) -> ImageInfo:

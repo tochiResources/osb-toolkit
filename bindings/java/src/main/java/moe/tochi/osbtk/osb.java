@@ -107,12 +107,22 @@ public final class osb {
     }
 
     /**
-     * The non-runtime `Core` surface: the native version, the stateless
-     * parsers, easing and the curve/origin math.
+     * The non-runtime `Core` surface: the native version, easing and the
+     * origin math.
      */
     public static final moe.tochi.osbtk.client.core.Core Core =
             new moe.tochi.osbtk.client.core.Core(
                     new moe.tochi.osbtk.api.CoreAPI(statelessClient()));
+
+    /** The curve library: length, sampling, tangents and intersections. */
+    public static final moe.tochi.osbtk.client.core.Curve Curve =
+            new moe.tochi.osbtk.client.core.Curve(
+                    new moe.tochi.osbtk.api.CurveAPI(statelessClient()));
+
+    /** The parsing library: `.osu`/`.osb` parsing and simplification. */
+    public static final moe.tochi.osbtk.client.core.Parsing Parsing =
+            new moe.tochi.osbtk.client.core.Parsing(
+                    new moe.tochi.osbtk.api.ParsingAPI(statelessClient()));
 
     /** The clean generated {@code Helpers} client; the hand-written {@link Helpers} facade stays available. */
     public static final moe.tochi.osbtk.client.runtime.Helpers HelpersClient =
@@ -536,12 +546,12 @@ public final class osb {
 
         /** Parses a `.osu` beatmap into the typed model. */
         public static Beatmap parseOsu(String text) throws ApiException {
-            return Core.parseOsu(text);
+            return Parsing.parseOsu(text);
         }
 
         /** Parses a `.osb` storyboard into a summary. */
         public static ParseOsbResult parseOsb(String text) throws ApiException {
-            return Core.parseOsb(text);
+            return Parsing.parseOsb(text);
         }
 
         /** {@code OsbSprite.GetOriginVector}. */
@@ -1134,9 +1144,9 @@ public final class osb {
 
     /** The image-generation library: draw primitive shapes. */
     public static final class ImageGen {
-        private static final moe.tochi.osbtk.client.libraries.Imagegen CLIENT =
-                new moe.tochi.osbtk.client.libraries.Imagegen(
-                        new moe.tochi.osbtk.api.ImagegenAPI(statelessClient()));
+        private static final moe.tochi.osbtk.client.libraries.ImageGen CLIENT =
+                new moe.tochi.osbtk.client.libraries.ImageGen(
+                        new moe.tochi.osbtk.api.ImageGenAPI(statelessClient()));
 
         private ImageGen() {}
 

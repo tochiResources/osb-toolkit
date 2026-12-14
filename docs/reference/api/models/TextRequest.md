@@ -1,4 +1,4 @@
-> Clean SDK type: `TextOptions` ([`Core`](../core/Core.md), [`Diagnostics`](../libraries/Diagnostics.md), [`Generator`](../runtime/Generator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> Clean SDK type: `TextOptions` ([`Diagnostics`](../libraries/Diagnostics.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # TextRequest
 ## Properties

@@ -33,14 +33,14 @@ public static partial class osb
         public static Beatmap ParseOsu(string text)
         {
             ArgumentException.ThrowIfNullOrEmpty(text);
-            return osb.Core.ParseOsu(text);
+            return osb.Parsing.ParseOsu(text);
         }
 
         /// <summary>Parses a `.osb` storyboard into a summary.</summary>
         public static ParseOsbResult ParseOsb(string text)
         {
             ArgumentException.ThrowIfNullOrEmpty(text);
-            return osb.Core.ParseOsb(text);
+            return osb.Parsing.ParseOsb(text);
         }
 
         /// <summary>The anchor offset for an origin.</summary>

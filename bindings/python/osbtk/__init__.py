@@ -15,13 +15,15 @@ from osbtk import models  # noqa: F401  (re-export the generated models)
 from osbtk._native import bake3d, exec, fft, parse_osb, parse_osu, version
 from osbtk.api.audio_api import AudioAPI
 from osbtk.api.core_api import CoreAPI
+from osbtk.api.curve_api import CurveAPI
 from osbtk.api.diagnostics_api import DiagnosticsAPI
 from osbtk.api.generator_api import GeneratorAPI
 from osbtk.api.image_api import ImageAPI
-from osbtk.api.imagegen_api import ImagegenAPI
+from osbtk.api.image_gen_api import ImageGenAPI
 from osbtk.api.layer_api import LayerAPI
 from osbtk.api.media_api import MediaAPI
 from osbtk.api.optimize_api import OptimizeAPI
+from osbtk.api.parsing_api import ParsingAPI
 from osbtk.api.scene3d_api import Scene3dAPI
 from osbtk.api.sprite_api import SpriteAPI
 from osbtk.api_client import ApiClient
@@ -29,12 +31,14 @@ from osbtk.bridge import BridgeRestClient
 from osbtk.client import (
     Audio as AudioClient,
     Core,
+    Curve,
     Diagnostics,
     Generator as GeneratorClient,
     Image,
-    Imagegen,
+    ImageGen,
     Media,
     Optimize,
+    Parsing,
     Scene3d,
 )
 from osbtk.libraries import Helpers, Storyboarding, Storyboarding3d
@@ -68,11 +72,13 @@ class _Osb:
     helpers = Helpers
 
     core = Core(CoreAPI(STATELESS))
+    curve = Curve(CurveAPI(STATELESS))
+    parsing = Parsing(ParsingAPI(STATELESS))
     audio = AudioClient(AudioAPI(STATELESS))
     diagnostics = Diagnostics(DiagnosticsAPI(STATELESS))
     optimize = Optimize(OptimizeAPI(STATELESS))
     image = Image(ImageAPI(STATELESS))
-    image_gen = Imagegen(ImagegenAPI(STATELESS))
+    image_gen = ImageGen(ImageGenAPI(STATELESS))
     media = Media(MediaAPI(STATELESS))
     scene3d = Scene3d(Scene3dAPI(STATELESS))
 

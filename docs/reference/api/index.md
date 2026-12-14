@@ -23,12 +23,14 @@ options form only. Single-field results are unwrapped: `OkResult` is
 ## Core
 
 - [Core](./core/Core.md)
+- [Curve](./core/Curve.md)
+- [Parsing](./core/Parsing.md)
 
 ## Libraries
 
 - [Diagnostics](./libraries/Diagnostics.md)
 - [Image](./libraries/Image.md)
-- [Imagegen](./libraries/Imagegen.md)
+- [ImageGen](./libraries/ImageGen.md)
 - [Media](./libraries/Media.md)
 - [Optimize](./libraries/Optimize.md)
 

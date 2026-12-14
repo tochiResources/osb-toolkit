@@ -649,31 +649,11 @@ inline std::string request_json(const RenderShapesOptions& value) {
 /// The clean non-runtime `Core` client: version, parsers, easing and math.
 class Core {
 public:
-    explicit Core(const Library& library) : library_(&library), impl_(library), curve_(library) {}
+    explicit Core(const Library& library) : library_(&library), impl_(library) {}
 
     /// An easing evaluation request.
     double apply_easing(const ApplyEasingOptions& options) const {
         return impl_.apply_easing(options.easing, options.t);
-    }
-
-    /// A circular-arc sampling request.
-    sdk::PointList arc(const ArcOptions& options) const {
-        return curve_.arc(options.center, options.radius, options.start_angle, options.sweep_angle, options.count);
-    }
-
-    /// A curve query.
-    sdk::Box2 bounding_box(const CurveOptions& options) const {
-        return curve_.bounding_box(options.curve);
-    }
-
-    /// A curve query at a parametric or arc-length position.
-    double curvature(const CurvePointOptions& options) const {
-        return curve_.curvature(options.curve, options.t);
-    }
-
-    /// A curve hit-test request.
-    double distance_to(const CurveDistanceOptions& options) const {
-        return curve_.distance_to(options.curve, options.point);
     }
 
     /// A named-or-custom easing evaluation request.
@@ -693,11 +673,6 @@ public:
         return detail::call(*library_, "Core.easingValue", body).at("value").number();
     }
 
-    /// An ellipse sampling request.
-    sdk::PointList ellipse(const EllipseOptions& options) const {
-        return curve_.ellipse(options.center, options.radius_x, options.radius_y, options.count);
-    }
-
     /// The anchor offset for an origin.
     sdk::Vector2 get_origin_vector(const GetOriginVectorOptions& options) const {
         return impl_.get_origin_vector(options.origin, options.width, options.height);
@@ -708,25 +683,89 @@ public:
         return impl_.in_screen_bounds(options.position, options.size, options.rotation, options.origin);
     }
 
+    /// Calls the Core.version bridge operation.
+    std::string version() const {
+        return impl_.version();
+    }
+
+private:
+    const Library* library_;
+    sdk::Client impl_;
+};
+
+/// The clean `Curve` client.
+class Curve {
+public:
+    explicit Curve(const Library& library) : impl_(library) {}
+
+    /// A circular-arc sampling request.
+    sdk::PointList arc(const ArcOptions& options) const {
+        return impl_.arc(options.center, options.radius, options.start_angle, options.sweep_angle, options.count);
+    }
+
+    /// A curve query.
+    sdk::Box2 bounding_box(const CurveOptions& options) const {
+        return impl_.bounding_box(options.curve);
+    }
+
+    /// A curve query at a parametric or arc-length position.
+    double curvature(const CurvePointOptions& options) const {
+        return impl_.curvature(options.curve, options.t);
+    }
+
+    /// A curve hit-test request.
+    double distance_to(const CurveDistanceOptions& options) const {
+        return impl_.distance_to(options.curve, options.point);
+    }
+
+    /// An ellipse sampling request.
+    sdk::PointList ellipse(const EllipseOptions& options) const {
+        return impl_.ellipse(options.center, options.radius_x, options.radius_y, options.count);
+    }
+
     /// A curve query.
     double length(const CurveOptions& options) const {
-        return curve_.length(options.curve);
+        return impl_.length(options.curve);
     }
 
     /// A line-segment intersection request.
     Json line_intersect(const LineIntersectOptions& options) const {
-        return curve_.line_intersect(options.a1, options.a2, options.b1, options.b2);
+        return impl_.line_intersect(options.a1, options.a2, options.b1, options.b2);
     }
 
     /// A curve query at a parametric or arc-length position.
     sdk::Vector2 normal(const CurvePointOptions& options) const {
-        return curve_.normal(options.curve, options.t);
+        return impl_.normal(options.curve, options.t);
     }
 
     /// A curve offset request.
     sdk::PointList offset(const CurveOffsetOptions& options) const {
-        return curve_.offset(options.curve, options.distance);
+        return impl_.offset(options.curve, options.distance);
     }
+
+    /// A curve query at a parametric or arc-length position.
+    sdk::Vector2 point(const CurvePointOptions& options) const {
+        return impl_.point(options.curve, options.t, options.by_arc_length);
+    }
+
+    /// A curve sampling request.
+    sdk::PointList sample(const CurveSampleOptions& options) const {
+        return impl_.sample(options.curve, options.count, options.by_arc_length);
+    }
+
+    /// A curve query at a parametric or arc-length position.
+    sdk::Vector2 tangent(const CurvePointOptions& options) const {
+        return impl_.tangent(options.curve, options.t);
+    }
+
+private:
+    sdk::Curve impl_;
+};
+
+/// The clean `Parsing` client.
+class Parsing {
+public:
+    explicit Parsing(const Library& library) : impl_(library), curve_(library) {}
 
     /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
     Json parse_osb(const TextOptions& options) const {
@@ -738,34 +777,13 @@ public:
         return impl_.parse_beatmap(options.text);
     }
 
-    /// A curve query at a parametric or arc-length position.
-    sdk::Vector2 point(const CurvePointOptions& options) const {
-        return curve_.point(options.curve, options.t, options.by_arc_length);
-    }
-
-    /// A curve sampling request.
-    sdk::PointList sample(const CurveSampleOptions& options) const {
-        return curve_.sample(options.curve, options.count, options.by_arc_length);
-    }
-
     /// A Douglas-Peucker simplification request.
     sdk::PointList simplify(const SimplifyOptions& options) const {
         return curve_.simplify(options.points, options.tolerance);
     }
 
-    /// A curve query at a parametric or arc-length position.
-    sdk::Vector2 tangent(const CurvePointOptions& options) const {
-        return curve_.tangent(options.curve, options.t);
-    }
-
-    /// Calls the Core.version bridge operation.
-    std::string version() const {
-        return impl_.version();
-    }
-
 private:
-    const Library* library_;
-    sdk::Client impl_;
+    sdk::Storyboarding impl_;
     sdk::Curve curve_;
 };
 
@@ -860,7 +878,7 @@ private:
     sdk::Image impl_;
 };
 
-/// The clean `Imagegen` client.
+/// The clean `ImageGen` client.
 class ImageGen {
 public:
     explicit ImageGen(const Library& library) : impl_(library) {}
@@ -1187,6 +1205,8 @@ class Client {
 public:
     explicit Client(const Library& library)
         : core(library),
+          curve(library),
+          parsing(library),
           audio(library),
           diagnostics(library),
           optimize(library),
@@ -1197,6 +1217,8 @@ public:
           helpers(library) {}
 
     Core core;
+    Curve curve;
+    Parsing parsing;
     Audio audio;
     Diagnostics diagnostics;
     Optimize optimize;

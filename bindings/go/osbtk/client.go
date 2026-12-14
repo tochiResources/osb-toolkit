@@ -52,6 +52,8 @@ type ClientAPI struct {
 
 	CoreAPI *CoreAPIService
 
+	CurveAPI *CurveAPIService
+
 	DiagnosticsAPI *DiagnosticsAPIService
 
 	GeneratorAPI *GeneratorAPIService
@@ -60,13 +62,15 @@ type ClientAPI struct {
 
 	ImageAPI *ImageAPIService
 
-	ImagegenAPI *ImagegenAPIService
+	ImageGenAPI *ImageGenAPIService
 
 	LayerAPI *LayerAPIService
 
 	MediaAPI *MediaAPIService
 
 	OptimizeAPI *OptimizeAPIService
+
+	ParsingAPI *ParsingAPIService
 
 	Scene3dAPI *Scene3dAPIService
 
@@ -91,14 +95,16 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	// API Services
 	c.AudioAPI = (*AudioAPIService)(&c.common)
 	c.CoreAPI = (*CoreAPIService)(&c.common)
+	c.CurveAPI = (*CurveAPIService)(&c.common)
 	c.DiagnosticsAPI = (*DiagnosticsAPIService)(&c.common)
 	c.GeneratorAPI = (*GeneratorAPIService)(&c.common)
 	c.HelpersAPI = (*HelpersAPIService)(&c.common)
 	c.ImageAPI = (*ImageAPIService)(&c.common)
-	c.ImagegenAPI = (*ImagegenAPIService)(&c.common)
+	c.ImageGenAPI = (*ImageGenAPIService)(&c.common)
 	c.LayerAPI = (*LayerAPIService)(&c.common)
 	c.MediaAPI = (*MediaAPIService)(&c.common)
 	c.OptimizeAPI = (*OptimizeAPIService)(&c.common)
+	c.ParsingAPI = (*ParsingAPIService)(&c.common)
 	c.Scene3dAPI = (*Scene3dAPIService)(&c.common)
 	c.SpriteAPI = (*SpriteAPIService)(&c.common)
 

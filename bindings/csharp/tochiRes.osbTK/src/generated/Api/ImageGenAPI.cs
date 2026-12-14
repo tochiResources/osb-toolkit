@@ -26,7 +26,7 @@ namespace tochiRes.osbTK.Api
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public interface IImagegenAPISync : IApiAccessor
+    public interface IImageGenAPISync : IApiAccessor
     {
         #region Synchronous Operations
         /// <summary>
@@ -52,7 +52,7 @@ namespace tochiRes.osbTK.Api
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public interface IImagegenAPIAsync : IApiAccessor
+    public interface IImageGenAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
         /// <summary>
@@ -83,7 +83,7 @@ namespace tochiRes.osbTK.Api
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public interface IImagegenAPI : IImagegenAPISync, IImagegenAPIAsync
+    public interface IImageGenAPI : IImageGenAPISync, IImageGenAPIAsync
     {
 
     }
@@ -91,29 +91,29 @@ namespace tochiRes.osbTK.Api
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public partial class ImagegenAPI : IDisposable, IImagegenAPI
+    public partial class ImageGenAPI : IDisposable, IImageGenAPI
     {
         private tochiRes.osbTK.Client.ExceptionFactory _exceptionFactory = (name, response) => null;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImagegenAPI"/> class.
+        /// Initializes a new instance of the <see cref="ImageGenAPI"/> class.
         /// **IMPORTANT** This will also create an instance of HttpClient, which is less than ideal.
         /// It's better to reuse the <see href="https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests#issues-with-the-original-httpclient-class-available-in-net">HttpClient and HttpClientHandler</see>.
         /// </summary>
         /// <returns></returns>
-        public ImagegenAPI() : this((string)null)
+        public ImageGenAPI() : this((string)null)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImagegenAPI"/> class.
+        /// Initializes a new instance of the <see cref="ImageGenAPI"/> class.
         /// **IMPORTANT** This will also create an instance of HttpClient, which is less than ideal.
         /// It's better to reuse the <see href="https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests#issues-with-the-original-httpclient-class-available-in-net">HttpClient and HttpClientHandler</see>.
         /// </summary>
         /// <param name="basePath">The target service's base path in URL format.</param>
         /// <exception cref="ArgumentException"></exception>
         /// <returns></returns>
-        public ImagegenAPI(string basePath)
+        public ImageGenAPI(string basePath)
         {
             this.Configuration = tochiRes.osbTK.Client.Configuration.MergeConfigurations(
                 tochiRes.osbTK.Client.GlobalConfiguration.Instance,
@@ -126,14 +126,14 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImagegenAPI"/> class using Configuration object.
+        /// Initializes a new instance of the <see cref="ImageGenAPI"/> class using Configuration object.
         /// **IMPORTANT** This will also create an instance of HttpClient, which is less than ideal.
         /// It's better to reuse the <see href="https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests#issues-with-the-original-httpclient-class-available-in-net">HttpClient and HttpClientHandler</see>.
         /// </summary>
         /// <param name="configuration">An instance of Configuration.</param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <returns></returns>
-        public ImagegenAPI(tochiRes.osbTK.Client.Configuration configuration)
+        public ImageGenAPI(tochiRes.osbTK.Client.Configuration configuration)
         {
             if (configuration == null) throw new ArgumentNullException("configuration");
 
@@ -148,7 +148,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImagegenAPI"/> class.
+        /// Initializes a new instance of the <see cref="ImageGenAPI"/> class.
         /// </summary>
         /// <param name="client">An instance of HttpClient.</param>
         /// <param name="handler">An optional instance of HttpClientHandler that is used by HttpClient.</param>
@@ -158,12 +158,12 @@ namespace tochiRes.osbTK.Api
         /// Some configuration settings will not be applied without passing an HttpClientHandler.
         /// The features affected are: Setting and Retrieving Cookies, Client Certificates, Proxy settings.
         /// </remarks>
-        public ImagegenAPI(HttpClient client, HttpClientHandler handler = null) : this(client, (string)null, handler)
+        public ImageGenAPI(HttpClient client, HttpClientHandler handler = null) : this(client, (string)null, handler)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImagegenAPI"/> class.
+        /// Initializes a new instance of the <see cref="ImageGenAPI"/> class.
         /// </summary>
         /// <param name="client">An instance of HttpClient.</param>
         /// <param name="basePath">The target service's base path in URL format.</param>
@@ -175,7 +175,7 @@ namespace tochiRes.osbTK.Api
         /// Some configuration settings will not be applied without passing an HttpClientHandler.
         /// The features affected are: Setting and Retrieving Cookies, Client Certificates, Proxy settings.
         /// </remarks>
-        public ImagegenAPI(HttpClient client, string basePath, HttpClientHandler handler = null)
+        public ImageGenAPI(HttpClient client, string basePath, HttpClientHandler handler = null)
         {
             if (client == null) throw new ArgumentNullException("client");
 
@@ -190,7 +190,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImagegenAPI"/> class using Configuration object.
+        /// Initializes a new instance of the <see cref="ImageGenAPI"/> class using Configuration object.
         /// </summary>
         /// <param name="client">An instance of HttpClient.</param>
         /// <param name="configuration">An instance of Configuration.</param>
@@ -201,7 +201,7 @@ namespace tochiRes.osbTK.Api
         /// Some configuration settings will not be applied without passing an HttpClientHandler.
         /// The features affected are: Setting and Retrieving Cookies, Client Certificates, Proxy settings.
         /// </remarks>
-        public ImagegenAPI(HttpClient client, tochiRes.osbTK.Client.Configuration configuration, HttpClientHandler handler = null)
+        public ImageGenAPI(HttpClient client, tochiRes.osbTK.Client.Configuration configuration, HttpClientHandler handler = null)
         {
             if (configuration == null) throw new ArgumentNullException("configuration");
             if (client == null) throw new ArgumentNullException("client");
@@ -217,14 +217,14 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImagegenAPI"/> class
+        /// Initializes a new instance of the <see cref="ImageGenAPI"/> class
         /// using a Configuration object and client instance.
         /// </summary>
         /// <param name="client">The client interface for synchronous API access.</param>
         /// <param name="asyncClient">The client interface for asynchronous API access.</param>
         /// <param name="configuration">The configuration object.</param>
         /// <exception cref="ArgumentNullException"></exception>
-        public ImagegenAPI(tochiRes.osbTK.Client.ISynchronousClient client, tochiRes.osbTK.Client.IAsynchronousClient asyncClient, tochiRes.osbTK.Client.IReadableConfiguration configuration)
+        public ImageGenAPI(tochiRes.osbTK.Client.ISynchronousClient client, tochiRes.osbTK.Client.IAsynchronousClient asyncClient, tochiRes.osbTK.Client.IReadableConfiguration configuration)
         {
             if (client == null) throw new ArgumentNullException("client");
             if (asyncClient == null) throw new ArgumentNullException("asyncClient");
@@ -312,7 +312,7 @@ namespace tochiRes.osbTK.Api
         {
             // verify the required parameter 'renderShapesRequest' is set
             if (renderShapesRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'renderShapesRequest' when calling ImagegenAPI->RenderShapes");
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'renderShapesRequest' when calling ImageGenAPI->RenderShapes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -335,7 +335,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<ImageInfo>("/bridge/Imagegen.renderShapes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ImageInfo>("/bridge/ImageGen.renderShapes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -370,7 +370,7 @@ namespace tochiRes.osbTK.Api
         {
             // verify the required parameter 'renderShapesRequest' is set
             if (renderShapesRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'renderShapesRequest' when calling ImagegenAPI->RenderShapes");
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'renderShapesRequest' when calling ImageGenAPI->RenderShapes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -396,7 +396,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<ImageInfo>("/bridge/Imagegen.renderShapes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ImageInfo>("/bridge/ImageGen.renderShapes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
