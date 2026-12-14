@@ -27,6 +27,8 @@ const rustCleanTags = [
   'Scene2d',
   'Scene3d',
   'Line2d',
+  'Triangle2d',
+  'Mesh2d',
 ] as const;
 
 /** The handle-bound runtime tags; their clients borrow a `Runtime`. */
@@ -217,6 +219,10 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::scene2d_add_child(models::Scene2dAddChildRequest {\n            child: Box::new(options.child),\n            scene: Box::new(options.scene),\n        })';
     case 'Line2d.create':
       return 'crate::Client::line2d_create(models::Line2dCreateRequest {\n            texture_path: options.texture_path,\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n        })';
+    case 'Triangle2d.create':
+      return 'crate::Client::triangle2d_create(models::Triangle2dCreateRequest {\n            texture_path: options.texture_path,\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n        })';
+    case 'Mesh2d.create':
+      return 'crate::Client::mesh2d_create(models::Mesh2dCreateRequest {\n            name: options.name.map(Some),\n            texture_path: options.texture_path.map(Some),\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n        })';
     case 'Scene2d.timeRange':
       return 'crate::Client::scene2d_time_range(models::Scene2dTimeRangeRequest { scene: Box::new(options.scene) })';
     case 'Scene3d.generate':

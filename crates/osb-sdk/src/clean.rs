@@ -357,6 +357,19 @@ pub struct LineIntersectOptions {
     pub b2: models::Vector2,
 }
 
+/// A `Mesh2d.create` request.
+#[derive(Clone, Debug)]
+pub struct Mesh2dCreateOptions {
+    /// The texture size used for scale conversion.
+    pub bitmap_size: Option<Vec<f64>>,
+    /// A label for debugging.
+    pub name: Option<String>,
+    /// The texture anchor origin.
+    pub origin: Option<models::OsbOrigin>,
+    /// The default texture path.
+    pub texture_path: Option<String>,
+}
+
 /// A `Node3d.create` request: an empty group node.
 #[derive(Clone, Debug)]
 pub struct Node3dCreateOptions {
@@ -632,6 +645,17 @@ pub struct TextOptions {
 pub struct TimeOptions {
     /// The time in milliseconds.
     pub time: f64,
+}
+
+/// A `Triangle2d.create` request.
+#[derive(Clone, Debug)]
+pub struct Triangle2dCreateOptions {
+    /// The triangle texture path.
+    pub texture_path: String,
+    /// The texture size used for scale conversion.
+    pub bitmap_size: Option<Vec<f64>>,
+    /// The triangle anchor origin.
+    pub origin: Option<models::OsbOrigin>,
 }
 
 /// The clean `Core` client.
@@ -1051,6 +1075,33 @@ impl Line2d {
     }
 }
 
+/// The clean `Triangle2d` client.
+pub struct Triangle2d;
+
+impl Triangle2d {
+    pub fn create(&self, options: Triangle2dCreateOptions) -> Result<models::Node2dInput, Error> {
+        crate::Client::triangle2d_create(models::Triangle2dCreateRequest {
+            texture_path: options.texture_path,
+            origin: options.origin.map(Some),
+            bitmap_size: options.bitmap_size.map(Some),
+        })
+    }
+}
+
+/// The clean `Mesh2d` client.
+pub struct Mesh2d;
+
+impl Mesh2d {
+    pub fn create(&self, options: Mesh2dCreateOptions) -> Result<models::Node2dInput, Error> {
+        crate::Client::mesh2d_create(models::Mesh2dCreateRequest {
+            name: options.name.map(Some),
+            texture_path: options.texture_path.map(Some),
+            origin: options.origin.map(Some),
+            bitmap_size: options.bitmap_size.map(Some),
+        })
+    }
+}
+
 /// The clean `Audio` client. `fft` is stateless; `get_fft` and
 /// `audio_duration` need a live runtime.
 pub struct Audio<'a> {
@@ -1435,6 +1486,8 @@ pub struct Client {
     pub scene2d: Scene2d,
     pub scene3d: Scene3d,
     pub line2d: Line2d,
+    pub triangle2d: Triangle2d,
+    pub mesh2d: Mesh2d,
 }
 
 impl Default for Client {
@@ -1459,6 +1512,8 @@ impl Client {
             scene2d: Scene2d,
             scene3d: Scene3d,
             line2d: Line2d,
+            triangle2d: Triangle2d,
+            mesh2d: Mesh2d,
         }
     }
 }

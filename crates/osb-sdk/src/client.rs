@@ -197,6 +197,43 @@ impl Client {
         call(value)
     }
 
+    /// Creates a 2D triangle node.
+    pub fn triangle2d_create(
+        request: crate::models::Triangle2dCreateRequest,
+    ) -> Result<crate::models::Node2dInput, Error> {
+        let mut value = json!({
+            "op": "Triangle2d.create",
+            "texturePath": request.texture_path,
+        });
+        if let Some(origin) = request.origin {
+            value["origin"] = json!(origin);
+        }
+        if let Some(size) = request.bitmap_size {
+            value["bitmapSize"] = json!(size);
+        }
+        call(value)
+    }
+
+    /// Creates a 2D mesh node.
+    pub fn mesh2d_create(
+        request: crate::models::Mesh2dCreateRequest,
+    ) -> Result<crate::models::Node2dInput, Error> {
+        let mut value = json!({ "op": "Mesh2d.create" });
+        if let Some(name) = request.name {
+            value["name"] = json!(name);
+        }
+        if let Some(path) = request.texture_path {
+            value["texturePath"] = json!(path);
+        }
+        if let Some(origin) = request.origin {
+            value["origin"] = json!(origin);
+        }
+        if let Some(size) = request.bitmap_size {
+            value["bitmapSize"] = json!(size);
+        }
+        call(value)
+    }
+
     /// The arc length of a curve.
     pub fn curve_length(curve: CurveSpec) -> Result<f64, Error> {
         Ok(call::<ScalarResult>(json!({ "op": "Curve.length", "curve": curve }))?.value)
