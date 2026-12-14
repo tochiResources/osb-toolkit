@@ -24,10 +24,10 @@ type Client struct {
 
 	Core *core.Core
 
-	Audio           *cleanruntime.Audio
-	Generator       *cleanruntime.Generator
-	Helpers         *cleanruntime.Helpers
-	Storyboarding3d *cleanruntime.Storyboarding3d
+	Audio     *cleanruntime.Audio
+	Generator *cleanruntime.Generator
+	Helpers   *cleanruntime.Helpers
+	Scene3d   *cleanruntime.Scene3d
 
 	Diagnostics *libraries.Diagnostics
 	Image       *libraries.Image
@@ -43,17 +43,17 @@ func New() (*Client, error) {
 		return nil, err
 	}
 	return &Client{
-		API:             api,
-		Core:            core.NewCore(api.CoreAPI),
-		Audio:           cleanruntime.NewAudio(api.AudioAPI),
-		Generator:       cleanruntime.NewGenerator(api.GeneratorAPI),
-		Helpers:         cleanruntime.NewHelpers(api.HelpersAPI),
-		Storyboarding3d: cleanruntime.NewStoryboarding3d(api.Storyboarding3dAPI),
-		Diagnostics:     libraries.NewDiagnostics(api.DiagnosticsAPI),
-		Image:           libraries.NewImage(api.ImageAPI),
-		Imagegen:        libraries.NewImagegen(api.ImagegenAPI),
-		Media:           libraries.NewMedia(api.MediaAPI),
-		Optimize:        libraries.NewOptimize(api.OptimizeAPI),
+		API:         api,
+		Core:        core.NewCore(api.CoreAPI),
+		Audio:       cleanruntime.NewAudio(api.AudioAPI),
+		Generator:   cleanruntime.NewGenerator(api.GeneratorAPI),
+		Helpers:     cleanruntime.NewHelpers(api.HelpersAPI),
+		Scene3d:     cleanruntime.NewScene3d(api.Scene3dAPI),
+		Diagnostics: libraries.NewDiagnostics(api.DiagnosticsAPI),
+		Image:       libraries.NewImage(api.ImageAPI),
+		Imagegen:    libraries.NewImagegen(api.ImagegenAPI),
+		Media:       libraries.NewMedia(api.MediaAPI),
+		Optimize:    libraries.NewOptimize(api.OptimizeAPI),
 	}, nil
 }
 

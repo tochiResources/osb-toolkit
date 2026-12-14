@@ -8,8 +8,6 @@ using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Model;
 
 using HelpersApi = tochiRes.osbTK.Api.HelpersAPI;
-using Storyboarding3dApi = tochiRes.osbTK.Api.Storyboarding3dAPI;
-using CleanStoryboarding3d = tochiRes.osbTK.Client.Runtime.Storyboarding3d;
 
 namespace tochiRes.osbTK;
 
@@ -17,14 +15,11 @@ public static partial class osb
 {
     /// <summary>
     /// The 3D storyboard library: a sibling that reuses the whole
-    /// <see cref="Storyboarding"/> surface and adds the 3D -> 2D bake, so the 3D
-    /// API is exposed alongside <see cref="Storyboarding"/>.
+    /// <see cref="Storyboarding"/> surface and adds the 3D motion-graphics
+    /// helpers, so the 3D API is exposed alongside <see cref="Storyboarding"/>.
     /// </summary>
     public static class Storyboarding3d
     {
-        private static readonly CleanStoryboarding3d Client = new(
-            new Storyboarding3dApi(StatelessTransport, StatelessTransport, DefaultConfiguration)
-        );
         private static readonly HelpersApi HelpersClient = new(
             StatelessTransport,
             StatelessTransport,
@@ -46,13 +41,6 @@ public static partial class osb
             /// <summary>Creates a runtime of the given storyboard resolution.</summary>
             public Runtime(double width = 640, double height = 480)
                 : base(width, height) { }
-        }
-
-        /// <summary>Bakes a 3D scene into a 2D storyboard.</summary>
-        public static BakedStoryboard Bake3d(Scene3dInput scene)
-        {
-            ArgumentNullException.ThrowIfNull(scene);
-            return Client.Bake3d(scene);
         }
 
         /// <summary>

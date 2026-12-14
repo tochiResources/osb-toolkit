@@ -48,19 +48,19 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;bake3d&#x60; request: a plain 3D scene.
+ * A &#x60;Scene3d.generate&#x60; request: a plain 3D scene.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
-public class Bake3dRequest {
+public class Scene3dGenerateRequest {
   public static final String SERIALIZED_NAME_INPUT = "input";
   @SerializedName(SERIALIZED_NAME_INPUT)
   @javax.annotation.Nonnull
   private Scene3dInput input;
 
-  public Bake3dRequest() {
+  public Scene3dGenerateRequest() {
   }
 
-  public Bake3dRequest input(@javax.annotation.Nonnull Scene3dInput input) {
+  public Scene3dGenerateRequest input(@javax.annotation.Nonnull Scene3dInput input) {
     this.input = input;
     return this;
   }
@@ -88,8 +88,8 @@ public class Bake3dRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    Bake3dRequest bake3dRequest = (Bake3dRequest) o;
-    return Objects.equals(this.input, bake3dRequest.input);
+    Scene3dGenerateRequest scene3dGenerateRequest = (Scene3dGenerateRequest) o;
+    return Objects.equals(this.input, scene3dGenerateRequest.input);
   }
 
   @Override
@@ -100,7 +100,7 @@ public class Bake3dRequest {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class Bake3dRequest {\n");
+    sb.append("class Scene3dGenerateRequest {\n");
     sb.append("    input: ").append(toIndentedString(input)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -130,25 +130,25 @@ public class Bake3dRequest {
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to Bake3dRequest
+   * @throws IOException if the JSON Element is invalid with respect to Scene3dGenerateRequest
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!Bake3dRequest.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in Bake3dRequest is not found in the empty JSON string", Bake3dRequest.openapiRequiredFields.toString()));
+        if (!Scene3dGenerateRequest.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in Scene3dGenerateRequest is not found in the empty JSON string", Scene3dGenerateRequest.openapiRequiredFields.toString()));
         }
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!Bake3dRequest.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Bake3dRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        if (!Scene3dGenerateRequest.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Scene3dGenerateRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : Bake3dRequest.openapiRequiredFields) {
+      for (String requiredField : Scene3dGenerateRequest.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
@@ -162,22 +162,22 @@ public class Bake3dRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Bake3dRequest.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'Bake3dRequest' and its subtypes
+       if (!Scene3dGenerateRequest.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'Scene3dGenerateRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<Bake3dRequest> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(Bake3dRequest.class));
+       final TypeAdapter<Scene3dGenerateRequest> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(Scene3dGenerateRequest.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<Bake3dRequest>() {
+       return (TypeAdapter<T>) new TypeAdapter<Scene3dGenerateRequest>() {
            @Override
-           public void write(JsonWriter out, Bake3dRequest value) throws IOException {
+           public void write(JsonWriter out, Scene3dGenerateRequest value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public Bake3dRequest read(JsonReader in) throws IOException {
+           public Scene3dGenerateRequest read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -188,18 +188,18 @@ public class Bake3dRequest {
   }
 
   /**
-   * Create an instance of Bake3dRequest given an JSON string
+   * Create an instance of Scene3dGenerateRequest given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of Bake3dRequest
-   * @throws IOException if the JSON string is invalid with respect to Bake3dRequest
+   * @return An instance of Scene3dGenerateRequest
+   * @throws IOException if the JSON string is invalid with respect to Scene3dGenerateRequest
    */
-  public static Bake3dRequest fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, Bake3dRequest.class);
+  public static Scene3dGenerateRequest fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, Scene3dGenerateRequest.class);
   }
 
   /**
-   * Convert an instance of Bake3dRequest to an JSON string
+   * Convert an instance of Scene3dGenerateRequest to an JSON string
    *
    * @return JSON string
    */

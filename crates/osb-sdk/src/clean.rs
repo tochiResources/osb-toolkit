@@ -34,13 +34,6 @@ pub struct ArcOptions {
     pub count: Option<i32>,
 }
 
-/// A `bake3d` request: a plain 3D scene.
-#[derive(Clone, Debug)]
-pub struct Bake3dOptions {
-    /// The 3D scene.
-    pub input: models::Scene3dInput,
-}
-
 /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 #[derive(Clone, Debug)]
 pub struct CommandOptions {
@@ -347,6 +340,13 @@ pub struct RenderShapesOptions {
     pub background: Option<models::RgbaColor>,
 }
 
+/// A `Scene3d.generate` request: a plain 3D scene.
+#[derive(Clone, Debug)]
+pub struct Scene3dGenerateOptions {
+    /// The 3D scene.
+    pub input: models::Scene3dInput,
+}
+
 /// Record a depth index on a segment.
 #[derive(Clone, Debug)]
 pub struct SegmentAddIndexOptions {
@@ -640,12 +640,15 @@ impl Optimize {
     }
 }
 
-/// The clean `Storyboarding3d` client.
-pub struct Storyboarding3d;
+/// The clean `Scene3d` client.
+pub struct Scene3d;
 
-impl Storyboarding3d {
-    pub fn bake3d(&self, options: Bake3dOptions) -> Result<models::BakedStoryboard, Error> {
-        crate::Client::bake3d(options.input)
+impl Scene3d {
+    pub fn generate(
+        &self,
+        options: Scene3dGenerateOptions,
+    ) -> Result<models::BakedStoryboard, Error> {
+        crate::Client::generate_scene3d(options.input)
     }
 }
 
@@ -1028,7 +1031,7 @@ pub struct Client {
     pub image_gen: Imagegen,
     pub media: Media,
     pub optimize: Optimize,
-    pub storyboarding3d: Storyboarding3d,
+    pub scene3d: Scene3d,
 }
 
 impl Default for Client {
@@ -1048,7 +1051,7 @@ impl Client {
             image_gen: Imagegen,
             media: Media,
             optimize: Optimize,
-            storyboarding3d: Storyboarding3d,
+            scene3d: Scene3d,
         }
     }
 }

@@ -17,7 +17,6 @@ from osbtk.models.animation_meta import AnimationMeta
 from osbtk.models.apply_easing_request import ApplyEasingRequest
 from osbtk.models.arc_request import ArcRequest
 from osbtk.models.audio_duration_result import AudioDurationResult
-from osbtk.models.bake3d_request import Bake3dRequest
 from osbtk.models.bake_options_input import BakeOptionsInput
 from osbtk.models.baked_command import BakedCommand
 from osbtk.models.baked_sprite import BakedSprite
@@ -108,6 +107,7 @@ from osbtk.models.random_result import RandomResult
 from osbtk.models.render_shapes_request import RenderShapesRequest
 from osbtk.models.rgba_color import RgbaColor
 from osbtk.models.scalar_result import ScalarResult
+from osbtk.models.scene3d_generate_request import Scene3dGenerateRequest
 from osbtk.models.scene3d_input import Scene3dInput
 from osbtk.models.segment_add_index_request import SegmentAddIndexRequest
 from osbtk.models.segment_change_position_request import SegmentChangePositionRequest

@@ -4,14 +4,14 @@
 `osbtk_sdk.hpp`. It contains the `<X>Options` structs and one class per tag.
 
 - Stateless clients (`Core`, `Audio`, `Diagnostics`, `Optimize`, `Image`,
-  `Imagegen`, `Media`, `Storyboarding3d`, `Helpers`) are members of
+  `Imagegen`, `Media`, `Scene3d`, `Helpers`) are members of
   `osbtk::clean::Client`.
 - `osbtk::clean::Runtime` owns an `sdk::Runtime` and exposes `generator()`,
   `audio()`, `layer(name)` and `sprite(layer, sprite)`.
 - Complex request options are typed structs (`ImageOptions`, `Shape`,
   `RgbaColor`, `ExtractFramesOptions`, ...). Only the contract's free-form
   values stay JSON strings (command `start_json`/`end_json`, helper
-  `input_json` and the `bake3d` scene `input_json`).
+  `input_json` and the `Scene3d.generate` scene `input_json`).
 - Optional fields are `std::optional` where the contract makes them optional.
 
 ```cpp

@@ -1,5 +1,6 @@
 // The 3D storyboard library facade: reuses the storyboarding surface and adds
-// the 3D -> 2D bake and the motion-graphics keyframe helpers.
+// the motion-graphics keyframe helpers. Scene generation is the generated
+// `Scene3d` clean client (`clientkit` or the `Scene3dAPI` service).
 
 package osbtk
 
@@ -164,10 +165,5 @@ type storyboarding3dLib struct {
 }
 
 // Storyboarding3d is the 3D storyboard library: a sibling that reuses the
-// storyboarding surface and adds the bake and the keyframe helpers.
+// storyboarding surface and adds the keyframe helpers.
 var Storyboarding3d = storyboarding3dLib{storyboardingLib: Storyboarding}
-
-// Bake3d bakes a 3D scene into a 2D storyboard.
-func (storyboarding3dLib) Bake3d(scene Scene3dInput) (*BakedStoryboard, error) {
-	return decodeBridge[*BakedStoryboard](map[string]any{"op": "Storyboarding3d.bake3d", "input": scene})
-}

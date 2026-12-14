@@ -268,7 +268,7 @@ function emitGo(contract: Contract): void {
   }
 }
 
-const clientkitRuntime = new Set(['Audio', 'Generator', 'Helpers', 'Storyboarding3d']);
+const clientkitRuntime = new Set(['Audio', 'Generator', 'Helpers', 'Scene3d']);
 const runtimeLive = new Set(['Audio', 'Generator']);
 
 /** Writes the composed clean `clientkit` facade over the generated clients. */

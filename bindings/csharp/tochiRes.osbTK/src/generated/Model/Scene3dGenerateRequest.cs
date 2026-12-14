@@ -29,26 +29,26 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;bake3d&#x60; request: a plain 3D scene.
+    /// A &#x60;Scene3d.generate&#x60; request: a plain 3D scene.
     /// </summary>
-    [DataContract(Name = "Bake3dRequest")]
-    public partial class Bake3dRequest : IValidatableObject
+    [DataContract(Name = "Scene3dGenerateRequest")]
+    public partial class Scene3dGenerateRequest : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="Bake3dRequest" /> class.
+        /// Initializes a new instance of the <see cref="Scene3dGenerateRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected Bake3dRequest() { }
+        protected Scene3dGenerateRequest() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="Bake3dRequest" /> class.
+        /// Initializes a new instance of the <see cref="Scene3dGenerateRequest" /> class.
         /// </summary>
         /// <param name="input">The 3D scene. (required).</param>
-        public Bake3dRequest(Scene3dInput input = default)
+        public Scene3dGenerateRequest(Scene3dInput input = default)
         {
             // to ensure "input" is required (not null)
             if (input == null)
             {
-                throw new ArgumentNullException("input is a required property for Bake3dRequest and cannot be null");
+                throw new ArgumentNullException("input is a required property for Scene3dGenerateRequest and cannot be null");
             }
             this.Input = input;
         }
@@ -67,7 +67,7 @@ namespace tochiRes.osbTK.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class Bake3dRequest {\n");
+            sb.Append("class Scene3dGenerateRequest {\n");
             sb.Append("  Input: ").Append(Input).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

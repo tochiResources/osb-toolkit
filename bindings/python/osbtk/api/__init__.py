@@ -11,6 +11,6 @@ from osbtk.api.imagegen_api import ImagegenAPI
 from osbtk.api.layer_api import LayerAPI
 from osbtk.api.media_api import MediaAPI
 from osbtk.api.optimize_api import OptimizeAPI
+from osbtk.api.scene3d_api import Scene3dAPI
 from osbtk.api.sprite_api import SpriteAPI
-from osbtk.api.storyboarding3d_api import Storyboarding3dAPI
 

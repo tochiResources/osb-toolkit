@@ -12,7 +12,6 @@ import moe.tochi.osbtk.bridge.BridgeInterceptor;
 import moe.tochi.osbtk.bridge.NativeBridge;
 import moe.tochi.osbtk.model.ApplyEasingRequest;
 import moe.tochi.osbtk.model.ArcRequest;
-import moe.tochi.osbtk.model.Bake3dRequest;
 import moe.tochi.osbtk.model.BakedStoryboard;
 import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.Box2;
@@ -765,15 +764,26 @@ public final class osb {
         }
     }
 
+    /** The 3D scene library: generate 2D command spans from a scene. */
+    public static final class Scene3d {
+        private static final moe.tochi.osbtk.client.runtime.Scene3d CLIENT =
+                new moe.tochi.osbtk.client.runtime.Scene3d(
+                        new moe.tochi.osbtk.api.Scene3dAPI(statelessClient()));
+
+        private Scene3d() {}
+
+        /** Generates a 3D scene into a 2D storyboard. */
+        public static BakedStoryboard generate(Scene3dInput scene) throws ApiException {
+            return CLIENT.generate(scene);
+        }
+    }
+
     /**
      * The 3D storyboard library: a sibling that reuses the whole
-     * {@link Storyboarding} surface and adds the 3D -> 2D bake, so the 3D API is
-     * exposed alongside {@link Storyboarding}.
+     * {@link Storyboarding} surface and adds the 3D motion-graphics helpers,
+     * so the 3D API is exposed alongside {@link Storyboarding}.
      */
     public static final class Storyboarding3d {
-        private static final moe.tochi.osbtk.client.runtime.Storyboarding3d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Storyboarding3d(
-                        new moe.tochi.osbtk.api.Storyboarding3dAPI(statelessClient()));
         private static final moe.tochi.osbtk.api.HelpersAPI HelpersClient = new moe.tochi.osbtk.api.HelpersAPI(statelessClient());
 
         private Storyboarding3d() {}
@@ -786,11 +796,6 @@ public final class osb {
         /** Parses a `.osb` storyboard (shared with {@link Storyboarding}). */
         public static ParseOsbResult parseOsb(String text) throws ApiException {
             return Storyboarding.parseOsb(text);
-        }
-
-        /** Bakes a 3D scene into a 2D storyboard. */
-        public static BakedStoryboard bake3d(Scene3dInput scene) throws ApiException {
-            return CLIENT.bake3d(scene);
         }
 
         /**

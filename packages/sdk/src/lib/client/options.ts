@@ -60,20 +60,6 @@ export function isArcOptions(value: unknown): value is ArcOptions {
 }
 
 /**
- * A `bake3d` request: a plain 3D scene.
- */
-export interface Bake3dOptions {
-    /**
-     * The 3D scene.
-     */
-    input: Scene3dInput;
-}
-
-export function isBake3dOptions(value: unknown): value is Bake3dOptions {
-    return typeof value === 'object' && value !== null && 'input' in value;
-}
-
-/**
  * A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
  * depending on `kind`.
  */
@@ -687,6 +673,20 @@ export interface RenderShapesOptions {
 
 export function isRenderShapesOptions(value: unknown): value is RenderShapesOptions {
     return typeof value === 'object' && value !== null && 'height' in value && 'output' in value && 'shapes' in value && 'width' in value;
+}
+
+/**
+ * A `Scene3d.generate` request: a plain 3D scene.
+ */
+export interface Scene3dGenerateOptions {
+    /**
+     * The 3D scene.
+     */
+    input: Scene3dInput;
+}
+
+export function isScene3dGenerateOptions(value: unknown): value is Scene3dGenerateOptions {
+    return typeof value === 'object' && value !== null && 'input' in value;
 }
 
 /**

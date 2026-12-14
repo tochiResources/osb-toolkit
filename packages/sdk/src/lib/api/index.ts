@@ -10,5 +10,5 @@ export * from './ImagegenAPI';
 export * from './LayerAPI';
 export * from './MediaAPI';
 export * from './OptimizeAPI';
+export * from './Scene3dAPI';
 export * from './SpriteAPI';
-export * from './Storyboarding3dAPI';

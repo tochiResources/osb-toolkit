@@ -28,6 +28,10 @@ export function generateDocs(): void {
     );
 
     mkdirSync(join(output, 'models'), { recursive: true });
+    // Models can be renamed or removed by a contract change, so clear the
+    // generated pages before writing the fresh set.
+    rmSync(join(output, 'models'), { recursive: true, force: true });
+    mkdirSync(join(output, 'models'), { recursive: true });
     const modelFiles = readdirSync(join(out, 'Models')).filter(file => file.endsWith('.md'));
     for (const file of modelFiles) {
       const text = readFileSync(join(out, 'Models', file), 'utf8')

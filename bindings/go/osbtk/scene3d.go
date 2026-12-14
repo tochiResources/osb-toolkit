@@ -18,32 +18,32 @@ import (
 	"net/url"
 )
 
-// Storyboarding3dAPIService Storyboarding3dAPI service
-type Storyboarding3dAPIService service
+// Scene3dAPIService Scene3dAPI service
+type Scene3dAPIService service
 
-type Storyboarding3dAPIBake3dRequest struct {
-	ctx           context.Context
-	ApiService    *Storyboarding3dAPIService
-	bake3dRequest *Bake3dRequest
+type Scene3dAPIGenerateRequest struct {
+	ctx                    context.Context
+	ApiService             *Scene3dAPIService
+	scene3dGenerateRequest *Scene3dGenerateRequest
 }
 
-func (r Storyboarding3dAPIBake3dRequest) Bake3dRequest(bake3dRequest Bake3dRequest) Storyboarding3dAPIBake3dRequest {
-	r.bake3dRequest = &bake3dRequest
+func (r Scene3dAPIGenerateRequest) Scene3dGenerateRequest(scene3dGenerateRequest Scene3dGenerateRequest) Scene3dAPIGenerateRequest {
+	r.scene3dGenerateRequest = &scene3dGenerateRequest
 	return r
 }
 
-func (r Storyboarding3dAPIBake3dRequest) Execute() (*BakedStoryboard, *http.Response, error) {
-	return r.ApiService.bake3dExecute(r)
+func (r Scene3dAPIGenerateRequest) Execute() (*BakedStoryboard, *http.Response, error) {
+	return r.ApiService.generateExecute(r)
 }
 
 /*
-Bake3d Method for Bake3d
+Generate Method for Generate
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Storyboarding3dAPIBake3dRequest
+	@return Scene3dAPIGenerateRequest
 */
-func (a *Storyboarding3dAPIService) Bake3d(ctx context.Context) Storyboarding3dAPIBake3dRequest {
-	return Storyboarding3dAPIBake3dRequest{
+func (a *Scene3dAPIService) Generate(ctx context.Context) Scene3dAPIGenerateRequest {
+	return Scene3dAPIGenerateRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -52,7 +52,7 @@ func (a *Storyboarding3dAPIService) Bake3d(ctx context.Context) Storyboarding3dA
 // Execute executes the request
 //
 //	@return BakedStoryboard
-func (a *Storyboarding3dAPIService) bake3dExecute(r Storyboarding3dAPIBake3dRequest) (*BakedStoryboard, *http.Response, error) {
+func (a *Scene3dAPIService) generateExecute(r Scene3dAPIGenerateRequest) (*BakedStoryboard, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,18 +60,18 @@ func (a *Storyboarding3dAPIService) bake3dExecute(r Storyboarding3dAPIBake3dRequ
 		localVarReturnValue *BakedStoryboard
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Storyboarding3dAPIService.Bake3d")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dAPIService.Generate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Storyboarding3d.bake3d"
+	localVarPath := localBasePath + "/bridge/Scene3d.generate"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.bake3dRequest == nil {
-		return localVarReturnValue, nil, reportError("bake3dRequest is required and must be specified")
+	if r.scene3dGenerateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene3dGenerateRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -92,7 +92,7 @@ func (a *Storyboarding3dAPIService) bake3dExecute(r Storyboarding3dAPIBake3dRequ
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.bake3dRequest
+	localVarPostBody = r.scene3dGenerateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

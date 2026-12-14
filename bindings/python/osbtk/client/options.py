@@ -39,12 +39,6 @@ class ArcOptions:
     count: Optional[int] = None
 
 @dataclass
-class Bake3dOptions:
-    """A `bake3d` request: a plain 3D scene."""
-    # The 3D scene.
-    input: Scene3dInput
-
-@dataclass
 class CommandOptions:
     """A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
 depending on `kind`."""
@@ -327,6 +321,12 @@ class RenderShapesOptions:
     output: str
     # The background colour (default transparent).
     background: Optional[RgbaColor] = None
+
+@dataclass
+class Scene3dGenerateOptions:
+    """A `Scene3d.generate` request: a plain 3D scene."""
+    # The 3D scene.
+    input: Scene3dInput
 
 @dataclass
 class SegmentAddIndexOptions:

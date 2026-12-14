@@ -193,7 +193,7 @@ public class SdkTests
         foreach (JToken testCase in (JArray)corpus["cases"]!)
         {
             Scene3dInput scene = testCase["input"]!.ToObject<Scene3dInput>()!;
-            BakedStoryboard baked = Entry.Storyboarding3d.Bake3d(scene);
+            BakedStoryboard baked = Entry.Scene3d.Generate(scene);
             IReadOnlyList<BakedSprite> sprites = baked.Sprites;
             JToken expect = testCase["expect"]!;
 
@@ -219,7 +219,7 @@ public class SdkTests
             camera: new Camera3dInput(position: [new Keyframe3(time: 0, value: [0, 0, 5])]),
             options: new BakeOptionsInput(endTime: 0)
         );
-        BakedStoryboard baked = Entry.Storyboarding3d.Bake3d(scene);
+        BakedStoryboard baked = Entry.Scene3d.Generate(scene);
         Assert.Single(baked.Sprites);
         Assert.Equal("sb/dot.png", baked.Sprites[0].SpritePath);
         Assert.NotEmpty(baked.Sprites[0].Commands);

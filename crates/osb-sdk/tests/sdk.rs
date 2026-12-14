@@ -315,7 +315,7 @@ fn bakes_a_typed_scene_and_evaluates_custom_easing() {
         })),
     };
 
-    let baked = Client::bake3d(scene).unwrap();
+    let baked = Client::generate_scene3d(scene).unwrap();
     assert_eq!(baked.sprites.len(), 1);
     assert_eq!(baked.sprites[0].sprite_path, "sb/dot.png");
     assert!(!baked.sprites[0].commands.is_empty());

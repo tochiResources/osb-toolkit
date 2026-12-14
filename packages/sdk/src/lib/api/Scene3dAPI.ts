@@ -14,36 +14,36 @@
 
 import * as runtime from '../runtime';
 import {
-    type Bake3dRequest,
-    Bake3dRequestFromJSON,
-    Bake3dRequestToJSON,
-} from '../models/Bake3dRequest';
-import {
     type BakedStoryboard,
     BakedStoryboardFromJSON,
     BakedStoryboardToJSON,
 } from '../models/BakedStoryboard';
+import {
+    type Scene3dGenerateRequest,
+    Scene3dGenerateRequestFromJSON,
+    Scene3dGenerateRequestToJSON,
+} from '../models/Scene3dGenerateRequest';
 
-export interface ApiStoryboarding3dAPIBake3dOperationRequest {
+export interface ApiScene3dAPIGenerateRequest {
     /**
      * 
      */
-    bake3dRequest: Bake3dRequest;
+    scene3dGenerateRequest: Scene3dGenerateRequest;
 }
 
 /**
  * 
  */
-export class Storyboarding3dAPI extends runtime.BaseAPI {
+export class Scene3dAPI extends runtime.BaseAPI {
 
     /**
-     * Creates request options for bake3d without sending the request
+     * Creates request options for generate without sending the request
      */
-    protected async _bake3dRequestOpts(requestParameters: ApiStoryboarding3dAPIBake3dOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['bake3dRequest'] == null) {
+    protected async _generateRequestOpts(requestParameters: ApiScene3dAPIGenerateRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dGenerateRequest'] == null) {
             throw new runtime.RequiredError(
-                'bake3dRequest',
-                'Required parameter "bake3dRequest" was null or undefined when calling bake3d().'
+                'scene3dGenerateRequest',
+                'Required parameter "scene3dGenerateRequest" was null or undefined when calling generate().'
             );
         }
 
@@ -54,21 +54,21 @@ export class Storyboarding3dAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/bridge/Storyboarding3d.bake3d`;
+        let urlPath = `/bridge/Scene3d.generate`;
 
         return {
             path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Bake3dRequestToJSON(requestParameters['bake3dRequest']),
+            body: Scene3dGenerateRequestToJSON(requestParameters['scene3dGenerateRequest']),
         };
     }
 
     /**
      */
-    protected async _bake3dRaw(requestParameters: ApiStoryboarding3dAPIBake3dOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BakedStoryboard>> {
-        const requestOptions = await this._bake3dRequestOpts(requestParameters);
+    protected async _generateRaw(requestParameters: ApiScene3dAPIGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BakedStoryboard>> {
+        const requestOptions = await this._generateRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => BakedStoryboardFromJSON(jsonValue));
@@ -76,8 +76,8 @@ export class Storyboarding3dAPI extends runtime.BaseAPI {
 
     /**
      */
-    async bake3d(bake3dRequest: Bake3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BakedStoryboard> {
-        const response = await this._bake3dRaw({ bake3dRequest: bake3dRequest }, initOverrides);
+    async generate(scene3dGenerateRequest: Scene3dGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BakedStoryboard> {
+        const response = await this._generateRaw({ scene3dGenerateRequest: scene3dGenerateRequest }, initOverrides);
         return await response.value();
     }
 

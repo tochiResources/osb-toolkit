@@ -135,12 +135,6 @@ struct ArcOptions {
     int count = 64;
 };
 
-/// A `bake3d` request: a plain 3D scene.
-struct Bake3dOptions {
-    /// The 3D scene as JSON.
-    std::string input_json = "{}";
-};
-
 /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 struct CommandOptions {
     /// The command kind.
@@ -418,6 +412,12 @@ struct RenderShapesOptions {
     std::vector<Shape> shapes = {};
     /// The background colour (default transparent).
     std::optional<RgbaColor> background;
+};
+
+/// A `Scene3d.generate` request: a plain 3D scene.
+struct Scene3dGenerateOptions {
+    /// The 3D scene as JSON.
+    std::string input_json = "{}";
 };
 
 /// Record a depth index on a segment.
@@ -903,18 +903,18 @@ private:
     sdk::Media impl_;
 };
 
-/// The clean `Storyboarding3d` client.
-class Storyboarding3d {
+/// The clean `Scene3d` client.
+class Scene3d {
 public:
-    explicit Storyboarding3d(const Library& library) : impl_(library) {}
+    explicit Scene3d(const Library& library) : impl_(library) {}
 
-    /// A `bake3d` request: a plain 3D scene.
-    Json bake3d(const Bake3dOptions& options) const {
-        return impl_.bake3d(options.input_json);
+    /// A `Scene3d.generate` request: a plain 3D scene.
+    Json generate(const Scene3dGenerateOptions& options) const {
+        return impl_.generate(options.input_json);
     }
 
 private:
-    sdk::Storyboarding3d impl_;
+    sdk::Scene3d impl_;
 };
 
 /// The clean `Helpers` client.
@@ -943,7 +943,7 @@ public:
 
 private:
     const Library* library_;
-    sdk::Storyboarding3d::Helpers impl_;
+    sdk::Scene3d::Helpers impl_;
 };
 
 /// The clean `Generator` client bound to a live runtime.
@@ -1193,7 +1193,7 @@ public:
           image(library),
           image_gen(library),
           media(library),
-          storyboarding3d(library),
+          scene3d(library),
           helpers(library) {}
 
     Core core;
@@ -1203,7 +1203,7 @@ public:
     Image image;
     ImageGen image_gen;
     Media media;
-    Storyboarding3d storyboarding3d;
+    Scene3d scene3d;
     Helpers helpers;
 };
 

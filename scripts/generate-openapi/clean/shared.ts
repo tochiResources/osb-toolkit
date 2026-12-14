@@ -37,7 +37,7 @@ export interface Contract {
 }
 
 const core = new Set(['Core']);
-const runtime = new Set(['Audio', 'Generator', 'Helpers', 'Layer', 'Sprite', 'Storyboarding3d']);
+const runtime = new Set(['Audio', 'Generator', 'Helpers', 'Layer', 'Sprite', 'Scene3d']);
 
 export function sectionOf(tag: string): 'runtime' | 'core' | 'libraries' {
   if (core.has(tag)) return 'core';

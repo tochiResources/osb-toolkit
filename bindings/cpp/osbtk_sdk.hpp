@@ -561,15 +561,15 @@ protected:
     }
 };
 
-/// The 3D storyboard library: a sibling that reuses the `Storyboarding` surface
-/// (via inheritance) and adds the 3D -> 2D bake.
-class Storyboarding3d : public Storyboarding {
+/// The 3D scene library: a sibling that reuses the `Storyboarding` surface (via
+/// inheritance) and adds scene generation.
+class Scene3d : public Storyboarding {
 public:
     using Storyboarding::Storyboarding;
 
-    /// Bakes a 3D scene into a 2D storyboard.
-    Json bake3d(const std::string& input_json) const {
-        return call("Storyboarding3d.bake3d", "{\"input\":" + input_json + "}");
+    /// Generates a 3D scene into a 2D storyboard.
+    Json generate(const std::string& input_json) const {
+        return call("Scene3d.generate", "{\"input\":" + input_json + "}");
     }
 
     /// The 3D motion-graphics keyframe helpers: pure keyframe-channel
@@ -1357,9 +1357,9 @@ private:
 
 /// The stateless SDK entry point: version and easing over the storyboarding and
 /// 3D libraries (which it reuses by inheritance).
-class Client : public Storyboarding3d {
+class Client : public Scene3d {
 public:
-    using Storyboarding3d::Storyboarding3d;
+    using Scene3d::Scene3d;
 
     std::string version() const { return library_->version(); }
 

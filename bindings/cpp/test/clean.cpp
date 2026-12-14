@@ -115,10 +115,10 @@ int main() {
         return fail("clean runtime discard sprite");
     }
 
-    osbtk::sdk::Json baked = clean.storyboarding3d.bake3d(
+    osbtk::sdk::Json baked = clean.scene3d.generate(
         {"{\"nodes\":[{\"sprite\":\"sb/dot.png\"}],\"camera\":{\"position\":[{\"time\":0,\"value\":[0,0,5]}]}}"});
     if (baked.find("sprites") == nullptr || baked.at("sprites").array().size() != 1) {
-        return fail("clean bake3d");
+        return fail("clean scene3d generate");
     }
 
     osbtk::clean::RenderShapesOptions shapes;

@@ -43,11 +43,11 @@ pub use media::{
 pub use model::{AnimationMeta, Handle, LayerHandle, SpriteInfo, SpriteState};
 pub use optimize::{OptimizeOptionsInput, OptimizeRequest, OptimizeResult, OptimizeStats};
 pub use request::{
-    ApplyEasingRequest, Bake3dRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
+    ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
     CurveSampleRequest, EasingValueRequest, FftRequest, GetFftRequest, GetOriginVectorRequest,
     HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomRequest,
-    SegmentAddIndexRequest, SegmentChangePositionRequest, SegmentRequest,
+    Scene3dGenerateRequest, SegmentAddIndexRequest, SegmentChangePositionRequest, SegmentRequest,
     SegmentReverseDepthRequest, SimplifyRequest, SpriteTimeRequest, StartLoopGroupRequest,
     StartTriggerGroupRequest, TextRequest, TimeRequest,
 };

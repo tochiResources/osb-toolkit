@@ -11,18 +11,18 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Bake3dRequest : A `bake3d` request: a plain 3D scene.
+/// Scene3dGenerateRequest : A `Scene3d.generate` request: a plain 3D scene.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Bake3dRequest {
+pub struct Scene3dGenerateRequest {
     /// The 3D scene.
     #[serde(rename = "input")]
     pub input: Box<models::Scene3dInput>,
 }
 
-impl Bake3dRequest {
-    /// A `bake3d` request: a plain 3D scene.
-    pub fn new(input: models::Scene3dInput) -> Bake3dRequest {
-        Bake3dRequest {
+impl Scene3dGenerateRequest {
+    /// A `Scene3d.generate` request: a plain 3D scene.
+    pub fn new(input: models::Scene3dInput) -> Scene3dGenerateRequest {
+        Scene3dGenerateRequest {
             input: Box::new(input),
         }
     }

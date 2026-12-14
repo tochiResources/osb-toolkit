@@ -10,9 +10,9 @@ use crate::enums::{Easing, OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
 use crate::math::Vector2;
 use crate::storyboarding3d::Scene3dInput;
 
-/// A `bake3d` request: a plain 3D scene.
+/// A `Scene3d.generate` request: a plain 3D scene.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
-pub struct Bake3dRequest {
+pub struct Scene3dGenerateRequest {
     /// The 3D scene.
     pub input: Scene3dInput,
 }

@@ -63,17 +63,17 @@ int main() {
     }
 
     // M28: the 3D library reuses the storyboarding surface.
-    osbtk::sdk::Storyboarding3d storyboarding3d(lib);
-    osbtk::sdk::Beatmap reused = storyboarding3d.parse_beatmap(
+    osbtk::sdk::Scene3d scene3d(lib);
+    osbtk::sdk::Beatmap reused = scene3d.parse_beatmap(
         "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
         "[TimingPoints]\n0,500,4,2,1,100,1,0\n[HitObjects]\n256,192,1000,1,0\n");
     if (reused.audio_filename != "song.mp3") {
-        return fail("storyboarding3d beatmap audio: " + reused.audio_filename);
+        return fail("scene3d beatmap audio: " + reused.audio_filename);
     }
-    osbtk::sdk::Json baked = storyboarding3d.bake3d(
+    osbtk::sdk::Json baked = scene3d.generate(
         "{\"nodes\":[{\"sprite\":\"sb/dot.png\"}],\"camera\":{\"position\":[{\"time\":0,\"value\":[0,0,5]}]}}");
     if (baked.find("sprites") == nullptr || baked.at("sprites").array().size() != 1) {
-        return fail("storyboarding3d bake3d sprites");
+        return fail("scene3d generate sprites");
     }
 
     osbtk::sdk::Curve curve_lib(lib);
@@ -249,7 +249,7 @@ int main() {
         return fail("runtime state x: " + std::to_string(state.position.x));
     }
 
-    osbtk::sdk::Storyboarding3d::Helpers::Channel channel;
+    osbtk::sdk::Scene3d::Helpers::Channel channel;
     channel.keys.push_back({0.0, {1.0, 2.0}});
     channel.keys.push_back({100.0, {3.0, 4.0}});
     auto scaled = client.helpers().scale_keyframes(channel, 2.0);

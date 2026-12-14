@@ -52,17 +52,6 @@ public sealed class ArcOptions
 }
 
 /// <summary>
-/// A `bake3d` request: a plain 3D scene.
-/// </summary>
-public sealed class Bake3dOptions
-{
-    /// <summary>
-    /// The 3D scene.
-    /// </summary>
-    public Scene3dInput Input { get; set; }
-}
-
-/// <summary>
 /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
 /// depending on `kind`.
 /// </summary>
@@ -660,6 +649,17 @@ public sealed class RenderShapesOptions
     /// The canvas width in pixels.
     /// </summary>
     public int Width { get; set; }
+}
+
+/// <summary>
+/// A `Scene3d.generate` request: a plain 3D scene.
+/// </summary>
+public sealed class Scene3dGenerateOptions
+{
+    /// <summary>
+    /// The 3D scene.
+    /// </summary>
+    public Scene3dInput Input { get; set; }
 }
 
 /// <summary>

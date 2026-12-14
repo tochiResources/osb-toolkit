@@ -26,16 +26,16 @@ namespace tochiRes.osbTK.Api
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public interface IStoryboarding3dAPISync : IApiAccessor
+    public interface IScene3dAPISync : IApiAccessor
     {
         #region Synchronous Operations
         /// <summary>
         /// 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bake3dRequest"></param>
+        /// <param name="scene3dGenerateRequest"></param>
         /// <returns>BakedStoryboard</returns>
-        BakedStoryboard Bake3d(Bake3dRequest bake3dRequest);
+        BakedStoryboard Generate(Scene3dGenerateRequest scene3dGenerateRequest);
 
         /// <summary>
         /// 
@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Api
         /// 
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bake3dRequest"></param>
+        /// <param name="scene3dGenerateRequest"></param>
         /// <returns>ApiResponse of BakedStoryboard</returns>
         #endregion Synchronous Operations
     }
@@ -52,7 +52,7 @@ namespace tochiRes.osbTK.Api
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public interface IStoryboarding3dAPIAsync : IApiAccessor
+    public interface IScene3dAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
         /// <summary>
@@ -62,10 +62,10 @@ namespace tochiRes.osbTK.Api
         /// 
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bake3dRequest"></param>
+        /// <param name="scene3dGenerateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BakedStoryboard</returns>
-        System.Threading.Tasks.Task<BakedStoryboard> Bake3dAsync(Bake3dRequest bake3dRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<BakedStoryboard> GenerateAsync(Scene3dGenerateRequest scene3dGenerateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -74,7 +74,7 @@ namespace tochiRes.osbTK.Api
         /// 
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bake3dRequest"></param>
+        /// <param name="scene3dGenerateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BakedStoryboard)</returns>
         #endregion Asynchronous Operations
@@ -83,7 +83,7 @@ namespace tochiRes.osbTK.Api
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public interface IStoryboarding3dAPI : IStoryboarding3dAPISync, IStoryboarding3dAPIAsync
+    public interface IScene3dAPI : IScene3dAPISync, IScene3dAPIAsync
     {
 
     }
@@ -91,29 +91,29 @@ namespace tochiRes.osbTK.Api
     /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
-    public partial class Storyboarding3dAPI : IDisposable, IStoryboarding3dAPI
+    public partial class Scene3dAPI : IDisposable, IScene3dAPI
     {
         private tochiRes.osbTK.Client.ExceptionFactory _exceptionFactory = (name, response) => null;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Storyboarding3dAPI"/> class.
+        /// Initializes a new instance of the <see cref="Scene3dAPI"/> class.
         /// **IMPORTANT** This will also create an instance of HttpClient, which is less than ideal.
         /// It's better to reuse the <see href="https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests#issues-with-the-original-httpclient-class-available-in-net">HttpClient and HttpClientHandler</see>.
         /// </summary>
         /// <returns></returns>
-        public Storyboarding3dAPI() : this((string)null)
+        public Scene3dAPI() : this((string)null)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Storyboarding3dAPI"/> class.
+        /// Initializes a new instance of the <see cref="Scene3dAPI"/> class.
         /// **IMPORTANT** This will also create an instance of HttpClient, which is less than ideal.
         /// It's better to reuse the <see href="https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests#issues-with-the-original-httpclient-class-available-in-net">HttpClient and HttpClientHandler</see>.
         /// </summary>
         /// <param name="basePath">The target service's base path in URL format.</param>
         /// <exception cref="ArgumentException"></exception>
         /// <returns></returns>
-        public Storyboarding3dAPI(string basePath)
+        public Scene3dAPI(string basePath)
         {
             this.Configuration = tochiRes.osbTK.Client.Configuration.MergeConfigurations(
                 tochiRes.osbTK.Client.GlobalConfiguration.Instance,
@@ -126,14 +126,14 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Storyboarding3dAPI"/> class using Configuration object.
+        /// Initializes a new instance of the <see cref="Scene3dAPI"/> class using Configuration object.
         /// **IMPORTANT** This will also create an instance of HttpClient, which is less than ideal.
         /// It's better to reuse the <see href="https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests#issues-with-the-original-httpclient-class-available-in-net">HttpClient and HttpClientHandler</see>.
         /// </summary>
         /// <param name="configuration">An instance of Configuration.</param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <returns></returns>
-        public Storyboarding3dAPI(tochiRes.osbTK.Client.Configuration configuration)
+        public Scene3dAPI(tochiRes.osbTK.Client.Configuration configuration)
         {
             if (configuration == null) throw new ArgumentNullException("configuration");
 
@@ -148,7 +148,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Storyboarding3dAPI"/> class.
+        /// Initializes a new instance of the <see cref="Scene3dAPI"/> class.
         /// </summary>
         /// <param name="client">An instance of HttpClient.</param>
         /// <param name="handler">An optional instance of HttpClientHandler that is used by HttpClient.</param>
@@ -158,12 +158,12 @@ namespace tochiRes.osbTK.Api
         /// Some configuration settings will not be applied without passing an HttpClientHandler.
         /// The features affected are: Setting and Retrieving Cookies, Client Certificates, Proxy settings.
         /// </remarks>
-        public Storyboarding3dAPI(HttpClient client, HttpClientHandler handler = null) : this(client, (string)null, handler)
+        public Scene3dAPI(HttpClient client, HttpClientHandler handler = null) : this(client, (string)null, handler)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Storyboarding3dAPI"/> class.
+        /// Initializes a new instance of the <see cref="Scene3dAPI"/> class.
         /// </summary>
         /// <param name="client">An instance of HttpClient.</param>
         /// <param name="basePath">The target service's base path in URL format.</param>
@@ -175,7 +175,7 @@ namespace tochiRes.osbTK.Api
         /// Some configuration settings will not be applied without passing an HttpClientHandler.
         /// The features affected are: Setting and Retrieving Cookies, Client Certificates, Proxy settings.
         /// </remarks>
-        public Storyboarding3dAPI(HttpClient client, string basePath, HttpClientHandler handler = null)
+        public Scene3dAPI(HttpClient client, string basePath, HttpClientHandler handler = null)
         {
             if (client == null) throw new ArgumentNullException("client");
 
@@ -190,7 +190,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Storyboarding3dAPI"/> class using Configuration object.
+        /// Initializes a new instance of the <see cref="Scene3dAPI"/> class using Configuration object.
         /// </summary>
         /// <param name="client">An instance of HttpClient.</param>
         /// <param name="configuration">An instance of Configuration.</param>
@@ -201,7 +201,7 @@ namespace tochiRes.osbTK.Api
         /// Some configuration settings will not be applied without passing an HttpClientHandler.
         /// The features affected are: Setting and Retrieving Cookies, Client Certificates, Proxy settings.
         /// </remarks>
-        public Storyboarding3dAPI(HttpClient client, tochiRes.osbTK.Client.Configuration configuration, HttpClientHandler handler = null)
+        public Scene3dAPI(HttpClient client, tochiRes.osbTK.Client.Configuration configuration, HttpClientHandler handler = null)
         {
             if (configuration == null) throw new ArgumentNullException("configuration");
             if (client == null) throw new ArgumentNullException("client");
@@ -217,14 +217,14 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Storyboarding3dAPI"/> class
+        /// Initializes a new instance of the <see cref="Scene3dAPI"/> class
         /// using a Configuration object and client instance.
         /// </summary>
         /// <param name="client">The client interface for synchronous API access.</param>
         /// <param name="asyncClient">The client interface for asynchronous API access.</param>
         /// <param name="configuration">The configuration object.</param>
         /// <exception cref="ArgumentNullException"></exception>
-        public Storyboarding3dAPI(tochiRes.osbTK.Client.ISynchronousClient client, tochiRes.osbTK.Client.IAsynchronousClient asyncClient, tochiRes.osbTK.Client.IReadableConfiguration configuration)
+        public Scene3dAPI(tochiRes.osbTK.Client.ISynchronousClient client, tochiRes.osbTK.Client.IAsynchronousClient asyncClient, tochiRes.osbTK.Client.IReadableConfiguration configuration)
         {
             if (client == null) throw new ArgumentNullException("client");
             if (asyncClient == null) throw new ArgumentNullException("asyncClient");
@@ -294,11 +294,11 @@ namespace tochiRes.osbTK.Api
         ///  
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bake3dRequest"></param>
+        /// <param name="scene3dGenerateRequest"></param>
         /// <returns>BakedStoryboard</returns>
-        public BakedStoryboard Bake3d(Bake3dRequest bake3dRequest)
+        public BakedStoryboard Generate(Scene3dGenerateRequest scene3dGenerateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<BakedStoryboard> localVarResponse = _Bake3dWithHttpInfo(bake3dRequest);
+            tochiRes.osbTK.Client.ApiResponse<BakedStoryboard> localVarResponse = _GenerateWithHttpInfo(scene3dGenerateRequest);
             return localVarResponse.Data;
         }
 
@@ -306,13 +306,13 @@ namespace tochiRes.osbTK.Api
         ///  
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bake3dRequest"></param>
+        /// <param name="scene3dGenerateRequest"></param>
         /// <returns>ApiResponse of BakedStoryboard</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<BakedStoryboard> _Bake3dWithHttpInfo(Bake3dRequest bake3dRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<BakedStoryboard> _GenerateWithHttpInfo(Scene3dGenerateRequest scene3dGenerateRequest)
         {
-            // verify the required parameter 'bake3dRequest' is set
-            if (bake3dRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'bake3dRequest' when calling Storyboarding3dAPI->Bake3d");
+            // verify the required parameter 'scene3dGenerateRequest' is set
+            if (scene3dGenerateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene3dGenerateRequest' when calling Scene3dAPI->Generate");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -331,15 +331,15 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = bake3dRequest;
+            localVarRequestOptions.Data = scene3dGenerateRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<BakedStoryboard>("/bridge/Storyboarding3d.bake3d", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<BakedStoryboard>("/bridge/Scene3d.generate", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
-                Exception _exception = this.ExceptionFactory("Bake3d", localVarResponse);
+                Exception _exception = this.ExceptionFactory("Generate", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -350,12 +350,12 @@ namespace tochiRes.osbTK.Api
         ///  
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bake3dRequest"></param>
+        /// <param name="scene3dGenerateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of BakedStoryboard</returns>
-        public async System.Threading.Tasks.Task<BakedStoryboard> Bake3dAsync(Bake3dRequest bake3dRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<BakedStoryboard> GenerateAsync(Scene3dGenerateRequest scene3dGenerateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<BakedStoryboard> localVarResponse = await _Bake3dWithHttpInfoAsync(bake3dRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<BakedStoryboard> localVarResponse = await _GenerateWithHttpInfoAsync(scene3dGenerateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -363,14 +363,14 @@ namespace tochiRes.osbTK.Api
         ///  
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bake3dRequest"></param>
+        /// <param name="scene3dGenerateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BakedStoryboard)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<BakedStoryboard>> _Bake3dWithHttpInfoAsync(Bake3dRequest bake3dRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<BakedStoryboard>> _GenerateWithHttpInfoAsync(Scene3dGenerateRequest scene3dGenerateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'bake3dRequest' is set
-            if (bake3dRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'bake3dRequest' when calling Storyboarding3dAPI->Bake3d");
+            // verify the required parameter 'scene3dGenerateRequest' is set
+            if (scene3dGenerateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene3dGenerateRequest' when calling Scene3dAPI->Generate");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -391,16 +391,16 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = bake3dRequest;
+            localVarRequestOptions.Data = scene3dGenerateRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<BakedStoryboard>("/bridge/Storyboarding3d.bake3d", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BakedStoryboard>("/bridge/Scene3d.generate", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
-                Exception _exception = this.ExceptionFactory("Bake3d", localVarResponse);
+                Exception _exception = this.ExceptionFactory("Generate", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

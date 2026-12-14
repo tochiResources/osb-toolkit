@@ -22,7 +22,7 @@ const rustCleanTags = [
   'Imagegen',
   'Media',
   'Optimize',
-  'Storyboarding3d',
+  'Scene3d',
 ] as const;
 
 /** The handle-bound runtime tags; their clients borrow a `Runtime`. */
@@ -183,8 +183,8 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::encode_video(models::EncodeVideoRequest {\n            codec: options.codec.map(Some),\n            crf: options.crf.map(Some),\n            fps: options.fps,\n            input_pattern: options.input_pattern,\n            output: options.output,\n        })';
     case 'Media.extractAudio':
       return 'crate::Client::extract_audio(&options.input, &options.output)';
-    case 'Storyboarding3d.bake3d':
-      return 'crate::Client::bake3d(options.input)';
+    case 'Scene3d.generate':
+      return 'crate::Client::generate_scene3d(options.input)';
     case 'Helpers.call':
       return 'helper("Helpers.call", options)';
     case 'Helpers.commands':
@@ -328,7 +328,6 @@ function isRustCleanOp(_tag: string, _op: Operation): boolean {
 
 function rustFieldName(tag: string): string {
   if (tag === 'Imagegen') return 'image_gen';
-  if (tag === 'Storyboarding3d') return 'storyboarding3d';
   return tag.toLowerCase();
 }
 

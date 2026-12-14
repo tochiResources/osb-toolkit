@@ -19,7 +19,7 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
     ),
     paths(
         crate::paths::version,
-        crate::paths::bake3d,
+        crate::paths::generate_scene3d,
         crate::paths::parse_osu,
         crate::paths::parse_osb,
         crate::paths::fft,
@@ -114,7 +114,7 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
         mapset::ControlPoint,
         mapset::HitObject,
         mapset::Beatmap,
-        request::Bake3dRequest,
+        request::Scene3dGenerateRequest,
         request::TextRequest,
         request::FftRequest,
         request::LayerHandleRequest,

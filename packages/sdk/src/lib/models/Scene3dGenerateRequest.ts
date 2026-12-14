@@ -22,11 +22,11 @@ import {
 } from './Scene3dInput';
 
 /**
- * A `bake3d` request: a plain 3D scene.
+ * A `Scene3d.generate` request: a plain 3D scene.
  * @export
- * @interface Bake3dRequest
+ * @interface Scene3dGenerateRequest
  */
-export interface Bake3dRequest {
+export interface Scene3dGenerateRequest {
     /**
      * The 3D scene.
      */
@@ -34,18 +34,18 @@ export interface Bake3dRequest {
 }
 
 /**
- * Check if a given object implements the Bake3dRequest interface.
+ * Check if a given object implements the Scene3dGenerateRequest interface.
  */
-export function instanceOfBake3dRequest(value: object): value is Bake3dRequest {
+export function instanceOfScene3dGenerateRequest(value: object): value is Scene3dGenerateRequest {
     if (!('input' in value) || value['input'] === undefined) return false;
     return true;
 }
 
-export function Bake3dRequestFromJSON(json: any): Bake3dRequest {
-    return Bake3dRequestFromJSONTyped(json, false);
+export function Scene3dGenerateRequestFromJSON(json: any): Scene3dGenerateRequest {
+    return Scene3dGenerateRequestFromJSONTyped(json, false);
 }
 
-export function Bake3dRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Bake3dRequest {
+export function Scene3dGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dGenerateRequest {
     if (json == null) {
         return json;
     }
@@ -55,11 +55,11 @@ export function Bake3dRequestFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function Bake3dRequestToJSON(json: any): Bake3dRequest {
-    return Bake3dRequestToJSONTyped(json, false);
+export function Scene3dGenerateRequestToJSON(json: any): Scene3dGenerateRequest {
+    return Scene3dGenerateRequestToJSONTyped(json, false);
 }
 
-export function Bake3dRequestToJSONTyped(value?: Bake3dRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Scene3dGenerateRequestToJSONTyped(value?: Scene3dGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

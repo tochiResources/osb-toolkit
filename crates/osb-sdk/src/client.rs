@@ -67,9 +67,9 @@ impl Client {
         call(json!({ "op": "Audio.fft", "path": path, "time": time, "magnitudes": magnitudes }))
     }
 
-    /// Bakes a 3D scene into a 2D storyboard (3D bake).
-    pub fn bake3d(scene: Scene3dInput) -> Result<BakedStoryboard, Error> {
-        call(json!({ "op": "Storyboarding3d.bake3d", "input": scene }))
+    /// Bakes a 3D scene into a 2D storyboard (`Scene3d.generate`).
+    pub fn generate_scene3d(scene: Scene3dInput) -> Result<BakedStoryboard, Error> {
+        call(json!({ "op": "Scene3d.generate", "input": scene }))
     }
 
     /// The arc length of a curve.

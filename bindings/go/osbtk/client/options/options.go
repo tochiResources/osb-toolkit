@@ -26,12 +26,6 @@ type ArcOptions struct {
 	SweepAngle float64
 }
 
-// A `bake3d` request: a plain 3D scene.
-type Bake3dOptions struct {
-	// The 3D scene.
-	Input osbtk.Scene3dInput
-}
-
 // A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
 // depending on `kind`.
 type CommandOptions struct {
@@ -314,6 +308,12 @@ type RenderShapesOptions struct {
 	Shapes []osbtk.Shape
 	// The canvas width in pixels.
 	Width int32
+}
+
+// A `Scene3d.generate` request: a plain 3D scene.
+type Scene3dGenerateOptions struct {
+	// The 3D scene.
+	Input osbtk.Scene3dInput
 }
 
 // Record a depth index on a segment.

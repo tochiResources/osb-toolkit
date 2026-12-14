@@ -16,37 +16,37 @@ import (
 	"fmt"
 )
 
-// checks if the Bake3dRequest type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Bake3dRequest{}
+// checks if the Scene3dGenerateRequest type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &Scene3dGenerateRequest{}
 
-// Bake3dRequest A `bake3d` request: a plain 3D scene.
-type Bake3dRequest struct {
+// Scene3dGenerateRequest A `Scene3d.generate` request: a plain 3D scene.
+type Scene3dGenerateRequest struct {
 	// The 3D scene.
 	Input Scene3dInput `json:"input"`
 }
 
-type _Bake3dRequest Bake3dRequest
+type _Scene3dGenerateRequest Scene3dGenerateRequest
 
-// NewBake3dRequest instantiates a new Bake3dRequest object
+// NewScene3dGenerateRequest instantiates a new Scene3dGenerateRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBake3dRequest(input Scene3dInput) *Bake3dRequest {
-	this := Bake3dRequest{}
+func NewScene3dGenerateRequest(input Scene3dInput) *Scene3dGenerateRequest {
+	this := Scene3dGenerateRequest{}
 	this.Input = input
 	return &this
 }
 
-// NewBake3dRequestWithDefaults instantiates a new Bake3dRequest object
+// NewScene3dGenerateRequestWithDefaults instantiates a new Scene3dGenerateRequest object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewBake3dRequestWithDefaults() *Bake3dRequest {
-	this := Bake3dRequest{}
+func NewScene3dGenerateRequestWithDefaults() *Scene3dGenerateRequest {
+	this := Scene3dGenerateRequest{}
 	return &this
 }
 
 // GetInput returns the Input field value
-func (o *Bake3dRequest) GetInput() Scene3dInput {
+func (o *Scene3dGenerateRequest) GetInput() Scene3dInput {
 	if o == nil {
 		var ret Scene3dInput
 		return ret
@@ -57,7 +57,7 @@ func (o *Bake3dRequest) GetInput() Scene3dInput {
 
 // GetInputOk returns a tuple with the Input field value
 // and a boolean to check if the value has been set.
-func (o *Bake3dRequest) GetInputOk() (*Scene3dInput, bool) {
+func (o *Scene3dGenerateRequest) GetInputOk() (*Scene3dInput, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,11 +65,11 @@ func (o *Bake3dRequest) GetInputOk() (*Scene3dInput, bool) {
 }
 
 // SetInput sets field value
-func (o *Bake3dRequest) SetInput(v Scene3dInput) {
+func (o *Scene3dGenerateRequest) SetInput(v Scene3dInput) {
 	o.Input = v
 }
 
-func (o Bake3dRequest) MarshalJSON() ([]byte, error) {
+func (o Scene3dGenerateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -77,13 +77,13 @@ func (o Bake3dRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o Bake3dRequest) ToMap() (map[string]interface{}, error) {
+func (o Scene3dGenerateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["input"] = o.Input
 	return toSerialize, nil
 }
 
-func (o *Bake3dRequest) UnmarshalJSON(data []byte) (err error) {
+func (o *Scene3dGenerateRequest) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -105,53 +105,53 @@ func (o *Bake3dRequest) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varBake3dRequest := _Bake3dRequest{}
+	varScene3dGenerateRequest := _Scene3dGenerateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varBake3dRequest)
+	err = decoder.Decode(&varScene3dGenerateRequest)
 
 	if err != nil {
 		return err
 	}
 
-	*o = Bake3dRequest(varBake3dRequest)
+	*o = Scene3dGenerateRequest(varScene3dGenerateRequest)
 
 	return err
 }
 
-type NullableBake3dRequest struct {
-	value *Bake3dRequest
+type NullableScene3dGenerateRequest struct {
+	value *Scene3dGenerateRequest
 	isSet bool
 }
 
-func (v NullableBake3dRequest) Get() *Bake3dRequest {
+func (v NullableScene3dGenerateRequest) Get() *Scene3dGenerateRequest {
 	return v.value
 }
 
-func (v *NullableBake3dRequest) Set(val *Bake3dRequest) {
+func (v *NullableScene3dGenerateRequest) Set(val *Scene3dGenerateRequest) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableBake3dRequest) IsSet() bool {
+func (v NullableScene3dGenerateRequest) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableBake3dRequest) Unset() {
+func (v *NullableScene3dGenerateRequest) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableBake3dRequest(val *Bake3dRequest) *NullableBake3dRequest {
-	return &NullableBake3dRequest{value: val, isSet: true}
+func NewNullableScene3dGenerateRequest(val *Scene3dGenerateRequest) *NullableScene3dGenerateRequest {
+	return &NullableScene3dGenerateRequest{value: val, isSet: true}
 }
 
-func (v NullableBake3dRequest) MarshalJSON() ([]byte, error) {
+func (v NullableScene3dGenerateRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableBake3dRequest) UnmarshalJSON(src []byte) error {
+func (v *NullableScene3dGenerateRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

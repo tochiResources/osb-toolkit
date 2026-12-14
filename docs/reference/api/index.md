@@ -17,8 +17,8 @@ options form only. Single-field results are unwrapped: `OkResult` is
 - [Generator](./runtime/Generator.md)
 - [Helpers](./runtime/Helpers.md)
 - [Layer](./runtime/Layer.md)
+- [Scene3d](./runtime/Scene3d.md)
 - [Sprite](./runtime/Sprite.md)
-- [Storyboarding3d](./runtime/Storyboarding3d.md)
 
 ## Core
 

@@ -10,8 +10,8 @@ namespace tochiRes.osbTK;
 /// the hand-written pieces are only the domain conveniences the contract cannot
 /// express: <see cref="Storyboarding"/> (the effect <see cref="Storyboarding.Runtime"/>,
 /// its parsing helpers and the 2D command helpers), <see cref="Storyboarding3d"/>
-/// (the 3D bake plus its keyframe helpers) and <see cref="Helpers"/> (the shared
-/// motion-graphics helpers).
+/// (the 3D keyframe helpers), <see cref="Scene3d"/> (3D scene generation) and
+/// <see cref="Helpers"/> (the shared motion-graphics helpers).
 /// </summary>
 public static partial class osb
 {
@@ -55,4 +55,8 @@ public static partial class osb
     /// <summary>The media library: probing, frame extraction/encoding and audio.</summary>
     public static Client.Libraries.Media Media { get; } =
         new(new MediaAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 3D scene library: generate 2D command spans from a scene.</summary>
+    public static Client.Runtime.Scene3d Scene3d { get; } =
+        new(new Scene3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 }

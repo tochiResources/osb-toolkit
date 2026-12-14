@@ -24,9 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class Bake3dRequest(BaseModel):
+class Scene3dGenerateRequest(BaseModel):
     """
-    A `bake3d` request: a plain 3D scene.
+    A `Scene3d.generate` request: a plain 3D scene.
     """ # noqa: E501
     input: Scene3dInput = Field(description="The 3D scene.")
     __properties: ClassVar[List[str]] = ["input"]
@@ -49,7 +49,7 @@ class Bake3dRequest(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of Bake3dRequest from a JSON string"""
+        """Create an instance of Scene3dGenerateRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -77,7 +77,7 @@ class Bake3dRequest(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of Bake3dRequest from a dict"""
+        """Create an instance of Scene3dGenerateRequest from a dict"""
         if obj is None:
             return None
 

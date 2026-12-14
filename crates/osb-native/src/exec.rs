@@ -33,7 +33,7 @@ pub fn exec(request: &str) -> String {
         "Core.version" => to_json(&VersionResult {
             version: env!("CARGO_PKG_VERSION").to_string(),
         }),
-        "Storyboarding3d.bake3d" => bake(&value),
+        "Scene3d.generate" => bake(&value),
         "Core.parseOsu" => parse_osu_op(&value),
         "Core.parseOsb" => parse_osb_op(&value),
         "Audio.fft" => fft_op(&value),
@@ -75,7 +75,7 @@ pub fn exec(request: &str) -> String {
 fn bake(value: &Value) -> String {
     match value.get("input") {
         Some(input) => bake_to_json(&input.to_string()),
-        None => error_json("Storyboarding3d.bake3d requires `input`"),
+        None => error_json("Scene3d.generate requires `input`"),
     }
 }
 

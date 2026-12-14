@@ -22,7 +22,7 @@ const cppCleanTags = [
   'Image',
   'Imagegen',
   'Media',
-  'Storyboarding3d',
+  'Scene3d',
   'Helpers',
 ] as const;
 
@@ -80,7 +80,7 @@ const fieldOverrides: Record<string, CppField[]> = {
       doc: 'The helper input as a JSON object.',
     },
   ],
-  Bake3dRequest: [
+  Scene3dGenerateRequest: [
     {
       name: 'input_json',
       type: 'std::string',
@@ -464,7 +464,6 @@ function cppClassName(tag: string): string {
 
 function cppFieldName(tag: string): string {
   if (tag === 'Imagegen') return 'image_gen';
-  if (tag === 'Storyboarding3d') return 'storyboarding3d';
   return tag.toLowerCase();
 }
 
@@ -726,8 +725,8 @@ function cppBody(tag: string, op: Operation): string {
       return 'impl_.extract_audio(options.input, options.output);';
     case 'Optimize.optimizeOsb':
       return 'return impl_.optimize_osb(options.text, options.deduplicate);';
-    case 'Storyboarding3d.bake3d':
-      return 'return impl_.bake3d(options.input_json);';
+    case 'Scene3d.generate':
+      return 'return impl_.generate(options.input_json);';
     default:
       throw new Error(`clean (cpp): no body for ${key}`);
   }
@@ -867,7 +866,7 @@ function cppPrivateMembers(tag: string): string {
     case 'Audio':
       return '    const Library* library_;\n    sdk::Runtime* runtime_ = nullptr;';
     case 'Helpers':
-      return '    const Library* library_;\n    sdk::Storyboarding3d::Helpers impl_;';
+      return '    const Library* library_;\n    sdk::Scene3d::Helpers impl_;';
     case 'Imagegen':
       return '    sdk::ImageGen impl_;';
     default:

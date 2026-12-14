@@ -21,11 +21,11 @@ use crate::media::{
 use crate::model::{Handle, LayerHandle, SpriteInfo, SpriteState};
 use crate::optimize::{OptimizeRequest, OptimizeResult};
 use crate::request::{
-    ApplyEasingRequest, Bake3dRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
+    ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
     CurveSampleRequest, EasingValueRequest, FftRequest, GetFftRequest, GetOriginVectorRequest,
     HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomRequest,
-    SegmentAddIndexRequest, SegmentChangePositionRequest, SegmentRequest,
+    Scene3dGenerateRequest, SegmentAddIndexRequest, SegmentChangePositionRequest, SegmentRequest,
     SegmentReverseDepthRequest, SimplifyRequest, SpriteTimeRequest, StartLoopGroupRequest,
     StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
@@ -49,14 +49,14 @@ pub(crate) fn version() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Storyboarding3d.bake3d",
-    tag = "Storyboarding3d",
-    operation_id = "Storyboarding3d.bake3d",
-    request_body = Bake3dRequest,
+    path = "/bridge/Scene3d.generate",
+    tag = "Scene3d",
+    operation_id = "Scene3d.generate",
+    request_body = Scene3dGenerateRequest,
     responses((status = 200, description = "Baked command spans", body = BakedStoryboard))
 )]
 #[allow(dead_code)]
-pub(crate) fn bake3d() {}
+pub(crate) fn generate_scene3d() {}
 
 #[utoipa::path(
     post,

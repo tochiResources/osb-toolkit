@@ -429,7 +429,7 @@ func TestDiagnostics(t *testing.T) {
 	}
 }
 
-func TestBake3d(t *testing.T) {
+func TestScene3dGenerate(t *testing.T) {
 	five := 5.0
 	scene := Scene3dInput{
 		Nodes: []Node3dInput{{Sprite: "sb/dot.png"}},
@@ -437,7 +437,14 @@ func TestBake3d(t *testing.T) {
 			Position: []Keyframe3{{Time: 0, Value: []float64{0, 0, five}}},
 		},
 	}
-	baked, err := Storyboarding3d.Bake3d(scene)
+	client, err := Client()
+	if err != nil {
+		t.Fatal(err)
+	}
+	baked, _, err := client.Scene3dAPI.
+		Generate(context.Background()).
+		Scene3dGenerateRequest(Scene3dGenerateRequest{Input: scene}).
+		Execute()
 	if err != nil {
 		t.Fatal(err)
 	}

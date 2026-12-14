@@ -1,17 +1,12 @@
 //! The 3D storyboard library: a sibling that reuses the whole
-//! [`storyboarding`](super::storyboarding) surface and adds the 3D -> 2D bake and
-//! the motion-graphics helpers, so the 3D API is exposed alongside `Storyboarding`.
+//! [`storyboarding`](super::storyboarding) surface and adds the motion-graphics
+//! helpers, so the 3D API is exposed alongside `Storyboarding`.
 
 use crate::error::Error;
-use crate::models::{BakedStoryboard, Scene3dInput};
+use crate::models::Scene3dInput;
 
 /// `.osu`/`.osb` parsing, re-exported from the storyboarding library.
 pub use super::storyboarding::{parse_osb, parse_osu};
-
-/// Bakes a 3D scene into a 2D storyboard.
-pub fn bake3d(scene: Scene3dInput) -> Result<BakedStoryboard, Error> {
-    crate::Client::bake3d(scene)
-}
 
 /// The motion-graphics keyframe helpers. These now live in the shared
 /// [`crate::helpers`] surface so 2D and 3D use the same code; this module is a
@@ -23,4 +18,9 @@ pub mod helpers {
     pub use crate::helpers::scene3d::*;
     /// The shared channel types.
     pub use crate::helpers::{Channel, ChannelKey};
+}
+
+/// Bakes a 3D scene into a 2D storyboard (`Scene3d.generate`).
+pub fn generate_scene3d(scene: Scene3dInput) -> Result<crate::models::BakedStoryboard, Error> {
+    crate::Client::generate_scene3d(scene)
 }

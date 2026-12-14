@@ -119,7 +119,7 @@ The \`osb-sdk\` crate generates \`crates/osb-sdk/src/clean.rs\`: one \`<X>Option
 struct per request and one client per tag.
 
 - Stateless tags (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Helpers\`, \`Image\`,
-  \`Imagegen\`, \`Media\`, \`Optimize\`, \`Storyboarding3d\`) are fields on
+  \`Imagegen\`, \`Media\`, \`Optimize\`, \`Scene3d\`) are fields on
   \`clean::Client\`.
 - The handle-bound \`Generator\`, \`Layer\` and \`Sprite\` clients live behind
   \`clean::Runtime\`, which owns the hand-written \`Runtime\`.
@@ -156,14 +156,14 @@ const cppDoc = `# C++ clean header
 \`osbtk_sdk.hpp\`. It contains the \`<X>Options\` structs and one class per tag.
 
 - Stateless clients (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Optimize\`, \`Image\`,
-  \`Imagegen\`, \`Media\`, \`Storyboarding3d\`, \`Helpers\`) are members of
+  \`Imagegen\`, \`Media\`, \`Scene3d\`, \`Helpers\`) are members of
   \`osbtk::clean::Client\`.
 - \`osbtk::clean::Runtime\` owns an \`sdk::Runtime\` and exposes \`generator()\`,
   \`audio()\`, \`layer(name)\` and \`sprite(layer, sprite)\`.
 - Complex request options are typed structs (\`ImageOptions\`, \`Shape\`,
   \`RgbaColor\`, \`ExtractFramesOptions\`, ...). Only the contract's free-form
   values stay JSON strings (command \`start_json\`/\`end_json\`, helper
-  \`input_json\` and the \`bake3d\` scene \`input_json\`).
+  \`input_json\` and the \`Scene3d.generate\` scene \`input_json\`).
 - Optional fields are \`std::optional\` where the contract makes them optional.
 
 \`\`\`cpp

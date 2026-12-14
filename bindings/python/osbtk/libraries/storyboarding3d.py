@@ -1,5 +1,5 @@
 """The 3D storyboard library: reuses the storyboarding surface and adds the
-3D -> 2D bake and the motion-graphics keyframe helpers."""
+motion-graphics keyframe helpers."""
 
 from __future__ import annotations
 
@@ -7,23 +7,16 @@ import math
 from typing import Any, Dict, List, Optional
 
 from osbtk.api.helpers_api import HelpersAPI as HelpersApi
-from osbtk.api.storyboarding3d_api import Storyboarding3dAPI
-from osbtk.client.runtime.storyboarding3d import Storyboarding3d as Storyboarding3dClient
 from osbtk.libraries._client import STATELESS
 from osbtk.libraries.storyboarding import Storyboarding
 from osbtk.models.helper_request import HelperRequest
 
-_client = Storyboarding3dClient(Storyboarding3dAPI(STATELESS))
 _helpers = HelpersApi(STATELESS)
 
 
 class Storyboarding3d(Storyboarding):
     """The 3D storyboard library: a sibling that reuses the storyboarding surface
-    and adds the 3D -> 2D bake and the keyframe helpers."""
-
-    @staticmethod
-    def bake3d(scene: Any) -> Any:
-        return _client.bake3d(scene)
+    and adds the keyframe helpers."""
 
     class Helpers:
         """The 3D motion-graphics keyframe helpers: pure keyframe-channel

@@ -27,8 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import moe.tochi.osbtk.model.Bake3dRequest;
 import moe.tochi.osbtk.model.BakedStoryboard;
+import moe.tochi.osbtk.model.Scene3dGenerateRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -36,16 +36,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Storyboarding3dAPI {
+public class Scene3dAPI {
     private ApiClient localVarApiClient;
     private int localHostIndex;
     private String localCustomBaseUrl;
 
-    public Storyboarding3dAPI() {
+    public Scene3dAPI() {
         this(Configuration.getDefaultApiClient());
     }
 
-    public Storyboarding3dAPI(ApiClient apiClient) {
+    public Scene3dAPI(ApiClient apiClient) {
         this.localVarApiClient = apiClient;
     }
 
@@ -74,8 +74,8 @@ public class Storyboarding3dAPI {
     }
 
     /**
-     * Build call for bake3d
-     * @param bake3dRequest  (required)
+     * Build call for generate
+     * @param scene3dGenerateRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -86,7 +86,7 @@ public class Storyboarding3dAPI {
         <tr><td> 200 </td><td> Baked command spans </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call bake3dCall(@javax.annotation.Nonnull Bake3dRequest bake3dRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call generateCall(@javax.annotation.Nonnull Scene3dGenerateRequest scene3dGenerateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -100,10 +100,10 @@ public class Storyboarding3dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = bake3dRequest;
+        Object localVarPostBody = scene3dGenerateRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Storyboarding3d.bake3d";
+        String localVarPath = "/bridge/Scene3d.generate";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -132,20 +132,20 @@ public class Storyboarding3dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call bake3dValidateBeforeCall(@javax.annotation.Nonnull Bake3dRequest bake3dRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'bake3dRequest' is set
-        if (bake3dRequest == null) {
-            throw new ApiException("Missing the required parameter 'bake3dRequest' when calling bake3d(Async)");
+    private okhttp3.Call generateValidateBeforeCall(@javax.annotation.Nonnull Scene3dGenerateRequest scene3dGenerateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene3dGenerateRequest' is set
+        if (scene3dGenerateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene3dGenerateRequest' when calling generate(Async)");
         }
 
-        return bake3dCall(bake3dRequest, _callback);
+        return generateCall(scene3dGenerateRequest, _callback);
 
     }
 
     /**
      * 
      * 
-     * @param bake3dRequest  (required)
+     * @param scene3dGenerateRequest  (required)
      * @return BakedStoryboard
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -155,15 +155,15 @@ public class Storyboarding3dAPI {
         <tr><td> 200 </td><td> Baked command spans </td><td>  -  </td></tr>
      </table>
      */
-    public BakedStoryboard bake3d(@javax.annotation.Nonnull Bake3dRequest bake3dRequest) throws ApiException {
-        ApiResponse<BakedStoryboard> localVarResp = _bake3dWithHttpInfo(bake3dRequest);
+    public BakedStoryboard generate(@javax.annotation.Nonnull Scene3dGenerateRequest scene3dGenerateRequest) throws ApiException {
+        ApiResponse<BakedStoryboard> localVarResp = _generateWithHttpInfo(scene3dGenerateRequest);
         return localVarResp.getData();
     }
 
     /**
      * 
      * 
-     * @param bake3dRequest  (required)
+     * @param scene3dGenerateRequest  (required)
      * @return ApiResponse&lt;BakedStoryboard&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -173,8 +173,8 @@ public class Storyboarding3dAPI {
         <tr><td> 200 </td><td> Baked command spans </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<BakedStoryboard> _bake3dWithHttpInfo(@javax.annotation.Nonnull Bake3dRequest bake3dRequest) throws ApiException {
-        okhttp3.Call localVarCall = bake3dValidateBeforeCall(bake3dRequest, null);
+    protected ApiResponse<BakedStoryboard> _generateWithHttpInfo(@javax.annotation.Nonnull Scene3dGenerateRequest scene3dGenerateRequest) throws ApiException {
+        okhttp3.Call localVarCall = generateValidateBeforeCall(scene3dGenerateRequest, null);
         Type localVarReturnType = new TypeToken<BakedStoryboard>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -182,7 +182,7 @@ public class Storyboarding3dAPI {
     /**
      *  (asynchronously)
      * 
-     * @param bake3dRequest  (required)
+     * @param scene3dGenerateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -193,9 +193,9 @@ public class Storyboarding3dAPI {
         <tr><td> 200 </td><td> Baked command spans </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call bake3dAsync(@javax.annotation.Nonnull Bake3dRequest bake3dRequest, final ApiCallback<BakedStoryboard> _callback) throws ApiException {
+    public okhttp3.Call generateAsync(@javax.annotation.Nonnull Scene3dGenerateRequest scene3dGenerateRequest, final ApiCallback<BakedStoryboard> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = bake3dValidateBeforeCall(bake3dRequest, _callback);
+        okhttp3.Call localVarCall = generateValidateBeforeCall(scene3dGenerateRequest, _callback);
         Type localVarReturnType = new TypeToken<BakedStoryboard>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

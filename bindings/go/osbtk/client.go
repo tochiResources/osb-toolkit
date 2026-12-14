@@ -68,9 +68,9 @@ type ClientAPI struct {
 
 	OptimizeAPI *OptimizeAPIService
 
-	SpriteAPI *SpriteAPIService
+	Scene3dAPI *Scene3dAPIService
 
-	Storyboarding3dAPI *Storyboarding3dAPIService
+	SpriteAPI *SpriteAPIService
 }
 
 type service struct {
@@ -99,8 +99,8 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.LayerAPI = (*LayerAPIService)(&c.common)
 	c.MediaAPI = (*MediaAPIService)(&c.common)
 	c.OptimizeAPI = (*OptimizeAPIService)(&c.common)
+	c.Scene3dAPI = (*Scene3dAPIService)(&c.common)
 	c.SpriteAPI = (*SpriteAPIService)(&c.common)
-	c.Storyboarding3dAPI = (*Storyboarding3dAPIService)(&c.common)
 
 	return c
 }

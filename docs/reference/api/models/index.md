@@ -4,7 +4,6 @@
 - [ApplyEasingRequest](./ApplyEasingRequest.md)
 - [ArcRequest](./ArcRequest.md)
 - [AudioDurationResult](./AudioDurationResult.md)
-- [Bake3dRequest](./Bake3dRequest.md)
 - [BakeOptionsInput](./BakeOptionsInput.md)
 - [BakedCommand](./BakedCommand.md)
 - [BakedSprite](./BakedSprite.md)
@@ -95,6 +94,7 @@
 - [RenderShapesRequest](./RenderShapesRequest.md)
 - [RgbaColor](./RgbaColor.md)
 - [ScalarResult](./ScalarResult.md)
+- [Scene3dGenerateRequest](./Scene3dGenerateRequest.md)
 - [Scene3dInput](./Scene3dInput.md)
 - [SegmentAddIndexRequest](./SegmentAddIndexRequest.md)
 - [SegmentChangePositionRequest](./SegmentChangePositionRequest.md)
@@ -139,7 +139,6 @@ directly (shown as `—`).
 | --- | --- | --- |
 | [`ApplyEasingRequest`](./ApplyEasingRequest.md) | `ApplyEasingOptions` | [`Core`](../core/Core.md) |
 | [`ArcRequest`](./ArcRequest.md) | `ArcOptions` | [`Core`](../core/Core.md) |
-| [`Bake3dRequest`](./Bake3dRequest.md) | `Bake3dOptions` | [`Storyboarding3d`](../runtime/Storyboarding3d.md) |
 | [`CommandRequest`](./CommandRequest.md) | `CommandOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`CreateAnimationRequest`](./CreateAnimationRequest.md) | `CreateAnimationOptions` | [`Layer`](../runtime/Layer.md) |
 | [`CreateSampleRequest`](./CreateSampleRequest.md) | `CreateSampleOptions` | [`Layer`](../runtime/Layer.md) |
@@ -167,6 +166,7 @@ directly (shown as `—`).
 | [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`Imagegen`](../libraries/Imagegen.md) |
+| [`Scene3dGenerateRequest`](./Scene3dGenerateRequest.md) | `Scene3dGenerateOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`SegmentAddIndexRequest`](./SegmentAddIndexRequest.md) | `SegmentAddIndexOptions` | [`Layer`](../runtime/Layer.md) |
 | [`SegmentChangePositionRequest`](./SegmentChangePositionRequest.md) | `SegmentChangePositionOptions` | [`Layer`](../runtime/Layer.md) |
 | [`SegmentRequest`](./SegmentRequest.md) | — | [`Layer`](../runtime/Layer.md) |
