@@ -92,6 +92,22 @@ pub struct Line2dInput {
     pub bitmap_size: Option<[f64; 2]>,
 }
 
+/// A filled triangle leaf inside a 2D scene.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Triangle2dInput {
+    /// The triangle texture path (relative to the mapset).
+    pub texture_path: String,
+    /// The texture anchor origin.
+    pub origin: OsbOrigin,
+    /// The three triangle points in local coordinates.
+    #[serde(default)]
+    pub points: Vec<Channel2d>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
 /// A timeline keyframe: a time, a value vector and an optional easing id.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
@@ -174,6 +190,9 @@ pub struct Node2dInput {
     /// A line leaf; absent for other node kinds.
     #[serde(default)]
     pub line: Option<Line2dInput>,
+    /// A triangle leaf; absent for other node kinds.
+    #[serde(default)]
+    pub triangle: Option<Triangle2dInput>,
     /// The node's per-field transform timeline.
     #[serde(default)]
     pub timeline: Option<TransformTimeline2dInput>,

@@ -39,4 +39,5 @@ export * from './Sprite3dAPI';
 export * from './SubdivisionAPI';
 export * from './TextAPI';
 export * from './TimelineAPI';
+export * from './Triangle2dAPI';
 export * from './Triangle3dAPI';

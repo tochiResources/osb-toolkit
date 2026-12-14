@@ -849,6 +849,16 @@ class TimeOptions:
     time: float
 
 @dataclass
+class Triangle2dCreateOptions:
+    """A `Triangle2d.create` request."""
+    # The triangle texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The triangle anchor origin.
+    origin: Optional[OsbOrigin] = None
+
+@dataclass
 class Triangle3dCreateOptions:
     """A `Triangle3d.create` request."""
     # The triangle texture path.

@@ -1830,6 +1830,28 @@ export function isTimeOptions(value: unknown): value is TimeOptions {
 }
 
 /**
+ * A `Triangle2d.create` request.
+ */
+export interface Triangle2dCreateOptions {
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The triangle anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The triangle texture path.
+     */
+    texturePath: string;
+}
+
+export function isTriangle2dCreateOptions(value: unknown): value is Triangle2dCreateOptions {
+    return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
  * A `Triangle3d.create` request.
  */
 export interface Triangle3dCreateOptions {

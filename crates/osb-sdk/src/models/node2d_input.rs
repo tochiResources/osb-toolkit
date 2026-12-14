@@ -89,6 +89,14 @@ pub struct Node2dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub transform: Option<Option<Box<models::Transform2dInput>>>,
+    /// A triangle leaf; absent for other node kinds.
+    #[serde(
+        rename = "triangle",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub triangle: Option<Option<Box<models::Triangle2dInput>>>,
 }
 
 impl Node2dInput {
@@ -105,6 +113,7 @@ impl Node2dInput {
             sprite: None,
             timeline: None,
             transform: None,
+            triangle: None,
         }
     }
 }

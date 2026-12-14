@@ -455,6 +455,7 @@ const clientkitRuntime = new Set([
   'Sample',
   'Sprite2d',
   'Sprite3d',
+  'Triangle2d',
   'Triangle3d',
 ]);
 const clientkitCore = new Set([

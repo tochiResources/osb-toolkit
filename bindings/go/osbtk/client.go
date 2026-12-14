@@ -126,6 +126,8 @@ type ClientAPI struct {
 
 	TimelineAPI *TimelineService
 
+	Triangle2dAPI *Triangle2dService
+
 	Triangle3dAPI *Triangle3dService
 }
 
@@ -184,6 +186,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.SubdivisionAPI = (*SubdivisionService)(&c.common)
 	c.TextAPI = (*TextService)(&c.common)
 	c.TimelineAPI = (*TimelineService)(&c.common)
+	c.Triangle2dAPI = (*Triangle2dService)(&c.common)
 	c.Triangle3dAPI = (*Triangle3dService)(&c.common)
 
 	return c

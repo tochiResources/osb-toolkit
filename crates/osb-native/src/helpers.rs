@@ -28,7 +28,7 @@ use osb_runtime::math::{Color4, Vec2, Vec3, Vec4};
 use osb_runtime::storyboarding::helpers as sb;
 use osb_runtime::storyboarding::{
     Camera2d, Command, CommandType, CommandValue, Line2d, Node2d, Object2d, ParameterTypeValue,
-    ResolvedSprite2d, Scene2d, Scene2dOptions, Sprite2d, TransformTimeline2d,
+    ResolvedSprite2d, Scene2d, Scene2dOptions, Sprite2d, TransformTimeline2d, Triangle2d,
 };
 use osb_runtime::storyboarding3d::helpers as h3;
 use osb_runtime::storyboarding3d::helpers::{Axis, FlattenMode};
@@ -1104,6 +1104,15 @@ fn line2d_json(line: &Line2d) -> Value {
     })
 }
 
+fn triangle2d_json(triangle: &Triangle2d) -> Value {
+    json!({
+        "texturePath": triangle.texture_path,
+        "origin": triangle.origin,
+        "points": triangle.points.iter().map(channel_json).collect::<Vec<Value>>(),
+        "bitmapSize": [triangle.bitmap_size.x, triangle.bitmap_size.y],
+    })
+}
+
 /// Parses a node's common fields into a [`Node2d`] (transform, timeline, flags
 /// and its children), without attaching a sprite leaf.
 fn parse_node2d_base(value: &Value) -> Result<Node2d, String> {
@@ -1160,6 +1169,28 @@ pub(crate) fn parse_node2d(value: &Value) -> Result<Box<dyn Object2d>, String> {
         line2d.node = node;
         return Ok(Box::new(line2d));
     }
+    if let Some(triangle) = value.get("triangle").filter(|value| !value.is_null()) {
+        let texture_path = triangle
+            .get("texturePath")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        let origin = parse_origin(triangle.get("origin"))?;
+        let mut triangle2d = Triangle2d::new(texture_path, origin);
+        if let Some(points) = triangle.get("points").and_then(Value::as_array) {
+            for (index, point) in points.iter().take(3).enumerate() {
+                triangle2d.points[index] = parse_channel(point)?;
+            }
+        }
+        if let Some(size) = triangle.get("bitmapSize").and_then(Value::as_array) {
+            triangle2d.bitmap_size = Vec2::new(
+                size.first().and_then(Value::as_f64).unwrap_or(1.0),
+                size.get(1).and_then(Value::as_f64).unwrap_or(1.0),
+            );
+        }
+        triangle2d.node = node;
+        return Ok(Box::new(triangle2d));
+    }
     match value.get("sprite").filter(|value| !value.is_null()) {
         Some(sprite) => {
             let texture_path = sprite
@@ -1198,6 +1229,7 @@ fn node2d_json(object: &dyn Object2d) -> Value {
         "timeline": timeline,
         "sprite": object.sprite().map(sprite2d_json),
         "line": object.line().map(line2d_json),
+        "triangle": object.triangle().map(triangle2d_json),
         "children": object.children().iter().map(|child| node2d_json(child.as_ref())).collect::<Vec<Value>>(),
         "inheritsOpacity": node.map(|node| node.inherits_opacity).unwrap_or(true),
         "inheritsColor": node.map(|node| node.inherits_color).unwrap_or(true),

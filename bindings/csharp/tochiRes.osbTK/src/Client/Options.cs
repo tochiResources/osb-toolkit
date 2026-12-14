@@ -1682,6 +1682,27 @@ public sealed class TimeOptions
 }
 
 /// <summary>
+/// A `Triangle2d.create` request.
+/// </summary>
+public sealed class Triangle2dCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// The triangle anchor origin.
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The triangle texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
 /// A `Triangle3d.create` request.
 /// </summary>
 public sealed class Triangle3dCreateOptions

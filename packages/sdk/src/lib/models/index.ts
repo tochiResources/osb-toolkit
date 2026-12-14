@@ -243,6 +243,8 @@ export * from './TimelineKeyInput';
 export * from './Transform2dInput';
 export * from './TransformTimeline2dInput';
 export * from './TransformTimeline3dInput';
+export * from './Triangle2dCreateRequest';
+export * from './Triangle2dInput';
 export * from './Triangle3dCreateRequest';
 export * from './UpAxis';
 export * from './Vector2';

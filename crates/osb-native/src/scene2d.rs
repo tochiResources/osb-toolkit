@@ -117,6 +117,33 @@ mod tests {
     }
 
     #[test]
+    fn generates_a_2d_triangle() {
+        let value = serde_json::json!({
+            "input": {
+                "root": {
+                    "children": [{
+                        "triangle": {
+                            "texturePath": "sb/tri.png",
+                            "origin": "TopLeft",
+                            "points": [
+                                { "keys": [{ "time": 0, "value": [0, 0] }] },
+                                { "keys": [{ "time": 0, "value": [100, 0] }] },
+                                { "keys": [{ "time": 0, "value": [0, 100] }] }
+                            ],
+                            "bitmapSize": [100, 100]
+                        }
+                    }]
+                },
+                "startTime": 0,
+                "endTime": 16
+            }
+        });
+        let output = generate_scene2d(&value);
+        assert!(!output.contains("\"error\""), "output: {output}");
+        assert!(output.contains("sb/tri.png"), "output: {output}");
+    }
+
+    #[test]
     fn generates_a_2d_line() {
         let value = serde_json::json!({
             "input": {

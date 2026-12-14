@@ -1,0 +1,56 @@
+#nullable disable
+using tochiRes.osbTK.Api;
+using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
+
+namespace tochiRes.osbTK.Client.Runtime;
+
+/// <summary>
+/// The clean `Triangle2d` client.
+/// </summary>
+public sealed class Triangle2d
+{
+    private readonly Triangle2dAPI api;
+
+    public Triangle2d(Triangle2dAPI api)
+    {
+        this.api = api;
+    }
+
+    public static bool InstanceOf(object value) => value is Triangle2d;
+
+    /// <summary>
+    /// A `Triangle2d.create` request.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <returns>A new 2D triangle node</returns>
+    public Model.Node2dInput Create(string TexturePath) =>
+        Create(new Triangle2dCreateOptions { TexturePath = TexturePath });
+
+    /// <summary>
+    /// A `Triangle2d.create` request.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <returns>A new 2D triangle node</returns>
+    public Model.Node2dInput Create(string TexturePath, List<double> BitmapSize) =>
+        Create(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
+
+    /// <summary>
+    /// A `Triangle2d.create` request.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Origin">The triangle anchor origin.</param>
+    /// <returns>A new 2D triangle node</returns>
+    public Model.Node2dInput Create(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin) =>
+        Create(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
+
+    /// <summary>
+    /// A `Triangle2d.create` request.
+    /// </summary>
+    /// <param name="options">A `Triangle2d.create` request.</param>
+    /// <returns>A new 2D triangle node</returns>
+    public Model.Node2dInput Create(Triangle2dCreateOptions options) => api.Create(new Model.Triangle2dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
+}

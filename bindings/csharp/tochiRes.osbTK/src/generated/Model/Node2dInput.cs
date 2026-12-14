@@ -54,7 +54,8 @@ namespace tochiRes.osbTK.Model
         /// <param name="sprite">A sprite leaf; absent for a group node..</param>
         /// <param name="timeline">The node&#39;s per-field transform timeline..</param>
         /// <param name="transform">The node&#39;s static transform channels..</param>
-        public Node2dInput(List<Node2dInput> children = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsTransform = default, OsbLayer? layer = default, Line2dInput line = default, string name = default, Sprite2dInput sprite = default, TransformTimeline2dInput timeline = default, Transform2dInput transform = default)
+        /// <param name="triangle">A triangle leaf; absent for other node kinds..</param>
+        public Node2dInput(List<Node2dInput> children = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsTransform = default, OsbLayer? layer = default, Line2dInput line = default, string name = default, Sprite2dInput sprite = default, TransformTimeline2dInput timeline = default, Transform2dInput transform = default, Triangle2dInput triangle = default)
         {
             this.Children = children;
             this.InheritsColor = inheritsColor;
@@ -66,6 +67,7 @@ namespace tochiRes.osbTK.Model
             this.Sprite = sprite;
             this.Timeline = timeline;
             this.Transform = transform;
+            this.Triangle = triangle;
         }
 
         /// <summary>
@@ -132,6 +134,13 @@ namespace tochiRes.osbTK.Model
         public Transform2dInput Transform { get; set; }
 
         /// <summary>
+        /// A triangle leaf; absent for other node kinds.
+        /// </summary>
+        /// <value>A triangle leaf; absent for other node kinds.</value>
+        [DataMember(Name = "triangle", EmitDefaultValue = true)]
+        public Triangle2dInput Triangle { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -149,6 +158,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Sprite: ").Append(Sprite).Append("\n");
             sb.Append("  Timeline: ").Append(Timeline).Append("\n");
             sb.Append("  Transform: ").Append(Transform).Append("\n");
+            sb.Append("  Triangle: ").Append(Triangle).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

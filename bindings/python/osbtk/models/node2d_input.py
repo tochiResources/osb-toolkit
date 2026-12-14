@@ -24,6 +24,7 @@ from osbtk.models.osb_layer import OsbLayer
 from osbtk.models.sprite2d_input import Sprite2dInput
 from osbtk.models.transform2d_input import Transform2dInput
 from osbtk.models.transform_timeline2d_input import TransformTimeline2dInput
+from osbtk.models.triangle2d_input import Triangle2dInput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -42,7 +43,8 @@ class Node2dInput(BaseModel):
     sprite: Optional[Sprite2dInput] = Field(default=None, description="A sprite leaf; absent for a group node.")
     timeline: Optional[TransformTimeline2dInput] = Field(default=None, description="The node's per-field transform timeline.")
     transform: Optional[Transform2dInput] = Field(default=None, description="The node's static transform channels.")
-    __properties: ClassVar[List[str]] = ["children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "name", "sprite", "timeline", "transform"]
+    triangle: Optional[Triangle2dInput] = Field(default=None, description="A triangle leaf; absent for other node kinds.")
+    __properties: ClassVar[List[str]] = ["children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "name", "sprite", "timeline", "transform", "triangle"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +103,9 @@ class Node2dInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of transform
         if self.transform:
             _dict['transform'] = self.transform.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of triangle
+        if self.triangle:
+            _dict['triangle'] = self.triangle.to_dict()
         # set to None if inherits_color (nullable) is None
         # and model_fields_set contains the field
         if self.inherits_color is None and "inherits_color" in self.model_fields_set:
@@ -146,6 +151,11 @@ class Node2dInput(BaseModel):
         if self.transform is None and "transform" in self.model_fields_set:
             _dict['transform'] = None
 
+        # set to None if triangle (nullable) is None
+        # and model_fields_set contains the field
+        if self.triangle is None and "triangle" in self.model_fields_set:
+            _dict['triangle'] = None
+
         return _dict
 
     @classmethod
@@ -167,7 +177,8 @@ class Node2dInput(BaseModel):
             "name": obj.get("name"),
             "sprite": Sprite2dInput.from_dict(obj["sprite"]) if obj.get("sprite") is not None else None,
             "timeline": TransformTimeline2dInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None,
-            "transform": Transform2dInput.from_dict(obj["transform"]) if obj.get("transform") is not None else None
+            "transform": Transform2dInput.from_dict(obj["transform"]) if obj.get("transform") is not None else None,
+            "triangle": Triangle2dInput.from_dict(obj["triangle"]) if obj.get("triangle") is not None else None
         })
         return _obj
 

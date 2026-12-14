@@ -28,6 +28,7 @@ import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Sprite2dInput;
 import moe.tochi.osbtk.model.Transform2dInput;
 import moe.tochi.osbtk.model.TransformTimeline2dInput;
+import moe.tochi.osbtk.model.Triangle2dInput;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -108,6 +109,11 @@ public class Node2dInput {
   @SerializedName(SERIALIZED_NAME_TRANSFORM)
   @javax.annotation.Nullable
   private Transform2dInput transform;
+
+  public static final String SERIALIZED_NAME_TRIANGLE = "triangle";
+  @SerializedName(SERIALIZED_NAME_TRIANGLE)
+  @javax.annotation.Nullable
+  private Triangle2dInput triangle;
 
   public Node2dInput() {
   }
@@ -310,6 +316,25 @@ public class Node2dInput {
   }
 
 
+  public Node2dInput triangle(@javax.annotation.Nullable Triangle2dInput triangle) {
+    this.triangle = triangle;
+    return this;
+  }
+
+  /**
+   * A triangle leaf; absent for other node kinds.
+   * @return triangle
+   */
+  @javax.annotation.Nullable
+  public Triangle2dInput getTriangle() {
+    return triangle;
+  }
+
+  public void setTriangle(@javax.annotation.Nullable Triangle2dInput triangle) {
+    this.triangle = triangle;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -329,7 +354,8 @@ public class Node2dInput {
         Objects.equals(this.name, node2dInput.name) &&
         Objects.equals(this.sprite, node2dInput.sprite) &&
         Objects.equals(this.timeline, node2dInput.timeline) &&
-        Objects.equals(this.transform, node2dInput.transform);
+        Objects.equals(this.transform, node2dInput.transform) &&
+        Objects.equals(this.triangle, node2dInput.triangle);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -338,7 +364,7 @@ public class Node2dInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(children, inheritsColor, inheritsOpacity, inheritsTransform, layer, line, name, sprite, timeline, transform);
+    return Objects.hash(children, inheritsColor, inheritsOpacity, inheritsTransform, layer, line, name, sprite, timeline, transform, triangle);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -362,6 +388,7 @@ public class Node2dInput {
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    timeline: ").append(toIndentedString(timeline)).append("\n");
     sb.append("    transform: ").append(toIndentedString(transform)).append("\n");
+    sb.append("    triangle: ").append(toIndentedString(triangle)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -380,7 +407,7 @@ public class Node2dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "name", "sprite", "timeline", "transform"));
+    openapiFields = new HashSet<String>(Arrays.asList("children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "name", "sprite", "timeline", "transform", "triangle"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -443,6 +470,10 @@ public class Node2dInput {
       // validate the optional field `transform`
       if (jsonObj.get("transform") != null && !jsonObj.get("transform").isJsonNull()) {
         Transform2dInput.validateJsonElement(jsonObj.get("transform"));
+      }
+      // validate the optional field `triangle`
+      if (jsonObj.get("triangle") != null && !jsonObj.get("triangle").isJsonNull()) {
+        Triangle2dInput.validateJsonElement(jsonObj.get("triangle"));
       }
   }
 

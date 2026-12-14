@@ -48,6 +48,13 @@ import {
     Sprite2dInputToJSON,
     Sprite2dInputToJSONTyped,
 } from './Sprite2dInput';
+import type { Triangle2dInput } from './Triangle2dInput';
+import {
+    Triangle2dInputFromJSON,
+    Triangle2dInputFromJSONTyped,
+    Triangle2dInputToJSON,
+    Triangle2dInputToJSONTyped,
+} from './Triangle2dInput';
 
 /**
  * A node in a plain 2D scene tree.
@@ -95,6 +102,10 @@ export interface Node2dInput {
      * The node's static transform channels.
      */
     transform?: Transform2dInput | null;
+    /**
+     * A triangle leaf; absent for other node kinds.
+     */
+    triangle?: Triangle2dInput | null;
 }
 
 
@@ -126,6 +137,7 @@ export function Node2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : Sprite2dInputFromJSON(json['sprite']),
         'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline2dInputFromJSON(json['timeline']),
         'transform': json['transform'] === undefined ? undefined : json['transform'] === null ? null : Transform2dInputFromJSON(json['transform']),
+        'triangle': json['triangle'] === undefined ? undefined : json['triangle'] === null ? null : Triangle2dInputFromJSON(json['triangle']),
     };
 }
 
@@ -150,6 +162,7 @@ export function Node2dInputToJSONTyped(value?: Node2dInput | null, ignoreDiscrim
         'sprite': Sprite2dInputToJSON(value['sprite']),
         'timeline': TransformTimeline2dInputToJSON(value['timeline']),
         'transform': Transform2dInputToJSON(value['transform']),
+        'triangle': Triangle2dInputToJSON(value['triangle']),
     };
 }
 

@@ -256,6 +256,8 @@ from osbtk.models.timeline_key_input import TimelineKeyInput
 from osbtk.models.transform2d_input import Transform2dInput
 from osbtk.models.transform_timeline2d_input import TransformTimeline2dInput
 from osbtk.models.transform_timeline3d_input import TransformTimeline3dInput
+from osbtk.models.triangle2d_create_request import Triangle2dCreateRequest
+from osbtk.models.triangle2d_input import Triangle2dInput
 from osbtk.models.triangle3d_create_request import Triangle3dCreateRequest
 from osbtk.models.up_axis import UpAxis
 from osbtk.models.vector2 import Vector2

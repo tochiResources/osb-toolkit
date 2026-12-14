@@ -25,7 +25,7 @@ pub use origin::{in_screen_bounds, origin_vector, resolve_anchor, resolve_anchor
 pub use runtime::{Effect, ExportItem, LayerKey, Runtime, SpriteTarget, Storyboard};
 pub use scene::{
     Affine2, Camera2d, Line2d, Node2d, Object2d, ResolvedChannels2d, ResolvedSprite2d, Scene2d,
-    Scene2dOptions, Sprite2d, TransformTimeline2d, World2d,
+    Scene2dOptions, Sprite2d, TransformTimeline2d, Triangle2d, World2d,
 };
 pub use sprite::{AnimationMeta, Loop, OsbSprite, Trigger};
 pub use types::{LayerHandle, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, SpriteHandle};

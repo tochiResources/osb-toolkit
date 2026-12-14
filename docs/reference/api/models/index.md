@@ -243,6 +243,8 @@
 - [Transform2dInput](./Transform2dInput.md)
 - [TransformTimeline2dInput](./TransformTimeline2dInput.md)
 - [TransformTimeline3dInput](./TransformTimeline3dInput.md)
+- [Triangle2dCreateRequest](./Triangle2dCreateRequest.md)
+- [Triangle2dInput](./Triangle2dInput.md)
 - [Triangle3dCreateRequest](./Triangle3dCreateRequest.md)
 - [UpAxis](./UpAxis.md)
 - [Vector2](./Vector2.md)
@@ -350,6 +352,7 @@ directly (shown as `—`).
 | [`TextLayoutRequest`](./TextLayoutRequest.md) | `TextLayoutOptions` | [`Text`](../libraries/Text.md) |
 | [`TextRequest`](./TextRequest.md) | `TextOptions` | [`Diagnostics`](../libraries/Diagnostics.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
 | [`TimeRequest`](./TimeRequest.md) | `TimeOptions` | [`Generator`](../runtime/Generator.md) |
+| [`Triangle2dCreateRequest`](./Triangle2dCreateRequest.md) | `Triangle2dCreateOptions` | [`Triangle2d`](../runtime/Triangle2d.md) |
 | [`Triangle3dCreateRequest`](./Triangle3dCreateRequest.md) | `Triangle3dCreateOptions` | [`Scene3d`](../runtime/Scene3d.md), [`Triangle3d`](../runtime/Triangle3d.md), [`Generator`](../runtime/Generator.md) |
 
 ## Unwrapped results

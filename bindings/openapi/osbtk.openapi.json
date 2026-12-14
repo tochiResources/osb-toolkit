@@ -3093,6 +3093,36 @@
         }
       }
     },
+    "/bridge/Triangle2d.create": {
+      "post": {
+        "tags": [
+          "Triangle2d"
+        ],
+        "operationId": "Triangle2d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Triangle2dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 2D triangle node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Triangle3d.create": {
       "post": {
         "tags": [
@@ -8314,6 +8344,17 @@
                 "type": "null"
               }
             ]
+          },
+          "triangle": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Triangle2dInput",
+                "description": "A triangle leaf; absent for other node kinds."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -11782,6 +11823,77 @@
           "zDepth": {
             "$ref": "#/components/schemas/TimelineInput",
             "description": "Depth offset over time."
+          }
+        }
+      },
+      "Triangle2dCreateRequest": {
+        "type": "object",
+        "description": "A `Triangle2d.create` request.",
+        "required": [
+          "texturePath"
+        ],
+        "properties": {
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The texture size used for scale conversion."
+          },
+          "origin": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbOrigin",
+                "description": "The triangle anchor origin."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The triangle texture path."
+          }
+        }
+      },
+      "Triangle2dInput": {
+        "type": "object",
+        "description": "A filled triangle leaf inside a 2D scene.",
+        "required": [
+          "texturePath",
+          "origin"
+        ],
+        "properties": {
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The texture size used for scale conversion."
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The texture anchor origin."
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Channel2d"
+            },
+            "description": "The three triangle points in local coordinates."
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The triangle texture path (relative to the mapset)."
           }
         }
       },

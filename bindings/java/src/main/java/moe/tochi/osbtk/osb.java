@@ -922,6 +922,41 @@ public final class osb {
         }
     }
 
+    /** The 2D triangle value library. */
+    public static final class Triangle2d {
+        private static final moe.tochi.osbtk.client.runtime.Triangle2d CLIENT =
+                new moe.tochi.osbtk.client.runtime.Triangle2d(
+                        new moe.tochi.osbtk.api.Triangle2dAPI(statelessClient()));
+
+        private Triangle2d() {}
+
+        /** Creates a 2D triangle node. */
+        public static moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
+            return CLIENT.create(texturePath);
+        }
+
+        /** Creates a 2D triangle node. */
+        public static moe.tochi.osbtk.model.Node2dInput create(
+                String texturePath, java.util.List<Double> bitmapSize) throws ApiException {
+            return CLIENT.create(texturePath, bitmapSize);
+        }
+
+        /** Creates a 2D triangle node. */
+        public static moe.tochi.osbtk.model.Node2dInput create(
+                String texturePath,
+                java.util.List<Double> bitmapSize,
+                moe.tochi.osbtk.model.OsbOrigin origin)
+                throws ApiException {
+            return CLIENT.create(texturePath, bitmapSize, origin);
+        }
+
+        /** Creates a 2D triangle node. */
+        public static moe.tochi.osbtk.model.Node2dInput create(
+                moe.tochi.osbtk.client.Triangle2dCreateOptions options) throws ApiException {
+            return CLIENT.create(options);
+        }
+    }
+
     /** The 3D scene library: generate 2D command spans from a scene. */
     public static final class Scene3d {
         private static final moe.tochi.osbtk.client.runtime.Scene3d CLIENT =

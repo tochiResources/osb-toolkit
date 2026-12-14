@@ -20,4 +20,5 @@ export { Scene3d } from './Scene3d';
 export { Sprite } from './Sprite';
 export { Sprite2d } from './Sprite2d';
 export { Sprite3d } from './Sprite3d';
+export { Triangle2d } from './Triangle2d';
 export { Triangle3d } from './Triangle3d';

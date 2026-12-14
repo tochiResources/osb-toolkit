@@ -175,9 +175,14 @@ class OsbTKSdkTest {
                 osb.Line2d.create(
                         "sb/line.png", java.util.List.of(100.0, 100.0), OsbOrigin.CENTRE_LEFT);
         assertNotNull(line.getLine());
+        Node2dInput triangle =
+                osb.Triangle2d.create(
+                        "sb/tri.png", java.util.List.of(100.0, 100.0), OsbOrigin.TOP_LEFT);
+        assertNotNull(triangle.getTriangle());
         Scene2dInput scene =
                 osb.Scene2d.addChild(sprite, new Scene2dInput().root(root));
         scene = osb.Scene2d.addChild(line, scene);
+        scene = osb.Scene2d.addChild(triangle, scene);
         Scene2dTimeRangeResult range = osb.Scene2d.timeRange(scene);
         assertNotNull(range);
         Storyboard storyboard = osb.Scene2d.generate(scene);
@@ -185,7 +190,7 @@ class OsbTKSdkTest {
                 storyboard.getLayers().stream()
                         .mapToInt(layer -> layer.getSprites().size())
                         .sum();
-        assertEquals(2, sprites);
+        assertEquals(4, sprites);
     }
 
     @Test

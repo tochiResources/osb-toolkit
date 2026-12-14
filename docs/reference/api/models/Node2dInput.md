@@ -13,6 +13,7 @@
 | **sprite** | [**Sprite2dInput**](Sprite2dInput.md) | A sprite leaf; absent for a group node. | [optional] [default to null] |
 | **timeline** | [**TransformTimeline2dInput**](TransformTimeline2dInput.md) | The node&#39;s per-field transform timeline. | [optional] [default to null] |
 | **transform** | [**Transform2dInput**](Transform2dInput.md) | The node&#39;s static transform channels. | [optional] [default to null] |
+| **triangle** | [**Triangle2dInput**](Triangle2dInput.md) | A triangle leaf; absent for other node kinds. | [optional] [default to null] |
 
 
 

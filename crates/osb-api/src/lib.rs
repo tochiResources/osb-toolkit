@@ -95,7 +95,7 @@ pub use scene_ops::{
     Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest,
     Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest, SceneCreateRequest,
     SceneGenerateRequest, SceneInput, SceneKind, Sprite3dCreateRequest, TimeRangeResult,
-    Triangle3dCreateRequest,
+    Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
 pub use storyboard::{
     CommandValue, ParameterValue, Storyboard, StoryboardCommand, StoryboardCommandKind,
@@ -105,7 +105,7 @@ pub use storyboarding2d::{
     Camera2dInput, Channel2d, Keyframe2d, Line2dInput, Node2dInput, Scene2dAddChildRequest,
     Scene2dCreateNodeRequest, Scene2dCreateSpriteRequest, Scene2dGenerateRequest, Scene2dInput,
     Scene2dTimeRangeRequest, Scene2dTimeRangeResult, Sprite2dInput, TimelineClipInput,
-    TimelineInput, TimelineKeyInput, Transform2dInput, TransformTimeline2dInput,
+    TimelineInput, TimelineKeyInput, Transform2dInput, TransformTimeline2dInput, Triangle2dInput,
 };
 pub use storyboarding3d::{
     BakeOptionsInput, BakedCommand, BakedSprite, BakedStoryboard, BakedValue, Camera3dInput,

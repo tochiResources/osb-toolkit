@@ -7,9 +7,12 @@ use osb_api::scene_ops::{
     Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest,
     Node3dTimeRangeRequest, Object2dState, Object2dStateRequest, Object3dState,
     Object3dStateRequest, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest, SceneInput,
-    SceneKind, SceneNodeValue, Sprite3dCreateRequest, TimeRangeResult, Triangle3dCreateRequest,
+    SceneKind, SceneNodeValue, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
+    Triangle3dCreateRequest,
 };
-use osb_api::storyboarding2d::{Camera2dInput, Line2dInput, Scene2dCreateSpriteRequest};
+use osb_api::storyboarding2d::{
+    Camera2dInput, Line2dInput, Scene2dCreateSpriteRequest, Triangle2dInput,
+};
 use osb_api::storyboarding3d::{Camera3dInput, Node3dInput, Scene3dInput};
 use osb_api::{OsbLayer, OsbOrigin};
 use osb_runtime::storyboarding::{Camera2d, Scene2dOptions};
@@ -133,6 +136,22 @@ pub fn line2d_create(value: &Value) -> String {
             start: None,
             end: None,
             thickness: None,
+            bitmap_size: request.bitmap_size,
+        }),
+        ..Default::default()
+    })
+}
+
+pub fn triangle2d_create(value: &Value) -> String {
+    let request: Triangle2dCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&osb_api::storyboarding2d::Node2dInput {
+        triangle: Some(Triangle2dInput {
+            texture_path: request.texture_path,
+            origin: request.origin.unwrap_or(OsbOrigin::Centre),
+            points: Vec::new(),
             bitmap_size: request.bitmap_size,
         }),
         ..Default::default()

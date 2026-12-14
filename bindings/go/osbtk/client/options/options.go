@@ -818,6 +818,16 @@ type TimeOptions struct {
 	Time float64
 }
 
+// A `Triangle2d.create` request.
+type Triangle2dCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The triangle anchor origin.
+	Origin *osbtk.OsbOrigin
+	// The triangle texture path.
+	TexturePath string
+}
+
 // A `Triangle3d.create` request.
 type Triangle3dCreateOptions struct {
 	// The texture size used for scale conversion.

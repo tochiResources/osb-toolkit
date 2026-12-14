@@ -1,0 +1,40 @@
+package runtime
+
+import (
+	"context"
+	"net/http"
+
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+)
+
+// Triangle2d is the clean high-level client.
+type Triangle2d struct {
+	api *osbtk.Triangle2dService
+}
+
+func NewTriangle2d(api *osbtk.Triangle2dService) *Triangle2d {
+	return &Triangle2d{api: api}
+}
+
+func IsTriangle2d(value any) bool {
+	_, ok := value.(*Triangle2d)
+	return ok
+}
+
+// Create: A `Triangle2d.create` request.
+//
+// ctx: The request context.
+// options: A `Triangle2d.create` request.
+//
+// returns: A new 2D triangle node
+func (c *Triangle2d) Create(ctx context.Context, options clean.Triangle2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
+	body := osbtk.NewTriangle2dCreateRequest(options.TexturePath)
+	if options.BitmapSize != nil {
+		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	return c.api.Create(ctx).Triangle2dCreateRequest(*body).Execute()
+}

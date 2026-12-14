@@ -251,11 +251,21 @@ public class SdkTests
             }
         );
         Assert.NotNull(line.Line);
-        Scene2dInput scene = Entry.Scene2d.AddChild(line, withSprite);
+        Node2dInput triangle = Entry.Triangle2d.Create(
+            new Triangle2dCreateOptions
+            {
+                TexturePath = "sb/tri.png",
+                Origin = OsbOrigin.TopLeft,
+                BitmapSize = [100, 100],
+            }
+        );
+        Assert.NotNull(triangle.Triangle);
+        Scene2dInput withLine = Entry.Scene2d.AddChild(line, withSprite);
+        Scene2dInput scene = Entry.Scene2d.AddChild(triangle, withLine);
         Scene2dTimeRangeResult range = Entry.Scene2d.TimeRange(scene);
         Assert.NotNull(range);
         Storyboard storyboard = Entry.Scene2d.Generate(scene);
-        Assert.Equal(2, storyboard.Layers.SelectMany(layer => layer.Sprites).Count());
+        Assert.Equal(4, storyboard.Layers.SelectMany(layer => layer.Sprites).Count());
     }
 
     [Fact]

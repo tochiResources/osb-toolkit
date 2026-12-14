@@ -52,6 +52,7 @@ type Client struct {
 	Scene3d      *cleanruntime.Scene3d
 	Sprite2d     *cleanruntime.Sprite2d
 	Sprite3d     *cleanruntime.Sprite3d
+	Triangle2d   *cleanruntime.Triangle2d
 	Triangle3d   *cleanruntime.Triangle3d
 
 	Diagnostics *libraries.Diagnostics
@@ -101,6 +102,7 @@ func New() (*Client, error) {
 		Scene3d:      cleanruntime.NewScene3d(api.Scene3dAPI),
 		Sprite2d:     cleanruntime.NewSprite2d(api.Sprite2dAPI),
 		Sprite3d:     cleanruntime.NewSprite3d(api.Sprite3dAPI),
+		Triangle2d:   cleanruntime.NewTriangle2d(api.Triangle2dAPI),
 		Triangle3d:   cleanruntime.NewTriangle3d(api.Triangle3dAPI),
 		Diagnostics:  libraries.NewDiagnostics(api.DiagnosticsAPI),
 		Image:        libraries.NewImage(api.ImageAPI),

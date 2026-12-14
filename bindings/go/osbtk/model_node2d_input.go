@@ -39,6 +39,8 @@ type Node2dInput struct {
 	Timeline NullableTransformTimeline2dInput `json:"timeline,omitempty"`
 	// The node's static transform channels.
 	Transform NullableTransform2dInput `json:"transform,omitempty"`
+	// A triangle leaf; absent for other node kinds.
+	Triangle NullableTriangle2dInput `json:"triangle,omitempty"`
 }
 
 // NewNode2dInput instantiates a new Node2dInput object
@@ -477,6 +479,49 @@ func (o *Node2dInput) UnsetTransform() {
 	o.Transform.Unset()
 }
 
+// GetTriangle returns the Triangle field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node2dInput) GetTriangle() Triangle2dInput {
+	if o == nil || IsNil(o.Triangle.Get()) {
+		var ret Triangle2dInput
+		return ret
+	}
+	return *o.Triangle.Get()
+}
+
+// GetTriangleOk returns a tuple with the Triangle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node2dInput) GetTriangleOk() (*Triangle2dInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Triangle.Get(), o.Triangle.IsSet()
+}
+
+// HasTriangle returns a boolean if a field has been set.
+func (o *Node2dInput) HasTriangle() bool {
+	if o != nil && o.Triangle.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTriangle gets a reference to the given NullableTriangle2dInput and assigns it to the Triangle field.
+func (o *Node2dInput) SetTriangle(v Triangle2dInput) {
+	o.Triangle.Set(&v)
+}
+
+// SetTriangleNil sets the value for Triangle to be an explicit nil
+func (o *Node2dInput) SetTriangleNil() {
+	o.Triangle.Set(nil)
+}
+
+// UnsetTriangle ensures that no value is present for Triangle, not even an explicit nil
+func (o *Node2dInput) UnsetTriangle() {
+	o.Triangle.Unset()
+}
+
 func (o Node2dInput) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -516,6 +561,9 @@ func (o Node2dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Transform.IsSet() {
 		toSerialize["transform"] = o.Transform.Get()
+	}
+	if o.Triangle.IsSet() {
+		toSerialize["triangle"] = o.Triangle.Get()
 	}
 	return toSerialize, nil
 }

@@ -48,6 +48,11 @@ pub trait Object2d: std::fmt::Debug + Send + Sync {
         None
     }
 
+    /// The triangle leaf attached to this object, if any.
+    fn triangle(&self) -> Option<&Triangle2d> {
+        None
+    }
+
     /// This object's transform node, if it has one (every built-in object does).
     fn node(&self) -> Option<&Node2d> {
         None
@@ -634,6 +639,104 @@ impl Object2d for Line2d {
     }
 }
 
+/// A filled triangle leaf: a [`Node2d`] plus three animated points.
+#[derive(Debug, Clone)]
+pub struct Triangle2d {
+    /// The triangle's transform node.
+    pub node: Node2d,
+    /// The triangle texture path (relative to the mapset).
+    pub texture_path: String,
+    /// The texture anchor origin.
+    pub origin: OsbOrigin,
+    /// The three triangle points in local coordinates.
+    pub points: [Channel; 3],
+    /// The texture size the triangle scales against.
+    pub bitmap_size: Vec2,
+}
+
+impl Triangle2d {
+    /// A triangle covering the local unit square.
+    pub fn new(texture_path: impl Into<String>, origin: OsbOrigin) -> Self {
+        Triangle2d {
+            node: Node2d::default(),
+            texture_path: texture_path.into(),
+            origin,
+            points: [
+                constant_vec2(Vec2::ZERO),
+                constant_vec2(Vec2::new(1.0, 0.0)),
+                constant_vec2(Vec2::new(0.0, 1.0)),
+            ],
+            bitmap_size: Vec2::new(1.0, 1.0),
+        }
+    }
+}
+
+impl Object2d for Triangle2d {
+    fn name(&self) -> &str {
+        &self.node.name
+    }
+    fn layer(&self) -> Option<OsbLayer> {
+        self.node.layer
+    }
+    fn children(&self) -> &[Box<dyn Object2d>] {
+        &self.node.children
+    }
+    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object2d>> {
+        &mut self.node.children
+    }
+    fn clone_box(&self) -> Box<dyn Object2d> {
+        Box::new(self.clone())
+    }
+    fn triangle(&self) -> Option<&Triangle2d> {
+        Some(self)
+    }
+    fn node(&self) -> Option<&Node2d> {
+        Some(&self.node)
+    }
+    fn node_mut(&mut self) -> Option<&mut Node2d> {
+        Some(&mut self.node)
+    }
+    fn position_at(&self, time: f64) -> Vec2 {
+        self.node.position_at(time)
+    }
+    fn scale_at(&self, time: f64) -> Vec2 {
+        self.node.scale_at(time)
+    }
+    fn rotation_at(&self, time: f64) -> f64 {
+        self.node.rotation_at(time)
+    }
+    fn opacity_at(&self, time: f64) -> f64 {
+        self.node.opacity_at(time)
+    }
+    fn color_at(&self, time: f64) -> Color4 {
+        self.node.color_at(time)
+    }
+    fn anchor_at(&self, time: f64) -> Vec2 {
+        self.node.anchor_at(time)
+    }
+    fn inherits_transform(&self) -> bool {
+        self.node.inherits_transform
+    }
+    fn inherits_opacity(&self) -> bool {
+        self.node.inherits_opacity
+    }
+    fn inherits_color(&self) -> bool {
+        self.node.inherits_color
+    }
+    fn transform_range(&self) -> Option<(f64, f64)> {
+        let mut range = self.node.own_time_range();
+        for channel in &self.points {
+            if let Some((start, end)) = channel.time_range() {
+                range = Some(match range {
+                    Some((lo, hi)) => (lo.min(start), hi.max(end)),
+                    None => (start, end),
+                });
+            }
+        }
+        range
+    }
+}
+
 fn child_flatten(object: &mut dyn Object2d, axis: Option<Axis>, mode: FlattenMode) {
     if let Some(node) = object.node_mut() {
         node.flatten(axis, mode);
@@ -767,6 +870,8 @@ pub struct ResolvedSprite2d {
     pub layer: OsbLayer,
     /// Whether the sprite is additive.
     pub additive: bool,
+    /// Whether the sprite is horizontally flipped.
+    pub flip_h: bool,
     /// The resolved commands, in time order.
     pub commands: Vec<KindedCommand>,
     /// The resolved `[start, end]` time range.
@@ -786,6 +891,8 @@ pub struct ResolvedChannels2d {
     pub layer: OsbLayer,
     /// Whether the sprite is additive.
     pub additive: bool,
+    /// Whether the sprite is horizontally flipped.
+    pub flip_h: bool,
     /// Resolved position.
     pub position: KeyframedValue<Vec2>,
     /// Resolved scale.
@@ -892,7 +999,9 @@ impl Scene2d {
         collect_leaves(&self.root, None, &mut Vec::new(), &mut leaves);
         leaves
             .into_iter()
-            .map(|(chain, leaf, layer)| resolve_leaf(camera, &chain, leaf, layer, &times, options))
+            .flat_map(|(chain, leaf, layer)| {
+                resolve_leaf(camera, &chain, leaf, layer, &times, options)
+            })
             .collect()
     }
 
@@ -936,6 +1045,7 @@ impl Scene2d {
                 storyboard.create_sprite(resolved.layer, resolved.texture_path, resolved.origin);
             let sprite = storyboard.sprite_mut(handle);
             sprite.additive = resolved.additive;
+            sprite.flip_h = resolved.flip_h;
             let commands = sprite.commands_mut();
             for (kind, command) in resolved.commands {
                 commands.entry(kind).or_default().push(command);
@@ -955,6 +1065,7 @@ impl Scene2d {
             let handle = storyboard.create_sprite(target, resolved.texture_path, resolved.origin);
             let sprite = storyboard.sprite_mut(handle);
             sprite.additive = resolved.additive;
+            sprite.flip_h = resolved.flip_h;
             let commands = sprite.commands_mut();
             for (kind, command) in resolved.commands {
                 commands.entry(kind).or_default().push(command);
@@ -968,6 +1079,7 @@ impl Scene2d {
 enum Leaf2d<'a> {
     Sprite(&'a Sprite2d),
     Line(&'a Line2d),
+    Triangle(&'a Triangle2d),
 }
 
 type Leaf<'a> = (Vec<&'a dyn Object2d>, Leaf2d<'a>, OsbLayer);
@@ -988,6 +1100,12 @@ fn collect_leaves<'a>(
         ));
     } else if let Some(line) = object.line() {
         out.push((chain.clone(), Leaf2d::Line(line), layer.unwrap_or_default()));
+    } else if let Some(triangle) = object.triangle() {
+        out.push((
+            chain.clone(),
+            Leaf2d::Triangle(triangle),
+            layer.unwrap_or_default(),
+        ));
     }
     for child in object.children() {
         collect_leaves(child.as_ref(), layer, chain, out);
@@ -1042,11 +1160,14 @@ fn resolve_leaf(
     layer: OsbLayer,
     times: &[f64],
     options: &Scene2dOptions,
-) -> ResolvedChannels2d {
+) -> Vec<ResolvedChannels2d> {
     let sprite = match leaf {
         Leaf2d::Sprite(sprite) => sprite,
         Leaf2d::Line(line) => {
-            return resolve_line(camera, chain, line, layer, times, options);
+            return vec![resolve_line(camera, chain, line, layer, times, options)];
+        }
+        Leaf2d::Triangle(triangle) => {
+            return resolve_triangle(camera, chain, triangle, layer, times, options);
         }
     };
     let mut position = KeyframedValue::new();
@@ -1094,11 +1215,12 @@ fn resolve_leaf(
         times.first().copied().unwrap_or(0.0),
         times.last().copied().unwrap_or(0.0),
     );
-    ResolvedChannels2d {
+    vec![ResolvedChannels2d {
         texture_path: sprite.texture_path.clone(),
         origin: sprite.origin,
         layer,
         additive: sprite.additive,
+        flip_h: false,
         position,
         scale,
         rotation,
@@ -1106,7 +1228,7 @@ fn resolve_leaf(
         color,
         extra_commands,
         time_range,
-    }
+    }]
 }
 
 fn resolve_line(
@@ -1151,6 +1273,7 @@ fn resolve_line(
         origin: line.origin,
         layer,
         additive: false,
+        flip_h: false,
         position,
         scale,
         rotation,
@@ -1162,6 +1285,129 @@ fn resolve_line(
             times.last().copied().unwrap_or(0.0),
         ),
     }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn triangle_sprite(
+    texture_path: &str,
+    origin: OsbOrigin,
+    layer: OsbLayer,
+    flip_h: bool,
+    position: KeyframedValue<Vec2>,
+    scale: KeyframedValue<Vec2>,
+    rotation: KeyframedValue<f64>,
+    opacity: KeyframedValue<f64>,
+    color: KeyframedValue<Color4>,
+    options: &Scene2dOptions,
+    times: &[f64],
+) -> ResolvedChannels2d {
+    let mut position = position;
+    let mut scale = scale;
+    let mut rotation = rotation;
+    let mut opacity = opacity;
+    let mut color = color;
+    position.simplify_2d(options.tolerance_2d, options.decimals);
+    scale.simplify_2d(options.tolerance_2d, options.decimals);
+    rotation.simplify_1d(options.tolerance_1d, options.decimals);
+    opacity.simplify_1d(options.tolerance_1d, options.decimals);
+    color.simplify_color(options.tolerance_1d, options.decimals);
+    ResolvedChannels2d {
+        texture_path: texture_path.to_string(),
+        origin,
+        layer,
+        additive: false,
+        flip_h,
+        position,
+        scale,
+        rotation,
+        opacity,
+        color,
+        extra_commands: Vec::new(),
+        time_range: (
+            times.first().copied().unwrap_or(0.0),
+            times.last().copied().unwrap_or(0.0),
+        ),
+    }
+}
+
+fn resolve_triangle(
+    camera: &Camera2d,
+    chain: &[&dyn Object2d],
+    triangle: &Triangle2d,
+    layer: OsbLayer,
+    times: &[f64],
+    options: &Scene2dOptions,
+) -> Vec<ResolvedChannels2d> {
+    let mut left_position = KeyframedValue::new();
+    let mut left_scale = KeyframedValue::new();
+    let mut right_position = KeyframedValue::new();
+    let mut right_scale = KeyframedValue::new();
+    let mut rotation = KeyframedValue::new();
+    let mut opacity = KeyframedValue::new();
+    let mut color = KeyframedValue::new();
+
+    for &time in times {
+        let (world, final_opacity, final_color) = compose_chain(camera, chain, time);
+        let points = triangle
+            .points
+            .clone()
+            .map(|channel| world.apply(channel.vec2_at(time).unwrap_or(Vec2::ZERO)));
+        let base = points[2] - points[0];
+        let base_len = base.length();
+        let dir = if base_len > f64::EPSILON {
+            Vec2::new(base.x / base_len, base.y / base_len)
+        } else {
+            Vec2::new(1.0, 0.0)
+        };
+        let to_apex = points[1] - points[0];
+        let dot = dir.x * to_apex.x + dir.y * to_apex.y;
+        let foot = Vec2::new(points[0].x + dir.x * dot, points[0].y + dir.y * dot);
+        let apex_h = (points[1] - foot).length();
+        let rot = base.y.atan2(base.x);
+        let bitmap = Vec2::new(
+            triangle.bitmap_size.x.max(1.0),
+            triangle.bitmap_size.y.max(1.0),
+        );
+        left_position.add(time, foot);
+        left_scale.add(
+            time,
+            Vec2::new((base_len - dot) / bitmap.x, apex_h / bitmap.y),
+        );
+        right_position.add(time, foot);
+        right_scale.add(time, Vec2::new(dot / bitmap.x, apex_h / bitmap.y));
+        rotation.add(time, rot);
+        opacity.add(time, final_opacity);
+        color.add(time, final_color);
+    }
+
+    vec![
+        triangle_sprite(
+            &triangle.texture_path,
+            triangle.origin,
+            layer,
+            false,
+            left_position,
+            left_scale,
+            rotation.clone(),
+            opacity.clone(),
+            color.clone(),
+            options,
+            times,
+        ),
+        triangle_sprite(
+            &triangle.texture_path,
+            triangle.origin,
+            layer,
+            true,
+            right_position,
+            right_scale,
+            rotation,
+            opacity,
+            color,
+            options,
+            times,
+        ),
+    ]
 }
 
 /// The local affine of an object at `time` (a node's channels + timeline).
@@ -1214,6 +1460,7 @@ pub fn channels_to_resolved_sprite(resolved: &ResolvedChannels2d) -> ResolvedSpr
         origin: resolved.origin,
         layer: resolved.layer,
         additive: resolved.additive,
+        flip_h: resolved.flip_h,
         commands,
         time_range: resolved.time_range,
     }
@@ -1490,6 +1737,28 @@ mod tests {
             .expect("a scale command");
         assert!((scale.x - 1.0).abs() < 1e-6);
         assert!((scale.y - 4.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn a_triangle_leaf_resolves_to_two_filled_sprites() {
+        let mut triangle = Triangle2d::new("sb/tri.png", OsbOrigin::TopLeft);
+        triangle.points = [
+            constant_vec2(Vec2::new(0.0, 0.0)),
+            constant_vec2(Vec2::new(100.0, 0.0)),
+            constant_vec2(Vec2::new(0.0, 100.0)),
+        ];
+        triangle.bitmap_size = Vec2::new(100.0, 100.0);
+
+        let mut root = Node2d::default();
+        root.add(Box::new(triangle));
+        let scene = Scene2d::from_root(root);
+        let resolved = scene.resolve(&Scene2dOptions::default());
+        assert_eq!(resolved.len(), 2);
+        assert!(resolved
+            .iter()
+            .all(|sprite| sprite.texture_path == "sb/tri.png"));
+        assert!(resolved.iter().any(|sprite| sprite.flip_h));
+        assert!(resolved.iter().any(|sprite| !sprite.flip_h));
     }
 
     #[test]

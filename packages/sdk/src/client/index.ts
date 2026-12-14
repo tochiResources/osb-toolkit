@@ -19,6 +19,7 @@ import {
   Scene3dAPI,
   SubdivisionAPI,
   TextAPI,
+  Triangle2dAPI,
 } from '../lib';
 import {
   Audio,
@@ -36,6 +37,7 @@ import {
   Scene3d,
   Subdivision,
   Text,
+  Triangle2d,
 } from '../lib/client';
 import { createHelpers, type Helpers } from './helpers';
 import { createIO, type IO } from './io';
@@ -54,6 +56,7 @@ export {
   Optimize,
   Scene2d,
   Scene3d,
+  Triangle2d,
   Layer,
   Sprite,
   Procedural,
@@ -113,6 +116,8 @@ export interface Client {
   scene2d: Scene2d;
   /** The 2D line value library. */
   line2d: Line2d;
+  /** The 2D triangle value library. */
+  triangle2d: Triangle2d;
   /** The 3D scene library: generate 2D command spans from a `Scene3d`. */
   scene3d: Scene3d;
   /** The 2D object-value library. */
@@ -147,6 +152,7 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     media: new Media(new MediaAPI(configuration)),
     scene2d: new Scene2d(new Scene2dAPI(configuration)),
     line2d: new Line2d(new Line2dAPI(configuration)),
+    triangle2d: new Triangle2d(new Triangle2dAPI(configuration)),
     scene3d: new Scene3d(new Scene3dAPI(configuration)),
     object2d: new Object2d(new Object2dAPI(configuration)),
     object3d: new Object3d(new Object3dAPI(configuration)),

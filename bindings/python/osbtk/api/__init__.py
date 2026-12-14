@@ -40,5 +40,6 @@ from osbtk.api.sprite3d_api import Sprite3dAPI
 from osbtk.api.subdivision_api import SubdivisionAPI
 from osbtk.api.text_api import TextAPI
 from osbtk.api.timeline_api import TimelineAPI
+from osbtk.api.triangle2d_api import Triangle2dAPI
 from osbtk.api.triangle3d_api import Triangle3dAPI
 
