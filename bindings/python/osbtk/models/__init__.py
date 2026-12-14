@@ -32,8 +32,10 @@ from osbtk.models.baked_value_one_of1 import BakedValueOneOf1
 from osbtk.models.baked_value_one_of2 import BakedValueOneOf2
 from osbtk.models.beatmap import Beatmap
 from osbtk.models.beatmap_break import BeatmapBreak
+from osbtk.models.beatmap_name_request import BeatmapNameRequest
 from osbtk.models.beatmap_time_request import BeatmapTimeRequest
 from osbtk.models.beatmap_value_request import BeatmapValueRequest
+from osbtk.models.beatmaps_result import BeatmapsResult
 from osbtk.models.billboard_kind_input import BillboardKindInput
 from osbtk.models.bool_result import BoolResult
 from osbtk.models.boolean_operation import BooleanOperation
@@ -58,6 +60,7 @@ from osbtk.models.command_value_one_of2 import CommandValueOneOf2
 from osbtk.models.contour_list_result import ContourListResult
 from osbtk.models.control_point import ControlPoint
 from osbtk.models.control_point_value_request import ControlPointValueRequest
+from osbtk.models.control_points_result import ControlPointsResult
 from osbtk.models.create_animation_request import CreateAnimationRequest
 from osbtk.models.create_sample_request import CreateSampleRequest
 from osbtk.models.create_sprite_request import CreateSpriteRequest
@@ -74,6 +77,7 @@ from osbtk.models.diagnostic import Diagnostic
 from osbtk.models.diagnostic_code import DiagnosticCode
 from osbtk.models.diagnostic_report import DiagnosticReport
 from osbtk.models.diagnostic_severity import DiagnosticSeverity
+from osbtk.models.difficulty_range_request import DifficultyRangeRequest
 from osbtk.models.easing import Easing
 from osbtk.models.easing_result import EasingResult
 from osbtk.models.easing_value_request import EasingValueRequest
@@ -105,6 +109,7 @@ from osbtk.models.helper_request import HelperRequest
 from osbtk.models.helper_result import HelperResult
 from osbtk.models.hit_object import HitObject
 from osbtk.models.hit_object_kind import HitObjectKind
+from osbtk.models.hit_objects_result import HitObjectsResult
 from osbtk.models.image_bevel import ImageBevel
 from osbtk.models.image_color import ImageColor
 from osbtk.models.image_crop import ImageCrop
@@ -274,6 +279,11 @@ from osbtk.models.time_request import TimeRequest
 from osbtk.models.timeline_clip_input import TimelineClipInput
 from osbtk.models.timeline_input import TimelineInput
 from osbtk.models.timeline_key_input import TimelineKeyInput
+from osbtk.models.timing_points_result import TimingPointsResult
+from osbtk.models.timing_tick import TimingTick
+from osbtk.models.timing_tick_request import TimingTickRequest
+from osbtk.models.timing_tick_span_request import TimingTickSpanRequest
+from osbtk.models.timing_ticks_result import TimingTicksResult
 from osbtk.models.transform2d_input import Transform2dInput
 from osbtk.models.transform_timeline2d_input import TransformTimeline2dInput
 from osbtk.models.transform_timeline3d_input import TransformTimeline3dInput

@@ -18,9 +18,11 @@
 - [BakedValue_oneOf_1](./BakedValue_oneOf_1.md)
 - [BakedValue_oneOf_2](./BakedValue_oneOf_2.md)
 - [BeatmapBreak](./BeatmapBreak.md)
+- [BeatmapNameRequest](./BeatmapNameRequest.md)
 - [BeatmapTimeRequest](./BeatmapTimeRequest.md)
 - [BeatmapValueRequest](./BeatmapValueRequest.md)
 - [Beatmap](./Beatmap.md)
+- [BeatmapsResult](./BeatmapsResult.md)
 - [BillboardKindInput](./BillboardKindInput.md)
 - [BoolResult](./BoolResult.md)
 - [BooleanOperation](./BooleanOperation.md)
@@ -45,6 +47,7 @@
 - [ContourListResult](./ContourListResult.md)
 - [ControlPointValueRequest](./ControlPointValueRequest.md)
 - [ControlPoint](./ControlPoint.md)
+- [ControlPointsResult](./ControlPointsResult.md)
 - [CreateAnimationRequest](./CreateAnimationRequest.md)
 - [CreateSampleRequest](./CreateSampleRequest.md)
 - [CreateSpriteRequest](./CreateSpriteRequest.md)
@@ -61,6 +64,7 @@
 - [DiagnosticReport](./DiagnosticReport.md)
 - [DiagnosticSeverity](./DiagnosticSeverity.md)
 - [Diagnostic](./Diagnostic.md)
+- [DifficultyRangeRequest](./DifficultyRangeRequest.md)
 - [EasingResult](./EasingResult.md)
 - [EasingValueRequest](./EasingValueRequest.md)
 - [Easing](./Easing.md)
@@ -92,6 +96,7 @@
 - [HelperResult](./HelperResult.md)
 - [HitObjectKind](./HitObjectKind.md)
 - [HitObject](./HitObject.md)
+- [HitObjectsResult](./HitObjectsResult.md)
 - [ImageBevel](./ImageBevel.md)
 - [ImageColor](./ImageColor.md)
 - [ImageCrop](./ImageCrop.md)
@@ -261,6 +266,11 @@
 - [TimelineClipInput](./TimelineClipInput.md)
 - [TimelineInput](./TimelineInput.md)
 - [TimelineKeyInput](./TimelineKeyInput.md)
+- [TimingPointsResult](./TimingPointsResult.md)
+- [TimingTickRequest](./TimingTickRequest.md)
+- [TimingTickSpanRequest](./TimingTickSpanRequest.md)
+- [TimingTick](./TimingTick.md)
+- [TimingTicksResult](./TimingTicksResult.md)
 - [Transform2dInput](./Transform2dInput.md)
 - [TransformTimeline2dInput](./TransformTimeline2dInput.md)
 - [TransformTimeline3dInput](./TransformTimeline3dInput.md)
@@ -286,6 +296,7 @@ directly (shown as `—`).
 | [`ApplyEasingRequest`](./ApplyEasingRequest.md) | `ApplyEasingOptions` | [`Core`](../core/Core.md) |
 | [`ArcRequest`](./ArcRequest.md) | `ArcOptions` | [`Curve`](../core/Curve.md) |
 | [`AtlasRequest`](./AtlasRequest.md) | `AtlasOptions` | [`ImageGen`](../libraries/ImageGen.md) |
+| [`BeatmapNameRequest`](./BeatmapNameRequest.md) | `BeatmapNameOptions` | [`Generator`](../runtime/Generator.md) |
 | [`BeatmapTimeRequest`](./BeatmapTimeRequest.md) | `BeatmapTimeOptions` | [`Beatmap`](../runtime/Beatmap.md) |
 | [`BeatmapValueRequest`](./BeatmapValueRequest.md) | `BeatmapValueOptions` | [`Beatmap`](../runtime/Beatmap.md) |
 | [`BooleanRequest`](./BooleanRequest.md) | `BooleanOptions` | [`Curve`](../core/Curve.md) |
@@ -304,6 +315,7 @@ directly (shown as `—`).
 | [`CurveSampleRequest`](./CurveSampleRequest.md) | `CurveSampleOptions` | [`Curve`](../core/Curve.md) |
 | [`DiagnoseBeatmapRequest`](./DiagnoseBeatmapRequest.md) | `DiagnoseBeatmapOptions` | [`Diagnostics`](../libraries/Diagnostics.md) |
 | [`DiagnoseStoryboardRequest`](./DiagnoseStoryboardRequest.md) | `DiagnoseStoryboardOptions` | [`Diagnostics`](../libraries/Diagnostics.md) |
+| [`DifficultyRangeRequest`](./DifficultyRangeRequest.md) | `DifficultyRangeOptions` | [`Beatmap`](../runtime/Beatmap.md) |
 | [`EasingValueRequest`](./EasingValueRequest.md) | `EasingValueOptions` | [`Core`](../core/Core.md) |
 | [`EllipseRequest`](./EllipseRequest.md) | `EllipseOptions` | [`Curve`](../core/Curve.md) |
 | [`EncodeVideoRequest`](./EncodeVideoRequest.md) | `EncodeVideoOptions` | [`Media`](../libraries/Media.md) |
@@ -346,7 +358,7 @@ directly (shown as `—`).
 | [`OszImportRequest`](./OszImportRequest.md) | `OszImportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`ParseBytesRequest`](./ParseBytesRequest.md) | `ParseBytesOptions` | [`Object3d`](../runtime/Object3d.md) |
 | [`ParseObjRequest`](./ParseObjRequest.md) | `ParseObjOptions` | [`Object3d`](../runtime/Object3d.md) |
-| [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md), [`Parsing`](../core/Parsing.md) |
+| [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
 | [`Scene2dAddChildRequest`](./Scene2dAddChildRequest.md) | `Scene2dAddChildOptions` | [`Scene2d`](../runtime/Scene2d.md) |
@@ -376,6 +388,8 @@ directly (shown as `—`).
 | [`TextLayoutRequest`](./TextLayoutRequest.md) | `TextLayoutOptions` | [`Text`](../libraries/Text.md) |
 | [`TextRequest`](./TextRequest.md) | `TextOptions` | [`Diagnostics`](../libraries/Diagnostics.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
 | [`TimeRequest`](./TimeRequest.md) | `TimeOptions` | [`Generator`](../runtime/Generator.md) |
+| [`TimingTickRequest`](./TimingTickRequest.md) | `TimingTickOptions` | [`Beatmap`](../runtime/Beatmap.md) |
+| [`TimingTickSpanRequest`](./TimingTickSpanRequest.md) | `TimingTickSpanOptions` | [`Generator`](../runtime/Generator.md) |
 | [`Triangle2dCreateRequest`](./Triangle2dCreateRequest.md) | `Triangle2dCreateOptions` | [`Triangle2d`](../runtime/Triangle2d.md) |
 | [`Triangle3dCreateRequest`](./Triangle3dCreateRequest.md) | `Triangle3dCreateOptions` | [`Scene3d`](../runtime/Scene3d.md), [`Triangle3d`](../runtime/Triangle3d.md), [`Generator`](../runtime/Generator.md) |
 

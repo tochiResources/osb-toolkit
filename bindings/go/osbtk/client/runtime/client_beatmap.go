@@ -63,6 +63,32 @@ func (c *Beatmap) ControlPointAt(ctx context.Context, options clean.BeatmapTimeO
 	return c.api.ControlPointAt(ctx).BeatmapTimeRequest(*body).Execute()
 }
 
+// ControlPoints: A value request carrying a beatmap.
+//
+// ctx: The request context.
+// options: A value request carrying a beatmap.
+//
+// returns: The beatmap's control points
+func (c *Beatmap) ControlPoints(ctx context.Context, options clean.BeatmapValueOptions) (*osbtk.ControlPointsResult, *http.Response, error) {
+	body := osbtk.NewBeatmapValueRequest(options.Beatmap)
+	return c.api.ControlPoints(ctx).BeatmapValueRequest(*body).Execute()
+}
+
+// DifficultyRange: A `Beatmap.difficultyRange` request.
+//
+// ctx: The request context.
+// options: A `Beatmap.difficultyRange` request.
+//
+// returns: The scaled difficulty value
+func (c *Beatmap) DifficultyRange(ctx context.Context, options clean.DifficultyRangeOptions) (float64, *http.Response, error) {
+	body := osbtk.NewDifficultyRangeRequest(options.Difficulty, options.Max, options.Mid, options.Min)
+	value, resp, err := c.api.DifficultyRange(ctx).DifficultyRangeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // HitObjectCount: A value request carrying a beatmap.
 //
 // ctx: The request context.
@@ -78,6 +104,28 @@ func (c *Beatmap) HitObjectCount(ctx context.Context, options clean.BeatmapValue
 	return value.Value, resp, nil
 }
 
+// HitObjects: A value request carrying a beatmap.
+//
+// ctx: The request context.
+// options: A value request carrying a beatmap.
+//
+// returns: The beatmap's hit objects
+func (c *Beatmap) HitObjects(ctx context.Context, options clean.BeatmapValueOptions) (*osbtk.HitObjectsResult, *http.Response, error) {
+	body := osbtk.NewBeatmapValueRequest(options.Beatmap)
+	return c.api.HitObjects(ctx).BeatmapValueRequest(*body).Execute()
+}
+
+// Info: A value request carrying a beatmap.
+//
+// ctx: The request context.
+// options: A value request carrying a beatmap.
+//
+// returns: The beatmap model
+func (c *Beatmap) Info(ctx context.Context, options clean.BeatmapValueOptions) (*osbtk.Beatmap, *http.Response, error) {
+	body := osbtk.NewBeatmapValueRequest(options.Beatmap)
+	return c.api.Info(ctx).BeatmapValueRequest(*body).Execute()
+}
+
 // TimingPointAt: A `Beatmap.*` value query.
 //
 // ctx: The request context.
@@ -87,4 +135,26 @@ func (c *Beatmap) HitObjectCount(ctx context.Context, options clean.BeatmapValue
 func (c *Beatmap) TimingPointAt(ctx context.Context, options clean.BeatmapTimeOptions) (*osbtk.ControlPoint, *http.Response, error) {
 	body := osbtk.NewBeatmapTimeRequest(options.Beatmap, options.Time)
 	return c.api.TimingPointAt(ctx).BeatmapTimeRequest(*body).Execute()
+}
+
+// TimingPoints: A value request carrying a beatmap.
+//
+// ctx: The request context.
+// options: A value request carrying a beatmap.
+//
+// returns: The beatmap's red timing points
+func (c *Beatmap) TimingPoints(ctx context.Context, options clean.BeatmapValueOptions) (*osbtk.TimingPointsResult, *http.Response, error) {
+	body := osbtk.NewBeatmapValueRequest(options.Beatmap)
+	return c.api.TimingPoints(ctx).BeatmapValueRequest(*body).Execute()
+}
+
+// TimingTicks: A stateless `Beatmap.timingTicks` request.
+//
+// ctx: The request context.
+// options: A stateless `Beatmap.timingTicks` request.
+//
+// returns: The timing ticks in the requested range
+func (c *Beatmap) TimingTicks(ctx context.Context, options clean.TimingTickOptions) (*osbtk.TimingTicksResult, *http.Response, error) {
+	body := osbtk.NewTimingTickRequest(options.Beatmap, options.EndTime, options.SnapDivisor, options.StartTime)
+	return c.api.TimingTicks(ctx).TimingTickRequest(*body).Execute()
 }

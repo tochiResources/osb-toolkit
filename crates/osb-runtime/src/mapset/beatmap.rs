@@ -4,6 +4,23 @@ use super::control_point::ControlPoint;
 use super::hitobject::HitObject;
 use super::stacking;
 
+/// The tolerance (in milliseconds) used when collecting timing ticks around a
+/// timing-point boundary, matching osu!'s beatmap extension helpers.
+pub const CONTROL_POINT_LENIENCY: f64 = 5.0;
+
+/// A single timing tick produced by [`Beatmap::timing_ticks`].
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TimingTick {
+    /// The red timing point governing this tick.
+    pub timing_point: ControlPoint,
+    /// The tick time in milliseconds.
+    pub time: f64,
+    /// The beat index since the governing timing point.
+    pub beat_count: i32,
+    /// The subdivision/tick index since the governing timing point.
+    pub tick_count: i32,
+}
+
 /// A break interval from the `.osu` `[Events]` section.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct BeatmapBreak {
@@ -56,6 +73,103 @@ impl Beatmap {
             stack_leniency: 0.7,
             ..Default::default()
         }
+    }
+
+    /// Maps a difficulty value in `0..=10` to a range between `min` and `max`
+    /// with `mid` at 5, using osu!'s piecewise-linear difficulty scaling.
+    pub fn difficulty_range(difficulty: f64, min: f64, mid: f64, max: f64) -> f64 {
+        if difficulty > 5.0 {
+            mid + (max - mid) * (difficulty - 5.0) / 5.0
+        } else if difficulty < 5.0 {
+            mid - (mid - min) * (5.0 - difficulty) / 5.0
+        } else {
+            mid
+        }
+    }
+
+    /// All control points (red and green lines).
+    pub fn control_points(&self) -> &[ControlPoint] {
+        &self.timing_points
+    }
+
+    /// The red (uninherited) timing points, in file order.
+    pub fn red_timing_points(&self) -> impl Iterator<Item = &ControlPoint> {
+        self.timing_points
+            .iter()
+            .filter(|point| point.timing_change)
+    }
+
+    /// Collects the timing ticks between `start_time` and `end_time` at the
+    /// given `snap_divisor` (for example `4` for quarter beats, `1` for beats),
+    /// following osu!'s `ForEachTick` semantics. Ticks at the timing point start
+    /// time itself are skipped; ticks at later boundary points are included.
+    pub fn timing_ticks(
+        &self,
+        start_time: f64,
+        end_time: f64,
+        snap_divisor: i32,
+    ) -> Vec<TimingTick> {
+        if snap_divisor <= 0 || end_time < start_time {
+            return Vec::new();
+        }
+        let snap = snap_divisor;
+        let left = self.timing_point_at_value(start_time);
+        let mut ticks = Vec::new();
+        let mut red: Vec<&ControlPoint> = self.red_timing_points().collect();
+        red.sort_by(|a, b| a.time.total_cmp(&b.time));
+        if red.is_empty() {
+            return ticks;
+        }
+        let leniency = CONTROL_POINT_LENIENCY;
+        let mut index = 0usize;
+        while index < red.len() {
+            let point = red[index];
+            let next = red.get(index + 1).copied();
+            if point.time < left.time {
+                index += 1;
+                continue;
+            }
+            let is_left = (point.time - left.time).abs() < 1e-9
+                && (point.beat_duration - left.beat_duration).abs() < 1e-9;
+            if !is_left && end_time + leniency < point.time {
+                break;
+            }
+            let mut tick_count: i32 = 0;
+            let mut beat_count: i32 = 0;
+            let step = (point.beat_duration / snap as f64).max(1.0);
+            let mut section_start = point.time;
+            let section_end = next.map(|item| item.time).unwrap_or(end_time).min(end_time);
+            if is_left {
+                while start_time < section_start {
+                    section_start -= step;
+                    tick_count -= 1;
+                    if tick_count.rem_euclid(snap) == 0 {
+                        beat_count -= 1;
+                    }
+                }
+            }
+            let mut time = section_start;
+            let limit = section_end + leniency;
+            let mut guard = 0usize;
+            while time < limit && guard < 1_000_000 {
+                if start_time < time {
+                    ticks.push(TimingTick {
+                        timing_point: *point,
+                        time,
+                        beat_count,
+                        tick_count,
+                    });
+                }
+                if tick_count.rem_euclid(snap) == 0 {
+                    beat_count += 1;
+                }
+                tick_count += 1;
+                time += step;
+                guard += 1;
+            }
+            index += 1;
+        }
+        ticks
     }
 
     /// The active red (uninherited) timing point at `time`.
@@ -150,4 +264,54 @@ fn default_combo_colors() -> Vec<Color4> {
         Color4::from_rgb(0.85, 0.72, 0.95),
         Color4::from_rgb(0.98, 0.72, 0.62),
     ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn maps_difficulty_ranges() {
+        assert_eq!(
+            Beatmap::difficulty_range(5.0, 1800.0, 1200.0, 450.0),
+            1200.0
+        );
+        assert_eq!(
+            Beatmap::difficulty_range(0.0, 1800.0, 1200.0, 450.0),
+            1800.0
+        );
+        assert_eq!(
+            Beatmap::difficulty_range(10.0, 1800.0, 1200.0, 450.0),
+            450.0
+        );
+        assert_eq!(Beatmap::difficulty_range(9.0, 1800.0, 1200.0, 450.0), 600.0);
+        assert_eq!(
+            Beatmap::difficulty_range(2.5, 1800.0, 1200.0, 450.0),
+            1500.0
+        );
+    }
+
+    #[test]
+    fn computes_timing_ticks_across_sections() {
+        let mut beatmap = Beatmap::new();
+        beatmap.timing_points = vec![
+            ControlPoint::new(0.0, 500.0, true),
+            ControlPoint::new(1000.0, 500.0, false),
+            ControlPoint::new(2000.0, 250.0, true),
+        ];
+        let ticks = beatmap.timing_ticks(0.0, 2500.0, 4);
+        assert!(!ticks.is_empty());
+        assert_eq!(ticks[0].time, 125.0);
+        assert_eq!(ticks[0].tick_count, 1);
+        assert_eq!(ticks[0].beat_count, 1);
+        assert_eq!(ticks[0].timing_point.beat_duration, 500.0);
+        let changed = ticks
+            .iter()
+            .find(|tick| (tick.time - 2250.0).abs() < 1e-6)
+            .expect("tick after the second red line");
+        assert_eq!(changed.timing_point.beat_duration, 250.0);
+        assert!(beatmap.timing_ticks(100.0, 1000.0, 1).len() == 2);
+        assert!(beatmap.timing_ticks(100.0, 1000.0, 0).is_empty());
+        assert!(beatmap.timing_ticks(1000.0, 100.0, 4).is_empty());
+    }
 }

@@ -13,7 +13,8 @@ use crate::math::Vec2;
 /// storyboard) while it reads the beatmap or audio.
 pub struct Context {
     pub resolution: Vec2,
-    beatmap: Option<Beatmap>,
+    beatmaps: Vec<Beatmap>,
+    beatmap_index: Option<usize>,
     audio: Option<AudioBuffer>,
     asset_root: Option<PathBuf>,
     rng: Rng,
@@ -23,15 +24,46 @@ impl Context {
     pub fn new(width: f32, height: f32) -> Self {
         Context {
             resolution: Vec2::new(width as f64, height as f64),
-            beatmap: None,
+            beatmaps: Vec::new(),
+            beatmap_index: None,
             audio: None,
             asset_root: None,
             rng: Rng::new(0x9E37_79B9_7F4A_7C15),
         }
     }
 
+    /// Sets the active beatmap and replaces the context's beatmap list.
     pub fn set_beatmap(&mut self, beatmap: Beatmap) {
-        self.beatmap = Some(beatmap);
+        self.beatmaps = vec![beatmap];
+        self.beatmap_index = Some(0);
+    }
+
+    /// Replaces the context's beatmap list and selects the first entry.
+    pub fn set_beatmaps(&mut self, beatmaps: Vec<Beatmap>) {
+        self.beatmaps = beatmaps;
+        self.beatmap_index = if self.beatmaps.is_empty() {
+            None
+        } else {
+            Some(0)
+        };
+    }
+
+    /// Adds or replaces a beatmap by its difficulty name (`version`) and makes
+    /// it the active beatmap.
+    pub fn add_beatmap(&mut self, beatmap: Beatmap) {
+        let index = self.beatmaps.iter().position(|existing| {
+            !beatmap.version.is_empty() && existing.version == beatmap.version
+        });
+        match index {
+            Some(index) => {
+                self.beatmaps[index] = beatmap;
+                self.beatmap_index = Some(index);
+            }
+            None => {
+                self.beatmaps.push(beatmap);
+                self.beatmap_index = Some(self.beatmaps.len() - 1);
+            }
+        }
     }
 
     pub fn set_audio(&mut self, audio: AudioBuffer) {
@@ -44,7 +76,32 @@ impl Context {
     }
 
     pub fn beatmap(&self) -> Option<&Beatmap> {
-        self.beatmap.as_ref()
+        self.beatmap_index
+            .and_then(|index| self.beatmaps.get(index))
+    }
+
+    /// All beatmaps loaded into the context.
+    pub fn beatmaps(&self) -> &[Beatmap] {
+        &self.beatmaps
+    }
+
+    /// Finds a loaded beatmap by difficulty name (`version`).
+    pub fn beatmap_named(&self, name: &str) -> Option<&Beatmap> {
+        self.beatmaps.iter().find(|beatmap| beatmap.version == name)
+    }
+
+    /// Selects a loaded beatmap by its difficulty name.
+    pub fn select_beatmap(&mut self, name: &str) -> bool {
+        if let Some(index) = self
+            .beatmaps
+            .iter()
+            .position(|beatmap| beatmap.version == name)
+        {
+            self.beatmap_index = Some(index);
+            true
+        } else {
+            false
+        }
     }
 
     pub fn audio_duration(&self) -> f64 {
@@ -126,5 +183,22 @@ mod tests {
         a.seed(42);
         b.seed(42);
         assert_eq!(a.random(0.0, 1.0), b.random(0.0, 1.0));
+    }
+
+    #[test]
+    fn tracks_and_selects_multiple_beatmaps() {
+        let mut easy = Beatmap::new();
+        easy.version = "Easy".to_string();
+        let mut hard = Beatmap::new();
+        hard.version = "Hard".to_string();
+        let mut context = Context::new(640.0, 480.0);
+        context.set_beatmaps(vec![easy, hard]);
+        assert_eq!(context.beatmaps().len(), 2);
+        assert_eq!(context.beatmap().unwrap().version, "Easy");
+        assert_eq!(context.beatmap_named("Hard").unwrap().version, "Hard");
+        assert!(context.beatmap_named("Insane").is_none());
+        assert!(context.select_beatmap("Hard"));
+        assert_eq!(context.beatmap().unwrap().version, "Hard");
+        assert!(!context.select_beatmap("Insane"));
     }
 }

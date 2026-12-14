@@ -88,10 +88,12 @@ pub use response::{
     VersionResult,
 };
 pub use runtime_classes::{
-    BeatmapBpmResult, BeatmapCountResult, BeatmapHitObjectCountResult, BeatmapTimeRequest,
-    BeatmapValueRequest, ControlPointBpmResult, ControlPointInheritedResult,
-    ControlPointValueRequest, DiagnoseBeatmapRequest, DiagnoseStoryboardRequest,
-    DiagnosticsReportResult, FrameIndexResult, OptionalControlPointResult,
+    BeatmapBpmResult, BeatmapCountResult, BeatmapHitObjectCountResult, BeatmapNameRequest,
+    BeatmapTimeRequest, BeatmapValueRequest, BeatmapsResult, ControlPointBpmResult,
+    ControlPointInheritedResult, ControlPointValueRequest, ControlPointsResult,
+    DiagnoseBeatmapRequest, DiagnoseStoryboardRequest, DiagnosticsReportResult,
+    DifficultyRangeRequest, FrameIndexResult, HitObjectsResult, OptionalControlPointResult,
+    TimingPointsResult, TimingTick, TimingTickRequest, TimingTickSpanRequest, TimingTicksResult,
 };
 pub use scene_ops::{
     Camera3dCreateRequest, GeneratorSegmentRequest, Line2dCreateRequest, Line3dCreateRequest,

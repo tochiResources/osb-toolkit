@@ -12,6 +12,18 @@ unwrapped into ordinary values.
 beatmap(): Beatmap
 ```
 
+### `beatmapCount`
+
+```ts
+beatmapCount(): number
+```
+
+### `beatmaps`
+
+```ts
+beatmaps(): BeatmapsResult
+```
+
 ### `beginTransaction`
 
 ```ts
@@ -38,6 +50,12 @@ A time query.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The time in milliseconds. |
+
+### `controlPoints`
+
+```ts
+controlPoints(): ControlPointsResult
+```
 
 ### `createCamera`
 
@@ -232,6 +250,21 @@ A `Generator.generateScene` request: the scene to bake.
 | --- | --- | --- | --- |
 | `scene` | `SceneInput` | yes | The 2D or 3D scene. |
 
+### `getBeatmap`
+
+```ts
+getBeatmap(name: string): Beatmap
+getBeatmap(options: BeatmapNameOptions): Beatmap
+```
+
+**Options — `BeatmapNameOptions`**
+
+A request naming a beatmap difficulty.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | yes | The beatmap difficulty name (`version`). |
+
 ### `getLayer`
 
 ```ts
@@ -246,6 +279,12 @@ Resolve (or create) a layer by name.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | yes | The layer name. |
+
+### `hitObjects`
+
+```ts
+hitObjects(): HitObjectsResult
+```
 
 ### `importOsb`
 
@@ -292,6 +331,36 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 | --- | --- | --- | --- |
 | `text` | `string` | yes | The text payload. |
 
+### `loadBeatmapFile`
+
+```ts
+loadBeatmapFile(path: string): LoadBeatmapResult
+loadBeatmapFile(options: PathOptions): LoadBeatmapResult
+```
+
+**Options — `PathOptions`**
+
+A request carrying a single file path.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | `string` | yes | The input file path. |
+
+### `loadMapset`
+
+```ts
+loadMapset(path: string): BeatmapsResult
+loadMapset(options: PathOptions): BeatmapsResult
+```
+
+**Options — `PathOptions`**
+
+A request carrying a single file path.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | `string` | yes | The input file path. |
+
 ### `random`
 
 ```ts
@@ -313,6 +382,21 @@ A deterministic random request.
 ```ts
 rollbackTransaction(): boolean
 ```
+
+### `selectBeatmap`
+
+```ts
+selectBeatmap(name: string): boolean
+selectBeatmap(options: BeatmapNameOptions): boolean
+```
+
+**Options — `BeatmapNameOptions`**
+
+A request naming a beatmap difficulty.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | yes | The beatmap difficulty name (`version`). |
 
 ### `spriteCount`
 
@@ -340,3 +424,26 @@ A time query.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The time in milliseconds. |
+
+### `timingPoints`
+
+```ts
+timingPoints(): TimingPointsResult
+```
+
+### `timingTicks`
+
+```ts
+timingTicks(endTime: number, snapDivisor: number, startTime: number): TimingTicksResult
+timingTicks(options: TimingTickSpanOptions): TimingTicksResult
+```
+
+**Options — `TimingTickSpanOptions`**
+
+A runtime `Generator.timingTicks` request against the active beatmap.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `endTime` | `number` | yes | The range end time in milliseconds. |
+| `snapDivisor` | `number` | yes | The subdivision count per beat (for example `4` for quarter beats). |
+| `startTime` | `number` | yes | The range start time in milliseconds. |

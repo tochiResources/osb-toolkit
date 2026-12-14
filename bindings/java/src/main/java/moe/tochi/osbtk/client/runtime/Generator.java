@@ -3,12 +3,16 @@ package moe.tochi.osbtk.client.runtime;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.GeneratorAPI;
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.BeatmapNameRequest;
+import moe.tochi.osbtk.model.BeatmapsResult;
 import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.ControlPoint;
+import moe.tochi.osbtk.model.ControlPointsResult;
 import moe.tochi.osbtk.model.GeneratorCameraCreateRequest;
 import moe.tochi.osbtk.model.GeneratorNodeCreateRequest;
 import moe.tochi.osbtk.model.GeneratorSegmentRequest;
 import moe.tochi.osbtk.model.GeneratorSpriteCreateRequest;
+import moe.tochi.osbtk.model.HitObjectsResult;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
@@ -17,6 +21,7 @@ import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.RandomRequest;
 import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.SceneCreateRequest;
@@ -27,7 +32,11 @@ import moe.tochi.osbtk.model.SceneNodeValue;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
+import moe.tochi.osbtk.model.TimingPointsResult;
+import moe.tochi.osbtk.model.TimingTickSpanRequest;
+import moe.tochi.osbtk.model.TimingTicksResult;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
+import moe.tochi.osbtk.client.BeatmapNameOptions;
 import moe.tochi.osbtk.client.GeneratorCameraCreateOptions;
 import moe.tochi.osbtk.client.GeneratorNodeCreateOptions;
 import moe.tochi.osbtk.client.GeneratorSegmentOptions;
@@ -35,11 +44,13 @@ import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
 import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.client.Line3dCreateOptions;
 import moe.tochi.osbtk.client.Mesh3dCreateOptions;
+import moe.tochi.osbtk.client.PathOptions;
 import moe.tochi.osbtk.client.RandomOptions;
 import moe.tochi.osbtk.client.SceneCreateOptions;
 import moe.tochi.osbtk.client.SceneGenerateOptions;
 import moe.tochi.osbtk.client.TextOptions;
 import moe.tochi.osbtk.client.TimeOptions;
+import moe.tochi.osbtk.client.TimingTickSpanOptions;
 import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
 
@@ -64,6 +75,24 @@ public final class Generator {
      */
     public moe.tochi.osbtk.model.Beatmap beatmap() throws ApiException {
         return api.beatmap();
+    }
+
+    /**
+     * Calls the Generator.beatmapCount bridge operation.
+     *
+     * @return The number of loaded beatmaps
+     */
+    public double beatmapCount() throws ApiException {
+        return api.beatmapCount().getValue();
+    }
+
+    /**
+     * Calls the Generator.beatmaps bridge operation.
+     *
+     * @return The loaded beatmaps
+     */
+    public moe.tochi.osbtk.model.BeatmapsResult beatmaps() throws ApiException {
+        return api.beatmaps();
     }
 
     /**
@@ -103,6 +132,15 @@ public final class Generator {
     public moe.tochi.osbtk.model.ControlPoint controlPointAt(TimeOptions options) throws ApiException {
         return api.controlPointAt(new TimeRequest()
             .time(options.time));
+    }
+
+    /**
+     * Calls the Generator.controlPoints bridge operation.
+     *
+     * @return The active beatmap's control points
+     */
+    public moe.tochi.osbtk.model.ControlPointsResult controlPoints() throws ApiException {
+        return api.controlPoints();
     }
 
     /**
@@ -518,6 +556,29 @@ public final class Generator {
     }
 
     /**
+     * A request naming a beatmap difficulty.
+     *
+     * @param name The beatmap difficulty name (`version`).
+     *
+     * @return The named beatmap, or null
+     */
+    public moe.tochi.osbtk.model.Beatmap getBeatmap(String name) throws ApiException {
+        return getBeatmap(BeatmapNameOptions.builder().name(name).build());
+    }
+
+    /**
+     * A request naming a beatmap difficulty.
+     *
+     * @param options A request naming a beatmap difficulty.
+     *
+     * @return The named beatmap, or null
+     */
+    public moe.tochi.osbtk.model.Beatmap getBeatmap(BeatmapNameOptions options) throws ApiException {
+        return api.getBeatmap(new BeatmapNameRequest()
+            .name(options.name));
+    }
+
+    /**
      * Resolve (or create) a layer by name.
      *
      * @param name The layer name.
@@ -538,6 +599,15 @@ public final class Generator {
     public int getLayer(LayerHandleOptions options) throws ApiException {
         return api.getLayer(new LayerHandleRequest()
             .name(options.name)).getLayer();
+    }
+
+    /**
+     * Calls the Generator.hitObjects bridge operation.
+     *
+     * @return The active beatmap's hit objects
+     */
+    public moe.tochi.osbtk.model.HitObjectsResult hitObjects() throws ApiException {
+        return api.hitObjects();
     }
 
     /**
@@ -610,6 +680,52 @@ public final class Generator {
     }
 
     /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @return A summary of the loaded beatmap
+     */
+    public moe.tochi.osbtk.model.LoadBeatmapResult loadBeatmapFile(String path) throws ApiException {
+        return loadBeatmapFile(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return A summary of the loaded beatmap
+     */
+    public moe.tochi.osbtk.model.LoadBeatmapResult loadBeatmapFile(PathOptions options) throws ApiException {
+        return api.loadBeatmapFile(new PathRequest()
+            .path(options.path));
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @return The beatmaps loaded from the mapset directory
+     */
+    public moe.tochi.osbtk.model.BeatmapsResult loadMapset(String path) throws ApiException {
+        return loadMapset(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The beatmaps loaded from the mapset directory
+     */
+    public moe.tochi.osbtk.model.BeatmapsResult loadMapset(PathOptions options) throws ApiException {
+        return api.loadMapset(new PathRequest()
+            .path(options.path));
+    }
+
+    /**
      * A deterministic random request.
      *
      * @param max The exclusive upper bound.
@@ -641,6 +757,29 @@ public final class Generator {
      */
     public boolean rollbackTransaction() throws ApiException {
         return api.rollbackTransaction().getValue();
+    }
+
+    /**
+     * A request naming a beatmap difficulty.
+     *
+     * @param name The beatmap difficulty name (`version`).
+     *
+     * @return Whether a beatmap with the name exists and is now active
+     */
+    public boolean selectBeatmap(String name) throws ApiException {
+        return selectBeatmap(BeatmapNameOptions.builder().name(name).build());
+    }
+
+    /**
+     * A request naming a beatmap difficulty.
+     *
+     * @param options A request naming a beatmap difficulty.
+     *
+     * @return Whether a beatmap with the name exists and is now active
+     */
+    public boolean selectBeatmap(BeatmapNameOptions options) throws ApiException {
+        return api.selectBeatmap(new BeatmapNameRequest()
+            .name(options.name)).getValue();
     }
 
     /**
@@ -682,5 +821,41 @@ public final class Generator {
     public moe.tochi.osbtk.model.ControlPoint timingPointAt(TimeOptions options) throws ApiException {
         return api.timingPointAt(new TimeRequest()
             .time(options.time));
+    }
+
+    /**
+     * Calls the Generator.timingPoints bridge operation.
+     *
+     * @return The active beatmap's red timing points
+     */
+    public moe.tochi.osbtk.model.TimingPointsResult timingPoints() throws ApiException {
+        return api.timingPoints();
+    }
+
+    /**
+     * A runtime `Generator.timingTicks` request against the active beatmap.
+     *
+     * @param endTime The range end time in milliseconds.
+     * @param snapDivisor The subdivision count per beat (for example `4` for quarter beats).
+     * @param startTime The range start time in milliseconds.
+     *
+     * @return The timing ticks in the requested range
+     */
+    public moe.tochi.osbtk.model.TimingTicksResult timingTicks(Double endTime, Integer snapDivisor, Double startTime) throws ApiException {
+        return timingTicks(TimingTickSpanOptions.builder().endTime(endTime).snapDivisor(snapDivisor).startTime(startTime).build());
+    }
+
+    /**
+     * A runtime `Generator.timingTicks` request against the active beatmap.
+     *
+     * @param options A runtime `Generator.timingTicks` request against the active beatmap.
+     *
+     * @return The timing ticks in the requested range
+     */
+    public moe.tochi.osbtk.model.TimingTicksResult timingTicks(TimingTickSpanOptions options) throws ApiException {
+        return api.timingTicks(new TimingTickSpanRequest()
+            .endTime(options.endTime)
+            .snapDivisor(options.snapDivisor)
+            .startTime(options.startTime));
     }
 }

@@ -83,8 +83,10 @@ export function tsResultType(tag: string, op: Operation): string {
       return 'Vector2 | null';
     case 'unknown':
       return 'unknown';
-    default:
-      return info.array ? `${info.raw}[]` : (info.raw ?? 'void');
+    default: {
+      const raw = info.raw === tag ? `${tag}Model` : info.raw;
+      return info.array ? `${raw}[]` : (raw ?? 'void');
+    }
   }
 }
 
@@ -352,12 +354,21 @@ function emitTypeScript(contract: Contract): void {
         }
       }
     }
+    const returnsOwnModel = operations.some(op => {
+      const info = cleanResultInfo(tag, op);
+      return info.kind === 'raw' && info.raw === tag;
+    });
     const imports = [
       `import { ${tag}API } from '../../api/${tag}API';`,
       ...[...results]
-        .filter(type => type !== tag)
         .sort()
-        .map(type => `import type { ${type} } from '../../models/${type}';`),
+        .flatMap(type =>
+          type === tag
+            ? returnsOwnModel
+              ? [`import type { ${type} as ${type}Model } from '../../models/${type}';`]
+              : []
+            : [`import type { ${type} } from '../../models/${type}';`]
+        ),
       ...(isLayer
         ? [
             `import type { SpriteAPI } from '../../api/SpriteAPI';`,

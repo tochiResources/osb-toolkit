@@ -183,6 +183,66 @@
         }
       }
     },
+    "/bridge/Beatmap.controlPoints": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.controlPoints",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapValueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The beatmap's control points",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlPointsResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Beatmap.difficultyRange": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.difficultyRange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DifficultyRangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The scaled difficulty value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Beatmap.hitObjectCount": {
       "post": {
         "tags": [
@@ -213,6 +273,66 @@
         }
       }
     },
+    "/bridge/Beatmap.hitObjects": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.hitObjects",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapValueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The beatmap's hit objects",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HitObjectsResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Beatmap.info": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.info",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapValueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The beatmap model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Beatmap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Beatmap.timingPointAt": {
       "post": {
         "tags": [
@@ -236,6 +356,66 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ControlPoint"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Beatmap.timingPoints": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.timingPoints",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapValueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The beatmap's red timing points",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimingPointsResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Beatmap.timingTicks": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.timingTicks",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimingTickRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The timing ticks in the requested range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimingTicksResult"
                 }
               }
             }
@@ -3353,6 +3533,46 @@
         }
       }
     },
+    "/runtime/Generator.beatmapCount": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.beatmapCount",
+        "responses": {
+          "200": {
+            "description": "The number of loaded beatmaps",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.beatmaps": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.beatmaps",
+        "responses": {
+          "200": {
+            "description": "The loaded beatmaps",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BeatmapsResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Generator.beginTransaction": {
       "post": {
         "tags": [
@@ -3416,6 +3636,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ControlPoint"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.controlPoints": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.controlPoints",
+        "responses": {
+          "200": {
+            "description": "The active beatmap's control points",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlPointsResult"
                 }
               }
             }
@@ -3773,6 +4013,36 @@
         }
       }
     },
+    "/runtime/Generator.getBeatmap": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.getBeatmap",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapNameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The named beatmap, or null",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Beatmap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Generator.getLayer": {
       "post": {
         "tags": [
@@ -3796,6 +4066,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LayerHandle"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.hitObjects": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.hitObjects",
+        "responses": {
+          "200": {
+            "description": "The active beatmap's hit objects",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HitObjectsResult"
                 }
               }
             }
@@ -3893,6 +4183,66 @@
         }
       }
     },
+    "/runtime/Generator.loadBeatmapFile": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.loadBeatmapFile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A summary of the loaded beatmap",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoadBeatmapResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.loadMapset": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.loadMapset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The beatmaps loaded from the mapset directory",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BeatmapsResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Generator.random": {
       "post": {
         "tags": [
@@ -3932,6 +4282,36 @@
         "responses": {
           "200": {
             "description": "Whether a transaction was rolled back",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.selectBeatmap": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.selectBeatmap",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapNameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether a beatmap with the name exists and is now active",
             "content": {
               "application/json": {
                 "schema": {
@@ -4006,6 +4386,56 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ControlPoint"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.timingPoints": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.timingPoints",
+        "responses": {
+          "200": {
+            "description": "The active beatmap's red timing points",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimingPointsResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.timingTicks": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.timingTicks",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimingTickSpanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The timing ticks in the requested range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimingTicksResult"
                 }
               }
             }
@@ -5271,6 +5701,19 @@
           }
         }
       },
+      "BeatmapNameRequest": {
+        "type": "object",
+        "description": "A request naming a beatmap difficulty.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The beatmap difficulty name (`version`)."
+          }
+        }
+      },
       "BeatmapTimeRequest": {
         "type": "object",
         "description": "A `Beatmap.*` value query.",
@@ -5300,6 +5743,28 @@
           "beatmap": {
             "$ref": "#/components/schemas/Beatmap",
             "description": "The beatmap model."
+          }
+        }
+      },
+      "BeatmapsResult": {
+        "type": "object",
+        "description": "The loaded beatmaps and their count.",
+        "required": [
+          "beatmaps",
+          "count"
+        ],
+        "properties": {
+          "beatmaps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Beatmap"
+            },
+            "description": "The loaded beatmaps."
+          },
+          "count": {
+            "type": "integer",
+            "description": "The number of loaded beatmaps.",
+            "minimum": 0
           }
         }
       },
@@ -6055,6 +6520,22 @@
           }
         }
       },
+      "ControlPointsResult": {
+        "type": "object",
+        "description": "A list of control points (red and green lines).",
+        "required": [
+          "controlPoints"
+        ],
+        "properties": {
+          "controlPoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ControlPoint"
+            },
+            "description": "The control points."
+          }
+        }
+      },
       "CreateAnimationRequest": {
         "type": "object",
         "description": "Create an animation sprite.",
@@ -6493,6 +6974,38 @@
           "Warning",
           "Error"
         ]
+      },
+      "DifficultyRangeRequest": {
+        "type": "object",
+        "description": "A `Beatmap.difficultyRange` request.",
+        "required": [
+          "difficulty",
+          "min",
+          "mid",
+          "max"
+        ],
+        "properties": {
+          "difficulty": {
+            "type": "number",
+            "format": "double",
+            "description": "The difficulty setting value in `0..=10`."
+          },
+          "max": {
+            "type": "number",
+            "format": "double",
+            "description": "The output value at difficulty `10`."
+          },
+          "mid": {
+            "type": "number",
+            "format": "double",
+            "description": "The output value at difficulty `5`."
+          },
+          "min": {
+            "type": "number",
+            "format": "double",
+            "description": "The output value at difficulty `0`."
+          }
+        }
       },
       "Easing": {
         "type": "string",
@@ -7427,6 +7940,22 @@
           "Spinner",
           "Hold"
         ]
+      },
+      "HitObjectsResult": {
+        "type": "object",
+        "description": "A list of hit objects.",
+        "required": [
+          "hitObjects"
+        ],
+        "properties": {
+          "hitObjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HitObject"
+            },
+            "description": "The hit objects."
+          }
+        }
       },
       "ImageBevel": {
         "type": "object",
@@ -12403,6 +12932,126 @@
               "format": "double"
             },
             "description": "The key value (1-4 components depending on the channel)."
+          }
+        }
+      },
+      "TimingPointsResult": {
+        "type": "object",
+        "description": "A list of red (uninherited) timing points.",
+        "required": [
+          "timingPoints"
+        ],
+        "properties": {
+          "timingPoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ControlPoint"
+            },
+            "description": "The red timing points."
+          }
+        }
+      },
+      "TimingTick": {
+        "type": "object",
+        "description": "A timing tick emitted by `ForEachTick`/`Beatmap.timingTicks`.",
+        "required": [
+          "timingPoint",
+          "time",
+          "beatCount",
+          "tickCount"
+        ],
+        "properties": {
+          "beatCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The beat index since the governing timing point."
+          },
+          "tickCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The subdivision/tick index since the governing timing point."
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The tick time in milliseconds."
+          },
+          "timingPoint": {
+            "$ref": "#/components/schemas/ControlPoint",
+            "description": "The red timing point governing the tick."
+          }
+        }
+      },
+      "TimingTickRequest": {
+        "type": "object",
+        "description": "A stateless `Beatmap.timingTicks` request.",
+        "required": [
+          "beatmap",
+          "startTime",
+          "endTime",
+          "snapDivisor"
+        ],
+        "properties": {
+          "beatmap": {
+            "$ref": "#/components/schemas/Beatmap",
+            "description": "The beatmap model."
+          },
+          "endTime": {
+            "type": "number",
+            "format": "double",
+            "description": "The range end time in milliseconds."
+          },
+          "snapDivisor": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The subdivision count per beat (for example `4` for quarter beats)."
+          },
+          "startTime": {
+            "type": "number",
+            "format": "double",
+            "description": "The range start time in milliseconds."
+          }
+        }
+      },
+      "TimingTickSpanRequest": {
+        "type": "object",
+        "description": "A runtime `Generator.timingTicks` request against the active beatmap.",
+        "required": [
+          "startTime",
+          "endTime",
+          "snapDivisor"
+        ],
+        "properties": {
+          "endTime": {
+            "type": "number",
+            "format": "double",
+            "description": "The range end time in milliseconds."
+          },
+          "snapDivisor": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The subdivision count per beat (for example `4` for quarter beats)."
+          },
+          "startTime": {
+            "type": "number",
+            "format": "double",
+            "description": "The range start time in milliseconds."
+          }
+        }
+      },
+      "TimingTicksResult": {
+        "type": "object",
+        "description": "A list of timing ticks.",
+        "required": [
+          "ticks"
+        ],
+        "properties": {
+          "ticks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimingTick"
+            },
+            "description": "The ticks in time order."
           }
         }
       },

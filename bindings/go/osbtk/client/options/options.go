@@ -38,6 +38,12 @@ type AtlasOptions struct {
 	Paths []string
 }
 
+// A request naming a beatmap difficulty.
+type BeatmapNameOptions struct {
+	// The beatmap difficulty name (`version`).
+	Name string
+}
+
 // A `Beatmap.*` value query.
 type BeatmapTimeOptions struct {
 	// The beatmap value.
@@ -205,6 +211,18 @@ type DiagnoseBeatmapOptions struct {
 type DiagnoseStoryboardOptions struct {
 	// The storyboard model.
 	Storyboard osbtk.Storyboard
+}
+
+// A `Beatmap.difficultyRange` request.
+type DifficultyRangeOptions struct {
+	// The difficulty setting value in `0..=10`.
+	Difficulty float64
+	// The output value at difficulty `10`.
+	Max float64
+	// The output value at difficulty `5`.
+	Mid float64
+	// The output value at difficulty `0`.
+	Min float64
 }
 
 // A named-or-custom easing evaluation request.
@@ -848,6 +866,28 @@ type TextOptions struct {
 type TimeOptions struct {
 	// The time in milliseconds.
 	Time float64
+}
+
+// A stateless `Beatmap.timingTicks` request.
+type TimingTickOptions struct {
+	// The beatmap model.
+	Beatmap osbtk.Beatmap
+	// The range end time in milliseconds.
+	EndTime float64
+	// The subdivision count per beat (for example `4` for quarter beats).
+	SnapDivisor int32
+	// The range start time in milliseconds.
+	StartTime float64
+}
+
+// A runtime `Generator.timingTicks` request against the active beatmap.
+type TimingTickSpanOptions struct {
+	// The range end time in milliseconds.
+	EndTime float64
+	// The subdivision count per beat (for example `4` for quarter beats).
+	SnapDivisor int32
+	// The range start time in milliseconds.
+	StartTime float64
 }
 
 // A `Triangle2d.create` request.

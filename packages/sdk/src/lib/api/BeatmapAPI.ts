@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type Beatmap,
+    BeatmapFromJSON,
+    BeatmapToJSON,
+} from '../models/Beatmap';
+import {
     type BeatmapTimeRequest,
     BeatmapTimeRequestFromJSON,
     BeatmapTimeRequestToJSON,
@@ -29,6 +34,21 @@ import {
     ControlPointToJSON,
 } from '../models/ControlPoint';
 import {
+    type ControlPointsResult,
+    ControlPointsResultFromJSON,
+    ControlPointsResultToJSON,
+} from '../models/ControlPointsResult';
+import {
+    type DifficultyRangeRequest,
+    DifficultyRangeRequestFromJSON,
+    DifficultyRangeRequestToJSON,
+} from '../models/DifficultyRangeRequest';
+import {
+    type HitObjectsResult,
+    HitObjectsResultFromJSON,
+    HitObjectsResultToJSON,
+} from '../models/HitObjectsResult';
+import {
     type OptionalControlPointResult,
     OptionalControlPointResultFromJSON,
     OptionalControlPointResultToJSON,
@@ -38,6 +58,21 @@ import {
     ScalarResultFromJSON,
     ScalarResultToJSON,
 } from '../models/ScalarResult';
+import {
+    type TimingPointsResult,
+    TimingPointsResultFromJSON,
+    TimingPointsResultToJSON,
+} from '../models/TimingPointsResult';
+import {
+    type TimingTickRequest,
+    TimingTickRequestFromJSON,
+    TimingTickRequestToJSON,
+} from '../models/TimingTickRequest';
+import {
+    type TimingTicksResult,
+    TimingTicksResultFromJSON,
+    TimingTicksResultToJSON,
+} from '../models/TimingTicksResult';
 
 export interface ApiBeatmapAPIBeatDurationAtRequest {
     /**
@@ -60,7 +95,35 @@ export interface ApiBeatmapAPIControlPointAtRequest {
     beatmapTimeRequest: BeatmapTimeRequest;
 }
 
+export interface ApiBeatmapAPIControlPointsRequest {
+    /**
+     * 
+     */
+    beatmapValueRequest: BeatmapValueRequest;
+}
+
+export interface ApiBeatmapAPIDifficultyRangeOperationRequest {
+    /**
+     * 
+     */
+    difficultyRangeRequest: DifficultyRangeRequest;
+}
+
 export interface ApiBeatmapAPIHitObjectCountRequest {
+    /**
+     * 
+     */
+    beatmapValueRequest: BeatmapValueRequest;
+}
+
+export interface ApiBeatmapAPIHitObjectsRequest {
+    /**
+     * 
+     */
+    beatmapValueRequest: BeatmapValueRequest;
+}
+
+export interface ApiBeatmapAPIInfoRequest {
     /**
      * 
      */
@@ -72,6 +135,20 @@ export interface ApiBeatmapAPITimingPointAtRequest {
      * 
      */
     beatmapTimeRequest: BeatmapTimeRequest;
+}
+
+export interface ApiBeatmapAPITimingPointsRequest {
+    /**
+     * 
+     */
+    beatmapValueRequest: BeatmapValueRequest;
+}
+
+export interface ApiBeatmapAPITimingTicksRequest {
+    /**
+     * 
+     */
+    timingTickRequest: TimingTickRequest;
 }
 
 /**
@@ -215,6 +292,96 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for controlPoints without sending the request
+     */
+    protected async _controlPointsRequestOpts(requestParameters: ApiBeatmapAPIControlPointsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['beatmapValueRequest'] == null) {
+            throw new runtime.RequiredError(
+                'beatmapValueRequest',
+                'Required parameter "beatmapValueRequest" was null or undefined when calling controlPoints().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Beatmap.controlPoints`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BeatmapValueRequestToJSON(requestParameters['beatmapValueRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _controlPointsRaw(requestParameters: ApiBeatmapAPIControlPointsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPointsResult>> {
+        const requestOptions = await this._controlPointsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ControlPointsResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async controlPoints(beatmapValueRequest: BeatmapValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPointsResult> {
+        const response = await this._controlPointsRaw({ beatmapValueRequest: beatmapValueRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for difficultyRange without sending the request
+     */
+    protected async _difficultyRangeRequestOpts(requestParameters: ApiBeatmapAPIDifficultyRangeOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['difficultyRangeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'difficultyRangeRequest',
+                'Required parameter "difficultyRangeRequest" was null or undefined when calling difficultyRange().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Beatmap.difficultyRange`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: DifficultyRangeRequestToJSON(requestParameters['difficultyRangeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _difficultyRangeRaw(requestParameters: ApiBeatmapAPIDifficultyRangeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._difficultyRangeRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async difficultyRange(difficultyRangeRequest: DifficultyRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._difficultyRangeRaw({ difficultyRangeRequest: difficultyRangeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for hitObjectCount without sending the request
      */
     protected async _hitObjectCountRequestOpts(requestParameters: ApiBeatmapAPIHitObjectCountRequest): Promise<runtime.RequestOpts> {
@@ -260,6 +427,96 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for hitObjects without sending the request
+     */
+    protected async _hitObjectsRequestOpts(requestParameters: ApiBeatmapAPIHitObjectsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['beatmapValueRequest'] == null) {
+            throw new runtime.RequiredError(
+                'beatmapValueRequest',
+                'Required parameter "beatmapValueRequest" was null or undefined when calling hitObjects().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Beatmap.hitObjects`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BeatmapValueRequestToJSON(requestParameters['beatmapValueRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _hitObjectsRaw(requestParameters: ApiBeatmapAPIHitObjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HitObjectsResult>> {
+        const requestOptions = await this._hitObjectsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HitObjectsResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async hitObjects(beatmapValueRequest: BeatmapValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HitObjectsResult> {
+        const response = await this._hitObjectsRaw({ beatmapValueRequest: beatmapValueRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for info without sending the request
+     */
+    protected async _infoRequestOpts(requestParameters: ApiBeatmapAPIInfoRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['beatmapValueRequest'] == null) {
+            throw new runtime.RequiredError(
+                'beatmapValueRequest',
+                'Required parameter "beatmapValueRequest" was null or undefined when calling info().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Beatmap.info`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BeatmapValueRequestToJSON(requestParameters['beatmapValueRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _infoRaw(requestParameters: ApiBeatmapAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
+        const requestOptions = await this._infoRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async info(beatmapValueRequest: BeatmapValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
+        const response = await this._infoRaw({ beatmapValueRequest: beatmapValueRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for timingPointAt without sending the request
      */
     protected async _timingPointAtRequestOpts(requestParameters: ApiBeatmapAPITimingPointAtRequest): Promise<runtime.RequestOpts> {
@@ -301,6 +558,96 @@ export class BeatmapAPI extends runtime.BaseAPI {
      */
     async timingPointAt(beatmapTimeRequest: BeatmapTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
         const response = await this._timingPointAtRaw({ beatmapTimeRequest: beatmapTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for timingPoints without sending the request
+     */
+    protected async _timingPointsRequestOpts(requestParameters: ApiBeatmapAPITimingPointsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['beatmapValueRequest'] == null) {
+            throw new runtime.RequiredError(
+                'beatmapValueRequest',
+                'Required parameter "beatmapValueRequest" was null or undefined when calling timingPoints().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Beatmap.timingPoints`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BeatmapValueRequestToJSON(requestParameters['beatmapValueRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _timingPointsRaw(requestParameters: ApiBeatmapAPITimingPointsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimingPointsResult>> {
+        const requestOptions = await this._timingPointsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimingPointsResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async timingPoints(beatmapValueRequest: BeatmapValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimingPointsResult> {
+        const response = await this._timingPointsRaw({ beatmapValueRequest: beatmapValueRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for timingTicks without sending the request
+     */
+    protected async _timingTicksRequestOpts(requestParameters: ApiBeatmapAPITimingTicksRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['timingTickRequest'] == null) {
+            throw new runtime.RequiredError(
+                'timingTickRequest',
+                'Required parameter "timingTickRequest" was null or undefined when calling timingTicks().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Beatmap.timingTicks`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TimingTickRequestToJSON(requestParameters['timingTickRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _timingTicksRaw(requestParameters: ApiBeatmapAPITimingTicksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimingTicksResult>> {
+        const requestOptions = await this._timingTicksRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimingTicksResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async timingTicks(timingTickRequest: TimingTickRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimingTicksResult> {
+        const response = await this._timingTicksRaw({ timingTickRequest: timingTickRequest }, initOverrides);
         return await response.value();
     }
 

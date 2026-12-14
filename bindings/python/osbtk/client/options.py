@@ -71,6 +71,12 @@ class AtlasOptions:
     padding: Optional[int] = None
 
 @dataclass
+class BeatmapNameOptions:
+    """A request naming a beatmap difficulty."""
+    # The beatmap difficulty name (`version`).
+    name: str
+
+@dataclass
 class BeatmapTimeOptions:
     """A `Beatmap.*` value query."""
     # The beatmap value.
@@ -238,6 +244,18 @@ class DiagnoseStoryboardOptions:
     """A diagnostics request for the storyboard model."""
     # The storyboard model.
     storyboard: Storyboard
+
+@dataclass
+class DifficultyRangeOptions:
+    """A `Beatmap.difficultyRange` request."""
+    # The difficulty setting value in `0..=10`.
+    difficulty: float
+    # The output value at difficulty `10`.
+    max: float
+    # The output value at difficulty `5`.
+    mid: float
+    # The output value at difficulty `0`.
+    min: float
 
 @dataclass
 class EasingValueOptions:
@@ -881,6 +899,28 @@ class TimeOptions:
     """A time query."""
     # The time in milliseconds.
     time: float
+
+@dataclass
+class TimingTickOptions:
+    """A stateless `Beatmap.timingTicks` request."""
+    # The beatmap model.
+    beatmap: Beatmap
+    # The range end time in milliseconds.
+    endTime: float
+    # The subdivision count per beat (for example `4` for quarter beats).
+    snapDivisor: int
+    # The range start time in milliseconds.
+    startTime: float
+
+@dataclass
+class TimingTickSpanOptions:
+    """A runtime `Generator.timingTicks` request against the active beatmap."""
+    # The range end time in milliseconds.
+    endTime: float
+    # The subdivision count per beat (for example `4` for quarter beats).
+    snapDivisor: int
+    # The range start time in milliseconds.
+    startTime: float
 
 @dataclass
 class Triangle2dCreateOptions:

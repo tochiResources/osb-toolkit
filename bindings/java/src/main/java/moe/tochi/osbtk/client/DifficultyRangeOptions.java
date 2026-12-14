@@ -1,0 +1,71 @@
+package moe.tochi.osbtk.client;
+
+import java.util.List;
+
+/**
+ * A `Beatmap.difficultyRange` request.
+ */
+public final class DifficultyRangeOptions {
+    /**
+     * The difficulty setting value in `0..=10`.
+     */
+    public final Double difficulty;
+    /**
+     * The output value at difficulty `10`.
+     */
+    public final Double max;
+    /**
+     * The output value at difficulty `5`.
+     */
+    public final Double mid;
+    /**
+     * The output value at difficulty `0`.
+     */
+    public final Double min;
+
+    private DifficultyRangeOptions(Builder builder) {
+        this.difficulty = builder.difficulty;
+        this.max = builder.max;
+        this.mid = builder.mid;
+        this.min = builder.min;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private Double difficulty;
+        private Double max;
+        private Double mid;
+        private Double min;
+
+        public Builder difficulty(Double value) {
+            this.difficulty = value;
+            return this;
+        }
+
+        public Builder max(Double value) {
+            this.max = value;
+            return this;
+        }
+
+        public Builder mid(Double value) {
+            this.mid = value;
+            return this;
+        }
+
+        public Builder min(Double value) {
+            this.min = value;
+            return this;
+        }
+
+        public DifficultyRangeOptions build() {
+            java.util.Objects.requireNonNull(difficulty, "difficulty");
+            java.util.Objects.requireNonNull(max, "max");
+            java.util.Objects.requireNonNull(mid, "mid");
+            java.util.Objects.requireNonNull(min, "min");
+            return new DifficultyRangeOptions(this);
+        }
+    }
+}

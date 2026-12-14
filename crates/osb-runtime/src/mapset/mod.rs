@@ -10,7 +10,7 @@ mod slider;
 mod stacking;
 
 pub use archive::{export_osz, import_osz, OszManifest};
-pub use beatmap::{Beatmap, BeatmapBreak};
+pub use beatmap::{Beatmap, BeatmapBreak, TimingTick, CONTROL_POINT_LENIENCY};
 pub use control_point::{ControlPoint, SampleSet};
 pub use export::{export_osu, optimize_osu};
 pub use hitobject::{HitObject, HitObjectKind};

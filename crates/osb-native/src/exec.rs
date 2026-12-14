@@ -6,15 +6,17 @@
 use osb_api::response::OkResult;
 use osb_api::{
     ArcRequest, Beatmap, BeatmapTimeRequest, BoolResult, BooleanRequest, ContourListResult,
-    ControlPoint, ControlPointValueRequest, CurveDistanceRequest, CurveKind, CurveOffsetRequest,
-    CurvePointRequest, CurveRequest, CurveSampleRequest, CurveSpec, EasingResult, EllipseRequest,
-    EncodeVideoRequest, ExportOsuRequest, ExportOsuResult, ExtractAudioRequest,
-    ExtractFramesRequest, FftResult, FitRequest, FitResult, GetOriginVectorRequest,
-    ImageProcessRequest, InScreenBoundsRequest, LineIntersectRequest, OptimizeOptionsInput,
-    OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult,
-    OptimizeStoryboardRequest, OptionalControlPointResult, OptionalPointResult, OszExportRequest,
-    OszImportRequest, ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest,
-    ScalarResult, SimplifyRequest, StoryboardVideoRequest, StrokeRequest, VersionResult,
+    ControlPoint, ControlPointValueRequest, ControlPointsResult, CurveDistanceRequest, CurveKind,
+    CurveOffsetRequest, CurvePointRequest, CurveRequest, CurveSampleRequest, CurveSpec,
+    DifficultyRangeRequest, EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsuRequest,
+    ExportOsuResult, ExtractAudioRequest, ExtractFramesRequest, FftResult, FitRequest, FitResult,
+    GetOriginVectorRequest, HitObjectsResult, ImageProcessRequest, InScreenBoundsRequest,
+    LineIntersectRequest, OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult,
+    OptimizeOsuStats, OptimizeRequest, OptimizeResult, OptimizeStoryboardRequest,
+    OptionalControlPointResult, OptionalPointResult, OszExportRequest, OszImportRequest,
+    ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest, ScalarResult,
+    SimplifyRequest, StoryboardVideoRequest, StrokeRequest, TimingPointsResult, TimingTick,
+    TimingTickRequest, TimingTicksResult, VersionResult,
 };
 use osb_core::curve::{Curve, Vec2};
 use osb_runtime::animations::Easing;
@@ -128,6 +130,12 @@ pub fn exec(request: &str) -> String {
         "Beatmap.bpmAt" => beatmap_bpm_at(&value),
         "Beatmap.beatDurationAt" => beatmap_beat_duration_at(&value),
         "Beatmap.hitObjectCount" => beatmap_hit_object_count(&value),
+        "Beatmap.info" => beatmap_info(&value),
+        "Beatmap.difficultyRange" => beatmap_difficulty_range(&value),
+        "Beatmap.hitObjects" => beatmap_hit_objects(&value),
+        "Beatmap.controlPoints" => beatmap_control_points(&value),
+        "Beatmap.timingPoints" => beatmap_timing_points(&value),
+        "Beatmap.timingTicks" => beatmap_timing_ticks(&value),
         "ControlPoint.bpm" => control_point_bpm(&value),
         "ControlPoint.isInherited" => control_point_is_inherited(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
@@ -642,6 +650,78 @@ fn beatmap_hit_object_count(value: &Value) -> String {
     to_json(&ScalarResult {
         value: request.beatmap.to_runtime().hit_objects.len() as f64,
     })
+}
+
+fn beatmap_info(value: &Value) -> String {
+    let request: osb_api::BeatmapValueRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&request.beatmap)
+}
+
+fn beatmap_difficulty_range(value: &Value) -> String {
+    let request: DifficultyRangeRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&ScalarResult {
+        value: osb_runtime::mapset::Beatmap::difficulty_range(
+            request.difficulty,
+            request.min,
+            request.mid,
+            request.max,
+        ),
+    })
+}
+
+fn beatmap_hit_objects(value: &Value) -> String {
+    let request: osb_api::BeatmapValueRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&HitObjectsResult {
+        hit_objects: request.beatmap.hit_objects,
+    })
+}
+
+fn beatmap_control_points(value: &Value) -> String {
+    let request: osb_api::BeatmapValueRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&ControlPointsResult {
+        control_points: request.beatmap.timing_points,
+    })
+}
+
+fn beatmap_timing_points(value: &Value) -> String {
+    let request: osb_api::BeatmapValueRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&TimingPointsResult {
+        timing_points: request
+            .beatmap
+            .timing_points
+            .into_iter()
+            .filter(|point| point.timing_change)
+            .collect(),
+    })
+}
+
+fn beatmap_timing_ticks(value: &Value) -> String {
+    let request: TimingTickRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let beatmap = request.beatmap.to_runtime();
+    let ticks: Vec<TimingTick> = beatmap
+        .timing_ticks(request.start_time, request.end_time, request.snap_divisor)
+        .iter()
+        .map(TimingTick::from)
+        .collect();
+    to_json(&TimingTicksResult { ticks })
 }
 
 fn control_point_bpm(value: &Value) -> String {
@@ -1271,5 +1351,72 @@ mod tests {
         );
         let loop_result: Value = serde_json::from_str(&loop_result).unwrap();
         assert_eq!(loop_result["detection"]["period"], 10.0);
+    }
+    #[test]
+    fn queries_beatmap_lists_difficulty_and_ticks() {
+        let beatmap = serde_json::json!({
+            "formatVersion": 14,
+            "id": 0,
+            "audioFilename": "song.mp3",
+            "title": "T",
+            "artist": "A",
+            "creator": "C",
+            "version": "V",
+            "mode": 0,
+            "approachRate": 9,
+            "circleSize": 5,
+            "overallDifficulty": 5,
+            "hpDrainRate": 5,
+            "sliderMultiplier": 1.4,
+            "sliderTickRate": 1,
+            "stackLeniency": 0.7,
+            "comboColors": [],
+            "backgroundPath": null,
+            "bookmarks": [],
+            "breaks": [],
+            "timingPoints": [
+                { "time": 0, "beatDuration": 500, "speedMultiplier": 1, "bpm": 120, "beatPerMeasure": 4, "sampleSet": "Normal", "customSampleSet": 0, "volume": 100, "timingChange": true, "isKiai": false, "omitFirstBarLine": false, "effectFlags": 0 },
+                { "time": 1000, "beatDuration": 0, "speedMultiplier": 2, "bpm": 0, "beatPerMeasure": 4, "sampleSet": "Normal", "customSampleSet": 0, "volume": 100, "timingChange": false, "isKiai": false, "omitFirstBarLine": false, "effectFlags": 0 }
+            ],
+            "hitObjects": []
+        });
+        let difficulty = exec(
+            &serde_json::json!({
+                "op": "Beatmap.difficultyRange",
+                "difficulty": 9,
+                "min": 1800,
+                "mid": 1200,
+                "max": 450
+            })
+            .to_string(),
+        );
+        let difficulty: Value = serde_json::from_str(&difficulty).unwrap();
+        assert_eq!(difficulty["value"], 600.0);
+        let info =
+            exec(&serde_json::json!({ "op": "Beatmap.info", "beatmap": beatmap }).to_string());
+        let info: Value = serde_json::from_str(&info).unwrap();
+        assert_eq!(info["version"], "V");
+        let controls = exec(
+            &serde_json::json!({ "op": "Beatmap.controlPoints", "beatmap": beatmap }).to_string(),
+        );
+        let controls: Value = serde_json::from_str(&controls).unwrap();
+        assert_eq!(controls["controlPoints"].as_array().unwrap().len(), 2);
+        let timing = exec(
+            &serde_json::json!({ "op": "Beatmap.timingPoints", "beatmap": beatmap }).to_string(),
+        );
+        let timing: Value = serde_json::from_str(&timing).unwrap();
+        assert_eq!(timing["timingPoints"].as_array().unwrap().len(), 1);
+        let ticks = exec(
+            &serde_json::json!({
+                "op": "Beatmap.timingTicks",
+                "beatmap": beatmap,
+                "startTime": 0,
+                "endTime": 1000,
+                "snapDivisor": 1
+            })
+            .to_string(),
+        );
+        let ticks: Value = serde_json::from_str(&ticks).unwrap();
+        assert_eq!(ticks["ticks"].as_array().unwrap().len(), 2);
     }
 }

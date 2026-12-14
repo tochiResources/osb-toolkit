@@ -2,12 +2,16 @@ from __future__ import annotations
 
 from ...api.generator_api import GeneratorAPI
 from ...models.beatmap import Beatmap
+from ...models.beatmap_name_request import BeatmapNameRequest
+from ...models.beatmaps_result import BeatmapsResult
 from ...models.camera3d_kind import Camera3dKind
 from ...models.control_point import ControlPoint
+from ...models.control_points_result import ControlPointsResult
 from ...models.generator_camera_create_request import GeneratorCameraCreateRequest
 from ...models.generator_node_create_request import GeneratorNodeCreateRequest
 from ...models.generator_segment_request import GeneratorSegmentRequest
 from ...models.generator_sprite_create_request import GeneratorSpriteCreateRequest
+from ...models.hit_objects_result import HitObjectsResult
 from ...models.layer_handle import LayerHandle
 from ...models.layer_handle_request import LayerHandleRequest
 from ...models.line3d_create_request import Line3dCreateRequest
@@ -16,6 +20,7 @@ from ...models.mesh3d_create_request import Mesh3dCreateRequest
 from ...models.node3d_input import Node3dInput
 from ...models.osb_layer import OsbLayer
 from ...models.osb_origin import OsbOrigin
+from ...models.path_request import PathRequest
 from ...models.random_request import RandomRequest
 from ...models.scene_camera_value import SceneCameraValue
 from ...models.scene_create_request import SceneCreateRequest
@@ -26,8 +31,11 @@ from ...models.scene_node_value import SceneNodeValue
 from ...models.storyboard import Storyboard
 from ...models.text_request import TextRequest
 from ...models.time_request import TimeRequest
+from ...models.timing_points_result import TimingPointsResult
+from ...models.timing_tick_span_request import TimingTickSpanRequest
+from ...models.timing_ticks_result import TimingTicksResult
 from ...models.triangle3d_create_request import Triangle3dCreateRequest
-from ..options import GeneratorCameraCreateOptions, GeneratorNodeCreateOptions, GeneratorSegmentOptions, GeneratorSpriteCreateOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, RandomOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, Triangle3dCreateOptions, to_kwargs
+from ..options import BeatmapNameOptions, GeneratorCameraCreateOptions, GeneratorNodeCreateOptions, GeneratorSegmentOptions, GeneratorSpriteCreateOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -49,6 +57,22 @@ class Generator:
             The loaded beatmap, or null
         """
         return self._api.beatmap()
+
+    def beatmap_count(self) -> float:
+        """Calls the Generator.beatmapCount bridge operation.
+
+        Returns:
+            The number of loaded beatmaps
+        """
+        return self._api.beatmap_count().value
+
+    def beatmaps(self) -> BeatmapsResult:
+        """Calls the Generator.beatmaps bridge operation.
+
+        Returns:
+            The loaded beatmaps
+        """
+        return self._api.beatmaps()
 
     def begin_transaction(self) -> None:
         """Calls the Generator.beginTransaction bridge operation.
@@ -98,6 +122,14 @@ class Generator:
         """
         options = args[0] if args and isinstance(args[0], TimeOptions) else TimeOptions(*args, **kwargs)
         return self._api.control_point_at(TimeRequest(**to_kwargs(options)))
+
+    def control_points(self) -> ControlPointsResult:
+        """Calls the Generator.controlPoints bridge operation.
+
+        Returns:
+            The active beatmap's control points
+        """
+        return self._api.control_points()
 
     @overload
     def create_camera(self, dimension: SceneKind) -> SceneCameraValue:
@@ -620,6 +652,39 @@ class Generator:
         return self._api.generate_scene(SceneGenerateRequest(**to_kwargs(options)))
 
     @overload
+    def get_beatmap(self, name: str) -> Beatmap:
+        """A request naming a beatmap difficulty.
+
+        Args:
+            name: The beatmap difficulty name (`version`).
+
+        Returns:
+            The named beatmap, or null
+        """
+        ...
+
+    @overload
+    def get_beatmap(self, options: BeatmapNameOptions) -> Beatmap:
+        """A request naming a beatmap difficulty.
+
+        Args:
+            options: A request naming a beatmap difficulty.
+
+        Returns:
+            The named beatmap, or null
+        """
+        ...
+
+    def get_beatmap(self, *args: object, **kwargs: object) -> Beatmap:
+        """A request naming a beatmap difficulty.
+
+        Returns:
+            The named beatmap, or null
+        """
+        options = args[0] if args and isinstance(args[0], BeatmapNameOptions) else BeatmapNameOptions(*args, **kwargs)
+        return self._api.get_beatmap(BeatmapNameRequest(**to_kwargs(options)))
+
+    @overload
     def get_layer(self, name: str) -> int:
         """Resolve (or create) a layer by name.
 
@@ -651,6 +716,14 @@ class Generator:
         """
         options = args[0] if args and isinstance(args[0], LayerHandleOptions) else LayerHandleOptions(*args, **kwargs)
         return self._api.get_layer(LayerHandleRequest(**to_kwargs(options))).layer
+
+    def hit_objects(self) -> HitObjectsResult:
+        """Calls the Generator.hitObjects bridge operation.
+
+        Returns:
+            The active beatmap's hit objects
+        """
+        return self._api.hit_objects()
 
     @overload
     def import_osb(self, text: str) -> int:
@@ -752,6 +825,72 @@ class Generator:
         return self._api.load_beatmap(TextRequest(**to_kwargs(options)))
 
     @overload
+    def load_beatmap_file(self, path: str) -> LoadBeatmapResult:
+        """A request carrying a single file path.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            A summary of the loaded beatmap
+        """
+        ...
+
+    @overload
+    def load_beatmap_file(self, options: PathOptions) -> LoadBeatmapResult:
+        """A request carrying a single file path.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            A summary of the loaded beatmap
+        """
+        ...
+
+    def load_beatmap_file(self, *args: object, **kwargs: object) -> LoadBeatmapResult:
+        """A request carrying a single file path.
+
+        Returns:
+            A summary of the loaded beatmap
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return self._api.load_beatmap_file(PathRequest(**to_kwargs(options)))
+
+    @overload
+    def load_mapset(self, path: str) -> BeatmapsResult:
+        """A request carrying a single file path.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            The beatmaps loaded from the mapset directory
+        """
+        ...
+
+    @overload
+    def load_mapset(self, options: PathOptions) -> BeatmapsResult:
+        """A request carrying a single file path.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            The beatmaps loaded from the mapset directory
+        """
+        ...
+
+    def load_mapset(self, *args: object, **kwargs: object) -> BeatmapsResult:
+        """A request carrying a single file path.
+
+        Returns:
+            The beatmaps loaded from the mapset directory
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return self._api.load_mapset(PathRequest(**to_kwargs(options)))
+
+    @overload
     def random(self, max: float, min: float) -> float:
         """A deterministic random request.
 
@@ -792,6 +931,39 @@ class Generator:
             Whether a transaction was rolled back
         """
         return self._api.rollback_transaction().value
+
+    @overload
+    def select_beatmap(self, name: str) -> bool:
+        """A request naming a beatmap difficulty.
+
+        Args:
+            name: The beatmap difficulty name (`version`).
+
+        Returns:
+            Whether a beatmap with the name exists and is now active
+        """
+        ...
+
+    @overload
+    def select_beatmap(self, options: BeatmapNameOptions) -> bool:
+        """A request naming a beatmap difficulty.
+
+        Args:
+            options: A request naming a beatmap difficulty.
+
+        Returns:
+            Whether a beatmap with the name exists and is now active
+        """
+        ...
+
+    def select_beatmap(self, *args: object, **kwargs: object) -> bool:
+        """A request naming a beatmap difficulty.
+
+        Returns:
+            Whether a beatmap with the name exists and is now active
+        """
+        options = args[0] if args and isinstance(args[0], BeatmapNameOptions) else BeatmapNameOptions(*args, **kwargs)
+        return self._api.select_beatmap(BeatmapNameRequest(**to_kwargs(options))).value
 
     def sprite_count(self) -> int:
         """Calls the Generator.spriteCount bridge operation.
@@ -841,3 +1013,46 @@ class Generator:
         """
         options = args[0] if args and isinstance(args[0], TimeOptions) else TimeOptions(*args, **kwargs)
         return self._api.timing_point_at(TimeRequest(**to_kwargs(options)))
+
+    def timing_points(self) -> TimingPointsResult:
+        """Calls the Generator.timingPoints bridge operation.
+
+        Returns:
+            The active beatmap's red timing points
+        """
+        return self._api.timing_points()
+
+    @overload
+    def timing_ticks(self, endTime: float, snapDivisor: int, startTime: float) -> TimingTicksResult:
+        """A runtime `Generator.timingTicks` request against the active beatmap.
+
+        Args:
+            endTime: The range end time in milliseconds.
+            snapDivisor: The subdivision count per beat (for example `4` for quarter beats).
+            startTime: The range start time in milliseconds.
+
+        Returns:
+            The timing ticks in the requested range
+        """
+        ...
+
+    @overload
+    def timing_ticks(self, options: TimingTickSpanOptions) -> TimingTicksResult:
+        """A runtime `Generator.timingTicks` request against the active beatmap.
+
+        Args:
+            options: A runtime `Generator.timingTicks` request against the active beatmap.
+
+        Returns:
+            The timing ticks in the requested range
+        """
+        ...
+
+    def timing_ticks(self, *args: object, **kwargs: object) -> TimingTicksResult:
+        """A runtime `Generator.timingTicks` request against the active beatmap.
+
+        Returns:
+            The timing ticks in the requested range
+        """
+        options = args[0] if args and isinstance(args[0], TimingTickSpanOptions) else TimingTickSpanOptions(*args, **kwargs)
+        return self._api.timing_ticks(TimingTickSpanRequest(**to_kwargs(options)))

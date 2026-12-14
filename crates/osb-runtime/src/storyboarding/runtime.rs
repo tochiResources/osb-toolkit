@@ -604,6 +604,16 @@ impl<'a> Runtime<'a> {
         self.context.beatmap()
     }
 
+    /// All beatmaps loaded into the effect context.
+    pub fn beatmaps(&self) -> &[crate::mapset::Beatmap] {
+        self.context.beatmaps()
+    }
+
+    /// Finds a loaded beatmap by difficulty name (`version`).
+    pub fn get_beatmap(&self, name: &str) -> Option<&crate::mapset::Beatmap> {
+        self.context.beatmap_named(name)
+    }
+
     pub fn audio_duration(&self) -> f64 {
         self.context.audio_duration()
     }

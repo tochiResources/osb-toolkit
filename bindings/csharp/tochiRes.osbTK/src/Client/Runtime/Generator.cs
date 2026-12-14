@@ -27,6 +27,18 @@ public sealed class Generator
     public Model.Beatmap Beatmap() => api.Beatmap();
 
     /// <summary>
+    /// Calls the Generator.beatmapCount bridge operation.
+    /// </summary>
+    /// <returns>The number of loaded beatmaps</returns>
+    public double BeatmapCount() => api.BeatmapCount().Value;
+
+    /// <summary>
+    /// Calls the Generator.beatmaps bridge operation.
+    /// </summary>
+    /// <returns>The loaded beatmaps</returns>
+    public Model.BeatmapsResult Beatmaps() => api.Beatmaps();
+
+    /// <summary>
     /// Calls the Generator.beginTransaction bridge operation.
     /// </summary>
     public void BeginTransaction()
@@ -54,6 +66,12 @@ public sealed class Generator
     /// <param name="options">A time query.</param>
     /// <returns>The active control point, or null</returns>
     public Model.ControlPoint ControlPointAt(TimeOptions options) => api.ControlPointAt(new Model.TimeRequest(options.Time));
+
+    /// <summary>
+    /// Calls the Generator.controlPoints bridge operation.
+    /// </summary>
+    /// <returns>The active beatmap's control points</returns>
+    public Model.ControlPointsResult ControlPoints() => api.ControlPoints();
 
     /// <summary>
     /// A `Generator.createCamera` request.
@@ -334,6 +352,21 @@ public sealed class Generator
     public Model.Storyboard GenerateScene(SceneGenerateOptions options) => api.GenerateScene(new Model.SceneGenerateRequest(options.Scene));
 
     /// <summary>
+    /// A request naming a beatmap difficulty.
+    /// </summary>
+    /// <param name="Name">The beatmap difficulty name (`version`).</param>
+    /// <returns>The named beatmap, or null</returns>
+    public Model.Beatmap GetBeatmap(string Name) =>
+        GetBeatmap(new BeatmapNameOptions { Name = Name });
+
+    /// <summary>
+    /// A request naming a beatmap difficulty.
+    /// </summary>
+    /// <param name="options">A request naming a beatmap difficulty.</param>
+    /// <returns>The named beatmap, or null</returns>
+    public Model.Beatmap GetBeatmap(BeatmapNameOptions options) => api.GetBeatmap(new Model.BeatmapNameRequest(options.Name));
+
+    /// <summary>
     /// Resolve (or create) a layer by name.
     /// </summary>
     /// <param name="Name">The layer name.</param>
@@ -347,6 +380,12 @@ public sealed class Generator
     /// <param name="options">Resolve (or create) a layer by name.</param>
     /// <returns>The layer handle</returns>
     public int GetLayer(LayerHandleOptions options) => api.GetLayer(new Model.LayerHandleRequest(options.Name)).Layer;
+
+    /// <summary>
+    /// Calls the Generator.hitObjects bridge operation.
+    /// </summary>
+    /// <returns>The active beatmap's hit objects</returns>
+    public Model.HitObjectsResult HitObjects() => api.HitObjects();
 
     /// <summary>
     /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -394,6 +433,36 @@ public sealed class Generator
     public Model.LoadBeatmapResult LoadBeatmap(TextOptions options) => api.LoadBeatmap(new Model.TextRequest(options.Text));
 
     /// <summary>
+    /// A request carrying a single file path.
+    /// </summary>
+    /// <param name="Path">The input file path.</param>
+    /// <returns>A summary of the loaded beatmap</returns>
+    public Model.LoadBeatmapResult LoadBeatmapFile(string Path) =>
+        LoadBeatmapFile(new PathOptions { Path = Path });
+
+    /// <summary>
+    /// A request carrying a single file path.
+    /// </summary>
+    /// <param name="options">A request carrying a single file path.</param>
+    /// <returns>A summary of the loaded beatmap</returns>
+    public Model.LoadBeatmapResult LoadBeatmapFile(PathOptions options) => api.LoadBeatmapFile(new Model.PathRequest(options.Path));
+
+    /// <summary>
+    /// A request carrying a single file path.
+    /// </summary>
+    /// <param name="Path">The input file path.</param>
+    /// <returns>The beatmaps loaded from the mapset directory</returns>
+    public Model.BeatmapsResult LoadMapset(string Path) =>
+        LoadMapset(new PathOptions { Path = Path });
+
+    /// <summary>
+    /// A request carrying a single file path.
+    /// </summary>
+    /// <param name="options">A request carrying a single file path.</param>
+    /// <returns>The beatmaps loaded from the mapset directory</returns>
+    public Model.BeatmapsResult LoadMapset(PathOptions options) => api.LoadMapset(new Model.PathRequest(options.Path));
+
+    /// <summary>
     /// A deterministic random request.
     /// </summary>
     /// <param name="Max">The exclusive upper bound.</param>
@@ -414,6 +483,21 @@ public sealed class Generator
     /// </summary>
     /// <returns>Whether a transaction was rolled back</returns>
     public bool RollbackTransaction() => api.RollbackTransaction().Value;
+
+    /// <summary>
+    /// A request naming a beatmap difficulty.
+    /// </summary>
+    /// <param name="Name">The beatmap difficulty name (`version`).</param>
+    /// <returns>Whether a beatmap with the name exists and is now active</returns>
+    public bool SelectBeatmap(string Name) =>
+        SelectBeatmap(new BeatmapNameOptions { Name = Name });
+
+    /// <summary>
+    /// A request naming a beatmap difficulty.
+    /// </summary>
+    /// <param name="options">A request naming a beatmap difficulty.</param>
+    /// <returns>Whether a beatmap with the name exists and is now active</returns>
+    public bool SelectBeatmap(BeatmapNameOptions options) => api.SelectBeatmap(new Model.BeatmapNameRequest(options.Name)).Value;
 
     /// <summary>
     /// Calls the Generator.spriteCount bridge operation.
@@ -441,4 +525,27 @@ public sealed class Generator
     /// <param name="options">A time query.</param>
     /// <returns>The active red timing point</returns>
     public Model.ControlPoint TimingPointAt(TimeOptions options) => api.TimingPointAt(new Model.TimeRequest(options.Time));
+
+    /// <summary>
+    /// Calls the Generator.timingPoints bridge operation.
+    /// </summary>
+    /// <returns>The active beatmap's red timing points</returns>
+    public Model.TimingPointsResult TimingPoints() => api.TimingPoints();
+
+    /// <summary>
+    /// A runtime `Generator.timingTicks` request against the active beatmap.
+    /// </summary>
+    /// <param name="EndTime">The range end time in milliseconds.</param>
+    /// <param name="SnapDivisor">The subdivision count per beat (for example `4` for quarter beats).</param>
+    /// <param name="StartTime">The range start time in milliseconds.</param>
+    /// <returns>The timing ticks in the requested range</returns>
+    public Model.TimingTicksResult TimingTicks(double EndTime, int SnapDivisor, double StartTime) =>
+        TimingTicks(new TimingTickSpanOptions { EndTime = EndTime, SnapDivisor = SnapDivisor, StartTime = StartTime });
+
+    /// <summary>
+    /// A runtime `Generator.timingTicks` request against the active beatmap.
+    /// </summary>
+    /// <param name="options">A runtime `Generator.timingTicks` request against the active beatmap.</param>
+    /// <returns>The timing ticks in the requested range</returns>
+    public Model.TimingTicksResult TimingTicks(TimingTickSpanOptions options) => api.TimingTicks(new Model.TimingTickSpanRequest(options.EndTime, options.SnapDivisor, options.StartTime));
 }

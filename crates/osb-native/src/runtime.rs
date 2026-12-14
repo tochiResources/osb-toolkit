@@ -5,17 +5,18 @@
 //! OpenAPI contract and, for compatibility, their legacy numeric ids.
 
 use osb_api::{
-    AnimationMeta, AudioDurationResult, Beatmap, BoolResult, ControlPoint, FftResult,
-    FrameIndexResult, Handle, ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult,
-    RandomResult, SegmentCleanResult, SegmentDiscardResult, SegmentIndexesResult,
-    SpriteCountResult, SpriteInfo, SpriteState, Storyboard as ApiStoryboard,
+    AnimationMeta, AudioDurationResult, Beatmap, BeatmapsResult, BoolResult, ControlPoint,
+    ControlPointsResult, FftResult, FrameIndexResult, Handle, HitObject, HitObjectsResult,
+    ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult, RandomResult, SegmentCleanResult,
+    SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, SpriteInfo, SpriteState,
+    Storyboard as ApiStoryboard, TimingPointsResult, TimingTick, TimingTicksResult,
 };
 use osb_api::{
     OsbLayer as ApiLayer, OsbLoopType as ApiLoopType, OsbOrigin as ApiOrigin,
     ParameterType as ApiParameter,
 };
 use osb_runtime::context::Context;
-use osb_runtime::mapset::parse_osu;
+use osb_runtime::mapset::{parse_osu, parse_osu_file};
 use osb_runtime::math::{Color4, Vec2};
 use osb_runtime::storyboarding::{
     LayerHandle as RuntimeLayerHandle, OsbLayer, OsbLoopType, OsbOrigin, ParameterType,
@@ -90,7 +91,19 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
             value: runtime.rollback_transaction(),
         }),
         "Generator.loadBeatmap" => load_beatmap(runtime, &value),
+        "Generator.loadBeatmapFile" => load_beatmap_file(runtime, &value),
+        "Generator.loadMapset" => load_mapset(runtime, &value),
         "Generator.beatmap" => beatmap(runtime),
+        "Generator.beatmaps" => beatmaps(runtime),
+        "Generator.beatmapCount" => to_json(&osb_api::ScalarResult {
+            value: runtime.context.beatmaps().len() as f64,
+        }),
+        "Generator.getBeatmap" => get_beatmap(runtime, &value),
+        "Generator.selectBeatmap" => select_beatmap(runtime, &value),
+        "Generator.hitObjects" => generator_hit_objects(runtime),
+        "Generator.controlPoints" => generator_control_points(runtime),
+        "Generator.timingPoints" => generator_timing_points(runtime),
+        "Generator.timingTicks" => generator_timing_ticks(runtime, &value),
         "Generator.timingPointAt" => timing_point_at(runtime, &value),
         "Generator.controlPointAt" => control_point_at(runtime, &value),
         "Generator.layerHandle" => layer_handle(runtime, &value),
@@ -273,6 +286,149 @@ fn beatmap(runtime: &OsbTKRuntime) -> String {
         Some(beatmap) => to_json(&Beatmap::from(beatmap)),
         None => "null".to_string(),
     }
+}
+
+fn load_beatmap_file(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(path) = value.get("path").and_then(Value::as_str) else {
+        return error_json("Generator.loadBeatmapFile requires `path`");
+    };
+    match parse_osu_file(path) {
+        Ok(beatmap) => {
+            let summary = LoadBeatmapResult {
+                hit_objects: beatmap.hit_objects.len(),
+                timing_points: beatmap.timing_points.len(),
+            };
+            runtime.context.set_beatmap(beatmap);
+            to_json(&summary)
+        }
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn load_mapset(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(path) = value.get("path").and_then(Value::as_str) else {
+        return error_json("Generator.loadMapset requires `path`");
+    };
+    let entries = match std::fs::read_dir(path) {
+        Ok(entries) => entries,
+        Err(error) => return error_json(&format!("cannot read mapset directory: {error}")),
+    };
+    let mut files = Vec::new();
+    for entry in entries.flatten() {
+        let file_path = entry.path();
+        let is_osu = file_path
+            .extension()
+            .and_then(|extension| extension.to_str())
+            .is_some_and(|extension| extension.eq_ignore_ascii_case("osu"));
+        if is_osu && file_path.is_file() {
+            files.push(file_path);
+        }
+    }
+    files.sort();
+    let mut loaded = Vec::new();
+    for file in files {
+        match parse_osu_file(&file) {
+            Ok(beatmap) => loaded.push(beatmap),
+            Err(error) => return error_json(&format!("cannot parse {}: {error}", file.display())),
+        }
+    }
+    if loaded.is_empty() {
+        return error_json("no .osu files found in the mapset directory");
+    }
+    runtime.context.set_beatmaps(loaded);
+    beatmaps(runtime)
+}
+
+fn beatmaps(runtime: &OsbTKRuntime) -> String {
+    let beatmaps: Vec<Beatmap> = runtime
+        .context
+        .beatmaps()
+        .iter()
+        .map(Beatmap::from)
+        .collect();
+    to_json(&BeatmapsResult {
+        count: beatmaps.len(),
+        beatmaps,
+    })
+}
+
+fn get_beatmap(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(name) = value.get("name").and_then(Value::as_str) else {
+        return error_json("Generator.getBeatmap requires `name`");
+    };
+    match runtime.context.beatmap_named(name) {
+        Some(beatmap) => to_json(&Beatmap::from(beatmap)),
+        None => "null".to_string(),
+    }
+}
+
+fn select_beatmap(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(name) = value.get("name").and_then(Value::as_str) else {
+        return error_json("Generator.selectBeatmap requires `name`");
+    };
+    to_json(&BoolResult {
+        value: runtime.context.select_beatmap(name),
+    })
+}
+
+fn generator_hit_objects(runtime: &OsbTKRuntime) -> String {
+    let hit_objects: Vec<HitObject> = runtime
+        .context
+        .beatmap()
+        .map(|beatmap| beatmap.hit_objects.iter().map(HitObject::from).collect())
+        .unwrap_or_default();
+    to_json(&HitObjectsResult { hit_objects })
+}
+
+fn generator_control_points(runtime: &OsbTKRuntime) -> String {
+    let control_points: Vec<ControlPoint> = runtime
+        .context
+        .beatmap()
+        .map(|beatmap| {
+            beatmap
+                .control_points()
+                .iter()
+                .map(ControlPoint::from)
+                .collect()
+        })
+        .unwrap_or_default();
+    to_json(&ControlPointsResult { control_points })
+}
+
+fn generator_timing_points(runtime: &OsbTKRuntime) -> String {
+    let timing_points: Vec<ControlPoint> = runtime
+        .context
+        .beatmap()
+        .map(|beatmap| {
+            beatmap
+                .red_timing_points()
+                .map(ControlPoint::from)
+                .collect()
+        })
+        .unwrap_or_default();
+    to_json(&TimingPointsResult { timing_points })
+}
+
+fn generator_timing_ticks(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let ticks: Vec<TimingTick> = runtime
+        .context
+        .beatmap()
+        .map(|beatmap| {
+            beatmap
+                .timing_ticks(
+                    scalar(value, "startTime"),
+                    scalar(value, "endTime"),
+                    value
+                        .get("snapDivisor")
+                        .and_then(Value::as_i64)
+                        .unwrap_or(4) as i32,
+                )
+                .iter()
+                .map(TimingTick::from)
+                .collect()
+        })
+        .unwrap_or_default();
+    to_json(&TimingTicksResult { ticks })
 }
 
 fn timing_point_at(runtime: &OsbTKRuntime, value: &Value) -> String {
@@ -1171,5 +1327,95 @@ mod transaction_tests {
             serde_json::json!({ "op": "Generator.commitTransaction" }),
         );
         assert_eq!(sprite_count(&mut runtime), 1);
+    }
+    #[test]
+    fn loads_mapsets_and_queries_beatmap_lists() {
+        let dir = std::env::temp_dir().join("osbtk_g3_mapset_test");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let template = |version: &str| {
+            format!(
+                "osu file format v14\n\n[General]\nAudioFilename: song.mp3\n[Metadata]\nTitle:T\nArtist:A\nCreator:C\nVersion:{version}\n[TimingPoints]\n0,500,4,2,1,100,1,0\n2000,250,4,2,1,100,1,0\n2500,-50,4,2,1,100,0,0\n[HitObjects]\n100,100,1000,1,0\n200,200,1500,1,0\n"
+            )
+        };
+        std::fs::write(dir.join("a.osu"), template("Easy")).unwrap();
+        std::fs::write(dir.join("b.osu"), template("Hard")).unwrap();
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let loaded = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.loadMapset", "path": dir.to_string_lossy() }),
+        );
+        assert_eq!(loaded["count"], 2);
+        let names: Vec<&str> = loaded["beatmaps"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|beatmap| beatmap["version"].as_str().unwrap())
+            .collect();
+        assert!(names.contains(&"Easy"));
+        assert!(names.contains(&"Hard"));
+        let count = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.beatmapCount" }),
+        );
+        assert_eq!(count["value"], 2.0);
+        let hard = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getBeatmap", "name": "Hard" }),
+        );
+        assert_eq!(hard["version"], "Hard");
+        let missing = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getBeatmap", "name": "Missing" }),
+        );
+        assert!(missing.is_null());
+        let selected = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.selectBeatmap", "name": "Hard" }),
+        );
+        assert_eq!(selected["value"], true);
+        let current = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.beatmap" }),
+        );
+        assert_eq!(current["version"], "Hard");
+        let hit_objects = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.hitObjects" }),
+        );
+        assert_eq!(hit_objects["hitObjects"].as_array().unwrap().len(), 2);
+        let control_points = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.controlPoints" }),
+        );
+        assert_eq!(control_points["controlPoints"].as_array().unwrap().len(), 3);
+        let timing_points = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.timingPoints" }),
+        );
+        assert_eq!(timing_points["timingPoints"].as_array().unwrap().len(), 2);
+        let ticks = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Generator.timingTicks",
+                "startTime": 0,
+                "endTime": 2200,
+                "snapDivisor": 1
+            }),
+        );
+        assert!(!ticks["ticks"].as_array().unwrap().is_empty());
+
+        let single = dir.join("a.osu");
+        let file_loaded = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.loadBeatmapFile", "path": single.to_string_lossy() }),
+        );
+        assert_eq!(file_loaded["hitObjects"], 2);
+        let current = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.beatmap" }),
+        );
+        assert_eq!(current["version"], "Easy");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

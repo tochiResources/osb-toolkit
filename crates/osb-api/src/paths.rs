@@ -51,10 +51,12 @@ use crate::response::{
     SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, VersionResult,
 };
 use crate::runtime_classes::{
-    BeatmapBpmResult, BeatmapCountResult, BeatmapTimeRequest, BeatmapValueRequest,
-    ControlPointBpmResult, ControlPointInheritedResult, ControlPointValueRequest,
-    DiagnoseBeatmapRequest, DiagnoseStoryboardRequest, FrameIndexResult,
-    OptionalControlPointResult,
+    BeatmapBpmResult, BeatmapCountResult, BeatmapNameRequest, BeatmapTimeRequest,
+    BeatmapValueRequest, BeatmapsResult, ControlPointBpmResult, ControlPointInheritedResult,
+    ControlPointValueRequest, ControlPointsResult, DiagnoseBeatmapRequest,
+    DiagnoseStoryboardRequest, DifficultyRangeRequest, FrameIndexResult, HitObjectsResult,
+    OptionalControlPointResult, TimingPointsResult, TimingTickRequest, TimingTickSpanRequest,
+    TimingTicksResult,
 };
 use crate::scene_ops::{
     Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dStateRequest,
@@ -1182,6 +1184,111 @@ pub(crate) fn generator_rollback_transaction() {}
 
 #[utoipa::path(
     post,
+    path = "/runtime/Generator.loadBeatmapFile",
+    tag = "Generator",
+    operation_id = "Generator.loadBeatmapFile",
+    request_body = PathRequest,
+    responses((status = 200, description = "A summary of the loaded beatmap", body = LoadBeatmapResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_load_beatmap_file() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.loadMapset",
+    tag = "Generator",
+    operation_id = "Generator.loadMapset",
+    request_body = PathRequest,
+    responses((status = 200, description = "The beatmaps loaded from the mapset directory", body = BeatmapsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_load_mapset() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.beatmaps",
+    tag = "Generator",
+    operation_id = "Generator.beatmaps",
+    responses((status = 200, description = "The loaded beatmaps", body = BeatmapsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_beatmaps() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.beatmapCount",
+    tag = "Generator",
+    operation_id = "Generator.beatmapCount",
+    responses((status = 200, description = "The number of loaded beatmaps", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_beatmap_count() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getBeatmap",
+    tag = "Generator",
+    operation_id = "Generator.getBeatmap",
+    request_body = BeatmapNameRequest,
+    responses((status = 200, description = "The named beatmap, or null", body = Beatmap))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_beatmap() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.selectBeatmap",
+    tag = "Generator",
+    operation_id = "Generator.selectBeatmap",
+    request_body = BeatmapNameRequest,
+    responses((status = 200, description = "Whether a beatmap with the name exists and is now active", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_select_beatmap() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.hitObjects",
+    tag = "Generator",
+    operation_id = "Generator.hitObjects",
+    responses((status = 200, description = "The active beatmap's hit objects", body = HitObjectsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_hit_objects() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.controlPoints",
+    tag = "Generator",
+    operation_id = "Generator.controlPoints",
+    responses((status = 200, description = "The active beatmap's control points", body = ControlPointsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_control_points() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.timingPoints",
+    tag = "Generator",
+    operation_id = "Generator.timingPoints",
+    responses((status = 200, description = "The active beatmap's red timing points", body = TimingPointsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_timing_points() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.timingTicks",
+    tag = "Generator",
+    operation_id = "Generator.timingTicks",
+    request_body = TimingTickSpanRequest,
+    responses((status = 200, description = "The timing ticks in the requested range", body = TimingTicksResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_timing_ticks() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/Object3d.addChild",
     tag = "Object3d",
     operation_id = "Object3d.addChild",
@@ -1771,6 +1878,72 @@ pub(crate) fn beatmap_beat_duration_at() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn beatmap_hit_object_count() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.info",
+    tag = "Beatmap",
+    operation_id = "Beatmap.info",
+    request_body = BeatmapValueRequest,
+    responses((status = 200, description = "The beatmap model", body = Beatmap))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_info() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.difficultyRange",
+    tag = "Beatmap",
+    operation_id = "Beatmap.difficultyRange",
+    request_body = DifficultyRangeRequest,
+    responses((status = 200, description = "The scaled difficulty value", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_difficulty_range() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.hitObjects",
+    tag = "Beatmap",
+    operation_id = "Beatmap.hitObjects",
+    request_body = BeatmapValueRequest,
+    responses((status = 200, description = "The beatmap's hit objects", body = HitObjectsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_hit_objects() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.controlPoints",
+    tag = "Beatmap",
+    operation_id = "Beatmap.controlPoints",
+    request_body = BeatmapValueRequest,
+    responses((status = 200, description = "The beatmap's control points", body = ControlPointsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_control_points() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.timingPoints",
+    tag = "Beatmap",
+    operation_id = "Beatmap.timingPoints",
+    request_body = BeatmapValueRequest,
+    responses((status = 200, description = "The beatmap's red timing points", body = TimingPointsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_timing_points() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Beatmap.timingTicks",
+    tag = "Beatmap",
+    operation_id = "Beatmap.timingTicks",
+    request_body = TimingTickRequest,
+    responses((status = 200, description = "The timing ticks in the requested range", body = TimingTicksResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn beatmap_timing_ticks() {}
 
 #[utoipa::path(
     post,

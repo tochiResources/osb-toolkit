@@ -28,12 +28,16 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.BeatmapNameRequest;
+import moe.tochi.osbtk.model.BeatmapsResult;
 import moe.tochi.osbtk.model.BoolResult;
 import moe.tochi.osbtk.model.ControlPoint;
+import moe.tochi.osbtk.model.ControlPointsResult;
 import moe.tochi.osbtk.model.GeneratorCameraCreateRequest;
 import moe.tochi.osbtk.model.GeneratorNodeCreateRequest;
 import moe.tochi.osbtk.model.GeneratorSegmentRequest;
 import moe.tochi.osbtk.model.GeneratorSpriteCreateRequest;
+import moe.tochi.osbtk.model.HitObjectsResult;
 import moe.tochi.osbtk.model.ImportOsbResult;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
@@ -42,8 +46,10 @@ import moe.tochi.osbtk.model.LoadBeatmapResult;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.OkResult;
+import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.RandomRequest;
 import moe.tochi.osbtk.model.RandomResult;
+import moe.tochi.osbtk.model.ScalarResult;
 import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.SceneCreateRequest;
 import moe.tochi.osbtk.model.SceneGenerateRequest;
@@ -53,6 +59,9 @@ import moe.tochi.osbtk.model.SpriteCountResult;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
+import moe.tochi.osbtk.model.TimingPointsResult;
+import moe.tochi.osbtk.model.TimingTickSpanRequest;
+import moe.tochi.osbtk.model.TimingTicksResult;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
 
 import java.lang.reflect.Type;
@@ -212,6 +221,240 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = beatmapValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<Beatmap>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for beatmapCount
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The number of loaded beatmaps </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call beatmapCountCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.beatmapCount";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call beatmapCountValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return beatmapCountCall(_callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The number of loaded beatmaps </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult beatmapCount() throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _beatmapCountWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The number of loaded beatmaps </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _beatmapCountWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = beatmapCountValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The number of loaded beatmaps </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call beatmapCountAsync(final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = beatmapCountValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for beatmaps
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The loaded beatmaps </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call beatmapsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.beatmaps";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call beatmapsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return beatmapsCall(_callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @return BeatmapsResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The loaded beatmaps </td><td>  -  </td></tr>
+     </table>
+     */
+    public BeatmapsResult beatmaps() throws ApiException {
+        ApiResponse<BeatmapsResult> localVarResp = _beatmapsWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @return ApiResponse&lt;BeatmapsResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The loaded beatmaps </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BeatmapsResult> _beatmapsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = beatmapsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<BeatmapsResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The loaded beatmaps </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call beatmapsAsync(final ApiCallback<BeatmapsResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = beatmapsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<BeatmapsResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -573,6 +816,123 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = controlPointAtValidateBeforeCall(timeRequest, _callback);
         Type localVarReturnType = new TypeToken<ControlPoint>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for controlPoints
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s control points </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call controlPointsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.controlPoints";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call controlPointsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return controlPointsCall(_callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @return ControlPointsResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s control points </td><td>  -  </td></tr>
+     </table>
+     */
+    public ControlPointsResult controlPoints() throws ApiException {
+        ApiResponse<ControlPointsResult> localVarResp = _controlPointsWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @return ApiResponse&lt;ControlPointsResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s control points </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ControlPointsResult> _controlPointsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = controlPointsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ControlPointsResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s control points </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call controlPointsAsync(final ApiCallback<ControlPointsResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = controlPointsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ControlPointsResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2091,6 +2451,133 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for getBeatmap
+     * @param beatmapNameRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The named beatmap, or null </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getBeatmapCall(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = beatmapNameRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getBeatmap";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getBeatmapValidateBeforeCall(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'beatmapNameRequest' is set
+        if (beatmapNameRequest == null) {
+            throw new ApiException("Missing the required parameter 'beatmapNameRequest' when calling getBeatmap(Async)");
+        }
+
+        return getBeatmapCall(beatmapNameRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param beatmapNameRequest  (required)
+     * @return Beatmap
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The named beatmap, or null </td><td>  -  </td></tr>
+     </table>
+     */
+    public Beatmap getBeatmap(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest) throws ApiException {
+        ApiResponse<Beatmap> localVarResp = _getBeatmapWithHttpInfo(beatmapNameRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param beatmapNameRequest  (required)
+     * @return ApiResponse&lt;Beatmap&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The named beatmap, or null </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Beatmap> _getBeatmapWithHttpInfo(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest) throws ApiException {
+        okhttp3.Call localVarCall = getBeatmapValidateBeforeCall(beatmapNameRequest, null);
+        Type localVarReturnType = new TypeToken<Beatmap>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param beatmapNameRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The named beatmap, or null </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getBeatmapAsync(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest, final ApiCallback<Beatmap> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getBeatmapValidateBeforeCall(beatmapNameRequest, _callback);
+        Type localVarReturnType = new TypeToken<Beatmap>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for getLayer
      * @param layerHandleRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2214,6 +2701,123 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = getLayerValidateBeforeCall(layerHandleRequest, _callback);
         Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for hitObjects
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s hit objects </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call hitObjectsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.hitObjects";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call hitObjectsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return hitObjectsCall(_callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @return HitObjectsResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s hit objects </td><td>  -  </td></tr>
+     </table>
+     */
+    public HitObjectsResult hitObjects() throws ApiException {
+        ApiResponse<HitObjectsResult> localVarResp = _hitObjectsWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @return ApiResponse&lt;HitObjectsResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s hit objects </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<HitObjectsResult> _hitObjectsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = hitObjectsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<HitObjectsResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s hit objects </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call hitObjectsAsync(final ApiCallback<HitObjectsResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = hitObjectsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<HitObjectsResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2599,6 +3203,260 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for loadBeatmapFile
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A summary of the loaded beatmap </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call loadBeatmapFileCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.loadBeatmapFile";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call loadBeatmapFileValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling loadBeatmapFile(Async)");
+        }
+
+        return loadBeatmapFileCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param pathRequest  (required)
+     * @return LoadBeatmapResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A summary of the loaded beatmap </td><td>  -  </td></tr>
+     </table>
+     */
+    public LoadBeatmapResult loadBeatmapFile(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<LoadBeatmapResult> localVarResp = _loadBeatmapFileWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;LoadBeatmapResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A summary of the loaded beatmap </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<LoadBeatmapResult> _loadBeatmapFileWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = loadBeatmapFileValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<LoadBeatmapResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A summary of the loaded beatmap </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call loadBeatmapFileAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<LoadBeatmapResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = loadBeatmapFileValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<LoadBeatmapResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for loadMapset
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The beatmaps loaded from the mapset directory </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call loadMapsetCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.loadMapset";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call loadMapsetValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling loadMapset(Async)");
+        }
+
+        return loadMapsetCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param pathRequest  (required)
+     * @return BeatmapsResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The beatmaps loaded from the mapset directory </td><td>  -  </td></tr>
+     </table>
+     */
+    public BeatmapsResult loadMapset(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<BeatmapsResult> localVarResp = _loadMapsetWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;BeatmapsResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The beatmaps loaded from the mapset directory </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BeatmapsResult> _loadMapsetWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = loadMapsetValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<BeatmapsResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The beatmaps loaded from the mapset directory </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call loadMapsetAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<BeatmapsResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = loadMapsetValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<BeatmapsResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for random
      * @param randomRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2838,6 +3696,133 @@ public class GeneratorAPI {
     public okhttp3.Call rollbackTransactionAsync(final ApiCallback<BoolResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = rollbackTransactionValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for selectBeatmap
+     * @param beatmapNameRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a beatmap with the name exists and is now active </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call selectBeatmapCall(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = beatmapNameRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.selectBeatmap";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call selectBeatmapValidateBeforeCall(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'beatmapNameRequest' is set
+        if (beatmapNameRequest == null) {
+            throw new ApiException("Missing the required parameter 'beatmapNameRequest' when calling selectBeatmap(Async)");
+        }
+
+        return selectBeatmapCall(beatmapNameRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param beatmapNameRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a beatmap with the name exists and is now active </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult selectBeatmap(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _selectBeatmapWithHttpInfo(beatmapNameRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param beatmapNameRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a beatmap with the name exists and is now active </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _selectBeatmapWithHttpInfo(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest) throws ApiException {
+        okhttp3.Call localVarCall = selectBeatmapValidateBeforeCall(beatmapNameRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param beatmapNameRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a beatmap with the name exists and is now active </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call selectBeatmapAsync(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = selectBeatmapValidateBeforeCall(beatmapNameRequest, _callback);
         Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3200,6 +4185,250 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = timingPointAtValidateBeforeCall(timeRequest, _callback);
         Type localVarReturnType = new TypeToken<ControlPoint>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for timingPoints
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s red timing points </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timingPointsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.timingPoints";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call timingPointsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return timingPointsCall(_callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @return TimingPointsResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s red timing points </td><td>  -  </td></tr>
+     </table>
+     */
+    public TimingPointsResult timingPoints() throws ApiException {
+        ApiResponse<TimingPointsResult> localVarResp = _timingPointsWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @return ApiResponse&lt;TimingPointsResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s red timing points </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<TimingPointsResult> _timingPointsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = timingPointsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<TimingPointsResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap&#39;s red timing points </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timingPointsAsync(final ApiCallback<TimingPointsResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = timingPointsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<TimingPointsResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for timingTicks
+     * @param timingTickSpanRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The timing ticks in the requested range </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timingTicksCall(@javax.annotation.Nonnull TimingTickSpanRequest timingTickSpanRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = timingTickSpanRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.timingTicks";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call timingTicksValidateBeforeCall(@javax.annotation.Nonnull TimingTickSpanRequest timingTickSpanRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timingTickSpanRequest' is set
+        if (timingTickSpanRequest == null) {
+            throw new ApiException("Missing the required parameter 'timingTickSpanRequest' when calling timingTicks(Async)");
+        }
+
+        return timingTicksCall(timingTickSpanRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param timingTickSpanRequest  (required)
+     * @return TimingTicksResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The timing ticks in the requested range </td><td>  -  </td></tr>
+     </table>
+     */
+    public TimingTicksResult timingTicks(@javax.annotation.Nonnull TimingTickSpanRequest timingTickSpanRequest) throws ApiException {
+        ApiResponse<TimingTicksResult> localVarResp = _timingTicksWithHttpInfo(timingTickSpanRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param timingTickSpanRequest  (required)
+     * @return ApiResponse&lt;TimingTicksResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The timing ticks in the requested range </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<TimingTicksResult> _timingTicksWithHttpInfo(@javax.annotation.Nonnull TimingTickSpanRequest timingTickSpanRequest) throws ApiException {
+        okhttp3.Call localVarCall = timingTicksValidateBeforeCall(timingTickSpanRequest, null);
+        Type localVarReturnType = new TypeToken<TimingTicksResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param timingTickSpanRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The timing ticks in the requested range </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timingTicksAsync(@javax.annotation.Nonnull TimingTickSpanRequest timingTickSpanRequest, final ApiCallback<TimingTicksResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = timingTicksValidateBeforeCall(timingTickSpanRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimingTicksResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

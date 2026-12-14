@@ -1,7 +1,10 @@
 import { GeneratorAPI } from '../../api/GeneratorAPI';
 import type { Beatmap } from '../../models/Beatmap';
+import type { BeatmapsResult } from '../../models/BeatmapsResult';
 import type { Camera3dKind } from '../../models/Camera3dKind';
 import type { ControlPoint } from '../../models/ControlPoint';
+import type { ControlPointsResult } from '../../models/ControlPointsResult';
+import type { HitObjectsResult } from '../../models/HitObjectsResult';
 import type { LayerHandle } from '../../models/LayerHandle';
 import type { LoadBeatmapResult } from '../../models/LoadBeatmapResult';
 import type { Node3dInput } from '../../models/Node3dInput';
@@ -12,8 +15,10 @@ import type { SceneInput } from '../../models/SceneInput';
 import type { SceneKind } from '../../models/SceneKind';
 import type { SceneNodeValue } from '../../models/SceneNodeValue';
 import type { Storyboard } from '../../models/Storyboard';
-import type { GeneratorCameraCreateOptions, GeneratorNodeCreateOptions, GeneratorSegmentOptions, GeneratorSpriteCreateOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, RandomOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, Triangle3dCreateOptions } from '../options';
-import { isGeneratorCameraCreateOptions, isGeneratorNodeCreateOptions, isGeneratorSegmentOptions, isGeneratorSpriteCreateOptions, isLayerHandleOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isRandomOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTriangle3dCreateOptions } from '../options';
+import type { TimingPointsResult } from '../../models/TimingPointsResult';
+import type { TimingTicksResult } from '../../models/TimingTicksResult';
+import type { BeatmapNameOptions, GeneratorCameraCreateOptions, GeneratorNodeCreateOptions, GeneratorSegmentOptions, GeneratorSpriteCreateOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions } from '../options';
+import { isBeatmapNameOptions, isGeneratorCameraCreateOptions, isGeneratorNodeCreateOptions, isGeneratorSegmentOptions, isGeneratorSpriteCreateOptions, isLayerHandleOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions } from '../options';
 
 /**
  * The clean `Generator` client.
@@ -32,6 +37,24 @@ export class Generator {
      */
     async beatmap(): Promise<Beatmap> {
         return this.api.beatmap();
+    }
+
+    /**
+     * Calls the Generator.beatmapCount bridge operation.
+     *
+     * @returns The number of loaded beatmaps
+     */
+    async beatmapCount(): Promise<number> {
+        return (await this.api.beatmapCount()).value;
+    }
+
+    /**
+     * Calls the Generator.beatmaps bridge operation.
+     *
+     * @returns The loaded beatmaps
+     */
+    async beatmaps(): Promise<BeatmapsResult> {
+        return this.api.beatmaps();
     }
 
     /**
@@ -73,6 +96,15 @@ export class Generator {
             ? optionsOrTime
             : ({ time: optionsOrTime } as TimeOptions);
         return this.api.controlPointAt(options);
+    }
+
+    /**
+     * Calls the Generator.controlPoints bridge operation.
+     *
+     * @returns The active beatmap's control points
+     */
+    async controlPoints(): Promise<ControlPointsResult> {
+        return this.api.controlPoints();
     }
 
     /**
@@ -444,6 +476,29 @@ export class Generator {
     }
 
     /**
+     * A request naming a beatmap difficulty.
+     *
+     * @param name The beatmap difficulty name (`version`).
+     *
+     * @returns The named beatmap, or null
+     */
+    async getBeatmap(name: string): Promise<Beatmap>;
+    /**
+     * A request naming a beatmap difficulty.
+     *
+     * @param options A request naming a beatmap difficulty.
+     *
+     * @returns The named beatmap, or null
+     */
+    async getBeatmap(options: BeatmapNameOptions): Promise<Beatmap>;
+    async getBeatmap(optionsOrName?: BeatmapNameOptions | string): Promise<Beatmap> {
+        const options: BeatmapNameOptions = isBeatmapNameOptions(optionsOrName)
+            ? optionsOrName
+            : ({ name: optionsOrName } as BeatmapNameOptions);
+        return this.api.getBeatmap(options);
+    }
+
+    /**
      * Resolve (or create) a layer by name.
      *
      * @param name The layer name.
@@ -464,6 +519,15 @@ export class Generator {
             ? optionsOrName
             : ({ name: optionsOrName } as LayerHandleOptions);
         return (await this.api.getLayer(options)).layer;
+    }
+
+    /**
+     * Calls the Generator.hitObjects bridge operation.
+     *
+     * @returns The active beatmap's hit objects
+     */
+    async hitObjects(): Promise<HitObjectsResult> {
+        return this.api.hitObjects();
     }
 
     /**
@@ -536,6 +600,52 @@ export class Generator {
     }
 
     /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns A summary of the loaded beatmap
+     */
+    async loadBeatmapFile(path: string): Promise<LoadBeatmapResult>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns A summary of the loaded beatmap
+     */
+    async loadBeatmapFile(options: PathOptions): Promise<LoadBeatmapResult>;
+    async loadBeatmapFile(optionsOrPath?: PathOptions | string): Promise<LoadBeatmapResult> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        return this.api.loadBeatmapFile(options);
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns The beatmaps loaded from the mapset directory
+     */
+    async loadMapset(path: string): Promise<BeatmapsResult>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The beatmaps loaded from the mapset directory
+     */
+    async loadMapset(options: PathOptions): Promise<BeatmapsResult>;
+    async loadMapset(optionsOrPath?: PathOptions | string): Promise<BeatmapsResult> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        return this.api.loadMapset(options);
+    }
+
+    /**
      * A deterministic random request.
      *
      * @param max The exclusive upper bound.
@@ -566,6 +676,29 @@ export class Generator {
      */
     async rollbackTransaction(): Promise<boolean> {
         return (await this.api.rollbackTransaction()).value;
+    }
+
+    /**
+     * A request naming a beatmap difficulty.
+     *
+     * @param name The beatmap difficulty name (`version`).
+     *
+     * @returns Whether a beatmap with the name exists and is now active
+     */
+    async selectBeatmap(name: string): Promise<boolean>;
+    /**
+     * A request naming a beatmap difficulty.
+     *
+     * @param options A request naming a beatmap difficulty.
+     *
+     * @returns Whether a beatmap with the name exists and is now active
+     */
+    async selectBeatmap(options: BeatmapNameOptions): Promise<boolean>;
+    async selectBeatmap(optionsOrName?: BeatmapNameOptions | string): Promise<boolean> {
+        const options: BeatmapNameOptions = isBeatmapNameOptions(optionsOrName)
+            ? optionsOrName
+            : ({ name: optionsOrName } as BeatmapNameOptions);
+        return (await this.api.selectBeatmap(options)).value;
     }
 
     /**
@@ -607,5 +740,39 @@ export class Generator {
             ? optionsOrTime
             : ({ time: optionsOrTime } as TimeOptions);
         return this.api.timingPointAt(options);
+    }
+
+    /**
+     * Calls the Generator.timingPoints bridge operation.
+     *
+     * @returns The active beatmap's red timing points
+     */
+    async timingPoints(): Promise<TimingPointsResult> {
+        return this.api.timingPoints();
+    }
+
+    /**
+     * A runtime `Generator.timingTicks` request against the active beatmap.
+     *
+     * @param endTime The range end time in milliseconds.
+     * @param snapDivisor The subdivision count per beat (for example `4` for quarter beats).
+     * @param startTime The range start time in milliseconds.
+     *
+     * @returns The timing ticks in the requested range
+     */
+    async timingTicks(endTime: number, snapDivisor: number, startTime: number): Promise<TimingTicksResult>;
+    /**
+     * A runtime `Generator.timingTicks` request against the active beatmap.
+     *
+     * @param options A runtime `Generator.timingTicks` request against the active beatmap.
+     *
+     * @returns The timing ticks in the requested range
+     */
+    async timingTicks(options: TimingTickSpanOptions): Promise<TimingTicksResult>;
+    async timingTicks(optionsOrEndTime?: TimingTickSpanOptions | number, snapDivisor?: number, startTime?: number): Promise<TimingTicksResult> {
+        const options: TimingTickSpanOptions = isTimingTickSpanOptions(optionsOrEndTime)
+            ? optionsOrEndTime
+            : ({ endTime: optionsOrEndTime, snapDivisor: snapDivisor, startTime: startTime } as TimingTickSpanOptions);
+        return this.api.timingTicks(options);
     }
 }

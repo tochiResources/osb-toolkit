@@ -78,6 +78,17 @@ public sealed class AtlasOptions
 }
 
 /// <summary>
+/// A request naming a beatmap difficulty.
+/// </summary>
+public sealed class BeatmapNameOptions
+{
+    /// <summary>
+    /// The beatmap difficulty name (`version`).
+    /// </summary>
+    public string Name { get; set; }
+}
+
+/// <summary>
 /// A `Beatmap.*` value query.
 /// </summary>
 public sealed class BeatmapTimeOptions
@@ -421,6 +432,32 @@ public sealed class DiagnoseStoryboardOptions
     /// The storyboard model.
     /// </summary>
     public Storyboard Storyboard { get; set; }
+}
+
+/// <summary>
+/// A `Beatmap.difficultyRange` request.
+/// </summary>
+public sealed class DifficultyRangeOptions
+{
+    /// <summary>
+    /// The difficulty setting value in `0..=10`.
+    /// </summary>
+    public double Difficulty { get; set; }
+
+    /// <summary>
+    /// The output value at difficulty `10`.
+    /// </summary>
+    public double Max { get; set; }
+
+    /// <summary>
+    /// The output value at difficulty `5`.
+    /// </summary>
+    public double Mid { get; set; }
+
+    /// <summary>
+    /// The output value at difficulty `0`.
+    /// </summary>
+    public double Min { get; set; }
 }
 
 /// <summary>
@@ -1747,6 +1784,53 @@ public sealed class TimeOptions
     /// The time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+}
+
+/// <summary>
+/// A stateless `Beatmap.timingTicks` request.
+/// </summary>
+public sealed class TimingTickOptions
+{
+    /// <summary>
+    /// The beatmap model.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The range end time in milliseconds.
+    /// </summary>
+    public double EndTime { get; set; }
+
+    /// <summary>
+    /// The subdivision count per beat (for example `4` for quarter beats).
+    /// </summary>
+    public int SnapDivisor { get; set; }
+
+    /// <summary>
+    /// The range start time in milliseconds.
+    /// </summary>
+    public double StartTime { get; set; }
+}
+
+/// <summary>
+/// A runtime `Generator.timingTicks` request against the active beatmap.
+/// </summary>
+public sealed class TimingTickSpanOptions
+{
+    /// <summary>
+    /// The range end time in milliseconds.
+    /// </summary>
+    public double EndTime { get; set; }
+
+    /// <summary>
+    /// The subdivision count per beat (for example `4` for quarter beats).
+    /// </summary>
+    public int SnapDivisor { get; set; }
+
+    /// <summary>
+    /// The range start time in milliseconds.
+    /// </summary>
+    public double StartTime { get; set; }
 }
 
 /// <summary>

@@ -106,6 +106,20 @@ export function isAtlasOptions(value: unknown): value is AtlasOptions {
 }
 
 /**
+ * A request naming a beatmap difficulty.
+ */
+export interface BeatmapNameOptions {
+    /**
+     * The beatmap difficulty name (`version`).
+     */
+    name: string;
+}
+
+export function isBeatmapNameOptions(value: unknown): value is BeatmapNameOptions {
+    return typeof value === 'object' && value !== null && ('name' in value);
+}
+
+/**
  * A `Beatmap.*` value query.
  */
 export interface BeatmapTimeOptions {
@@ -474,6 +488,32 @@ export interface DiagnoseStoryboardOptions {
 
 export function isDiagnoseStoryboardOptions(value: unknown): value is DiagnoseStoryboardOptions {
     return typeof value === 'object' && value !== null && ('storyboard' in value);
+}
+
+/**
+ * A `Beatmap.difficultyRange` request.
+ */
+export interface DifficultyRangeOptions {
+    /**
+     * The difficulty setting value in `0..=10`.
+     */
+    difficulty: number;
+    /**
+     * The output value at difficulty `10`.
+     */
+    max: number;
+    /**
+     * The output value at difficulty `5`.
+     */
+    mid: number;
+    /**
+     * The output value at difficulty `0`.
+     */
+    min: number;
+}
+
+export function isDifficultyRangeOptions(value: unknown): value is DifficultyRangeOptions {
+    return typeof value === 'object' && value !== null && ('difficulty' in value && 'max' in value && 'mid' in value && 'min' in value);
 }
 
 /**
@@ -1899,6 +1939,54 @@ export interface TimeOptions {
 
 export function isTimeOptions(value: unknown): value is TimeOptions {
     return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * A stateless `Beatmap.timingTicks` request.
+ */
+export interface TimingTickOptions {
+    /**
+     * The beatmap model.
+     */
+    beatmap: Beatmap;
+    /**
+     * The range end time in milliseconds.
+     */
+    endTime: number;
+    /**
+     * The subdivision count per beat (for example `4` for quarter beats).
+     */
+    snapDivisor: number;
+    /**
+     * The range start time in milliseconds.
+     */
+    startTime: number;
+}
+
+export function isTimingTickOptions(value: unknown): value is TimingTickOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value && 'endTime' in value && 'snapDivisor' in value && 'startTime' in value);
+}
+
+/**
+ * A runtime `Generator.timingTicks` request against the active beatmap.
+ */
+export interface TimingTickSpanOptions {
+    /**
+     * The range end time in milliseconds.
+     */
+    endTime: number;
+    /**
+     * The subdivision count per beat (for example `4` for quarter beats).
+     */
+    snapDivisor: number;
+    /**
+     * The range start time in milliseconds.
+     */
+    startTime: number;
+}
+
+export function isTimingTickSpanOptions(value: unknown): value is TimingTickSpanOptions {
+    return typeof value === 'object' && value !== null && ('endTime' in value && 'snapDivisor' in value && 'startTime' in value);
 }
 
 /**

@@ -31,6 +31,28 @@ func (c *Generator) Beatmap(ctx context.Context) (*osbtk.Beatmap, *http.Response
 	return c.api.Beatmap(ctx).Execute()
 }
 
+// BeatmapCount: Calls the Generator.beatmapCount bridge operation.
+//
+// ctx: The request context.
+//
+// returns: The number of loaded beatmaps
+func (c *Generator) BeatmapCount(ctx context.Context) (float64, *http.Response, error) {
+	value, resp, err := c.api.BeatmapCount(ctx).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// Beatmaps: Calls the Generator.beatmaps bridge operation.
+//
+// ctx: The request context.
+//
+// returns: The loaded beatmaps
+func (c *Generator) Beatmaps(ctx context.Context) (*osbtk.BeatmapsResult, *http.Response, error) {
+	return c.api.Beatmaps(ctx).Execute()
+}
+
 // BeginTransaction: Calls the Generator.beginTransaction bridge operation.
 //
 // ctx: The request context.
@@ -63,6 +85,15 @@ func (c *Generator) CommitTransaction(ctx context.Context) (bool, *http.Response
 func (c *Generator) ControlPointAt(ctx context.Context, options clean.TimeOptions) (*osbtk.ControlPoint, *http.Response, error) {
 	body := osbtk.NewTimeRequest(options.Time)
 	return c.api.ControlPointAt(ctx).TimeRequest(*body).Execute()
+}
+
+// ControlPoints: Calls the Generator.controlPoints bridge operation.
+//
+// ctx: The request context.
+//
+// returns: The active beatmap's control points
+func (c *Generator) ControlPoints(ctx context.Context) (*osbtk.ControlPointsResult, *http.Response, error) {
+	return c.api.ControlPoints(ctx).Execute()
 }
 
 // CreateCamera: A `Generator.createCamera` request.
@@ -236,6 +267,17 @@ func (c *Generator) GenerateScene(ctx context.Context, options clean.SceneGenera
 	return c.api.GenerateScene(ctx).SceneGenerateRequest(*body).Execute()
 }
 
+// GetBeatmap: A request naming a beatmap difficulty.
+//
+// ctx: The request context.
+// options: A request naming a beatmap difficulty.
+//
+// returns: The named beatmap, or null
+func (c *Generator) GetBeatmap(ctx context.Context, options clean.BeatmapNameOptions) (*osbtk.Beatmap, *http.Response, error) {
+	body := osbtk.NewBeatmapNameRequest(options.Name)
+	return c.api.GetBeatmap(ctx).BeatmapNameRequest(*body).Execute()
+}
+
 // GetLayer: Resolve (or create) a layer by name.
 //
 // ctx: The request context.
@@ -249,6 +291,15 @@ func (c *Generator) GetLayer(ctx context.Context, options clean.LayerHandleOptio
 		return 0, resp, err
 	}
 	return value.Layer, resp, nil
+}
+
+// HitObjects: Calls the Generator.hitObjects bridge operation.
+//
+// ctx: The request context.
+//
+// returns: The active beatmap's hit objects
+func (c *Generator) HitObjects(ctx context.Context) (*osbtk.HitObjectsResult, *http.Response, error) {
+	return c.api.HitObjects(ctx).Execute()
 }
 
 // ImportOsb: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -292,6 +343,28 @@ func (c *Generator) LoadBeatmap(ctx context.Context, options clean.TextOptions) 
 	return c.api.LoadBeatmap(ctx).TextRequest(*body).Execute()
 }
 
+// LoadBeatmapFile: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: A summary of the loaded beatmap
+func (c *Generator) LoadBeatmapFile(ctx context.Context, options clean.PathOptions) (*osbtk.LoadBeatmapResult, *http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	return c.api.LoadBeatmapFile(ctx).PathRequest(*body).Execute()
+}
+
+// LoadMapset: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The beatmaps loaded from the mapset directory
+func (c *Generator) LoadMapset(ctx context.Context, options clean.PathOptions) (*osbtk.BeatmapsResult, *http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	return c.api.LoadMapset(ctx).PathRequest(*body).Execute()
+}
+
 // Random: A deterministic random request.
 //
 // ctx: The request context.
@@ -314,6 +387,21 @@ func (c *Generator) Random(ctx context.Context, options clean.RandomOptions) (fl
 // returns: Whether a transaction was rolled back
 func (c *Generator) RollbackTransaction(ctx context.Context) (bool, *http.Response, error) {
 	value, resp, err := c.api.RollbackTransaction(ctx).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// SelectBeatmap: A request naming a beatmap difficulty.
+//
+// ctx: The request context.
+// options: A request naming a beatmap difficulty.
+//
+// returns: Whether a beatmap with the name exists and is now active
+func (c *Generator) SelectBeatmap(ctx context.Context, options clean.BeatmapNameOptions) (bool, *http.Response, error) {
+	body := osbtk.NewBeatmapNameRequest(options.Name)
+	value, resp, err := c.api.SelectBeatmap(ctx).BeatmapNameRequest(*body).Execute()
 	if err != nil {
 		return false, resp, err
 	}
@@ -351,4 +439,24 @@ func (c *Generator) Storyboard(ctx context.Context) (*osbtk.Storyboard, *http.Re
 func (c *Generator) TimingPointAt(ctx context.Context, options clean.TimeOptions) (*osbtk.ControlPoint, *http.Response, error) {
 	body := osbtk.NewTimeRequest(options.Time)
 	return c.api.TimingPointAt(ctx).TimeRequest(*body).Execute()
+}
+
+// TimingPoints: Calls the Generator.timingPoints bridge operation.
+//
+// ctx: The request context.
+//
+// returns: The active beatmap's red timing points
+func (c *Generator) TimingPoints(ctx context.Context) (*osbtk.TimingPointsResult, *http.Response, error) {
+	return c.api.TimingPoints(ctx).Execute()
+}
+
+// TimingTicks: A runtime `Generator.timingTicks` request against the active beatmap.
+//
+// ctx: The request context.
+// options: A runtime `Generator.timingTicks` request against the active beatmap.
+//
+// returns: The timing ticks in the requested range
+func (c *Generator) TimingTicks(ctx context.Context, options clean.TimingTickSpanOptions) (*osbtk.TimingTicksResult, *http.Response, error) {
+	body := osbtk.NewTimingTickSpanRequest(options.EndTime, options.SnapDivisor, options.StartTime)
+	return c.api.TimingTicks(ctx).TimingTickSpanRequest(*body).Execute()
 }
