@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // SpriteAPIService SpriteAPI service
 type SpriteAPIService service
 
 type SpriteAPICommandRequest struct {
-	ctx context.Context
-	ApiService *SpriteAPIService
+	ctx            context.Context
+	ApiService     *SpriteAPIService
 	commandRequest *CommandRequest
 }
 
@@ -40,24 +39,25 @@ func (r SpriteAPICommandRequest) Execute() (*OkResult, *http.Response, error) {
 /*
 Command Method for Command
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return SpriteAPICommandRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return SpriteAPICommandRequest
 */
 func (a *SpriteAPIService) Command(ctx context.Context) SpriteAPICommandRequest {
 	return SpriteAPICommandRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *SpriteAPIService) commandExecute(r SpriteAPICommandRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SpriteAPIService.Command")
@@ -131,8 +131,8 @@ func (a *SpriteAPIService) commandExecute(r SpriteAPICommandRequest) (*OkResult,
 }
 
 type SpriteAPIEndGroupRequest struct {
-	ctx context.Context
-	ApiService *SpriteAPIService
+	ctx           context.Context
+	ApiService    *SpriteAPIService
 	handleRequest *HandleRequest
 }
 
@@ -148,24 +148,25 @@ func (r SpriteAPIEndGroupRequest) Execute() (*OkResult, *http.Response, error) {
 /*
 EndGroup Method for EndGroup
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return SpriteAPIEndGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return SpriteAPIEndGroupRequest
 */
 func (a *SpriteAPIService) EndGroup(ctx context.Context) SpriteAPIEndGroupRequest {
 	return SpriteAPIEndGroupRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *SpriteAPIService) endGroupExecute(r SpriteAPIEndGroupRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SpriteAPIService.EndGroup")
@@ -239,8 +240,8 @@ func (a *SpriteAPIService) endGroupExecute(r SpriteAPIEndGroupRequest) (*OkResul
 }
 
 type SpriteAPIInfoRequest struct {
-	ctx context.Context
-	ApiService *SpriteAPIService
+	ctx           context.Context
+	ApiService    *SpriteAPIService
 	handleRequest *HandleRequest
 }
 
@@ -256,24 +257,25 @@ func (r SpriteAPIInfoRequest) Execute() (*SpriteInfo, *http.Response, error) {
 /*
 Info Method for Info
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return SpriteAPIInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return SpriteAPIInfoRequest
 */
 func (a *SpriteAPIService) Info(ctx context.Context) SpriteAPIInfoRequest {
 	return SpriteAPIInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return SpriteInfo
+//
+//	@return SpriteInfo
 func (a *SpriteAPIService) infoExecute(r SpriteAPIInfoRequest) (*SpriteInfo, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SpriteInfo
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SpriteInfo
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SpriteAPIService.Info")
@@ -347,8 +349,8 @@ func (a *SpriteAPIService) infoExecute(r SpriteAPIInfoRequest) (*SpriteInfo, *ht
 }
 
 type SpriteAPIStartLoopGroupRequest struct {
-	ctx context.Context
-	ApiService *SpriteAPIService
+	ctx                   context.Context
+	ApiService            *SpriteAPIService
 	startLoopGroupRequest *StartLoopGroupRequest
 }
 
@@ -364,24 +366,25 @@ func (r SpriteAPIStartLoopGroupRequest) Execute() (*OkResult, *http.Response, er
 /*
 StartLoopGroup Method for StartLoopGroup
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return SpriteAPIStartLoopGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return SpriteAPIStartLoopGroupRequest
 */
 func (a *SpriteAPIService) StartLoopGroup(ctx context.Context) SpriteAPIStartLoopGroupRequest {
 	return SpriteAPIStartLoopGroupRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *SpriteAPIService) startLoopGroupExecute(r SpriteAPIStartLoopGroupRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SpriteAPIService.StartLoopGroup")
@@ -455,8 +458,8 @@ func (a *SpriteAPIService) startLoopGroupExecute(r SpriteAPIStartLoopGroupReques
 }
 
 type SpriteAPIStartTriggerGroupRequest struct {
-	ctx context.Context
-	ApiService *SpriteAPIService
+	ctx                      context.Context
+	ApiService               *SpriteAPIService
 	startTriggerGroupRequest *StartTriggerGroupRequest
 }
 
@@ -472,24 +475,25 @@ func (r SpriteAPIStartTriggerGroupRequest) Execute() (*OkResult, *http.Response,
 /*
 StartTriggerGroup Method for StartTriggerGroup
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return SpriteAPIStartTriggerGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return SpriteAPIStartTriggerGroupRequest
 */
 func (a *SpriteAPIService) StartTriggerGroup(ctx context.Context) SpriteAPIStartTriggerGroupRequest {
 	return SpriteAPIStartTriggerGroupRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *SpriteAPIService) startTriggerGroupExecute(r SpriteAPIStartTriggerGroupRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SpriteAPIService.StartTriggerGroup")
@@ -563,8 +567,8 @@ func (a *SpriteAPIService) startTriggerGroupExecute(r SpriteAPIStartTriggerGroup
 }
 
 type SpriteAPIStateAtRequest struct {
-	ctx context.Context
-	ApiService *SpriteAPIService
+	ctx               context.Context
+	ApiService        *SpriteAPIService
 	spriteTimeRequest *SpriteTimeRequest
 }
 
@@ -580,24 +584,25 @@ func (r SpriteAPIStateAtRequest) Execute() (*SpriteState, *http.Response, error)
 /*
 StateAt Method for StateAt
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return SpriteAPIStateAtRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return SpriteAPIStateAtRequest
 */
 func (a *SpriteAPIService) StateAt(ctx context.Context) SpriteAPIStateAtRequest {
 	return SpriteAPIStateAtRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return SpriteState
+//
+//	@return SpriteState
 func (a *SpriteAPIService) stateAtExecute(r SpriteAPIStateAtRequest) (*SpriteState, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SpriteState
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SpriteState
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SpriteAPIService.StateAt")

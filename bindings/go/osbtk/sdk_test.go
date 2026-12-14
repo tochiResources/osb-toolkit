@@ -614,4 +614,3 @@ func TestSharedHelpersExtended(t *testing.T) {
 		t.Fatalf("anchor: %v", anchor)
 	}
 }
-

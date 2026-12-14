@@ -18,12 +18,11 @@ import (
 	"net/url"
 )
 
-
 // GeneratorAPIService GeneratorAPI service
 type GeneratorAPIService service
 
 type GeneratorAPIBeatmapRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *GeneratorAPIService
 }
 
@@ -34,24 +33,25 @@ func (r GeneratorAPIBeatmapRequest) Execute() (*Beatmap, *http.Response, error) 
 /*
 Beatmap Method for Beatmap
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return GeneratorAPIBeatmapRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIBeatmapRequest
 */
 func (a *GeneratorAPIService) Beatmap(ctx context.Context) GeneratorAPIBeatmapRequest {
 	return GeneratorAPIBeatmapRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Beatmap
+//
+//	@return Beatmap
 func (a *GeneratorAPIService) beatmapExecute(r GeneratorAPIBeatmapRequest) (*Beatmap, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Beatmap
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Beatmap
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorAPIService.Beatmap")
@@ -120,8 +120,8 @@ func (a *GeneratorAPIService) beatmapExecute(r GeneratorAPIBeatmapRequest) (*Bea
 }
 
 type GeneratorAPIControlPointAtRequest struct {
-	ctx context.Context
-	ApiService *GeneratorAPIService
+	ctx         context.Context
+	ApiService  *GeneratorAPIService
 	timeRequest *TimeRequest
 }
 
@@ -137,24 +137,25 @@ func (r GeneratorAPIControlPointAtRequest) Execute() (*ControlPoint, *http.Respo
 /*
 ControlPointAt Method for ControlPointAt
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return GeneratorAPIControlPointAtRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIControlPointAtRequest
 */
 func (a *GeneratorAPIService) ControlPointAt(ctx context.Context) GeneratorAPIControlPointAtRequest {
 	return GeneratorAPIControlPointAtRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ControlPoint
+//
+//	@return ControlPoint
 func (a *GeneratorAPIService) controlPointAtExecute(r GeneratorAPIControlPointAtRequest) (*ControlPoint, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ControlPoint
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ControlPoint
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorAPIService.ControlPointAt")
@@ -228,8 +229,8 @@ func (a *GeneratorAPIService) controlPointAtExecute(r GeneratorAPIControlPointAt
 }
 
 type GeneratorAPIImportOsbRequest struct {
-	ctx context.Context
-	ApiService *GeneratorAPIService
+	ctx         context.Context
+	ApiService  *GeneratorAPIService
 	textRequest *TextRequest
 }
 
@@ -245,24 +246,25 @@ func (r GeneratorAPIImportOsbRequest) Execute() (*ImportOsbResult, *http.Respons
 /*
 ImportOsb Method for ImportOsb
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return GeneratorAPIImportOsbRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIImportOsbRequest
 */
 func (a *GeneratorAPIService) ImportOsb(ctx context.Context) GeneratorAPIImportOsbRequest {
 	return GeneratorAPIImportOsbRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ImportOsbResult
+//
+//	@return ImportOsbResult
 func (a *GeneratorAPIService) importOsbExecute(r GeneratorAPIImportOsbRequest) (*ImportOsbResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ImportOsbResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ImportOsbResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorAPIService.ImportOsb")
@@ -336,8 +338,8 @@ func (a *GeneratorAPIService) importOsbExecute(r GeneratorAPIImportOsbRequest) (
 }
 
 type GeneratorAPILayerHandleRequest struct {
-	ctx context.Context
-	ApiService *GeneratorAPIService
+	ctx                context.Context
+	ApiService         *GeneratorAPIService
 	layerHandleRequest *LayerHandleRequest
 }
 
@@ -353,24 +355,25 @@ func (r GeneratorAPILayerHandleRequest) Execute() (*LayerHandle, *http.Response,
 /*
 LayerHandle Method for LayerHandle
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return GeneratorAPILayerHandleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPILayerHandleRequest
 */
 func (a *GeneratorAPIService) LayerHandle(ctx context.Context) GeneratorAPILayerHandleRequest {
 	return GeneratorAPILayerHandleRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return LayerHandle
+//
+//	@return LayerHandle
 func (a *GeneratorAPIService) layerHandleExecute(r GeneratorAPILayerHandleRequest) (*LayerHandle, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *LayerHandle
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LayerHandle
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorAPIService.LayerHandle")
@@ -444,8 +447,8 @@ func (a *GeneratorAPIService) layerHandleExecute(r GeneratorAPILayerHandleReques
 }
 
 type GeneratorAPILoadBeatmapRequest struct {
-	ctx context.Context
-	ApiService *GeneratorAPIService
+	ctx         context.Context
+	ApiService  *GeneratorAPIService
 	textRequest *TextRequest
 }
 
@@ -461,24 +464,25 @@ func (r GeneratorAPILoadBeatmapRequest) Execute() (*LoadBeatmapResult, *http.Res
 /*
 LoadBeatmap Method for LoadBeatmap
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return GeneratorAPILoadBeatmapRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPILoadBeatmapRequest
 */
 func (a *GeneratorAPIService) LoadBeatmap(ctx context.Context) GeneratorAPILoadBeatmapRequest {
 	return GeneratorAPILoadBeatmapRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return LoadBeatmapResult
+//
+//	@return LoadBeatmapResult
 func (a *GeneratorAPIService) loadBeatmapExecute(r GeneratorAPILoadBeatmapRequest) (*LoadBeatmapResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *LoadBeatmapResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LoadBeatmapResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorAPIService.LoadBeatmap")
@@ -552,8 +556,8 @@ func (a *GeneratorAPIService) loadBeatmapExecute(r GeneratorAPILoadBeatmapReques
 }
 
 type GeneratorAPIRandomRequest struct {
-	ctx context.Context
-	ApiService *GeneratorAPIService
+	ctx           context.Context
+	ApiService    *GeneratorAPIService
 	randomRequest *RandomRequest
 }
 
@@ -569,24 +573,25 @@ func (r GeneratorAPIRandomRequest) Execute() (*RandomResult, *http.Response, err
 /*
 Random Method for Random
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return GeneratorAPIRandomRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIRandomRequest
 */
 func (a *GeneratorAPIService) Random(ctx context.Context) GeneratorAPIRandomRequest {
 	return GeneratorAPIRandomRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return RandomResult
+//
+//	@return RandomResult
 func (a *GeneratorAPIService) randomExecute(r GeneratorAPIRandomRequest) (*RandomResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *RandomResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *RandomResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorAPIService.Random")
@@ -660,7 +665,7 @@ func (a *GeneratorAPIService) randomExecute(r GeneratorAPIRandomRequest) (*Rando
 }
 
 type GeneratorAPISpriteCountRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *GeneratorAPIService
 }
 
@@ -671,24 +676,25 @@ func (r GeneratorAPISpriteCountRequest) Execute() (*SpriteCountResult, *http.Res
 /*
 SpriteCount Method for SpriteCount
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return GeneratorAPISpriteCountRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPISpriteCountRequest
 */
 func (a *GeneratorAPIService) SpriteCount(ctx context.Context) GeneratorAPISpriteCountRequest {
 	return GeneratorAPISpriteCountRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return SpriteCountResult
+//
+//	@return SpriteCountResult
 func (a *GeneratorAPIService) spriteCountExecute(r GeneratorAPISpriteCountRequest) (*SpriteCountResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SpriteCountResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SpriteCountResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorAPIService.SpriteCount")
@@ -757,7 +763,7 @@ func (a *GeneratorAPIService) spriteCountExecute(r GeneratorAPISpriteCountReques
 }
 
 type GeneratorAPIStoryboardRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *GeneratorAPIService
 }
 
@@ -768,24 +774,25 @@ func (r GeneratorAPIStoryboardRequest) Execute() (*Storyboard, *http.Response, e
 /*
 Storyboard Method for Storyboard
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return GeneratorAPIStoryboardRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIStoryboardRequest
 */
 func (a *GeneratorAPIService) Storyboard(ctx context.Context) GeneratorAPIStoryboardRequest {
 	return GeneratorAPIStoryboardRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Storyboard
+//
+//	@return Storyboard
 func (a *GeneratorAPIService) storyboardExecute(r GeneratorAPIStoryboardRequest) (*Storyboard, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Storyboard
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Storyboard
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorAPIService.Storyboard")
@@ -854,8 +861,8 @@ func (a *GeneratorAPIService) storyboardExecute(r GeneratorAPIStoryboardRequest)
 }
 
 type GeneratorAPITimingPointAtRequest struct {
-	ctx context.Context
-	ApiService *GeneratorAPIService
+	ctx         context.Context
+	ApiService  *GeneratorAPIService
 	timeRequest *TimeRequest
 }
 
@@ -871,24 +878,25 @@ func (r GeneratorAPITimingPointAtRequest) Execute() (*ControlPoint, *http.Respon
 /*
 TimingPointAt Method for TimingPointAt
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return GeneratorAPITimingPointAtRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPITimingPointAtRequest
 */
 func (a *GeneratorAPIService) TimingPointAt(ctx context.Context) GeneratorAPITimingPointAtRequest {
 	return GeneratorAPITimingPointAtRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ControlPoint
+//
+//	@return ControlPoint
 func (a *GeneratorAPIService) timingPointAtExecute(r GeneratorAPITimingPointAtRequest) (*ControlPoint, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ControlPoint
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ControlPoint
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorAPIService.TimingPointAt")

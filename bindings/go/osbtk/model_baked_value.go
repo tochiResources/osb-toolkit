@@ -18,7 +18,7 @@ import (
 
 // BakedValue - A baked command's endpoint value.
 type BakedValue struct {
-	BakedValueOneOf *BakedValueOneOf
+	BakedValueOneOf  *BakedValueOneOf
 	BakedValueOneOf1 *BakedValueOneOf1
 	BakedValueOneOf2 *BakedValueOneOf2
 }
@@ -43,7 +43,6 @@ func BakedValueOneOf2AsBakedValue(v *BakedValueOneOf2) BakedValue {
 		BakedValueOneOf2: v,
 	}
 }
-
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *BakedValue) UnmarshalJSON(data []byte) error {
@@ -136,7 +135,7 @@ func (src BakedValue) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
-func (obj *BakedValue) GetActualInstance() (interface{}) {
+func (obj *BakedValue) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
@@ -157,7 +156,7 @@ func (obj *BakedValue) GetActualInstance() (interface{}) {
 }
 
 // Get the actual instance value
-func (obj BakedValue) GetActualInstanceValue() (interface{}) {
+func (obj BakedValue) GetActualInstanceValue() interface{} {
 	if obj.BakedValueOneOf != nil {
 		return *obj.BakedValueOneOf
 	}
@@ -209,5 +208,3 @@ func (v *NullableBakedValue) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

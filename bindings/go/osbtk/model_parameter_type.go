@@ -21,8 +21,8 @@ type ParameterType string
 // List of ParameterType
 const (
 	PARAMETERTYPE_FLIP_HORIZONTAL ParameterType = "FlipHorizontal"
-	PARAMETERTYPE_FLIP_VERTICAL ParameterType = "FlipVertical"
-	PARAMETERTYPE_ADDITIVE ParameterType = "Additive"
+	PARAMETERTYPE_FLIP_VERTICAL   ParameterType = "FlipVertical"
+	PARAMETERTYPE_ADDITIVE        ParameterType = "Additive"
 )
 
 // All allowed values of ParameterType enum
@@ -110,4 +110,3 @@ func (v *NullableParameterType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

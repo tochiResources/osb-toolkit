@@ -92,6 +92,7 @@ func (o *BakeOptionsInput) HasAdaptiveSampling() bool {
 func (o *BakeOptionsInput) SetAdaptiveSampling(v bool) {
 	o.AdaptiveSampling.Set(&v)
 }
+
 // SetAdaptiveSamplingNil sets the value for AdaptiveSampling to be an explicit nil
 func (o *BakeOptionsInput) SetAdaptiveSamplingNil() {
 	o.AdaptiveSampling.Set(nil)
@@ -134,6 +135,7 @@ func (o *BakeOptionsInput) HasAdaptiveTolerancePx() bool {
 func (o *BakeOptionsInput) SetAdaptiveTolerancePx(v float64) {
 	o.AdaptiveTolerancePx.Set(&v)
 }
+
 // SetAdaptiveTolerancePxNil sets the value for AdaptiveTolerancePx to be an explicit nil
 func (o *BakeOptionsInput) SetAdaptiveTolerancePxNil() {
 	o.AdaptiveTolerancePx.Set(nil)
@@ -176,6 +178,7 @@ func (o *BakeOptionsInput) HasDecimals() bool {
 func (o *BakeOptionsInput) SetDecimals(v int32) {
 	o.Decimals.Set(&v)
 }
+
 // SetDecimalsNil sets the value for Decimals to be an explicit nil
 func (o *BakeOptionsInput) SetDecimalsNil() {
 	o.Decimals.Set(nil)
@@ -218,6 +221,7 @@ func (o *BakeOptionsInput) HasDepthBuckets() bool {
 func (o *BakeOptionsInput) SetDepthBuckets(v int32) {
 	o.DepthBuckets.Set(&v)
 }
+
 // SetDepthBucketsNil sets the value for DepthBuckets to be an explicit nil
 func (o *BakeOptionsInput) SetDepthBucketsNil() {
 	o.DepthBuckets.Set(nil)
@@ -260,6 +264,7 @@ func (o *BakeOptionsInput) HasDepthSort() bool {
 func (o *BakeOptionsInput) SetDepthSort(v bool) {
 	o.DepthSort.Set(&v)
 }
+
 // SetDepthSortNil sets the value for DepthSort to be an explicit nil
 func (o *BakeOptionsInput) SetDepthSortNil() {
 	o.DepthSort.Set(nil)
@@ -302,6 +307,7 @@ func (o *BakeOptionsInput) HasEndTime() bool {
 func (o *BakeOptionsInput) SetEndTime(v float64) {
 	o.EndTime.Set(&v)
 }
+
 // SetEndTimeNil sets the value for EndTime to be an explicit nil
 func (o *BakeOptionsInput) SetEndTimeNil() {
 	o.EndTime.Set(nil)
@@ -344,6 +350,7 @@ func (o *BakeOptionsInput) HasMultithreaded() bool {
 func (o *BakeOptionsInput) SetMultithreaded(v bool) {
 	o.Multithreaded.Set(&v)
 }
+
 // SetMultithreadedNil sets the value for Multithreaded to be an explicit nil
 func (o *BakeOptionsInput) SetMultithreadedNil() {
 	o.Multithreaded.Set(nil)
@@ -386,6 +393,7 @@ func (o *BakeOptionsInput) HasStartTime() bool {
 func (o *BakeOptionsInput) SetStartTime(v float64) {
 	o.StartTime.Set(&v)
 }
+
 // SetStartTimeNil sets the value for StartTime to be an explicit nil
 func (o *BakeOptionsInput) SetStartTimeNil() {
 	o.StartTime.Set(nil)
@@ -428,6 +436,7 @@ func (o *BakeOptionsInput) HasTimeStep() bool {
 func (o *BakeOptionsInput) SetTimeStep(v float64) {
 	o.TimeStep.Set(&v)
 }
+
 // SetTimeStepNil sets the value for TimeStep to be an explicit nil
 func (o *BakeOptionsInput) SetTimeStepNil() {
 	o.TimeStep.Set(nil)
@@ -470,6 +479,7 @@ func (o *BakeOptionsInput) HasTolerance1d() bool {
 func (o *BakeOptionsInput) SetTolerance1d(v float64) {
 	o.Tolerance1d.Set(&v)
 }
+
 // SetTolerance1dNil sets the value for Tolerance1d to be an explicit nil
 func (o *BakeOptionsInput) SetTolerance1dNil() {
 	o.Tolerance1d.Set(nil)
@@ -512,6 +522,7 @@ func (o *BakeOptionsInput) HasTolerance2d() bool {
 func (o *BakeOptionsInput) SetTolerance2d(v float64) {
 	o.Tolerance2d.Set(&v)
 }
+
 // SetTolerance2dNil sets the value for Tolerance2d to be an explicit nil
 func (o *BakeOptionsInput) SetTolerance2dNil() {
 	o.Tolerance2d.Set(nil)
@@ -523,7 +534,7 @@ func (o *BakeOptionsInput) UnsetTolerance2d() {
 }
 
 func (o BakeOptionsInput) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -603,5 +614,3 @@ func (v *NullableBakeOptionsInput) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

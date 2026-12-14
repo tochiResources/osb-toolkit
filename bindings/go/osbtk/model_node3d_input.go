@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -107,6 +107,7 @@ func (o *Node3dInput) HasAdditive() bool {
 func (o *Node3dInput) SetAdditive(v bool) {
 	o.Additive.Set(&v)
 }
+
 // SetAdditiveNil sets the value for Additive to be an explicit nil
 func (o *Node3dInput) SetAdditiveNil() {
 	o.Additive.Set(nil)
@@ -181,6 +182,7 @@ func (o *Node3dInput) HasFrameDelay() bool {
 func (o *Node3dInput) SetFrameDelay(v float64) {
 	o.FrameDelay.Set(&v)
 }
+
 // SetFrameDelayNil sets the value for FrameDelay to be an explicit nil
 func (o *Node3dInput) SetFrameDelayNil() {
 	o.FrameDelay.Set(nil)
@@ -255,6 +257,7 @@ func (o *Node3dInput) HasInheritsRotation() bool {
 func (o *Node3dInput) SetInheritsRotation(v bool) {
 	o.InheritsRotation.Set(&v)
 }
+
 // SetInheritsRotationNil sets the value for InheritsRotation to be an explicit nil
 func (o *Node3dInput) SetInheritsRotationNil() {
 	o.InheritsRotation.Set(nil)
@@ -297,6 +300,7 @@ func (o *Node3dInput) HasInheritsZDepth() bool {
 func (o *Node3dInput) SetInheritsZDepth(v bool) {
 	o.InheritsZDepth.Set(&v)
 }
+
 // SetInheritsZDepthNil sets the value for InheritsZDepth to be an explicit nil
 func (o *Node3dInput) SetInheritsZDepthNil() {
 	o.InheritsZDepth.Set(nil)
@@ -339,6 +343,7 @@ func (o *Node3dInput) HasOrigin() bool {
 func (o *Node3dInput) SetOrigin(v int32) {
 	o.Origin.Set(&v)
 }
+
 // SetOriginNil sets the value for Origin to be an explicit nil
 func (o *Node3dInput) SetOriginNil() {
 	o.Origin.Set(nil)
@@ -477,6 +482,7 @@ func (o *Node3dInput) HasRotationMode() bool {
 func (o *Node3dInput) SetRotationMode(v string) {
 	o.RotationMode.Set(&v)
 }
+
 // SetRotationModeNil sets the value for RotationMode to be an explicit nil
 func (o *Node3dInput) SetRotationModeNil() {
 	o.RotationMode.Set(nil)
@@ -640,7 +646,7 @@ func (o *Node3dInput) SetZDepth(v []Keyframe1) {
 }
 
 func (o Node3dInput) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -711,10 +717,10 @@ func (o *Node3dInput) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -770,5 +776,3 @@ func (v *NullableNode3dInput) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -43,8 +43,10 @@ export function generateGo(): void {
     renameGoTransport(targets.go);
     cleanGoNames(targets.go);
     emitGoClient();
+    // Format the whole package tree, including the root models/APIs, the
+    // emitters' clean clients and `clientkit`; `gofmt` recurses directories.
     execSync('gofmt -w .', {
-      cwd: join(targets.go, 'client'),
+      cwd: targets.go,
       stdio: 'inherit',
       shell: true,
     });

@@ -20,17 +20,17 @@ type StoryboardCommandKind string
 
 // List of StoryboardCommandKind
 const (
-	STORYBOARDCOMMANDKIND_MOVE StoryboardCommandKind = "move"
-	STORYBOARDCOMMANDKIND_MOVE_X StoryboardCommandKind = "moveX"
-	STORYBOARDCOMMANDKIND_MOVE_Y StoryboardCommandKind = "moveY"
-	STORYBOARDCOMMANDKIND_SCALE StoryboardCommandKind = "scale"
+	STORYBOARDCOMMANDKIND_MOVE      StoryboardCommandKind = "move"
+	STORYBOARDCOMMANDKIND_MOVE_X    StoryboardCommandKind = "moveX"
+	STORYBOARDCOMMANDKIND_MOVE_Y    StoryboardCommandKind = "moveY"
+	STORYBOARDCOMMANDKIND_SCALE     StoryboardCommandKind = "scale"
 	STORYBOARDCOMMANDKIND_SCALE_VEC StoryboardCommandKind = "scaleVec"
-	STORYBOARDCOMMANDKIND_ROTATE StoryboardCommandKind = "rotate"
-	STORYBOARDCOMMANDKIND_FADE StoryboardCommandKind = "fade"
-	STORYBOARDCOMMANDKIND_COLOR StoryboardCommandKind = "color"
+	STORYBOARDCOMMANDKIND_ROTATE    StoryboardCommandKind = "rotate"
+	STORYBOARDCOMMANDKIND_FADE      StoryboardCommandKind = "fade"
+	STORYBOARDCOMMANDKIND_COLOR     StoryboardCommandKind = "color"
 	STORYBOARDCOMMANDKIND_COLOR_HSB StoryboardCommandKind = "colorHsb"
 	STORYBOARDCOMMANDKIND_PARAMETER StoryboardCommandKind = "parameter"
-	STORYBOARDCOMMANDKIND_ANCHOR StoryboardCommandKind = "anchor"
+	STORYBOARDCOMMANDKIND_ANCHOR    StoryboardCommandKind = "anchor"
 )
 
 // All allowed values of StoryboardCommandKind enum
@@ -126,4 +126,3 @@ func (v *NullableStoryboardCommandKind) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

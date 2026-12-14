@@ -20,12 +20,12 @@ type CommandKind string
 
 // List of CommandKind
 const (
-	COMMANDKIND_MOVE CommandKind = "move"
+	COMMANDKIND_MOVE      CommandKind = "move"
 	COMMANDKIND_SCALE_VEC CommandKind = "scaleVec"
-	COMMANDKIND_ROTATE CommandKind = "rotate"
-	COMMANDKIND_FADE CommandKind = "fade"
-	COMMANDKIND_COLOR CommandKind = "color"
-	COMMANDKIND_ADDITIVE CommandKind = "additive"
+	COMMANDKIND_ROTATE    CommandKind = "rotate"
+	COMMANDKIND_FADE      CommandKind = "fade"
+	COMMANDKIND_COLOR     CommandKind = "color"
+	COMMANDKIND_ADDITIVE  CommandKind = "additive"
 )
 
 // All allowed values of CommandKind enum
@@ -116,4 +116,3 @@ func (v *NullableCommandKind) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

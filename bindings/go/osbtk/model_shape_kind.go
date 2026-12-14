@@ -20,12 +20,12 @@ type ShapeKind string
 
 // List of ShapeKind
 const (
-	SHAPEKIND_RECT ShapeKind = "Rect"
+	SHAPEKIND_RECT         ShapeKind = "Rect"
 	SHAPEKIND_ROUNDED_RECT ShapeKind = "RoundedRect"
-	SHAPEKIND_ELLIPSE ShapeKind = "Ellipse"
-	SHAPEKIND_CIRCLE ShapeKind = "Circle"
-	SHAPEKIND_LINE ShapeKind = "Line"
-	SHAPEKIND_POLYGON ShapeKind = "Polygon"
+	SHAPEKIND_ELLIPSE      ShapeKind = "Ellipse"
+	SHAPEKIND_CIRCLE       ShapeKind = "Circle"
+	SHAPEKIND_LINE         ShapeKind = "Line"
+	SHAPEKIND_POLYGON      ShapeKind = "Polygon"
 )
 
 // All allowed values of ShapeKind enum
@@ -116,4 +116,3 @@ func (v *NullableShapeKind) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

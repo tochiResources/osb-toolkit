@@ -20,16 +20,16 @@ type DiagnosticCode string
 
 // List of DiagnosticCode
 const (
-	DIAGNOSTICCODE_OSB_SPRITE_EMPTY_TEXTURE DiagnosticCode = "osb.sprite.empty_texture"
+	DIAGNOSTICCODE_OSB_SPRITE_EMPTY_TEXTURE     DiagnosticCode = "osb.sprite.empty_texture"
 	DIAGNOSTICCODE_OSB_SPRITE_HIGH_COMMAND_COST DiagnosticCode = "osb.sprite.high_command_cost"
-	DIAGNOSTICCODE_OSB_COMMAND_INVALID_RANGE DiagnosticCode = "osb.command.invalid_range"
-	DIAGNOSTICCODE_OSB_COMMAND_NOOP DiagnosticCode = "osb.command.noop"
-	DIAGNOSTICCODE_OSB_COMMAND_DUPLICATE DiagnosticCode = "osb.command.duplicate"
-	DIAGNOSTICCODE_OSB_COMMAND_OVERLAP DiagnosticCode = "osb.command.overlap"
-	DIAGNOSTICCODE_OSU_AUDIO_MISSING DiagnosticCode = "osu.audio.missing"
-	DIAGNOSTICCODE_OSU_TIMING_NONE DiagnosticCode = "osu.timing.none"
-	DIAGNOSTICCODE_OSU_HITOBJECTS_NONE DiagnosticCode = "osu.hitobjects.none"
-	DIAGNOSTICCODE_OSU_TIMING_INVALID DiagnosticCode = "osu.timing.invalid"
+	DIAGNOSTICCODE_OSB_COMMAND_INVALID_RANGE    DiagnosticCode = "osb.command.invalid_range"
+	DIAGNOSTICCODE_OSB_COMMAND_NOOP             DiagnosticCode = "osb.command.noop"
+	DIAGNOSTICCODE_OSB_COMMAND_DUPLICATE        DiagnosticCode = "osb.command.duplicate"
+	DIAGNOSTICCODE_OSB_COMMAND_OVERLAP          DiagnosticCode = "osb.command.overlap"
+	DIAGNOSTICCODE_OSU_AUDIO_MISSING            DiagnosticCode = "osu.audio.missing"
+	DIAGNOSTICCODE_OSU_TIMING_NONE              DiagnosticCode = "osu.timing.none"
+	DIAGNOSTICCODE_OSU_HITOBJECTS_NONE          DiagnosticCode = "osu.hitobjects.none"
+	DIAGNOSTICCODE_OSU_TIMING_INVALID           DiagnosticCode = "osu.timing.invalid"
 )
 
 // All allowed values of DiagnosticCode enum
@@ -124,4 +124,3 @@ func (v *NullableDiagnosticCode) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

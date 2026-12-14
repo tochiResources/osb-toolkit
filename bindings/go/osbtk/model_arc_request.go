@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -112,6 +112,7 @@ func (o *ArcRequest) HasCount() bool {
 func (o *ArcRequest) SetCount(v int32) {
 	o.Count.Set(&v)
 }
+
 // SetCountNil sets the value for Count to be an explicit nil
 func (o *ArcRequest) SetCountNil() {
 	o.Count.Set(nil)
@@ -195,7 +196,7 @@ func (o *ArcRequest) SetSweepAngle(v float64) {
 }
 
 func (o ArcRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -230,10 +231,10 @@ func (o *ArcRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -289,5 +290,3 @@ func (v *NullableArcRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

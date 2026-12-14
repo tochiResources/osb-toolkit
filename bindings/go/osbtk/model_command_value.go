@@ -18,9 +18,9 @@ import (
 
 // CommandValue - A command's endpoint value.
 type CommandValue struct {
-	BakedValueOneOf *BakedValueOneOf
-	BakedValueOneOf1 *BakedValueOneOf1
-	CommandValueOneOf *CommandValueOneOf
+	BakedValueOneOf    *BakedValueOneOf
+	BakedValueOneOf1   *BakedValueOneOf1
+	CommandValueOneOf  *CommandValueOneOf
 	CommandValueOneOf1 *CommandValueOneOf1
 	CommandValueOneOf2 *CommandValueOneOf2
 }
@@ -59,7 +59,6 @@ func CommandValueOneOf2AsCommandValue(v *CommandValueOneOf2) CommandValue {
 		CommandValueOneOf2: v,
 	}
 }
-
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *CommandValue) UnmarshalJSON(data []byte) error {
@@ -196,7 +195,7 @@ func (src CommandValue) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
-func (obj *CommandValue) GetActualInstance() (interface{}) {
+func (obj *CommandValue) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
@@ -225,7 +224,7 @@ func (obj *CommandValue) GetActualInstance() (interface{}) {
 }
 
 // Get the actual instance value
-func (obj CommandValue) GetActualInstanceValue() (interface{}) {
+func (obj CommandValue) GetActualInstanceValue() interface{} {
 	if obj.BakedValueOneOf != nil {
 		return *obj.BakedValueOneOf
 	}
@@ -285,5 +284,3 @@ func (v *NullableCommandValue) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

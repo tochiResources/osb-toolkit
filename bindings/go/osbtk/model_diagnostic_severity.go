@@ -20,9 +20,9 @@ type DiagnosticSeverity string
 
 // List of DiagnosticSeverity
 const (
-	DIAGNOSTICSEVERITY_INFO DiagnosticSeverity = "Info"
+	DIAGNOSTICSEVERITY_INFO    DiagnosticSeverity = "Info"
 	DIAGNOSTICSEVERITY_WARNING DiagnosticSeverity = "Warning"
-	DIAGNOSTICSEVERITY_ERROR DiagnosticSeverity = "Error"
+	DIAGNOSTICSEVERITY_ERROR   DiagnosticSeverity = "Error"
 )
 
 // All allowed values of DiagnosticSeverity enum
@@ -110,4 +110,3 @@ func (v *NullableDiagnosticSeverity) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

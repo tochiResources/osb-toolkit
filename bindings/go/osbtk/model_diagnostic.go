@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -113,6 +113,7 @@ func (o *Diagnostic) HasLayer() bool {
 func (o *Diagnostic) SetLayer(v int32) {
 	o.Layer.Set(&v)
 }
+
 // SetLayerNil sets the value for Layer to be an explicit nil
 func (o *Diagnostic) SetLayerNil() {
 	o.Layer.Set(nil)
@@ -203,6 +204,7 @@ func (o *Diagnostic) HasSprite() bool {
 func (o *Diagnostic) SetSprite(v int32) {
 	o.Sprite.Set(&v)
 }
+
 // SetSpriteNil sets the value for Sprite to be an explicit nil
 func (o *Diagnostic) SetSpriteNil() {
 	o.Sprite.Set(nil)
@@ -245,6 +247,7 @@ func (o *Diagnostic) HasTime() bool {
 func (o *Diagnostic) SetTime(v float64) {
 	o.Time.Set(&v)
 }
+
 // SetTimeNil sets the value for Time to be an explicit nil
 func (o *Diagnostic) SetTimeNil() {
 	o.Time.Set(nil)
@@ -256,7 +259,7 @@ func (o *Diagnostic) UnsetTime() {
 }
 
 func (o Diagnostic) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -295,10 +298,10 @@ func (o *Diagnostic) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -354,5 +357,3 @@ func (v *NullableDiagnostic) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

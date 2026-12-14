@@ -92,6 +92,7 @@ func (o *ImageOptions) HasBlur() bool {
 func (o *ImageOptions) SetBlur(v float64) {
 	o.Blur.Set(&v)
 }
+
 // SetBlurNil sets the value for Blur to be an explicit nil
 func (o *ImageOptions) SetBlurNil() {
 	o.Blur.Set(nil)
@@ -134,6 +135,7 @@ func (o *ImageOptions) HasBrightness() bool {
 func (o *ImageOptions) SetBrightness(v float64) {
 	o.Brightness.Set(&v)
 }
+
 // SetBrightnessNil sets the value for Brightness to be an explicit nil
 func (o *ImageOptions) SetBrightnessNil() {
 	o.Brightness.Set(nil)
@@ -176,6 +178,7 @@ func (o *ImageOptions) HasContrast() bool {
 func (o *ImageOptions) SetContrast(v float64) {
 	o.Contrast.Set(&v)
 }
+
 // SetContrastNil sets the value for Contrast to be an explicit nil
 func (o *ImageOptions) SetContrastNil() {
 	o.Contrast.Set(nil)
@@ -218,6 +221,7 @@ func (o *ImageOptions) HasCrop() bool {
 func (o *ImageOptions) SetCrop(v ImageCrop) {
 	o.Crop.Set(&v)
 }
+
 // SetCropNil sets the value for Crop to be an explicit nil
 func (o *ImageOptions) SetCropNil() {
 	o.Crop.Set(nil)
@@ -260,6 +264,7 @@ func (o *ImageOptions) HasFlipHorizontal() bool {
 func (o *ImageOptions) SetFlipHorizontal(v bool) {
 	o.FlipHorizontal.Set(&v)
 }
+
 // SetFlipHorizontalNil sets the value for FlipHorizontal to be an explicit nil
 func (o *ImageOptions) SetFlipHorizontalNil() {
 	o.FlipHorizontal.Set(nil)
@@ -302,6 +307,7 @@ func (o *ImageOptions) HasFlipVertical() bool {
 func (o *ImageOptions) SetFlipVertical(v bool) {
 	o.FlipVertical.Set(&v)
 }
+
 // SetFlipVerticalNil sets the value for FlipVertical to be an explicit nil
 func (o *ImageOptions) SetFlipVerticalNil() {
 	o.FlipVertical.Set(nil)
@@ -344,6 +350,7 @@ func (o *ImageOptions) HasGrayscale() bool {
 func (o *ImageOptions) SetGrayscale(v bool) {
 	o.Grayscale.Set(&v)
 }
+
 // SetGrayscaleNil sets the value for Grayscale to be an explicit nil
 func (o *ImageOptions) SetGrayscaleNil() {
 	o.Grayscale.Set(nil)
@@ -386,6 +393,7 @@ func (o *ImageOptions) HasInvert() bool {
 func (o *ImageOptions) SetInvert(v bool) {
 	o.Invert.Set(&v)
 }
+
 // SetInvertNil sets the value for Invert to be an explicit nil
 func (o *ImageOptions) SetInvertNil() {
 	o.Invert.Set(nil)
@@ -428,6 +436,7 @@ func (o *ImageOptions) HasResizeHeight() bool {
 func (o *ImageOptions) SetResizeHeight(v int32) {
 	o.ResizeHeight.Set(&v)
 }
+
 // SetResizeHeightNil sets the value for ResizeHeight to be an explicit nil
 func (o *ImageOptions) SetResizeHeightNil() {
 	o.ResizeHeight.Set(nil)
@@ -470,6 +479,7 @@ func (o *ImageOptions) HasResizeWidth() bool {
 func (o *ImageOptions) SetResizeWidth(v int32) {
 	o.ResizeWidth.Set(&v)
 }
+
 // SetResizeWidthNil sets the value for ResizeWidth to be an explicit nil
 func (o *ImageOptions) SetResizeWidthNil() {
 	o.ResizeWidth.Set(nil)
@@ -512,6 +522,7 @@ func (o *ImageOptions) HasRotate() bool {
 func (o *ImageOptions) SetRotate(v float64) {
 	o.Rotate.Set(&v)
 }
+
 // SetRotateNil sets the value for Rotate to be an explicit nil
 func (o *ImageOptions) SetRotateNil() {
 	o.Rotate.Set(nil)
@@ -523,7 +534,7 @@ func (o *ImageOptions) UnsetRotate() {
 }
 
 func (o ImageOptions) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -603,5 +614,3 @@ func (v *NullableImageOptions) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

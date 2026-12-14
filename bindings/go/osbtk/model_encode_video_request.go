@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -87,6 +87,7 @@ func (o *EncodeVideoRequest) HasCodec() bool {
 func (o *EncodeVideoRequest) SetCodec(v string) {
 	o.Codec.Set(&v)
 }
+
 // SetCodecNil sets the value for Codec to be an explicit nil
 func (o *EncodeVideoRequest) SetCodecNil() {
 	o.Codec.Set(nil)
@@ -129,6 +130,7 @@ func (o *EncodeVideoRequest) HasCrf() bool {
 func (o *EncodeVideoRequest) SetCrf(v int32) {
 	o.Crf.Set(&v)
 }
+
 // SetCrfNil sets the value for Crf to be an explicit nil
 func (o *EncodeVideoRequest) SetCrfNil() {
 	o.Crf.Set(nil)
@@ -212,7 +214,7 @@ func (o *EncodeVideoRequest) SetOutput(v string) {
 }
 
 func (o EncodeVideoRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -248,10 +250,10 @@ func (o *EncodeVideoRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -307,5 +309,3 @@ func (v *NullableEncodeVideoRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

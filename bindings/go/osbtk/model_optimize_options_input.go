@@ -78,6 +78,7 @@ func (o *OptimizeOptionsInput) HasDeduplicate() bool {
 func (o *OptimizeOptionsInput) SetDeduplicate(v bool) {
 	o.Deduplicate.Set(&v)
 }
+
 // SetDeduplicateNil sets the value for Deduplicate to be an explicit nil
 func (o *OptimizeOptionsInput) SetDeduplicateNil() {
 	o.Deduplicate.Set(nil)
@@ -120,6 +121,7 @@ func (o *OptimizeOptionsInput) HasMergeAdjacent() bool {
 func (o *OptimizeOptionsInput) SetMergeAdjacent(v bool) {
 	o.MergeAdjacent.Set(&v)
 }
+
 // SetMergeAdjacentNil sets the value for MergeAdjacent to be an explicit nil
 func (o *OptimizeOptionsInput) SetMergeAdjacentNil() {
 	o.MergeAdjacent.Set(nil)
@@ -162,6 +164,7 @@ func (o *OptimizeOptionsInput) HasRemoveRedundant() bool {
 func (o *OptimizeOptionsInput) SetRemoveRedundant(v bool) {
 	o.RemoveRedundant.Set(&v)
 }
+
 // SetRemoveRedundantNil sets the value for RemoveRedundant to be an explicit nil
 func (o *OptimizeOptionsInput) SetRemoveRedundantNil() {
 	o.RemoveRedundant.Set(nil)
@@ -204,6 +207,7 @@ func (o *OptimizeOptionsInput) HasSplitThreshold() bool {
 func (o *OptimizeOptionsInput) SetSplitThreshold(v float64) {
 	o.SplitThreshold.Set(&v)
 }
+
 // SetSplitThresholdNil sets the value for SplitThreshold to be an explicit nil
 func (o *OptimizeOptionsInput) SetSplitThresholdNil() {
 	o.SplitThreshold.Set(nil)
@@ -215,7 +219,7 @@ func (o *OptimizeOptionsInput) UnsetSplitThreshold() {
 }
 
 func (o OptimizeOptionsInput) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -274,5 +278,3 @@ func (v *NullableOptimizeOptionsInput) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

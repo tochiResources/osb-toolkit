@@ -72,6 +72,7 @@ func (o *OptionalPointResult) HasPoint() bool {
 func (o *OptionalPointResult) SetPoint(v Vector2) {
 	o.Point.Set(&v)
 }
+
 // SetPointNil sets the value for Point to be an explicit nil
 func (o *OptionalPointResult) SetPointNil() {
 	o.Point.Set(nil)
@@ -83,7 +84,7 @@ func (o *OptionalPointResult) UnsetPoint() {
 }
 
 func (o OptionalPointResult) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -133,5 +134,3 @@ func (v *NullableOptionalPointResult) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

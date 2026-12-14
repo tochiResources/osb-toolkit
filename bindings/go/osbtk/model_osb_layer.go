@@ -21,10 +21,10 @@ type OsbLayer string
 // List of OsbLayer
 const (
 	OSBLAYER_BACKGROUND OsbLayer = "Background"
-	OSBLAYER_FAIL OsbLayer = "Fail"
-	OSBLAYER_PASS OsbLayer = "Pass"
+	OSBLAYER_FAIL       OsbLayer = "Fail"
+	OSBLAYER_PASS       OsbLayer = "Pass"
 	OSBLAYER_FOREGROUND OsbLayer = "Foreground"
-	OSBLAYER_OVERLAY OsbLayer = "Overlay"
+	OSBLAYER_OVERLAY    OsbLayer = "Overlay"
 )
 
 // All allowed values of OsbLayer enum
@@ -114,4 +114,3 @@ func (v *NullableOsbLayer) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

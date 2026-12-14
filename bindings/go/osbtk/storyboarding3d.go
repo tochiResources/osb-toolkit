@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // Storyboarding3dAPIService Storyboarding3dAPI service
 type Storyboarding3dAPIService service
 
 type Storyboarding3dAPIBake3dRequest struct {
-	ctx context.Context
-	ApiService *Storyboarding3dAPIService
+	ctx           context.Context
+	ApiService    *Storyboarding3dAPIService
 	bake3dRequest *Bake3dRequest
 }
 
@@ -40,24 +39,25 @@ func (r Storyboarding3dAPIBake3dRequest) Execute() (*BakedStoryboard, *http.Resp
 /*
 Bake3d Method for Bake3d
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return Storyboarding3dAPIBake3dRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Storyboarding3dAPIBake3dRequest
 */
 func (a *Storyboarding3dAPIService) Bake3d(ctx context.Context) Storyboarding3dAPIBake3dRequest {
 	return Storyboarding3dAPIBake3dRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return BakedStoryboard
+//
+//	@return BakedStoryboard
 func (a *Storyboarding3dAPIService) bake3dExecute(r Storyboarding3dAPIBake3dRequest) (*BakedStoryboard, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *BakedStoryboard
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *BakedStoryboard
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Storyboarding3dAPIService.Bake3d")

@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // MediaAPIService MediaAPI service
 type MediaAPIService service
 
 type MediaAPIEncodeVideoRequest struct {
-	ctx context.Context
-	ApiService *MediaAPIService
+	ctx                context.Context
+	ApiService         *MediaAPIService
 	encodeVideoRequest *EncodeVideoRequest
 }
 
@@ -40,24 +39,25 @@ func (r MediaAPIEncodeVideoRequest) Execute() (*MediaInfo, *http.Response, error
 /*
 EncodeVideo Method for EncodeVideo
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return MediaAPIEncodeVideoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return MediaAPIEncodeVideoRequest
 */
 func (a *MediaAPIService) EncodeVideo(ctx context.Context) MediaAPIEncodeVideoRequest {
 	return MediaAPIEncodeVideoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return MediaInfo
+//
+//	@return MediaInfo
 func (a *MediaAPIService) encodeVideoExecute(r MediaAPIEncodeVideoRequest) (*MediaInfo, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *MediaInfo
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *MediaInfo
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaAPIService.EncodeVideo")
@@ -131,8 +131,8 @@ func (a *MediaAPIService) encodeVideoExecute(r MediaAPIEncodeVideoRequest) (*Med
 }
 
 type MediaAPIExtractAudioRequest struct {
-	ctx context.Context
-	ApiService *MediaAPIService
+	ctx                 context.Context
+	ApiService          *MediaAPIService
 	extractAudioRequest *ExtractAudioRequest
 }
 
@@ -148,24 +148,25 @@ func (r MediaAPIExtractAudioRequest) Execute() (*OkResult, *http.Response, error
 /*
 ExtractAudio Method for ExtractAudio
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return MediaAPIExtractAudioRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return MediaAPIExtractAudioRequest
 */
 func (a *MediaAPIService) ExtractAudio(ctx context.Context) MediaAPIExtractAudioRequest {
 	return MediaAPIExtractAudioRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *MediaAPIService) extractAudioExecute(r MediaAPIExtractAudioRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaAPIService.ExtractAudio")
@@ -239,8 +240,8 @@ func (a *MediaAPIService) extractAudioExecute(r MediaAPIExtractAudioRequest) (*O
 }
 
 type MediaAPIExtractFramesRequest struct {
-	ctx context.Context
-	ApiService *MediaAPIService
+	ctx                  context.Context
+	ApiService           *MediaAPIService
 	extractFramesRequest *ExtractFramesRequest
 }
 
@@ -256,24 +257,25 @@ func (r MediaAPIExtractFramesRequest) Execute() (*FrameResult, *http.Response, e
 /*
 ExtractFrames Method for ExtractFrames
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return MediaAPIExtractFramesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return MediaAPIExtractFramesRequest
 */
 func (a *MediaAPIService) ExtractFrames(ctx context.Context) MediaAPIExtractFramesRequest {
 	return MediaAPIExtractFramesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return FrameResult
+//
+//	@return FrameResult
 func (a *MediaAPIService) extractFramesExecute(r MediaAPIExtractFramesRequest) (*FrameResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *FrameResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *FrameResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaAPIService.ExtractFrames")
@@ -347,8 +349,8 @@ func (a *MediaAPIService) extractFramesExecute(r MediaAPIExtractFramesRequest) (
 }
 
 type MediaAPIInfoRequest struct {
-	ctx context.Context
-	ApiService *MediaAPIService
+	ctx         context.Context
+	ApiService  *MediaAPIService
 	pathRequest *PathRequest
 }
 
@@ -364,24 +366,25 @@ func (r MediaAPIInfoRequest) Execute() (*MediaInfo, *http.Response, error) {
 /*
 Info Method for Info
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return MediaAPIInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return MediaAPIInfoRequest
 */
 func (a *MediaAPIService) Info(ctx context.Context) MediaAPIInfoRequest {
 	return MediaAPIInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return MediaInfo
+//
+//	@return MediaInfo
 func (a *MediaAPIService) infoExecute(r MediaAPIInfoRequest) (*MediaInfo, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *MediaInfo
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *MediaInfo
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaAPIService.Info")

@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -144,6 +144,7 @@ func (o *CreateAnimationRequest) HasLayer() bool {
 func (o *CreateAnimationRequest) SetLayer(v string) {
 	o.Layer.Set(&v)
 }
+
 // SetLayerNil sets the value for Layer to be an explicit nil
 func (o *CreateAnimationRequest) SetLayerNil() {
 	o.Layer.Set(nil)
@@ -186,6 +187,7 @@ func (o *CreateAnimationRequest) HasLayerHandle() bool {
 func (o *CreateAnimationRequest) SetLayerHandle(v int32) {
 	o.LayerHandle.Set(&v)
 }
+
 // SetLayerHandleNil sets the value for LayerHandle to be an explicit nil
 func (o *CreateAnimationRequest) SetLayerHandleNil() {
 	o.LayerHandle.Set(nil)
@@ -293,7 +295,7 @@ func (o *CreateAnimationRequest) SetPosition(v Vector2) {
 }
 
 func (o CreateAnimationRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -335,10 +337,10 @@ func (o *CreateAnimationRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -394,5 +396,3 @@ func (v *NullableCreateAnimationRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

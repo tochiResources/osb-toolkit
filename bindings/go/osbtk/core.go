@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // CoreAPIService CoreAPI service
 type CoreAPIService service
 
 type CoreAPIApplyEasingRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx                context.Context
+	ApiService         *CoreAPIService
 	applyEasingRequest *ApplyEasingRequest
 }
 
@@ -40,24 +39,25 @@ func (r CoreAPIApplyEasingRequest) Execute() (*EasingResult, *http.Response, err
 /*
 ApplyEasing Method for ApplyEasing
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIApplyEasingRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIApplyEasingRequest
 */
 func (a *CoreAPIService) ApplyEasing(ctx context.Context) CoreAPIApplyEasingRequest {
 	return CoreAPIApplyEasingRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return EasingResult
+//
+//	@return EasingResult
 func (a *CoreAPIService) applyEasingExecute(r CoreAPIApplyEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *EasingResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.ApplyEasing")
@@ -131,7 +131,7 @@ func (a *CoreAPIService) applyEasingExecute(r CoreAPIApplyEasingRequest) (*Easin
 }
 
 type CoreAPIArcRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *CoreAPIService
 	arcRequest *ArcRequest
 }
@@ -148,24 +148,25 @@ func (r CoreAPIArcRequest) Execute() (*PointListResult, *http.Response, error) {
 /*
 Arc Method for Arc
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIArcRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIArcRequest
 */
 func (a *CoreAPIService) Arc(ctx context.Context) CoreAPIArcRequest {
 	return CoreAPIArcRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return PointListResult
+//
+//	@return PointListResult
 func (a *CoreAPIService) arcExecute(r CoreAPIArcRequest) (*PointListResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *PointListResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PointListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Arc")
@@ -239,8 +240,8 @@ func (a *CoreAPIService) arcExecute(r CoreAPIArcRequest) (*PointListResult, *htt
 }
 
 type CoreAPIBoundingBoxRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx          context.Context
+	ApiService   *CoreAPIService
 	curveRequest *CurveRequest
 }
 
@@ -256,24 +257,25 @@ func (r CoreAPIBoundingBoxRequest) Execute() (*Box2, *http.Response, error) {
 /*
 BoundingBox Method for BoundingBox
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIBoundingBoxRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIBoundingBoxRequest
 */
 func (a *CoreAPIService) BoundingBox(ctx context.Context) CoreAPIBoundingBoxRequest {
 	return CoreAPIBoundingBoxRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Box2
+//
+//	@return Box2
 func (a *CoreAPIService) boundingBoxExecute(r CoreAPIBoundingBoxRequest) (*Box2, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Box2
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Box2
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.BoundingBox")
@@ -347,8 +349,8 @@ func (a *CoreAPIService) boundingBoxExecute(r CoreAPIBoundingBoxRequest) (*Box2,
 }
 
 type CoreAPICurvatureRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx               context.Context
+	ApiService        *CoreAPIService
 	curvePointRequest *CurvePointRequest
 }
 
@@ -364,24 +366,25 @@ func (r CoreAPICurvatureRequest) Execute() (*ScalarResult, *http.Response, error
 /*
 Curvature Method for Curvature
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPICurvatureRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPICurvatureRequest
 */
 func (a *CoreAPIService) Curvature(ctx context.Context) CoreAPICurvatureRequest {
 	return CoreAPICurvatureRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ScalarResult
+//
+//	@return ScalarResult
 func (a *CoreAPIService) curvatureExecute(r CoreAPICurvatureRequest) (*ScalarResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ScalarResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Curvature")
@@ -455,8 +458,8 @@ func (a *CoreAPIService) curvatureExecute(r CoreAPICurvatureRequest) (*ScalarRes
 }
 
 type CoreAPIDistanceToRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx                  context.Context
+	ApiService           *CoreAPIService
 	curveDistanceRequest *CurveDistanceRequest
 }
 
@@ -472,24 +475,25 @@ func (r CoreAPIDistanceToRequest) Execute() (*ScalarResult, *http.Response, erro
 /*
 DistanceTo Method for DistanceTo
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIDistanceToRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIDistanceToRequest
 */
 func (a *CoreAPIService) DistanceTo(ctx context.Context) CoreAPIDistanceToRequest {
 	return CoreAPIDistanceToRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ScalarResult
+//
+//	@return ScalarResult
 func (a *CoreAPIService) distanceToExecute(r CoreAPIDistanceToRequest) (*ScalarResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ScalarResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.DistanceTo")
@@ -563,8 +567,8 @@ func (a *CoreAPIService) distanceToExecute(r CoreAPIDistanceToRequest) (*ScalarR
 }
 
 type CoreAPIEasingValueRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx                context.Context
+	ApiService         *CoreAPIService
 	easingValueRequest *EasingValueRequest
 }
 
@@ -580,24 +584,25 @@ func (r CoreAPIEasingValueRequest) Execute() (*EasingResult, *http.Response, err
 /*
 EasingValue Method for EasingValue
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIEasingValueRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIEasingValueRequest
 */
 func (a *CoreAPIService) EasingValue(ctx context.Context) CoreAPIEasingValueRequest {
 	return CoreAPIEasingValueRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return EasingResult
+//
+//	@return EasingResult
 func (a *CoreAPIService) easingValueExecute(r CoreAPIEasingValueRequest) (*EasingResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *EasingResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.EasingValue")
@@ -671,8 +676,8 @@ func (a *CoreAPIService) easingValueExecute(r CoreAPIEasingValueRequest) (*Easin
 }
 
 type CoreAPIEllipseRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx            context.Context
+	ApiService     *CoreAPIService
 	ellipseRequest *EllipseRequest
 }
 
@@ -688,24 +693,25 @@ func (r CoreAPIEllipseRequest) Execute() (*PointListResult, *http.Response, erro
 /*
 Ellipse Method for Ellipse
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIEllipseRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIEllipseRequest
 */
 func (a *CoreAPIService) Ellipse(ctx context.Context) CoreAPIEllipseRequest {
 	return CoreAPIEllipseRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return PointListResult
+//
+//	@return PointListResult
 func (a *CoreAPIService) ellipseExecute(r CoreAPIEllipseRequest) (*PointListResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *PointListResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PointListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Ellipse")
@@ -779,8 +785,8 @@ func (a *CoreAPIService) ellipseExecute(r CoreAPIEllipseRequest) (*PointListResu
 }
 
 type CoreAPIGetOriginVectorRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx                    context.Context
+	ApiService             *CoreAPIService
 	getOriginVectorRequest *GetOriginVectorRequest
 }
 
@@ -796,24 +802,25 @@ func (r CoreAPIGetOriginVectorRequest) Execute() (*Vector2, *http.Response, erro
 /*
 GetOriginVector Method for GetOriginVector
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIGetOriginVectorRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIGetOriginVectorRequest
 */
 func (a *CoreAPIService) GetOriginVector(ctx context.Context) CoreAPIGetOriginVectorRequest {
 	return CoreAPIGetOriginVectorRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Vector2
+//
+//	@return Vector2
 func (a *CoreAPIService) getOriginVectorExecute(r CoreAPIGetOriginVectorRequest) (*Vector2, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Vector2
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.GetOriginVector")
@@ -887,8 +894,8 @@ func (a *CoreAPIService) getOriginVectorExecute(r CoreAPIGetOriginVectorRequest)
 }
 
 type CoreAPIInScreenBoundsRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx                   context.Context
+	ApiService            *CoreAPIService
 	inScreenBoundsRequest *InScreenBoundsRequest
 }
 
@@ -904,24 +911,25 @@ func (r CoreAPIInScreenBoundsRequest) Execute() (*BoolResult, *http.Response, er
 /*
 InScreenBounds Method for InScreenBounds
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIInScreenBoundsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIInScreenBoundsRequest
 */
 func (a *CoreAPIService) InScreenBounds(ctx context.Context) CoreAPIInScreenBoundsRequest {
 	return CoreAPIInScreenBoundsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return BoolResult
+//
+//	@return BoolResult
 func (a *CoreAPIService) inScreenBoundsExecute(r CoreAPIInScreenBoundsRequest) (*BoolResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *BoolResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *BoolResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.InScreenBounds")
@@ -995,8 +1003,8 @@ func (a *CoreAPIService) inScreenBoundsExecute(r CoreAPIInScreenBoundsRequest) (
 }
 
 type CoreAPILengthRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx          context.Context
+	ApiService   *CoreAPIService
 	curveRequest *CurveRequest
 }
 
@@ -1012,24 +1020,25 @@ func (r CoreAPILengthRequest) Execute() (*ScalarResult, *http.Response, error) {
 /*
 Length Method for Length
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPILengthRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPILengthRequest
 */
 func (a *CoreAPIService) Length(ctx context.Context) CoreAPILengthRequest {
 	return CoreAPILengthRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ScalarResult
+//
+//	@return ScalarResult
 func (a *CoreAPIService) lengthExecute(r CoreAPILengthRequest) (*ScalarResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ScalarResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Length")
@@ -1103,8 +1112,8 @@ func (a *CoreAPIService) lengthExecute(r CoreAPILengthRequest) (*ScalarResult, *
 }
 
 type CoreAPILineIntersectRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx                  context.Context
+	ApiService           *CoreAPIService
 	lineIntersectRequest *LineIntersectRequest
 }
 
@@ -1120,24 +1129,25 @@ func (r CoreAPILineIntersectRequest) Execute() (*OptionalPointResult, *http.Resp
 /*
 LineIntersect Method for LineIntersect
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPILineIntersectRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPILineIntersectRequest
 */
 func (a *CoreAPIService) LineIntersect(ctx context.Context) CoreAPILineIntersectRequest {
 	return CoreAPILineIntersectRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OptionalPointResult
+//
+//	@return OptionalPointResult
 func (a *CoreAPIService) lineIntersectExecute(r CoreAPILineIntersectRequest) (*OptionalPointResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OptionalPointResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OptionalPointResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.LineIntersect")
@@ -1211,8 +1221,8 @@ func (a *CoreAPIService) lineIntersectExecute(r CoreAPILineIntersectRequest) (*O
 }
 
 type CoreAPINormalRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx               context.Context
+	ApiService        *CoreAPIService
 	curvePointRequest *CurvePointRequest
 }
 
@@ -1228,24 +1238,25 @@ func (r CoreAPINormalRequest) Execute() (*Vector2, *http.Response, error) {
 /*
 Normal Method for Normal
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPINormalRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPINormalRequest
 */
 func (a *CoreAPIService) Normal(ctx context.Context) CoreAPINormalRequest {
 	return CoreAPINormalRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Vector2
+//
+//	@return Vector2
 func (a *CoreAPIService) normalExecute(r CoreAPINormalRequest) (*Vector2, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Vector2
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Normal")
@@ -1319,8 +1330,8 @@ func (a *CoreAPIService) normalExecute(r CoreAPINormalRequest) (*Vector2, *http.
 }
 
 type CoreAPIOffsetRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx                context.Context
+	ApiService         *CoreAPIService
 	curveOffsetRequest *CurveOffsetRequest
 }
 
@@ -1336,24 +1347,25 @@ func (r CoreAPIOffsetRequest) Execute() (*PointListResult, *http.Response, error
 /*
 Offset Method for Offset
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIOffsetRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIOffsetRequest
 */
 func (a *CoreAPIService) Offset(ctx context.Context) CoreAPIOffsetRequest {
 	return CoreAPIOffsetRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return PointListResult
+//
+//	@return PointListResult
 func (a *CoreAPIService) offsetExecute(r CoreAPIOffsetRequest) (*PointListResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *PointListResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PointListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Offset")
@@ -1427,8 +1439,8 @@ func (a *CoreAPIService) offsetExecute(r CoreAPIOffsetRequest) (*PointListResult
 }
 
 type CoreAPIParseOsbRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx         context.Context
+	ApiService  *CoreAPIService
 	textRequest *TextRequest
 }
 
@@ -1444,24 +1456,25 @@ func (r CoreAPIParseOsbRequest) Execute() (*ParseOsbResult, *http.Response, erro
 /*
 ParseOsb Method for ParseOsb
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIParseOsbRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIParseOsbRequest
 */
 func (a *CoreAPIService) ParseOsb(ctx context.Context) CoreAPIParseOsbRequest {
 	return CoreAPIParseOsbRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ParseOsbResult
+//
+//	@return ParseOsbResult
 func (a *CoreAPIService) parseOsbExecute(r CoreAPIParseOsbRequest) (*ParseOsbResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ParseOsbResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ParseOsbResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.ParseOsb")
@@ -1535,8 +1548,8 @@ func (a *CoreAPIService) parseOsbExecute(r CoreAPIParseOsbRequest) (*ParseOsbRes
 }
 
 type CoreAPIParseOsuRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx         context.Context
+	ApiService  *CoreAPIService
 	textRequest *TextRequest
 }
 
@@ -1552,24 +1565,25 @@ func (r CoreAPIParseOsuRequest) Execute() (*Beatmap, *http.Response, error) {
 /*
 ParseOsu Method for ParseOsu
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIParseOsuRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIParseOsuRequest
 */
 func (a *CoreAPIService) ParseOsu(ctx context.Context) CoreAPIParseOsuRequest {
 	return CoreAPIParseOsuRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Beatmap
+//
+//	@return Beatmap
 func (a *CoreAPIService) parseOsuExecute(r CoreAPIParseOsuRequest) (*Beatmap, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Beatmap
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Beatmap
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.ParseOsu")
@@ -1643,8 +1657,8 @@ func (a *CoreAPIService) parseOsuExecute(r CoreAPIParseOsuRequest) (*Beatmap, *h
 }
 
 type CoreAPIPointRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx               context.Context
+	ApiService        *CoreAPIService
 	curvePointRequest *CurvePointRequest
 }
 
@@ -1660,24 +1674,25 @@ func (r CoreAPIPointRequest) Execute() (*Vector2, *http.Response, error) {
 /*
 Point Method for Point
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIPointRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIPointRequest
 */
 func (a *CoreAPIService) Point(ctx context.Context) CoreAPIPointRequest {
 	return CoreAPIPointRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Vector2
+//
+//	@return Vector2
 func (a *CoreAPIService) pointExecute(r CoreAPIPointRequest) (*Vector2, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Vector2
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Point")
@@ -1751,8 +1766,8 @@ func (a *CoreAPIService) pointExecute(r CoreAPIPointRequest) (*Vector2, *http.Re
 }
 
 type CoreAPISampleRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx                context.Context
+	ApiService         *CoreAPIService
 	curveSampleRequest *CurveSampleRequest
 }
 
@@ -1768,24 +1783,25 @@ func (r CoreAPISampleRequest) Execute() (*PointListResult, *http.Response, error
 /*
 Sample Method for Sample
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPISampleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPISampleRequest
 */
 func (a *CoreAPIService) Sample(ctx context.Context) CoreAPISampleRequest {
 	return CoreAPISampleRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return PointListResult
+//
+//	@return PointListResult
 func (a *CoreAPIService) sampleExecute(r CoreAPISampleRequest) (*PointListResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *PointListResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PointListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Sample")
@@ -1859,8 +1875,8 @@ func (a *CoreAPIService) sampleExecute(r CoreAPISampleRequest) (*PointListResult
 }
 
 type CoreAPISimplifyRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx             context.Context
+	ApiService      *CoreAPIService
 	simplifyRequest *SimplifyRequest
 }
 
@@ -1876,24 +1892,25 @@ func (r CoreAPISimplifyRequest) Execute() (*PointListResult, *http.Response, err
 /*
 Simplify Method for Simplify
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPISimplifyRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPISimplifyRequest
 */
 func (a *CoreAPIService) Simplify(ctx context.Context) CoreAPISimplifyRequest {
 	return CoreAPISimplifyRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return PointListResult
+//
+//	@return PointListResult
 func (a *CoreAPIService) simplifyExecute(r CoreAPISimplifyRequest) (*PointListResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *PointListResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PointListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Simplify")
@@ -1967,8 +1984,8 @@ func (a *CoreAPIService) simplifyExecute(r CoreAPISimplifyRequest) (*PointListRe
 }
 
 type CoreAPITangentRequest struct {
-	ctx context.Context
-	ApiService *CoreAPIService
+	ctx               context.Context
+	ApiService        *CoreAPIService
 	curvePointRequest *CurvePointRequest
 }
 
@@ -1984,24 +2001,25 @@ func (r CoreAPITangentRequest) Execute() (*Vector2, *http.Response, error) {
 /*
 Tangent Method for Tangent
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPITangentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPITangentRequest
 */
 func (a *CoreAPIService) Tangent(ctx context.Context) CoreAPITangentRequest {
 	return CoreAPITangentRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Vector2
+//
+//	@return Vector2
 func (a *CoreAPIService) tangentExecute(r CoreAPITangentRequest) (*Vector2, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Vector2
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Tangent")
@@ -2075,7 +2093,7 @@ func (a *CoreAPIService) tangentExecute(r CoreAPITangentRequest) (*Vector2, *htt
 }
 
 type CoreAPIVersionRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *CoreAPIService
 }
 
@@ -2086,24 +2104,25 @@ func (r CoreAPIVersionRequest) Execute() (*VersionResult, *http.Response, error)
 /*
 Version Method for Version
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return CoreAPIVersionRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return CoreAPIVersionRequest
 */
 func (a *CoreAPIService) Version(ctx context.Context) CoreAPIVersionRequest {
 	return CoreAPIVersionRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return VersionResult
+//
+//	@return VersionResult
 func (a *CoreAPIService) versionExecute(r CoreAPIVersionRequest) (*VersionResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *VersionResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *VersionResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Version")

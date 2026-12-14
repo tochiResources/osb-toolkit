@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // ImageAPIService ImageAPI service
 type ImageAPIService service
 
 type ImageAPIInfoRequest struct {
-	ctx context.Context
-	ApiService *ImageAPIService
+	ctx         context.Context
+	ApiService  *ImageAPIService
 	pathRequest *PathRequest
 }
 
@@ -40,24 +39,25 @@ func (r ImageAPIInfoRequest) Execute() (*ImageInfo, *http.Response, error) {
 /*
 Info Method for Info
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ImageAPIInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ImageAPIInfoRequest
 */
 func (a *ImageAPIService) Info(ctx context.Context) ImageAPIInfoRequest {
 	return ImageAPIInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ImageInfo
+//
+//	@return ImageInfo
 func (a *ImageAPIService) infoExecute(r ImageAPIInfoRequest) (*ImageInfo, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ImageInfo
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ImageInfo
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ImageAPIService.Info")
@@ -131,8 +131,8 @@ func (a *ImageAPIService) infoExecute(r ImageAPIInfoRequest) (*ImageInfo, *http.
 }
 
 type ImageAPIProcessRequest struct {
-	ctx context.Context
-	ApiService *ImageAPIService
+	ctx                 context.Context
+	ApiService          *ImageAPIService
 	imageProcessRequest *ImageProcessRequest
 }
 
@@ -148,24 +148,25 @@ func (r ImageAPIProcessRequest) Execute() (*ImageInfo, *http.Response, error) {
 /*
 Process Method for Process
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ImageAPIProcessRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ImageAPIProcessRequest
 */
 func (a *ImageAPIService) Process(ctx context.Context) ImageAPIProcessRequest {
 	return ImageAPIProcessRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ImageInfo
+//
+//	@return ImageInfo
 func (a *ImageAPIService) processExecute(r ImageAPIProcessRequest) (*ImageInfo, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ImageInfo
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ImageInfo
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ImageAPIService.Process")

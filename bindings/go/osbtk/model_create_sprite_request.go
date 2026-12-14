@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -86,6 +86,7 @@ func (o *CreateSpriteRequest) HasLayer() bool {
 func (o *CreateSpriteRequest) SetLayer(v string) {
 	o.Layer.Set(&v)
 }
+
 // SetLayerNil sets the value for Layer to be an explicit nil
 func (o *CreateSpriteRequest) SetLayerNil() {
 	o.Layer.Set(nil)
@@ -128,6 +129,7 @@ func (o *CreateSpriteRequest) HasLayerHandle() bool {
 func (o *CreateSpriteRequest) SetLayerHandle(v int32) {
 	o.LayerHandle.Set(&v)
 }
+
 // SetLayerHandleNil sets the value for LayerHandle to be an explicit nil
 func (o *CreateSpriteRequest) SetLayerHandleNil() {
 	o.LayerHandle.Set(nil)
@@ -218,6 +220,7 @@ func (o *CreateSpriteRequest) HasPosition() bool {
 func (o *CreateSpriteRequest) SetPosition(v Vector2) {
 	o.Position.Set(&v)
 }
+
 // SetPositionNil sets the value for Position to be an explicit nil
 func (o *CreateSpriteRequest) SetPositionNil() {
 	o.Position.Set(nil)
@@ -229,7 +232,7 @@ func (o *CreateSpriteRequest) UnsetPosition() {
 }
 
 func (o CreateSpriteRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -266,10 +269,10 @@ func (o *CreateSpriteRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -325,5 +328,3 @@ func (v *NullableCreateSpriteRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

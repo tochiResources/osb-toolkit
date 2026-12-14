@@ -20,7 +20,7 @@ type OsbLoopType string
 
 // List of OsbLoopType
 const (
-	OSBLOOPTYPE_LOOP_ONCE OsbLoopType = "LoopOnce"
+	OSBLOOPTYPE_LOOP_ONCE    OsbLoopType = "LoopOnce"
 	OSBLOOPTYPE_LOOP_FOREVER OsbLoopType = "LoopForever"
 )
 
@@ -108,4 +108,3 @@ func (v *NullableOsbLoopType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

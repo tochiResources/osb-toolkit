@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // DiagnosticsAPIService DiagnosticsAPI service
 type DiagnosticsAPIService service
 
 type DiagnosticsAPIDiagnoseOsbRequest struct {
-	ctx context.Context
-	ApiService *DiagnosticsAPIService
+	ctx         context.Context
+	ApiService  *DiagnosticsAPIService
 	textRequest *TextRequest
 }
 
@@ -40,24 +39,25 @@ func (r DiagnosticsAPIDiagnoseOsbRequest) Execute() (*DiagnosticReport, *http.Re
 /*
 DiagnoseOsb Method for DiagnoseOsb
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return DiagnosticsAPIDiagnoseOsbRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return DiagnosticsAPIDiagnoseOsbRequest
 */
 func (a *DiagnosticsAPIService) DiagnoseOsb(ctx context.Context) DiagnosticsAPIDiagnoseOsbRequest {
 	return DiagnosticsAPIDiagnoseOsbRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return DiagnosticReport
+//
+//	@return DiagnosticReport
 func (a *DiagnosticsAPIService) diagnoseOsbExecute(r DiagnosticsAPIDiagnoseOsbRequest) (*DiagnosticReport, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *DiagnosticReport
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DiagnosticReport
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DiagnosticsAPIService.DiagnoseOsb")
@@ -131,8 +131,8 @@ func (a *DiagnosticsAPIService) diagnoseOsbExecute(r DiagnosticsAPIDiagnoseOsbRe
 }
 
 type DiagnosticsAPIDiagnoseOsuRequest struct {
-	ctx context.Context
-	ApiService *DiagnosticsAPIService
+	ctx         context.Context
+	ApiService  *DiagnosticsAPIService
 	textRequest *TextRequest
 }
 
@@ -148,24 +148,25 @@ func (r DiagnosticsAPIDiagnoseOsuRequest) Execute() (*DiagnosticReport, *http.Re
 /*
 DiagnoseOsu Method for DiagnoseOsu
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return DiagnosticsAPIDiagnoseOsuRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return DiagnosticsAPIDiagnoseOsuRequest
 */
 func (a *DiagnosticsAPIService) DiagnoseOsu(ctx context.Context) DiagnosticsAPIDiagnoseOsuRequest {
 	return DiagnosticsAPIDiagnoseOsuRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return DiagnosticReport
+//
+//	@return DiagnosticReport
 func (a *DiagnosticsAPIService) diagnoseOsuExecute(r DiagnosticsAPIDiagnoseOsuRequest) (*DiagnosticReport, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *DiagnosticReport
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DiagnosticReport
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DiagnosticsAPIService.DiagnoseOsu")

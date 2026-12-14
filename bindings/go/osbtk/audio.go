@@ -18,12 +18,11 @@ import (
 	"net/url"
 )
 
-
 // AudioAPIService AudioAPI service
 type AudioAPIService service
 
 type AudioAPIAudioDurationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *AudioAPIService
 }
 
@@ -34,24 +33,25 @@ func (r AudioAPIAudioDurationRequest) Execute() (*AudioDurationResult, *http.Res
 /*
 AudioDuration Method for AudioDuration
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return AudioAPIAudioDurationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return AudioAPIAudioDurationRequest
 */
 func (a *AudioAPIService) AudioDuration(ctx context.Context) AudioAPIAudioDurationRequest {
 	return AudioAPIAudioDurationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return AudioDurationResult
+//
+//	@return AudioDurationResult
 func (a *AudioAPIService) audioDurationExecute(r AudioAPIAudioDurationRequest) (*AudioDurationResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *AudioDurationResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *AudioDurationResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AudioAPIService.AudioDuration")
@@ -120,7 +120,7 @@ func (a *AudioAPIService) audioDurationExecute(r AudioAPIAudioDurationRequest) (
 }
 
 type AudioAPIFftRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *AudioAPIService
 	fftRequest *FftRequest
 }
@@ -137,24 +137,25 @@ func (r AudioAPIFftRequest) Execute() (*FftResult, *http.Response, error) {
 /*
 Fft Method for Fft
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return AudioAPIFftRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return AudioAPIFftRequest
 */
 func (a *AudioAPIService) Fft(ctx context.Context) AudioAPIFftRequest {
 	return AudioAPIFftRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return FftResult
+//
+//	@return FftResult
 func (a *AudioAPIService) fftExecute(r AudioAPIFftRequest) (*FftResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *FftResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *FftResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AudioAPIService.Fft")
@@ -228,8 +229,8 @@ func (a *AudioAPIService) fftExecute(r AudioAPIFftRequest) (*FftResult, *http.Re
 }
 
 type AudioAPIGetFftRequest struct {
-	ctx context.Context
-	ApiService *AudioAPIService
+	ctx           context.Context
+	ApiService    *AudioAPIService
 	getFftRequest *GetFftRequest
 }
 
@@ -245,24 +246,25 @@ func (r AudioAPIGetFftRequest) Execute() (*FftResult, *http.Response, error) {
 /*
 GetFft Method for GetFft
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return AudioAPIGetFftRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return AudioAPIGetFftRequest
 */
 func (a *AudioAPIService) GetFft(ctx context.Context) AudioAPIGetFftRequest {
 	return AudioAPIGetFftRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return FftResult
+//
+//	@return FftResult
 func (a *AudioAPIService) getFftExecute(r AudioAPIGetFftRequest) (*FftResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *FftResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *FftResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AudioAPIService.GetFft")

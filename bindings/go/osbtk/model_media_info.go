@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -90,6 +90,7 @@ func (o *MediaInfo) HasAudioCodec() bool {
 func (o *MediaInfo) SetAudioCodec(v string) {
 	o.AudioCodec.Set(&v)
 }
+
 // SetAudioCodecNil sets the value for AudioCodec to be an explicit nil
 func (o *MediaInfo) SetAudioCodecNil() {
 	o.AudioCodec.Set(nil)
@@ -204,6 +205,7 @@ func (o *MediaInfo) HasVideoCodec() bool {
 func (o *MediaInfo) SetVideoCodec(v string) {
 	o.VideoCodec.Set(&v)
 }
+
 // SetVideoCodecNil sets the value for VideoCodec to be an explicit nil
 func (o *MediaInfo) SetVideoCodecNil() {
 	o.VideoCodec.Set(nil)
@@ -239,7 +241,7 @@ func (o *MediaInfo) SetWidth(v int32) {
 }
 
 func (o MediaInfo) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -277,10 +279,10 @@ func (o *MediaInfo) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -336,5 +338,3 @@ func (v *NullableMediaInfo) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

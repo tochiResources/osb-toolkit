@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // HelpersAPIService HelpersAPI service
 type HelpersAPIService service
 
 type HelpersAPICallRequest struct {
-	ctx context.Context
-	ApiService *HelpersAPIService
+	ctx           context.Context
+	ApiService    *HelpersAPIService
 	helperRequest *HelperRequest
 }
 
@@ -40,24 +39,25 @@ func (r HelpersAPICallRequest) Execute() (*HelperResult, *http.Response, error) 
 /*
 Call Method for Call
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return HelpersAPICallRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return HelpersAPICallRequest
 */
 func (a *HelpersAPIService) Call(ctx context.Context) HelpersAPICallRequest {
 	return HelpersAPICallRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return HelperResult
+//
+//	@return HelperResult
 func (a *HelpersAPIService) callExecute(r HelpersAPICallRequest) (*HelperResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *HelperResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *HelperResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelpersAPIService.Call")
@@ -131,8 +131,8 @@ func (a *HelpersAPIService) callExecute(r HelpersAPICallRequest) (*HelperResult,
 }
 
 type HelpersAPICommandsRequest struct {
-	ctx context.Context
-	ApiService *HelpersAPIService
+	ctx           context.Context
+	ApiService    *HelpersAPIService
 	helperRequest *HelperRequest
 }
 
@@ -148,24 +148,25 @@ func (r HelpersAPICommandsRequest) Execute() (*HelperResult, *http.Response, err
 /*
 Commands Method for Commands
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return HelpersAPICommandsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return HelpersAPICommandsRequest
 */
 func (a *HelpersAPIService) Commands(ctx context.Context) HelpersAPICommandsRequest {
 	return HelpersAPICommandsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return HelperResult
+//
+//	@return HelperResult
 func (a *HelpersAPIService) commandsExecute(r HelpersAPICommandsRequest) (*HelperResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *HelperResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *HelperResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelpersAPIService.Commands")
@@ -239,8 +240,8 @@ func (a *HelpersAPIService) commandsExecute(r HelpersAPICommandsRequest) (*Helpe
 }
 
 type HelpersAPIKeyframesRequest struct {
-	ctx context.Context
-	ApiService *HelpersAPIService
+	ctx           context.Context
+	ApiService    *HelpersAPIService
 	helperRequest *HelperRequest
 }
 
@@ -256,24 +257,25 @@ func (r HelpersAPIKeyframesRequest) Execute() (*HelperResult, *http.Response, er
 /*
 Keyframes Method for Keyframes
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return HelpersAPIKeyframesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return HelpersAPIKeyframesRequest
 */
 func (a *HelpersAPIService) Keyframes(ctx context.Context) HelpersAPIKeyframesRequest {
 	return HelpersAPIKeyframesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return HelperResult
+//
+//	@return HelperResult
 func (a *HelpersAPIService) keyframesExecute(r HelpersAPIKeyframesRequest) (*HelperResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *HelperResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *HelperResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelpersAPIService.Keyframes")

@@ -18,7 +18,7 @@ import (
 
 // ParameterValue - A parameter command's numeric payload.
 type ParameterValue struct {
-	ParameterValueOneOf *ParameterValueOneOf
+	ParameterValueOneOf  *ParameterValueOneOf
 	ParameterValueOneOf1 *ParameterValueOneOf1
 	ParameterValueOneOf2 *ParameterValueOneOf2
 }
@@ -43,7 +43,6 @@ func ParameterValueOneOf2AsParameterValue(v *ParameterValueOneOf2) ParameterValu
 		ParameterValueOneOf2: v,
 	}
 }
-
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *ParameterValue) UnmarshalJSON(data []byte) error {
@@ -136,7 +135,7 @@ func (src ParameterValue) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
-func (obj *ParameterValue) GetActualInstance() (interface{}) {
+func (obj *ParameterValue) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
@@ -157,7 +156,7 @@ func (obj *ParameterValue) GetActualInstance() (interface{}) {
 }
 
 // Get the actual instance value
-func (obj ParameterValue) GetActualInstanceValue() (interface{}) {
+func (obj ParameterValue) GetActualInstanceValue() interface{} {
 	if obj.ParameterValueOneOf != nil {
 		return *obj.ParameterValueOneOf
 	}
@@ -209,5 +208,3 @@ func (v *NullableParameterValue) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

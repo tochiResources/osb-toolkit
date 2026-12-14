@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -90,6 +90,7 @@ func (o *ExtractFramesRequest) HasCount() bool {
 func (o *ExtractFramesRequest) SetCount(v int32) {
 	o.Count.Set(&v)
 }
+
 // SetCountNil sets the value for Count to be an explicit nil
 func (o *ExtractFramesRequest) SetCountNil() {
 	o.Count.Set(nil)
@@ -132,6 +133,7 @@ func (o *ExtractFramesRequest) HasFps() bool {
 func (o *ExtractFramesRequest) SetFps(v float64) {
 	o.Fps.Set(&v)
 }
+
 // SetFpsNil sets the value for Fps to be an explicit nil
 func (o *ExtractFramesRequest) SetFpsNil() {
 	o.Fps.Set(nil)
@@ -174,6 +176,7 @@ func (o *ExtractFramesRequest) HasHeight() bool {
 func (o *ExtractFramesRequest) SetHeight(v int32) {
 	o.Height.Set(&v)
 }
+
 // SetHeightNil sets the value for Height to be an explicit nil
 func (o *ExtractFramesRequest) SetHeightNil() {
 	o.Height.Set(nil)
@@ -264,6 +267,7 @@ func (o *ExtractFramesRequest) HasStart() bool {
 func (o *ExtractFramesRequest) SetStart(v float64) {
 	o.Start.Set(&v)
 }
+
 // SetStartNil sets the value for Start to be an explicit nil
 func (o *ExtractFramesRequest) SetStartNil() {
 	o.Start.Set(nil)
@@ -306,6 +310,7 @@ func (o *ExtractFramesRequest) HasWidth() bool {
 func (o *ExtractFramesRequest) SetWidth(v int32) {
 	o.Width.Set(&v)
 }
+
 // SetWidthNil sets the value for Width to be an explicit nil
 func (o *ExtractFramesRequest) SetWidthNil() {
 	o.Width.Set(nil)
@@ -317,7 +322,7 @@ func (o *ExtractFramesRequest) UnsetWidth() {
 }
 
 func (o ExtractFramesRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -360,10 +365,10 @@ func (o *ExtractFramesRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -419,5 +424,3 @@ func (v *NullableExtractFramesRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

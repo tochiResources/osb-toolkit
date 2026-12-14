@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -117,6 +117,7 @@ func (o *Shape) HasCornerRadius() bool {
 func (o *Shape) SetCornerRadius(v float64) {
 	o.CornerRadius.Set(&v)
 }
+
 // SetCornerRadiusNil sets the value for CornerRadius to be an explicit nil
 func (o *Shape) SetCornerRadiusNil() {
 	o.CornerRadius.Set(nil)
@@ -159,6 +160,7 @@ func (o *Shape) HasFill() bool {
 func (o *Shape) SetFill(v RgbaColor) {
 	o.Fill.Set(&v)
 }
+
 // SetFillNil sets the value for Fill to be an explicit nil
 func (o *Shape) SetFillNil() {
 	o.Fill.Set(nil)
@@ -282,6 +284,7 @@ func (o *Shape) HasStroke() bool {
 func (o *Shape) SetStroke(v RgbaColor) {
 	o.Stroke.Set(&v)
 }
+
 // SetStrokeNil sets the value for Stroke to be an explicit nil
 func (o *Shape) SetStrokeNil() {
 	o.Stroke.Set(nil)
@@ -324,6 +327,7 @@ func (o *Shape) HasStrokeWidth() bool {
 func (o *Shape) SetStrokeWidth(v float64) {
 	o.StrokeWidth.Set(&v)
 }
+
 // SetStrokeWidthNil sets the value for StrokeWidth to be an explicit nil
 func (o *Shape) SetStrokeWidthNil() {
 	o.StrokeWidth.Set(nil)
@@ -335,7 +339,7 @@ func (o *Shape) UnsetStrokeWidth() {
 }
 
 func (o Shape) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -380,10 +384,10 @@ func (o *Shape) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -439,5 +443,3 @@ func (v *NullableShape) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -20,10 +20,10 @@ type HitObjectKind string
 
 // List of HitObjectKind
 const (
-	HITOBJECTKIND_CIRCLE HitObjectKind = "Circle"
-	HITOBJECTKIND_SLIDER HitObjectKind = "Slider"
+	HITOBJECTKIND_CIRCLE  HitObjectKind = "Circle"
+	HITOBJECTKIND_SLIDER  HitObjectKind = "Slider"
 	HITOBJECTKIND_SPINNER HitObjectKind = "Spinner"
-	HITOBJECTKIND_HOLD HitObjectKind = "Hold"
+	HITOBJECTKIND_HOLD    HitObjectKind = "Hold"
 )
 
 // All allowed values of HitObjectKind enum
@@ -112,4 +112,3 @@ func (v *NullableHitObjectKind) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

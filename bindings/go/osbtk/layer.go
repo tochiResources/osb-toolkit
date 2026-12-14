@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // LayerAPIService LayerAPI service
 type LayerAPIService service
 
 type LayerAPIAddIndexRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx                    context.Context
+	ApiService             *LayerAPIService
 	segmentAddIndexRequest *SegmentAddIndexRequest
 }
 
@@ -40,24 +39,25 @@ func (r LayerAPIAddIndexRequest) Execute() (*OkResult, *http.Response, error) {
 /*
 AddIndex Method for AddIndex
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPIAddIndexRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPIAddIndexRequest
 */
 func (a *LayerAPIService) AddIndex(ctx context.Context) LayerAPIAddIndexRequest {
 	return LayerAPIAddIndexRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *LayerAPIService) addIndexExecute(r LayerAPIAddIndexRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.AddIndex")
@@ -131,8 +131,8 @@ func (a *LayerAPIService) addIndexExecute(r LayerAPIAddIndexRequest) (*OkResult,
 }
 
 type LayerAPIChangePositionRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx                          context.Context
+	ApiService                   *LayerAPIService
 	segmentChangePositionRequest *SegmentChangePositionRequest
 }
 
@@ -148,24 +148,25 @@ func (r LayerAPIChangePositionRequest) Execute() (*OkResult, *http.Response, err
 /*
 ChangePosition Method for ChangePosition
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPIChangePositionRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPIChangePositionRequest
 */
 func (a *LayerAPIService) ChangePosition(ctx context.Context) LayerAPIChangePositionRequest {
 	return LayerAPIChangePositionRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *LayerAPIService) changePositionExecute(r LayerAPIChangePositionRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.ChangePosition")
@@ -239,8 +240,8 @@ func (a *LayerAPIService) changePositionExecute(r LayerAPIChangePositionRequest)
 }
 
 type LayerAPICleanRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx            context.Context
+	ApiService     *LayerAPIService
 	segmentRequest *SegmentRequest
 }
 
@@ -256,24 +257,25 @@ func (r LayerAPICleanRequest) Execute() (*SegmentCleanResult, *http.Response, er
 /*
 Clean Method for Clean
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPICleanRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPICleanRequest
 */
 func (a *LayerAPIService) Clean(ctx context.Context) LayerAPICleanRequest {
 	return LayerAPICleanRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return SegmentCleanResult
+//
+//	@return SegmentCleanResult
 func (a *LayerAPIService) cleanExecute(r LayerAPICleanRequest) (*SegmentCleanResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SegmentCleanResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SegmentCleanResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.Clean")
@@ -347,8 +349,8 @@ func (a *LayerAPIService) cleanExecute(r LayerAPICleanRequest) (*SegmentCleanRes
 }
 
 type LayerAPICreateAnimationRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx                    context.Context
+	ApiService             *LayerAPIService
 	createAnimationRequest *CreateAnimationRequest
 }
 
@@ -364,24 +366,25 @@ func (r LayerAPICreateAnimationRequest) Execute() (*Handle, *http.Response, erro
 /*
 CreateAnimation Method for CreateAnimation
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPICreateAnimationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPICreateAnimationRequest
 */
 func (a *LayerAPIService) CreateAnimation(ctx context.Context) LayerAPICreateAnimationRequest {
 	return LayerAPICreateAnimationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Handle
+//
+//	@return Handle
 func (a *LayerAPIService) createAnimationExecute(r LayerAPICreateAnimationRequest) (*Handle, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Handle
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Handle
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.CreateAnimation")
@@ -455,8 +458,8 @@ func (a *LayerAPIService) createAnimationExecute(r LayerAPICreateAnimationReques
 }
 
 type LayerAPICreateSampleRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx                 context.Context
+	ApiService          *LayerAPIService
 	createSampleRequest *CreateSampleRequest
 }
 
@@ -472,24 +475,25 @@ func (r LayerAPICreateSampleRequest) Execute() (*OkResult, *http.Response, error
 /*
 CreateSample Method for CreateSample
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPICreateSampleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPICreateSampleRequest
 */
 func (a *LayerAPIService) CreateSample(ctx context.Context) LayerAPICreateSampleRequest {
 	return LayerAPICreateSampleRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *LayerAPIService) createSampleExecute(r LayerAPICreateSampleRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.CreateSample")
@@ -563,8 +567,8 @@ func (a *LayerAPIService) createSampleExecute(r LayerAPICreateSampleRequest) (*O
 }
 
 type LayerAPICreateSegmentRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx            context.Context
+	ApiService     *LayerAPIService
 	segmentRequest *SegmentRequest
 }
 
@@ -580,24 +584,25 @@ func (r LayerAPICreateSegmentRequest) Execute() (*LayerHandle, *http.Response, e
 /*
 CreateSegment Method for CreateSegment
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPICreateSegmentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPICreateSegmentRequest
 */
 func (a *LayerAPIService) CreateSegment(ctx context.Context) LayerAPICreateSegmentRequest {
 	return LayerAPICreateSegmentRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return LayerHandle
+//
+//	@return LayerHandle
 func (a *LayerAPIService) createSegmentExecute(r LayerAPICreateSegmentRequest) (*LayerHandle, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *LayerHandle
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LayerHandle
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.CreateSegment")
@@ -671,8 +676,8 @@ func (a *LayerAPIService) createSegmentExecute(r LayerAPICreateSegmentRequest) (
 }
 
 type LayerAPICreateSpriteRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx                 context.Context
+	ApiService          *LayerAPIService
 	createSpriteRequest *CreateSpriteRequest
 }
 
@@ -688,24 +693,25 @@ func (r LayerAPICreateSpriteRequest) Execute() (*Handle, *http.Response, error) 
 /*
 CreateSprite Method for CreateSprite
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPICreateSpriteRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPICreateSpriteRequest
 */
 func (a *LayerAPIService) CreateSprite(ctx context.Context) LayerAPICreateSpriteRequest {
 	return LayerAPICreateSpriteRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Handle
+//
+//	@return Handle
 func (a *LayerAPIService) createSpriteExecute(r LayerAPICreateSpriteRequest) (*Handle, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Handle
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Handle
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.CreateSprite")
@@ -779,8 +785,8 @@ func (a *LayerAPIService) createSpriteExecute(r LayerAPICreateSpriteRequest) (*H
 }
 
 type LayerAPIDiscardRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx            context.Context
+	ApiService     *LayerAPIService
 	segmentRequest *SegmentRequest
 }
 
@@ -796,24 +802,25 @@ func (r LayerAPIDiscardRequest) Execute() (*SegmentDiscardResult, *http.Response
 /*
 Discard Method for Discard
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPIDiscardRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPIDiscardRequest
 */
 func (a *LayerAPIService) Discard(ctx context.Context) LayerAPIDiscardRequest {
 	return LayerAPIDiscardRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return SegmentDiscardResult
+//
+//	@return SegmentDiscardResult
 func (a *LayerAPIService) discardExecute(r LayerAPIDiscardRequest) (*SegmentDiscardResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SegmentDiscardResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SegmentDiscardResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.Discard")
@@ -887,8 +894,8 @@ func (a *LayerAPIService) discardExecute(r LayerAPIDiscardRequest) (*SegmentDisc
 }
 
 type LayerAPIDiscardSpriteRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx           context.Context
+	ApiService    *LayerAPIService
 	handleRequest *HandleRequest
 }
 
@@ -904,24 +911,25 @@ func (r LayerAPIDiscardSpriteRequest) Execute() (*BoolResult, *http.Response, er
 /*
 DiscardSprite Method for DiscardSprite
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPIDiscardSpriteRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPIDiscardSpriteRequest
 */
 func (a *LayerAPIService) DiscardSprite(ctx context.Context) LayerAPIDiscardSpriteRequest {
 	return LayerAPIDiscardSpriteRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return BoolResult
+//
+//	@return BoolResult
 func (a *LayerAPIService) discardSpriteExecute(r LayerAPIDiscardSpriteRequest) (*BoolResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *BoolResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *BoolResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.DiscardSprite")
@@ -995,8 +1003,8 @@ func (a *LayerAPIService) discardSpriteExecute(r LayerAPIDiscardSpriteRequest) (
 }
 
 type LayerAPIIndexesRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx            context.Context
+	ApiService     *LayerAPIService
 	segmentRequest *SegmentRequest
 }
 
@@ -1012,24 +1020,25 @@ func (r LayerAPIIndexesRequest) Execute() (*SegmentIndexesResult, *http.Response
 /*
 Indexes Method for Indexes
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPIIndexesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPIIndexesRequest
 */
 func (a *LayerAPIService) Indexes(ctx context.Context) LayerAPIIndexesRequest {
 	return LayerAPIIndexesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return SegmentIndexesResult
+//
+//	@return SegmentIndexesResult
 func (a *LayerAPIService) indexesExecute(r LayerAPIIndexesRequest) (*SegmentIndexesResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SegmentIndexesResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SegmentIndexesResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.Indexes")
@@ -1103,8 +1112,8 @@ func (a *LayerAPIService) indexesExecute(r LayerAPIIndexesRequest) (*SegmentInde
 }
 
 type LayerAPIMoveToBottomRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx            context.Context
+	ApiService     *LayerAPIService
 	segmentRequest *SegmentRequest
 }
 
@@ -1120,24 +1129,25 @@ func (r LayerAPIMoveToBottomRequest) Execute() (*OkResult, *http.Response, error
 /*
 MoveToBottom Method for MoveToBottom
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPIMoveToBottomRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPIMoveToBottomRequest
 */
 func (a *LayerAPIService) MoveToBottom(ctx context.Context) LayerAPIMoveToBottomRequest {
 	return LayerAPIMoveToBottomRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *LayerAPIService) moveToBottomExecute(r LayerAPIMoveToBottomRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.MoveToBottom")
@@ -1211,8 +1221,8 @@ func (a *LayerAPIService) moveToBottomExecute(r LayerAPIMoveToBottomRequest) (*O
 }
 
 type LayerAPIMoveToTopRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx            context.Context
+	ApiService     *LayerAPIService
 	segmentRequest *SegmentRequest
 }
 
@@ -1228,24 +1238,25 @@ func (r LayerAPIMoveToTopRequest) Execute() (*OkResult, *http.Response, error) {
 /*
 MoveToTop Method for MoveToTop
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPIMoveToTopRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPIMoveToTopRequest
 */
 func (a *LayerAPIService) MoveToTop(ctx context.Context) LayerAPIMoveToTopRequest {
 	return LayerAPIMoveToTopRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *LayerAPIService) moveToTopExecute(r LayerAPIMoveToTopRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.MoveToTop")
@@ -1319,8 +1330,8 @@ func (a *LayerAPIService) moveToTopExecute(r LayerAPIMoveToTopRequest) (*OkResul
 }
 
 type LayerAPIReverseDepthRequest struct {
-	ctx context.Context
-	ApiService *LayerAPIService
+	ctx                        context.Context
+	ApiService                 *LayerAPIService
 	segmentReverseDepthRequest *SegmentReverseDepthRequest
 }
 
@@ -1336,24 +1347,25 @@ func (r LayerAPIReverseDepthRequest) Execute() (*OkResult, *http.Response, error
 /*
 ReverseDepth Method for ReverseDepth
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return LayerAPIReverseDepthRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPIReverseDepthRequest
 */
 func (a *LayerAPIService) ReverseDepth(ctx context.Context) LayerAPIReverseDepthRequest {
 	return LayerAPIReverseDepthRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OkResult
+//
+//	@return OkResult
 func (a *LayerAPIService) reverseDepthExecute(r LayerAPIReverseDepthRequest) (*OkResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OkResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerAPIService.ReverseDepth")

@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -88,6 +88,7 @@ func (o *RenderShapesRequest) HasBackground() bool {
 func (o *RenderShapesRequest) SetBackground(v RgbaColor) {
 	o.Background.Set(&v)
 }
+
 // SetBackgroundNil sets the value for Background to be an explicit nil
 func (o *RenderShapesRequest) SetBackgroundNil() {
 	o.Background.Set(nil)
@@ -195,7 +196,7 @@ func (o *RenderShapesRequest) SetWidth(v int32) {
 }
 
 func (o RenderShapesRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -230,10 +231,10 @@ func (o *RenderShapesRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -289,5 +290,3 @@ func (v *NullableRenderShapesRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

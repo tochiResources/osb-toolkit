@@ -24,16 +24,16 @@ type Client struct {
 
 	Core *core.Core
 
-	Audio *cleanruntime.Audio
-	Generator *cleanruntime.Generator
-	Helpers *cleanruntime.Helpers
+	Audio           *cleanruntime.Audio
+	Generator       *cleanruntime.Generator
+	Helpers         *cleanruntime.Helpers
 	Storyboarding3d *cleanruntime.Storyboarding3d
 
 	Diagnostics *libraries.Diagnostics
-	Image *libraries.Image
-	Imagegen *libraries.Imagegen
-	Media *libraries.Media
-	Optimize *libraries.Optimize
+	Image       *libraries.Image
+	Imagegen    *libraries.Imagegen
+	Media       *libraries.Media
+	Optimize    *libraries.Optimize
 }
 
 // New builds the stateless client over the native bridge.
@@ -43,17 +43,17 @@ func New() (*Client, error) {
 		return nil, err
 	}
 	return &Client{
-		API: api,
-		Core: core.NewCore(api.CoreAPI),
-		Audio: cleanruntime.NewAudio(api.AudioAPI),
-		Generator: cleanruntime.NewGenerator(api.GeneratorAPI),
-		Helpers: cleanruntime.NewHelpers(api.HelpersAPI),
+		API:             api,
+		Core:            core.NewCore(api.CoreAPI),
+		Audio:           cleanruntime.NewAudio(api.AudioAPI),
+		Generator:       cleanruntime.NewGenerator(api.GeneratorAPI),
+		Helpers:         cleanruntime.NewHelpers(api.HelpersAPI),
 		Storyboarding3d: cleanruntime.NewStoryboarding3d(api.Storyboarding3dAPI),
-		Diagnostics: libraries.NewDiagnostics(api.DiagnosticsAPI),
-		Image: libraries.NewImage(api.ImageAPI),
-		Imagegen: libraries.NewImagegen(api.ImagegenAPI),
-		Media: libraries.NewMedia(api.MediaAPI),
-		Optimize: libraries.NewOptimize(api.OptimizeAPI),
+		Diagnostics:     libraries.NewDiagnostics(api.DiagnosticsAPI),
+		Image:           libraries.NewImage(api.ImageAPI),
+		Imagegen:        libraries.NewImagegen(api.ImagegenAPI),
+		Media:           libraries.NewMedia(api.MediaAPI),
+		Optimize:        libraries.NewOptimize(api.OptimizeAPI),
 	}, nil
 }
 
@@ -62,7 +62,7 @@ func New() (*Client, error) {
 type Runtime struct {
 	*osbtk.Runtime
 
-	Audio *cleanruntime.Audio
+	Audio     *cleanruntime.Audio
 	Generator *cleanruntime.Generator
 
 	layers  *osbtk.LayerAPIService
@@ -76,11 +76,11 @@ func NewRuntime(width, height float64) (*Runtime, error) {
 		return nil, err
 	}
 	return &Runtime{
-		Runtime: instance,
-		Audio: cleanruntime.NewAudio(instance.Audio()),
+		Runtime:   instance,
+		Audio:     cleanruntime.NewAudio(instance.Audio()),
 		Generator: cleanruntime.NewGenerator(instance.Generator()),
-		layers:  instance.Layer(),
-		sprites: instance.Sprite(),
+		layers:    instance.Layer(),
+		sprites:   instance.Sprite(),
 	}, nil
 }
 

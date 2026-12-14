@@ -20,15 +20,15 @@ type OsbOrigin string
 
 // List of OsbOrigin
 const (
-	OSBORIGIN_TOP_LEFT OsbOrigin = "TopLeft"
-	OSBORIGIN_TOP_CENTRE OsbOrigin = "TopCentre"
-	OSBORIGIN_TOP_RIGHT OsbOrigin = "TopRight"
-	OSBORIGIN_CENTRE_LEFT OsbOrigin = "CentreLeft"
-	OSBORIGIN_CENTRE OsbOrigin = "Centre"
-	OSBORIGIN_CENTRE_RIGHT OsbOrigin = "CentreRight"
-	OSBORIGIN_BOTTOM_LEFT OsbOrigin = "BottomLeft"
+	OSBORIGIN_TOP_LEFT      OsbOrigin = "TopLeft"
+	OSBORIGIN_TOP_CENTRE    OsbOrigin = "TopCentre"
+	OSBORIGIN_TOP_RIGHT     OsbOrigin = "TopRight"
+	OSBORIGIN_CENTRE_LEFT   OsbOrigin = "CentreLeft"
+	OSBORIGIN_CENTRE        OsbOrigin = "Centre"
+	OSBORIGIN_CENTRE_RIGHT  OsbOrigin = "CentreRight"
+	OSBORIGIN_BOTTOM_LEFT   OsbOrigin = "BottomLeft"
 	OSBORIGIN_BOTTOM_CENTRE OsbOrigin = "BottomCentre"
-	OSBORIGIN_BOTTOM_RIGHT OsbOrigin = "BottomRight"
+	OSBORIGIN_BOTTOM_RIGHT  OsbOrigin = "BottomRight"
 )
 
 // All allowed values of OsbOrigin enum
@@ -122,4 +122,3 @@ func (v *NullableOsbOrigin) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

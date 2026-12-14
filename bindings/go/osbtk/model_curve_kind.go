@@ -20,10 +20,10 @@ type CurveKind string
 
 // List of CurveKind
 const (
-	CURVEKIND_LINEAR CurveKind = "Linear"
-	CURVEKIND_QUADRATIC CurveKind = "Quadratic"
-	CURVEKIND_CUBIC CurveKind = "Cubic"
-	CURVEKIND_BEZIER CurveKind = "Bezier"
+	CURVEKIND_LINEAR      CurveKind = "Linear"
+	CURVEKIND_QUADRATIC   CurveKind = "Quadratic"
+	CURVEKIND_CUBIC       CurveKind = "Cubic"
+	CURVEKIND_BEZIER      CurveKind = "Bezier"
 	CURVEKIND_CATMULL_ROM CurveKind = "CatmullRom"
 )
 
@@ -114,4 +114,3 @@ func (v *NullableCurveKind) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

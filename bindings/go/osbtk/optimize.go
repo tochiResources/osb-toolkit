@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // OptimizeAPIService OptimizeAPI service
 type OptimizeAPIService service
 
 type OptimizeAPIOptimizeOsbRequest struct {
-	ctx context.Context
-	ApiService *OptimizeAPIService
+	ctx             context.Context
+	ApiService      *OptimizeAPIService
 	optimizeRequest *OptimizeRequest
 }
 
@@ -40,24 +39,25 @@ func (r OptimizeAPIOptimizeOsbRequest) Execute() (*OptimizeResult, *http.Respons
 /*
 OptimizeOsb Method for OptimizeOsb
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return OptimizeAPIOptimizeOsbRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return OptimizeAPIOptimizeOsbRequest
 */
 func (a *OptimizeAPIService) OptimizeOsb(ctx context.Context) OptimizeAPIOptimizeOsbRequest {
 	return OptimizeAPIOptimizeOsbRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return OptimizeResult
+//
+//	@return OptimizeResult
 func (a *OptimizeAPIService) optimizeOsbExecute(r OptimizeAPIOptimizeOsbRequest) (*OptimizeResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OptimizeResult
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OptimizeResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OptimizeAPIService.OptimizeOsb")

@@ -11,8 +11,8 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"encoding/json"
 	"bytes"
+	"encoding/json"
 	"fmt"
 )
 
@@ -81,6 +81,7 @@ func (o *FftRequest) HasMagnitudes() bool {
 func (o *FftRequest) SetMagnitudes(v int32) {
 	o.Magnitudes.Set(&v)
 }
+
 // SetMagnitudesNil sets the value for Magnitudes to be an explicit nil
 func (o *FftRequest) SetMagnitudesNil() {
 	o.Magnitudes.Set(nil)
@@ -147,6 +148,7 @@ func (o *FftRequest) HasTime() bool {
 func (o *FftRequest) SetTime(v float64) {
 	o.Time.Set(&v)
 }
+
 // SetTimeNil sets the value for Time to be an explicit nil
 func (o *FftRequest) SetTimeNil() {
 	o.Time.Set(nil)
@@ -158,7 +160,7 @@ func (o *FftRequest) UnsetTime() {
 }
 
 func (o FftRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -190,10 +192,10 @@ func (o *FftRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -249,5 +251,3 @@ func (v *NullableFftRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-
