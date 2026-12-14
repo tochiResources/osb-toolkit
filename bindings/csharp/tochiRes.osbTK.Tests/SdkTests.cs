@@ -573,6 +573,118 @@ public class SdkTests
         );
     }
 
+    [Fact]
+    public void MatchesTheEasingAndTimelineGoldenCorpus()
+    {
+        var corpus = JObject.Parse(
+            File.ReadAllText(GoldenPath("helpers", "easing_timeline.json"))
+        );
+        foreach (var testCase in corpus["easing"]!.Children<JObject>())
+        {
+            string name = testCase["name"]!.Value<string>()!;
+            var input = (JObject)testCase["input"]!;
+            JToken actual = name switch
+            {
+                "amplifyEasing" => Entry.Storyboarding3d.Helpers.Call(
+                    "easing.amplifyEasing",
+                    input
+                ),
+                "stretchEasing" => Entry.Storyboarding3d.Helpers.Call(
+                    "easing.stretchEasing",
+                    input
+                ),
+                "reverseEasing" => Entry.Storyboarding3d.Helpers.Call(
+                    "easing.reverseEasing",
+                    input
+                ),
+                "mirrorEasing" => Entry.Storyboarding3d.Helpers.Call(
+                    "easing.mirrorEasing",
+                    input
+                ),
+                "pingPongEasing" => Entry.Storyboarding3d.Helpers.Call(
+                    "easing.pingPongEasing",
+                    input
+                ),
+                "sampleEasing" => Entry.Storyboarding3d.Helpers.Call(
+                    "easing.sampleEasing",
+                    input
+                ),
+                "sampleBezier" => Entry.Storyboarding3d.Helpers.Call(
+                    "easing.sampleBezier",
+                    input
+                ),
+                _ => throw new InvalidOperationException($"unknown easing case {name}"),
+            };
+            var expected = testCase["expected"]!;
+            if (expected is JArray expectedArray)
+            {
+                Assert.Equal(expectedArray.Count, ((JArray)actual).Count);
+                for (int index = 0; index < expectedArray.Count; index++)
+                {
+                    Assert.Equal(
+                        expectedArray[index]!.Value<double>(),
+                        ((JArray)actual)[index]!.Value<double>(),
+                        6
+                    );
+                }
+            }
+            else
+            {
+                Assert.Equal(expected.Value<double>(), actual.Value<double>(), 6);
+            }
+        }
+
+        var timeline = (JObject)corpus["timeline"]!["input"]!;
+        Assert.Equal(
+            corpus["timeline"]!["duration"]!.Value<double>(),
+            Entry.Storyboarding3d.Helpers
+                .Call("timeline.durationOf", new JObject { ["timeline"] = timeline })
+                .Value<double>(),
+            6
+        );
+        var flushed =
+            (JObject)Entry.Storyboarding3d.Helpers.Call(
+                "timeline.flushTimeline",
+                new JObject { ["timeline"] = timeline }
+            );
+        var expectedClips = (JArray)corpus["timeline"]!["flush"]!["clips"]!;
+        var actualClips = (JArray)flushed["clips"]!;
+        Assert.Equal(expectedClips.Count, actualClips.Count);
+        for (int index = 0; index < expectedClips.Count; index++)
+        {
+            var expectedKeys = (JArray)expectedClips[index]!["channel"]!["keys"]!;
+            var actualKeys = (JArray)actualClips[index]!["channel"]!["keys"]!;
+            Assert.Equal(expectedKeys.Count, actualKeys.Count);
+            for (int key = 0; key < expectedKeys.Count; key++)
+            {
+                Assert.Equal(
+                    expectedKeys[key]!["time"]!.Value<double>(),
+                    actualKeys[key]!["time"]!.Value<double>(),
+                    6
+                );
+            }
+        }
+    }
+
+    private static string GoldenPath(params string[] parts)
+    {
+        string? directory = AppContext.BaseDirectory;
+        for (int depth = 0; depth < 8 && directory is not null; depth++)
+        {
+            string candidate = Path.Combine(
+                new[] { directory, "crates", "osb-runtime", "tests", "golden" }
+                    .Concat(parts)
+                    .ToArray()
+            );
+            if (File.Exists(candidate))
+            {
+                return candidate;
+            }
+            directory = Path.GetDirectoryName(directory);
+        }
+        throw new FileNotFoundException($"golden corpus not found: {string.Join('/', parts)}");
+    }
+
     private static string GoldenCorpusPath()
     {
         string? directory = AppContext.BaseDirectory;

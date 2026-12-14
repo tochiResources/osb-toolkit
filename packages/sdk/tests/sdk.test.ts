@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
@@ -352,6 +354,86 @@ describe('@tochii/osb-sdk-js', () => {
     expect(points).toHaveLength(3);
 
     expect(await osb.helpers.keyframe.stagger(3, 100)).toBe(300);
+  });
+
+  it('matches the shared easing and timeline golden corpus', async () => {
+    const corpus = JSON.parse(
+      readFileSync(
+        fileURLToPath(
+          new URL(
+            '../../../crates/osb-runtime/tests/golden/helpers/easing_timeline.json',
+            import.meta.url
+          )
+        ),
+        'utf8'
+      )
+    ) as {
+      easing: { name: string; input: Record<string, any>; expected: number | number[] }[];
+      timeline: {
+        input: { clips: unknown[] };
+        duration: number;
+        flush: { clips: { start: number; channel: { keys: { time: number }[] } }[] };
+      };
+    };
+    for (const testCase of corpus.easing) {
+      const easing = (Easing as Record<string, Easing>)[testCase.input.easing] ?? Easing.None;
+      let actual: number | number[];
+      switch (testCase.name) {
+        case 'amplifyEasing':
+          actual = await osb.helpers.easing.amplify(
+            easing,
+            testCase.input.t,
+            testCase.input.amount
+          );
+          break;
+        case 'stretchEasing':
+          actual = await osb.helpers.easing.stretch(
+            easing,
+            testCase.input.t,
+            testCase.input.from,
+            testCase.input.to
+          );
+          break;
+        case 'reverseEasing':
+          actual = await osb.helpers.easing.reverse(easing, testCase.input.t);
+          break;
+        case 'mirrorEasing':
+          actual = await osb.helpers.easing.mirror(easing, testCase.input.t);
+          break;
+        case 'pingPongEasing':
+          actual = await osb.helpers.easing.pingPong(easing, testCase.input.t);
+          break;
+        case 'sampleEasing':
+          actual = await osb.helpers.easing.sample(easing, testCase.input.count);
+          break;
+        case 'sampleBezier':
+          actual = await osb.helpers.easing.sampleBezier(
+            testCase.input.x1,
+            testCase.input.y1,
+            testCase.input.x2,
+            testCase.input.y2,
+            testCase.input.count
+          );
+          break;
+        default:
+          throw new Error(`unknown easing case ${testCase.name}`);
+      }
+      if (Array.isArray(testCase.expected)) {
+        const expected = testCase.expected as number[];
+        const values = actual as number[];
+        expect(values).toHaveLength(expected.length);
+        values.forEach((value, index) => expect(value).toBeCloseTo(expected[index]!, 6));
+      } else {
+        expect(actual as number).toBeCloseTo(testCase.expected, 6);
+      }
+    }
+
+    const timeline = corpus.timeline.input as never;
+    expect(await osb.helpers.timeline.duration(timeline)).toBeCloseTo(corpus.timeline.duration, 6);
+    const flushed = await osb.helpers.timeline.flush(timeline);
+    expect(flushed.clips.map(clip => clip.channel.keys.map(key => key.time))).toEqual(
+      corpus.timeline.flush.clips.map(clip => clip.channel.keys.map(key => key.time))
+    );
   });
 
   it('re-eases and retimes a whole 3D scene', async () => {

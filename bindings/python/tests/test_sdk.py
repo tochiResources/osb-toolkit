@@ -3,7 +3,9 @@ bridge transport, with the shared golden corpus for parity."""
 
 from __future__ import annotations
 
+import json
 import unittest
+from pathlib import Path
 
 from osbtk import Generator, Runtime, osb
 from osbtk.client import Layer as CleanLayer, Sprite as CleanSprite
@@ -387,6 +389,44 @@ class SdkTests(unittest.TestCase):
 
         duplicated = osb.storyboarding.Commands.duplicate_commands(commands, offset=1000.0, count=2)
         self.assertEqual(len(duplicated), 4)
+
+    def test_matches_the_easing_and_timeline_golden_corpus(self) -> None:
+        corpus = json.loads(
+            (
+                Path(__file__).resolve().parents[3]
+                / "crates"
+                / "osb-runtime"
+                / "tests"
+                / "golden"
+                / "helpers"
+                / "easing_timeline.json"
+            ).read_text(encoding="utf-8")
+        )
+        for case in corpus["easing"]:
+            actual = osb.helpers.call(f"easing.{case['name']}", case["input"])
+            expected = case["expected"]
+            if isinstance(expected, list):
+                self.assertEqual(len(expected), len(actual))
+                for value, want in zip(actual, expected):
+                    self.assertAlmostEqual(value, want, 6)
+            else:
+                self.assertAlmostEqual(actual, expected, 6)
+
+        timeline = corpus["timeline"]["input"]
+        self.assertAlmostEqual(
+            osb.helpers.timeline_duration(timeline), corpus["timeline"]["duration"], 6
+        )
+        flushed = osb.helpers.flush_timeline(timeline)
+        self.assertEqual(
+            [
+                [round(key["time"], 6) for key in clip["channel"]["keys"]]
+                for clip in flushed["clips"]
+            ],
+            [
+                [round(key["time"], 6) for key in clip["channel"]["keys"]]
+                for clip in corpus["timeline"]["flush"]["clips"]
+            ],
+        )
 
     def test_re_eases_a_whole_3d_scene(self) -> None:
         scene = {
