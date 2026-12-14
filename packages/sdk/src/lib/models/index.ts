@@ -137,7 +137,6 @@ export * from './StoryboardSample';
 export * from './StoryboardSprite';
 export * from './StoryboardTrigger';
 export * from './TextRequest';
-export * from './TextResult';
 export * from './TimeRequest';
 export * from './Transform2dInput';
 export * from './Vector2';

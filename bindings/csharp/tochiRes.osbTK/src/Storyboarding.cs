@@ -105,8 +105,6 @@ public static partial class osb
                 return new Layer(_layer, _sprite, name, handle);
             }
 
-            /// <summary>Exports the built storyboard as `.osb` text.</summary>
-            public TextResult ExportOsb() => _generator.ExportOsb();
 
             /// <summary>Returns a standard osu! layer.</summary>
             public Layer Layer(OsbLayer layer) => Layer(layer.ToString());

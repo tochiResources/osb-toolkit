@@ -879,10 +879,6 @@ impl<'a> Generator<'a> {
             .exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))
     }
 
-    pub fn export_osb(&mut self) -> Result<models::TextResult, Error> {
-        self.runtime.exec(json!({ "op": "Generator.exportOsb" }))
-    }
-
     pub fn import_osb(&mut self, options: TextOptions) -> Result<i32, Error> {
         let result: models::ImportOsbResult = self
             .runtime

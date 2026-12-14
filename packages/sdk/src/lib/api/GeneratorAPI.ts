@@ -69,11 +69,6 @@ import {
     TextRequestToJSON,
 } from '../models/TextRequest';
 import {
-    type TextResult,
-    TextResultFromJSON,
-    TextResultToJSON,
-} from '../models/TextResult';
-import {
     type TimeRequest,
     TimeRequestFromJSON,
     TimeRequestToJSON,
@@ -203,41 +198,6 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async controlPointAt(timeRequest: TimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
         const response = await this._controlPointAtRaw({ timeRequest: timeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for exportOsb without sending the request
-     */
-    protected async _exportOsbRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.exportOsb`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     */
-    protected async _exportOsbRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TextResult>> {
-        const requestOptions = await this._exportOsbRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TextResultFromJSON(jsonValue));
-    }
-
-    /**
-     */
-    async exportOsb(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TextResult> {
-        const response = await this._exportOsbRaw(initOverrides);
         return await response.value();
     }
 

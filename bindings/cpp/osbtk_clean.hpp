@@ -1094,11 +1094,6 @@ public:
         return runtime_->exec("Generator.controlPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
     }
 
-    /// Calls the Generator.exportOsb bridge operation.
-    std::string export_osb() {
-        return runtime_->exec("Generator.exportOsb", "{}").at("text").string();
-    }
-
     /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
     int import_osb(const TextOptions& options) {
         return static_cast<int>(runtime_->exec("Generator.importOsb", "{\"text\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());

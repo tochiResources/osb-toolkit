@@ -88,5 +88,4 @@ classDiagram
 
     note for Object "3D = Vector3 / Quaternion. 2D = the same type with the extra axis omitted (Vector2 in, z = 0). Names: Object2d/Object3d, Node2d/Node3d, Sprite2d/Sprite3d, Scene2d/Scene3d, World2d/World3d, Camera2d/Camera3d."
     note for Scene "Scenes generate themselves. The generator creates and generates them (createScene / generateScene). No bakeScene on the generator. Value ops: Scene2d.createNode/createSprite/addChild/timeRange/generate; Scene3d mirrors them."
-    note for Generator "Generator.exportOsb returns the built storyboard as .osb text (all SDKs)."
     note for Core "The non-runtime surface ships in the same SDK under the Core subpath. No separate math SDK."

@@ -55,7 +55,7 @@ pub use request::{
 pub use response::{
     AudioDurationResult, BoolResult, EasingResult, ErrorResult, FftResult, ImportOsbResult,
     LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult,
-    SegmentCleanResult, SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, TextResult,
+    SegmentCleanResult, SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult,
     VersionResult,
 };
 pub use storyboard::{

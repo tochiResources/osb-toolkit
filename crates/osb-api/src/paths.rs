@@ -32,7 +32,7 @@ use crate::request::{
 use crate::response::{
     AudioDurationResult, BoolResult, EasingResult, FftResult, ImportOsbResult, LoadBeatmapResult,
     OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult, SegmentCleanResult,
-    SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, TextResult, VersionResult,
+    SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, VersionResult,
 };
 use crate::storyboard::Storyboard;
 use crate::storyboarding2d::{
@@ -523,16 +523,6 @@ pub(crate) fn easing_value() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn storyboard() {}
-
-#[utoipa::path(
-    post,
-    path = "/runtime/Generator.exportOsb",
-    tag = "Generator",
-    operation_id = "Generator.exportOsb",
-    responses((status = 200, description = "The storyboard exported as `.osb` text", body = TextResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn export_osb() {}
 
 #[utoipa::path(
     post,

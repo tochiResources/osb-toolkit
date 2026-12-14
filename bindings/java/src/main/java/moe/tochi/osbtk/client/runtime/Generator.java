@@ -9,7 +9,6 @@ import moe.tochi.osbtk.model.LoadBeatmapResult;
 import moe.tochi.osbtk.model.RandomRequest;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
-import moe.tochi.osbtk.model.TextResult;
 import moe.tochi.osbtk.model.TimeRequest;
 import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.client.RandomOptions;
@@ -61,15 +60,6 @@ public final class Generator {
     public ControlPoint controlPointAt(TimeOptions options) throws ApiException {
         return api.controlPointAt(new TimeRequest()
             .time(options.time));
-    }
-
-    /**
-     * Calls the Generator.exportOsb bridge operation.
-     *
-     * @return The storyboard exported as `.osb` text
-     */
-    public TextResult exportOsb() throws ApiException {
-        return api.exportOsb();
     }
 
     /**

@@ -272,8 +272,6 @@ pub mod storyboard_trigger;
 pub use self::storyboard_trigger::StoryboardTrigger;
 pub mod text_request;
 pub use self::text_request::TextRequest;
-pub mod text_result;
-pub use self::text_result::TextResult;
 pub mod time_request;
 pub use self::time_request::TimeRequest;
 pub mod transform2d_input;

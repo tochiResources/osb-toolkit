@@ -8,7 +8,7 @@ use osb_api::{
     AnimationMeta, AudioDurationResult, Beatmap, BoolResult, ControlPoint, FftResult, Handle,
     ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult, RandomResult, SegmentCleanResult,
     SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, SpriteInfo, SpriteState,
-    Storyboard as ApiStoryboard, TextResult,
+    Storyboard as ApiStoryboard,
 };
 use osb_api::{
     OsbLayer as ApiLayer, OsbLoopType as ApiLoopType, OsbOrigin as ApiOrigin,
@@ -82,9 +82,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
             sprite_count: runtime.storyboard.sprite_count(),
         }),
         "Generator.storyboard" => to_json(&ApiStoryboard::from(&runtime.storyboard)),
-        "Generator.exportOsb" => to_json(&TextResult {
-            text: osb_runtime::optimize::export_osb(&runtime.storyboard),
-        }),
+
         "Audio.audioDuration" => to_json(&AudioDurationResult {
             audio_duration: runtime.context.audio_duration(),
         }),

@@ -1,21 +1,16 @@
-# Authoring and exporting a storyboard
+# Authoring and `.osb` round-trips
 
-Every SDK exposes the same class tree: `Generator`/`Layer`/`Sprite` for the live
-storyboard, `Scene2d`/`Scene3d` for scene values, `Curve`/`Parsing` for the
-stateless math, and the `Core` subpath for the non-runtime surface. The
-`Generator` class exports the built storyboard as `.osb` text:
+The SDKs expose one class tree: `Generator`/`Layer`/`Sprite` for the live
+storyboard, `Scene2d`/`Scene3d` for scene values, `Parsing` for `.osu`/`.osb`
+input, `Optimize` for `.osb` transformation/export, and `Core` for the
+non-runtime surface.
 
-```ts
-const exported = await runtime.generator.exportOsb(); // { text: string }
-```
+There is **no separate `Generator.exportOsb` operation**. `.osb` export is the
+optimizer's lossless exporter, exposed as `Optimize.optimizeOsb`; with all
+optimization options off it re-serializes the parsed storyboard unchanged. The
+built live model is read back with `Generator.storyboard()`.
 
-The same operation is `Generator.ExportOsb()` (C#), `osb.Generator.exportOsb()`
-(Java), `osb.generator.export_osb()` (Python), `runtime.Generator.ExportOsb()`
-(Go), `runtime.export_osb()` (C++), and `runtime.generator().export_osb()`
-(Rust). The result is the canonical `.osb` document, ready to write to
-`storyboard.osb`.
-
-## TypeScript
+## TypeScript authoring
 
 ```ts
 import { Easing, OsbOrigin, Runtime } from '@tochii/osb-sdk-js';
@@ -26,14 +21,43 @@ const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, { x: 320
 await sprite.move(Easing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
 await sprite.endGroup();
 
-const { text } = await runtime.generator.exportOsb();
+const storyboard = await runtime.generator.storyboard();
+console.log(`layers: ${storyboard.layers.length}`);
 runtime.free();
 ```
+
+## `.osb` parsing and export
+
+```ts
+import { osb } from '@tochii/osb-sdk-js';
+
+const text = osb.io.readText('storyboard.osb');
+
+// Parse into the typed model (summary/validation path).
+const parsed = await osb.parsing.parseOsb(text);
+
+// Losslessly re-serialize, or optimize with the same pass.
+const { osb: exported, stats } = await osb.optimize.optimizeOsb(text, {
+  options: {
+    removeRedundant: false,
+    deduplicate: false,
+    mergeAdjacent: false,
+  },
+});
+osb.io.writeText('storyboard.out.osb', exported);
+console.log(parsed.spriteCount, stats);
+```
+
+The same operations are `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (C#),
+`osb.Parsing.parseOsb` / `osb.Optimize.optimizeOsb` (Java),
+`osb.parsing.parse_osb` / `osb.optimize.optimize_osb` (Python),
+`Parsing.ParseOsb` / `Optimize.OptimizeOsb` (Go), and
+`parsing().parse_osb` / `optimize().optimize_osb` (C++).
 
 ## Rust
 
 ```rust
-use osb_sdk::clean::{CommandOptions, CreateSpriteOptions, Runtime};
+use osb_sdk::clean::{CreateSpriteOptions, Runtime};
 use osb_sdk::models::{Easing, OsbOrigin, Vector2};
 
 let mut runtime = Runtime::new(640.0, 480.0);
@@ -44,25 +68,22 @@ let mut sprite = layer.create_sprite(CreateSpriteOptions {
     position: Some(Vector2 { x: 320.0, y: 240.0 }),
     layer: None,
 })?;
-sprite.command(CommandOptions {
-    kind: "move".into(),
-    start_time: 0.0,
-    end_time: 1000.0,
-    easing: Easing::OutQuad,
-    start: Some(serde_json::json!({ "x": 320.0, "y": 240.0 })),
-    end: Some(serde_json::json!({ "x": 320.0, "y": 100.0 })),
-    parameter: None,
-})?;
+sprite.move_(0.0, 1000.0, Vector2 { x: 320.0, y: 240.0 }, Vector2 { x: 320.0, y: 100.0 }, Easing::OutQuad)?;
 sprite.end_group()?;
-let text = runtime.generator().export_osb()?.text;
+
+let storyboard = runtime.generator().storyboard()?;
 ```
+
+For `.osb` text use `Optimize::optimize_osb` (lossless when every option is
+false) and `Parsing::parse_osb`/`parse_osu` for input. The runtime's scene bake
+is `Scene3d.generate` / `Scene2d.generate`; those return the baked model.
 
 ## C# / Java / Python / Go / C++
 
 The same flow uses `Entry.Storyboarding.Runtime` (C#), `osb.Generator` (Java),
 `Generator` (Python), `clientkit.NewRuntime` (Go) and `osbtk::sdk::Runtime`
-(C++). Each exposes `ExportOsb`/`exportOsb`/`export_osb` returning the `.osb`
-text.
+(C++). Read the built model with `Storyboard`/`storyboard()`; parse and export
+with each SDK's `Parsing` and `Optimize` clients.
 
 ## Scene values
 
