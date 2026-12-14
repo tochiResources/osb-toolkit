@@ -33,6 +33,11 @@ import {
     OptimizeResultFromJSON,
     OptimizeResultToJSON,
 } from '../models/OptimizeResult';
+import {
+    type OptimizeStoryboardRequest,
+    OptimizeStoryboardRequestFromJSON,
+    OptimizeStoryboardRequestToJSON,
+} from '../models/OptimizeStoryboardRequest';
 
 export interface ApiOptimizeAPIOptimizeOsbRequest {
     /**
@@ -46,6 +51,13 @@ export interface ApiOptimizeAPIOptimizeOsuOperationRequest {
      * 
      */
     optimizeOsuRequest: OptimizeOsuRequest;
+}
+
+export interface ApiOptimizeAPIOptimizeStoryboardOperationRequest {
+    /**
+     * 
+     */
+    optimizeStoryboardRequest: OptimizeStoryboardRequest;
 }
 
 /**
@@ -140,6 +152,51 @@ export class OptimizeAPI extends runtime.BaseAPI {
      */
     async optimizeOsu(optimizeOsuRequest: OptimizeOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeOsuResult> {
         const response = await this._optimizeOsuRaw({ optimizeOsuRequest: optimizeOsuRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for optimizeStoryboard without sending the request
+     */
+    protected async _optimizeStoryboardRequestOpts(requestParameters: ApiOptimizeAPIOptimizeStoryboardOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['optimizeStoryboardRequest'] == null) {
+            throw new runtime.RequiredError(
+                'optimizeStoryboardRequest',
+                'Required parameter "optimizeStoryboardRequest" was null or undefined when calling optimizeStoryboard().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Optimize.optimizeStoryboard`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OptimizeStoryboardRequestToJSON(requestParameters['optimizeStoryboardRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _optimizeStoryboardRaw(requestParameters: ApiOptimizeAPIOptimizeStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeResult>> {
+        const requestOptions = await this._optimizeStoryboardRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OptimizeResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async optimizeStoryboard(optimizeStoryboardRequest: OptimizeStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeResult> {
+        const response = await this._optimizeStoryboardRaw({ optimizeStoryboardRequest: optimizeStoryboardRequest }, initOverrides);
         return await response.value();
     }
 

@@ -105,6 +105,7 @@ export * from './OptimizeOsuStats';
 export * from './OptimizeRequest';
 export * from './OptimizeResult';
 export * from './OptimizeStats';
+export * from './OptimizeStoryboardRequest';
 export * from './OptionalPointResult';
 export * from './OsbLayer';
 export * from './OsbLoopType';

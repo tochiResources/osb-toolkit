@@ -362,3 +362,117 @@ impl From<&RuntimeStoryboard> for Storyboard {
         }
     }
 }
+
+impl CommandValue {
+    fn to_runtime(self) -> RuntimeCommandValue {
+        match self {
+            CommandValue::Scalar(value) => RuntimeCommandValue::Scalar(value),
+            CommandValue::Vector2(value) => {
+                RuntimeCommandValue::Vector2(osb_runtime::math::Vec2::new(value.x, value.y))
+            }
+            CommandValue::Color(value) => RuntimeCommandValue::Color(value),
+            CommandValue::Parameter(value) => RuntimeCommandValue::Parameter(match value {
+                ParameterValue::FlipHorizontal(amount) => {
+                    RuntimeParameterValue::FlipHorizontal(amount)
+                }
+                ParameterValue::FlipVertical(amount) => RuntimeParameterValue::FlipVertical(amount),
+                ParameterValue::Additive(amount) => RuntimeParameterValue::Additive(amount),
+            }),
+            CommandValue::None => RuntimeCommandValue::None,
+        }
+    }
+}
+
+impl StoryboardCommandKind {
+    fn to_runtime(self) -> RuntimeCommandType {
+        match self {
+            StoryboardCommandKind::Move => RuntimeCommandType::Move,
+            StoryboardCommandKind::MoveX => RuntimeCommandType::MoveX,
+            StoryboardCommandKind::MoveY => RuntimeCommandType::MoveY,
+            StoryboardCommandKind::Scale => RuntimeCommandType::Scale,
+            StoryboardCommandKind::ScaleVec => RuntimeCommandType::ScaleVec,
+            StoryboardCommandKind::Rotate => RuntimeCommandType::Rotate,
+            StoryboardCommandKind::Fade => RuntimeCommandType::Fade,
+            StoryboardCommandKind::Color => RuntimeCommandType::Color,
+            StoryboardCommandKind::ColorHsb => RuntimeCommandType::ColorHsb,
+            StoryboardCommandKind::Parameter => RuntimeCommandType::Parameter,
+            StoryboardCommandKind::Anchor => RuntimeCommandType::Anchor,
+        }
+    }
+}
+
+fn push_commands(sprite: &mut RuntimeSprite, commands: &[StoryboardCommand]) {
+    for command in commands {
+        sprite.push_command(
+            command.kind.to_runtime(),
+            RuntimeCommand::new(
+                command.start_time,
+                command.end_time,
+                command.easing,
+                command.start.to_runtime(),
+                command.end.to_runtime(),
+            ),
+        );
+    }
+}
+
+impl StoryboardSprite {
+    fn to_runtime(&self) -> RuntimeSprite {
+        let origin = self.origin;
+        let mut sprite = RuntimeSprite::new(self.texture_path.clone(), origin);
+        sprite.anchor_point = osb_runtime::math::Vec2::new(self.anchor.x, self.anchor.y);
+        sprite.initial_position = osb_runtime::math::Vec2::new(self.position.x, self.position.y);
+        sprite.initial_scale = osb_runtime::math::Vec2::new(self.scale.x, self.scale.y);
+        sprite.initial_rotation = self.rotation;
+        sprite.initial_opacity = self.opacity;
+        sprite.initial_color = self.color;
+        sprite.additive = self.additive;
+        sprite.flip_h = self.flip_h;
+        sprite.flip_v = self.flip_v;
+        sprite.exclude = self.exclude;
+        sprite.animation =
+            self.animation
+                .map(|animation| osb_runtime::storyboarding::AnimationMeta {
+                    frame_count: animation.frames,
+                    frame_delay: animation.frame_delay,
+                    loop_type: animation.loop_type,
+                });
+        push_commands(&mut sprite, &self.commands);
+        for loop_group in &self.loops {
+            sprite.start_loop_group(loop_group.start_time, loop_group.count as f64);
+            push_commands(&mut sprite, &loop_group.commands);
+            sprite.end_group();
+        }
+        for trigger in &self.triggers {
+            sprite.start_trigger_group(
+                trigger.name.clone(),
+                trigger.start_time,
+                trigger.end_time,
+                trigger.group,
+            );
+            push_commands(&mut sprite, &trigger.commands);
+            sprite.end_group();
+        }
+        sprite
+    }
+}
+
+impl Storyboard {
+    /// Converts the wire model back into the runtime storyboard model.
+    pub fn to_runtime(&self) -> RuntimeStoryboard {
+        let mut storyboard = RuntimeStoryboard::new();
+        for layer in &self.layers {
+            let target = storyboard.layer(layer.identifier.clone());
+            target.set_osb_layer(layer.osb_layer);
+            target.set_reverse_depth(layer.reverse_depth);
+            for sprite in &layer.sprites {
+                let converted = sprite.to_runtime();
+                target.add_sprite(converted);
+            }
+            for sample in &layer.samples {
+                target.create_sample(sample.path.clone(), sample.time, sample.volume);
+            }
+        }
+        storyboard
+    }
+}

@@ -2,7 +2,7 @@ import { MediaAPI } from '../../api/MediaAPI';
 import type { FrameResult } from '../../models/FrameResult';
 import type { MediaInfo } from '../../models/MediaInfo';
 import type { EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions } from '../options';
-import { isEncodeVideoOptions, isExtractAudioOptions, isPathOptions } from '../options';
+import { isEncodeVideoOptions, isExtractAudioOptions, isExtractFramesOptions, isPathOptions, isStoryboardVideoOptions } from '../options';
 
 /**
  * The clean `Media` client.

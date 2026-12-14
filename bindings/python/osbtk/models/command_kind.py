@@ -32,6 +32,7 @@ class CommandKind(str, Enum):
     FADE = 'fade'
     COLOR = 'color'
     ADDITIVE = 'additive'
+    FLIPH = 'flipH'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

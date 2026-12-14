@@ -110,6 +110,7 @@ pub fn write_baked(storyboard: &mut Storyboard, baked: &BakedStoryboard) {
         let handle = storyboard.create_sprite(layer, sprite.sprite_path.clone(), sprite.origin);
         let target = storyboard.sprite_mut(handle);
         target.additive = sprite.additive;
+        target.flip_h = sprite.flip_h;
         let commands = target.commands_mut();
         for command in sprite.commands() {
             let (kind, command) = to_command(&command);

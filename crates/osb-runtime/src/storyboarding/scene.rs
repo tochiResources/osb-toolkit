@@ -897,25 +897,51 @@ fn resolve_leaf(
     for &time in times {
         // The camera is the root of the scene; then the chain of node transforms
         // (each composed with its timeline), ending at the sprite's own node.
-        let mut world = camera.view_at(time);
-        let mut accumulated_opacity = 1.0;
-        let mut accumulated_color = Color4::WHITE;
-        for object in chain {
-            world = world.mul(&local_of(*object, time));
-            accumulated_opacity *= object.opacity_at(time);
-            accumulated_color = multiply_color(accumulated_color, object.color_at(time));
+        // A node's inherits-* flags control whether its own contribution is
+        // passed on to its children.
+        let mut parent_world = camera.view_at(time);
+        let mut parent_opacity = 1.0;
+        let mut parent_color = Color4::WHITE;
+        let mut final_world = parent_world;
+        let mut final_opacity = parent_opacity;
+        let mut final_color = parent_color;
+        let last = chain.len().saturating_sub(1);
+        for (index, object) in chain.iter().enumerate() {
+            let own_world = parent_world.mul(&local_of(*object, time));
+            let own_opacity = parent_opacity * object.opacity_at(time);
+            let own_color = multiply_color(parent_color, object.color_at(time));
+            if index == last {
+                final_world = own_world;
+                final_opacity = own_opacity;
+                final_color = own_color;
+            }
+            parent_world = if object.inherits_transform() {
+                own_world
+            } else {
+                parent_world
+            };
+            parent_opacity = if object.inherits_opacity() {
+                own_opacity
+            } else {
+                parent_opacity
+            };
+            parent_color = if object.inherits_color() {
+                own_color
+            } else {
+                parent_color
+            };
         }
 
         // The sprite's local origin (its pivot) is at the sprite's `anchor`, which
         // the renderer resolves as `origin + anchor`; the resolved position is that
         // pivot in world space.
         let sprite_anchor = sprite.node.anchor_at(time);
-        let (sprite_rotation, sprite_scale) = decompose(world.m);
-        position.add(time, world.apply(sprite_anchor));
+        let (sprite_rotation, sprite_scale) = decompose(final_world.m);
+        position.add(time, final_world.apply(sprite_anchor));
         scale.add(time, sprite_scale);
         rotation.add(time, sprite_rotation);
-        opacity.add(time, accumulated_opacity);
-        color.add(time, accumulated_color);
+        opacity.add(time, final_opacity);
+        color.add(time, final_color);
     }
 
     position.simplify_2d(options.tolerance_2d, options.decimals);

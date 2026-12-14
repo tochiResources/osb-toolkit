@@ -589,8 +589,9 @@ fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, String> {
             let world_value = input.get("world").unwrap_or(input);
             let bake_input: osb_runtime::storyboarding3d::input::Bake3dInput =
                 serde_json::from_value(world_value.clone()).map_err(|error| error.to_string())?;
-            let (root, camera, options) =
+            let (mut root, camera, options) =
                 osb_runtime::storyboarding3d::input::build_scene(&bake_input);
+            crate::scene3d::attach_scene2d(&mut root, &bake_input.nodes)?;
             let world = osb_runtime::storyboarding3d::World3d {
                 root,
                 camera,
@@ -639,7 +640,9 @@ pub(crate) fn build_storyboard_scene(
         for world in worlds {
             let bake_input: osb_runtime::storyboarding3d::input::Bake3dInput =
                 serde_json::from_value(world.clone()).map_err(|error| error.to_string())?;
-            let (root, camera, _) = osb_runtime::storyboarding3d::input::build_scene(&bake_input);
+            let (mut root, camera, _) =
+                osb_runtime::storyboarding3d::input::build_scene(&bake_input);
+            crate::scene3d::attach_scene2d(&mut root, &bake_input.nodes)?;
             scene.worlds3d.push(osb_runtime::storyboarding3d::World3d {
                 root,
                 camera,
@@ -1088,7 +1091,10 @@ fn parse_node2d_base(value: &Value) -> Result<Node2d, String> {
     node.inherits_opacity = bool_field(value, "inheritsOpacity", true);
     node.inherits_color = bool_field(value, "inheritsColor", true);
     node.inherits_transform = bool_field(value, "inheritsTransform", true);
-    if let Some(children) = value.get("children").and_then(Value::as_array) {
+    if let Some(children) = value.get("children").filter(|value| !value.is_null()) {
+        let children = children
+            .as_array()
+            .ok_or_else(|| "a scene2d node's `children` must be an array".to_string())?;
         for child in children {
             node.add(parse_node2d(child)?);
         }
@@ -1099,7 +1105,7 @@ fn parse_node2d_base(value: &Value) -> Result<Node2d, String> {
 /// Parses a scene-tree object: a [`Node2d`] group, or a [`Sprite2d`] when the
 /// object carries a `sprite` leaf.
 fn parse_node2d(value: &Value) -> Result<Box<dyn Object2d>, String> {
-    let node = parse_node2d_base(value)?;
+    let mut node = parse_node2d_base(value)?;
     match value.get("sprite").filter(|value| !value.is_null()) {
         Some(sprite) => {
             let texture_path = sprite
@@ -1108,6 +1114,11 @@ fn parse_node2d(value: &Value) -> Result<Box<dyn Object2d>, String> {
                 .unwrap_or("")
                 .to_string();
             let origin = parse_origin(sprite.get("origin"))?;
+            // The helper-facing sprite shape carries a `transform` alongside
+            // `texturePath`/`origin`; honour it on the sprite's node.
+            if let Some(transform) = sprite.get("transform").filter(|value| !value.is_null()) {
+                apply_transform(&mut node, Some(transform))?;
+            }
             let mut sprite2d = Sprite2d::new(texture_path, origin);
             sprite2d.node = node;
             sprite2d.additive = bool_field(sprite, "additive", false);
@@ -1169,6 +1180,9 @@ fn camera2d_json(camera: &Camera2d) -> Value {
 }
 
 pub(crate) fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
+    if !value.is_object() && !value.is_null() {
+        return Err("a 2d scene must be an object".to_string());
+    }
     let root = value
         .get("root")
         .map(parse_node2d_base)
@@ -2046,6 +2060,35 @@ mod tests {
     }
 
     #[test]
+    fn scene2d_sprite_transform_is_applied() {
+        let scene = json!({
+            "root": {
+                "children": [{
+                    "sprite": {
+                        "texturePath": "sb/dot.png",
+                        "origin": "Centre",
+                        "transform": { "position": { "keys": [
+                            { "time": 0.0, "value": [0.0, 0.0] },
+                            { "time": 100.0, "value": [100.0, 0.0] } ] } }
+                    }
+                }]
+            }
+        });
+        let resolved = run(
+            "scene2d.resolve",
+            json!({ "scene": scene, "options": { "startTime": 0, "endTime": 100, "timeStep": 100 } }),
+        );
+        let move_command = resolved["value"][0]["commands"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|command| command["kind"] == "move")
+            .unwrap();
+        assert_eq!(move_command["start"]["value"]["x"], 0.0);
+        assert_eq!(move_command["end"]["value"]["x"], 100.0);
+    }
+
+    #[test]
     fn scene2d_node_timeline_composes_and_round_trips() {
         // The root's timeline adds +40x in local space on top of its static +10x.
         let scene = json!({
@@ -2303,5 +2346,44 @@ mod tests {
             json!({ "commands": commands, "kind": "fade", "easing": "InQuad", "samples": 4 }),
         );
         assert!(applied["value"].as_array().unwrap().len() > 1);
+    }
+
+    #[test]
+    fn scene3d_bake_helpers_embed_scene2d_subtrees() {
+        let world = json!({
+            "nodes": [{
+                "sprite": "sb/3d.png",
+                "scene2d": {
+                    "root": {
+                        "children": [{
+                            "sprite": { "texturePath": "sb/2d.png", "origin": "Centre" }
+                        }]
+                    }
+                }
+            }],
+            "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }] },
+            "options": { "endTime": 0 }
+        });
+        let baked = run("scene3d.bakeWorld", json!({ "world": world.clone() }));
+        let serialized = baked["value"].to_string();
+        assert!(serialized.contains("sb/3d.png"), "{serialized}");
+        assert!(serialized.contains("sb/2d.png"), "{serialized}");
+
+        let scene = run(
+            "scene3d.bakeScene",
+            json!({ "worlds3d": [world], "options": { "endTime": 0 } }),
+        );
+        let serialized = scene["value"].to_string();
+        assert!(serialized.contains("sb/2d.png"), "{serialized}");
+
+        let invalid = run(
+            "scene3d.bakeWorld",
+            json!({
+                "world": {
+                    "nodes": [{ "sprite": "sb/3d.png", "scene2d": { "root": { "children": "bad" } } }]
+                }
+            }),
+        );
+        assert!(invalid["error"].is_string(), "{invalid}");
     }
 }

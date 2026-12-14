@@ -11,7 +11,9 @@ pub fn generate_scene3d(value: &Value) -> String {
         Err(error) => return error_json(&error.to_string()),
     };
     let (mut root, camera, options) = build_scene(&input);
-    attach_scene2d(&mut root, &input.nodes);
+    if let Err(error) = attach_scene2d(&mut root, &input.nodes) {
+        return error_json(&error);
+    }
     let world = World3d {
         root,
         camera,
@@ -22,39 +24,28 @@ pub fn generate_scene3d(value: &Value) -> String {
         .unwrap_or_else(|error| error_json(&error.to_string()))
 }
 
-fn attach_scene2d(node: &mut Node3d, inputs: &[NodeInput]) {
-    for (child, input) in node.children.iter_mut().zip(inputs) {
-        if let Some(value) = input.scene2d.as_ref() {
-            if let Ok(scene) = parse_scene2d(value) {
-                if let Some(slot) = child.scene2d_mut() {
-                    *slot = Some(Box::new(scene.root));
-                }
-            }
-        }
-        attach_scene2d_children(child.as_mut(), &input.children);
-    }
-}
-
-fn attach_scene2d_children(
+/// Embeds the `scene2d` subtrees described by `inputs` onto the matching
+/// children of `node`, propagating parse errors instead of dropping content.
+pub(crate) fn attach_scene2d(
     node: &mut dyn osb_runtime::storyboarding3d::Object3d,
     inputs: &[NodeInput],
-) {
+) -> Result<(), String> {
     for (child, input) in node.children_mut().iter_mut().zip(inputs) {
         if let Some(value) = input.scene2d.as_ref() {
-            if let Ok(scene) = parse_scene2d(value) {
-                if let Some(slot) = child.scene2d_mut() {
-                    *slot = Some(Box::new(scene.root));
-                }
+            let scene = parse_scene2d(value)?;
+            if let Some(slot) = child.scene2d_mut() {
+                *slot = Some(Box::new(scene.root));
             }
         }
-        attach_scene2d_children(child.as_mut(), &input.children);
+        attach_scene2d(child.as_mut(), &input.children)?;
     }
+    Ok(())
 }
 
 use serde_json::{json, Value};
 
 use osb_runtime::storyboarding::Scene2dOptions;
-use osb_runtime::storyboarding3d::{build_scene, Bake3dInput, Node3d, NodeInput, World3d};
+use osb_runtime::storyboarding3d::{build_scene, Bake3dInput, NodeInput, World3d};
 
 use crate::helpers::parse_scene2d;
 use crate::{error_json, to_json};

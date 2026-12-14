@@ -476,15 +476,24 @@ fn command(runtime: &mut OsbTKRuntime, value: &Value) -> String {
             vec2(value, "end"),
             easing,
         ),
-        "flipH" | "flipV" | "additive" | "parameter" => commands.parameter(
-            handle,
-            start,
-            end,
-            parameter_type(value),
-            scalar(value, "start"),
-            scalar(value, "end"),
-            easing,
-        ),
+        "flipH" | "flipV" | "additive" | "parameter" => {
+            let kind = value.get("kind").and_then(Value::as_str).unwrap_or("");
+            let parameter = match kind {
+                "flipH" => ParameterType::FlipHorizontal,
+                "flipV" => ParameterType::FlipVertical,
+                "additive" => ParameterType::Additive,
+                _ => parameter_type(value),
+            };
+            commands.parameter(
+                handle,
+                start,
+                end,
+                parameter,
+                scalar(value, "start"),
+                scalar(value, "end"),
+                easing,
+            )
+        }
         other => return error_json(&format!("unknown command: {other}")),
     }
     to_json(&OkResult { ok: true })
@@ -809,6 +818,56 @@ mod tests {
             .expect("move command");
         assert_eq!(move_command["start"]["kind"], "vector2");
         assert!(commands.iter().any(|command| command["kind"] == "fade"));
+    }
+
+    #[test]
+    fn parameter_command_kinds_default_to_matching_parameters() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let handle = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer.createSprite", "layer": "Foreground", "path": "sb/dot.png" }),
+        );
+        let (layer, sprite) = (
+            handle["layer"].as_u64().unwrap(),
+            handle["sprite"].as_u64().unwrap(),
+        );
+        run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sprite.command", "kind": "additive", "layer": layer, "sprite": sprite,
+                "startTime": 0, "endTime": 100, "easing": "None", "start": 1, "end": 1
+            }),
+        );
+        run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sprite.command", "kind": "flipV", "layer": layer, "sprite": sprite,
+                "startTime": 0, "endTime": 100, "easing": "None", "start": 1, "end": 1
+            }),
+        );
+        let state = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.stateAt", "layer": layer, "sprite": sprite, "time": 50 }),
+        );
+        assert_eq!(state["additive"], true);
+        let storyboard = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.storyboard" }),
+        );
+        let commands = storyboard["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|entry| entry["identifier"] == "Foreground")
+            .unwrap()["sprites"][0]["commands"]
+            .as_array()
+            .unwrap();
+        assert!(commands
+            .iter()
+            .any(|command| { command["start"]["value"]["additive"].is_number() }));
+        assert!(commands
+            .iter()
+            .any(|command| { command["start"]["value"]["flipVertical"].is_number() }));
     }
 
     #[test]

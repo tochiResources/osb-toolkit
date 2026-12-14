@@ -136,10 +136,10 @@ pub struct Camera3dInput {
     /// Camera up-vector keyframes.
     #[serde(default)]
     pub up: Vec<Keyframe3>,
-    /// Vertical FOV keyframes (radians).
+    /// Vertical FOV keyframes (degrees).
     #[serde(default)]
     pub vertical_fov: Vec<Keyframe1>,
-    /// Horizontal FOV keyframes (radians).
+    /// Horizontal FOV keyframes (degrees).
     #[serde(default)]
     pub horizontal_fov: Vec<Keyframe1>,
     /// Near-clip keyframes.
@@ -278,6 +278,8 @@ pub enum CommandKind {
     Color,
     /// An additive-blend toggle.
     Additive,
+    /// A horizontal flip (`P,H`).
+    FlipH,
 }
 
 /// A baked command's endpoint value.

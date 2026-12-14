@@ -1163,6 +1163,36 @@
         }
       }
     },
+    "/bridge/Optimize.optimizeStoryboard": {
+      "post": {
+        "tags": [
+          "Optimize"
+        ],
+        "operationId": "Optimize.optimizeStoryboard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptimizeStoryboardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The optimized `.osb` text and stats",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptimizeResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Parsing.exportOsu": {
       "post": {
         "tags": [
@@ -3184,7 +3214,7 @@
             "items": {
               "$ref": "#/components/schemas/Keyframe1"
             },
-            "description": "Horizontal FOV keyframes (radians)."
+            "description": "Horizontal FOV keyframes (degrees)."
           },
           "nearClip": {
             "type": "array",
@@ -3237,7 +3267,7 @@
             "items": {
               "$ref": "#/components/schemas/Keyframe1"
             },
-            "description": "Vertical FOV keyframes (radians)."
+            "description": "Vertical FOV keyframes (degrees)."
           }
         }
       },
@@ -3298,7 +3328,8 @@
           "rotate",
           "fade",
           "color",
-          "additive"
+          "additive",
+          "flipH"
         ]
       },
       "CommandRequest": {
@@ -5872,6 +5903,24 @@
             "type": "integer",
             "description": "Trigger groups flattened into top-level commands.",
             "minimum": 0
+          }
+        }
+      },
+      "OptimizeStoryboardRequest": {
+        "type": "object",
+        "description": "A live-model optimization/export request.",
+        "required": [
+          "storyboard",
+          "options"
+        ],
+        "properties": {
+          "options": {
+            "$ref": "#/components/schemas/OptimizeOptionsInput",
+            "description": "The optimization options."
+          },
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The storyboard model (`Generator.storyboard` shape)."
           }
         }
       },

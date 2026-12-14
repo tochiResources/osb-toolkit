@@ -7,8 +7,11 @@ import moe.tochi.osbtk.model.OptimizeOsuRequest;
 import moe.tochi.osbtk.model.OptimizeOsuResult;
 import moe.tochi.osbtk.model.OptimizeRequest;
 import moe.tochi.osbtk.model.OptimizeResult;
+import moe.tochi.osbtk.model.OptimizeStoryboardRequest;
+import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.client.OptimizeOptions;
 import moe.tochi.osbtk.client.OptimizeOsuOptions;
+import moe.tochi.osbtk.client.OptimizeStoryboardOptions;
 import java.util.List;
 
 /**
@@ -71,5 +74,30 @@ public final class Optimize {
     public OptimizeOsuResult optimizeOsu(OptimizeOsuOptions options) throws ApiException {
         return api.optimizeOsu(new OptimizeOsuRequest()
             .text(options.text));
+    }
+
+    /**
+     * A live-model optimization/export request.
+     *
+     * @param options The optimization options.
+     * @param storyboard The storyboard model (`Generator.storyboard` shape).
+     *
+     * @return The optimized `.osb` text and stats
+     */
+    public OptimizeResult optimizeStoryboard(OptimizeOptionsInput options, Storyboard storyboard) throws ApiException {
+        return optimizeStoryboard(OptimizeStoryboardOptions.builder().options(options).storyboard(storyboard).build());
+    }
+
+    /**
+     * A live-model optimization/export request.
+     *
+     * @param options A live-model optimization/export request.
+     *
+     * @return The optimized `.osb` text and stats
+     */
+    public OptimizeResult optimizeStoryboard(OptimizeStoryboardOptions options) throws ApiException {
+        return api.optimizeStoryboard(new OptimizeStoryboardRequest()
+            .options(options.options)
+            .storyboard(options.storyboard));
     }
 }

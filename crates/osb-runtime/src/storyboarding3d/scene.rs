@@ -114,10 +114,58 @@ impl BakedSprite {
 }
 
 fn time_bounds(sprite: &BakedSprite) -> (f64, f64) {
-    let keyframes = sprite.position.keyframes();
-    match (keyframes.first(), keyframes.last()) {
-        (Some(first), Some(last)) => (first.time, last.time),
-        _ => (0.0, 0.0),
+    let mut start = f64::INFINITY;
+    let mut end = f64::NEG_INFINITY;
+    let mut include = |bounds: Option<(f64, f64)>| {
+        if let Some((first, last)) = bounds {
+            start = start.min(first);
+            end = end.max(last);
+        }
+    };
+    include(
+        sprite
+            .position
+            .keyframes()
+            .first()
+            .zip(sprite.position.keyframes().last())
+            .map(|(first, last)| (first.time, last.time)),
+    );
+    include(
+        sprite
+            .scale
+            .keyframes()
+            .first()
+            .zip(sprite.scale.keyframes().last())
+            .map(|(first, last)| (first.time, last.time)),
+    );
+    include(
+        sprite
+            .rotation
+            .keyframes()
+            .first()
+            .zip(sprite.rotation.keyframes().last())
+            .map(|(first, last)| (first.time, last.time)),
+    );
+    include(
+        sprite
+            .opacity
+            .keyframes()
+            .first()
+            .zip(sprite.opacity.keyframes().last())
+            .map(|(first, last)| (first.time, last.time)),
+    );
+    include(
+        sprite
+            .color
+            .keyframes()
+            .first()
+            .zip(sprite.color.keyframes().last())
+            .map(|(first, last)| (first.time, last.time)),
+    );
+    if start.is_finite() && end.is_finite() {
+        (start, end)
+    } else {
+        (0.0, 0.0)
     }
 }
 
@@ -186,6 +234,7 @@ pub fn bake(
         scale.simplify_2d(options.tolerance_2d, options.decimals);
         rotation.simplify_1d(options.tolerance_1d, options.decimals);
         opacity.simplify_1d(options.tolerance_1d, options.decimals);
+        color.simplify_color(options.tolerance_1d, options.decimals);
         sprites.push(BakedSprite {
             sprite_path: leaf.sprite_path.clone(),
             origin: leaf.origin,
@@ -257,9 +306,12 @@ fn sample_times(options: &BakeOptions, sample_all: &impl Fn(f64) -> Vec<SpriteSt
     if !options.adaptive_sampling {
         let mut times = Vec::new();
         let mut time = start;
-        while time < end + 5.0 {
+        while time <= end + 1e-9 {
             times.push(time);
             time += step;
+        }
+        if times.last().is_none_or(|&last| last < end - 1e-9) {
+            times.push(end);
         }
         if times.is_empty() {
             times.push(start);
@@ -312,10 +364,15 @@ fn interval_error(a: &[SpriteState], b: &[SpriteState], mid: &[SpriteState]) -> 
         let dsy = sm.scale.y - lerp(sa.scale.y, sb.scale.y);
         let drot = (sm.rotation - lerp(sa.rotation, sb.rotation)).abs();
         let dop = (sm.opacity - lerp(sa.opacity, sb.opacity)).abs();
+        let dcol = (sm.color.r - lerp(sa.color.r, sb.color.r))
+            .abs()
+            .max((sm.color.g - lerp(sa.color.g, sb.color.g)).abs())
+            .max((sm.color.b - lerp(sa.color.b, sb.color.b)).abs());
         let candidate = (dx * dx + dy * dy).sqrt()
             + (dsx * dsx + dsy * dsy).sqrt()
             + drot * 100.0
-            + dop * 100.0;
+            + dop * 100.0
+            + dcol * 100.0;
         error = error.max(candidate);
     }
     error

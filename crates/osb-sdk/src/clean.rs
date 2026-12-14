@@ -362,6 +362,15 @@ pub struct OptimizeOsuOptions {
     pub text: String,
 }
 
+/// A live-model optimization/export request.
+#[derive(Clone, Debug)]
+pub struct OptimizeStoryboardOptions {
+    /// The optimization options.
+    pub options: models::OptimizeOptionsInput,
+    /// The storyboard model (`Generator.storyboard` shape).
+    pub storyboard: models::Storyboard,
+}
+
 /// An `.osz` export request.
 #[derive(Clone, Debug)]
 pub struct OszExportOptions {
@@ -901,6 +910,13 @@ impl Optimize {
         options: OptimizeOsuOptions,
     ) -> Result<models::OptimizeOsuResult, Error> {
         crate::Client::optimize_osu(&options.text)
+    }
+
+    pub fn optimize_storyboard(
+        &self,
+        options: OptimizeStoryboardOptions,
+    ) -> Result<models::OptimizeResult, Error> {
+        crate::Client::optimize_storyboard(options.storyboard, options.options)
     }
 }
 

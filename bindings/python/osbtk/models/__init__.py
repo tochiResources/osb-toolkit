@@ -118,6 +118,7 @@ from osbtk.models.optimize_osu_stats import OptimizeOsuStats
 from osbtk.models.optimize_request import OptimizeRequest
 from osbtk.models.optimize_result import OptimizeResult
 from osbtk.models.optimize_stats import OptimizeStats
+from osbtk.models.optimize_storyboard_request import OptimizeStoryboardRequest
 from osbtk.models.optional_point_result import OptionalPointResult
 from osbtk.models.osb_layer import OsbLayer
 from osbtk.models.osb_loop_type import OsbLoopType

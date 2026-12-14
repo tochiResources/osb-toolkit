@@ -694,6 +694,22 @@ public sealed class OptimizeOptions
 }
 
 /// <summary>
+/// A live-model optimization/export request.
+/// </summary>
+public sealed class OptimizeStoryboardOptions
+{
+    /// <summary>
+    /// The optimization options.
+    /// </summary>
+    public OptimizeOptionsInput Options { get; set; }
+
+    /// <summary>
+    /// The storyboard model (`Generator.storyboard` shape).
+    /// </summary>
+    public Storyboard Storyboard { get; set; }
+}
+
+/// <summary>
 /// An `.osz` export request.
 /// </summary>
 public sealed class OszExportOptions

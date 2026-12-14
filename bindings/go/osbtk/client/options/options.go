@@ -330,6 +330,14 @@ type OptimizeOptions struct {
 	Text string
 }
 
+// A live-model optimization/export request.
+type OptimizeStoryboardOptions struct {
+	// The optimization options.
+	Options osbtk.OptimizeOptionsInput
+	// The storyboard model (`Generator.storyboard` shape).
+	Storyboard osbtk.Storyboard
+}
+
 // An `.osz` export request.
 type OszExportOptions struct {
 	// The files to pack (they are stored under their base names).

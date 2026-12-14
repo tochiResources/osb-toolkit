@@ -586,6 +586,124 @@ class SdkTests(unittest.TestCase):
         )
         self.assertAlmostEqual(anchor["z"], 42.0, 6)
 
+    def test_exports_a_live_storyboard_model_and_round_trips(self) -> None:
+        class Rich(Generator):
+            def generate(self) -> None:
+                layer = self.get_layer("Foreground")
+                dot = layer.create_sprite("sb/dot.png", "Centre", {"x": 320.0, "y": 240.0})
+                dot.move("OutQuad", 0, 1000, {"x": 320.0, "y": 240.0}, {"x": 320.0, "y": 200.0})
+                dot.fade("None", 0, 200, 0.0, 1.0)
+                dot.additive(0, 100)
+                dot.flip_h(100, 200)
+                dot.flip_v(200, 300)
+                dot.start_loop_group(400, 2)
+                dot.scale("OutQuad", 0, 200, 1.0, 2.0)
+                dot.end_group()
+                dot.start_trigger_group("Passing", 100, 300, 1)
+                dot.fade("None", 0, 100, 1.0, 0.0)
+                dot.end_group()
+                lyrics = self.get_layer("Lyrics")
+                line = lyrics.create_sprite("sb/lyric.png", "Centre", {"x": 100.0, "y": 100.0})
+                line.fade("None", 0, 500, 0.0, 1.0)
+
+        effect = Rich()
+        try:
+            effect.generate()
+            storyboard = effect.storyboard()
+            result = osb.optimize.optimize_storyboard(OptimizeOptionsInput(), storyboard)
+            self.assertIn('"sb/lyric.png"', result.osb)
+            self.assertIn("L,400,2", result.osb)
+            self.assertIn("T,Passing", result.osb)
+            self.assertIn("P,", result.osb)
+            report = osb.diagnostics.diagnose_osb(result.osb)
+            self.assertEqual(report.error_count, 0)
+            self.assertEqual(report.warning_count, 0)
+            self.assertGreaterEqual(osb.parsing.parse_osb(result.osb).sprite_count, 2)
+
+            flat = osb.optimize.optimize_storyboard(
+                OptimizeOptionsInput(flatten_loops=True, flatten_triggers=True), storyboard
+            )
+            self.assertNotIn("\n L,", flat.osb)
+            self.assertNotIn("\n T,", flat.osb)
+            self.assertGreater(flat.stats.loops_flattened, 0)
+            self.assertGreater(flat.stats.triggers_flattened, 0)
+
+            runtime = Runtime()
+            try:
+                runtime._native.import_osb(result.osb)
+                reimported = runtime.generator.storyboard()
+                again = osb.optimize.optimize_storyboard(OptimizeOptionsInput(), reimported)
+                self.assertEqual(again.osb, result.osb)
+            finally:
+                runtime.close()
+        finally:
+            effect.close()
+
+    def test_command_helpers_preserve_parameter_subtypes(self) -> None:
+        commands = [
+            {
+                "kind": "parameter",
+                "startTime": 0.0,
+                "endTime": 100.0,
+                "easing": "None",
+                "start": {"kind": "parameter", "value": {"additive": 1.0}},
+                "end": {"kind": "parameter", "value": {"additive": 1.0}},
+            },
+            {
+                "kind": "parameter",
+                "startTime": 100.0,
+                "endTime": 200.0,
+                "easing": "None",
+                "start": {"kind": "parameter", "value": {"flipHorizontal": 1.0}},
+                "end": {"kind": "parameter", "value": {"flipHorizontal": 1.0}},
+            },
+        ]
+        scaled = osb.helpers.transform_commands(
+            commands, "parameter", "keyframe.scaleKeyframes", {"factor": 2.0}
+        )
+        self.assertEqual(len(scaled), 2)
+        self.assertEqual(scaled[0]["start"]["value"], {"additive": 2.0})
+        self.assertEqual(scaled[0]["end"]["value"], {"additive": 2.0})
+        self.assertEqual(scaled[1]["start"]["value"], {"flipHorizontal": 2.0})
+        self.assertEqual(scaled[1]["end"]["value"], {"flipHorizontal": 2.0})
+
+    def test_scene2d_honours_sprite_transform_and_inheritance_flags(self) -> None:
+        scene = {
+            "root": {
+                "transform": {
+                    "position": {"keys": [{"time": 0.0, "value": [10.0, 0.0]}]},
+                    "opacity": {"keys": [{"time": 0.0, "value": [0.5]}]},
+                },
+                "inheritsOpacity": False,
+                "inheritsTransform": False,
+                "children": [
+                    {
+                        "sprite": {
+                            "texturePath": "sb/dot.png",
+                            "origin": "Centre",
+                            "transform": {
+                                "position": {
+                                    "keys": [
+                                        {"time": 0.0, "value": [0.0, 0.0]},
+                                        {"time": 100.0, "value": [100.0, 0.0]},
+                                    ]
+                                }
+                            },
+                        }
+                    }
+                ],
+            }
+        }
+        resolved = osb.helpers.resolve_scene2d(
+            scene, {"startTime": 0.0, "endTime": 100.0, "timeStep": 100.0}
+        )
+        commands = resolved[0]["commands"]
+        move = next(command for command in commands if command["kind"] == "move")
+        self.assertAlmostEqual(move["start"]["value"]["x"], 0.0, 6)
+        self.assertAlmostEqual(move["end"]["value"]["x"], 100.0, 6)
+        fade = next(command for command in commands if command["kind"] == "fade")
+        self.assertAlmostEqual(fade["start"]["value"], 1.0, 6)
+
     def test_renders_shapes(self) -> None:
         info = osb.image_gen.render_shapes(
             32,

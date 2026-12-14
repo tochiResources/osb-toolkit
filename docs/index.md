@@ -4,7 +4,7 @@ layout: home
 hero:
   name: osbTK
   text: osu! storyboarding toolkit
-  tagline: A Rust-first engine and typed SDKs for building osu! storyboards.
+  tagline: Typed SDKs for building osu! storyboards.
   actions:
     - theme: brand
       text: Get started
@@ -14,12 +14,16 @@ hero:
       link: /how-it-works
 
 features:
-  - title: Rust source of truth
-    details: The engine, wire contract and docs are written once in Rust; every SDK and binding is generated or thin.
-  - title: Seven SDKs
-    details: TypeScript, C#, Python, Go, Java, C++ and Rust share one OpenAPI contract and one native bridge.
-  - title: 2D and 3D scenes
-    details: Layers, sprites, nodes, cameras, meshes, keyframes, timelines, loops and triggers.
-  - title: Host plug-ins
-    details: The After Effects, Premiere Pro and DaVinci Resolve plug-ins consume this runtime.
+  - title: 7 SDKs
+    details: JavaScript/TypeScript, C#, Python, Go, Java, C++ and Rust share one OpenAPI contract and one native bridge.
+  - title: General API
+    details: Layers, sprites, scenes, nodes, cameras, keyframes, loops, triggers, and much more!
+  - title: Pipelines
+    details: .osb/.osu/.osz -> importers/exporters, .osb -> video, 3D <-> 2D, etc.
+  - title: Image processing
+    details: Manipulate and generate image bitmaps using various of methods such as masking, image filters, transforms and splitting.
+  - title: Super Fast
+    details: Communicates with the native bridge utilizing your GPU & CPU cores for maximum performance.
+  - title: Diagnostics
+    details: Provides insightful diagnostics such as overlapped commands, out-of-bound sprites, 
 ---

@@ -188,7 +188,7 @@ class Sprite:
         parameter: str,
         start_time: float,
         end_time: float,
-        start: float = 0.0,
+        start: float = 1.0,
         end: float = 1.0,
         easing: str = "None",
     ) -> "Sprite":

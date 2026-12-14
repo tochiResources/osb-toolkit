@@ -241,7 +241,7 @@ public class Camera3dInput {
   }
 
   /**
-   * Horizontal FOV keyframes (radians).
+   * Horizontal FOV keyframes (degrees).
    * @return horizontalFov
    */
   @javax.annotation.Nullable
@@ -430,7 +430,7 @@ public class Camera3dInput {
   }
 
   /**
-   * Vertical FOV keyframes (radians).
+   * Vertical FOV keyframes (degrees).
    * @return verticalFov
    */
   @javax.annotation.Nullable

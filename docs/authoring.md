@@ -48,6 +48,19 @@ osb.io.writeText('storyboard.out.osb', exported);
 console.log(parsed.spriteCount, stats);
 ```
 
+To export the **live authored model** (the object returned by
+`Generator.storyboard()`) rather than `.osb` text, use
+`Optimize.optimizeStoryboard`:
+
+```ts
+const model = await runtime.generator.storyboard();
+const { osb: text, stats } = await osb.optimize.optimizeStoryboard({}, model);
+```
+
+With all options off it serializes the model to `.osb`; the same options as
+`optimizeOsb` apply (deduplication, merging, splitting, flattening loops and
+triggers, sprite de-duplication and ordering).
+
 The same operations are `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (C#),
 `osb.Parsing.parseOsb` / `osb.Optimize.optimizeOsb` (Java),
 `osb.parsing.parse_osb` / `osb.optimize.optimize_osb` (Python),

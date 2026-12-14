@@ -73,6 +73,61 @@ const fieldOverrides: Record<string, CppField[]> = {
       default: 'false',
       doc: 'Whether to deduplicate commands.',
     },
+    {
+      name: 'remove_redundant',
+      type: 'bool',
+      default: 'false',
+      doc: 'Remove zero-duration no-op commands.',
+    },
+    {
+      name: 'merge_adjacent',
+      type: 'bool',
+      default: 'false',
+      doc: 'Merge adjacent continuous commands.',
+    },
+    {
+      name: 'split_threshold',
+      type: 'std::optional<double>',
+      doc: 'Split commands longer than this many milliseconds.',
+    },
+    {
+      name: 'flatten_loops',
+      type: 'bool',
+      default: 'false',
+      doc: 'Expand loop groups into top-level commands.',
+    },
+    {
+      name: 'flatten_triggers',
+      type: 'bool',
+      default: 'false',
+      doc: 'Expand trigger groups into top-level commands.',
+    },
+    {
+      name: 'deduplicate_sprites',
+      type: 'bool',
+      default: 'false',
+      doc: 'Remove duplicate sprites on a layer.',
+    },
+    {
+      name: 'sort_sprites',
+      type: 'bool',
+      default: 'false',
+      doc: 'Sort sprites by their earliest command time.',
+    },
+  ],
+  OptimizeStoryboardRequest: [
+    {
+      name: 'storyboard_json',
+      type: 'std::string',
+      default: '"{}"',
+      doc: 'The storyboard model as JSON.',
+    },
+    {
+      name: 'options_json',
+      type: 'std::string',
+      default: '"{}"',
+      doc: 'The optimization options as JSON.',
+    },
   ],
   HelperRequest: [
     { name: 'name', type: 'std::string', default: '""', doc: 'The helper name.' },
@@ -830,7 +885,20 @@ function cppBody(tag: string, op: Operation): string {
     case 'Media.exportStoryboard':
       return 'return impl_.export_storyboard(request_json(options));';
     case 'Optimize.optimizeOsb':
-      return 'return impl_.optimize_osb(options.text, options.deduplicate);';
+      return [
+        'std::string optimize = "{\\"deduplicate\\":" + std::string(options.deduplicate ? "true" : "false");',
+        'if (options.remove_redundant) optimize += ",\\"removeRedundant\\":true";',
+        'if (options.merge_adjacent) optimize += ",\\"mergeAdjacent\\":true";',
+        'if (options.split_threshold) optimize += ",\\"splitThreshold\\":" + sdk::detail::number(*options.split_threshold);',
+        'if (options.flatten_loops) optimize += ",\\"flattenLoops\\":true";',
+        'if (options.flatten_triggers) optimize += ",\\"flattenTriggers\\":true";',
+        'if (options.deduplicate_sprites) optimize += ",\\"deduplicateSprites\\":true";',
+        'if (options.sort_sprites) optimize += ",\\"sortSprites\\":true";',
+        'optimize += "}";',
+        'return impl_.optimize_osb_with_options(options.text, optimize);',
+      ].join('\n');
+    case 'Optimize.optimizeStoryboard':
+      return 'return impl_.optimize_storyboard(options.storyboard_json, options.options_json);';
     case 'Optimize.optimizeOsu':
       return 'return impl_.optimize_osu(options.text);';
     case 'Scene2d.generate':

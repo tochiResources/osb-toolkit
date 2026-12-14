@@ -208,6 +208,8 @@ pub mod optimize_result;
 pub use self::optimize_result::OptimizeResult;
 pub mod optimize_stats;
 pub use self::optimize_stats::OptimizeStats;
+pub mod optimize_storyboard_request;
+pub use self::optimize_storyboard_request::OptimizeStoryboardRequest;
 pub mod optional_point_result;
 pub use self::optional_point_result::OptionalPointResult;
 pub mod osb_layer;

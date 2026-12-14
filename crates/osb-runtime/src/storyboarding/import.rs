@@ -214,7 +214,7 @@ fn apply_command(storyboard: &mut Storyboard, current: &Option<(String, usize)>,
                 Some("V") => ParameterType::FlipVertical,
                 _ => return,
             };
-            sprite.parameter(start, end, parameter, 0.0, 1.0, Easing::None);
+            sprite.parameter(start, end, parameter, 1.0, 1.0, easing);
         }
         _ => {}
     }

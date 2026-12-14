@@ -574,8 +574,39 @@ fn apply_command_channel_with(
         .filter(|(command_kind, _)| *command_kind != kind)
         .cloned()
         .collect();
-    let template = parameter_template(commands, kind);
-    let keys = channel_keys(channel, kind, template);
+    let parameter_commands: Vec<&Command> = commands
+        .iter()
+        .filter(|(command_kind, _)| *command_kind == kind)
+        .map(|(_, command)| command)
+        .collect();
+    let subtype_at = |time: f64, index: usize| -> Option<ParameterTypeValue> {
+        if kind != CommandType::Parameter {
+            return None;
+        }
+        parameter_commands
+            .iter()
+            .find(|command| time >= command.start_time && time < command.end_time)
+            .or_else(|| parameter_commands.get(index))
+            .or_else(|| parameter_commands.last())
+            .and_then(|command| match command.start_value {
+                CommandValue::Parameter(value) => Some(value),
+                _ => None,
+            })
+    };
+    let keys = channel_keys(channel);
+    let coerce = |value: CommandValue, subtype: Option<ParameterTypeValue>| -> CommandValue {
+        if kind != CommandType::Parameter {
+            return value;
+        }
+        let scalar = value.as_scalar();
+        CommandValue::Parameter(match subtype {
+            Some(ParameterTypeValue::FlipHorizontal(_)) => {
+                ParameterTypeValue::FlipHorizontal(scalar)
+            }
+            Some(ParameterTypeValue::FlipVertical(_)) => ParameterTypeValue::FlipVertical(scalar),
+            _ => ParameterTypeValue::Additive(scalar),
+        })
+    };
     // A channel key carries the easing of its outgoing segment; when it is linear
     // (`None`), the caller's `easing_for` fallback applies (e.g. a flattened
     // channel re-attaches the original command's easing).
@@ -589,28 +620,31 @@ fn apply_command_channel_with(
     if keys.len() == 1 {
         if let Some((start, end)) = range {
             let easing = pick(keys[0].2, start, 0);
+            let value = coerce(keys[0].1, subtype_at(start, 0));
             out.push((
                 kind,
                 Command {
                     start_time: start,
                     end_time: end,
                     easing,
-                    start_value: keys[0].1,
-                    end_value: keys[0].1,
+                    start_value: value,
+                    end_value: value,
                 },
             ));
         }
     } else {
         for (index, pair) in keys.windows(2).enumerate() {
             let easing = pick(pair[0].2, pair[0].0, index);
+            // A single command must use one parameter subtype for both endpoints.
+            let subtype = subtype_at(pair[0].0, index);
             out.push((
                 kind,
                 Command {
                     start_time: pair[0].0,
                     end_time: pair[1].0,
                     easing,
-                    start_value: pair[0].1,
-                    end_value: pair[1].1,
+                    start_value: coerce(pair[0].1, subtype),
+                    end_value: coerce(pair[1].1, subtype),
                 },
             ));
         }
@@ -619,22 +653,12 @@ fn apply_command_channel_with(
     out
 }
 
-fn channel_keys(
-    channel: &Channel,
-    kind: CommandType,
-    template: Option<ParameterTypeValue>,
-) -> Vec<(f64, CommandValue, Easing)> {
+fn channel_keys(channel: &Channel) -> Vec<(f64, CommandValue, Easing)> {
     match channel {
         Channel::Scalar(kv) => kv
             .keyframes()
             .iter()
-            .map(|key| {
-                (
-                    key.time,
-                    coerce_value(kind, CommandValue::Scalar(key.value), template),
-                    key.easing,
-                )
-            })
+            .map(|key| (key.time, CommandValue::Scalar(key.value), key.easing))
             .collect(),
         Channel::Vector2(kv) => kv
             .keyframes()
@@ -658,38 +682,6 @@ fn channel_keys(
             .map(|key| (key.time, CommandValue::Color(key.value), key.easing))
             .collect(),
     }
-}
-
-/// A parameter command's sub-kind, taken from an existing command of that kind so
-/// a resolved numeric channel is written back as the right parameter.
-fn parameter_template(commands: &[KindedCommand], kind: CommandType) -> Option<ParameterTypeValue> {
-    commands.iter().find_map(|(command_kind, command)| {
-        if *command_kind != kind {
-            return None;
-        }
-        match command.start_value {
-            CommandValue::Parameter(value) => Some(value),
-            _ => None,
-        }
-    })
-}
-
-/// Wraps a resolved value into the shape `kind` expects: a numeric channel for a
-/// `Parameter` kind becomes a parameter payload with the command's sub-kind.
-fn coerce_value(
-    kind: CommandType,
-    value: CommandValue,
-    template: Option<ParameterTypeValue>,
-) -> CommandValue {
-    if kind != CommandType::Parameter {
-        return value;
-    }
-    let scalar = value.as_scalar();
-    CommandValue::Parameter(match template {
-        Some(ParameterTypeValue::FlipHorizontal(_)) => ParameterTypeValue::FlipHorizontal(scalar),
-        Some(ParameterTypeValue::FlipVertical(_)) => ParameterTypeValue::FlipVertical(scalar),
-        _ => ParameterTypeValue::Additive(scalar),
-    })
 }
 
 /// Builds a `CommandValue` of the same shape as `template` holding `scalar`.

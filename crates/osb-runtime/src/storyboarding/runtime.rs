@@ -94,7 +94,7 @@ impl Storyboard {
         if let Some(&index) = self.layer_index.get(&name) {
             return index;
         }
-        let osb_layer = OsbLayer::from_name(&name).unwrap_or_default();
+        let osb_layer = OsbLayer::from_name(&name).unwrap_or(OsbLayer::Foreground);
         let index = self.segments.len();
         self.segments.push(Layer::named(name.clone(), osb_layer));
         self.layer_index.insert(name, index);

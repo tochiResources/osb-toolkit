@@ -14,6 +14,7 @@ import type { RgbaColor } from '../models/RgbaColor';
 import type { Scene2dInput } from '../models/Scene2dInput';
 import type { Scene3dInput } from '../models/Scene3dInput';
 import type { Shape } from '../models/Shape';
+import type { Storyboard } from '../models/Storyboard';
 import type { Vector2 } from '../models/Vector2';
 
 /**
@@ -722,6 +723,24 @@ export interface OptimizeOptions {
 
 export function isOptimizeOptions(value: unknown): value is OptimizeOptions {
     return typeof value === 'object' && value !== null && ('options' in value && 'text' in value);
+}
+
+/**
+ * A live-model optimization/export request.
+ */
+export interface OptimizeStoryboardOptions {
+    /**
+     * The optimization options.
+     */
+    options: OptimizeOptionsInput;
+    /**
+     * The storyboard model (`Generator.storyboard` shape).
+     */
+    storyboard: Storyboard;
+}
+
+export function isOptimizeStoryboardOptions(value: unknown): value is OptimizeStoryboardOptions {
+    return typeof value === 'object' && value !== null && ('options' in value && 'storyboard' in value);
 }
 
 /**

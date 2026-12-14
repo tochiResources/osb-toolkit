@@ -79,7 +79,7 @@ export class Curve {
         const options: BooleanOptions = isBooleanOptions(optionsOrClip)
             ? optionsOrClip
             : ({ clip: optionsOrClip, operation: operation, subject: subject } as BooleanOptions);
-        return this.api.boolean(options);
+        return this.api._boolean(options);
     }
 
     /**

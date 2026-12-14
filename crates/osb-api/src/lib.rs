@@ -56,7 +56,7 @@ pub use media::{
 pub use model::{AnimationMeta, Handle, LayerHandle, SpriteInfo, SpriteState};
 pub use optimize::{
     OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
-    OptimizeResult, OptimizeStats,
+    OptimizeResult, OptimizeStats, OptimizeStoryboardRequest,
 };
 pub use osb_runtime::mapset::OszManifest;
 pub use request::{

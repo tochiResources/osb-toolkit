@@ -51,7 +51,7 @@ export interface Camera3dInput {
      */
     farClip?: Array<Keyframe1>;
     /**
-     * Horizontal FOV keyframes (radians).
+     * Horizontal FOV keyframes (degrees).
      */
     horizontalFov?: Array<Keyframe1>;
     /**
@@ -79,7 +79,7 @@ export interface Camera3dInput {
      */
     up?: Array<Keyframe3>;
     /**
-     * Vertical FOV keyframes (radians).
+     * Vertical FOV keyframes (degrees).
      */
     verticalFov?: Array<Keyframe1>;
 }

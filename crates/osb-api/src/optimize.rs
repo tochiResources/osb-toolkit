@@ -5,6 +5,8 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
+use crate::storyboard::Storyboard;
+
 pub use osb_runtime::optimize::OptimizeStats;
 
 /// An `.osb` optimization request.
@@ -12,6 +14,15 @@ pub use osb_runtime::optimize::OptimizeStats;
 pub struct OptimizeRequest {
     /// The `.osb` storyboard text.
     pub text: String,
+    /// The optimization options.
+    pub options: OptimizeOptionsInput,
+}
+
+/// A live-model optimization/export request.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+pub struct OptimizeStoryboardRequest {
+    /// The storyboard model (`Generator.storyboard` shape).
+    pub storyboard: Storyboard,
     /// The optimization options.
     pub options: OptimizeOptionsInput,
 }

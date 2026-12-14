@@ -503,6 +503,9 @@ impl NodeInput {
 
     /// Scales every keyframe time about `anchor` by `factor` (the whole subtree).
     pub fn retime(&mut self, factor: f64, anchor: f64) {
+        if let Some(delay) = &mut self.frame_delay {
+            *delay *= factor;
+        }
         retime_3(&mut self.position, factor, anchor);
         retime_3(&mut self.scale, factor, anchor);
         retime_3(&mut self.rotation, factor, anchor);

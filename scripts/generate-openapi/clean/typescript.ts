@@ -109,7 +109,14 @@ function tsDoc(
   return `${lines.join('\n')}\n`;
 }
 
+function tsApiMethodName(name: string): string {
+  // OpenAPI Generator escapes the `boolean` operation method with a leading
+  // underscore because it collides with the TypeScript primitive type.
+  return name === 'boolean' ? '_boolean' : name;
+}
+
 function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
+  const apiMethod = tsApiMethodName(op.name);
   const result = tsResultType(tag, op);
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const isLayer = tag === 'Layer';
@@ -143,16 +150,16 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
 
   const info = cleanResultInfo(tag, op);
   if (info.kind === 'sprite') {
-    statement = `        const handle = await this.api.${op.name}(${call});\n        return new Sprite(this.sprites, handle.layer ?? this.handle, handle.sprite ?? 0);`;
+    statement = `        const handle = await this.api.${apiMethod}(${call});\n        return new Sprite(this.sprites, handle.layer ?? this.handle, handle.sprite ?? 0);`;
   } else if (info.kind === 'layerObject') {
     statement = `        const handle = await this.api.createSegment(${call});\n        return new Layer(this.api, this.sprites, handle.layer ?? this.handle);`;
   } else if (info.kind === 'void') {
-    statement = `        await this.api.${op.name}(${call});`;
+    statement = `        await this.api.${apiMethod}(${call});`;
   } else if (info.property) {
-    const value = `(await this.api.${op.name}(${call})).${info.property}`;
+    const value = `(await this.api.${apiMethod}(${call})).${info.property}`;
     statement = `        return ${info.kind === 'point' ? `${value} ?? null` : value};`;
   } else {
-    statement = `        return this.api.${op.name}(${call});`;
+    statement = `        return this.api.${apiMethod}(${call});`;
   }
 
   const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
@@ -344,7 +351,7 @@ function emitTypeScript(contract: Contract): void {
       const option = optionFor(contract, op);
       if (option && option.properties.length > 0) {
         options.add(option.name);
-        if (option.properties.length < 8) guards.add(tsGuardName(option));
+        if (option.properties.length > 0) guards.add(tsGuardName(option));
       }
     }
     if (options.size) {

@@ -39,7 +39,9 @@ public enum CommandKind {
   
   COLOR("color"),
   
-  ADDITIVE("additive");
+  ADDITIVE("additive"),
+  
+  FLIP_H("flipH");
 
   private String value;
 

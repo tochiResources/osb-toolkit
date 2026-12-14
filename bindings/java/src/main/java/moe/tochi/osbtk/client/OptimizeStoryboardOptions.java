@@ -1,0 +1,49 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.OptimizeOptionsInput;
+import moe.tochi.osbtk.model.Storyboard;
+import java.util.List;
+
+/**
+ * A live-model optimization/export request.
+ */
+public final class OptimizeStoryboardOptions {
+    /**
+     * The optimization options.
+     */
+    public final OptimizeOptionsInput options;
+    /**
+     * The storyboard model (`Generator.storyboard` shape).
+     */
+    public final Storyboard storyboard;
+
+    private OptimizeStoryboardOptions(Builder builder) {
+        this.options = builder.options;
+        this.storyboard = builder.storyboard;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private OptimizeOptionsInput options;
+        private Storyboard storyboard;
+
+        public Builder options(OptimizeOptionsInput value) {
+            this.options = value;
+            return this;
+        }
+
+        public Builder storyboard(Storyboard value) {
+            this.storyboard = value;
+            return this;
+        }
+
+        public OptimizeStoryboardOptions build() {
+            java.util.Objects.requireNonNull(options, "options");
+            java.util.Objects.requireNonNull(storyboard, "storyboard");
+            return new OptimizeStoryboardOptions(this);
+        }
+    }
+}

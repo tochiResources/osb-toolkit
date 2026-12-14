@@ -83,7 +83,7 @@ export class Runtime {
 
   /** Runs a transaction op directly against the native handle. */
   private op(op: string): Record<string, unknown> {
-    const value = JSON.parse(this.handle.exec(JSON.stringify({ op }))) as Record<string, unknown>;
+    const value = this.handle.exec({ op }) as Record<string, unknown>;
     if (typeof value.error === 'string') {
       throw new Error(value.error);
     }

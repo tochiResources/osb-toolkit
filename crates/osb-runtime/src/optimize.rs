@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::animations::Easing;
+use crate::math::Color4;
 use crate::storyboarding::{
     Command, CommandType, CommandValue, ExportItem, Loop, OsbSprite, ParameterTypeValue,
     Storyboard, Trigger,
@@ -255,7 +256,10 @@ pub fn merge_commands(
         if let Some((last_kind, last)) = out.last_mut() {
             let touching = (last.end_time - command.start_time).abs() <= tolerance;
             let continuous = values_close(&last.end_value, &command.start_value, tolerance);
-            if *last_kind == kind && touching && continuous {
+            // Merging two commands into one linear span is only safe for linear
+            // (non-eased) segments; merging eased segments changes their curve.
+            let linear = last.easing == Easing::None && command.easing == Easing::None;
+            if *last_kind == kind && touching && continuous && linear {
                 last.end_time = command.end_time;
                 last.end_value = command.end_value;
                 continue;
@@ -278,14 +282,28 @@ fn values_close(a: &CommandValue, b: &CommandValue, tolerance: f64) -> bool {
                 <= tolerance
         }
         (CommandValue::Parameter(x), CommandValue::Parameter(y)) => {
-            (x.value() - y.value()).abs() <= tolerance
+            matches!(
+                (x, y),
+                (
+                    ParameterTypeValue::FlipHorizontal(_),
+                    ParameterTypeValue::FlipHorizontal(_)
+                ) | (
+                    ParameterTypeValue::FlipVertical(_),
+                    ParameterTypeValue::FlipVertical(_)
+                ) | (
+                    ParameterTypeValue::Additive(_),
+                    ParameterTypeValue::Additive(_)
+                )
+            ) && (x.value() - y.value()).abs() <= tolerance
         }
         _ => false,
     }
 }
 
 fn can_merge(first: &Command, second: &Command) -> bool {
-    first.easing == second.easing
+    // Only linear spans can be merged without changing the easing shape.
+    first.easing == Easing::None
+        && second.easing == Easing::None
         && first.end_time == second.start_time
         && first.end_value == second.start_value
         && first.end_time >= first.start_time
@@ -380,7 +398,7 @@ fn export_sprite(out: &mut String, layer: &str, sprite: &OsbSprite) {
 
 fn export_loop(out: &mut String, loop_group: &Loop) {
     out.push_str(&format!(
-        " L,{}, {}\n",
+        " L,{},{}\n",
         number(loop_group.start_time),
         loop_group.count
     ));
@@ -444,15 +462,25 @@ fn command_line(kind: CommandType, command: &Command) -> Option<String> {
         ),
         CommandType::Rotate => format!("R,{easing},{start},{end},{start_scalar},{end_scalar}"),
         CommandType::Fade => format!("F,{easing},{start},{end},{start_scalar},{end_scalar}"),
-        CommandType::Color | CommandType::ColorHsb => format!(
-            "C,{easing},{start},{end},{},{},{},{},{},{}",
-            channel(start_color.r),
-            channel(start_color.g),
-            channel(start_color.b),
-            channel(end_color.r),
-            channel(end_color.g),
-            channel(end_color.b)
-        ),
+        CommandType::Color | CommandType::ColorHsb => {
+            let (start_color, end_color) = if kind == CommandType::ColorHsb {
+                (
+                    Color4::from_hsb(start_color.r, start_color.g, start_color.b, start_color.a),
+                    Color4::from_hsb(end_color.r, end_color.g, end_color.b, end_color.a),
+                )
+            } else {
+                (start_color, end_color)
+            };
+            format!(
+                "C,{easing},{start},{end},{},{},{},{},{},{}",
+                channel(start_color.r),
+                channel(start_color.g),
+                channel(start_color.b),
+                channel(end_color.r),
+                channel(end_color.g),
+                channel(end_color.b)
+            )
+        }
         CommandType::Parameter => {
             let letter = parameter_letter(&command.start_value)?;
             format!("P,{easing},{start},{end},{letter}")
@@ -473,7 +501,7 @@ fn parameter_letter(value: &CommandValue) -> Option<&'static str> {
 }
 
 fn channel(value: f64) -> String {
-    number((value * 255.0).round())
+    number((value.clamp(0.0, 1.0) * 255.0).round())
 }
 
 /// Formats a float without a trailing `.0` (matching the `.osb` style).

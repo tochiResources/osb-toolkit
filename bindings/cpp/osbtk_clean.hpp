@@ -645,12 +645,34 @@ struct OptimizeOptions {
     std::string text = "";
     /// Whether to deduplicate commands.
     bool deduplicate = false;
+    /// Remove zero-duration no-op commands.
+    bool remove_redundant = false;
+    /// Merge adjacent continuous commands.
+    bool merge_adjacent = false;
+    /// Split commands longer than this many milliseconds.
+    std::optional<double> split_threshold;
+    /// Expand loop groups into top-level commands.
+    bool flatten_loops = false;
+    /// Expand trigger groups into top-level commands.
+    bool flatten_triggers = false;
+    /// Remove duplicate sprites on a layer.
+    bool deduplicate_sprites = false;
+    /// Sort sprites by their earliest command time.
+    bool sort_sprites = false;
 };
 
 /// An `.osu` optimization request.
 struct OptimizeOsuOptions {
     /// The `.osu` beatmap text.
     std::string text = "";
+};
+
+/// A live-model optimization/export request.
+struct OptimizeStoryboardOptions {
+    /// The storyboard model as JSON.
+    std::string storyboard_json = "{}";
+    /// The optimization options as JSON.
+    std::string options_json = "{}";
 };
 
 /// An `.osz` export request.
@@ -1652,12 +1674,26 @@ public:
 
     /// An `.osb` optimization request.
     Json optimize_osb(const OptimizeOptions& options) const {
-        return impl_.optimize_osb(options.text, options.deduplicate);
+        std::string optimize = "{\"deduplicate\":" + std::string(options.deduplicate ? "true" : "false");
+        if (options.remove_redundant) optimize += ",\"removeRedundant\":true";
+        if (options.merge_adjacent) optimize += ",\"mergeAdjacent\":true";
+        if (options.split_threshold) optimize += ",\"splitThreshold\":" + sdk::detail::number(*options.split_threshold);
+        if (options.flatten_loops) optimize += ",\"flattenLoops\":true";
+        if (options.flatten_triggers) optimize += ",\"flattenTriggers\":true";
+        if (options.deduplicate_sprites) optimize += ",\"deduplicateSprites\":true";
+        if (options.sort_sprites) optimize += ",\"sortSprites\":true";
+        optimize += "}";
+        return impl_.optimize_osb_with_options(options.text, optimize);
     }
 
     /// An `.osu` optimization request.
     Json optimize_osu(const OptimizeOsuOptions& options) const {
         return impl_.optimize_osu(options.text);
+    }
+
+    /// A live-model optimization/export request.
+    Json optimize_storyboard(const OptimizeStoryboardOptions& options) const {
+        return impl_.optimize_storyboard(options.storyboard_json, options.options_json);
     }
 
 private:

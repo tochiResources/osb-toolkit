@@ -114,16 +114,13 @@ fn timing_point_line(point: &ControlPoint) -> String {
         -100.0 / point.speed_multiplier.max(1e-6)
     };
     let uninherited = if point.timing_change { 1 } else { 0 };
-    let effects = if point.omit_first_bar_line { 8 } else { 0 };
+    let effects = point.effect_flags | if point.omit_first_bar_line { 8 } else { 0 };
     format!(
-        "{},{},{},2,{},{},{},{}",
+        "{},{},4,0,0,100,{},{}",
         number(point.time),
         number(beat),
-        "4",
-        "0",
-        "100",
-        uninherited | point.effect_flags | effects,
-        "0"
+        uninherited,
+        effects
     )
 }
 
@@ -132,11 +129,13 @@ fn hit_object_line(object: &HitObject) -> String {
     let time = number(object.start_time);
     let new_combo = if object.new_combo { 4 } else { 0 };
     match &object.kind {
-        HitObjectKind::Circle => format!("{x},{y},{time},{}", 1 | new_combo),
+        HitObjectKind::Circle => {
+            format!("{x},{y},{time},{},0,0:0:0:0:", 1 | new_combo)
+        }
         HitObjectKind::Slider(path) => {
             let definition = slider_definition(path);
             format!(
-                "{x},{y},{time},{},0,{}, {}, {}",
+                "{x},{y},{time},{},0,{},{},{}",
                 { 2 | new_combo },
                 definition,
                 object.repeats.max(1),
@@ -177,10 +176,13 @@ fn channel(value: f64) -> u8 {
 
 fn number(value: f64) -> String {
     if value.fract() == 0.0 && value.abs() < 1e15 {
-        format!("{}", value as i64)
-    } else {
-        let text = format!("{value}");
+        return format!("{}", value as i64);
+    }
+    let text = format!("{value}");
+    if text.contains('.') && !text.contains(['e', 'E']) {
         text.trim_end_matches('0').trim_end_matches('.').to_string()
+    } else {
+        text
     }
 }
 

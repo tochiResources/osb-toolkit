@@ -24,6 +24,7 @@ export const CommandKind = {
     Fade: 'fade',
     Color: 'color',
     Additive: 'additive',
+    FlipH: 'flipH',
 } as const;
 export type CommandKind = typeof CommandKind[keyof typeof CommandKind];
 

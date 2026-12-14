@@ -105,6 +105,7 @@
 - [OptimizeRequest](./OptimizeRequest.md)
 - [OptimizeResult](./OptimizeResult.md)
 - [OptimizeStats](./OptimizeStats.md)
+- [OptimizeStoryboardRequest](./OptimizeStoryboardRequest.md)
 - [OptionalPointResult](./OptionalPointResult.md)
 - [OsbLayer](./OsbLayer.md)
 - [OsbLoopType](./OsbLoopType.md)
@@ -222,6 +223,7 @@ directly (shown as `—`).
 | [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Curve`](../core/Curve.md) |
 | [`OptimizeOsuRequest`](./OptimizeOsuRequest.md) | `OptimizeOsuOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OptimizeRequest`](./OptimizeRequest.md) | `OptimizeOptions` | [`Optimize`](../libraries/Optimize.md) |
+| [`OptimizeStoryboardRequest`](./OptimizeStoryboardRequest.md) | `OptimizeStoryboardOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OszExportRequest`](./OszExportRequest.md) | `OszExportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`OszImportRequest`](./OszImportRequest.md) | `OszImportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md) |

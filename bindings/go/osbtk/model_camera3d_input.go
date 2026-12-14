@@ -27,7 +27,7 @@ type Camera3dInput struct {
 	DofRange []Keyframe1 `json:"dofRange,omitempty"`
 	// Far-clip keyframes.
 	FarClip []Keyframe1 `json:"farClip,omitempty"`
-	// Horizontal FOV keyframes (radians).
+	// Horizontal FOV keyframes (degrees).
 	HorizontalFov []Keyframe1 `json:"horizontalFov,omitempty"`
 	// Near-clip keyframes.
 	NearClip []Keyframe1 `json:"nearClip,omitempty"`
@@ -41,7 +41,7 @@ type Camera3dInput struct {
 	Target []Keyframe3 `json:"target,omitempty"`
 	// Camera up-vector keyframes.
 	Up []Keyframe3 `json:"up,omitempty"`
-	// Vertical FOV keyframes (radians).
+	// Vertical FOV keyframes (degrees).
 	VerticalFov []Keyframe1 `json:"verticalFov,omitempty"`
 }
 

@@ -10,10 +10,10 @@ use osb_api::{
     EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsuRequest, ExportOsuResult,
     ExtractAudioRequest, ExtractFramesRequest, FftResult, FitRequest, FitResult,
     GetOriginVectorRequest, ImageProcessRequest, InScreenBoundsRequest, LineIntersectRequest,
-    OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult,
-    OptionalPointResult, OszExportRequest, OszImportRequest, ParseOsbResult, PathRequest,
-    PointListResult, RenderShapesRequest, ScalarResult, SimplifyRequest, StoryboardVideoRequest,
-    StrokeRequest, VersionResult,
+    OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
+    OptimizeResult, OptimizeStoryboardRequest, OptionalPointResult, OszExportRequest,
+    OszImportRequest, ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest,
+    ScalarResult, SimplifyRequest, StoryboardVideoRequest, StrokeRequest, VersionResult,
 };
 use osb_core::curve::{Curve, Vec2};
 use osb_runtime::animations::Easing;
@@ -73,6 +73,7 @@ pub fn exec(request: &str) -> String {
         "Diagnostics.diagnoseOsb" => diagnose_osb_op(&value),
         "Diagnostics.diagnoseOsu" => diagnose_osu_op(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
+        "Optimize.optimizeStoryboard" => optimize_storyboard_op(&value),
         "Optimize.optimizeOsu" => optimize_osu_op(&value),
         "Image.info" => image_info_op(&value),
         "Image.process" => image_process_op(&value),
@@ -487,19 +488,35 @@ fn optimize_osb_op(value: &Value) -> String {
     };
     let mut storyboard = Storyboard::new();
     osb_runtime::storyboarding::import_osb(&mut storyboard, &request.text);
-    let options = osb_runtime::optimize::OptimizeOptions {
-        remove_redundant: request.options.remove_redundant.unwrap_or(false),
-        deduplicate: request.options.deduplicate.unwrap_or(false),
-        merge_adjacent: request.options.merge_adjacent.unwrap_or(false),
-        split_threshold: request.options.split_threshold,
-        flatten_loops: request.options.flatten_loops.unwrap_or(false),
-        flatten_triggers: request.options.flatten_triggers.unwrap_or(false),
-        deduplicate_sprites: request.options.deduplicate_sprites.unwrap_or(false),
-        sort_sprites: request.options.sort_sprites.unwrap_or(false),
-    };
+    let options = optimize_options(&request.options);
     let stats = osb_runtime::optimize::optimize_storyboard(&mut storyboard, &options);
     let osb = osb_runtime::optimize::export_osb(&storyboard);
     to_json(&OptimizeResult { osb, stats })
+}
+
+fn optimize_storyboard_op(value: &Value) -> String {
+    let request: OptimizeStoryboardRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut storyboard = request.storyboard.to_runtime();
+    let options = optimize_options(&request.options);
+    let stats = osb_runtime::optimize::optimize_storyboard(&mut storyboard, &options);
+    let osb = osb_runtime::optimize::export_osb(&storyboard);
+    to_json(&OptimizeResult { osb, stats })
+}
+
+fn optimize_options(options: &OptimizeOptionsInput) -> osb_runtime::optimize::OptimizeOptions {
+    osb_runtime::optimize::OptimizeOptions {
+        remove_redundant: options.remove_redundant.unwrap_or(false),
+        deduplicate: options.deduplicate.unwrap_or(false),
+        merge_adjacent: options.merge_adjacent.unwrap_or(false),
+        split_threshold: options.split_threshold,
+        flatten_loops: options.flatten_loops.unwrap_or(false),
+        flatten_triggers: options.flatten_triggers.unwrap_or(false),
+        deduplicate_sprites: options.deduplicate_sprites.unwrap_or(false),
+        sort_sprites: options.sort_sprites.unwrap_or(false),
+    }
 }
 
 fn optimize_osu_op(value: &Value) -> String {

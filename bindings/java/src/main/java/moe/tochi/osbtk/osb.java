@@ -1714,32 +1714,32 @@ public final class osb {
 
         /** {@code FlipH}. */
         public Sprite flipH(double startTime, double endTime) throws ApiException {
-            return add("flipH", startTime, endTime, Easing.NONE, 0, 1, null);
+            return add("flipH", startTime, endTime, Easing.NONE, 1, 1, null);
         }
 
         /** {@code FlipH} (instant). */
         public Sprite flipH(double time) throws ApiException {
-            return add("flipH", time, time, Easing.NONE, 0, 1, null);
+            return add("flipH", time, time, Easing.NONE, 1, 1, null);
         }
 
         /** {@code FlipV}. */
         public Sprite flipV(double startTime, double endTime) throws ApiException {
-            return add("flipV", startTime, endTime, Easing.NONE, 0, 1, null);
+            return add("flipV", startTime, endTime, Easing.NONE, 1, 1, null);
         }
 
         /** {@code FlipV} (instant). */
         public Sprite flipV(double time) throws ApiException {
-            return add("flipV", time, time, Easing.NONE, 0, 1, null);
+            return add("flipV", time, time, Easing.NONE, 1, 1, null);
         }
 
         /** {@code Additive}. */
         public Sprite additive(double startTime, double endTime) throws ApiException {
-            return add("additive", startTime, endTime, Easing.NONE, 0, 1, null);
+            return add("additive", startTime, endTime, Easing.NONE, 1, 1, null);
         }
 
         /** {@code Additive} (instant). */
         public Sprite additive(double time) throws ApiException {
-            return add("additive", time, time, Easing.NONE, 0, 1, null);
+            return add("additive", time, time, Easing.NONE, 1, 1, null);
         }
 
         /** {@code Parameter}. */

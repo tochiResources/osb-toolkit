@@ -184,6 +184,8 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::diagnose_osu(&options.text)';
     case 'Optimize.optimizeOsb':
       return 'crate::Client::optimize_osb(&options.text, options.options)';
+    case 'Optimize.optimizeStoryboard':
+      return 'crate::Client::optimize_storyboard(options.storyboard, options.options)';
     case 'Optimize.optimizeOsu':
       return 'crate::Client::optimize_osu(&options.text)';
     case 'Image.info':

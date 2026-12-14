@@ -2,8 +2,9 @@ import { OptimizeAPI } from '../../api/OptimizeAPI';
 import type { OptimizeOptionsInput } from '../../models/OptimizeOptionsInput';
 import type { OptimizeOsuResult } from '../../models/OptimizeOsuResult';
 import type { OptimizeResult } from '../../models/OptimizeResult';
-import type { OptimizeOptions, OptimizeOsuOptions } from '../options';
-import { isOptimizeOptions, isOptimizeOsuOptions } from '../options';
+import type { Storyboard } from '../../models/Storyboard';
+import type { OptimizeOptions, OptimizeOsuOptions, OptimizeStoryboardOptions } from '../options';
+import { isOptimizeOptions, isOptimizeOsuOptions, isOptimizeStoryboardOptions } from '../options';
 
 /**
  * The clean `Optimize` client.
@@ -60,5 +61,29 @@ export class Optimize {
             ? optionsOrText
             : ({ text: optionsOrText } as OptimizeOsuOptions);
         return this.api.optimizeOsu(options);
+    }
+
+    /**
+     * A live-model optimization/export request.
+     *
+     * @param options The optimization options.
+     * @param storyboard The storyboard model (`Generator.storyboard` shape).
+     *
+     * @returns The optimized `.osb` text and stats
+     */
+    async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard): Promise<OptimizeResult>;
+    /**
+     * A live-model optimization/export request.
+     *
+     * @param options A live-model optimization/export request.
+     *
+     * @returns The optimized `.osb` text and stats
+     */
+    async optimizeStoryboard(options: OptimizeStoryboardOptions): Promise<OptimizeResult>;
+    async optimizeStoryboard(optionsOrOptions?: OptimizeStoryboardOptions | OptimizeOptionsInput, storyboard?: Storyboard): Promise<OptimizeResult> {
+        const options: OptimizeStoryboardOptions = isOptimizeStoryboardOptions(optionsOrOptions)
+            ? optionsOrOptions
+            : ({ options: optionsOrOptions, storyboard: storyboard } as OptimizeStoryboardOptions);
+        return this.api.optimizeStoryboard(options);
     }
 }

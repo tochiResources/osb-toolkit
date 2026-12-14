@@ -43,3 +43,14 @@ func (c *Optimize) OptimizeOsu(ctx context.Context, options clean.OptimizeOsuOpt
 	body := osbtk.NewOptimizeOsuRequest(options.Text)
 	return c.api.OptimizeOsu(ctx).OptimizeOsuRequest(*body).Execute()
 }
+
+// OptimizeStoryboard: A live-model optimization/export request.
+//
+// ctx: The request context.
+// options: A live-model optimization/export request.
+//
+// returns: The optimized `.osb` text and stats
+func (c *Optimize) OptimizeStoryboard(ctx context.Context, options clean.OptimizeStoryboardOptions) (*osbtk.OptimizeResult, *http.Response, error) {
+	body := osbtk.NewOptimizeStoryboardRequest(options.Options, options.Storyboard)
+	return c.api.OptimizeStoryboard(ctx).OptimizeStoryboardRequest(*body).Execute()
+}

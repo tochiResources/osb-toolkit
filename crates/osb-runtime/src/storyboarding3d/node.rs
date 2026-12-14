@@ -931,7 +931,11 @@ impl Object3d for Mesh3d {
                 .and_then(|name| self.materials.get(name))
                 .cloned()
                 .unwrap_or_default();
-            let count = if face.indices.len() == 3 { 2 } else { 1 };
+            let count = match self.face_point_count(face) {
+                3 => 2,
+                4.. => 1,
+                _ => 0,
+            };
             for index in 0..count {
                 out.push(LeafMeta {
                     sprite_path: path.clone(),
@@ -985,6 +989,17 @@ impl Object3d for Mesh3d {
                 }
             }
         }
+    }
+}
+
+impl Mesh3d {
+    /// The number of valid vertices a face resolves to; `leaves` and `sample`
+    /// use the same count so culled/degenerate faces stay aligned.
+    fn face_point_count(&self, face: &Face) -> usize {
+        face.indices
+            .iter()
+            .filter(|index| (**index as usize) < self.vertices.len())
+            .count()
     }
 }
 

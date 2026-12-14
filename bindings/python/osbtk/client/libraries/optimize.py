@@ -6,7 +6,9 @@ from ...models.optimize_osu_request import OptimizeOsuRequest
 from ...models.optimize_osu_result import OptimizeOsuResult
 from ...models.optimize_request import OptimizeRequest
 from ...models.optimize_result import OptimizeResult
-from ..options import OptimizeOptions, OptimizeOsuOptions, to_kwargs
+from ...models.optimize_storyboard_request import OptimizeStoryboardRequest
+from ...models.storyboard import Storyboard
+from ..options import OptimizeOptions, OptimizeOsuOptions, OptimizeStoryboardOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -87,3 +89,37 @@ class Optimize:
         """
         options = args[0] if args and isinstance(args[0], OptimizeOsuOptions) else OptimizeOsuOptions(*args, **kwargs)
         return self._api.optimize_osu(OptimizeOsuRequest(**to_kwargs(options)))
+
+    @overload
+    def optimize_storyboard(self, options: OptimizeOptionsInput, storyboard: Storyboard) -> OptimizeResult:
+        """A live-model optimization/export request.
+
+        Args:
+            options: The optimization options.
+            storyboard: The storyboard model (`Generator.storyboard` shape).
+
+        Returns:
+            The optimized `.osb` text and stats
+        """
+        ...
+
+    @overload
+    def optimize_storyboard(self, options: OptimizeStoryboardOptions) -> OptimizeResult:
+        """A live-model optimization/export request.
+
+        Args:
+            options: A live-model optimization/export request.
+
+        Returns:
+            The optimized `.osb` text and stats
+        """
+        ...
+
+    def optimize_storyboard(self, *args: object, **kwargs: object) -> OptimizeResult:
+        """A live-model optimization/export request.
+
+        Returns:
+            The optimized `.osb` text and stats
+        """
+        options = args[0] if args and isinstance(args[0], OptimizeStoryboardOptions) else OptimizeStoryboardOptions(*args, **kwargs)
+        return self._api.optimize_storyboard(OptimizeStoryboardRequest(**to_kwargs(options)))

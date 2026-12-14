@@ -61,7 +61,16 @@ impl HitObject {
                     return self.position;
                 }
                 let progress = ((time - self.start_time) / duration).clamp(0.0, 1.0);
-                path.position_at(progress)
+                let repeats = self.repeats.max(1);
+                let cycle = (progress * repeats as f64).clamp(0.0, repeats as f64);
+                let index = (cycle.floor() as u32).min(repeats - 1);
+                let local = cycle - index as f64;
+                let path_progress = if index.is_multiple_of(2) {
+                    local
+                } else {
+                    1.0 - local
+                };
+                path.position_at(path_progress)
             }
             _ => self.position,
         }

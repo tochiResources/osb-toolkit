@@ -26,7 +26,7 @@ pub struct Camera3dInput {
     /// Far-clip keyframes.
     #[serde(rename = "farClip", skip_serializing_if = "Option::is_none")]
     pub far_clip: Option<Vec<models::Keyframe1>>,
-    /// Horizontal FOV keyframes (radians).
+    /// Horizontal FOV keyframes (degrees).
     #[serde(rename = "horizontalFov", skip_serializing_if = "Option::is_none")]
     pub horizontal_fov: Option<Vec<models::Keyframe1>>,
     /// Near-clip keyframes.
@@ -52,7 +52,7 @@ pub struct Camera3dInput {
     /// Camera up-vector keyframes.
     #[serde(rename = "up", skip_serializing_if = "Option::is_none")]
     pub up: Option<Vec<models::Keyframe3>>,
-    /// Vertical FOV keyframes (radians).
+    /// Vertical FOV keyframes (degrees).
     #[serde(rename = "verticalFov", skip_serializing_if = "Option::is_none")]
     pub vertical_fov: Option<Vec<models::Keyframe1>>,
 }

@@ -27,6 +27,8 @@ pub enum CommandKind {
     Color,
     #[serde(rename = "additive")]
     Additive,
+    #[serde(rename = "flipH")]
+    FlipH,
 }
 
 impl std::fmt::Display for CommandKind {
@@ -38,6 +40,7 @@ impl std::fmt::Display for CommandKind {
             Self::Fade => write!(f, "fade"),
             Self::Color => write!(f, "color"),
             Self::Additive => write!(f, "additive"),
+            Self::FlipH => write!(f, "flipH"),
         }
     }
 }

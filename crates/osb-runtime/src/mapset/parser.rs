@@ -16,6 +16,12 @@ pub fn parse_osu(text: &str) -> RuntimeResult<Beatmap> {
         if line.is_empty() || line.starts_with("//") {
             continue;
         }
+        if let Some(version) = line.strip_prefix("osu file format v") {
+            if let Ok(parsed) = version.trim().parse::<u32>() {
+                beatmap.format_version = parsed;
+            }
+            continue;
+        }
         if line.starts_with('[') && line.ends_with(']') {
             section = line[1..line.len() - 1].to_string();
             continue;

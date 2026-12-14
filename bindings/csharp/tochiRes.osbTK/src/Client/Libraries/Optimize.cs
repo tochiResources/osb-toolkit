@@ -49,4 +49,20 @@ public sealed class Optimize
     /// <param name="options">An `.osu` optimization request.</param>
     /// <returns>The optimized `.osu` text and stats</returns>
     public OptimizeOsuResult OptimizeOsu(OptimizeOsuOptions options) => api.OptimizeOsu(new OptimizeOsuRequest(options.Text));
+
+    /// <summary>
+    /// A live-model optimization/export request.
+    /// </summary>
+    /// <param name="Options">The optimization options.</param>
+    /// <param name="Storyboard">The storyboard model (`Generator.storyboard` shape).</param>
+    /// <returns>The optimized `.osb` text and stats</returns>
+    public OptimizeResult OptimizeStoryboard(OptimizeOptionsInput Options, Storyboard Storyboard) =>
+        OptimizeStoryboard(new OptimizeStoryboardOptions { Options = Options, Storyboard = Storyboard });
+
+    /// <summary>
+    /// A live-model optimization/export request.
+    /// </summary>
+    /// <param name="options">A live-model optimization/export request.</param>
+    /// <returns>The optimized `.osb` text and stats</returns>
+    public OptimizeResult OptimizeStoryboard(OptimizeStoryboardOptions options) => api.OptimizeStoryboard(new OptimizeStoryboardRequest(options.Options, options.Storyboard));
 }

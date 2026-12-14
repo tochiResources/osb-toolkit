@@ -341,6 +341,18 @@ impl Client {
         call(json!({ "op": "Optimize.optimizeOsu", "text": text }))
     }
 
+    /// Optimizes a live storyboard model and serializes it to `.osb` text.
+    pub fn optimize_storyboard(
+        storyboard: Storyboard,
+        options: OptimizeOptionsInput,
+    ) -> Result<OptimizeResult, Error> {
+        call(json!({
+            "op": "Optimize.optimizeStoryboard",
+            "storyboard": storyboard,
+            "options": options,
+        }))
+    }
+
     /// Reads image metadata.
     pub fn image_info(path: &str) -> Result<ImageInfo, Error> {
         call(json!({ "op": "Image.info", "path": path }))

@@ -63,6 +63,23 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeOsuRequest"></param>
         /// <returns>ApiResponse of OptimizeOsuResult</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeStoryboardRequest"></param>
+        /// <returns>OptimizeResult</returns>
+        OptimizeResult OptimizeStoryboard(OptimizeStoryboardRequest optimizeStoryboardRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeStoryboardRequest"></param>
+        /// <returns>ApiResponse of OptimizeResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -116,6 +133,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="optimizeOsuRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OptimizeOsuResult)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OptimizeResult</returns>
+        System.Threading.Tasks.Task<OptimizeResult> OptimizeStoryboardAsync(OptimizeStoryboardRequest optimizeStoryboardRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OptimizeResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -557,6 +596,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("OptimizeOsu", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeStoryboardRequest"></param>
+        /// <returns>OptimizeResult</returns>
+        public OptimizeResult OptimizeStoryboard(OptimizeStoryboardRequest optimizeStoryboardRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OptimizeResult> localVarResponse = _OptimizeStoryboardWithHttpInfo(optimizeStoryboardRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeStoryboardRequest"></param>
+        /// <returns>ApiResponse of OptimizeResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OptimizeResult> _OptimizeStoryboardWithHttpInfo(OptimizeStoryboardRequest optimizeStoryboardRequest)
+        {
+            // verify the required parameter 'optimizeStoryboardRequest' is set
+            if (optimizeStoryboardRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'optimizeStoryboardRequest' when calling OptimizeAPI->OptimizeStoryboard");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = optimizeStoryboardRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OptimizeResult>("/bridge/Optimize.optimizeStoryboard", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OptimizeStoryboard", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OptimizeResult</returns>
+        public async System.Threading.Tasks.Task<OptimizeResult> OptimizeStoryboardAsync(OptimizeStoryboardRequest optimizeStoryboardRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OptimizeResult> localVarResponse = await _OptimizeStoryboardWithHttpInfoAsync(optimizeStoryboardRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OptimizeResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OptimizeResult>> _OptimizeStoryboardWithHttpInfoAsync(OptimizeStoryboardRequest optimizeStoryboardRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'optimizeStoryboardRequest' is set
+            if (optimizeStoryboardRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'optimizeStoryboardRequest' when calling OptimizeAPI->OptimizeStoryboard");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = optimizeStoryboardRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OptimizeResult>("/bridge/Optimize.optimizeStoryboard", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OptimizeStoryboard", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

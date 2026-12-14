@@ -26,6 +26,7 @@ const (
 	COMMANDKIND_FADE      CommandKind = "fade"
 	COMMANDKIND_COLOR     CommandKind = "color"
 	COMMANDKIND_ADDITIVE  CommandKind = "additive"
+	COMMANDKIND_FLIP_H    CommandKind = "flipH"
 )
 
 // All allowed values of CommandKind enum
@@ -36,6 +37,7 @@ var AllowedCommandKindEnumValues = []CommandKind{
 	"fade",
 	"color",
 	"additive",
+	"flipH",
 }
 
 func (v *CommandKind) UnmarshalJSON(src []byte) error {

@@ -69,7 +69,13 @@ namespace tochiRes.osbTK.Model
         /// Enum Additive for value: additive
         /// </summary>
         [EnumMember(Value = "additive")]
-        Additive = 6
+        Additive = 6,
+
+        /// <summary>
+        /// Enum FlipH for value: flipH
+        /// </summary>
+        [EnumMember(Value = "flipH")]
+        FlipH = 7
     }
 
 }

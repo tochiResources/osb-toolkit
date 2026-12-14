@@ -33,14 +33,14 @@ class Camera3dInput(BaseModel):
     dof_max_blur: Optional[List[Keyframe1]] = Field(default=None, description="Depth-of-field max-blur keyframes.", alias="dofMaxBlur")
     dof_range: Optional[List[Keyframe1]] = Field(default=None, description="Depth-of-field range keyframes.", alias="dofRange")
     far_clip: Optional[List[Keyframe1]] = Field(default=None, description="Far-clip keyframes.", alias="farClip")
-    horizontal_fov: Optional[List[Keyframe1]] = Field(default=None, description="Horizontal FOV keyframes (radians).", alias="horizontalFov")
+    horizontal_fov: Optional[List[Keyframe1]] = Field(default=None, description="Horizontal FOV keyframes (degrees).", alias="horizontalFov")
     near_clip: Optional[List[Keyframe1]] = Field(default=None, description="Near-clip keyframes.", alias="nearClip")
     position: Optional[List[Keyframe3]] = Field(default=None, description="Camera position keyframes.")
     resolution: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The output resolution `[width, height]`.")
     roll: Optional[List[Keyframe1]] = Field(default=None, description="Camera roll keyframes (radians).")
     target: Optional[List[Keyframe3]] = Field(default=None, description="Camera target keyframes.")
     up: Optional[List[Keyframe3]] = Field(default=None, description="Camera up-vector keyframes.")
-    vertical_fov: Optional[List[Keyframe1]] = Field(default=None, description="Vertical FOV keyframes (radians).", alias="verticalFov")
+    vertical_fov: Optional[List[Keyframe1]] = Field(default=None, description="Vertical FOV keyframes (degrees).", alias="verticalFov")
     __properties: ClassVar[List[str]] = ["dofFocus", "dofMaxBlur", "dofRange", "farClip", "horizontalFov", "nearClip", "position", "resolution", "roll", "target", "up", "verticalFov"]
 
     model_config = ConfigDict(

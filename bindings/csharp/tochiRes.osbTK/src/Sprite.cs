@@ -138,28 +138,28 @@ public sealed class Sprite
         );
 
     /// <summary>Adds a horizontal-flip parameter command.</summary>
-    public Sprite FlipHorizontal(double startTime, double endTime, double start = 0, double end = 1, Easing easing = Easing.None) =>
+    public Sprite FlipHorizontal(double startTime, double endTime, double start = 1, double end = 1, Easing easing = Easing.None) =>
         Add("flipH", startTime, endTime, easing, start, end);
 
     /// <summary>Adds a horizontal-flip parameter command (easing-first).</summary>
-    public Sprite FlipHorizontal(Easing easing, double startTime, double endTime, double start = 0, double end = 1) =>
+    public Sprite FlipHorizontal(Easing easing, double startTime, double endTime, double start = 1, double end = 1) =>
         FlipHorizontal(startTime, endTime, start, end, easing);
 
     /// <summary>Adds an instant horizontal-flip toggle.</summary>
     public Sprite FlipHorizontal(double time, bool flipped = true) =>
-        FlipHorizontal(time, time, flipped ? 0 : 1, flipped ? 1 : 0);
+        FlipHorizontal(time, time, flipped ? 1 : 0, flipped ? 1 : 0);
 
     /// <summary>Adds a vertical-flip parameter command.</summary>
-    public Sprite FlipVertical(double startTime, double endTime, double start = 0, double end = 1, Easing easing = Easing.None) =>
+    public Sprite FlipVertical(double startTime, double endTime, double start = 1, double end = 1, Easing easing = Easing.None) =>
         Add("flipV", startTime, endTime, easing, start, end);
 
     /// <summary>Adds a vertical-flip parameter command (easing-first).</summary>
-    public Sprite FlipVertical(Easing easing, double startTime, double endTime, double start = 0, double end = 1) =>
+    public Sprite FlipVertical(Easing easing, double startTime, double endTime, double start = 1, double end = 1) =>
         FlipVertical(startTime, endTime, start, end, easing);
 
     /// <summary>Adds an instant vertical-flip toggle.</summary>
     public Sprite FlipVertical(double time, bool flipped = true) =>
-        FlipVertical(time, time, flipped ? 0 : 1, flipped ? 1 : 0);
+        FlipVertical(time, time, flipped ? 1 : 0, flipped ? 1 : 0);
 
     /// <summary>Adds an additive-blend parameter command.</summary>
     public Sprite Additive(double startTime, double endTime, double start, double end, Easing easing = Easing.None) =>
@@ -171,7 +171,7 @@ public sealed class Sprite
 
     /// <summary>Adds an instant additive-blend toggle.</summary>
     public Sprite Additive(double time, bool additive = true) =>
-        Additive(time, time, additive ? 0 : 1, additive ? 1 : 0);
+        Additive(time, time, additive ? 1 : 0, additive ? 1 : 0);
 
     /// <summary>Adds a parameter command.</summary>
     public Sprite Parameter(ParameterType parameter, double startTime, double endTime, double start, double end, Easing easing = Easing.None) =>

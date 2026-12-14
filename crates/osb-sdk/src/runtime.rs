@@ -356,7 +356,7 @@ impl Runtime {
             start_time,
             end_time,
             ParameterType::FlipHorizontal,
-            0.0,
+            1.0,
             1.0,
             Easing::None,
         )
@@ -374,7 +374,7 @@ impl Runtime {
             start_time,
             end_time,
             ParameterType::FlipVertical,
-            0.0,
+            1.0,
             1.0,
             Easing::None,
         )

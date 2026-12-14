@@ -41,14 +41,14 @@ namespace tochiRes.osbTK.Model
         /// <param name="dofMaxBlur">Depth-of-field max-blur keyframes..</param>
         /// <param name="dofRange">Depth-of-field range keyframes..</param>
         /// <param name="farClip">Far-clip keyframes..</param>
-        /// <param name="horizontalFov">Horizontal FOV keyframes (radians)..</param>
+        /// <param name="horizontalFov">Horizontal FOV keyframes (degrees)..</param>
         /// <param name="nearClip">Near-clip keyframes..</param>
         /// <param name="position">Camera position keyframes..</param>
         /// <param name="resolution">The output resolution &#x60;[width, height]&#x60;..</param>
         /// <param name="roll">Camera roll keyframes (radians)..</param>
         /// <param name="target">Camera target keyframes..</param>
         /// <param name="up">Camera up-vector keyframes..</param>
-        /// <param name="verticalFov">Vertical FOV keyframes (radians)..</param>
+        /// <param name="verticalFov">Vertical FOV keyframes (degrees)..</param>
         public Camera3dInput(List<Keyframe1> dofFocus = default, List<Keyframe1> dofMaxBlur = default, List<Keyframe1> dofRange = default, List<Keyframe1> farClip = default, List<Keyframe1> horizontalFov = default, List<Keyframe1> nearClip = default, List<Keyframe3> position = default, List<double> resolution = default, List<Keyframe1> roll = default, List<Keyframe3> target = default, List<Keyframe3> up = default, List<Keyframe1> verticalFov = default)
         {
             this.DofFocus = dofFocus;
@@ -94,9 +94,9 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe1> FarClip { get; set; }
 
         /// <summary>
-        /// Horizontal FOV keyframes (radians).
+        /// Horizontal FOV keyframes (degrees).
         /// </summary>
-        /// <value>Horizontal FOV keyframes (radians).</value>
+        /// <value>Horizontal FOV keyframes (degrees).</value>
         [DataMember(Name = "horizontalFov", EmitDefaultValue = false)]
         public List<Keyframe1> HorizontalFov { get; set; }
 
@@ -143,9 +143,9 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe3> Up { get; set; }
 
         /// <summary>
-        /// Vertical FOV keyframes (radians).
+        /// Vertical FOV keyframes (degrees).
         /// </summary>
-        /// <value>Vertical FOV keyframes (radians).</value>
+        /// <value>Vertical FOV keyframes (degrees).</value>
         [DataMember(Name = "verticalFov", EmitDefaultValue = false)]
         public List<Keyframe1> VerticalFov { get; set; }
 

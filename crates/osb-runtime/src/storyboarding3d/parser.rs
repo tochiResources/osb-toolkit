@@ -57,12 +57,24 @@ pub struct ParsedMesh {
 
 impl ParsedMesh {
     /// Materializes the mesh into the projection model.
-    pub fn into_mesh(self, options: &ObjParseOptions) -> MeshData {
+    pub fn into_mesh(mut self, options: &ObjParseOptions) -> MeshData {
+        let mut materials = options.materials.clone();
+        let default_key = String::new();
+        if self.faces.iter().any(|face| face.material.is_none()) {
+            materials
+                .entry(default_key.clone())
+                .or_insert_with(|| options.sprite_path.clone());
+            for face in &mut self.faces {
+                if face.material.is_none() {
+                    face.material = Some(default_key.clone());
+                }
+            }
+        }
         MeshData {
             vertices: self.vertices,
             faces: self.faces,
             bitmap_size: options.bitmap_size,
-            materials: options.materials.clone(),
+            materials,
         }
     }
 }

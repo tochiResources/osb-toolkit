@@ -19,6 +19,7 @@ from ..models.rgba_color import RgbaColor
 from ..models.scene2d_input import Scene2dInput
 from ..models.scene3d_input import Scene3dInput
 from ..models.shape import Shape
+from ..models.storyboard import Storyboard
 from ..models.vector2 import Vector2
 
 @dataclass
@@ -346,6 +347,14 @@ class OptimizeOptions:
     options: OptimizeOptionsInput
     # The `.osb` storyboard text.
     text: str
+
+@dataclass
+class OptimizeStoryboardOptions:
+    """A live-model optimization/export request."""
+    # The optimization options.
+    options: OptimizeOptionsInput
+    # The storyboard model (`Generator.storyboard` shape).
+    storyboard: Storyboard
 
 @dataclass
 class OszExportOptions:

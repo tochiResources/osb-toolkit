@@ -36,3 +36,19 @@ An `.osu` optimization request.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `text` | `string` | yes | The `.osu` beatmap text. |
+
+### `optimizeStoryboard`
+
+```ts
+optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard): OptimizeResult
+optimizeStoryboard(options: OptimizeStoryboardOptions): OptimizeResult
+```
+
+**Options — `OptimizeStoryboardOptions`**
+
+A live-model optimization/export request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `options` | `OptimizeOptionsInput` | yes | The optimization options. |
+| `storyboard` | `Storyboard` | yes | The storyboard model (`Generator.storyboard` shape). |

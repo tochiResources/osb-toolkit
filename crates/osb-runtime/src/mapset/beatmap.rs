@@ -45,9 +45,8 @@ impl Beatmap {
     pub fn timing_point_at(&self, time: f64) -> Option<&ControlPoint> {
         self.timing_points
             .iter()
-            .filter(|point| point.timing_change)
-            .take_while(|point| point.time <= time)
-            .last()
+            .filter(|point| point.timing_change && point.time <= time)
+            .max_by(|a, b| a.time.total_cmp(&b.time))
             .or_else(|| self.timing_points.iter().find(|point| point.timing_change))
     }
 
@@ -63,8 +62,8 @@ impl Beatmap {
     pub fn control_point_at(&self, time: f64) -> Option<&ControlPoint> {
         self.timing_points
             .iter()
-            .take_while(|point| point.time <= time)
-            .last()
+            .filter(|point| point.time <= time)
+            .max_by(|a, b| a.time.total_cmp(&b.time))
             .or_else(|| self.timing_points.first())
     }
 
@@ -102,10 +101,18 @@ impl Beatmap {
             self.combo_colors.clone()
         };
         let mut color_index = 0usize;
-        for object in &mut self.hit_objects {
-            if object.new_combo && color_index > 0 {
-                color_index += 1;
+        let mut combo_index = 0usize;
+        for (index, object) in self.hit_objects.iter_mut().enumerate() {
+            if index == 0 || object.new_combo {
+                if index > 0 {
+                    color_index += 1;
+                }
+                combo_index = 1;
+            } else {
+                combo_index += 1;
             }
+            object.combo_index = combo_index;
+            object.combo_color_index = color_index % palette.len();
             object.color = palette[color_index % palette.len()];
         }
     }

@@ -1,5 +1,6 @@
+use osb_runtime::storyboarding::Scene2dOptions;
 use osb_runtime::storyboarding3d::{
-    bake_input, Bake3dInput, BakedCommand, BakedSprite, BakedStoryboard,
+    build_scene, Bake3dInput, BakedCommand, BakedSprite, BakedStoryboard, World3d,
 };
 use serde::Serialize;
 
@@ -50,7 +51,16 @@ pub fn bake_to_json(input: &str) -> String {
         Ok(input) => input,
         Err(error) => return error_json(&error.to_string()),
     };
-    let baked = bake_input(&input);
+    let (mut root, camera, options) = build_scene(&input);
+    if let Err(error) = crate::scene3d::attach_scene2d(&mut root, &input.nodes) {
+        return error_json(&error);
+    }
+    let world = World3d {
+        root,
+        camera,
+        ..Default::default()
+    };
+    let baked = world.baked(&options, &Scene2dOptions::default());
     serde_json::to_string(&baked_dto(&baked)).unwrap_or_else(|error| error_json(&error.to_string()))
 }
 
@@ -89,6 +99,25 @@ mod tests {
             .unwrap()
             .iter()
             .any(|command| command["kind"] == "move"));
+    }
+
+    #[test]
+    fn bakes_a_3d_node_with_an_embedded_2d_subtree() {
+        let json = bake_to_json(
+            r#"{"nodes":[{"sprite":"sb/3d.png","scene2d":{"root":{"children":[
+                    {"sprite":{"texturePath":"sb/2d.png","origin":"Centre"}}]}}}],
+                "camera":{"position":[{"time":0,"value":[0,0,5]}]},
+                "options":{"endTime":0}}"#,
+        );
+        let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+        let paths: Vec<&str> = value["sprites"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|sprite| sprite["spritePath"].as_str().unwrap())
+            .collect();
+        assert!(paths.contains(&"sb/3d.png"), "paths: {paths:?}");
+        assert!(paths.contains(&"sb/2d.png"), "paths: {paths:?}");
     }
 
     #[test]

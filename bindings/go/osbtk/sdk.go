@@ -435,17 +435,17 @@ func (s *Sprite) Parameter(parameter ParameterType, startTime, endTime, start, e
 
 // FlipH adds a horizontal-flip command (`FlipH`).
 func (s *Sprite) FlipH(startTime, endTime float64) (*Sprite, error) {
-	return s.add("flipH", startTime, endTime, EASING_NONE, 0, 1, "")
+	return s.add("flipH", startTime, endTime, EASING_NONE, 1, 1, "")
 }
 
 // FlipV adds a vertical-flip command (`FlipV`).
 func (s *Sprite) FlipV(startTime, endTime float64) (*Sprite, error) {
-	return s.add("flipV", startTime, endTime, EASING_NONE, 0, 1, "")
+	return s.add("flipV", startTime, endTime, EASING_NONE, 1, 1, "")
 }
 
 // Additive adds an additive-blend command (`Additive`).
 func (s *Sprite) Additive(startTime, endTime float64) (*Sprite, error) {
-	return s.add("additive", startTime, endTime, EASING_NONE, 0, 1, "")
+	return s.add("additive", startTime, endTime, EASING_NONE, 1, 1, "")
 }
 
 // Anchor adds an animatable origin-offset command (`Anchor`). The offset is in
