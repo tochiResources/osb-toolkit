@@ -38,19 +38,19 @@ class SdkTests(unittest.TestCase):
         self.assertTrue(osb.version())
 
     def test_parses_a_beatmap_into_the_typed_model(self) -> None:
-        beatmap = osb.storyboarding.parse_osu(OSU)
+        beatmap = osb.parsing.parse_osu(OSU)
         self.assertEqual(beatmap.audio_filename, "song.mp3")
         self.assertEqual(beatmap.hit_objects[0].kind.value, "Circle")
 
     def test_storyboarding3d_reuses_the_storyboarding_surface(self) -> None:
-        beatmap = osb.storyboarding3d.parse_osu(OSU)
+        beatmap = osb.parsing.parse_osu(OSU)
         self.assertEqual(beatmap.audio_filename, "song.mp3")
 
     def test_computes_origin_vectors_and_screen_bounds(self) -> None:
-        origin = osb.storyboarding.get_origin_vector("Centre", 100.0, 100.0)
+        origin = osb.core.get_origin_vector("Centre", 100.0, 100.0)
         self.assertAlmostEqual(origin.x, 50.0, places=6)
         self.assertTrue(
-            osb.storyboarding.in_screen_bounds(
+            osb.core.in_screen_bounds(
                 {"x": 427.0, "y": 240.0},
                 {"x": 100.0, "y": 100.0},
                 0.0,

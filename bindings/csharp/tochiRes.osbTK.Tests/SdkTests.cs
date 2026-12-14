@@ -26,7 +26,7 @@ public class SdkTests
     [Fact]
     public void ParsesABeatmapIntoTheTypedModel()
     {
-        Beatmap beatmap = Entry.Storyboarding.ParseOsu(
+        Beatmap beatmap = Entry.Parsing.ParseOsu(
             "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
                 + "[TimingPoints]\n0,500,4,2,1,100,1,0\n"
                 + "[HitObjects]\n256,192,1000,1,0\n"
@@ -519,10 +519,10 @@ public class SdkTests
     [Fact]
     public void ComputesOriginVectorsAndScreenBounds()
     {
-        Vector2 origin = Entry.Storyboarding.GetOriginVector(OsbOrigin.Centre, 100, 100);
+        Vector2 origin = Entry.Core.GetOriginVector(OsbOrigin.Centre, 100, 100);
         Assert.Equal(50.0, origin.X, 6);
         Assert.True(
-            Entry.Storyboarding.InScreenBounds(
+            Entry.Core.InScreenBounds(
                 new Vector2 { X = 427, Y = 240 },
                 new Vector2 { X = 100, Y = 100 },
                 0,

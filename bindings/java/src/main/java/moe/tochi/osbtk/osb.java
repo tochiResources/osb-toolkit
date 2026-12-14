@@ -546,29 +546,6 @@ public final class osb {
 
         private Storyboarding() {}
 
-        /** Parses a `.osu` beatmap into the typed model. */
-        public static Beatmap parseOsu(String text) throws ApiException {
-            return Parsing.parseOsu(text);
-        }
-
-        /** Parses a `.osb` storyboard into a summary. */
-        public static ParseOsbResult parseOsb(String text) throws ApiException {
-            return Parsing.parseOsb(text);
-        }
-
-        /** {@code OsbSprite.GetOriginVector}. */
-        public static Vector2 getOriginVector(OsbOrigin origin, double width, double height)
-                throws ApiException {
-            return Core.getOriginVector(origin, width, height);
-        }
-
-        /** {@code OsbSprite.InScreenBounds}. */
-        public static boolean inScreenBounds(
-                Vector2 position, Vector2 size, double rotation, Vector2 origin)
-                throws ApiException {
-            return Core.inScreenBounds(position, size, rotation, origin);
-        }
-
         /**
          * The 2D storyboard command utilities: pure transforms over a
          * {@code List<StoryboardCommand>}, canonical in
@@ -863,12 +840,12 @@ public final class osb {
 
         /** Parses a `.osu` beatmap (shared with {@link Storyboarding}). */
         public static Beatmap parseOsu(String text) throws ApiException {
-            return Storyboarding.parseOsu(text);
+            return Parsing.parseOsu(text);
         }
 
         /** Parses a `.osb` storyboard (shared with {@link Storyboarding}). */
         public static ParseOsbResult parseOsb(String text) throws ApiException {
-            return Storyboarding.parseOsb(text);
+            return Parsing.parseOsb(text);
         }
 
         /**

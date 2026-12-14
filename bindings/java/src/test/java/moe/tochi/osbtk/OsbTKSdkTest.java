@@ -65,7 +65,7 @@ class OsbTKSdkTest {
 
     @Test
     void parsesABeatmapIntoTheTypedModel() throws Exception {
-        Beatmap beatmap = osb.Storyboarding.parseOsu(OSU);
+        Beatmap beatmap = osb.Parsing.parseOsu(OSU);
         assertEquals("song.mp3", beatmap.getAudioFilename());
         assertEquals(HitObjectKind.CIRCLE, beatmap.getHitObjects().get(0).getKind());
     }
@@ -283,10 +283,10 @@ class OsbTKSdkTest {
 
     @Test
     void computesOriginVectorsAndScreenBounds() throws Exception {
-        Vector2 origin = osb.Storyboarding.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
+        Vector2 origin = osb.Core.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
         assertEquals(50.0, origin.getX(), 1e-6);
         assertTrue(
-                osb.Storyboarding.inScreenBounds(
+                osb.Core.inScreenBounds(
                         new Vector2().x(427.0).y(240.0),
                         new Vector2().x(100.0).y(100.0),
                         0.0,

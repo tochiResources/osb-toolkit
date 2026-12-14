@@ -29,32 +29,6 @@ public static partial class osb
             DefaultConfiguration
         );
 
-        /// <summary>Parses a `.osu` beatmap into the typed model.</summary>
-        public static Beatmap ParseOsu(string text)
-        {
-            ArgumentException.ThrowIfNullOrEmpty(text);
-            return osb.Parsing.ParseOsu(text);
-        }
-
-        /// <summary>Parses a `.osb` storyboard into a summary.</summary>
-        public static ParseOsbResult ParseOsb(string text)
-        {
-            ArgumentException.ThrowIfNullOrEmpty(text);
-            return osb.Parsing.ParseOsb(text);
-        }
-
-        /// <summary>The anchor offset for an origin.</summary>
-        public static Vector2 GetOriginVector(OsbOrigin origin, double width, double height) =>
-            osb.Core.GetOriginVector(origin, width, height);
-
-        /// <summary>Whether a rotated sprite's bounds intersect the screen.</summary>
-        public static bool InScreenBounds(
-            Vector2 position,
-            Vector2 size,
-            double rotation,
-            Vector2 origin
-        ) => osb.Core.InScreenBounds(position, size, rotation, origin);
-
         /// <summary>
         /// A live storyboard runtime: the effect context (beatmap, audio,
         /// resolution) and the storyboard it builds. It wraps a native handle and
