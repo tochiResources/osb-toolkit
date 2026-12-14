@@ -722,6 +722,12 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.ellipse(options.center, options.radius_x, options.radius_y, options.count);';
     case 'Curve.lineIntersect':
       return 'return impl_.line_intersect(options.a1, options.a2, options.b1, options.b2);';
+    case 'Curve.fit':
+      return 'return impl_.fit(options.points, options.tolerance);';
+    case 'Curve.stroke':
+      return 'return impl_.stroke(options.points, options.width, options.closed);';
+    case 'Curve.boolean':
+      return 'return impl_.boolean(options.subject, options.clip, options.operation);';
     case 'Audio.fft':
       return [
         'return detail::call(*library_, "Audio.fft",',

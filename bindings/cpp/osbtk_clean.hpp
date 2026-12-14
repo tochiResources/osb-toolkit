@@ -231,6 +231,16 @@ struct ArcOptions {
     int count = 64;
 };
 
+/// A polygon boolean request.
+struct BooleanOptions {
+    /// The clip polygon.
+    std::vector<sdk::Vector2> clip = {};
+    /// The operation to apply.
+    sdk::BooleanOperation operation = {};
+    /// The subject polygon.
+    std::vector<sdk::Vector2> subject = {};
+};
+
 /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 struct CommandOptions {
     /// The command kind.
@@ -402,6 +412,14 @@ struct FftOptions {
     double time = 0.0;
     /// Number of frequency bins.
     int magnitudes = 64;
+};
+
+/// A curve-fitting request: approximate a polyline with cubic Béziers.
+struct FitOptions {
+    /// The points to fit.
+    std::vector<sdk::Vector2> points = {};
+    /// The maximum allowed deviation.
+    double tolerance = 0.0;
 };
 
 /// An FFT request against the runtime's loaded audio.
@@ -627,6 +645,16 @@ struct StartTriggerGroupOptions {
     double end_time = 0.0;
     /// The trigger group index.
     int group = 0;
+};
+
+/// A polyline stroking request.
+struct StrokeOptions {
+    /// Whether the centreline is closed (default `false`).
+    bool closed = false;
+    /// The centreline points.
+    std::vector<sdk::Vector2> points = {};
+    /// The total stroke width.
+    double width = 0.0;
 };
 
 /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -988,6 +1016,11 @@ public:
         return impl_.arc(options.center, options.radius, options.start_angle, options.sweep_angle, options.count);
     }
 
+    /// A polygon boolean request.
+    Json boolean(const BooleanOptions& options) const {
+        return impl_.boolean(options.subject, options.clip, options.operation);
+    }
+
     /// A curve query.
     sdk::Box2 bounding_box(const CurveOptions& options) const {
         return impl_.bounding_box(options.curve);
@@ -1006,6 +1039,11 @@ public:
     /// An ellipse sampling request.
     sdk::PointList ellipse(const EllipseOptions& options) const {
         return impl_.ellipse(options.center, options.radius_x, options.radius_y, options.count);
+    }
+
+    /// A curve-fitting request: approximate a polyline with cubic Béziers.
+    Json fit(const FitOptions& options) const {
+        return impl_.fit(options.points, options.tolerance);
     }
 
     /// A curve query.
@@ -1036,6 +1074,11 @@ public:
     /// A curve sampling request.
     sdk::PointList sample(const CurveSampleOptions& options) const {
         return impl_.sample(options.curve, options.count, options.by_arc_length);
+    }
+
+    /// A polyline stroking request.
+    sdk::PointList stroke(const StrokeOptions& options) const {
+        return impl_.stroke(options.points, options.width, options.closed);
     }
 
     /// A curve query at a parametric or arc-length position.

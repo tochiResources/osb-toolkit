@@ -14,6 +14,8 @@
 - [BakedValue_oneOf_2](./BakedValue_oneOf_2.md)
 - [Beatmap](./Beatmap.md)
 - [BoolResult](./BoolResult.md)
+- [BooleanOperation](./BooleanOperation.md)
+- [BooleanRequest](./BooleanRequest.md)
 - [Box2](./Box2.md)
 - [Camera2dInput](./Camera2dInput.md)
 - [Camera3dInput](./Camera3dInput.md)
@@ -25,6 +27,7 @@
 - [CommandValue_oneOf](./CommandValue_oneOf.md)
 - [CommandValue_oneOf_1](./CommandValue_oneOf_1.md)
 - [CommandValue_oneOf_2](./CommandValue_oneOf_2.md)
+- [ContourListResult](./ContourListResult.md)
 - [ControlPoint](./ControlPoint.md)
 - [CreateAnimationRequest](./CreateAnimationRequest.md)
 - [CreateSampleRequest](./CreateSampleRequest.md)
@@ -50,6 +53,8 @@
 - [ExtractFramesRequest](./ExtractFramesRequest.md)
 - [FftRequest](./FftRequest.md)
 - [FftResult](./FftResult.md)
+- [FitRequest](./FitRequest.md)
+- [FitResult](./FitResult.md)
 - [FrameResult](./FrameResult.md)
 - [GetFftRequest](./GetFftRequest.md)
 - [GetOriginVectorRequest](./GetOriginVectorRequest.md)
@@ -144,6 +149,7 @@
 - [StoryboardSprite](./StoryboardSprite.md)
 - [StoryboardTrigger](./StoryboardTrigger.md)
 - [Storyboard](./Storyboard.md)
+- [StrokeRequest](./StrokeRequest.md)
 - [TextRequest](./TextRequest.md)
 - [TimeRequest](./TimeRequest.md)
 - [Transform2dInput](./Transform2dInput.md)
@@ -164,6 +170,7 @@ directly (shown as `—`).
 | --- | --- | --- |
 | [`ApplyEasingRequest`](./ApplyEasingRequest.md) | `ApplyEasingOptions` | [`Core`](../core/Core.md) |
 | [`ArcRequest`](./ArcRequest.md) | `ArcOptions` | [`Curve`](../core/Curve.md) |
+| [`BooleanRequest`](./BooleanRequest.md) | `BooleanOptions` | [`Curve`](../core/Curve.md) |
 | [`CommandRequest`](./CommandRequest.md) | `CommandOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`CreateAnimationRequest`](./CreateAnimationRequest.md) | `CreateAnimationOptions` | [`Layer`](../runtime/Layer.md) |
 | [`CreateSampleRequest`](./CreateSampleRequest.md) | `CreateSampleOptions` | [`Layer`](../runtime/Layer.md) |
@@ -179,6 +186,7 @@ directly (shown as `—`).
 | [`ExtractAudioRequest`](./ExtractAudioRequest.md) | `ExtractAudioOptions` | [`Media`](../libraries/Media.md) |
 | [`ExtractFramesRequest`](./ExtractFramesRequest.md) | `ExtractFramesOptions` | [`Media`](../libraries/Media.md) |
 | [`FftRequest`](./FftRequest.md) | `FftOptions` | [`Audio`](../runtime/Audio.md) |
+| [`FitRequest`](./FitRequest.md) | `FitOptions` | [`Curve`](../core/Curve.md) |
 | [`GetFftRequest`](./GetFftRequest.md) | `GetFftOptions` | [`Audio`](../runtime/Audio.md) |
 | [`GetOriginVectorRequest`](./GetOriginVectorRequest.md) | `GetOriginVectorOptions` | [`Core`](../core/Core.md) |
 | [`HandleRequest`](./HandleRequest.md) | — | [`Layer`](../runtime/Layer.md), [`Sprite`](../runtime/Sprite.md) |
@@ -208,6 +216,7 @@ directly (shown as `—`).
 | [`SpriteTimeRequest`](./SpriteTimeRequest.md) | `SpriteTimeOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`StartLoopGroupRequest`](./StartLoopGroupRequest.md) | `StartLoopGroupOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`StartTriggerGroupRequest`](./StartTriggerGroupRequest.md) | `StartTriggerGroupOptions` | [`Sprite`](../runtime/Sprite.md) |
+| [`StrokeRequest`](./StrokeRequest.md) | `StrokeOptions` | [`Curve`](../core/Curve.md) |
 | [`TextRequest`](./TextRequest.md) | `TextOptions` | [`Diagnostics`](../libraries/Diagnostics.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
 | [`TimeRequest`](./TimeRequest.md) | `TimeOptions` | [`Generator`](../runtime/Generator.md) |
 

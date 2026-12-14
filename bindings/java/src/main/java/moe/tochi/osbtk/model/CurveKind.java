@@ -37,7 +37,11 @@ public enum CurveKind {
   
   BEZIER("Bezier"),
   
-  CATMULL_ROM("CatmullRom");
+  CATMULL_ROM("CatmullRom"),
+  
+  B_SPLINE("BSpline"),
+  
+  NURBS("Nurbs");
 
   private String value;
 

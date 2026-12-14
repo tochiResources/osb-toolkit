@@ -20,7 +20,11 @@ pub fn flatten(curve: &Curve) -> Vec<Vec2> {
 
 fn segment_count(curve: &Curve) -> usize {
     match curve {
-        Curve::Polyline(points) | Curve::CatmullRom(points) => points.len().saturating_sub(1),
+        Curve::Polyline(points)
+        | Curve::CatmullRom(points)
+        | Curve::Bezier(points)
+        | Curve::BSpline { points, .. }
+        | Curve::Nurbs { points, .. } => points.len().saturating_sub(1),
         _ => 1,
     }
 }

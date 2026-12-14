@@ -3,11 +3,12 @@ use serde_json::{json, Value};
 
 use crate::error::Error;
 use crate::models::{
-    BakedStoryboard, Beatmap, BoolResult, Box2, CurveSpec, DiagnosticReport, Easing, EasingResult,
-    EncodeVideoRequest, ExtractFramesRequest, FftResult, FrameResult, ImageInfo, ImageOptions,
-    MediaInfo, OptimizeOptionsInput, OptimizeResult, OptionalPointResult, OsbOrigin,
-    ParseOsbResult, PointListResult, RenderShapesRequest, ScalarResult, Scene2dInput, Scene3dInput,
-    Storyboard, Vector2, VersionResult,
+    BakedStoryboard, Beatmap, BoolResult, BooleanOperation, Box2, ContourListResult, CurveSpec,
+    DiagnosticReport, Easing, EasingResult, EncodeVideoRequest, ExtractFramesRequest, FftResult,
+    FitResult, FrameResult, ImageInfo, ImageOptions, MediaInfo, OptimizeOptionsInput,
+    OptimizeResult, OptionalPointResult, OsbOrigin, ParseOsbResult, PointListResult,
+    RenderShapesRequest, ScalarResult, Scene2dInput, Scene3dInput, Storyboard, Vector2,
+    VersionResult,
 };
 
 /// The stateless SDK entry point: version, parsing, easing, FFT and the 3D bake.
@@ -262,6 +263,39 @@ impl Client {
         b2: Vector2,
     ) -> Result<OptionalPointResult, Error> {
         call(json!({ "op": "Curve.lineIntersect", "a1": a1, "a2": a2, "b1": b1, "b2": b2 }))
+    }
+
+    /// Fits cubic Bézier segments through a polyline.
+    pub fn curve_fit(points: Vec<Vector2>, tolerance: f64) -> Result<FitResult, Error> {
+        call(json!({ "op": "Curve.fit", "points": points, "tolerance": tolerance }))
+    }
+
+    /// Expands a polyline into a closed stroke outline.
+    pub fn curve_stroke(
+        points: Vec<Vector2>,
+        width: f64,
+        closed: bool,
+    ) -> Result<PointListResult, Error> {
+        call(json!({
+            "op": "Curve.stroke",
+            "points": points,
+            "width": width,
+            "closed": closed,
+        }))
+    }
+
+    /// Applies a boolean operation to two polygons.
+    pub fn curve_boolean(
+        subject: Vec<Vector2>,
+        clip: Vec<Vector2>,
+        operation: BooleanOperation,
+    ) -> Result<ContourListResult, Error> {
+        call(json!({
+            "op": "Curve.boolean",
+            "subject": subject,
+            "clip": clip,
+            "operation": operation,
+        }))
     }
 
     /// Diagnoses an `.osb` storyboard.

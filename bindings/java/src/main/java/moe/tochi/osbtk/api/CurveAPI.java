@@ -28,17 +28,22 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.ArcRequest;
+import moe.tochi.osbtk.model.BooleanRequest;
 import moe.tochi.osbtk.model.Box2;
+import moe.tochi.osbtk.model.ContourListResult;
 import moe.tochi.osbtk.model.CurveDistanceRequest;
 import moe.tochi.osbtk.model.CurveOffsetRequest;
 import moe.tochi.osbtk.model.CurvePointRequest;
 import moe.tochi.osbtk.model.CurveRequest;
 import moe.tochi.osbtk.model.CurveSampleRequest;
 import moe.tochi.osbtk.model.EllipseRequest;
+import moe.tochi.osbtk.model.FitRequest;
+import moe.tochi.osbtk.model.FitResult;
 import moe.tochi.osbtk.model.LineIntersectRequest;
 import moe.tochi.osbtk.model.OptionalPointResult;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.ScalarResult;
+import moe.tochi.osbtk.model.StrokeRequest;
 import moe.tochi.osbtk.model.Vector2;
 
 import java.lang.reflect.Type;
@@ -335,6 +340,133 @@ public class CurveAPI {
 
         okhttp3.Call localVarCall = boundingBoxValidateBeforeCall(curveRequest, _callback);
         Type localVarReturnType = new TypeToken<Box2>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for callBoolean
+     * @param booleanRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The resulting contours </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call callBooleanCall(@javax.annotation.Nonnull BooleanRequest booleanRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = booleanRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Curve.boolean";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call callBooleanValidateBeforeCall(@javax.annotation.Nonnull BooleanRequest booleanRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'booleanRequest' is set
+        if (booleanRequest == null) {
+            throw new ApiException("Missing the required parameter 'booleanRequest' when calling callBoolean(Async)");
+        }
+
+        return callBooleanCall(booleanRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param booleanRequest  (required)
+     * @return ContourListResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The resulting contours </td><td>  -  </td></tr>
+     </table>
+     */
+    public ContourListResult callBoolean(@javax.annotation.Nonnull BooleanRequest booleanRequest) throws ApiException {
+        ApiResponse<ContourListResult> localVarResp = _callBooleanWithHttpInfo(booleanRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param booleanRequest  (required)
+     * @return ApiResponse&lt;ContourListResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The resulting contours </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ContourListResult> _callBooleanWithHttpInfo(@javax.annotation.Nonnull BooleanRequest booleanRequest) throws ApiException {
+        okhttp3.Call localVarCall = callBooleanValidateBeforeCall(booleanRequest, null);
+        Type localVarReturnType = new TypeToken<ContourListResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param booleanRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The resulting contours </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call callBooleanAsync(@javax.annotation.Nonnull BooleanRequest booleanRequest, final ApiCallback<ContourListResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = callBooleanValidateBeforeCall(booleanRequest, _callback);
+        Type localVarReturnType = new TypeToken<ContourListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -716,6 +848,133 @@ public class CurveAPI {
 
         okhttp3.Call localVarCall = ellipseValidateBeforeCall(ellipseRequest, _callback);
         Type localVarReturnType = new TypeToken<PointListResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for fit
+     * @param fitRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The fitted cubic Bézier segments </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call fitCall(@javax.annotation.Nonnull FitRequest fitRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = fitRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Curve.fit";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call fitValidateBeforeCall(@javax.annotation.Nonnull FitRequest fitRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'fitRequest' is set
+        if (fitRequest == null) {
+            throw new ApiException("Missing the required parameter 'fitRequest' when calling fit(Async)");
+        }
+
+        return fitCall(fitRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param fitRequest  (required)
+     * @return FitResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The fitted cubic Bézier segments </td><td>  -  </td></tr>
+     </table>
+     */
+    public FitResult fit(@javax.annotation.Nonnull FitRequest fitRequest) throws ApiException {
+        ApiResponse<FitResult> localVarResp = _fitWithHttpInfo(fitRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param fitRequest  (required)
+     * @return ApiResponse&lt;FitResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The fitted cubic Bézier segments </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<FitResult> _fitWithHttpInfo(@javax.annotation.Nonnull FitRequest fitRequest) throws ApiException {
+        okhttp3.Call localVarCall = fitValidateBeforeCall(fitRequest, null);
+        Type localVarReturnType = new TypeToken<FitResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param fitRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The fitted cubic Bézier segments </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call fitAsync(@javax.annotation.Nonnull FitRequest fitRequest, final ApiCallback<FitResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = fitValidateBeforeCall(fitRequest, _callback);
+        Type localVarReturnType = new TypeToken<FitResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1477,6 +1736,133 @@ public class CurveAPI {
     public okhttp3.Call sampleAsync(@javax.annotation.Nonnull CurveSampleRequest curveSampleRequest, final ApiCallback<PointListResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = sampleValidateBeforeCall(curveSampleRequest, _callback);
+        Type localVarReturnType = new TypeToken<PointListResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for stroke
+     * @param strokeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The closed stroke outline </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call strokeCall(@javax.annotation.Nonnull StrokeRequest strokeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = strokeRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Curve.stroke";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call strokeValidateBeforeCall(@javax.annotation.Nonnull StrokeRequest strokeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'strokeRequest' is set
+        if (strokeRequest == null) {
+            throw new ApiException("Missing the required parameter 'strokeRequest' when calling stroke(Async)");
+        }
+
+        return strokeCall(strokeRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param strokeRequest  (required)
+     * @return PointListResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The closed stroke outline </td><td>  -  </td></tr>
+     </table>
+     */
+    public PointListResult stroke(@javax.annotation.Nonnull StrokeRequest strokeRequest) throws ApiException {
+        ApiResponse<PointListResult> localVarResp = _strokeWithHttpInfo(strokeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param strokeRequest  (required)
+     * @return ApiResponse&lt;PointListResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The closed stroke outline </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<PointListResult> _strokeWithHttpInfo(@javax.annotation.Nonnull StrokeRequest strokeRequest) throws ApiException {
+        okhttp3.Call localVarCall = strokeValidateBeforeCall(strokeRequest, null);
+        Type localVarReturnType = new TypeToken<PointListResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param strokeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The closed stroke outline </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call strokeAsync(@javax.annotation.Nonnull StrokeRequest strokeRequest, final ApiCallback<PointListResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = strokeValidateBeforeCall(strokeRequest, _callback);
         Type localVarReturnType = new TypeToken<PointListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

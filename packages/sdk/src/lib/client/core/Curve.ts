@@ -1,10 +1,13 @@
 import { CurveAPI } from '../../api/CurveAPI';
+import type { BooleanOperation } from '../../models/BooleanOperation';
 import type { Box2 } from '../../models/Box2';
+import type { ContourListResult } from '../../models/ContourListResult';
 import type { CurveSpec } from '../../models/CurveSpec';
+import type { FitResult } from '../../models/FitResult';
 import type { PointListResult } from '../../models/PointListResult';
 import type { Vector2 } from '../../models/Vector2';
-import type { ArcOptions, CurveDistanceOptions, CurveOffsetOptions, CurveOptions, CurvePointOptions, CurveSampleOptions, EllipseOptions, LineIntersectOptions } from '../options';
-import { isArcOptions, isCurveDistanceOptions, isCurveOffsetOptions, isCurveOptions, isCurvePointOptions, isCurveSampleOptions, isEllipseOptions, isLineIntersectOptions } from '../options';
+import type { ArcOptions, BooleanOptions, CurveDistanceOptions, CurveOffsetOptions, CurveOptions, CurvePointOptions, CurveSampleOptions, EllipseOptions, FitOptions, LineIntersectOptions, StrokeOptions } from '../options';
+import { isArcOptions, isBooleanOptions, isCurveDistanceOptions, isCurveOffsetOptions, isCurveOptions, isCurvePointOptions, isCurveSampleOptions, isEllipseOptions, isFitOptions, isLineIntersectOptions, isStrokeOptions } from '../options';
 
 /**
  * The clean `Curve` client.
@@ -52,6 +55,31 @@ export class Curve {
             ? optionsOrCenter
             : ({ center: optionsOrCenter, radius: radius, startAngle: startAngle, sweepAngle: sweepAngle, count: count } as ArcOptions);
         return this.api.arc(options);
+    }
+
+    /**
+     * A polygon boolean request.
+     *
+     * @param clip The clip polygon.
+     * @param operation The operation to apply.
+     * @param subject The subject polygon.
+     *
+     * @returns The resulting contours
+     */
+    async boolean(clip: Vector2[], operation: BooleanOperation, subject: Vector2[]): Promise<ContourListResult>;
+    /**
+     * A polygon boolean request.
+     *
+     * @param options A polygon boolean request.
+     *
+     * @returns The resulting contours
+     */
+    async boolean(options: BooleanOptions): Promise<ContourListResult>;
+    async boolean(optionsOrClip?: BooleanOptions | Vector2[], operation?: BooleanOperation, subject?: Vector2[]): Promise<ContourListResult> {
+        const options: BooleanOptions = isBooleanOptions(optionsOrClip)
+            ? optionsOrClip
+            : ({ clip: optionsOrClip, operation: operation, subject: subject } as BooleanOptions);
+        return this.api.boolean(options);
     }
 
     /**
@@ -169,6 +197,30 @@ export class Curve {
             ? optionsOrCenter
             : ({ center: optionsOrCenter, radiusX: radiusX, radiusY: radiusY, count: count } as EllipseOptions);
         return this.api.ellipse(options);
+    }
+
+    /**
+     * A curve-fitting request: approximate a polyline with cubic Béziers.
+     *
+     * @param points The points to fit.
+     * @param tolerance The maximum allowed deviation.
+     *
+     * @returns The fitted cubic Bézier segments
+     */
+    async fit(points: Vector2[], tolerance: number): Promise<FitResult>;
+    /**
+     * A curve-fitting request: approximate a polyline with cubic Béziers.
+     *
+     * @param options A curve-fitting request: approximate a polyline with cubic Béziers.
+     *
+     * @returns The fitted cubic Bézier segments
+     */
+    async fit(options: FitOptions): Promise<FitResult>;
+    async fit(optionsOrPoints?: FitOptions | Vector2[], tolerance?: number): Promise<FitResult> {
+        const options: FitOptions = isFitOptions(optionsOrPoints)
+            ? optionsOrPoints
+            : ({ points: optionsOrPoints, tolerance: tolerance } as FitOptions);
+        return this.api.fit(options);
     }
 
     /**
@@ -344,6 +396,40 @@ export class Curve {
             ? optionsOrCount
             : ({ count: optionsOrCount, curve: curve, byArcLength: byArcLength } as CurveSampleOptions);
         return this.api.sample(options);
+    }
+
+    /**
+     * A polyline stroking request.
+     *
+     * @param points The centreline points.
+     * @param width The total stroke width.
+     *
+     * @returns The closed stroke outline
+     */
+    async stroke(points: Vector2[], width: number): Promise<PointListResult>;
+    /**
+     * A polyline stroking request.
+     *
+     * @param points The centreline points.
+     * @param width The total stroke width.
+     * @param closed Whether the centreline is closed (default `false`).
+     *
+     * @returns The closed stroke outline
+     */
+    async stroke(points: Vector2[], width: number, closed: boolean | null): Promise<PointListResult>;
+    /**
+     * A polyline stroking request.
+     *
+     * @param options A polyline stroking request.
+     *
+     * @returns The closed stroke outline
+     */
+    async stroke(options: StrokeOptions): Promise<PointListResult>;
+    async stroke(optionsOrPoints?: StrokeOptions | Vector2[], width?: number, closed?: boolean | null): Promise<PointListResult> {
+        const options: StrokeOptions = isStrokeOptions(optionsOrPoints)
+            ? optionsOrPoints
+            : ({ points: optionsOrPoints, width: width, closed: closed } as StrokeOptions);
+        return this.api.stroke(options);
     }
 
     /**

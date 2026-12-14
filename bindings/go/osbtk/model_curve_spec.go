@@ -21,10 +21,14 @@ var _ MappedNullable = &CurveSpec{}
 
 // CurveSpec A curve: the interpolation plus its control points.
 type CurveSpec struct {
+	// The B-spline/NURBS degree (default `3`, clamped to `points - 1`).
+	Degree NullableInt32 `json:"degree,omitempty"`
 	// The curve family.
 	Kind CurveKind `json:"kind"`
 	// The control points.
 	Points []Vector2 `json:"points"`
+	// Per-point weights for a NURBS (uniform weights when omitted).
+	Weights []float64 `json:"weights,omitempty"`
 }
 
 type _CurveSpec CurveSpec
@@ -46,6 +50,49 @@ func NewCurveSpec(kind CurveKind, points []Vector2) *CurveSpec {
 func NewCurveSpecWithDefaults() *CurveSpec {
 	this := CurveSpec{}
 	return &this
+}
+
+// GetDegree returns the Degree field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CurveSpec) GetDegree() int32 {
+	if o == nil || IsNil(o.Degree.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Degree.Get()
+}
+
+// GetDegreeOk returns a tuple with the Degree field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CurveSpec) GetDegreeOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Degree.Get(), o.Degree.IsSet()
+}
+
+// HasDegree returns a boolean if a field has been set.
+func (o *CurveSpec) HasDegree() bool {
+	if o != nil && o.Degree.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDegree gets a reference to the given NullableInt32 and assigns it to the Degree field.
+func (o *CurveSpec) SetDegree(v int32) {
+	o.Degree.Set(&v)
+}
+
+// SetDegreeNil sets the value for Degree to be an explicit nil
+func (o *CurveSpec) SetDegreeNil() {
+	o.Degree.Set(nil)
+}
+
+// UnsetDegree ensures that no value is present for Degree, not even an explicit nil
+func (o *CurveSpec) UnsetDegree() {
+	o.Degree.Unset()
 }
 
 // GetKind returns the Kind field value
@@ -96,6 +143,39 @@ func (o *CurveSpec) SetPoints(v []Vector2) {
 	o.Points = v
 }
 
+// GetWeights returns the Weights field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CurveSpec) GetWeights() []float64 {
+	if o == nil {
+		var ret []float64
+		return ret
+	}
+	return o.Weights
+}
+
+// GetWeightsOk returns a tuple with the Weights field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CurveSpec) GetWeightsOk() ([]float64, bool) {
+	if o == nil || IsNil(o.Weights) {
+		return nil, false
+	}
+	return o.Weights, true
+}
+
+// HasWeights returns a boolean if a field has been set.
+func (o *CurveSpec) HasWeights() bool {
+	if o != nil && !IsNil(o.Weights) {
+		return true
+	}
+
+	return false
+}
+
+// SetWeights gets a reference to the given []float64 and assigns it to the Weights field.
+func (o *CurveSpec) SetWeights(v []float64) {
+	o.Weights = v
+}
+
 func (o CurveSpec) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -106,8 +186,14 @@ func (o CurveSpec) MarshalJSON() ([]byte, error) {
 
 func (o CurveSpec) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Degree.IsSet() {
+		toSerialize["degree"] = o.Degree.Get()
+	}
 	toSerialize["kind"] = o.Kind
 	toSerialize["points"] = o.Points
+	if o.Weights != nil {
+		toSerialize["weights"] = o.Weights
+	}
 	return toSerialize, nil
 }
 

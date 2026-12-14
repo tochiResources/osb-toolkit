@@ -19,10 +19,20 @@ import {
     ArcRequestToJSON,
 } from '../models/ArcRequest';
 import {
+    type BooleanRequest,
+    BooleanRequestFromJSON,
+    BooleanRequestToJSON,
+} from '../models/BooleanRequest';
+import {
     type Box2,
     Box2FromJSON,
     Box2ToJSON,
 } from '../models/Box2';
+import {
+    type ContourListResult,
+    ContourListResultFromJSON,
+    ContourListResultToJSON,
+} from '../models/ContourListResult';
 import {
     type CurveDistanceRequest,
     CurveDistanceRequestFromJSON,
@@ -54,6 +64,16 @@ import {
     EllipseRequestToJSON,
 } from '../models/EllipseRequest';
 import {
+    type FitRequest,
+    FitRequestFromJSON,
+    FitRequestToJSON,
+} from '../models/FitRequest';
+import {
+    type FitResult,
+    FitResultFromJSON,
+    FitResultToJSON,
+} from '../models/FitResult';
+import {
     type LineIntersectRequest,
     LineIntersectRequestFromJSON,
     LineIntersectRequestToJSON,
@@ -74,10 +94,22 @@ import {
     ScalarResultToJSON,
 } from '../models/ScalarResult';
 import {
+    type StrokeRequest,
+    StrokeRequestFromJSON,
+    StrokeRequestToJSON,
+} from '../models/StrokeRequest';
+import {
     type Vector2,
     Vector2FromJSON,
     Vector2ToJSON,
 } from '../models/Vector2';
+
+export interface ApiCurveAPIBooleanOperationRequest {
+    /**
+     * 
+     */
+    booleanRequest: BooleanRequest;
+}
 
 export interface ApiCurveAPIArcOperationRequest {
     /**
@@ -112,6 +144,13 @@ export interface ApiCurveAPIEllipseOperationRequest {
      * 
      */
     ellipseRequest: EllipseRequest;
+}
+
+export interface ApiCurveAPIFitOperationRequest {
+    /**
+     * 
+     */
+    fitRequest: FitRequest;
 }
 
 export interface ApiCurveAPILengthRequest {
@@ -156,6 +195,13 @@ export interface ApiCurveAPISampleRequest {
     curveSampleRequest: CurveSampleRequest;
 }
 
+export interface ApiCurveAPIStrokeOperationRequest {
+    /**
+     * 
+     */
+    strokeRequest: StrokeRequest;
+}
+
 export interface ApiCurveAPITangentRequest {
     /**
      * 
@@ -167,6 +213,51 @@ export interface ApiCurveAPITangentRequest {
  * 
  */
 export class CurveAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for _boolean without sending the request
+     */
+    protected async __booleanRequestOpts(requestParameters: ApiCurveAPIBooleanOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['booleanRequest'] == null) {
+            throw new runtime.RequiredError(
+                'booleanRequest',
+                'Required parameter "booleanRequest" was null or undefined when calling _boolean().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Curve.boolean`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BooleanRequestToJSON(requestParameters['booleanRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async __booleanRaw(requestParameters: ApiCurveAPIBooleanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContourListResult>> {
+        const requestOptions = await this.__booleanRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ContourListResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async _boolean(booleanRequest: BooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContourListResult> {
+        const response = await this.__booleanRaw({ booleanRequest: booleanRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for arc without sending the request
@@ -390,6 +481,51 @@ export class CurveAPI extends runtime.BaseAPI {
      */
     async ellipse(ellipseRequest: EllipseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
         const response = await this._ellipseRaw({ ellipseRequest: ellipseRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for fit without sending the request
+     */
+    protected async _fitRequestOpts(requestParameters: ApiCurveAPIFitOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['fitRequest'] == null) {
+            throw new runtime.RequiredError(
+                'fitRequest',
+                'Required parameter "fitRequest" was null or undefined when calling fit().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Curve.fit`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: FitRequestToJSON(requestParameters['fitRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _fitRaw(requestParameters: ApiCurveAPIFitOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FitResult>> {
+        const requestOptions = await this._fitRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => FitResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async fit(fitRequest: FitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FitResult> {
+        const response = await this._fitRaw({ fitRequest: fitRequest }, initOverrides);
         return await response.value();
     }
 
@@ -660,6 +796,51 @@ export class CurveAPI extends runtime.BaseAPI {
      */
     async sample(curveSampleRequest: CurveSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
         const response = await this._sampleRaw({ curveSampleRequest: curveSampleRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for stroke without sending the request
+     */
+    protected async _strokeRequestOpts(requestParameters: ApiCurveAPIStrokeOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['strokeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'strokeRequest',
+                'Required parameter "strokeRequest" was null or undefined when calling stroke().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Curve.stroke`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: StrokeRequestToJSON(requestParameters['strokeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _strokeRaw(requestParameters: ApiCurveAPIStrokeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
+        const requestOptions = await this._strokeRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PointListResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async stroke(strokeRequest: StrokeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
+        const response = await this._strokeRaw({ strokeRequest: strokeRequest }, initOverrides);
         return await response.value();
     }
 

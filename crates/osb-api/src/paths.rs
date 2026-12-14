@@ -8,7 +8,10 @@
 //! generated classes. The stateless surface (version, parsing, easing, curves
 //! and origin math) is the `Core` class.
 
-use crate::curve::{ArcRequest, EllipseRequest, LineIntersectRequest, OptionalPointResult};
+use crate::curve::{
+    ArcRequest, BooleanRequest, ContourListResult, EllipseRequest, FitRequest, FitResult,
+    LineIntersectRequest, OptionalPointResult, StrokeRequest,
+};
 use crate::diagnostics::DiagnosticReport;
 use crate::helper::{HelperRequest, HelperResult};
 use crate::image::{ImageInfo, ImageProcessRequest, PathRequest};
@@ -673,6 +676,39 @@ pub(crate) fn curve_arc() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn curve_ellipse() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Curve.fit",
+    tag = "Curve",
+    operation_id = "Curve.fit",
+    request_body = FitRequest,
+    responses((status = 200, description = "The fitted cubic Bézier segments", body = FitResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn curve_fit() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Curve.stroke",
+    tag = "Curve",
+    operation_id = "Curve.stroke",
+    request_body = StrokeRequest,
+    responses((status = 200, description = "The closed stroke outline", body = PointListResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn curve_stroke() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Curve.boolean",
+    tag = "Curve",
+    operation_id = "Curve.boolean",
+    request_body = BooleanRequest,
+    responses((status = 200, description = "The resulting contours", body = ContourListResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn curve_boolean() {}
 
 #[utoipa::path(
     post,

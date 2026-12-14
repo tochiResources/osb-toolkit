@@ -1,4 +1,4 @@
-use crate::curve::{sample, Box2, Vec2};
+use crate::curve::{sample, spline, Box2, Vec2};
 
 /// The interpolation a control-point list is interpreted as.
 #[derive(
@@ -15,6 +15,10 @@ pub enum CurveKind {
     Bezier,
     /// A Catmull-Rom spline through the points.
     CatmullRom,
+    /// A clamped uniform B-spline of the requested degree.
+    BSpline,
+    /// A NURBS (a B-spline with per-point weights).
+    Nurbs,
 }
 
 /// A curve: control points plus the interpolation that joins them.
@@ -30,6 +34,14 @@ pub enum Curve {
     Bezier(Vec<Vec2>),
     /// A Catmull-Rom spline through the points.
     CatmullRom(Vec<Vec2>),
+    /// A clamped uniform B-spline.
+    BSpline { points: Vec<Vec2>, degree: usize },
+    /// A NURBS with per-point weights.
+    Nurbs {
+        points: Vec<Vec2>,
+        weights: Vec<f64>,
+        degree: usize,
+    },
 }
 
 impl Curve {
@@ -42,6 +54,12 @@ impl Curve {
             Curve::Cubic(a, b, c, d) => bezier_point(&[*a, *b, *c, *d], t),
             Curve::Bezier(points) => bezier_point(points, t),
             Curve::CatmullRom(points) => catmull_point(points, t),
+            Curve::BSpline { points, degree } => spline::bspline_point(points, *degree, t),
+            Curve::Nurbs {
+                points,
+                weights,
+                degree,
+            } => spline::nurbs_point(points, weights, *degree, t),
         }
     }
 

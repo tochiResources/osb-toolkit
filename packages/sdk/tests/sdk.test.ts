@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { ErrorCode, TochiResError } from '@tochii/errors';
 
 import {
+  BooleanOperation,
   Core,
   Curve,
   CurveKind,
@@ -210,6 +211,40 @@ describe('@tochii/osb-sdk-js', () => {
       b2: { x: 10, y: 0 },
     });
     expect(hit?.x).toBeCloseTo(5, 6);
+    const fit = await Curve.fit({
+      points: [
+        { x: 0, y: 0 },
+        { x: 25, y: 0 },
+        { x: 50, y: 0 },
+        { x: 75, y: 0 },
+        { x: 100, y: 0 },
+      ],
+      tolerance: 0.5,
+    });
+    expect(fit.curves).toHaveLength(1);
+    expect(
+      (
+        await Curve.stroke({
+          points: [
+            { x: 0, y: 0 },
+            { x: 10, y: 0 },
+          ],
+          width: 2,
+        })
+      ).points
+    ).toHaveLength(4);
+    const square = (x: number) => [
+      { x, y: 0 },
+      { x: x + 10, y: 0 },
+      { x: x + 10, y: 10 },
+      { x, y: 10 },
+    ];
+    const intersection = await Curve.boolean({
+      subject: square(0),
+      clip: square(5),
+      operation: BooleanOperation.Intersection,
+    });
+    expect(intersection.contours).toHaveLength(1);
   });
 
   it('unwraps clean single-field results', async () => {

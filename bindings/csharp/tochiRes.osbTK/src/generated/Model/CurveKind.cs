@@ -63,7 +63,19 @@ namespace tochiRes.osbTK.Model
         /// Enum CatmullRom for value: CatmullRom
         /// </summary>
         [EnumMember(Value = "CatmullRom")]
-        CatmullRom = 5
+        CatmullRom = 5,
+
+        /// <summary>
+        /// Enum BSpline for value: BSpline
+        /// </summary>
+        [EnumMember(Value = "BSpline")]
+        BSpline = 6,
+
+        /// <summary>
+        /// Enum Nurbs for value: Nurbs
+        /// </summary>
+        [EnumMember(Value = "Nurbs")]
+        Nurbs = 7
     }
 
 }

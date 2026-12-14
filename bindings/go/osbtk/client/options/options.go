@@ -26,6 +26,16 @@ type ArcOptions struct {
 	SweepAngle float64
 }
 
+// A polygon boolean request.
+type BooleanOptions struct {
+	// The clip polygon.
+	Clip []osbtk.Vector2
+	// The operation to apply.
+	Operation osbtk.BooleanOperation
+	// The subject polygon.
+	Subject []osbtk.Vector2
+}
+
 // A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
 // depending on `kind`.
 type CommandOptions struct {
@@ -201,6 +211,14 @@ type FftOptions struct {
 	Path string
 	// Sample time in milliseconds.
 	Time *float64
+}
+
+// A curve-fitting request: approximate a polyline with cubic Béziers.
+type FitOptions struct {
+	// The points to fit.
+	Points []osbtk.Vector2
+	// The maximum allowed deviation.
+	Tolerance float64
 }
 
 // An FFT request against the runtime's loaded audio.
@@ -428,6 +446,16 @@ type StartTriggerGroupOptions struct {
 	Name string
 	// The trigger start time in milliseconds.
 	StartTime float64
+}
+
+// A polyline stroking request.
+type StrokeOptions struct {
+	// Whether the centreline is closed (default `false`).
+	Closed *bool
+	// The centreline points.
+	Points []osbtk.Vector2
+	// The total stroke width.
+	Width float64
 }
 
 // A request carrying a block of text (an effect script, `.osu` or `.osb`).

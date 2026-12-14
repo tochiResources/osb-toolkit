@@ -49,9 +49,11 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CurveSpec" /> class.
         /// </summary>
+        /// <param name="degree">The B-spline/NURBS degree (default &#x60;3&#x60;, clamped to &#x60;points - 1&#x60;)..</param>
         /// <param name="kind">The curve family. (required).</param>
         /// <param name="points">The control points. (required).</param>
-        public CurveSpec(CurveKind kind = default, List<Vector2> points = default)
+        /// <param name="weights">Per-point weights for a NURBS (uniform weights when omitted)..</param>
+        public CurveSpec(int? degree = default, CurveKind kind = default, List<Vector2> points = default, List<double> weights = default)
         {
             this.Kind = kind;
             // to ensure "points" is required (not null)
@@ -60,7 +62,16 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("points is a required property for CurveSpec and cannot be null");
             }
             this.Points = points;
+            this.Degree = degree;
+            this.Weights = weights;
         }
+
+        /// <summary>
+        /// The B-spline/NURBS degree (default &#x60;3&#x60;, clamped to &#x60;points - 1&#x60;).
+        /// </summary>
+        /// <value>The B-spline/NURBS degree (default &#x60;3&#x60;, clamped to &#x60;points - 1&#x60;).</value>
+        [DataMember(Name = "degree", EmitDefaultValue = true)]
+        public int? Degree { get; set; }
 
         /// <summary>
         /// The control points.
@@ -70,6 +81,13 @@ namespace tochiRes.osbTK.Model
         public List<Vector2> Points { get; set; }
 
         /// <summary>
+        /// Per-point weights for a NURBS (uniform weights when omitted).
+        /// </summary>
+        /// <value>Per-point weights for a NURBS (uniform weights when omitted).</value>
+        [DataMember(Name = "weights", EmitDefaultValue = true)]
+        public List<double> Weights { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -77,8 +95,10 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class CurveSpec {\n");
+            sb.Append("  Degree: ").Append(Degree).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Points: ").Append(Points).Append("\n");
+            sb.Append("  Weights: ").Append(Weights).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -99,6 +119,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Degree (int?) minimum
+            if (this.Degree < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Degree, must be a value greater than or equal to 0.", new [] { "Degree" });
+            }
+
             yield break;
         }
     }

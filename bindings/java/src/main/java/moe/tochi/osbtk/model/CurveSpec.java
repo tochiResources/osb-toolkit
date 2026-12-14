@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.CurveKind;
 import moe.tochi.osbtk.model.Vector2;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,6 +56,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class CurveSpec {
+  public static final String SERIALIZED_NAME_DEGREE = "degree";
+  @SerializedName(SERIALIZED_NAME_DEGREE)
+  @javax.annotation.Nullable
+  private Integer degree;
+
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
   @javax.annotation.Nonnull
@@ -65,8 +71,33 @@ public class CurveSpec {
   @javax.annotation.Nonnull
   private List<Vector2> points = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_WEIGHTS = "weights";
+  @SerializedName(SERIALIZED_NAME_WEIGHTS)
+  @javax.annotation.Nullable
+  private List<Double> weights;
+
   public CurveSpec() {
   }
+
+  public CurveSpec degree(@javax.annotation.Nullable Integer degree) {
+    this.degree = degree;
+    return this;
+  }
+
+  /**
+   * The B-spline/NURBS degree (default &#x60;3&#x60;, clamped to &#x60;points - 1&#x60;).
+   * minimum: 0
+   * @return degree
+   */
+  @javax.annotation.Nullable
+  public Integer getDegree() {
+    return degree;
+  }
+
+  public void setDegree(@javax.annotation.Nullable Integer degree) {
+    this.degree = degree;
+  }
+
 
   public CurveSpec kind(@javax.annotation.Nonnull CurveKind kind) {
     this.kind = kind;
@@ -114,6 +145,33 @@ public class CurveSpec {
   }
 
 
+  public CurveSpec weights(@javax.annotation.Nullable List<Double> weights) {
+    this.weights = weights;
+    return this;
+  }
+
+  public CurveSpec addWeightsItem(Double weightsItem) {
+    if (this.weights == null) {
+      this.weights = new ArrayList<>();
+    }
+    this.weights.add(weightsItem);
+    return this;
+  }
+
+  /**
+   * Per-point weights for a NURBS (uniform weights when omitted).
+   * @return weights
+   */
+  @javax.annotation.Nullable
+  public List<Double> getWeights() {
+    return weights;
+  }
+
+  public void setWeights(@javax.annotation.Nullable List<Double> weights) {
+    this.weights = weights;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -124,21 +182,36 @@ public class CurveSpec {
       return false;
     }
     CurveSpec curveSpec = (CurveSpec) o;
-    return Objects.equals(this.kind, curveSpec.kind) &&
-        Objects.equals(this.points, curveSpec.points);
+    return Objects.equals(this.degree, curveSpec.degree) &&
+        Objects.equals(this.kind, curveSpec.kind) &&
+        Objects.equals(this.points, curveSpec.points) &&
+        Objects.equals(this.weights, curveSpec.weights);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(kind, points);
+    return Objects.hash(degree, kind, points, weights);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CurveSpec {\n");
+    sb.append("    degree: ").append(toIndentedString(degree)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    points: ").append(toIndentedString(points)).append("\n");
+    sb.append("    weights: ").append(toIndentedString(weights)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -157,7 +230,7 @@ public class CurveSpec {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("kind", "points"));
+    openapiFields = new HashSet<String>(Arrays.asList("degree", "kind", "points", "weights"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("kind", "points"));
@@ -202,6 +275,10 @@ public class CurveSpec {
         for (int i = 0; i < jsonArraypoints.size(); i++) {
           Vector2.validateJsonElement(jsonArraypoints.get(i));
         }
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("weights") != null && !jsonObj.get("weights").isJsonNull() && !jsonObj.get("weights").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `weights` to be an array in the JSON string but got `%s`", jsonObj.get("weights").toString()));
       }
   }
 

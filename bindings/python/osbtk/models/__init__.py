@@ -27,6 +27,8 @@ from osbtk.models.baked_value_one_of1 import BakedValueOneOf1
 from osbtk.models.baked_value_one_of2 import BakedValueOneOf2
 from osbtk.models.beatmap import Beatmap
 from osbtk.models.bool_result import BoolResult
+from osbtk.models.boolean_operation import BooleanOperation
+from osbtk.models.boolean_request import BooleanRequest
 from osbtk.models.box2 import Box2
 from osbtk.models.camera2d_input import Camera2dInput
 from osbtk.models.camera3d_input import Camera3dInput
@@ -38,6 +40,7 @@ from osbtk.models.command_value import CommandValue
 from osbtk.models.command_value_one_of import CommandValueOneOf
 from osbtk.models.command_value_one_of1 import CommandValueOneOf1
 from osbtk.models.command_value_one_of2 import CommandValueOneOf2
+from osbtk.models.contour_list_result import ContourListResult
 from osbtk.models.control_point import ControlPoint
 from osbtk.models.create_animation_request import CreateAnimationRequest
 from osbtk.models.create_sample_request import CreateSampleRequest
@@ -63,6 +66,8 @@ from osbtk.models.extract_audio_request import ExtractAudioRequest
 from osbtk.models.extract_frames_request import ExtractFramesRequest
 from osbtk.models.fft_request import FftRequest
 from osbtk.models.fft_result import FftResult
+from osbtk.models.fit_request import FitRequest
+from osbtk.models.fit_result import FitResult
 from osbtk.models.frame_result import FrameResult
 from osbtk.models.get_fft_request import GetFftRequest
 from osbtk.models.get_origin_vector_request import GetOriginVectorRequest
@@ -157,6 +162,7 @@ from osbtk.models.storyboard_loop import StoryboardLoop
 from osbtk.models.storyboard_sample import StoryboardSample
 from osbtk.models.storyboard_sprite import StoryboardSprite
 from osbtk.models.storyboard_trigger import StoryboardTrigger
+from osbtk.models.stroke_request import StrokeRequest
 from osbtk.models.text_request import TextRequest
 from osbtk.models.time_request import TimeRequest
 from osbtk.models.transform2d_input import Transform2dInput

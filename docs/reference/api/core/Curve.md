@@ -26,6 +26,23 @@ A circular-arc sampling request.
 | `sweepAngle` | `number` | yes | The sweep angle in degrees. |
 | `count` | `number | null` | no | The number of points (default `64`). |
 
+### `boolean`
+
+```ts
+boolean(clip: Vector2[], operation: BooleanOperation, subject: Vector2[]): ContourListResult
+boolean(options: BooleanOptions): ContourListResult
+```
+
+**Options — `BooleanOptions`**
+
+A polygon boolean request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clip` | `Vector2[]` | yes | The clip polygon. |
+| `operation` | `BooleanOperation` | yes | The operation to apply. |
+| `subject` | `Vector2[]` | yes | The subject polygon. |
+
 ### `boundingBox`
 
 ```ts
@@ -93,6 +110,22 @@ An ellipse sampling request.
 | `radiusX` | `number` | yes | The horizontal radius. |
 | `radiusY` | `number` | yes | The vertical radius. |
 | `count` | `number | null` | no | The number of points (default `64`). |
+
+### `fit`
+
+```ts
+fit(points: Vector2[], tolerance: number): FitResult
+fit(options: FitOptions): FitResult
+```
+
+**Options — `FitOptions`**
+
+A curve-fitting request: approximate a polyline with cubic Béziers.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `points` | `Vector2[]` | yes | The points to fit. |
+| `tolerance` | `number` | yes | The maximum allowed deviation. |
 
 ### `length`
 
@@ -196,6 +229,24 @@ A curve sampling request.
 | `count` | `number` | yes | The number of points to sample. |
 | `curve` | `CurveSpec` | yes | The curve. |
 | `byArcLength` | `boolean | null` | no | Sample by arc length instead of the raw parameter (default `false`). |
+
+### `stroke`
+
+```ts
+stroke(points: Vector2[], width: number): PointListResult
+stroke(points: Vector2[], width: number, closed: boolean | null): PointListResult
+stroke(options: StrokeOptions): PointListResult
+```
+
+**Options — `StrokeOptions`**
+
+A polyline stroking request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `points` | `Vector2[]` | yes | The centreline points. |
+| `width` | `number` | yes | The total stroke width. |
+| `closed` | `boolean | null` | no | Whether the centreline is closed (default `false`). |
 
 ### `tangent`
 

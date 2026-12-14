@@ -263,6 +263,36 @@
         }
       }
     },
+    "/bridge/Curve.boolean": {
+      "post": {
+        "tags": [
+          "Curve"
+        ],
+        "operationId": "Curve.boolean",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BooleanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The resulting contours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContourListResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Curve.boundingBox": {
       "post": {
         "tags": [
@@ -376,6 +406,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PointListResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Curve.fit": {
+      "post": {
+        "tags": [
+          "Curve"
+        ],
+        "operationId": "Curve.fit",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The fitted cubic Bézier segments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FitResult"
                 }
               }
             }
@@ -552,6 +612,36 @@
         "responses": {
           "200": {
             "description": "`count` points along the curve",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointListResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Curve.stroke": {
+      "post": {
+        "tags": [
+          "Curve"
+        ],
+        "operationId": "Curve.stroke",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrokeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The closed stroke outline",
             "content": {
               "application/json": {
                 "schema": {
@@ -2663,6 +2753,44 @@
           }
         }
       },
+      "BooleanOperation": {
+        "type": "string",
+        "description": "The boolean operation to apply.",
+        "enum": [
+          "union",
+          "intersection",
+          "difference"
+        ]
+      },
+      "BooleanRequest": {
+        "type": "object",
+        "description": "A polygon boolean request.",
+        "required": [
+          "subject",
+          "clip",
+          "operation"
+        ],
+        "properties": {
+          "clip": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vector2"
+            },
+            "description": "The clip polygon."
+          },
+          "operation": {
+            "$ref": "#/components/schemas/BooleanOperation",
+            "description": "The operation to apply."
+          },
+          "subject": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vector2"
+            },
+            "description": "The subject polygon."
+          }
+        }
+      },
       "Box2": {
         "type": "object",
         "description": "An axis-aligned 2D bounding box.",
@@ -3047,6 +3175,25 @@
         ],
         "description": "A command's endpoint value."
       },
+      "ContourListResult": {
+        "type": "object",
+        "description": "The resulting contours of a boolean operation.",
+        "required": [
+          "contours"
+        ],
+        "properties": {
+          "contours": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Vector2"
+              }
+            },
+            "description": "Each resulting contour (outer boundaries and holes)."
+          }
+        }
+      },
       "ControlPoint": {
         "type": "object",
         "description": "A timing or difficulty control point.",
@@ -3262,7 +3409,9 @@
           "Quadratic",
           "Cubic",
           "Bezier",
-          "CatmullRom"
+          "CatmullRom",
+          "BSpline",
+          "Nurbs"
         ]
       },
       "CurveOffsetRequest": {
@@ -3357,6 +3506,15 @@
           "points"
         ],
         "properties": {
+          "degree": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The B-spline/NURBS degree (default `3`, clamped to `points - 1`).",
+            "minimum": 0
+          },
           "kind": {
             "$ref": "#/components/schemas/CurveKind",
             "description": "The curve family."
@@ -3367,6 +3525,17 @@
               "$ref": "#/components/schemas/Vector2"
             },
             "description": "The control points."
+          },
+          "weights": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Per-point weights for a NURBS (uniform weights when omitted)."
           }
         }
       },
@@ -3786,6 +3955,44 @@
               "format": "double"
             },
             "description": "The magnitude of each frequency bin."
+          }
+        }
+      },
+      "FitRequest": {
+        "type": "object",
+        "description": "A curve-fitting request: approximate a polyline with cubic Béziers.",
+        "required": [
+          "points",
+          "tolerance"
+        ],
+        "properties": {
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vector2"
+            },
+            "description": "The points to fit."
+          },
+          "tolerance": {
+            "type": "number",
+            "format": "double",
+            "description": "The maximum allowed deviation."
+          }
+        }
+      },
+      "FitResult": {
+        "type": "object",
+        "description": "The fitted cubic Bézier segments.",
+        "required": [
+          "curves"
+        ],
+        "properties": {
+          "curves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CurveSpec"
+            },
+            "description": "One cubic Bézier (four control points) per fitted segment."
           }
         }
       },
@@ -6551,6 +6758,35 @@
             "type": "number",
             "format": "double",
             "description": "The trigger start time in milliseconds."
+          }
+        }
+      },
+      "StrokeRequest": {
+        "type": "object",
+        "description": "A polyline stroking request.",
+        "required": [
+          "points",
+          "width"
+        ],
+        "properties": {
+          "closed": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the centreline is closed (default `false`)."
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vector2"
+            },
+            "description": "The centreline points."
+          },
+          "width": {
+            "type": "number",
+            "format": "double",
+            "description": "The total stroke width."
           }
         }
       },

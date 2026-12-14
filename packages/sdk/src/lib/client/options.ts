@@ -1,3 +1,4 @@
+import type { BooleanOperation } from '../models/BooleanOperation';
 import type { CurveSpec } from '../models/CurveSpec';
 import type { Easing } from '../models/Easing';
 import type { ImageOptions } from '../models/ImageOptions';
@@ -60,6 +61,28 @@ export interface ArcOptions {
 
 export function isArcOptions(value: unknown): value is ArcOptions {
     return typeof value === 'object' && value !== null && ('center' in value && 'radius' in value && 'startAngle' in value && 'sweepAngle' in value);
+}
+
+/**
+ * A polygon boolean request.
+ */
+export interface BooleanOptions {
+    /**
+     * The clip polygon.
+     */
+    clip: Vector2[];
+    /**
+     * The operation to apply.
+     */
+    operation: BooleanOperation;
+    /**
+     * The subject polygon.
+     */
+    subject: Vector2[];
+}
+
+export function isBooleanOptions(value: unknown): value is BooleanOptions {
+    return typeof value === 'object' && value !== null && ('clip' in value && 'operation' in value && 'subject' in value);
 }
 
 /**
@@ -441,6 +464,24 @@ export interface FftOptions {
 
 export function isFftOptions(value: unknown): value is FftOptions {
     return typeof value === 'object' && value !== null && ('path' in value);
+}
+
+/**
+ * A curve-fitting request: approximate a polyline with cubic Béziers.
+ */
+export interface FitOptions {
+    /**
+     * The points to fit.
+     */
+    points: Vector2[];
+    /**
+     * The maximum allowed deviation.
+     */
+    tolerance: number;
+}
+
+export function isFitOptions(value: unknown): value is FitOptions {
+    return typeof value === 'object' && value !== null && ('points' in value && 'tolerance' in value);
 }
 
 /**
@@ -948,6 +989,28 @@ export interface StartTriggerGroupOptions {
 
 export function isStartTriggerGroupOptions(value: unknown): value is StartTriggerGroupOptions {
     return typeof value === 'object' && value !== null && ('endTime' in value && 'group' in value && 'name' in value && 'startTime' in value);
+}
+
+/**
+ * A polyline stroking request.
+ */
+export interface StrokeOptions {
+    /**
+     * Whether the centreline is closed (default `false`).
+     */
+    closed?: boolean | null;
+    /**
+     * The centreline points.
+     */
+    points: Vector2[];
+    /**
+     * The total stroke width.
+     */
+    width: number;
+}
+
+export function isStrokeOptions(value: unknown): value is StrokeOptions {
+    return typeof value === 'object' && value !== null && ('points' in value && 'width' in value);
 }
 
 /**

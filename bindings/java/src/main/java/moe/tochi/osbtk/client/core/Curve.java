@@ -3,7 +3,10 @@ package moe.tochi.osbtk.client.core;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.CurveAPI;
 import moe.tochi.osbtk.model.ArcRequest;
+import moe.tochi.osbtk.model.BooleanOperation;
+import moe.tochi.osbtk.model.BooleanRequest;
 import moe.tochi.osbtk.model.Box2;
+import moe.tochi.osbtk.model.ContourListResult;
 import moe.tochi.osbtk.model.CurveDistanceRequest;
 import moe.tochi.osbtk.model.CurveOffsetRequest;
 import moe.tochi.osbtk.model.CurvePointRequest;
@@ -11,17 +14,23 @@ import moe.tochi.osbtk.model.CurveRequest;
 import moe.tochi.osbtk.model.CurveSampleRequest;
 import moe.tochi.osbtk.model.CurveSpec;
 import moe.tochi.osbtk.model.EllipseRequest;
+import moe.tochi.osbtk.model.FitRequest;
+import moe.tochi.osbtk.model.FitResult;
 import moe.tochi.osbtk.model.LineIntersectRequest;
 import moe.tochi.osbtk.model.PointListResult;
+import moe.tochi.osbtk.model.StrokeRequest;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.ArcOptions;
+import moe.tochi.osbtk.client.BooleanOptions;
 import moe.tochi.osbtk.client.CurveDistanceOptions;
 import moe.tochi.osbtk.client.CurveOffsetOptions;
 import moe.tochi.osbtk.client.CurveOptions;
 import moe.tochi.osbtk.client.CurvePointOptions;
 import moe.tochi.osbtk.client.CurveSampleOptions;
 import moe.tochi.osbtk.client.EllipseOptions;
+import moe.tochi.osbtk.client.FitOptions;
 import moe.tochi.osbtk.client.LineIntersectOptions;
+import moe.tochi.osbtk.client.StrokeOptions;
 import java.util.List;
 
 /**
@@ -81,6 +90,33 @@ public final class Curve {
             .radius(options.radius)
             .startAngle(options.startAngle)
             .sweepAngle(options.sweepAngle));
+    }
+
+    /**
+     * A polygon boolean request.
+     *
+     * @param clip The clip polygon.
+     * @param operation The operation to apply.
+     * @param subject The subject polygon.
+     *
+     * @return The resulting contours
+     */
+    public ContourListResult booleanOp(List<Vector2> clip, BooleanOperation operation, List<Vector2> subject) throws ApiException {
+        return booleanOp(BooleanOptions.builder().clip(clip).operation(operation).subject(subject).build());
+    }
+
+    /**
+     * A polygon boolean request.
+     *
+     * @param options A polygon boolean request.
+     *
+     * @return The resulting contours
+     */
+    public ContourListResult booleanOp(BooleanOptions options) throws ApiException {
+        return api.callBoolean(new BooleanRequest()
+            .clip(options.clip)
+            .operation(options.operation)
+            .subject(options.subject));
     }
 
     /**
@@ -210,6 +246,31 @@ public final class Curve {
             .count(options.count)
             .radiusX(options.radiusX)
             .radiusY(options.radiusY));
+    }
+
+    /**
+     * A curve-fitting request: approximate a polyline with cubic Béziers.
+     *
+     * @param points The points to fit.
+     * @param tolerance The maximum allowed deviation.
+     *
+     * @return The fitted cubic Bézier segments
+     */
+    public FitResult fit(List<Vector2> points, Double tolerance) throws ApiException {
+        return fit(FitOptions.builder().points(points).tolerance(tolerance).build());
+    }
+
+    /**
+     * A curve-fitting request: approximate a polyline with cubic Béziers.
+     *
+     * @param options A curve-fitting request: approximate a polyline with cubic Béziers.
+     *
+     * @return The fitted cubic Bézier segments
+     */
+    public FitResult fit(FitOptions options) throws ApiException {
+        return api.fit(new FitRequest()
+            .points(options.points)
+            .tolerance(options.tolerance));
     }
 
     /**
@@ -404,6 +465,45 @@ public final class Curve {
             .byArcLength(options.byArcLength)
             .count(options.count)
             .curve(options.curve));
+    }
+
+    /**
+     * A polyline stroking request.
+     *
+     * @param points The centreline points.
+     * @param width The total stroke width.
+     *
+     * @return The closed stroke outline
+     */
+    public PointListResult stroke(List<Vector2> points, Double width) throws ApiException {
+        return stroke(StrokeOptions.builder().points(points).width(width).build());
+    }
+
+    /**
+     * A polyline stroking request.
+     *
+     * @param points The centreline points.
+     * @param width The total stroke width.
+     * @param closed Whether the centreline is closed (default `false`).
+     *
+     * @return The closed stroke outline
+     */
+    public PointListResult stroke(List<Vector2> points, Double width, Boolean closed) throws ApiException {
+        return stroke(StrokeOptions.builder().points(points).width(width).closed(closed).build());
+    }
+
+    /**
+     * A polyline stroking request.
+     *
+     * @param options A polyline stroking request.
+     *
+     * @return The closed stroke outline
+     */
+    public PointListResult stroke(StrokeOptions options) throws ApiException {
+        return api.stroke(new StrokeRequest()
+            .closed(options.closed)
+            .points(options.points)
+            .width(options.width));
     }
 
     /**

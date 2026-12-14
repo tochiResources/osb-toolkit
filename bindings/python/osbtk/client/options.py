@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional
 
+from ..models.boolean_operation import BooleanOperation
 from ..models.curve_spec import CurveSpec
 from ..models.easing import Easing
 from ..models.image_options import ImageOptions
@@ -40,6 +41,16 @@ class ArcOptions:
     sweepAngle: float
     # The number of points (default `64`).
     count: Optional[int] = None
+
+@dataclass
+class BooleanOptions:
+    """A polygon boolean request."""
+    # The clip polygon.
+    clip: List[Vector2]
+    # The operation to apply.
+    operation: BooleanOperation
+    # The subject polygon.
+    subject: List[Vector2]
 
 @dataclass
 class CommandOptions:
@@ -217,6 +228,14 @@ class FftOptions:
     magnitudes: Optional[int] = None
     # Sample time in milliseconds.
     time: Optional[float] = None
+
+@dataclass
+class FitOptions:
+    """A curve-fitting request: approximate a polyline with cubic Béziers."""
+    # The points to fit.
+    points: List[Vector2]
+    # The maximum allowed deviation.
+    tolerance: float
 
 @dataclass
 class GetFftOptions:
@@ -444,6 +463,16 @@ class StartTriggerGroupOptions:
     endTime: float
     # The trigger group index.
     group: int
+
+@dataclass
+class StrokeOptions:
+    """A polyline stroking request."""
+    # The centreline points.
+    points: List[Vector2]
+    # The total stroke width.
+    width: float
+    # Whether the centreline is closed (default `false`).
+    closed: Optional[bool] = None
 
 @dataclass
 class TextOptions:

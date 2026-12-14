@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from ...api.curve_api import CurveAPI
 from ...models.arc_request import ArcRequest
+from ...models.boolean_operation import BooleanOperation
+from ...models.boolean_request import BooleanRequest
 from ...models.box2 import Box2
+from ...models.contour_list_result import ContourListResult
 from ...models.curve_distance_request import CurveDistanceRequest
 from ...models.curve_offset_request import CurveOffsetRequest
 from ...models.curve_point_request import CurvePointRequest
@@ -10,10 +13,13 @@ from ...models.curve_request import CurveRequest
 from ...models.curve_sample_request import CurveSampleRequest
 from ...models.curve_spec import CurveSpec
 from ...models.ellipse_request import EllipseRequest
+from ...models.fit_request import FitRequest
+from ...models.fit_result import FitResult
 from ...models.line_intersect_request import LineIntersectRequest
 from ...models.point_list_result import PointListResult
+from ...models.stroke_request import StrokeRequest
 from ...models.vector2 import Vector2
-from ..options import ArcOptions, CurveDistanceOptions, CurveOffsetOptions, CurveOptions, CurvePointOptions, CurveSampleOptions, EllipseOptions, LineIntersectOptions, to_kwargs
+from ..options import ArcOptions, BooleanOptions, CurveDistanceOptions, CurveOffsetOptions, CurveOptions, CurvePointOptions, CurveSampleOptions, EllipseOptions, FitOptions, LineIntersectOptions, StrokeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -79,6 +85,41 @@ class Curve:
         """
         options = args[0] if args and isinstance(args[0], ArcOptions) else ArcOptions(*args, **kwargs)
         return self._api.arc(ArcRequest(**to_kwargs(options)))
+
+    @overload
+    def boolean(self, clip: List[Vector2], operation: BooleanOperation, subject: List[Vector2]) -> ContourListResult:
+        """A polygon boolean request.
+
+        Args:
+            clip: The clip polygon.
+            operation: The operation to apply.
+            subject: The subject polygon.
+
+        Returns:
+            The resulting contours
+        """
+        ...
+
+    @overload
+    def boolean(self, options: BooleanOptions) -> ContourListResult:
+        """A polygon boolean request.
+
+        Args:
+            options: A polygon boolean request.
+
+        Returns:
+            The resulting contours
+        """
+        ...
+
+    def boolean(self, *args: object, **kwargs: object) -> ContourListResult:
+        """A polygon boolean request.
+
+        Returns:
+            The resulting contours
+        """
+        options = args[0] if args and isinstance(args[0], BooleanOptions) else BooleanOptions(*args, **kwargs)
+        return self._api.boolean(BooleanRequest(**to_kwargs(options)))
 
     @overload
     def bounding_box(self, curve: CurveSpec) -> Box2:
@@ -244,6 +285,40 @@ class Curve:
         """
         options = args[0] if args and isinstance(args[0], EllipseOptions) else EllipseOptions(*args, **kwargs)
         return self._api.ellipse(EllipseRequest(**to_kwargs(options)))
+
+    @overload
+    def fit(self, points: List[Vector2], tolerance: float) -> FitResult:
+        """A curve-fitting request: approximate a polyline with cubic Béziers.
+
+        Args:
+            points: The points to fit.
+            tolerance: The maximum allowed deviation.
+
+        Returns:
+            The fitted cubic Bézier segments
+        """
+        ...
+
+    @overload
+    def fit(self, options: FitOptions) -> FitResult:
+        """A curve-fitting request: approximate a polyline with cubic Béziers.
+
+        Args:
+            options: A curve-fitting request: approximate a polyline with cubic Béziers.
+
+        Returns:
+            The fitted cubic Bézier segments
+        """
+        ...
+
+    def fit(self, *args: object, **kwargs: object) -> FitResult:
+        """A curve-fitting request: approximate a polyline with cubic Béziers.
+
+        Returns:
+            The fitted cubic Bézier segments
+        """
+        options = args[0] if args and isinstance(args[0], FitOptions) else FitOptions(*args, **kwargs)
+        return self._api.fit(FitRequest(**to_kwargs(options)))
 
     @overload
     def length(self, curve: CurveSpec) -> float:
@@ -491,6 +566,54 @@ class Curve:
         """
         options = args[0] if args and isinstance(args[0], CurveSampleOptions) else CurveSampleOptions(*args, **kwargs)
         return self._api.sample(CurveSampleRequest(**to_kwargs(options)))
+
+    @overload
+    def stroke(self, points: List[Vector2], width: float) -> PointListResult:
+        """A polyline stroking request.
+
+        Args:
+            points: The centreline points.
+            width: The total stroke width.
+
+        Returns:
+            The closed stroke outline
+        """
+        ...
+
+    @overload
+    def stroke(self, points: List[Vector2], width: float, closed: Optional[bool]) -> PointListResult:
+        """A polyline stroking request.
+
+        Args:
+            points: The centreline points.
+            width: The total stroke width.
+            closed: Whether the centreline is closed (default `false`).
+
+        Returns:
+            The closed stroke outline
+        """
+        ...
+
+    @overload
+    def stroke(self, options: StrokeOptions) -> PointListResult:
+        """A polyline stroking request.
+
+        Args:
+            options: A polyline stroking request.
+
+        Returns:
+            The closed stroke outline
+        """
+        ...
+
+    def stroke(self, *args: object, **kwargs: object) -> PointListResult:
+        """A polyline stroking request.
+
+        Returns:
+            The closed stroke outline
+        """
+        options = args[0] if args and isinstance(args[0], StrokeOptions) else StrokeOptions(*args, **kwargs)
+        return self._api.stroke(StrokeRequest(**to_kwargs(options)))
 
     @overload
     def tangent(self, curve: CurveSpec, t: float) -> Vector2:

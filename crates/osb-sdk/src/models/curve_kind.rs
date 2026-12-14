@@ -25,6 +25,10 @@ pub enum CurveKind {
     Bezier,
     #[serde(rename = "CatmullRom")]
     CatmullRom,
+    #[serde(rename = "BSpline")]
+    BSpline,
+    #[serde(rename = "Nurbs")]
+    Nurbs,
 }
 
 impl std::fmt::Display for CurveKind {
@@ -35,6 +39,8 @@ impl std::fmt::Display for CurveKind {
             Self::Cubic => write!(f, "Cubic"),
             Self::Bezier => write!(f, "Bezier"),
             Self::CatmullRom => write!(f, "CatmullRom"),
+            Self::BSpline => write!(f, "BSpline"),
+            Self::Nurbs => write!(f, "Nurbs"),
         }
     }
 }

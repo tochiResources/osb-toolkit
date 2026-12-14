@@ -23,6 +23,8 @@ export const CurveKind = {
     Cubic: 'Cubic',
     Bezier: 'Bezier',
     CatmullRom: 'CatmullRom',
+    BSpline: 'BSpline',
+    Nurbs: 'Nurbs',
 } as const;
 export type CurveKind = typeof CurveKind[keyof typeof CurveKind];
 

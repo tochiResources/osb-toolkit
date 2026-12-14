@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from osbtk.models.curve_kind import CurveKind
 from osbtk.models.vector2 import Vector2
 from typing import Optional, Set
@@ -29,9 +30,11 @@ class CurveSpec(BaseModel):
     """
     A curve: the interpolation plus its control points.
     """ # noqa: E501
+    degree: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The B-spline/NURBS degree (default `3`, clamped to `points - 1`).")
     kind: CurveKind = Field(description="The curve family.")
     points: List[Vector2] = Field(description="The control points.")
-    __properties: ClassVar[List[str]] = ["kind", "points"]
+    weights: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="Per-point weights for a NURBS (uniform weights when omitted).")
+    __properties: ClassVar[List[str]] = ["degree", "kind", "points", "weights"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +81,16 @@ class CurveSpec(BaseModel):
             for _item_points in self.points:
                 _items.append(_item_points.to_dict() if _item_points is not None else None)
             _dict['points'] = _items
+        # set to None if degree (nullable) is None
+        # and model_fields_set contains the field
+        if self.degree is None and "degree" in self.model_fields_set:
+            _dict['degree'] = None
+
+        # set to None if weights (nullable) is None
+        # and model_fields_set contains the field
+        if self.weights is None and "weights" in self.model_fields_set:
+            _dict['weights'] = None
+
         return _dict
 
     @classmethod
@@ -90,8 +103,10 @@ class CurveSpec(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "degree": obj.get("degree"),
             "kind": obj.get("kind"),
-            "points": [Vector2.from_dict(_item) for _item in obj["points"]] if obj.get("points") is not None else None
+            "points": [Vector2.from_dict(_item) for _item in obj["points"]] if obj.get("points") is not None else None,
+            "weights": obj.get("weights")
         })
         return _obj
 

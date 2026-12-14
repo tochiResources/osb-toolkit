@@ -50,6 +50,23 @@ public sealed class Curve
     public PointListResult Arc(ArcOptions options) => api.Arc(new ArcRequest(options.Center, options.Count, options.Radius, options.StartAngle, options.SweepAngle));
 
     /// <summary>
+    /// A polygon boolean request.
+    /// </summary>
+    /// <param name="Clip">The clip polygon.</param>
+    /// <param name="Operation">The operation to apply.</param>
+    /// <param name="Subject">The subject polygon.</param>
+    /// <returns>The resulting contours</returns>
+    public ContourListResult Boolean(List<Vector2> Clip, BooleanOperation Operation, List<Vector2> Subject) =>
+        Boolean(new BooleanOptions { Clip = Clip, Operation = Operation, Subject = Subject });
+
+    /// <summary>
+    /// A polygon boolean request.
+    /// </summary>
+    /// <param name="options">A polygon boolean request.</param>
+    /// <returns>The resulting contours</returns>
+    public ContourListResult Boolean(BooleanOptions options) => api.Boolean(new BooleanRequest(options.Clip, options.Operation, options.Subject));
+
+    /// <summary>
     /// A curve query.
     /// </summary>
     /// <param name="Curve">The curve.</param>
@@ -133,6 +150,22 @@ public sealed class Curve
     /// <param name="options">An ellipse sampling request.</param>
     /// <returns>Points around an ellipse</returns>
     public PointListResult Ellipse(EllipseOptions options) => api.Ellipse(new EllipseRequest(options.Center, options.Count, options.RadiusX, options.RadiusY));
+
+    /// <summary>
+    /// A curve-fitting request: approximate a polyline with cubic Béziers.
+    /// </summary>
+    /// <param name="Points">The points to fit.</param>
+    /// <param name="Tolerance">The maximum allowed deviation.</param>
+    /// <returns>The fitted cubic Bézier segments</returns>
+    public FitResult Fit(List<Vector2> Points, double Tolerance) =>
+        Fit(new FitOptions { Points = Points, Tolerance = Tolerance });
+
+    /// <summary>
+    /// A curve-fitting request: approximate a polyline with cubic Béziers.
+    /// </summary>
+    /// <param name="options">A curve-fitting request: approximate a polyline with cubic Béziers.</param>
+    /// <returns>The fitted cubic Bézier segments</returns>
+    public FitResult Fit(FitOptions options) => api.Fit(new FitRequest(options.Points, options.Tolerance));
 
     /// <summary>
     /// A curve query.
@@ -260,6 +293,32 @@ public sealed class Curve
     /// <param name="options">A curve sampling request.</param>
     /// <returns>`count` points along the curve</returns>
     public PointListResult Sample(CurveSampleOptions options) => api.Sample(new CurveSampleRequest(options.ByArcLength, options.Count, options.Curve));
+
+    /// <summary>
+    /// A polyline stroking request.
+    /// </summary>
+    /// <param name="Points">The centreline points.</param>
+    /// <param name="Width">The total stroke width.</param>
+    /// <returns>The closed stroke outline</returns>
+    public PointListResult Stroke(List<Vector2> Points, double Width) =>
+        Stroke(new StrokeOptions { Points = Points, Width = Width });
+
+    /// <summary>
+    /// A polyline stroking request.
+    /// </summary>
+    /// <param name="Points">The centreline points.</param>
+    /// <param name="Width">The total stroke width.</param>
+    /// <param name="Closed">Whether the centreline is closed (default `false`).</param>
+    /// <returns>The closed stroke outline</returns>
+    public PointListResult Stroke(List<Vector2> Points, double Width, bool? Closed) =>
+        Stroke(new StrokeOptions { Points = Points, Width = Width, Closed = Closed });
+
+    /// <summary>
+    /// A polyline stroking request.
+    /// </summary>
+    /// <param name="options">A polyline stroking request.</param>
+    /// <returns>The closed stroke outline</returns>
+    public PointListResult Stroke(StrokeOptions options) => api.Stroke(new StrokeRequest(options.Closed, options.Points, options.Width));
 
     /// <summary>
     /// A curve query at a parametric or arc-length position.

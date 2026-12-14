@@ -25,6 +25,8 @@ const (
 	CURVEKIND_CUBIC       CurveKind = "Cubic"
 	CURVEKIND_BEZIER      CurveKind = "Bezier"
 	CURVEKIND_CATMULL_ROM CurveKind = "CatmullRom"
+	CURVEKIND_B_SPLINE    CurveKind = "BSpline"
+	CURVEKIND_NURBS       CurveKind = "Nurbs"
 )
 
 // All allowed values of CurveKind enum
@@ -34,6 +36,8 @@ var AllowedCurveKindEnumValues = []CurveKind{
 	"Cubic",
 	"Bezier",
 	"CatmullRom",
+	"BSpline",
+	"Nurbs",
 }
 
 func (v *CurveKind) UnmarshalJSON(src []byte) error {

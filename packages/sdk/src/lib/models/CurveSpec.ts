@@ -35,6 +35,10 @@ import {
  */
 export interface CurveSpec {
     /**
+     * The B-spline/NURBS degree (default `3`, clamped to `points - 1`).
+     */
+    degree?: number | null;
+    /**
      * The curve family.
      */
     kind: CurveKind;
@@ -42,6 +46,10 @@ export interface CurveSpec {
      * The control points.
      */
     points: Array<Vector2>;
+    /**
+     * Per-point weights for a NURBS (uniform weights when omitted).
+     */
+    weights?: Array<number> | null;
 }
 
 
@@ -65,8 +73,10 @@ export function CurveSpecFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
+        'degree': json['degree'] === undefined ? undefined : json['degree'] === null ? null : json['degree'],
         'kind': CurveKindFromJSON(json['kind']),
         'points': ((json['points'] as Array<any>).map(Vector2FromJSON)),
+        'weights': json['weights'] === undefined ? undefined : json['weights'] === null ? null : json['weights'],
     };
 }
 
@@ -81,8 +91,10 @@ export function CurveSpecToJSONTyped(value?: CurveSpec | null, ignoreDiscriminat
 
     return {
         
+        'degree': value['degree'],
         'kind': CurveKindToJSON(value['kind']),
         'points': ((value['points'] as Array<any>).map(Vector2ToJSON)),
+        'weights': value['weights'],
     };
 }
 

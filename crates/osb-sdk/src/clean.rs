@@ -34,6 +34,17 @@ pub struct ArcOptions {
     pub count: Option<i32>,
 }
 
+/// A polygon boolean request.
+#[derive(Clone, Debug)]
+pub struct BooleanOptions {
+    /// The clip polygon.
+    pub clip: Vec<models::Vector2>,
+    /// The operation to apply.
+    pub operation: models::BooleanOperation,
+    /// The subject polygon.
+    pub subject: Vec<models::Vector2>,
+}
+
 /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 #[derive(Clone, Debug)]
 pub struct CommandOptions {
@@ -221,6 +232,15 @@ pub struct FftOptions {
     pub magnitudes: Option<i32>,
     /// Sample time in milliseconds.
     pub time: Option<f64>,
+}
+
+/// A curve-fitting request: approximate a polyline with cubic Béziers.
+#[derive(Clone, Debug)]
+pub struct FitOptions {
+    /// The points to fit.
+    pub points: Vec<models::Vector2>,
+    /// The maximum allowed deviation.
+    pub tolerance: f64,
 }
 
 /// An FFT request against the runtime's loaded audio.
@@ -476,6 +496,17 @@ pub struct StartTriggerGroupOptions {
     pub group: i32,
 }
 
+/// A polyline stroking request.
+#[derive(Clone, Debug)]
+pub struct StrokeOptions {
+    /// The centreline points.
+    pub points: Vec<models::Vector2>,
+    /// The total stroke width.
+    pub width: f64,
+    /// Whether the centreline is closed (default `false`).
+    pub closed: Option<bool>,
+}
+
 /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
 #[derive(Clone, Debug)]
 pub struct TextOptions {
@@ -537,6 +568,10 @@ impl Curve {
         )
     }
 
+    pub fn boolean(&self, options: BooleanOptions) -> Result<models::ContourListResult, Error> {
+        crate::Client::curve_boolean(options.subject, options.clip, options.operation)
+    }
+
     pub fn bounding_box(&self, options: CurveOptions) -> Result<models::Box2, Error> {
         crate::Client::curve_bounding_box(options.curve)
     }
@@ -556,6 +591,10 @@ impl Curve {
             options.radius_y,
             options.count.unwrap_or(64).max(0) as usize,
         )
+    }
+
+    pub fn fit(&self, options: FitOptions) -> Result<models::FitResult, Error> {
+        crate::Client::curve_fit(options.points, options.tolerance)
     }
 
     pub fn length(&self, options: CurveOptions) -> Result<f64, Error> {
@@ -590,6 +629,14 @@ impl Curve {
             options.curve,
             options.count as usize,
             options.by_arc_length.unwrap_or(false),
+        )
+    }
+
+    pub fn stroke(&self, options: StrokeOptions) -> Result<models::PointListResult, Error> {
+        crate::Client::curve_stroke(
+            options.points,
+            options.width,
+            options.closed.unwrap_or(false),
         )
     }
 

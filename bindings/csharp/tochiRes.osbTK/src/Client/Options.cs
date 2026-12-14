@@ -52,6 +52,27 @@ public sealed class ArcOptions
 }
 
 /// <summary>
+/// A polygon boolean request.
+/// </summary>
+public sealed class BooleanOptions
+{
+    /// <summary>
+    /// The clip polygon.
+    /// </summary>
+    public List<Vector2> Clip { get; set; }
+
+    /// <summary>
+    /// The operation to apply.
+    /// </summary>
+    public BooleanOperation Operation { get; set; }
+
+    /// <summary>
+    /// The subject polygon.
+    /// </summary>
+    public List<Vector2> Subject { get; set; }
+}
+
+/// <summary>
 /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
 /// depending on `kind`.
 /// </summary>
@@ -427,6 +448,22 @@ public sealed class FftOptions
     /// Sample time in milliseconds.
     /// </summary>
     public double? Time { get; set; }
+}
+
+/// <summary>
+/// A curve-fitting request: approximate a polyline with cubic Béziers.
+/// </summary>
+public sealed class FitOptions
+{
+    /// <summary>
+    /// The points to fit.
+    /// </summary>
+    public List<Vector2> Points { get; set; }
+
+    /// <summary>
+    /// The maximum allowed deviation.
+    /// </summary>
+    public double Tolerance { get; set; }
 }
 
 /// <summary>
@@ -885,6 +922,27 @@ public sealed class StartTriggerGroupOptions
     /// The trigger start time in milliseconds.
     /// </summary>
     public double StartTime { get; set; }
+}
+
+/// <summary>
+/// A polyline stroking request.
+/// </summary>
+public sealed class StrokeOptions
+{
+    /// <summary>
+    /// Whether the centreline is closed (default `false`).
+    /// </summary>
+    public bool? Closed { get; set; }
+
+    /// <summary>
+    /// The centreline points.
+    /// </summary>
+    public List<Vector2> Points { get; set; }
+
+    /// <summary>
+    /// The total stroke width.
+    /// </summary>
+    public double Width { get; set; }
 }
 
 /// <summary>

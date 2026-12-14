@@ -22,6 +22,8 @@ fn drives_the_clean_core_and_library_clients() {
             models::Vector2 { x: 0.0, y: 0.0 },
             models::Vector2 { x: 100.0, y: 0.0 },
         ],
+        weights: None,
+        degree: None,
     };
     assert_eq!(
         client
@@ -404,4 +406,58 @@ fn accepts_structured_helper_input() {
         .unwrap();
     assert_eq!(result["keys"][1]["value"][0], 6.0);
     assert_eq!(result["keys"][1]["value"][1], 8.0);
+}
+
+#[test]
+fn drives_curve_fit_stroke_and_boolean() {
+    let client = Client::new();
+    let line: Vec<models::Vector2> = (0..=10)
+        .map(|index| models::Vector2 {
+            x: index as f64 * 10.0,
+            y: 0.0,
+        })
+        .collect();
+    let fit = client
+        .curve
+        .fit(FitOptions {
+            points: line.clone(),
+            tolerance: 0.5,
+        })
+        .unwrap();
+    assert_eq!(fit.curves.len(), 1);
+
+    let stroke = client
+        .curve
+        .stroke(StrokeOptions {
+            points: line,
+            width: 4.0,
+            closed: Some(false),
+        })
+        .unwrap();
+    assert_eq!(stroke.points.len(), 22);
+
+    let square = |x: f64| {
+        vec![
+            models::Vector2 { x, y: 0.0 },
+            models::Vector2 {
+                x: x + 10.0,
+                y: 0.0,
+            },
+            models::Vector2 {
+                x: x + 10.0,
+                y: 10.0,
+            },
+            models::Vector2 { x, y: 10.0 },
+        ]
+    };
+    let result = client
+        .curve
+        .boolean(BooleanOptions {
+            subject: square(0.0),
+            clip: square(5.0),
+            operation: models::BooleanOperation::Intersection,
+        })
+        .unwrap();
+    assert_eq!(result.contours.len(), 1);
+    assert_eq!(result.contours[0].len(), 4);
 }

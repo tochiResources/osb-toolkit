@@ -27,7 +27,9 @@ mod doc;
 mod paths;
 
 pub use curve::{
-    ArcRequest, CurveKind, CurveSpec, EllipseRequest, LineIntersectRequest, OptionalPointResult,
+    ArcRequest, BooleanOperation, BooleanRequest, ContourListResult, CurveKind, CurveSpec,
+    EllipseRequest, FitRequest, FitResult, LineIntersectRequest, OptionalPointResult,
+    StrokeRequest,
 };
 pub use diagnostics::{Diagnostic, DiagnosticCode, DiagnosticReport, DiagnosticSeverity};
 pub use doc::{openapi, openapi_json, OsbTKApi};

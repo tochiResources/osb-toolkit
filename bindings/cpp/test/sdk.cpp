@@ -120,6 +120,20 @@ int main() {
     if (std::abs(hit.at("point").at("x").number() - 5.0) > 1e-6) {
         return fail("curve lineIntersect");
     }
+    osbtk::sdk::Json fit = curve_lib.fit({{0.0, 0.0}, {50.0, 0.0}, {100.0, 0.0}}, 0.5);
+    if (fit.at("curves").array().size() != 1) {
+        return fail("curve fit");
+    }
+    if (curve_lib.stroke({{0.0, 0.0}, {10.0, 0.0}}, 4.0).points.size() != 4) {
+        return fail("curve stroke");
+    }
+    std::vector<osbtk::sdk::Vector2> square = {{0.0, 0.0}, {10.0, 0.0}, {10.0, 10.0}, {0.0, 10.0}};
+    std::vector<osbtk::sdk::Vector2> offset_square = {{5.0, 5.0}, {15.0, 5.0}, {15.0, 15.0}, {5.0, 15.0}};
+    osbtk::sdk::Json intersection =
+        curve_lib.boolean(square, offset_square, osbtk::sdk::BooleanOperation::Intersection);
+    if (intersection.at("contours").array().size() != 1) {
+        return fail("curve boolean");
+    }
 
     osbtk::sdk::Diagnostics diagnostics(lib);
     osbtk::sdk::Json report = diagnostics.diagnose_osu(

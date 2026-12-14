@@ -128,6 +128,12 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::curve_ellipse(\n            options.center,\n            options.radius_x,\n            options.radius_y,\n            options.count.unwrap_or(64).max(0) as usize,\n        )';
     case 'Curve.lineIntersect':
       return 'crate::Client::line_intersect(options.a1, options.a2, options.b1, options.b2)';
+    case 'Curve.fit':
+      return 'crate::Client::curve_fit(options.points, options.tolerance)';
+    case 'Curve.stroke':
+      return 'crate::Client::curve_stroke(\n            options.points,\n            options.width,\n            options.closed.unwrap_or(false),\n        )';
+    case 'Curve.boolean':
+      return 'crate::Client::curve_boolean(options.subject, options.clip, options.operation)';
     case 'Core.applyEasing':
       return 'crate::Client::apply_easing(options.easing, options.t)';
     case 'Core.easingValue':

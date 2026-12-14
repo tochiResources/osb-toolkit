@@ -19,6 +19,61 @@ import {
 } from './shared';
 import type { Contract, Operation, OptionModel } from './shared';
 
+/** Java keywords that cannot be method names. */
+const JAVA_RESERVED = new Set([
+  'boolean',
+  'byte',
+  'char',
+  'class',
+  'default',
+  'do',
+  'double',
+  'else',
+  'enum',
+  'extends',
+  'final',
+  'float',
+  'for',
+  'if',
+  'implements',
+  'import',
+  'instanceof',
+  'int',
+  'interface',
+  'long',
+  'native',
+  'new',
+  'package',
+  'private',
+  'protected',
+  'public',
+  'return',
+  'short',
+  'static',
+  'strictfp',
+  'super',
+  'switch',
+  'synchronized',
+  'this',
+  'throw',
+  'throws',
+  'transient',
+  'try',
+  'void',
+  'volatile',
+  'while',
+]);
+
+/** The clean Java method name for an operation (reserved words get an `Op` suffix). */
+function javaMethodName(name: string): string {
+  return JAVA_RESERVED.has(name) ? `${name}Op` : name;
+}
+
+/** The generated Java API method name for an operation. */
+function javaApiMethodName(name: string): string {
+  return name === 'boolean' ? 'callBoolean' : name;
+}
+
 function javaType(property: { name: string; property: any; required: boolean }): string {
   const inner =
     property.property.oneOf?.find((part: any) => part.type !== 'null') ?? property.property;
@@ -305,16 +360,16 @@ function emitJava(contract: Contract): void {
         const result = javaResult(tag, op.name, op);
         let text: string;
         if (isLayer && (op.name === 'createSprite' || op.name === 'createAnimation')) {
-          text = `    public ${result} ${op.name}(${args}) throws ApiException {\n        Handle handle = api.${op.name}(${call});\n        return new Sprite(this.sprites, handle.getLayer(), handle.getSprite());\n    }`;
+          text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        Handle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Sprite(this.sprites, handle.getLayer(), handle.getSprite());\n    }`;
         } else if (isLayer && op.name === 'createSegment') {
-          text = `    public ${result} ${op.name}(${args}) throws ApiException {\n        LayerHandle handle = api.${op.name}(${call});\n        return new Layer(this.api, this.sprites, handle.getLayer());\n    }`;
+          text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        LayerHandle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Layer(this.api, this.sprites, handle.getLayer());\n    }`;
         } else {
           const info = cleanResultInfo(tag, op);
           if (info.kind === 'void') {
-            text = `    public void ${op.name}(${args}) throws ApiException {\n        api.${op.name}(${call});\n    }`;
+            text = `    public void ${javaMethodName(op.name)}(${args}) throws ApiException {\n        api.${javaApiMethodName(op.name)}(${call});\n    }`;
           } else {
             const access = info.property ? `.get${pascal(info.property)}()` : '';
-            text = `    public ${result} ${op.name}(${args}) throws ApiException {\n        return api.${op.name}(${call})${access};\n    }`;
+            text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        return api.${javaApiMethodName(op.name)}(${call})${access};\n    }`;
           }
         }
         const overloads: string[] = [];
@@ -335,7 +390,7 @@ function emitJava(contract: Contract): void {
               })
               .join(', ');
             const setters = subset.map(property => `.${property.name}(${property.name})`).join('');
-            const invocation = `${op.name}(${option.name}.builder()${setters}.build());`;
+            const invocation = `${javaMethodName(op.name)}(${option.name}.builder()${setters}.build());`;
             const body =
               result === 'void' ? `        ${invocation}` : `        return ${invocation}`;
             const doc = javaMethodDoc(
@@ -349,7 +404,7 @@ function emitJava(contract: Contract): void {
               result !== 'void'
             );
             overloads.push(
-              `${doc}    public ${result} ${op.name}(${parameters}) throws ApiException {\n${body}\n    }`
+              `${doc}    public ${result} ${javaMethodName(op.name)}(${parameters}) throws ApiException {\n${body}\n    }`
             );
           }
         }

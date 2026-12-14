@@ -5,12 +5,13 @@
 
 use osb_api::response::OkResult;
 use osb_api::{
-    ArcRequest, Beatmap, BoolResult, CurveDistanceRequest, CurveKind, CurveOffsetRequest,
-    CurvePointRequest, CurveRequest, CurveSampleRequest, CurveSpec, EasingResult, EllipseRequest,
-    EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FftResult,
-    GetOriginVectorRequest, ImageProcessRequest, InScreenBoundsRequest, LineIntersectRequest,
-    OptimizeRequest, OptimizeResult, OptionalPointResult, ParseOsbResult, PathRequest,
-    PointListResult, RenderShapesRequest, ScalarResult, SimplifyRequest, VersionResult,
+    ArcRequest, Beatmap, BoolResult, BooleanRequest, ContourListResult, CurveDistanceRequest,
+    CurveKind, CurveOffsetRequest, CurvePointRequest, CurveRequest, CurveSampleRequest, CurveSpec,
+    EasingResult, EllipseRequest, EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest,
+    FftResult, FitRequest, FitResult, GetOriginVectorRequest, ImageProcessRequest,
+    InScreenBoundsRequest, LineIntersectRequest, OptimizeRequest, OptimizeResult,
+    OptionalPointResult, ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest,
+    ScalarResult, SimplifyRequest, StrokeRequest, VersionResult,
 };
 use osb_core::curve::{Curve, Vec2};
 use osb_runtime::animations::Easing;
@@ -60,6 +61,9 @@ pub fn exec(request: &str) -> String {
         "Curve.offset" => curve_offset_op(&value),
         "Curve.arc" => curve_arc_op(&value),
         "Curve.ellipse" => curve_ellipse_op(&value),
+        "Curve.fit" => curve_fit_op(&value),
+        "Curve.stroke" => curve_stroke_op(&value),
+        "Curve.boolean" => curve_boolean_op(&value),
         "Curve.lineIntersect" => line_intersect_op(&value),
         "Diagnostics.diagnoseOsb" => diagnose_osb_op(&value),
         "Diagnostics.diagnoseOsu" => diagnose_osu_op(&value),
@@ -147,6 +151,24 @@ fn curve_from_spec(spec: &CurveSpec) -> Result<Curve, String> {
         },
         CurveKind::Bezier => Ok(Curve::Bezier(points)),
         CurveKind::CatmullRom => Ok(Curve::CatmullRom(points)),
+        CurveKind::BSpline => Ok(Curve::BSpline {
+            points,
+            degree: spec.degree.unwrap_or(3) as usize,
+        }),
+        CurveKind::Nurbs => {
+            let weights = spec
+                .weights
+                .clone()
+                .unwrap_or_else(|| vec![1.0; points.len()]);
+            if weights.len() != points.len() {
+                return Err("a Nurbs curve needs one weight per point".to_string());
+            }
+            Ok(Curve::Nurbs {
+                points,
+                weights,
+                degree: spec.degree.unwrap_or(3) as usize,
+            })
+        }
     }
 }
 
@@ -319,6 +341,64 @@ fn curve_ellipse_op(value: &Value) -> String {
     .into_iter()
     .collect();
     to_json(&PointListResult { points })
+}
+
+fn curve_fit_op(value: &Value) -> String {
+    let request: FitRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let points: Vec<Vec2> = request
+        .points
+        .iter()
+        .map(|point| Vec2::new(point.x, point.y))
+        .collect();
+    let curves = osb_core::curve::fit_curve(&points, request.tolerance)
+        .into_iter()
+        .map(|segment| CurveSpec {
+            kind: CurveKind::Cubic,
+            points: segment.into_iter().collect(),
+            weights: None,
+            degree: None,
+        })
+        .collect();
+    to_json(&FitResult { curves })
+}
+
+fn curve_stroke_op(value: &Value) -> String {
+    let request: StrokeRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let points: Vec<Vec2> = request
+        .points
+        .iter()
+        .map(|point| Vec2::new(point.x, point.y))
+        .collect();
+    let outline: Vec<osb_api::math::Vector2> =
+        osb_core::curve::stroke_outline(&points, request.width, request.closed.unwrap_or(false))
+            .into_iter()
+            .collect();
+    to_json(&PointListResult { points: outline })
+}
+
+fn curve_boolean_op(value: &Value) -> String {
+    let request: BooleanRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let subject: Vec<Vec2> = request
+        .subject
+        .iter()
+        .map(|point| Vec2::new(point.x, point.y))
+        .collect();
+    let clip: Vec<Vec2> = request
+        .clip
+        .iter()
+        .map(|point| Vec2::new(point.x, point.y))
+        .collect();
+    let contours = osb_core::curve::boolean(&subject, &clip, request.operation);
+    to_json(&ContourListResult { contours })
 }
 
 fn line_intersect_op(value: &Value) -> String {

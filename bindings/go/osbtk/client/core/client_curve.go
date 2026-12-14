@@ -36,6 +36,17 @@ func (c *Curve) Arc(ctx context.Context, options clean.ArcOptions) (*osbtk.Point
 	return c.api.Arc(ctx).ArcRequest(*body).Execute()
 }
 
+// Boolean: A polygon boolean request.
+//
+// ctx: The request context.
+// options: A polygon boolean request.
+//
+// returns: The resulting contours
+func (c *Curve) Boolean(ctx context.Context, options clean.BooleanOptions) (*osbtk.ContourListResult, *http.Response, error) {
+	body := osbtk.NewBooleanRequest(options.Clip, options.Operation, options.Subject)
+	return c.api.Boolean(ctx).BooleanRequest(*body).Execute()
+}
+
 // BoundingBox: A curve query.
 //
 // ctx: The request context.
@@ -92,6 +103,17 @@ func (c *Curve) Ellipse(ctx context.Context, options clean.EllipseOptions) (*osb
 		body.SetCount(*options.Count)
 	}
 	return c.api.Ellipse(ctx).EllipseRequest(*body).Execute()
+}
+
+// Fit: A curve-fitting request: approximate a polyline with cubic Béziers.
+//
+// ctx: The request context.
+// options: A curve-fitting request: approximate a polyline with cubic Béziers.
+//
+// returns: The fitted cubic Bézier segments
+func (c *Curve) Fit(ctx context.Context, options clean.FitOptions) (*osbtk.FitResult, *http.Response, error) {
+	body := osbtk.NewFitRequest(options.Points, options.Tolerance)
+	return c.api.Fit(ctx).FitRequest(*body).Execute()
 }
 
 // Length: A curve query.
@@ -175,6 +197,20 @@ func (c *Curve) Sample(ctx context.Context, options clean.CurveSampleOptions) (*
 		body.SetByArcLength(*options.ByArcLength)
 	}
 	return c.api.Sample(ctx).CurveSampleRequest(*body).Execute()
+}
+
+// Stroke: A polyline stroking request.
+//
+// ctx: The request context.
+// options: A polyline stroking request.
+//
+// returns: The closed stroke outline
+func (c *Curve) Stroke(ctx context.Context, options clean.StrokeOptions) (*osbtk.PointListResult, *http.Response, error) {
+	body := osbtk.NewStrokeRequest(options.Points, options.Width)
+	if options.Closed != nil {
+		body.SetClosed(*options.Closed)
+	}
+	return c.api.Stroke(ctx).StrokeRequest(*body).Execute()
 }
 
 // Tangent: A curve query at a parametric or arc-length position.

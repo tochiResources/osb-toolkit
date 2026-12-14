@@ -31,6 +31,8 @@ class CurveKind(str, Enum):
     CUBIC = 'Cubic'
     BEZIER = 'Bezier'
     CATMULLROM = 'CatmullRom'
+    BSPLINE = 'BSpline'
+    NURBS = 'Nurbs'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

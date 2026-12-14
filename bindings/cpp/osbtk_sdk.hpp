@@ -1182,7 +1182,7 @@ public:
 };
 
 /// The interpolation a control-point list is interpreted as.
-enum class CurveKind { Linear, Quadratic, Cubic, Bezier, CatmullRom };
+enum class CurveKind { Linear, Quadratic, Cubic, Bezier, CatmullRom, BSpline, Nurbs };
 
 inline const char* to_string(CurveKind value) {
     switch (value) {
@@ -1191,14 +1191,30 @@ inline const char* to_string(CurveKind value) {
         case CurveKind::Cubic: return "Cubic";
         case CurveKind::Bezier: return "Bezier";
         case CurveKind::CatmullRom: return "CatmullRom";
+        case CurveKind::BSpline: return "BSpline";
+        case CurveKind::Nurbs: return "Nurbs";
     }
     return "Linear";
+}
+
+/// A polygon boolean operation.
+enum class BooleanOperation { Union, Intersection, Difference };
+
+inline const char* to_string(BooleanOperation value) {
+    switch (value) {
+        case BooleanOperation::Union: return "union";
+        case BooleanOperation::Intersection: return "intersection";
+        case BooleanOperation::Difference: return "difference";
+    }
+    return "union";
 }
 
 /// A curve: the interpolation plus its control points.
 struct CurveSpec {
     CurveKind kind = CurveKind::Linear;
     std::vector<Vector2> points;
+    std::vector<double> weights;
+    int degree = -1;
 };
 
 /// An axis-aligned 2D bounding box.
@@ -1311,6 +1327,26 @@ public:
                                          + ",\"b2\":" + vec(b2) + "}");
     }
 
+    /// Fits cubic Bézier segments through a polyline (JSON with a `curves` array).
+    Json fit(const std::vector<Vector2>& points, double tolerance) const {
+        return call("Curve.fit", "{\"points\":" + point_array(points) + ",\"tolerance\":" + detail::number(tolerance) + "}");
+    }
+
+    /// Expands a polyline into a closed stroke outline.
+    PointList stroke(const std::vector<Vector2>& points, double width, bool closed = false) const {
+        return parse_points(call("Curve.stroke", "{\"points\":" + point_array(points) + ",\"width\":"
+                                                      + detail::number(width) + ",\"closed\":"
+                                                      + (closed ? "true" : "false") + "}"));
+    }
+
+    /// Applies a polygon boolean (JSON with a `contours` array).
+    Json boolean(const std::vector<Vector2>& subject, const std::vector<Vector2>& clip,
+                 BooleanOperation operation) const {
+        return call("Curve.boolean", "{\"subject\":" + point_array(subject) + ",\"clip\":"
+                                         + point_array(clip) + ",\"operation\":"
+                                         + detail::quote(to_string(operation)) + "}");
+    }
+
 private:
     const Library* library_;
 
@@ -1326,7 +1362,33 @@ private:
             }
             body += vec(curve.points[index]);
         }
-        body += "]}";
+        body += "]";
+        if (!curve.weights.empty()) {
+            body += ",\"weights\":[";
+            for (std::size_t index = 0; index < curve.weights.size(); ++index) {
+                if (index != 0) {
+                    body += ",";
+                }
+                body += detail::number(curve.weights[index]);
+            }
+            body += "]";
+        }
+        if (curve.degree >= 0) {
+            body += ",\"degree\":" + std::to_string(curve.degree);
+        }
+        body += "}";
+        return body;
+    }
+
+    static std::string point_array(const std::vector<Vector2>& points) {
+        std::string body = "[";
+        for (std::size_t index = 0; index < points.size(); ++index) {
+            if (index != 0) {
+                body += ",";
+            }
+            body += vec(points[index]);
+        }
+        body += "]";
         return body;
     }
 
