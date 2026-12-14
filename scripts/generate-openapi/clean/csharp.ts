@@ -339,7 +339,7 @@ function csharpResult(tag: string, name: string, op: Operation): string {
     case 'layer':
       return 'int';
     default:
-      return info.array ? `List<Model.${info.raw}>` : (info.raw ? `Model.${info.raw}` : 'void');
+      return info.array ? `List<Model.${info.raw}>` : info.raw ? `Model.${info.raw}` : 'void';
   }
 }
 

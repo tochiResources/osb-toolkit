@@ -211,7 +211,9 @@ function javaResult(tag: string, name: string, op: Operation): string {
     default:
       return info.array
         ? `List<moe.tochi.osbtk.model.${info.raw}>`
-        : (info.raw ? `moe.tochi.osbtk.model.${info.raw}` : 'void');
+        : info.raw
+          ? `moe.tochi.osbtk.model.${info.raw}`
+          : 'void';
   }
 }
 

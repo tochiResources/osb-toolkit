@@ -365,7 +365,9 @@ function emitTypeScript(contract: Contract): void {
       const option = optionFor(contract, op);
       if (option && option.properties.length > 0) {
         options.add(option.name);
-        if (option.properties.length > 0) guards.add(tsGuardName(option));
+        if (!option.properties.some(property => property.type === tag)) {
+          guards.add(tsGuardName(option));
+        }
       }
     }
     if (options.size) {

@@ -1,6 +1,5 @@
 import { ControlPointAPI } from '../../api/ControlPointAPI';
 import type { ControlPointValueOptions } from '../options';
-import { isControlPointValueOptions } from '../options';
 
 /**
  * The clean `ControlPoint` client.

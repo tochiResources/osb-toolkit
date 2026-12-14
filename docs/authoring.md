@@ -111,5 +111,21 @@ const scene = await osb.scene2d.addChild(sprite, { root: { name: 'root' } });
 const storyboard = await osb.scene2d.generate(scene); // Storyboard model
 ```
 
-`Scene3d` mirrors this with `createNode`, `createSprite`, `addChild`,
-`timeRange` and `generate`.
+`Scene3d` mirrors this with `createNode`, `createSprite`, `createLine`,
+`createTriangle`, `createMesh`, `createCamera`, `addChild`, `timeRange` and
+`generate`. The 3D value classes expose their factories directly:
+
+```ts
+const sprite = await Sprite3d.create({ texturePath: 'sb/dot.png', origin: 4 });
+const node = await Node3d.create({ name: 'root' });
+const scene = await Generator.generateScene({
+  scene3d: { nodes: [await Node3d.addChild(sprite, node)], camera: {} },
+});
+```
+
+`Object3d.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
+`Procedural.generate` and `Text.layout`/`plane` are generated library classes.
+Generator-level helpers are also generated (`createLayer`, `createSegment`,
+`createScene`, `createWorld`, `createNode`, `createSprite`, `createLine`,
+`createTriangle`, `createMesh`, `createCamera`, `generateScene` and
+`beginTransaction`/`commitTransaction`/`rollbackTransaction`).

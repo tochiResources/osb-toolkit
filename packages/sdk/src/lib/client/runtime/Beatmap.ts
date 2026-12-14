@@ -2,7 +2,6 @@ import { BeatmapAPI } from '../../api/BeatmapAPI';
 import type { ControlPoint } from '../../models/ControlPoint';
 import type { OptionalControlPointResult } from '../../models/OptionalControlPointResult';
 import type { BeatmapTimeOptions, BeatmapValueOptions } from '../options';
-import { isBeatmapTimeOptions, isBeatmapValueOptions } from '../options';
 
 /**
  * The clean `Beatmap` client.

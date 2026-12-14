@@ -83,9 +83,7 @@ export function createColor(configuration: Configuration = nativeConfiguration()
 }
 
 /** Builds the command helper surface. */
-export function createCommand(
-  configuration: Configuration = nativeConfiguration()
-): CommandClient {
+export function createCommand(configuration: Configuration = nativeConfiguration()): CommandClient {
   return new CommandClient(new CommandAPI(configuration));
 }
 

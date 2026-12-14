@@ -482,14 +482,19 @@ describe('@tochii/osb-sdk-js', () => {
       { factor: 2 }
     );
     expect(scaled).toHaveLength(2);
-    expect((scaled[0]?.start as { value?: { additive?: number; flipHorizontal?: number } }).value)
-      .toEqual({ additive: 2 });
-    expect((scaled[0]?.end as { value?: { additive?: number; flipHorizontal?: number } }).value)
-      .toEqual({ additive: 2 });
-    expect((scaled[1]?.start as { value?: { additive?: number; flipHorizontal?: number } }).value)
-      .toEqual({ flipHorizontal: 2 });
-    expect((scaled[1]?.end as { value?: { additive?: number; flipHorizontal?: number } }).value)
-      .toEqual({ flipHorizontal: 2 });
+    const scaledStart = (index: number) =>
+      (
+        scaled[index]?.start as
+          | { value?: { additive?: number; flipHorizontal?: number } }
+          | undefined
+      )?.value;
+    const scaledEnd = (index: number) =>
+      (scaled[index]?.end as { value?: { additive?: number; flipHorizontal?: number } } | undefined)
+        ?.value;
+    expect(scaledStart(0)).toEqual({ additive: 2 });
+    expect(scaledEnd(0)).toEqual({ additive: 2 });
+    expect(scaledStart(1)).toEqual({ flipHorizontal: 2 });
+    expect(scaledEnd(1)).toEqual({ flipHorizontal: 2 });
   });
 
   it('honours sprite transforms and inheritance flags in 2D helper scenes', async () => {
@@ -527,14 +532,14 @@ describe('@tochii/osb-sdk-js', () => {
       timeStep: 100,
     });
     const move = resolved[0]?.commands.find(command => command.kind === 'move');
-    const start = (move?.start as { value?: { x: number } }).value;
-    const end = (move?.end as { value?: { x: number } }).value;
+    const start = (move?.start as { value?: { x: number } } | undefined)?.value;
+    const end = (move?.end as { value?: { x: number } } | undefined)?.value;
     expect(start?.x).toBeCloseTo(0, 6);
     expect(end?.x).toBeCloseTo(100, 6);
     const fade = resolved[0]?.commands.find(command => command.kind === 'fade');
-    expect((fade?.start as { value?: number }).value).toBeCloseTo(1, 6);
+    expect((fade?.start as { value?: number } | undefined)?.value).toBeCloseTo(1, 6);
     const color = resolved[0]?.commands.find(command => command.kind === 'color');
-    const colorValue = (color?.start as { value?: { r: number; g: number } }).value;
+    const colorValue = (color?.start as { value?: { r: number; g: number } } | undefined)?.value;
     expect(colorValue?.r).toBeCloseTo(1, 6);
     expect(colorValue?.g).toBeCloseTo(1, 6);
   });
