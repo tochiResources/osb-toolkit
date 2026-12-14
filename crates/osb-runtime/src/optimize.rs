@@ -163,6 +163,55 @@ fn is_redundant(command: &Command) -> bool {
     command.start_time == command.end_time && command.start_value == command.end_value
 }
 
+/// Merges adjacent commands of the same kind that are continuous in time and
+/// value (within `tolerance`) into one span.
+///
+/// This is the single implementation shared by the optimization pass and the
+/// `mergeCommands` storyboarding helper.
+pub fn merge_commands(
+    commands: &[(CommandType, Command)],
+    tolerance: f64,
+) -> Vec<(CommandType, Command)> {
+    let mut source: Vec<(CommandType, Command)> = commands.to_vec();
+    source.sort_by(|a, b| {
+        a.1.start_time
+            .total_cmp(&b.1.start_time)
+            .then(a.1.end_time.total_cmp(&b.1.end_time))
+    });
+    let mut out: Vec<(CommandType, Command)> = Vec::new();
+    for (kind, command) in source {
+        if let Some((last_kind, last)) = out.last_mut() {
+            let touching = (last.end_time - command.start_time).abs() <= tolerance;
+            let continuous = values_close(&last.end_value, &command.start_value, tolerance);
+            if *last_kind == kind && touching && continuous {
+                last.end_time = command.end_time;
+                last.end_value = command.end_value;
+                continue;
+            }
+        }
+        out.push((kind, command));
+    }
+    out
+}
+
+fn values_close(a: &CommandValue, b: &CommandValue, tolerance: f64) -> bool {
+    match (a, b) {
+        (CommandValue::Scalar(x), CommandValue::Scalar(y)) => (x - y).abs() <= tolerance,
+        (CommandValue::Vector2(x), CommandValue::Vector2(y)) => x.distance(*y) <= tolerance,
+        (CommandValue::Color(x), CommandValue::Color(y)) => {
+            (x.r - y.r)
+                .abs()
+                .max((x.g - y.g).abs())
+                .max((x.b - y.b).abs())
+                <= tolerance
+        }
+        (CommandValue::Parameter(x), CommandValue::Parameter(y)) => {
+            (x.value() - y.value()).abs() <= tolerance
+        }
+        _ => false,
+    }
+}
+
 fn can_merge(first: &Command, second: &Command) -> bool {
     first.easing == second.easing
         && first.end_time == second.start_time

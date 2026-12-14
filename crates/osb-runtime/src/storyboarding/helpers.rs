@@ -93,26 +93,7 @@ pub fn reverse_commands(commands: &[KindedCommand], start: f64, end: f64) -> Vec
 /// Merges adjacent commands of the same kind that are continuous in time and
 /// value (within `tolerance`) into one span.
 pub fn merge_commands(commands: &[KindedCommand], tolerance: f64) -> Vec<KindedCommand> {
-    let mut source: Vec<KindedCommand> = commands.to_vec();
-    source.sort_by(|a, b| {
-        a.1.start_time
-            .total_cmp(&b.1.start_time)
-            .then(a.1.end_time.total_cmp(&b.1.end_time))
-    });
-    let mut out: Vec<KindedCommand> = Vec::new();
-    for (kind, command) in source {
-        if let Some((last_kind, last)) = out.last_mut() {
-            let touching = (last.end_time - command.start_time).abs() <= tolerance;
-            let continuous = values_close(&last.end_value, &command.start_value, tolerance);
-            if *last_kind == kind && touching && continuous {
-                last.end_time = command.end_time;
-                last.end_value = command.end_value;
-                continue;
-            }
-        }
-        out.push((kind, command));
-    }
-    out
+    crate::optimize::merge_commands(commands, tolerance)
 }
 
 /// Splits any command spanning `at` into two linear pieces at `at`.
@@ -761,24 +742,6 @@ fn mean_value(values: &[CommandValue], template: &CommandValue) -> CommandValue 
             let sum: f64 = values.iter().map(CommandValue::as_scalar).sum();
             scalar_like(template, sum / n)
         }
-    }
-}
-
-fn values_close(a: &CommandValue, b: &CommandValue, tolerance: f64) -> bool {
-    match (a, b) {
-        (CommandValue::Scalar(x), CommandValue::Scalar(y)) => (x - y).abs() <= tolerance,
-        (CommandValue::Vector2(x), CommandValue::Vector2(y)) => x.distance(*y) <= tolerance,
-        (CommandValue::Color(x), CommandValue::Color(y)) => {
-            (x.r - y.r)
-                .abs()
-                .max((x.g - y.g).abs())
-                .max((x.b - y.b).abs())
-                <= tolerance
-        }
-        (CommandValue::Parameter(x), CommandValue::Parameter(y)) => {
-            (x.value() - y.value()).abs() <= tolerance
-        }
-        _ => false,
     }
 }
 
