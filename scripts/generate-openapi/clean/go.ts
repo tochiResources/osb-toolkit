@@ -256,10 +256,10 @@ function emitGo(contract: Contract): void {
       })
       .join('\n\n');
     const member = isLayer
-      ? `// Layer is the handle-bound clean layer client.\ntype Layer struct {\n\tapi     *osbtk.LayerAPIService\n\tsprites *osbtk.SpriteAPIService\n\thandle  int32\n}\n\nfunc NewLayer(api *osbtk.LayerAPIService, sprites *osbtk.SpriteAPIService, handle int32) *Layer {\n\treturn &Layer{api: api, sprites: sprites, handle: handle}\n}`
+      ? `// Layer is the handle-bound clean layer client.\ntype Layer struct {\n\tapi     *osbtk.LayerService\n\tsprites *osbtk.SpriteService\n\thandle  int32\n}\n\nfunc NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {\n\treturn &Layer{api: api, sprites: sprites, handle: handle}\n}`
       : isSprite
-        ? `// Sprite is the handle-bound clean sprite client.\ntype Sprite struct {\n\tapi    *osbtk.SpriteAPIService\n\tlayer  int32\n\tsprite int32\n}\n\nfunc NewSprite(api *osbtk.SpriteAPIService, layer int32, sprite int32) *Sprite {\n\treturn &Sprite{api: api, layer: layer, sprite: sprite}\n}`
-        : `// ${tag} is the clean high-level client.\ntype ${tag} struct {\n\tapi *osbtk.${tag}APIService\n}\n\nfunc New${tag}(api *osbtk.${tag}APIService) *${tag} {\n\treturn &${tag}{api: api}\n}`;
+        ? `// Sprite is the handle-bound clean sprite client.\ntype Sprite struct {\n\tapi    *osbtk.SpriteService\n\tlayer  int32\n\tsprite int32\n}\n\nfunc NewSprite(api *osbtk.SpriteService, layer int32, sprite int32) *Sprite {\n\treturn &Sprite{api: api, layer: layer, sprite: sprite}\n}`
+        : `// ${tag} is the clean high-level client.\ntype ${tag} struct {\n\tapi *osbtk.${tag}Service\n}\n\nfunc New${tag}(api *osbtk.${tag}Service) *${tag} {\n\treturn &${tag}{api: api}\n}`;
     const optionsImport = usesOptions
       ? '\tclean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n'
       : '';
@@ -353,8 +353,8 @@ type Runtime struct {
 
 ${live.map(tag => `\t${tag} *cleanruntime.${tag}`).join('\n')}
 
-	layers  *osbtk.LayerAPIService
-	sprites *osbtk.SpriteAPIService
+	layers  *osbtk.LayerService
+	sprites *osbtk.SpriteService
 }
 
 // NewRuntime creates a runtime of the given storyboard resolution.

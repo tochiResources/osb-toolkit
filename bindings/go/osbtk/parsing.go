@@ -18,12 +18,12 @@ import (
 	"net/url"
 )
 
-// ParsingAPIService ParsingAPI service
-type ParsingAPIService service
+// ParsingService ParsingAPI service
+type ParsingService service
 
 type ParsingAPIParseOsbRequest struct {
 	ctx         context.Context
-	ApiService  *ParsingAPIService
+	ApiService  *ParsingService
 	textRequest *TextRequest
 }
 
@@ -42,7 +42,7 @@ ParseOsb Method for ParseOsb
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIParseOsbRequest
 */
-func (a *ParsingAPIService) ParseOsb(ctx context.Context) ParsingAPIParseOsbRequest {
+func (a *ParsingService) ParseOsb(ctx context.Context) ParsingAPIParseOsbRequest {
 	return ParsingAPIParseOsbRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -52,7 +52,7 @@ func (a *ParsingAPIService) ParseOsb(ctx context.Context) ParsingAPIParseOsbRequ
 // Execute executes the request
 //
 //	@return ParseOsbResult
-func (a *ParsingAPIService) parseOsbExecute(r ParsingAPIParseOsbRequest) (*ParseOsbResult, *http.Response, error) {
+func (a *ParsingService) parseOsbExecute(r ParsingAPIParseOsbRequest) (*ParseOsbResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,7 +60,7 @@ func (a *ParsingAPIService) parseOsbExecute(r ParsingAPIParseOsbRequest) (*Parse
 		localVarReturnValue *ParseOsbResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ParsingAPIService.ParseOsb")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ParsingService.ParseOsb")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -132,7 +132,7 @@ func (a *ParsingAPIService) parseOsbExecute(r ParsingAPIParseOsbRequest) (*Parse
 
 type ParsingAPIParseOsuRequest struct {
 	ctx         context.Context
-	ApiService  *ParsingAPIService
+	ApiService  *ParsingService
 	textRequest *TextRequest
 }
 
@@ -151,7 +151,7 @@ ParseOsu Method for ParseOsu
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIParseOsuRequest
 */
-func (a *ParsingAPIService) ParseOsu(ctx context.Context) ParsingAPIParseOsuRequest {
+func (a *ParsingService) ParseOsu(ctx context.Context) ParsingAPIParseOsuRequest {
 	return ParsingAPIParseOsuRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -161,7 +161,7 @@ func (a *ParsingAPIService) ParseOsu(ctx context.Context) ParsingAPIParseOsuRequ
 // Execute executes the request
 //
 //	@return Beatmap
-func (a *ParsingAPIService) parseOsuExecute(r ParsingAPIParseOsuRequest) (*Beatmap, *http.Response, error) {
+func (a *ParsingService) parseOsuExecute(r ParsingAPIParseOsuRequest) (*Beatmap, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -169,7 +169,7 @@ func (a *ParsingAPIService) parseOsuExecute(r ParsingAPIParseOsuRequest) (*Beatm
 		localVarReturnValue *Beatmap
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ParsingAPIService.ParseOsu")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ParsingService.ParseOsu")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -241,7 +241,7 @@ func (a *ParsingAPIService) parseOsuExecute(r ParsingAPIParseOsuRequest) (*Beatm
 
 type ParsingAPISimplifyRequest struct {
 	ctx             context.Context
-	ApiService      *ParsingAPIService
+	ApiService      *ParsingService
 	simplifyRequest *SimplifyRequest
 }
 
@@ -260,7 +260,7 @@ Simplify Method for Simplify
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPISimplifyRequest
 */
-func (a *ParsingAPIService) Simplify(ctx context.Context) ParsingAPISimplifyRequest {
+func (a *ParsingService) Simplify(ctx context.Context) ParsingAPISimplifyRequest {
 	return ParsingAPISimplifyRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -270,7 +270,7 @@ func (a *ParsingAPIService) Simplify(ctx context.Context) ParsingAPISimplifyRequ
 // Execute executes the request
 //
 //	@return PointListResult
-func (a *ParsingAPIService) simplifyExecute(r ParsingAPISimplifyRequest) (*PointListResult, *http.Response, error) {
+func (a *ParsingService) simplifyExecute(r ParsingAPISimplifyRequest) (*PointListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -278,7 +278,7 @@ func (a *ParsingAPIService) simplifyExecute(r ParsingAPISimplifyRequest) (*Point
 		localVarReturnValue *PointListResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ParsingAPIService.Simplify")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ParsingService.Simplify")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

@@ -18,12 +18,12 @@ import (
 	"net/url"
 )
 
-// Scene3dAPIService Scene3dAPI service
-type Scene3dAPIService service
+// Scene3dService Scene3dAPI service
+type Scene3dService service
 
 type Scene3dAPIAddChildRequest struct {
 	ctx                    context.Context
-	ApiService             *Scene3dAPIService
+	ApiService             *Scene3dService
 	scene3dAddChildRequest *Scene3dAddChildRequest
 }
 
@@ -42,7 +42,7 @@ AddChild Method for AddChild
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPIAddChildRequest
 */
-func (a *Scene3dAPIService) AddChild(ctx context.Context) Scene3dAPIAddChildRequest {
+func (a *Scene3dService) AddChild(ctx context.Context) Scene3dAPIAddChildRequest {
 	return Scene3dAPIAddChildRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -52,7 +52,7 @@ func (a *Scene3dAPIService) AddChild(ctx context.Context) Scene3dAPIAddChildRequ
 // Execute executes the request
 //
 //	@return Scene3dInput
-func (a *Scene3dAPIService) addChildExecute(r Scene3dAPIAddChildRequest) (*Scene3dInput, *http.Response, error) {
+func (a *Scene3dService) addChildExecute(r Scene3dAPIAddChildRequest) (*Scene3dInput, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,7 +60,7 @@ func (a *Scene3dAPIService) addChildExecute(r Scene3dAPIAddChildRequest) (*Scene
 		localVarReturnValue *Scene3dInput
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dAPIService.AddChild")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.AddChild")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -132,7 +132,7 @@ func (a *Scene3dAPIService) addChildExecute(r Scene3dAPIAddChildRequest) (*Scene
 
 type Scene3dAPICreateNodeRequest struct {
 	ctx        context.Context
-	ApiService *Scene3dAPIService
+	ApiService *Scene3dService
 }
 
 func (r Scene3dAPICreateNodeRequest) Execute() (*Node3dInput, *http.Response, error) {
@@ -145,7 +145,7 @@ CreateNode Method for CreateNode
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateNodeRequest
 */
-func (a *Scene3dAPIService) CreateNode(ctx context.Context) Scene3dAPICreateNodeRequest {
+func (a *Scene3dService) CreateNode(ctx context.Context) Scene3dAPICreateNodeRequest {
 	return Scene3dAPICreateNodeRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -155,7 +155,7 @@ func (a *Scene3dAPIService) CreateNode(ctx context.Context) Scene3dAPICreateNode
 // Execute executes the request
 //
 //	@return Node3dInput
-func (a *Scene3dAPIService) createNodeExecute(r Scene3dAPICreateNodeRequest) (*Node3dInput, *http.Response, error) {
+func (a *Scene3dService) createNodeExecute(r Scene3dAPICreateNodeRequest) (*Node3dInput, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -163,7 +163,7 @@ func (a *Scene3dAPIService) createNodeExecute(r Scene3dAPICreateNodeRequest) (*N
 		localVarReturnValue *Node3dInput
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dAPIService.CreateNode")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.CreateNode")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -230,7 +230,7 @@ func (a *Scene3dAPIService) createNodeExecute(r Scene3dAPICreateNodeRequest) (*N
 
 type Scene3dAPICreateSpriteRequest struct {
 	ctx                        context.Context
-	ApiService                 *Scene3dAPIService
+	ApiService                 *Scene3dService
 	scene3dCreateSpriteRequest *Scene3dCreateSpriteRequest
 }
 
@@ -249,7 +249,7 @@ CreateSprite Method for CreateSprite
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateSpriteRequest
 */
-func (a *Scene3dAPIService) CreateSprite(ctx context.Context) Scene3dAPICreateSpriteRequest {
+func (a *Scene3dService) CreateSprite(ctx context.Context) Scene3dAPICreateSpriteRequest {
 	return Scene3dAPICreateSpriteRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -259,7 +259,7 @@ func (a *Scene3dAPIService) CreateSprite(ctx context.Context) Scene3dAPICreateSp
 // Execute executes the request
 //
 //	@return Node3dInput
-func (a *Scene3dAPIService) createSpriteExecute(r Scene3dAPICreateSpriteRequest) (*Node3dInput, *http.Response, error) {
+func (a *Scene3dService) createSpriteExecute(r Scene3dAPICreateSpriteRequest) (*Node3dInput, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -267,7 +267,7 @@ func (a *Scene3dAPIService) createSpriteExecute(r Scene3dAPICreateSpriteRequest)
 		localVarReturnValue *Node3dInput
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dAPIService.CreateSprite")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.CreateSprite")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -339,7 +339,7 @@ func (a *Scene3dAPIService) createSpriteExecute(r Scene3dAPICreateSpriteRequest)
 
 type Scene3dAPIGenerateRequest struct {
 	ctx                    context.Context
-	ApiService             *Scene3dAPIService
+	ApiService             *Scene3dService
 	scene3dGenerateRequest *Scene3dGenerateRequest
 }
 
@@ -358,7 +358,7 @@ Generate Method for Generate
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPIGenerateRequest
 */
-func (a *Scene3dAPIService) Generate(ctx context.Context) Scene3dAPIGenerateRequest {
+func (a *Scene3dService) Generate(ctx context.Context) Scene3dAPIGenerateRequest {
 	return Scene3dAPIGenerateRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -368,7 +368,7 @@ func (a *Scene3dAPIService) Generate(ctx context.Context) Scene3dAPIGenerateRequ
 // Execute executes the request
 //
 //	@return BakedStoryboard
-func (a *Scene3dAPIService) generateExecute(r Scene3dAPIGenerateRequest) (*BakedStoryboard, *http.Response, error) {
+func (a *Scene3dService) generateExecute(r Scene3dAPIGenerateRequest) (*BakedStoryboard, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -376,7 +376,7 @@ func (a *Scene3dAPIService) generateExecute(r Scene3dAPIGenerateRequest) (*Baked
 		localVarReturnValue *BakedStoryboard
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dAPIService.Generate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.Generate")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -448,7 +448,7 @@ func (a *Scene3dAPIService) generateExecute(r Scene3dAPIGenerateRequest) (*Baked
 
 type Scene3dAPITimeRangeRequest struct {
 	ctx                     context.Context
-	ApiService              *Scene3dAPIService
+	ApiService              *Scene3dService
 	scene3dTimeRangeRequest *Scene3dTimeRangeRequest
 }
 
@@ -467,7 +467,7 @@ TimeRange Method for TimeRange
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPITimeRangeRequest
 */
-func (a *Scene3dAPIService) TimeRange(ctx context.Context) Scene3dAPITimeRangeRequest {
+func (a *Scene3dService) TimeRange(ctx context.Context) Scene3dAPITimeRangeRequest {
 	return Scene3dAPITimeRangeRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -477,7 +477,7 @@ func (a *Scene3dAPIService) TimeRange(ctx context.Context) Scene3dAPITimeRangeRe
 // Execute executes the request
 //
 //	@return Scene3dTimeRangeResult
-func (a *Scene3dAPIService) timeRangeExecute(r Scene3dAPITimeRangeRequest) (*Scene3dTimeRangeResult, *http.Response, error) {
+func (a *Scene3dService) timeRangeExecute(r Scene3dAPITimeRangeRequest) (*Scene3dTimeRangeResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -485,7 +485,7 @@ func (a *Scene3dAPIService) timeRangeExecute(r Scene3dAPITimeRangeRequest) (*Sce
 		localVarReturnValue *Scene3dTimeRangeResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dAPIService.TimeRange")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.TimeRange")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

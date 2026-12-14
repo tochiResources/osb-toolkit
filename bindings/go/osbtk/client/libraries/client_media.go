@@ -10,10 +10,10 @@ import (
 
 // Media is the clean high-level client.
 type Media struct {
-	api *osbtk.MediaAPIService
+	api *osbtk.MediaService
 }
 
-func NewMedia(api *osbtk.MediaAPIService) *Media {
+func NewMedia(api *osbtk.MediaService) *Media {
 	return &Media{api: api}
 }
 

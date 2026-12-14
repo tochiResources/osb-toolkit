@@ -10,10 +10,10 @@ import (
 
 // Curve is the clean high-level client.
 type Curve struct {
-	api *osbtk.CurveAPIService
+	api *osbtk.CurveService
 }
 
-func NewCurve(api *osbtk.CurveAPIService) *Curve {
+func NewCurve(api *osbtk.CurveService) *Curve {
 	return &Curve{api: api}
 }
 

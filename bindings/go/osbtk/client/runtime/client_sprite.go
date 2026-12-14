@@ -10,12 +10,12 @@ import (
 
 // Sprite is the handle-bound clean sprite client.
 type Sprite struct {
-	api    *osbtk.SpriteAPIService
+	api    *osbtk.SpriteService
 	layer  int32
 	sprite int32
 }
 
-func NewSprite(api *osbtk.SpriteAPIService, layer int32, sprite int32) *Sprite {
+func NewSprite(api *osbtk.SpriteService, layer int32, sprite int32) *Sprite {
 	return &Sprite{api: api, layer: layer, sprite: sprite}
 }
 

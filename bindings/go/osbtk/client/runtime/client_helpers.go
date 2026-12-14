@@ -10,10 +10,10 @@ import (
 
 // Helpers is the clean high-level client.
 type Helpers struct {
-	api *osbtk.HelpersAPIService
+	api *osbtk.HelpersService
 }
 
-func NewHelpers(api *osbtk.HelpersAPIService) *Helpers {
+func NewHelpers(api *osbtk.HelpersService) *Helpers {
 	return &Helpers{api: api}
 }
 

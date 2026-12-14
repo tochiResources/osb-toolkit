@@ -18,12 +18,12 @@ import (
 	"net/url"
 )
 
-// CurveAPIService CurveAPI service
-type CurveAPIService service
+// CurveService CurveAPI service
+type CurveService service
 
 type CurveAPIArcRequest struct {
 	ctx        context.Context
-	ApiService *CurveAPIService
+	ApiService *CurveService
 	arcRequest *ArcRequest
 }
 
@@ -42,7 +42,7 @@ Arc Method for Arc
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIArcRequest
 */
-func (a *CurveAPIService) Arc(ctx context.Context) CurveAPIArcRequest {
+func (a *CurveService) Arc(ctx context.Context) CurveAPIArcRequest {
 	return CurveAPIArcRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -52,7 +52,7 @@ func (a *CurveAPIService) Arc(ctx context.Context) CurveAPIArcRequest {
 // Execute executes the request
 //
 //	@return PointListResult
-func (a *CurveAPIService) arcExecute(r CurveAPIArcRequest) (*PointListResult, *http.Response, error) {
+func (a *CurveService) arcExecute(r CurveAPIArcRequest) (*PointListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,7 +60,7 @@ func (a *CurveAPIService) arcExecute(r CurveAPIArcRequest) (*PointListResult, *h
 		localVarReturnValue *PointListResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.Arc")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.Arc")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -132,7 +132,7 @@ func (a *CurveAPIService) arcExecute(r CurveAPIArcRequest) (*PointListResult, *h
 
 type CurveAPIBoundingBoxRequest struct {
 	ctx          context.Context
-	ApiService   *CurveAPIService
+	ApiService   *CurveService
 	curveRequest *CurveRequest
 }
 
@@ -151,7 +151,7 @@ BoundingBox Method for BoundingBox
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIBoundingBoxRequest
 */
-func (a *CurveAPIService) BoundingBox(ctx context.Context) CurveAPIBoundingBoxRequest {
+func (a *CurveService) BoundingBox(ctx context.Context) CurveAPIBoundingBoxRequest {
 	return CurveAPIBoundingBoxRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -161,7 +161,7 @@ func (a *CurveAPIService) BoundingBox(ctx context.Context) CurveAPIBoundingBoxRe
 // Execute executes the request
 //
 //	@return Box2
-func (a *CurveAPIService) boundingBoxExecute(r CurveAPIBoundingBoxRequest) (*Box2, *http.Response, error) {
+func (a *CurveService) boundingBoxExecute(r CurveAPIBoundingBoxRequest) (*Box2, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -169,7 +169,7 @@ func (a *CurveAPIService) boundingBoxExecute(r CurveAPIBoundingBoxRequest) (*Box
 		localVarReturnValue *Box2
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.BoundingBox")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.BoundingBox")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -241,7 +241,7 @@ func (a *CurveAPIService) boundingBoxExecute(r CurveAPIBoundingBoxRequest) (*Box
 
 type CurveAPICurvatureRequest struct {
 	ctx               context.Context
-	ApiService        *CurveAPIService
+	ApiService        *CurveService
 	curvePointRequest *CurvePointRequest
 }
 
@@ -260,7 +260,7 @@ Curvature Method for Curvature
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPICurvatureRequest
 */
-func (a *CurveAPIService) Curvature(ctx context.Context) CurveAPICurvatureRequest {
+func (a *CurveService) Curvature(ctx context.Context) CurveAPICurvatureRequest {
 	return CurveAPICurvatureRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -270,7 +270,7 @@ func (a *CurveAPIService) Curvature(ctx context.Context) CurveAPICurvatureReques
 // Execute executes the request
 //
 //	@return ScalarResult
-func (a *CurveAPIService) curvatureExecute(r CurveAPICurvatureRequest) (*ScalarResult, *http.Response, error) {
+func (a *CurveService) curvatureExecute(r CurveAPICurvatureRequest) (*ScalarResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -278,7 +278,7 @@ func (a *CurveAPIService) curvatureExecute(r CurveAPICurvatureRequest) (*ScalarR
 		localVarReturnValue *ScalarResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.Curvature")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.Curvature")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -350,7 +350,7 @@ func (a *CurveAPIService) curvatureExecute(r CurveAPICurvatureRequest) (*ScalarR
 
 type CurveAPIDistanceToRequest struct {
 	ctx                  context.Context
-	ApiService           *CurveAPIService
+	ApiService           *CurveService
 	curveDistanceRequest *CurveDistanceRequest
 }
 
@@ -369,7 +369,7 @@ DistanceTo Method for DistanceTo
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIDistanceToRequest
 */
-func (a *CurveAPIService) DistanceTo(ctx context.Context) CurveAPIDistanceToRequest {
+func (a *CurveService) DistanceTo(ctx context.Context) CurveAPIDistanceToRequest {
 	return CurveAPIDistanceToRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -379,7 +379,7 @@ func (a *CurveAPIService) DistanceTo(ctx context.Context) CurveAPIDistanceToRequ
 // Execute executes the request
 //
 //	@return ScalarResult
-func (a *CurveAPIService) distanceToExecute(r CurveAPIDistanceToRequest) (*ScalarResult, *http.Response, error) {
+func (a *CurveService) distanceToExecute(r CurveAPIDistanceToRequest) (*ScalarResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -387,7 +387,7 @@ func (a *CurveAPIService) distanceToExecute(r CurveAPIDistanceToRequest) (*Scala
 		localVarReturnValue *ScalarResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.DistanceTo")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.DistanceTo")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -459,7 +459,7 @@ func (a *CurveAPIService) distanceToExecute(r CurveAPIDistanceToRequest) (*Scala
 
 type CurveAPIEllipseRequest struct {
 	ctx            context.Context
-	ApiService     *CurveAPIService
+	ApiService     *CurveService
 	ellipseRequest *EllipseRequest
 }
 
@@ -478,7 +478,7 @@ Ellipse Method for Ellipse
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIEllipseRequest
 */
-func (a *CurveAPIService) Ellipse(ctx context.Context) CurveAPIEllipseRequest {
+func (a *CurveService) Ellipse(ctx context.Context) CurveAPIEllipseRequest {
 	return CurveAPIEllipseRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -488,7 +488,7 @@ func (a *CurveAPIService) Ellipse(ctx context.Context) CurveAPIEllipseRequest {
 // Execute executes the request
 //
 //	@return PointListResult
-func (a *CurveAPIService) ellipseExecute(r CurveAPIEllipseRequest) (*PointListResult, *http.Response, error) {
+func (a *CurveService) ellipseExecute(r CurveAPIEllipseRequest) (*PointListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -496,7 +496,7 @@ func (a *CurveAPIService) ellipseExecute(r CurveAPIEllipseRequest) (*PointListRe
 		localVarReturnValue *PointListResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.Ellipse")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.Ellipse")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -568,7 +568,7 @@ func (a *CurveAPIService) ellipseExecute(r CurveAPIEllipseRequest) (*PointListRe
 
 type CurveAPILengthRequest struct {
 	ctx          context.Context
-	ApiService   *CurveAPIService
+	ApiService   *CurveService
 	curveRequest *CurveRequest
 }
 
@@ -587,7 +587,7 @@ Length Method for Length
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPILengthRequest
 */
-func (a *CurveAPIService) Length(ctx context.Context) CurveAPILengthRequest {
+func (a *CurveService) Length(ctx context.Context) CurveAPILengthRequest {
 	return CurveAPILengthRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -597,7 +597,7 @@ func (a *CurveAPIService) Length(ctx context.Context) CurveAPILengthRequest {
 // Execute executes the request
 //
 //	@return ScalarResult
-func (a *CurveAPIService) lengthExecute(r CurveAPILengthRequest) (*ScalarResult, *http.Response, error) {
+func (a *CurveService) lengthExecute(r CurveAPILengthRequest) (*ScalarResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -605,7 +605,7 @@ func (a *CurveAPIService) lengthExecute(r CurveAPILengthRequest) (*ScalarResult,
 		localVarReturnValue *ScalarResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.Length")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.Length")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -677,7 +677,7 @@ func (a *CurveAPIService) lengthExecute(r CurveAPILengthRequest) (*ScalarResult,
 
 type CurveAPILineIntersectRequest struct {
 	ctx                  context.Context
-	ApiService           *CurveAPIService
+	ApiService           *CurveService
 	lineIntersectRequest *LineIntersectRequest
 }
 
@@ -696,7 +696,7 @@ LineIntersect Method for LineIntersect
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPILineIntersectRequest
 */
-func (a *CurveAPIService) LineIntersect(ctx context.Context) CurveAPILineIntersectRequest {
+func (a *CurveService) LineIntersect(ctx context.Context) CurveAPILineIntersectRequest {
 	return CurveAPILineIntersectRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -706,7 +706,7 @@ func (a *CurveAPIService) LineIntersect(ctx context.Context) CurveAPILineInterse
 // Execute executes the request
 //
 //	@return OptionalPointResult
-func (a *CurveAPIService) lineIntersectExecute(r CurveAPILineIntersectRequest) (*OptionalPointResult, *http.Response, error) {
+func (a *CurveService) lineIntersectExecute(r CurveAPILineIntersectRequest) (*OptionalPointResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -714,7 +714,7 @@ func (a *CurveAPIService) lineIntersectExecute(r CurveAPILineIntersectRequest) (
 		localVarReturnValue *OptionalPointResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.LineIntersect")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.LineIntersect")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -786,7 +786,7 @@ func (a *CurveAPIService) lineIntersectExecute(r CurveAPILineIntersectRequest) (
 
 type CurveAPINormalRequest struct {
 	ctx               context.Context
-	ApiService        *CurveAPIService
+	ApiService        *CurveService
 	curvePointRequest *CurvePointRequest
 }
 
@@ -805,7 +805,7 @@ Normal Method for Normal
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPINormalRequest
 */
-func (a *CurveAPIService) Normal(ctx context.Context) CurveAPINormalRequest {
+func (a *CurveService) Normal(ctx context.Context) CurveAPINormalRequest {
 	return CurveAPINormalRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -815,7 +815,7 @@ func (a *CurveAPIService) Normal(ctx context.Context) CurveAPINormalRequest {
 // Execute executes the request
 //
 //	@return Vector2
-func (a *CurveAPIService) normalExecute(r CurveAPINormalRequest) (*Vector2, *http.Response, error) {
+func (a *CurveService) normalExecute(r CurveAPINormalRequest) (*Vector2, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -823,7 +823,7 @@ func (a *CurveAPIService) normalExecute(r CurveAPINormalRequest) (*Vector2, *htt
 		localVarReturnValue *Vector2
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.Normal")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.Normal")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -895,7 +895,7 @@ func (a *CurveAPIService) normalExecute(r CurveAPINormalRequest) (*Vector2, *htt
 
 type CurveAPIOffsetRequest struct {
 	ctx                context.Context
-	ApiService         *CurveAPIService
+	ApiService         *CurveService
 	curveOffsetRequest *CurveOffsetRequest
 }
 
@@ -914,7 +914,7 @@ Offset Method for Offset
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIOffsetRequest
 */
-func (a *CurveAPIService) Offset(ctx context.Context) CurveAPIOffsetRequest {
+func (a *CurveService) Offset(ctx context.Context) CurveAPIOffsetRequest {
 	return CurveAPIOffsetRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -924,7 +924,7 @@ func (a *CurveAPIService) Offset(ctx context.Context) CurveAPIOffsetRequest {
 // Execute executes the request
 //
 //	@return PointListResult
-func (a *CurveAPIService) offsetExecute(r CurveAPIOffsetRequest) (*PointListResult, *http.Response, error) {
+func (a *CurveService) offsetExecute(r CurveAPIOffsetRequest) (*PointListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -932,7 +932,7 @@ func (a *CurveAPIService) offsetExecute(r CurveAPIOffsetRequest) (*PointListResu
 		localVarReturnValue *PointListResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.Offset")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.Offset")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1004,7 +1004,7 @@ func (a *CurveAPIService) offsetExecute(r CurveAPIOffsetRequest) (*PointListResu
 
 type CurveAPIPointRequest struct {
 	ctx               context.Context
-	ApiService        *CurveAPIService
+	ApiService        *CurveService
 	curvePointRequest *CurvePointRequest
 }
 
@@ -1023,7 +1023,7 @@ Point Method for Point
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIPointRequest
 */
-func (a *CurveAPIService) Point(ctx context.Context) CurveAPIPointRequest {
+func (a *CurveService) Point(ctx context.Context) CurveAPIPointRequest {
 	return CurveAPIPointRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -1033,7 +1033,7 @@ func (a *CurveAPIService) Point(ctx context.Context) CurveAPIPointRequest {
 // Execute executes the request
 //
 //	@return Vector2
-func (a *CurveAPIService) pointExecute(r CurveAPIPointRequest) (*Vector2, *http.Response, error) {
+func (a *CurveService) pointExecute(r CurveAPIPointRequest) (*Vector2, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -1041,7 +1041,7 @@ func (a *CurveAPIService) pointExecute(r CurveAPIPointRequest) (*Vector2, *http.
 		localVarReturnValue *Vector2
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.Point")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.Point")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1113,7 +1113,7 @@ func (a *CurveAPIService) pointExecute(r CurveAPIPointRequest) (*Vector2, *http.
 
 type CurveAPISampleRequest struct {
 	ctx                context.Context
-	ApiService         *CurveAPIService
+	ApiService         *CurveService
 	curveSampleRequest *CurveSampleRequest
 }
 
@@ -1132,7 +1132,7 @@ Sample Method for Sample
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPISampleRequest
 */
-func (a *CurveAPIService) Sample(ctx context.Context) CurveAPISampleRequest {
+func (a *CurveService) Sample(ctx context.Context) CurveAPISampleRequest {
 	return CurveAPISampleRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -1142,7 +1142,7 @@ func (a *CurveAPIService) Sample(ctx context.Context) CurveAPISampleRequest {
 // Execute executes the request
 //
 //	@return PointListResult
-func (a *CurveAPIService) sampleExecute(r CurveAPISampleRequest) (*PointListResult, *http.Response, error) {
+func (a *CurveService) sampleExecute(r CurveAPISampleRequest) (*PointListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -1150,7 +1150,7 @@ func (a *CurveAPIService) sampleExecute(r CurveAPISampleRequest) (*PointListResu
 		localVarReturnValue *PointListResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.Sample")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.Sample")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1222,7 +1222,7 @@ func (a *CurveAPIService) sampleExecute(r CurveAPISampleRequest) (*PointListResu
 
 type CurveAPITangentRequest struct {
 	ctx               context.Context
-	ApiService        *CurveAPIService
+	ApiService        *CurveService
 	curvePointRequest *CurvePointRequest
 }
 
@@ -1241,7 +1241,7 @@ Tangent Method for Tangent
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPITangentRequest
 */
-func (a *CurveAPIService) Tangent(ctx context.Context) CurveAPITangentRequest {
+func (a *CurveService) Tangent(ctx context.Context) CurveAPITangentRequest {
 	return CurveAPITangentRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -1251,7 +1251,7 @@ func (a *CurveAPIService) Tangent(ctx context.Context) CurveAPITangentRequest {
 // Execute executes the request
 //
 //	@return Vector2
-func (a *CurveAPIService) tangentExecute(r CurveAPITangentRequest) (*Vector2, *http.Response, error) {
+func (a *CurveService) tangentExecute(r CurveAPITangentRequest) (*Vector2, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -1259,7 +1259,7 @@ func (a *CurveAPIService) tangentExecute(r CurveAPITangentRequest) (*Vector2, *h
 		localVarReturnValue *Vector2
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveAPIService.Tangent")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CurveService.Tangent")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

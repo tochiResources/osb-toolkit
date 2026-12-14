@@ -18,12 +18,12 @@ import (
 	"net/url"
 )
 
-// HelpersAPIService HelpersAPI service
-type HelpersAPIService service
+// HelpersService HelpersAPI service
+type HelpersService service
 
 type HelpersAPICallRequest struct {
 	ctx           context.Context
-	ApiService    *HelpersAPIService
+	ApiService    *HelpersService
 	helperRequest *HelperRequest
 }
 
@@ -42,7 +42,7 @@ Call Method for Call
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return HelpersAPICallRequest
 */
-func (a *HelpersAPIService) Call(ctx context.Context) HelpersAPICallRequest {
+func (a *HelpersService) Call(ctx context.Context) HelpersAPICallRequest {
 	return HelpersAPICallRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -52,7 +52,7 @@ func (a *HelpersAPIService) Call(ctx context.Context) HelpersAPICallRequest {
 // Execute executes the request
 //
 //	@return HelperResult
-func (a *HelpersAPIService) callExecute(r HelpersAPICallRequest) (*HelperResult, *http.Response, error) {
+func (a *HelpersService) callExecute(r HelpersAPICallRequest) (*HelperResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,7 +60,7 @@ func (a *HelpersAPIService) callExecute(r HelpersAPICallRequest) (*HelperResult,
 		localVarReturnValue *HelperResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelpersAPIService.Call")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelpersService.Call")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -132,7 +132,7 @@ func (a *HelpersAPIService) callExecute(r HelpersAPICallRequest) (*HelperResult,
 
 type HelpersAPICommandsRequest struct {
 	ctx           context.Context
-	ApiService    *HelpersAPIService
+	ApiService    *HelpersService
 	helperRequest *HelperRequest
 }
 
@@ -151,7 +151,7 @@ Commands Method for Commands
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return HelpersAPICommandsRequest
 */
-func (a *HelpersAPIService) Commands(ctx context.Context) HelpersAPICommandsRequest {
+func (a *HelpersService) Commands(ctx context.Context) HelpersAPICommandsRequest {
 	return HelpersAPICommandsRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -161,7 +161,7 @@ func (a *HelpersAPIService) Commands(ctx context.Context) HelpersAPICommandsRequ
 // Execute executes the request
 //
 //	@return HelperResult
-func (a *HelpersAPIService) commandsExecute(r HelpersAPICommandsRequest) (*HelperResult, *http.Response, error) {
+func (a *HelpersService) commandsExecute(r HelpersAPICommandsRequest) (*HelperResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -169,7 +169,7 @@ func (a *HelpersAPIService) commandsExecute(r HelpersAPICommandsRequest) (*Helpe
 		localVarReturnValue *HelperResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelpersAPIService.Commands")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelpersService.Commands")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -241,7 +241,7 @@ func (a *HelpersAPIService) commandsExecute(r HelpersAPICommandsRequest) (*Helpe
 
 type HelpersAPIKeyframesRequest struct {
 	ctx           context.Context
-	ApiService    *HelpersAPIService
+	ApiService    *HelpersService
 	helperRequest *HelperRequest
 }
 
@@ -260,7 +260,7 @@ Keyframes Method for Keyframes
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return HelpersAPIKeyframesRequest
 */
-func (a *HelpersAPIService) Keyframes(ctx context.Context) HelpersAPIKeyframesRequest {
+func (a *HelpersService) Keyframes(ctx context.Context) HelpersAPIKeyframesRequest {
 	return HelpersAPIKeyframesRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -270,7 +270,7 @@ func (a *HelpersAPIService) Keyframes(ctx context.Context) HelpersAPIKeyframesRe
 // Execute executes the request
 //
 //	@return HelperResult
-func (a *HelpersAPIService) keyframesExecute(r HelpersAPIKeyframesRequest) (*HelperResult, *http.Response, error) {
+func (a *HelpersService) keyframesExecute(r HelpersAPIKeyframesRequest) (*HelperResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -278,7 +278,7 @@ func (a *HelpersAPIService) keyframesExecute(r HelpersAPIKeyframesRequest) (*Hel
 		localVarReturnValue *HelperResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelpersAPIService.Keyframes")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelpersService.Keyframes")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

@@ -48,35 +48,35 @@ type ClientAPI struct {
 
 	// API Services
 
-	AudioAPI *AudioAPIService
+	AudioAPI *AudioService
 
-	CoreAPI *CoreAPIService
+	CoreAPI *CoreService
 
-	CurveAPI *CurveAPIService
+	CurveAPI *CurveService
 
-	DiagnosticsAPI *DiagnosticsAPIService
+	DiagnosticsAPI *DiagnosticsService
 
-	GeneratorAPI *GeneratorAPIService
+	GeneratorAPI *GeneratorService
 
-	HelpersAPI *HelpersAPIService
+	HelpersAPI *HelpersService
 
-	ImageAPI *ImageAPIService
+	ImageAPI *ImageService
 
-	ImageGenAPI *ImageGenAPIService
+	ImageGenAPI *ImageGenService
 
-	LayerAPI *LayerAPIService
+	LayerAPI *LayerService
 
-	MediaAPI *MediaAPIService
+	MediaAPI *MediaService
 
-	OptimizeAPI *OptimizeAPIService
+	OptimizeAPI *OptimizeService
 
-	ParsingAPI *ParsingAPIService
+	ParsingAPI *ParsingService
 
-	Scene2dAPI *Scene2dAPIService
+	Scene2dAPI *Scene2dService
 
-	Scene3dAPI *Scene3dAPIService
+	Scene3dAPI *Scene3dService
 
-	SpriteAPI *SpriteAPIService
+	SpriteAPI *SpriteService
 }
 
 type service struct {
@@ -95,21 +95,21 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.common.client = c
 
 	// API Services
-	c.AudioAPI = (*AudioAPIService)(&c.common)
-	c.CoreAPI = (*CoreAPIService)(&c.common)
-	c.CurveAPI = (*CurveAPIService)(&c.common)
-	c.DiagnosticsAPI = (*DiagnosticsAPIService)(&c.common)
-	c.GeneratorAPI = (*GeneratorAPIService)(&c.common)
-	c.HelpersAPI = (*HelpersAPIService)(&c.common)
-	c.ImageAPI = (*ImageAPIService)(&c.common)
-	c.ImageGenAPI = (*ImageGenAPIService)(&c.common)
-	c.LayerAPI = (*LayerAPIService)(&c.common)
-	c.MediaAPI = (*MediaAPIService)(&c.common)
-	c.OptimizeAPI = (*OptimizeAPIService)(&c.common)
-	c.ParsingAPI = (*ParsingAPIService)(&c.common)
-	c.Scene2dAPI = (*Scene2dAPIService)(&c.common)
-	c.Scene3dAPI = (*Scene3dAPIService)(&c.common)
-	c.SpriteAPI = (*SpriteAPIService)(&c.common)
+	c.AudioAPI = (*AudioService)(&c.common)
+	c.CoreAPI = (*CoreService)(&c.common)
+	c.CurveAPI = (*CurveService)(&c.common)
+	c.DiagnosticsAPI = (*DiagnosticsService)(&c.common)
+	c.GeneratorAPI = (*GeneratorService)(&c.common)
+	c.HelpersAPI = (*HelpersService)(&c.common)
+	c.ImageAPI = (*ImageService)(&c.common)
+	c.ImageGenAPI = (*ImageGenService)(&c.common)
+	c.LayerAPI = (*LayerService)(&c.common)
+	c.MediaAPI = (*MediaService)(&c.common)
+	c.OptimizeAPI = (*OptimizeService)(&c.common)
+	c.ParsingAPI = (*ParsingService)(&c.common)
+	c.Scene2dAPI = (*Scene2dService)(&c.common)
+	c.Scene3dAPI = (*Scene3dService)(&c.common)
+	c.SpriteAPI = (*SpriteService)(&c.common)
 
 	return c
 }

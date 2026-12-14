@@ -10,10 +10,10 @@ import (
 
 // Scene3d is the clean high-level client.
 type Scene3d struct {
-	api *osbtk.Scene3dAPIService
+	api *osbtk.Scene3dService
 }
 
-func NewScene3d(api *osbtk.Scene3dAPIService) *Scene3d {
+func NewScene3d(api *osbtk.Scene3dService) *Scene3d {
 	return &Scene3d{api: api}
 }
 

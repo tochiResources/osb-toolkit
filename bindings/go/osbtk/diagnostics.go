@@ -18,12 +18,12 @@ import (
 	"net/url"
 )
 
-// DiagnosticsAPIService DiagnosticsAPI service
-type DiagnosticsAPIService service
+// DiagnosticsService DiagnosticsAPI service
+type DiagnosticsService service
 
 type DiagnosticsAPIDiagnoseOsbRequest struct {
 	ctx         context.Context
-	ApiService  *DiagnosticsAPIService
+	ApiService  *DiagnosticsService
 	textRequest *TextRequest
 }
 
@@ -42,7 +42,7 @@ DiagnoseOsb Method for DiagnoseOsb
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return DiagnosticsAPIDiagnoseOsbRequest
 */
-func (a *DiagnosticsAPIService) DiagnoseOsb(ctx context.Context) DiagnosticsAPIDiagnoseOsbRequest {
+func (a *DiagnosticsService) DiagnoseOsb(ctx context.Context) DiagnosticsAPIDiagnoseOsbRequest {
 	return DiagnosticsAPIDiagnoseOsbRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -52,7 +52,7 @@ func (a *DiagnosticsAPIService) DiagnoseOsb(ctx context.Context) DiagnosticsAPID
 // Execute executes the request
 //
 //	@return DiagnosticReport
-func (a *DiagnosticsAPIService) diagnoseOsbExecute(r DiagnosticsAPIDiagnoseOsbRequest) (*DiagnosticReport, *http.Response, error) {
+func (a *DiagnosticsService) diagnoseOsbExecute(r DiagnosticsAPIDiagnoseOsbRequest) (*DiagnosticReport, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,7 +60,7 @@ func (a *DiagnosticsAPIService) diagnoseOsbExecute(r DiagnosticsAPIDiagnoseOsbRe
 		localVarReturnValue *DiagnosticReport
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DiagnosticsAPIService.DiagnoseOsb")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DiagnosticsService.DiagnoseOsb")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -132,7 +132,7 @@ func (a *DiagnosticsAPIService) diagnoseOsbExecute(r DiagnosticsAPIDiagnoseOsbRe
 
 type DiagnosticsAPIDiagnoseOsuRequest struct {
 	ctx         context.Context
-	ApiService  *DiagnosticsAPIService
+	ApiService  *DiagnosticsService
 	textRequest *TextRequest
 }
 
@@ -151,7 +151,7 @@ DiagnoseOsu Method for DiagnoseOsu
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return DiagnosticsAPIDiagnoseOsuRequest
 */
-func (a *DiagnosticsAPIService) DiagnoseOsu(ctx context.Context) DiagnosticsAPIDiagnoseOsuRequest {
+func (a *DiagnosticsService) DiagnoseOsu(ctx context.Context) DiagnosticsAPIDiagnoseOsuRequest {
 	return DiagnosticsAPIDiagnoseOsuRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -161,7 +161,7 @@ func (a *DiagnosticsAPIService) DiagnoseOsu(ctx context.Context) DiagnosticsAPID
 // Execute executes the request
 //
 //	@return DiagnosticReport
-func (a *DiagnosticsAPIService) diagnoseOsuExecute(r DiagnosticsAPIDiagnoseOsuRequest) (*DiagnosticReport, *http.Response, error) {
+func (a *DiagnosticsService) diagnoseOsuExecute(r DiagnosticsAPIDiagnoseOsuRequest) (*DiagnosticReport, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -169,7 +169,7 @@ func (a *DiagnosticsAPIService) diagnoseOsuExecute(r DiagnosticsAPIDiagnoseOsuRe
 		localVarReturnValue *DiagnosticReport
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DiagnosticsAPIService.DiagnoseOsu")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DiagnosticsService.DiagnoseOsu")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

@@ -18,12 +18,12 @@ import (
 	"net/url"
 )
 
-// OptimizeAPIService OptimizeAPI service
-type OptimizeAPIService service
+// OptimizeService OptimizeAPI service
+type OptimizeService service
 
 type OptimizeAPIOptimizeOsbRequest struct {
 	ctx             context.Context
-	ApiService      *OptimizeAPIService
+	ApiService      *OptimizeService
 	optimizeRequest *OptimizeRequest
 }
 
@@ -42,7 +42,7 @@ OptimizeOsb Method for OptimizeOsb
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIOptimizeOsbRequest
 */
-func (a *OptimizeAPIService) OptimizeOsb(ctx context.Context) OptimizeAPIOptimizeOsbRequest {
+func (a *OptimizeService) OptimizeOsb(ctx context.Context) OptimizeAPIOptimizeOsbRequest {
 	return OptimizeAPIOptimizeOsbRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -52,7 +52,7 @@ func (a *OptimizeAPIService) OptimizeOsb(ctx context.Context) OptimizeAPIOptimiz
 // Execute executes the request
 //
 //	@return OptimizeResult
-func (a *OptimizeAPIService) optimizeOsbExecute(r OptimizeAPIOptimizeOsbRequest) (*OptimizeResult, *http.Response, error) {
+func (a *OptimizeService) optimizeOsbExecute(r OptimizeAPIOptimizeOsbRequest) (*OptimizeResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,7 +60,7 @@ func (a *OptimizeAPIService) optimizeOsbExecute(r OptimizeAPIOptimizeOsbRequest)
 		localVarReturnValue *OptimizeResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OptimizeAPIService.OptimizeOsb")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OptimizeService.OptimizeOsb")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

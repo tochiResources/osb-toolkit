@@ -10,12 +10,12 @@ import (
 
 // Layer is the handle-bound clean layer client.
 type Layer struct {
-	api     *osbtk.LayerAPIService
-	sprites *osbtk.SpriteAPIService
+	api     *osbtk.LayerService
+	sprites *osbtk.SpriteService
 	handle  int32
 }
 
-func NewLayer(api *osbtk.LayerAPIService, sprites *osbtk.SpriteAPIService, handle int32) *Layer {
+func NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {
 	return &Layer{api: api, sprites: sprites, handle: handle}
 }
 

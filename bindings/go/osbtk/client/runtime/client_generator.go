@@ -10,10 +10,10 @@ import (
 
 // Generator is the clean high-level client.
 type Generator struct {
-	api *osbtk.GeneratorAPIService
+	api *osbtk.GeneratorService
 }
 
-func NewGenerator(api *osbtk.GeneratorAPIService) *Generator {
+func NewGenerator(api *osbtk.GeneratorService) *Generator {
 	return &Generator{api: api}
 }
 

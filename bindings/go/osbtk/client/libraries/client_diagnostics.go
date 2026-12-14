@@ -10,10 +10,10 @@ import (
 
 // Diagnostics is the clean high-level client.
 type Diagnostics struct {
-	api *osbtk.DiagnosticsAPIService
+	api *osbtk.DiagnosticsService
 }
 
-func NewDiagnostics(api *osbtk.DiagnosticsAPIService) *Diagnostics {
+func NewDiagnostics(api *osbtk.DiagnosticsService) *Diagnostics {
 	return &Diagnostics{api: api}
 }
 

@@ -10,10 +10,10 @@ import (
 
 // Optimize is the clean high-level client.
 type Optimize struct {
-	api *osbtk.OptimizeAPIService
+	api *osbtk.OptimizeService
 }
 
-func NewOptimize(api *osbtk.OptimizeAPIService) *Optimize {
+func NewOptimize(api *osbtk.OptimizeService) *Optimize {
 	return &Optimize{api: api}
 }
 

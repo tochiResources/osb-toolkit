@@ -10,10 +10,10 @@ import (
 
 // Core is the clean high-level client.
 type Core struct {
-	api *osbtk.CoreAPIService
+	api *osbtk.CoreService
 }
 
-func NewCore(api *osbtk.CoreAPIService) *Core {
+func NewCore(api *osbtk.CoreService) *Core {
 	return &Core{api: api}
 }
 

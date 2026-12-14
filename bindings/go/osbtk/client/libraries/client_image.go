@@ -10,10 +10,10 @@ import (
 
 // Image is the clean high-level client.
 type Image struct {
-	api *osbtk.ImageAPIService
+	api *osbtk.ImageService
 }
 
-func NewImage(api *osbtk.ImageAPIService) *Image {
+func NewImage(api *osbtk.ImageService) *Image {
 	return &Image{api: api}
 }
 

@@ -10,10 +10,10 @@ import (
 
 // ImageGen is the clean high-level client.
 type ImageGen struct {
-	api *osbtk.ImageGenAPIService
+	api *osbtk.ImageGenService
 }
 
-func NewImageGen(api *osbtk.ImageGenAPIService) *ImageGen {
+func NewImageGen(api *osbtk.ImageGenService) *ImageGen {
 	return &ImageGen{api: api}
 }
 

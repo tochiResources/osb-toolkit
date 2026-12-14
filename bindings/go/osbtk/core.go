@@ -18,12 +18,12 @@ import (
 	"net/url"
 )
 
-// CoreAPIService CoreAPI service
-type CoreAPIService service
+// CoreService CoreAPI service
+type CoreService service
 
 type CoreAPIApplyEasingRequest struct {
 	ctx                context.Context
-	ApiService         *CoreAPIService
+	ApiService         *CoreService
 	applyEasingRequest *ApplyEasingRequest
 }
 
@@ -42,7 +42,7 @@ ApplyEasing Method for ApplyEasing
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIApplyEasingRequest
 */
-func (a *CoreAPIService) ApplyEasing(ctx context.Context) CoreAPIApplyEasingRequest {
+func (a *CoreService) ApplyEasing(ctx context.Context) CoreAPIApplyEasingRequest {
 	return CoreAPIApplyEasingRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -52,7 +52,7 @@ func (a *CoreAPIService) ApplyEasing(ctx context.Context) CoreAPIApplyEasingRequ
 // Execute executes the request
 //
 //	@return EasingResult
-func (a *CoreAPIService) applyEasingExecute(r CoreAPIApplyEasingRequest) (*EasingResult, *http.Response, error) {
+func (a *CoreService) applyEasingExecute(r CoreAPIApplyEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,7 +60,7 @@ func (a *CoreAPIService) applyEasingExecute(r CoreAPIApplyEasingRequest) (*Easin
 		localVarReturnValue *EasingResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.ApplyEasing")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreService.ApplyEasing")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -132,7 +132,7 @@ func (a *CoreAPIService) applyEasingExecute(r CoreAPIApplyEasingRequest) (*Easin
 
 type CoreAPIEasingValueRequest struct {
 	ctx                context.Context
-	ApiService         *CoreAPIService
+	ApiService         *CoreService
 	easingValueRequest *EasingValueRequest
 }
 
@@ -151,7 +151,7 @@ EasingValue Method for EasingValue
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIEasingValueRequest
 */
-func (a *CoreAPIService) EasingValue(ctx context.Context) CoreAPIEasingValueRequest {
+func (a *CoreService) EasingValue(ctx context.Context) CoreAPIEasingValueRequest {
 	return CoreAPIEasingValueRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -161,7 +161,7 @@ func (a *CoreAPIService) EasingValue(ctx context.Context) CoreAPIEasingValueRequ
 // Execute executes the request
 //
 //	@return EasingResult
-func (a *CoreAPIService) easingValueExecute(r CoreAPIEasingValueRequest) (*EasingResult, *http.Response, error) {
+func (a *CoreService) easingValueExecute(r CoreAPIEasingValueRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -169,7 +169,7 @@ func (a *CoreAPIService) easingValueExecute(r CoreAPIEasingValueRequest) (*Easin
 		localVarReturnValue *EasingResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.EasingValue")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreService.EasingValue")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -241,7 +241,7 @@ func (a *CoreAPIService) easingValueExecute(r CoreAPIEasingValueRequest) (*Easin
 
 type CoreAPIGetOriginVectorRequest struct {
 	ctx                    context.Context
-	ApiService             *CoreAPIService
+	ApiService             *CoreService
 	getOriginVectorRequest *GetOriginVectorRequest
 }
 
@@ -260,7 +260,7 @@ GetOriginVector Method for GetOriginVector
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIGetOriginVectorRequest
 */
-func (a *CoreAPIService) GetOriginVector(ctx context.Context) CoreAPIGetOriginVectorRequest {
+func (a *CoreService) GetOriginVector(ctx context.Context) CoreAPIGetOriginVectorRequest {
 	return CoreAPIGetOriginVectorRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -270,7 +270,7 @@ func (a *CoreAPIService) GetOriginVector(ctx context.Context) CoreAPIGetOriginVe
 // Execute executes the request
 //
 //	@return Vector2
-func (a *CoreAPIService) getOriginVectorExecute(r CoreAPIGetOriginVectorRequest) (*Vector2, *http.Response, error) {
+func (a *CoreService) getOriginVectorExecute(r CoreAPIGetOriginVectorRequest) (*Vector2, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -278,7 +278,7 @@ func (a *CoreAPIService) getOriginVectorExecute(r CoreAPIGetOriginVectorRequest)
 		localVarReturnValue *Vector2
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.GetOriginVector")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreService.GetOriginVector")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -350,7 +350,7 @@ func (a *CoreAPIService) getOriginVectorExecute(r CoreAPIGetOriginVectorRequest)
 
 type CoreAPIInScreenBoundsRequest struct {
 	ctx                   context.Context
-	ApiService            *CoreAPIService
+	ApiService            *CoreService
 	inScreenBoundsRequest *InScreenBoundsRequest
 }
 
@@ -369,7 +369,7 @@ InScreenBounds Method for InScreenBounds
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIInScreenBoundsRequest
 */
-func (a *CoreAPIService) InScreenBounds(ctx context.Context) CoreAPIInScreenBoundsRequest {
+func (a *CoreService) InScreenBounds(ctx context.Context) CoreAPIInScreenBoundsRequest {
 	return CoreAPIInScreenBoundsRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -379,7 +379,7 @@ func (a *CoreAPIService) InScreenBounds(ctx context.Context) CoreAPIInScreenBoun
 // Execute executes the request
 //
 //	@return BoolResult
-func (a *CoreAPIService) inScreenBoundsExecute(r CoreAPIInScreenBoundsRequest) (*BoolResult, *http.Response, error) {
+func (a *CoreService) inScreenBoundsExecute(r CoreAPIInScreenBoundsRequest) (*BoolResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -387,7 +387,7 @@ func (a *CoreAPIService) inScreenBoundsExecute(r CoreAPIInScreenBoundsRequest) (
 		localVarReturnValue *BoolResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.InScreenBounds")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreService.InScreenBounds")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -459,7 +459,7 @@ func (a *CoreAPIService) inScreenBoundsExecute(r CoreAPIInScreenBoundsRequest) (
 
 type CoreAPIVersionRequest struct {
 	ctx        context.Context
-	ApiService *CoreAPIService
+	ApiService *CoreService
 }
 
 func (r CoreAPIVersionRequest) Execute() (*VersionResult, *http.Response, error) {
@@ -472,7 +472,7 @@ Version Method for Version
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIVersionRequest
 */
-func (a *CoreAPIService) Version(ctx context.Context) CoreAPIVersionRequest {
+func (a *CoreService) Version(ctx context.Context) CoreAPIVersionRequest {
 	return CoreAPIVersionRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -482,7 +482,7 @@ func (a *CoreAPIService) Version(ctx context.Context) CoreAPIVersionRequest {
 // Execute executes the request
 //
 //	@return VersionResult
-func (a *CoreAPIService) versionExecute(r CoreAPIVersionRequest) (*VersionResult, *http.Response, error) {
+func (a *CoreService) versionExecute(r CoreAPIVersionRequest) (*VersionResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -490,7 +490,7 @@ func (a *CoreAPIService) versionExecute(r CoreAPIVersionRequest) (*VersionResult
 		localVarReturnValue *VersionResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreAPIService.Version")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CoreService.Version")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

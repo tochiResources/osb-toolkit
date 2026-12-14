@@ -18,12 +18,12 @@ import (
 	"net/url"
 )
 
-// MediaAPIService MediaAPI service
-type MediaAPIService service
+// MediaService MediaAPI service
+type MediaService service
 
 type MediaAPIEncodeVideoRequest struct {
 	ctx                context.Context
-	ApiService         *MediaAPIService
+	ApiService         *MediaService
 	encodeVideoRequest *EncodeVideoRequest
 }
 
@@ -42,7 +42,7 @@ EncodeVideo Method for EncodeVideo
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIEncodeVideoRequest
 */
-func (a *MediaAPIService) EncodeVideo(ctx context.Context) MediaAPIEncodeVideoRequest {
+func (a *MediaService) EncodeVideo(ctx context.Context) MediaAPIEncodeVideoRequest {
 	return MediaAPIEncodeVideoRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -52,7 +52,7 @@ func (a *MediaAPIService) EncodeVideo(ctx context.Context) MediaAPIEncodeVideoRe
 // Execute executes the request
 //
 //	@return MediaInfo
-func (a *MediaAPIService) encodeVideoExecute(r MediaAPIEncodeVideoRequest) (*MediaInfo, *http.Response, error) {
+func (a *MediaService) encodeVideoExecute(r MediaAPIEncodeVideoRequest) (*MediaInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,7 +60,7 @@ func (a *MediaAPIService) encodeVideoExecute(r MediaAPIEncodeVideoRequest) (*Med
 		localVarReturnValue *MediaInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaAPIService.EncodeVideo")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaService.EncodeVideo")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -132,7 +132,7 @@ func (a *MediaAPIService) encodeVideoExecute(r MediaAPIEncodeVideoRequest) (*Med
 
 type MediaAPIExtractAudioRequest struct {
 	ctx                 context.Context
-	ApiService          *MediaAPIService
+	ApiService          *MediaService
 	extractAudioRequest *ExtractAudioRequest
 }
 
@@ -151,7 +151,7 @@ ExtractAudio Method for ExtractAudio
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIExtractAudioRequest
 */
-func (a *MediaAPIService) ExtractAudio(ctx context.Context) MediaAPIExtractAudioRequest {
+func (a *MediaService) ExtractAudio(ctx context.Context) MediaAPIExtractAudioRequest {
 	return MediaAPIExtractAudioRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -161,7 +161,7 @@ func (a *MediaAPIService) ExtractAudio(ctx context.Context) MediaAPIExtractAudio
 // Execute executes the request
 //
 //	@return OkResult
-func (a *MediaAPIService) extractAudioExecute(r MediaAPIExtractAudioRequest) (*OkResult, *http.Response, error) {
+func (a *MediaService) extractAudioExecute(r MediaAPIExtractAudioRequest) (*OkResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -169,7 +169,7 @@ func (a *MediaAPIService) extractAudioExecute(r MediaAPIExtractAudioRequest) (*O
 		localVarReturnValue *OkResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaAPIService.ExtractAudio")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaService.ExtractAudio")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -241,7 +241,7 @@ func (a *MediaAPIService) extractAudioExecute(r MediaAPIExtractAudioRequest) (*O
 
 type MediaAPIExtractFramesRequest struct {
 	ctx                  context.Context
-	ApiService           *MediaAPIService
+	ApiService           *MediaService
 	extractFramesRequest *ExtractFramesRequest
 }
 
@@ -260,7 +260,7 @@ ExtractFrames Method for ExtractFrames
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIExtractFramesRequest
 */
-func (a *MediaAPIService) ExtractFrames(ctx context.Context) MediaAPIExtractFramesRequest {
+func (a *MediaService) ExtractFrames(ctx context.Context) MediaAPIExtractFramesRequest {
 	return MediaAPIExtractFramesRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -270,7 +270,7 @@ func (a *MediaAPIService) ExtractFrames(ctx context.Context) MediaAPIExtractFram
 // Execute executes the request
 //
 //	@return FrameResult
-func (a *MediaAPIService) extractFramesExecute(r MediaAPIExtractFramesRequest) (*FrameResult, *http.Response, error) {
+func (a *MediaService) extractFramesExecute(r MediaAPIExtractFramesRequest) (*FrameResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -278,7 +278,7 @@ func (a *MediaAPIService) extractFramesExecute(r MediaAPIExtractFramesRequest) (
 		localVarReturnValue *FrameResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaAPIService.ExtractFrames")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaService.ExtractFrames")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -350,7 +350,7 @@ func (a *MediaAPIService) extractFramesExecute(r MediaAPIExtractFramesRequest) (
 
 type MediaAPIInfoRequest struct {
 	ctx         context.Context
-	ApiService  *MediaAPIService
+	ApiService  *MediaService
 	pathRequest *PathRequest
 }
 
@@ -369,7 +369,7 @@ Info Method for Info
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIInfoRequest
 */
-func (a *MediaAPIService) Info(ctx context.Context) MediaAPIInfoRequest {
+func (a *MediaService) Info(ctx context.Context) MediaAPIInfoRequest {
 	return MediaAPIInfoRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -379,7 +379,7 @@ func (a *MediaAPIService) Info(ctx context.Context) MediaAPIInfoRequest {
 // Execute executes the request
 //
 //	@return MediaInfo
-func (a *MediaAPIService) infoExecute(r MediaAPIInfoRequest) (*MediaInfo, *http.Response, error) {
+func (a *MediaService) infoExecute(r MediaAPIInfoRequest) (*MediaInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -387,7 +387,7 @@ func (a *MediaAPIService) infoExecute(r MediaAPIInfoRequest) (*MediaInfo, *http.
 		localVarReturnValue *MediaInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaAPIService.Info")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MediaService.Info")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

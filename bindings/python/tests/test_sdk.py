@@ -10,15 +10,18 @@ from osbtk.client import Layer as CleanLayer, Sprite as CleanSprite
 from osbtk.client.options import CommandOptions, CreateSpriteOptions, SpriteTimeOptions
 from osbtk.exceptions import ApiException
 from osbtk.models import (
+    Camera3dInput,
     CommandRequest,
     CreateSpriteRequest,
     CurveKind,
     CurveSpec,
+    Keyframe3,
     Node2dInput,
     OptimizeOptionsInput,
     OsbOrigin,
     RgbaColor,
     Scene2dInput,
+    Scene3dInput,
     Sprite2dInput,
     Shape,
     ShapeKind,
@@ -147,6 +150,25 @@ class SdkTests(unittest.TestCase):
         self.assertIsNotNone(osb.scene2d.time_range(scene))
         storyboard = osb.scene2d.generate(scene)
         self.assertEqual(1, sum(len(layer.sprites) for layer in storyboard.layers))
+
+    def test_bakes_a_typed_3d_scene_with_a_2d_subtree(self) -> None:
+        leaf = osb.scene2d.create_sprite(OsbOrigin.CENTRE, "sb/2d.png")
+        subtree = osb.scene2d.add_child(leaf, Scene2dInput(root=osb.scene2d.create_node(None, "root")))
+        node = osb.scene3d.create_sprite("sb/3d.png")
+        node.scene2d = subtree
+        scene = osb.scene3d.add_child(node, Scene3dInput(nodes=[]))
+        self.assertIsNotNone(osb.scene3d.time_range(scene))
+        baked = osb.scene3d.generate(
+            Scene3dInput(
+                nodes=scene.nodes,
+                camera=Camera3dInput(
+                    position=[Keyframe3(time=0.0, value=[0.0, 0.0, 5.0])]
+                ),
+            )
+        )
+        paths = {sprite.sprite_path for sprite in baked.sprites}
+        self.assertIn("sb/3d.png", paths)
+        self.assertIn("sb/2d.png", paths)
 
     def test_drives_the_curve_library(self) -> None:
         curve = CurveSpec(

@@ -18,12 +18,12 @@ import (
 	"net/url"
 )
 
-// ImageAPIService ImageAPI service
-type ImageAPIService service
+// ImageService ImageAPI service
+type ImageService service
 
 type ImageAPIInfoRequest struct {
 	ctx         context.Context
-	ApiService  *ImageAPIService
+	ApiService  *ImageService
 	pathRequest *PathRequest
 }
 
@@ -42,7 +42,7 @@ Info Method for Info
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ImageAPIInfoRequest
 */
-func (a *ImageAPIService) Info(ctx context.Context) ImageAPIInfoRequest {
+func (a *ImageService) Info(ctx context.Context) ImageAPIInfoRequest {
 	return ImageAPIInfoRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -52,7 +52,7 @@ func (a *ImageAPIService) Info(ctx context.Context) ImageAPIInfoRequest {
 // Execute executes the request
 //
 //	@return ImageInfo
-func (a *ImageAPIService) infoExecute(r ImageAPIInfoRequest) (*ImageInfo, *http.Response, error) {
+func (a *ImageService) infoExecute(r ImageAPIInfoRequest) (*ImageInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -60,7 +60,7 @@ func (a *ImageAPIService) infoExecute(r ImageAPIInfoRequest) (*ImageInfo, *http.
 		localVarReturnValue *ImageInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ImageAPIService.Info")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ImageService.Info")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -132,7 +132,7 @@ func (a *ImageAPIService) infoExecute(r ImageAPIInfoRequest) (*ImageInfo, *http.
 
 type ImageAPIProcessRequest struct {
 	ctx                 context.Context
-	ApiService          *ImageAPIService
+	ApiService          *ImageService
 	imageProcessRequest *ImageProcessRequest
 }
 
@@ -151,7 +151,7 @@ Process Method for Process
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ImageAPIProcessRequest
 */
-func (a *ImageAPIService) Process(ctx context.Context) ImageAPIProcessRequest {
+func (a *ImageService) Process(ctx context.Context) ImageAPIProcessRequest {
 	return ImageAPIProcessRequest{
 		ApiService: a,
 		ctx:        ctx,
@@ -161,7 +161,7 @@ func (a *ImageAPIService) Process(ctx context.Context) ImageAPIProcessRequest {
 // Execute executes the request
 //
 //	@return ImageInfo
-func (a *ImageAPIService) processExecute(r ImageAPIProcessRequest) (*ImageInfo, *http.Response, error) {
+func (a *ImageService) processExecute(r ImageAPIProcessRequest) (*ImageInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -169,7 +169,7 @@ func (a *ImageAPIService) processExecute(r ImageAPIProcessRequest) (*ImageInfo, 
 		localVarReturnValue *ImageInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ImageAPIService.Process")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ImageService.Process")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

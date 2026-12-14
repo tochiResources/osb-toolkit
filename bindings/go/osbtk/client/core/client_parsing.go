@@ -10,10 +10,10 @@ import (
 
 // Parsing is the clean high-level client.
 type Parsing struct {
-	api *osbtk.ParsingAPIService
+	api *osbtk.ParsingService
 }
 
-func NewParsing(api *osbtk.ParsingAPIService) *Parsing {
+func NewParsing(api *osbtk.ParsingService) *Parsing {
 	return &Parsing{api: api}
 }
 

@@ -10,10 +10,10 @@ import (
 
 // Audio is the clean high-level client.
 type Audio struct {
-	api *osbtk.AudioAPIService
+	api *osbtk.AudioService
 }
 
-func NewAudio(api *osbtk.AudioAPIService) *Audio {
+func NewAudio(api *osbtk.AudioService) *Audio {
 	return &Audio{api: api}
 }
 

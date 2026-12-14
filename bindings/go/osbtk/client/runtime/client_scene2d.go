@@ -10,10 +10,10 @@ import (
 
 // Scene2d is the clean high-level client.
 type Scene2d struct {
-	api *osbtk.Scene2dAPIService
+	api *osbtk.Scene2dService
 }
 
-func NewScene2d(api *osbtk.Scene2dAPIService) *Scene2d {
+func NewScene2d(api *osbtk.Scene2dService) *Scene2d {
 	return &Scene2d{api: api}
 }
 

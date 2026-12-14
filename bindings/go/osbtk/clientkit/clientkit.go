@@ -71,8 +71,8 @@ type Runtime struct {
 	Audio     *cleanruntime.Audio
 	Generator *cleanruntime.Generator
 
-	layers  *osbtk.LayerAPIService
-	sprites *osbtk.SpriteAPIService
+	layers  *osbtk.LayerService
+	sprites *osbtk.SpriteService
 }
 
 // NewRuntime creates a runtime of the given storyboard resolution.

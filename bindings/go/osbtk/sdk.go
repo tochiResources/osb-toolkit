@@ -46,22 +46,22 @@ func NewRuntime(width, height float64) (*Runtime, error) {
 }
 
 // Generator is the generated generator client bound to this runtime.
-func (instance *Runtime) Generator() *GeneratorAPIService {
+func (instance *Runtime) Generator() *GeneratorService {
 	return instance.client.GeneratorAPI
 }
 
 // Layer is the generated layer client bound to this runtime.
-func (instance *Runtime) Layer() *LayerAPIService {
+func (instance *Runtime) Layer() *LayerService {
 	return instance.client.LayerAPI
 }
 
 // Sprite is the generated sprite client bound to this runtime.
-func (instance *Runtime) Sprite() *SpriteAPIService {
+func (instance *Runtime) Sprite() *SpriteService {
 	return instance.client.SpriteAPI
 }
 
 // Audio is the generated audio client bound to this runtime.
-func (instance *Runtime) Audio() *AudioAPIService {
+func (instance *Runtime) Audio() *AudioService {
 	return instance.client.AudioAPI
 }
 
