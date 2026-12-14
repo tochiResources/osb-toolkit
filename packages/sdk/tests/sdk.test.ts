@@ -587,6 +587,21 @@ describe('@tochii/osb-sdk-js', () => {
     expect(baked.sprites).toHaveLength(1);
   });
 
+  it('embeds a 2D scene inside a 3D node', async () => {
+    const leaf = await osb.scene2d.createSprite({
+      texturePath: 'sb/2d.png',
+      origin: OsbOrigin.Centre,
+    });
+    const scene2d = await osb.scene2d.addChild(leaf, { root: { name: 'root' } });
+    const baked = await osb.scene3d.generate({
+      nodes: [{ sprite: 'sb/3d.png', scene2d }],
+      camera: { position: [{ time: 0, value: [0, 0, 5] }] },
+      options: { endTime: 0 },
+    });
+    const paths = baked.sprites.map(sprite => sprite.spritePath);
+    expect(paths).toEqual(expect.arrayContaining(['sb/3d.png', 'sb/2d.png']));
+  });
+
   it('resolves a 2D scene and controls it from the top', async () => {
     const scene = {
       root: {

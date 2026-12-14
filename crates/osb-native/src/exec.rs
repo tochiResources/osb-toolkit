@@ -20,7 +20,6 @@ use osb_runtime::storyboarding::Storyboard;
 use osb_runtime::storyboarding::{OsbOrigin, OsbSprite};
 use serde_json::Value;
 
-use crate::bake::bake_to_json;
 use crate::{error_json, to_json};
 
 /// Runs a JSON request (`{"op": "...", ...}`) and returns a JSON response.
@@ -38,7 +37,7 @@ pub fn exec(request: &str) -> String {
         "Scene2d.createSprite" => crate::scene2d::create_sprite(&value),
         "Scene2d.addChild" => crate::scene2d::add_child(&value),
         "Scene2d.timeRange" => crate::scene2d::time_range(&value),
-        "Scene3d.generate" => bake(&value),
+        "Scene3d.generate" => crate::scene3d::generate_scene3d(&value),
         "Scene3d.createNode" => crate::scene3d::create_node(&value),
         "Scene3d.createSprite" => crate::scene3d::create_sprite(&value),
         "Scene3d.addChild" => crate::scene3d::add_child(&value),
@@ -78,13 +77,6 @@ pub fn exec(request: &str) -> String {
         "Helpers.commands" => crate::helpers::storyboard_helper(&value),
         "Helpers.call" => crate::helpers::helper(&value),
         other => error_json(&format!("unknown op: {other}")),
-    }
-}
-
-fn bake(value: &Value) -> String {
-    match value.get("input") {
-        Some(input) => bake_to_json(&input.to_string()),
-        None => error_json("Scene3d.generate requires `input`"),
     }
 }
 

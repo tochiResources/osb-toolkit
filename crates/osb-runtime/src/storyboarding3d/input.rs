@@ -73,6 +73,9 @@ pub struct NodeInput {
     /// An optional per-field timeline, composed as an extra local transform.
     #[serde(default)]
     pub timeline: Option<TransformTimeline3dInput>,
+    /// A 2D scene drawn in this node's local space.
+    #[serde(default)]
+    pub scene2d: Option<serde_json::Value>,
     #[serde(default)]
     pub children: Vec<NodeInput>,
 }

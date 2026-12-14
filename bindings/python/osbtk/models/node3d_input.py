@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from osbtk.models.keyframe1 import Keyframe1
 from osbtk.models.keyframe2 import Keyframe2
 from osbtk.models.keyframe3 import Keyframe3
+from osbtk.models.scene2d_input import Scene2dInput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -43,11 +44,12 @@ class Node3dInput(BaseModel):
     rotation: Optional[List[Keyframe3]] = Field(default=None, description="Euler rotation keyframes in radians.")
     rotation_mode: Optional[StrictStr] = Field(default=None, description="The legacy orientation axis (`fixed`, `unitX`, `unitY`).", alias="rotationMode")
     scale: Optional[List[Keyframe3]] = Field(default=None, description="World scale keyframes.")
+    scene2d: Optional[Scene2dInput] = Field(default=None, description="A 2D scene drawn in this node's local space.")
     sprite: StrictStr = Field(description="The sprite texture path.")
     sprite_rotation: Optional[List[Keyframe1]] = Field(default=None, description="Per-sprite rotation keyframes (radians).", alias="spriteRotation")
     sprite_scale: Optional[List[Keyframe2]] = Field(default=None, description="Per-sprite scale keyframes.", alias="spriteScale")
     z_depth: Optional[List[Keyframe1]] = Field(default=None, description="Painter's-algorithm depth keyframes.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["additive", "children", "frameDelay", "frames", "inheritsRotation", "inheritsZDepth", "origin", "pivot", "position", "rotation", "rotationMode", "scale", "sprite", "spriteRotation", "spriteScale", "zDepth"]
+    __properties: ClassVar[List[str]] = ["additive", "children", "frameDelay", "frames", "inheritsRotation", "inheritsZDepth", "origin", "pivot", "position", "rotation", "rotationMode", "scale", "scene2d", "sprite", "spriteRotation", "spriteScale", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -118,6 +120,9 @@ class Node3dInput(BaseModel):
             for _item_scale in self.scale:
                 _items.append(_item_scale.to_dict() if _item_scale is not None else None)
             _dict['scale'] = _items
+        # override the default output from pydantic by calling `to_dict()` of scene2d
+        if self.scene2d:
+            _dict['scene2d'] = self.scene2d.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in sprite_rotation (list)
         _items = []
         if self.sprite_rotation:
@@ -166,6 +171,11 @@ class Node3dInput(BaseModel):
         if self.rotation_mode is None and "rotation_mode" in self.model_fields_set:
             _dict['rotationMode'] = None
 
+        # set to None if scene2d (nullable) is None
+        # and model_fields_set contains the field
+        if self.scene2d is None and "scene2d" in self.model_fields_set:
+            _dict['scene2d'] = None
+
         return _dict
 
     @classmethod
@@ -190,6 +200,7 @@ class Node3dInput(BaseModel):
             "rotation": [Keyframe3.from_dict(_item) for _item in obj["rotation"]] if obj.get("rotation") is not None else None,
             "rotationMode": obj.get("rotationMode"),
             "scale": [Keyframe3.from_dict(_item) for _item in obj["scale"]] if obj.get("scale") is not None else None,
+            "scene2d": Scene2dInput.from_dict(obj["scene2d"]) if obj.get("scene2d") is not None else None,
             "sprite": obj.get("sprite"),
             "spriteRotation": [Keyframe1.from_dict(_item) for _item in obj["spriteRotation"]] if obj.get("spriteRotation") is not None else None,
             "spriteScale": [Keyframe2.from_dict(_item) for _item in obj["spriteScale"]] if obj.get("spriteScale") is not None else None,

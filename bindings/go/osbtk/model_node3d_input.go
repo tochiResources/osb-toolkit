@@ -45,6 +45,8 @@ type Node3dInput struct {
 	RotationMode NullableString `json:"rotationMode,omitempty"`
 	// World scale keyframes.
 	Scale []Keyframe3 `json:"scale,omitempty"`
+	// A 2D scene drawn in this node's local space.
+	Scene2d NullableScene2dInput `json:"scene2d,omitempty"`
 	// The sprite texture path.
 	Sprite string `json:"sprite"`
 	// Per-sprite rotation keyframes (radians).
@@ -525,6 +527,49 @@ func (o *Node3dInput) SetScale(v []Keyframe3) {
 	o.Scale = v
 }
 
+// GetScene2d returns the Scene2d field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetScene2d() Scene2dInput {
+	if o == nil || IsNil(o.Scene2d.Get()) {
+		var ret Scene2dInput
+		return ret
+	}
+	return *o.Scene2d.Get()
+}
+
+// GetScene2dOk returns a tuple with the Scene2d field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetScene2dOk() (*Scene2dInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Scene2d.Get(), o.Scene2d.IsSet()
+}
+
+// HasScene2d returns a boolean if a field has been set.
+func (o *Node3dInput) HasScene2d() bool {
+	if o != nil && o.Scene2d.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetScene2d gets a reference to the given NullableScene2dInput and assigns it to the Scene2d field.
+func (o *Node3dInput) SetScene2d(v Scene2dInput) {
+	o.Scene2d.Set(&v)
+}
+
+// SetScene2dNil sets the value for Scene2d to be an explicit nil
+func (o *Node3dInput) SetScene2dNil() {
+	o.Scene2d.Set(nil)
+}
+
+// UnsetScene2d ensures that no value is present for Scene2d, not even an explicit nil
+func (o *Node3dInput) UnsetScene2d() {
+	o.Scene2d.Unset()
+}
+
 // GetSprite returns the Sprite field value
 func (o *Node3dInput) GetSprite() string {
 	if o == nil {
@@ -690,6 +735,9 @@ func (o Node3dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Scale) {
 		toSerialize["scale"] = o.Scale
+	}
+	if o.Scene2d.IsSet() {
+		toSerialize["scene2d"] = o.Scene2d.Get()
 	}
 	toSerialize["sprite"] = o.Sprite
 	if !IsNil(o.SpriteRotation) {

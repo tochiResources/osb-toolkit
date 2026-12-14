@@ -26,6 +26,7 @@ import java.util.List;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe2;
 import moe.tochi.osbtk.model.Keyframe3;
+import moe.tochi.osbtk.model.Scene2dInput;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -116,6 +117,11 @@ public class Node3dInput {
   @SerializedName(SERIALIZED_NAME_SCALE)
   @javax.annotation.Nullable
   private List<Keyframe3> scale = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_SCENE2D = "scene2d";
+  @SerializedName(SERIALIZED_NAME_SCENE2D)
+  @javax.annotation.Nullable
+  private Scene2dInput scene2d;
 
   public static final String SERIALIZED_NAME_SPRITE = "sprite";
   @SerializedName(SERIALIZED_NAME_SPRITE)
@@ -417,6 +423,25 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput scene2d(@javax.annotation.Nullable Scene2dInput scene2d) {
+    this.scene2d = scene2d;
+    return this;
+  }
+
+  /**
+   * A 2D scene drawn in this node&#39;s local space.
+   * @return scene2d
+   */
+  @javax.annotation.Nullable
+  public Scene2dInput getScene2d() {
+    return scene2d;
+  }
+
+  public void setScene2d(@javax.annotation.Nullable Scene2dInput scene2d) {
+    this.scene2d = scene2d;
+  }
+
+
   public Node3dInput sprite(@javax.annotation.Nonnull String sprite) {
     this.sprite = sprite;
     return this;
@@ -539,6 +564,7 @@ public class Node3dInput {
         Objects.equals(this.rotation, node3dInput.rotation) &&
         Objects.equals(this.rotationMode, node3dInput.rotationMode) &&
         Objects.equals(this.scale, node3dInput.scale) &&
+        Objects.equals(this.scene2d, node3dInput.scene2d) &&
         Objects.equals(this.sprite, node3dInput.sprite) &&
         Objects.equals(this.spriteRotation, node3dInput.spriteRotation) &&
         Objects.equals(this.spriteScale, node3dInput.spriteScale) &&
@@ -551,7 +577,7 @@ public class Node3dInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, children, frameDelay, frames, inheritsRotation, inheritsZDepth, origin, pivot, position, rotation, rotationMode, scale, sprite, spriteRotation, spriteScale, zDepth);
+    return Objects.hash(additive, children, frameDelay, frames, inheritsRotation, inheritsZDepth, origin, pivot, position, rotation, rotationMode, scale, scene2d, sprite, spriteRotation, spriteScale, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -577,6 +603,7 @@ public class Node3dInput {
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
     sb.append("    rotationMode: ").append(toIndentedString(rotationMode)).append("\n");
     sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
+    sb.append("    scene2d: ").append(toIndentedString(scene2d)).append("\n");
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    spriteRotation: ").append(toIndentedString(spriteRotation)).append("\n");
     sb.append("    spriteScale: ").append(toIndentedString(spriteScale)).append("\n");
@@ -599,7 +626,7 @@ public class Node3dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "children", "frameDelay", "frames", "inheritsRotation", "inheritsZDepth", "origin", "pivot", "position", "rotation", "rotationMode", "scale", "sprite", "spriteRotation", "spriteScale", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "children", "frameDelay", "frames", "inheritsRotation", "inheritsZDepth", "origin", "pivot", "position", "rotation", "rotationMode", "scale", "scene2d", "sprite", "spriteRotation", "spriteScale", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("sprite"));
@@ -709,6 +736,10 @@ public class Node3dInput {
             Keyframe3.validateJsonElement(jsonArrayscale.get(i));
           };
         }
+      }
+      // validate the optional field `scene2d`
+      if (jsonObj.get("scene2d") != null && !jsonObj.get("scene2d").isJsonNull()) {
+        Scene2dInput.validateJsonElement(jsonObj.get("scene2d"));
       }
       if (!jsonObj.get("sprite").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sprite` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sprite").toString()));

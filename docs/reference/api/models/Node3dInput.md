@@ -15,6 +15,7 @@
 | **rotation** | [**List**](Keyframe3.md) | Euler rotation keyframes in radians. | [optional] [default to null] |
 | **rotationMode** | **String** | The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;). | [optional] [default to null] |
 | **scale** | [**List**](Keyframe3.md) | World scale keyframes. | [optional] [default to null] |
+| **scene2d** | [**Scene2dInput**](Scene2dInput.md) | A 2D scene drawn in this node&#39;s local space. | [optional] [default to null] |
 | **sprite** | **String** | The sprite texture path. | [default to null] |
 | **spriteRotation** | [**List**](Keyframe1.md) | Per-sprite rotation keyframes (radians). | [optional] [default to null] |
 | **spriteScale** | [**List**](Keyframe2.md) | Per-sprite scale keyframes. | [optional] [default to null] |

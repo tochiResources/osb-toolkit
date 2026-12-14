@@ -4633,6 +4633,17 @@
             },
             "description": "World scale keyframes."
           },
+          "scene2d": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Scene2dInput",
+                "description": "A 2D scene drawn in this node's local space."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "sprite": {
             "type": "string",
             "description": "The sprite texture path."

@@ -54,11 +54,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="rotation">Euler rotation keyframes in radians..</param>
         /// <param name="rotationMode">The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;)..</param>
         /// <param name="scale">World scale keyframes..</param>
+        /// <param name="scene2d">A 2D scene drawn in this node&#39;s local space..</param>
         /// <param name="sprite">The sprite texture path. (required).</param>
         /// <param name="spriteRotation">Per-sprite rotation keyframes (radians)..</param>
         /// <param name="spriteScale">Per-sprite scale keyframes..</param>
         /// <param name="zDepth">Painter&#39;s-algorithm depth keyframes..</param>
-        public Node3dInput(bool? additive = default, List<Node3dInput> children = default, double? frameDelay = default, List<string> frames = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, int? origin = default, List<Keyframe3> pivot = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, string rotationMode = default, List<Keyframe3> scale = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe1> zDepth = default)
+        public Node3dInput(bool? additive = default, List<Node3dInput> children = default, double? frameDelay = default, List<string> frames = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, int? origin = default, List<Keyframe3> pivot = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, string rotationMode = default, List<Keyframe3> scale = default, Scene2dInput scene2d = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe1> zDepth = default)
         {
             // to ensure "sprite" is required (not null)
             if (sprite == null)
@@ -78,6 +79,7 @@ namespace tochiRes.osbTK.Model
             this.Rotation = rotation;
             this.RotationMode = rotationMode;
             this.Scale = scale;
+            this.Scene2d = scene2d;
             this.SpriteRotation = spriteRotation;
             this.SpriteScale = spriteScale;
             this.ZDepth = zDepth;
@@ -168,6 +170,13 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe3> Scale { get; set; }
 
         /// <summary>
+        /// A 2D scene drawn in this node&#39;s local space.
+        /// </summary>
+        /// <value>A 2D scene drawn in this node&#39;s local space.</value>
+        [DataMember(Name = "scene2d", EmitDefaultValue = true)]
+        public Scene2dInput Scene2d { get; set; }
+
+        /// <summary>
         /// The sprite texture path.
         /// </summary>
         /// <value>The sprite texture path.</value>
@@ -215,6 +224,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");
             sb.Append("  RotationMode: ").Append(RotationMode).Append("\n");
             sb.Append("  Scale: ").Append(Scale).Append("\n");
+            sb.Append("  Scene2d: ").Append(Scene2d).Append("\n");
             sb.Append("  Sprite: ").Append(Sprite).Append("\n");
             sb.Append("  SpriteRotation: ").Append(SpriteRotation).Append("\n");
             sb.Append("  SpriteScale: ").Append(SpriteScale).Append("\n");

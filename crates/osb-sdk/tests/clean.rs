@@ -60,6 +60,55 @@ fn drives_the_clean_core_and_library_clients() {
 }
 
 #[test]
+fn embeds_a_2d_scene_in_a_3d_scene() {
+    let client = Client::new();
+    let sprite = client
+        .scene2d
+        .create_sprite(Scene2dCreateSpriteOptions {
+            texture_path: "sb/2d.png".to_string(),
+            origin: models::OsbOrigin::Centre,
+            additive: None,
+        })
+        .unwrap();
+    let scene2d = client
+        .scene2d
+        .add_child(Scene2dAddChildOptions {
+            child: sprite,
+            scene: models::Scene2dInput::default(),
+        })
+        .unwrap();
+    let scene3d = models::Scene3dInput {
+        nodes: vec![models::Node3dInput {
+            sprite: "sb/3d.png".to_string(),
+            scene2d: Some(Some(Box::new(scene2d))),
+            ..Default::default()
+        }],
+        camera: Some(Box::new(models::Camera3dInput {
+            position: Some(vec![models::Keyframe3 {
+                time: 0.0,
+                value: vec![0.0, 0.0, 5.0],
+            }]),
+            ..Default::default()
+        })),
+        options: Some(Box::new(models::BakeOptionsInput {
+            end_time: Some(Some(0.0)),
+            ..Default::default()
+        })),
+    };
+    let baked = client
+        .scene3d
+        .generate(Scene3dGenerateOptions { input: scene3d })
+        .unwrap();
+    let paths: Vec<&str> = baked
+        .sprites
+        .iter()
+        .map(|sprite| sprite.sprite_path.as_str())
+        .collect();
+    assert!(paths.contains(&"sb/3d.png"), "paths: {paths:?}");
+    assert!(paths.contains(&"sb/2d.png"), "paths: {paths:?}");
+}
+
+#[test]
 fn builds_a_3d_scene_with_value_ops() {
     let client = Client::new();
     let node = client.scene3d.create_node().unwrap();

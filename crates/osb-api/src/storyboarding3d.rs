@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::math::{Color4, Vector2};
+use crate::storyboarding2d::Scene2dInput;
 
 /// A keyframed scalar.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
@@ -85,6 +86,11 @@ pub struct Node3dInput {
     #[serde(default)]
     #[schema(no_recursion)]
     pub children: Vec<Node3dInput>,
+
+    /// A 2D scene drawn in this node's local space.
+    #[serde(default)]
+    #[schema(no_recursion)]
+    pub scene2d: Option<Box<Scene2dInput>>,
 }
 
 /// A keyframed perspective camera.

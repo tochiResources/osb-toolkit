@@ -1,8 +1,61 @@
 //! The 3D scene value operations: factories, child insertion and time range.
 //! `Scene3d.generate` itself lives in `bake.rs` (the existing bake).
 
+/// Bakes a `Scene3dInput` JSON value, embedding any nested `scene2d` subtrees.
+pub fn generate_scene3d(value: &Value) -> String {
+    let Some(input) = value.get("input") else {
+        return error_json("Scene3d.generate requires `input`");
+    };
+    let input: Bake3dInput = match serde_json::from_value(input.clone()) {
+        Ok(input) => input,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let (mut root, camera, options) = build_scene(&input);
+    attach_scene2d(&mut root, &input.nodes);
+    let world = World3d {
+        root,
+        camera,
+        ..Default::default()
+    };
+    let baked = world.baked(&options, &Scene2dOptions::default());
+    serde_json::to_string(&crate::bake::baked_dto(&baked))
+        .unwrap_or_else(|error| error_json(&error.to_string()))
+}
+
+fn attach_scene2d(node: &mut Node3d, inputs: &[NodeInput]) {
+    for (child, input) in node.children.iter_mut().zip(inputs) {
+        if let Some(value) = input.scene2d.as_ref() {
+            if let Ok(scene) = parse_scene2d(value) {
+                if let Some(slot) = child.scene2d_mut() {
+                    *slot = Some(Box::new(scene.root));
+                }
+            }
+        }
+        attach_scene2d_children(child.as_mut(), &input.children);
+    }
+}
+
+fn attach_scene2d_children(node: &mut dyn osb_runtime::storyboarding3d::Object3d, inputs: &[NodeInput]) {
+    for (child, input) in node.children_mut().iter_mut().zip(inputs) {
+        if let Some(value) = input.scene2d.as_ref() {
+            if let Ok(scene) = parse_scene2d(value) {
+                if let Some(slot) = child.scene2d_mut() {
+                    *slot = Some(Box::new(scene.root));
+                }
+            }
+        }
+        attach_scene2d_children(child.as_mut(), &input.children);
+    }
+}
+
 use serde_json::{json, Value};
 
+use osb_runtime::storyboarding::Scene2dOptions;
+use osb_runtime::storyboarding3d::{
+    build_scene, Bake3dInput, Node3d, NodeInput, World3d,
+};
+
+use crate::helpers::parse_scene2d;
 use crate::{error_json, to_json};
 
 /// `Scene3d.createNode`: an empty node.
@@ -83,3 +136,32 @@ fn collect_times(value: &Value, times: &mut Vec<f64>) {
         _ => {}
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn embeds_a_2d_scene_in_a_3d_node() {
+        let value = json!({
+            "input": {
+                "nodes": [{
+                    "sprite": "sb/3d.png",
+                    "scene2d": {
+                        "root": {
+                            "children": [{
+                                "sprite": { "texturePath": "sb/2d.png", "origin": "Centre" }
+                            }]
+                        }
+                    }
+                }],
+                "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }] },
+                "options": { "endTime": 0 }
+            }
+        });
+        let output = generate_scene3d(&value);
+        assert!(output.contains("sb/3d.png"), "output: {output}");
+        assert!(output.contains("sb/2d.png"), "output: {output}");
+    }
+}
+

@@ -80,6 +80,14 @@ pub struct Node3dInput {
     /// World scale keyframes.
     #[serde(rename = "scale", skip_serializing_if = "Option::is_none")]
     pub scale: Option<Vec<models::Keyframe3>>,
+    /// A 2D scene drawn in this node's local space.
+    #[serde(
+        rename = "scene2d",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scene2d: Option<Option<Box<models::Scene2dInput>>>,
     /// The sprite texture path.
     #[serde(rename = "sprite")]
     pub sprite: String,
@@ -110,6 +118,7 @@ impl Node3dInput {
             rotation: None,
             rotation_mode: None,
             scale: None,
+            scene2d: None,
             sprite,
             sprite_rotation: None,
             sprite_scale: None,

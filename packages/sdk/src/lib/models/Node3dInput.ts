@@ -34,6 +34,13 @@ import {
     Keyframe1ToJSON,
     Keyframe1ToJSONTyped,
 } from './Keyframe1';
+import type { Scene2dInput } from './Scene2dInput';
+import {
+    Scene2dInputFromJSON,
+    Scene2dInputFromJSONTyped,
+    Scene2dInputToJSON,
+    Scene2dInputToJSONTyped,
+} from './Scene2dInput';
 
 /**
  * A node in a plain 3D scene tree.
@@ -90,6 +97,10 @@ export interface Node3dInput {
      */
     scale?: Array<Keyframe3>;
     /**
+     * A 2D scene drawn in this node's local space.
+     */
+    scene2d?: Scene2dInput | null;
+    /**
      * The sprite texture path.
      */
     sprite: string;
@@ -137,6 +148,7 @@ export function Node3dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'rotation': json['rotation'] == null ? undefined : ((json['rotation'] as Array<any>).map(Keyframe3FromJSON)),
         'rotationMode': json['rotationMode'] === undefined ? undefined : json['rotationMode'] === null ? null : json['rotationMode'],
         'scale': json['scale'] == null ? undefined : ((json['scale'] as Array<any>).map(Keyframe3FromJSON)),
+        'scene2d': json['scene2d'] === undefined ? undefined : json['scene2d'] === null ? null : Scene2dInputFromJSON(json['scene2d']),
         'sprite': json['sprite'],
         'spriteRotation': json['spriteRotation'] == null ? undefined : ((json['spriteRotation'] as Array<any>).map(Keyframe1FromJSON)),
         'spriteScale': json['spriteScale'] == null ? undefined : ((json['spriteScale'] as Array<any>).map(Keyframe2FromJSON)),
@@ -167,6 +179,7 @@ export function Node3dInputToJSONTyped(value?: Node3dInput | null, ignoreDiscrim
         'rotation': value['rotation'] == null ? undefined : ((value['rotation'] as Array<any>).map(Keyframe3ToJSON)),
         'rotationMode': value['rotationMode'],
         'scale': value['scale'] == null ? undefined : ((value['scale'] as Array<any>).map(Keyframe3ToJSON)),
+        'scene2d': Scene2dInputToJSON(value['scene2d']),
         'sprite': value['sprite'],
         'spriteRotation': value['spriteRotation'] == null ? undefined : ((value['spriteRotation'] as Array<any>).map(Keyframe1ToJSON)),
         'spriteScale': value['spriteScale'] == null ? undefined : ((value['spriteScale'] as Array<any>).map(Keyframe2ToJSON)),
