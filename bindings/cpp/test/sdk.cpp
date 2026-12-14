@@ -310,10 +310,12 @@ int main() {
         return fail("transform commands");
     }
 
-    auto amplified = client.helpers().call(
-        "easing.amplifyEasing", "{\"easing\":\"InQuad\",\"t\":0.5,\"amount\":2}");
-    if (std::abs(amplified.number()) > 1e-6) {
+    auto amplified = client.helpers().amplify_easing("InQuad", 0.5, 2.0);
+    if (std::abs(amplified) > 1e-6) {
         return fail("amplify easing");
+    }
+    if (client.helpers().sample_easing("InQuad", 5).array().size() != 5) {
+        return fail("sample easing");
     }
     auto anchor3 = client.helpers().call(
         "origin.resolveAnchor3d",
@@ -321,13 +323,35 @@ int main() {
     if (std::abs(anchor3.at("z").number() - 42.0) > 1e-6) {
         return fail("resolve anchor 3d");
     }
-    auto timeline_duration = client.helpers().call(
-        "timeline.durationOf",
-        "{\"timeline\":{\"clips\":["
+    auto timeline_duration = client.helpers().timeline_duration(
+        "{\"clips\":["
         "{\"start\":0,\"channel\":{\"keys\":[{\"time\":0,\"value\":[0]},{\"time\":100,\"value\":[1]}]}},"
-        "{\"start\":200,\"channel\":{\"keys\":[{\"time\":0,\"value\":[0]},{\"time\":100,\"value\":[1]}]}}]}}");
-    if (std::abs(timeline_duration.number() - 300.0) > 1e-6) {
+        "{\"start\":200,\"channel\":{\"keys\":[{\"time\":0,\"value\":[0]},{\"time\":100,\"value\":[1]}]}}]}");
+    if (std::abs(timeline_duration - 300.0) > 1e-6) {
         return fail("timeline duration");
+    }
+
+    auto scene = client.helpers().apply_easing_to_scene(
+        "{\"nodes\":[{\"sprite\":\"sb/dot.png\",\"position\":["
+        "{\"time\":0,\"value\":[0,0,0]},{\"time\":100,\"value\":[100,0,0]}]}]}",
+        "InQuad", 4);
+    if (scene.at("nodes").array().empty()) {
+        return fail("scene easing");
+    }
+    auto retimed = client.helpers().retime_scene(
+        osbtk::sdk::detail::json_text(scene), 2.0);
+    if (retimed.at("nodes").array().empty()) {
+        return fail("scene retime");
+    }
+    auto look = client.helpers().look_at({0.0, 0.0, 0.0}, {0.0, 0.0, 10.0},
+                                         {0.0, 1.0, 0.0});
+    if (std::abs(look.array()[0].number()) > 1e-6) {
+        return fail("look at");
+    }
+    auto trails = client.helpers().trail(
+        "{\"keys\":[{\"time\":0,\"value\":[0,0,0]},{\"time\":100,\"value\":[10,0,0]}]}", 3, 100.0);
+    if (trails.array().size() != 3) {
+        return fail("trail");
     }
 
     std::cout << "ok\n";

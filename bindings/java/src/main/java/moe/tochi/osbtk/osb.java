@@ -318,6 +318,94 @@ public final class osb {
             return ((Number) call("timeline.clipCount", Map.of("timeline", timeline))).intValue();
         }
 
+        /** Re-eases every node and camera channel in a plain 3D scene. */
+        public static Object applyEasingToScene(Object scene, Easing easing, int samples)
+                throws ApiException {
+            Map<String, Object> input = new HashMap<>();
+            input.put("scene", scene);
+            input.put("easing", easing.getValue());
+            input.put("samples", samples);
+            return call("scene3d.applyEasing", input);
+        }
+
+        /** Re-eases every 3D-scene channel following a cubic-bezier. */
+        public static Object applyBezierToScene(
+                Object scene, double x1, double y1, double x2, double y2, int samples)
+                throws ApiException {
+            Map<String, Object> input = new HashMap<>();
+            input.put("scene", scene);
+            input.put("x1", x1);
+            input.put("y1", y1);
+            input.put("x2", x2);
+            input.put("y2", y2);
+            input.put("samples", samples);
+            return call("scene3d.applyBezier", input);
+        }
+
+        /** Scales a whole 3D scene in time about {@code anchor}. */
+        public static Object retimeScene(Object scene, double factor, double anchor)
+                throws ApiException {
+            Map<String, Object> input = new HashMap<>();
+            input.put("scene", scene);
+            input.put("factor", factor);
+            input.put("anchor", anchor);
+            return call("scene3d.retime", input);
+        }
+
+        /** The Euler rotation pointing local +Z at {@code target}. */
+        public static List<Double> lookAt(Vector3 eye, Vector3 target, Vector3 up) throws ApiException {
+            Map<String, Object> input = new HashMap<>();
+            input.put("eye", eye);
+            input.put("target", target);
+            input.put("up", up);
+            return JSON.getGson()
+                    .fromJson(
+                            JSON.getGson().toJson(call("scene3d.lookAt", input)),
+                            new TypeToken<List<Double>>() {}.getType());
+        }
+
+        /** A look-at rotation channel (one key per position key). */
+        public static Object lookAtChannel(Object positions, Vector3 target, Vector3 up)
+                throws ApiException {
+            Map<String, Object> input = new HashMap<>();
+            input.put("positions", positions);
+            input.put("target", target);
+            input.put("up", up);
+            return call("scene3d.lookAtChannel", input);
+        }
+
+        /** The Euler rotation turning {@code position} towards {@code camera}. */
+        public static List<Double> billboard(Vector3 position, Vector3 camera, Vector3 up)
+                throws ApiException {
+            Map<String, Object> input = new HashMap<>();
+            input.put("position", position);
+            input.put("camera", camera);
+            input.put("up", up);
+            return JSON.getGson()
+                    .fromJson(
+                            JSON.getGson().toJson(call("scene3d.billboard", input)),
+                            new TypeToken<List<Double>>() {}.getType());
+        }
+
+        /** A billboard rotation channel sampled at {@code positions}. */
+        public static Object billboardChannel(Object positions, Object camera, Vector3 up)
+                throws ApiException {
+            Map<String, Object> input = new HashMap<>();
+            input.put("positions", positions);
+            input.put("camera", camera);
+            input.put("up", up);
+            return call("scene3d.billboardChannel", input);
+        }
+
+        /** {@code count} copies of {@code channel}, each lagging by {@code spacing} ms. */
+        public static Object trail(Object channel, int count, double spacing) throws ApiException {
+            Map<String, Object> input = new HashMap<>();
+            input.put("channel", channel);
+            input.put("count", count);
+            input.put("spacing", spacing);
+            return call("scene3d.trail", input);
+        }
+
         private static Color4 colorOf(String name, Map<String, Object> input) throws ApiException {
             return JSON.getGson().fromJson(JSON.getGson().toJson(call(name, input)), Color4.class);
         }

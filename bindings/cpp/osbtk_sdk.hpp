@@ -248,6 +248,35 @@ inline std::string quote(const std::string& value) {
     return result;
 }
 
+/// Serializes a parsed `Json` value back to text.
+inline std::string json_text(const Json& value) {
+    if (std::holds_alternative<std::nullptr_t>(value.value)) return "null";
+    if (const bool* boolean = std::get_if<bool>(&value.value)) {
+        return *boolean ? "true" : "false";
+    }
+    if (const double* number = std::get_if<double>(&value.value)) {
+        return detail::number(*number);
+    }
+    if (const std::string* text = std::get_if<std::string>(&value.value)) {
+        return detail::quote(*text);
+    }
+    if (const Json::Array* array = std::get_if<Json::Array>(&value.value)) {
+        std::string out = "[";
+        for (std::size_t index = 0; index < array->size(); ++index) {
+            if (index > 0) out += ",";
+            out += json_text((*array)[index]);
+        }
+        return out + "]";
+    }
+    const Json::Object& object = value.object();
+    std::string out = "{";
+    for (std::size_t index = 0; index < object.size(); ++index) {
+        if (index > 0) out += ",";
+        out += detail::quote(object[index].first) + ":" + json_text(object[index].second);
+    }
+    return out + "}";
+}
+
 }  // namespace detail
 
 // --- Typed models -------------------------------------------------------------
@@ -763,11 +792,42 @@ public:
 
         // -- timelines --
 
+        // -- easings --
+
+        /// Amplifies an easing about linear by `amount` (`>1` stronger).
+        double amplify_easing(const std::string& easing, double t, double amount = 2.0) const {
+            return call("easing.amplifyEasing", "{\"easing\":" + detail::quote(easing)
+                + ",\"t\":" + detail::number(t) + ",\"amount\":" + detail::number(amount) + "}")
+                .number();
+        }
+
+        /// Stretches an easing over `[from, to]` at `t`.
+        double stretch_easing(const std::string& easing, double t, double from = 0.0,
+                              double to = 1.0) const {
+            return call("easing.stretchEasing", "{\"easing\":" + detail::quote(easing)
+                + ",\"t\":" + detail::number(t) + ",\"from\":" + detail::number(from)
+                + ",\"to\":" + detail::number(to) + "}").number();
+        }
+
+        /// Samples an easing into `count` evenly spaced values.
+        Json sample_easing(const std::string& easing, int count = 8) const {
+            return call("easing.sampleEasing", "{\"easing\":" + detail::quote(easing)
+                + ",\"count\":" + std::to_string(count) + "}");
+        }
+
+        /// Samples a cubic-bezier into `count` values.
+        Json sample_bezier(double x1, double y1, double x2, double y2, int count = 8) const {
+            return call("easing.sampleBezier", "{\"x1\":" + detail::number(x1)
+                + ",\"y1\":" + detail::number(y1) + ",\"x2\":" + detail::number(x2)
+                + ",\"y2\":" + detail::number(y2) + ",\"count\":" + std::to_string(count) + "}");
+        }
+
+        // -- timelines --
+
         /// The timeline's total duration.
         double timeline_duration(const std::string& timeline_json) const {
             return call("timeline.durationOf", "{\"timeline\":" + timeline_json + "}").number();
         }
-
         /// Resolves a timeline tree to flat absolute-time clips.
         Json flush_timeline(const std::string& timeline_json) const {
             return call("timeline.flushTimeline", "{\"timeline\":" + timeline_json + "}");
@@ -994,11 +1054,77 @@ public:
             return call("scene3d.bakeScene", input_json);
         }
 
+        // -- scene-wide easing, retiming and orientation --
+
+        /// Re-eases every node and camera channel in a plain 3D scene.
+        Json apply_easing_to_scene(const std::string& scene_json, const std::string& easing,
+                                   int samples = 8) const {
+            return call("scene3d.applyEasing",
+                "{\"scene\":" + scene_json + ",\"easing\":" + detail::quote(easing)
+                + ",\"samples\":" + std::to_string(samples) + "}");
+        }
+
+        /// Re-eases every 3D-scene channel following a cubic-bezier.
+        Json apply_bezier_to_scene(const std::string& scene_json, double x1, double y1,
+                                   double x2, double y2, int samples = 8) const {
+            return call("scene3d.applyBezier",
+                "{\"scene\":" + scene_json + ",\"x1\":" + detail::number(x1) + ",\"y1\":"
+                + detail::number(y1) + ",\"x2\":" + detail::number(x2) + ",\"y2\":"
+                + detail::number(y2) + ",\"samples\":" + std::to_string(samples) + "}");
+        }
+
+        /// Scales a whole 3D scene in time about `anchor`.
+        Json retime_scene(const std::string& scene_json, double factor,
+                          double anchor = 0.0) const {
+            return call("scene3d.retime",
+                "{\"scene\":" + scene_json + ",\"factor\":" + detail::number(factor)
+                + ",\"anchor\":" + detail::number(anchor) + "}");
+        }
+
+        /// The Euler rotation pointing local +Z at `target`.
+        Json look_at(Vector3 eye, Vector3 target, Vector3 up) const {
+            return call("scene3d.lookAt", "{\"eye\":" + point3(eye) + ",\"target\":"
+                + point3(target) + ",\"up\":" + point3(up) + "}");
+        }
+
+        /// A look-at rotation channel (one key per position key).
+        Json look_at_channel(const std::string& positions_json, Vector3 target, Vector3 up) const {
+            return call("scene3d.lookAtChannel",
+                "{\"positions\":" + positions_json + ",\"target\":" + point3(target)
+                + ",\"up\":" + point3(up) + "}");
+        }
+
+        /// The Euler rotation turning `position` towards `camera`.
+        Json billboard(Vector3 position, Vector3 camera, Vector3 up) const {
+            return call("scene3d.billboard", "{\"position\":" + point3(position)
+                + ",\"camera\":" + point3(camera) + ",\"up\":" + point3(up) + "}");
+        }
+
+        /// A billboard rotation channel sampled at `positions`.
+        Json billboard_channel(const std::string& positions_json,
+                               const std::string& camera_json, Vector3 up) const {
+            return call("scene3d.billboardChannel",
+                "{\"positions\":" + positions_json + ",\"camera\":" + camera_json
+                + ",\"up\":" + point3(up) + "}");
+        }
+
+        /// `count` copies of `channel`, each lagging by `spacing` ms.
+        Json trail(const std::string& channel_json, int count = 3,
+                   double spacing = 50.0) const {
+            return call("scene3d.trail", "{\"channel\":" + channel_json + ",\"count\":"
+                + std::to_string(count) + ",\"spacing\":" + detail::number(spacing) + "}");
+        }
+
     private:
         const Library* library_;
 
         static std::string point(Vector2 value) {
             return "{\"x\":" + detail::number(value.x) + ",\"y\":" + detail::number(value.y) + "}";
+        }
+
+        static std::string point3(Vector3 value) {
+            return "[" + detail::number(value.x) + "," + detail::number(value.y) + ","
+                + detail::number(value.z) + "]";
         }
 
         static std::string channel_json(const Channel& channel) {

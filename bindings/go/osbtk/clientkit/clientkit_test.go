@@ -57,6 +57,100 @@ func TestScene2dValueOps(t *testing.T) {
 	}
 }
 
+func TestTypedEasingAndTimelineHelpers(t *testing.T) {
+	client := newClient(t)
+	ctx := context.Background()
+
+	amplified, err := client.Helpers.AmplifyEasing(ctx, "InQuad", 0.5, 0.0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if amplified < 0.5-1e-6 || amplified > 0.5+1e-6 {
+		t.Fatalf("amplified easing: %f", amplified)
+	}
+	samples, err := client.Helpers.SampleEasing(ctx, "InQuad", 5)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(samples) != 5 {
+		t.Fatalf("easing samples: %+v", samples)
+	}
+	duration, err := client.Helpers.TimelineDuration(ctx, map[string]any{
+		"clips": []any{map[string]any{
+			"start": 0.0,
+			"channel": map[string]any{"keys": []any{
+				map[string]any{"time": 0.0, "value": []float64{0.0}},
+				map[string]any{"time": 100.0, "value": []float64{1.0}},
+			}},
+		}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if duration != 100 {
+		t.Fatalf("timeline duration: %f", duration)
+	}
+	flushed, err := client.Helpers.FlushTimeline(ctx, map[string]any{"clips": []any{}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := flushed["clips"]; !ok {
+		t.Fatalf("flushed timeline: %+v", flushed)
+	}
+
+	scene := map[string]any{
+		"nodes": []any{map[string]any{
+			"sprite": "sb/dot.png",
+			"position": []any{
+				map[string]any{"time": 0.0, "value": []float64{0.0, 0.0, 0.0}},
+				map[string]any{"time": 100.0, "value": []float64{100.0, 0.0, 0.0}},
+			},
+		}},
+	}
+	eased, err := client.Helpers.ApplyEasingToScene(ctx, scene, "InQuad", 4)
+	if err != nil {
+		t.Fatal(err)
+	}
+	nodes, ok := eased["nodes"].([]any)
+	if !ok || len(nodes) != 1 {
+		t.Fatalf("eased scene: %+v", eased)
+	}
+	retimed, err := client.Helpers.RetimeScene(ctx, eased, 2.0, 0.0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := retimed["nodes"]; !ok {
+		t.Fatalf("retimed scene: %+v", retimed)
+	}
+
+	look, err := client.Helpers.LookAt(
+		ctx,
+		[]float64{0.0, 0.0, 0.0},
+		[]float64{0.0, 0.0, 10.0},
+		[]float64{0.0, 1.0, 0.0},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, component := range look {
+		if component < -1e-6 || component > 1e-6 {
+			t.Fatalf("look at: %+v", look)
+		}
+	}
+	trails, err := client.Helpers.Trail(ctx, map[string]any{
+		"keys": []any{
+			map[string]any{"time": 0.0, "value": []float64{0.0, 0.0, 0.0}},
+			map[string]any{"time": 100.0, "value": []float64{10.0, 0.0, 0.0}},
+		},
+	}, 3, 100.0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(trails) != 3 {
+		t.Fatalf("trails: %+v", trails)
+	}
+}
+
 func TestScene3dEmbedsScene2d(t *testing.T) {
 	client := newClient(t)
 	ctx := context.Background()

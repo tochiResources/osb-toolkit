@@ -49,6 +49,7 @@ import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.model.Vector3;
 import org.junit.jupiter.api.Test;
 
 /** The Java SDK: generated OpenAPI models and clients driven through the native bridge. */
@@ -539,6 +540,41 @@ class OsbTKSdkTest {
                 osb.Helpers.call(
                         "timeline.durationOf", Map.<String, Object>of("timeline", timeline));
         assertEquals(300.0, ((Number) duration).doubleValue(), 1e-6);
+
+        assertEquals(0.0, osb.Helpers.amplifyEasing(Easing.IN_QUAD, 0.5, 2.0), 1e-6);
+        assertEquals(5, osb.Helpers.sampleEasing(Easing.IN_QUAD, 5).size());
+
+        var scene =
+                Map.<String, Object>of(
+                        "nodes",
+                        List.of(
+                                Map.of(
+                                        "sprite",
+                                        "sb/dot.png",
+                                        "position",
+                                        List.of(
+                                                Map.of(
+                                                        "time",
+                                                        0.0,
+                                                        "value",
+                                                        List.of(0.0, 0.0, 0.0)),
+                                                Map.of(
+                                                        "time",
+                                                        100.0,
+                                                        "value",
+                                                        List.of(100.0, 0.0, 0.0))))));
+        var eased = osb.Helpers.applyEasingToScene(scene, Easing.IN_QUAD, 4);
+        assertNotNull(eased);
+        var retimed = osb.Helpers.retimeScene(eased, 2.0, 0.0);
+        assertNotNull(retimed);
+        var look =
+                osb.Helpers.lookAt(
+                        new Vector3().x(0.0).y(0.0).z(0.0),
+                        new Vector3().x(0.0).y(0.0).z(10.0),
+                        new Vector3().x(0.0).y(1.0).z(0.0));
+        assertEquals(0.0, look.get(0), 1e-6);
+        var trails = osb.Helpers.trail(clip.get("channel"), 3, 100.0);
+        assertNotNull(trails);
 
         var anchor =
                 osb.Helpers.call(
