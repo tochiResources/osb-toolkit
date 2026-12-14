@@ -261,6 +261,12 @@ class Sprite:
     def additive_at(self, time: float) -> bool:
         return self.state_at(time)["additive"]
 
+    def flip_h_at(self, time: float) -> bool:
+        return self.state_at(time)["flipH"]
+
+    def flip_v_at(self, time: float) -> bool:
+        return self.state_at(time)["flipV"]
+
     def anchor_at(self, time: float) -> Any:
         """``AnchorAt``: the sampled origin offset."""
         return self.state_at(time)["anchor"]

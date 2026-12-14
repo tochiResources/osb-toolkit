@@ -10585,7 +10585,9 @@
           "opacity",
           "additive",
           "color",
-          "anchor"
+          "anchor",
+          "flipH",
+          "flipV"
         ],
         "properties": {
           "additive": {
@@ -10599,6 +10601,14 @@
           "color": {
             "$ref": "#/components/schemas/Color4",
             "description": "Sampled color."
+          },
+          "flipH": {
+            "type": "boolean",
+            "description": "Whether the sprite is horizontally flipped at this time."
+          },
+          "flipV": {
+            "type": "boolean",
+            "description": "Whether the sprite is vertically flipped at this time."
           },
           "opacity": {
             "type": "number",

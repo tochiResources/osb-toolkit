@@ -61,8 +61,12 @@ class osbTKTests(unittest.TestCase):
         try:
             handle = runtime.create_sprite("Foreground", "sb/dot.png")
             runtime.command(handle, "move", 0, 1000, start={"x": 0, "y": 0}, end={"x": 100, "y": 0})
+            runtime.command(handle, "flipH", 0, 1000, start=1, end=1)
+            runtime.command(handle, "flipV", 0, 1000, start=1, end=1)
             state = runtime.sprite_state_at(handle, 500)
             self.assertEqual(state["position"]["x"], 50.0)
+            self.assertTrue(state["flipH"])
+            self.assertTrue(state["flipV"])
         finally:
             runtime.close()
 

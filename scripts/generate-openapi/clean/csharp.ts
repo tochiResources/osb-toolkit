@@ -208,7 +208,11 @@ function csharpSpriteExtras(): string {
 
     public Model.Vector2 AnchorAt(double time) => StateAt(time).Anchor;
 
-    public bool AdditiveAt(double time) => StateAt(time).Additive;`,
+    public bool AdditiveAt(double time) => StateAt(time).Additive;
+
+    public bool FlipHAt(double time) => StateAt(time).FlipH;
+
+    public bool FlipVAt(double time) => StateAt(time).FlipV;`,
   ].join('\n\n');
 }
 

@@ -251,6 +251,12 @@ public sealed class Sprite
     /// <summary>Whether the sprite is additive at a time.</summary>
     public bool AdditiveAt(double time) => StateAt(time).Additive;
 
+    /// <summary>Whether the sprite is horizontally flipped at a time.</summary>
+    public bool FlipHAt(double time) => StateAt(time).FlipH;
+
+    /// <summary>Whether the sprite is vertically flipped at a time.</summary>
+    public bool FlipVAt(double time) => StateAt(time).FlipV;
+
     private Sprite Add(
         string kind,
         double startTime,

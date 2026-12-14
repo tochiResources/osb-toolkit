@@ -58,8 +58,12 @@ fn drives_the_storyboard_through_the_bridge() {
             Easing::None,
         )
         .unwrap();
+    runtime.flip_h(&handle, 0.0, 1000.0).unwrap();
+    runtime.flip_v(&handle, 0.0, 1000.0).unwrap();
     let state = runtime.sprite_state_at(&handle, 500.0).unwrap();
     assert!((state.position.x - 50.0).abs() < 0.1);
+    assert!(state.flip_h);
+    assert!(state.flip_v);
     assert_eq!(runtime.sprite_count().unwrap(), 1);
 }
 

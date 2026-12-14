@@ -79,8 +79,12 @@ public class SdkTests
             .Layer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
         sprite.Move(0, 1000, new Vector2 { X = 0, Y = 0 }, new Vector2 { X = 100, Y = 0 });
+        sprite.FlipHorizontal(0, 1000);
+        sprite.FlipVertical(0, 1000);
 
         Assert.Equal(50.0, sprite.PositionAt(500).X, 4);
+        Assert.True(sprite.FlipHAt(500));
+        Assert.True(sprite.FlipVAt(500));
         Assert.Equal(1, runtime.SpriteCount);
     }
 

@@ -529,6 +529,26 @@ func (s *Sprite) AnchorAt(time float64) (Vector2, error) {
 	return decodeVector(state["anchor"]), nil
 }
 
+// FlipHAt samples the horizontal flip state at a time (`FlipHAt`).
+func (s *Sprite) FlipHAt(time float64) (bool, error) {
+	state, err := s.stateAt(time)
+	if err != nil {
+		return false, err
+	}
+	value, _ := state["flipH"].(bool)
+	return value, nil
+}
+
+// FlipVAt samples the vertical flip state at a time (`FlipVAt`).
+func (s *Sprite) FlipVAt(time float64) (bool, error) {
+	state, err := s.stateAt(time)
+	if err != nil {
+		return false, err
+	}
+	value, _ := state["flipV"].(bool)
+	return value, nil
+}
+
 func (s *Sprite) stateAt(time float64) (map[string]any, error) {
 	return s.bridge(map[string]any{
 		"op": "Sprite.stateAt", "layer": s.layer, "sprite": s.sprite, "time": time,

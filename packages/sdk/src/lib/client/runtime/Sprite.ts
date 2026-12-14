@@ -376,6 +376,14 @@ export class Sprite {
         return (await this.stateAt(time)).additive;
     }
 
+    async flipHAt(time: number): Promise<boolean> {
+        return (await this.stateAt(time)).flipH;
+    }
+
+    async flipVAt(time: number): Promise<boolean> {
+        return (await this.stateAt(time)).flipV;
+    }
+
     async anchorAt(time: number): Promise<{ x: number; y: number }> {
         return (await this.stateAt(time)).anchor;
     }

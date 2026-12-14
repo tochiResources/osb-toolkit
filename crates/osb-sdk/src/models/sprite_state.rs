@@ -23,6 +23,12 @@ pub struct SpriteState {
     /// Sampled color.
     #[serde(rename = "color")]
     pub color: Box<models::Color4>,
+    /// Whether the sprite is horizontally flipped at this time.
+    #[serde(rename = "flipH")]
+    pub flip_h: bool,
+    /// Whether the sprite is vertically flipped at this time.
+    #[serde(rename = "flipV")]
+    pub flip_v: bool,
     /// Sampled opacity in `0.0..=1.0`.
     #[serde(rename = "opacity")]
     pub opacity: f64,
@@ -43,6 +49,8 @@ impl SpriteState {
         additive: bool,
         anchor: models::Vector2,
         color: models::Color4,
+        flip_h: bool,
+        flip_v: bool,
         opacity: f64,
         position: models::Vector2,
         rotation: f64,
@@ -52,6 +60,8 @@ impl SpriteState {
             additive,
             anchor: Box::new(anchor),
             color: Box::new(color),
+            flip_h,
+            flip_v,
             opacity,
             position: Box::new(position),
             rotation,

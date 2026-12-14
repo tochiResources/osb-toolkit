@@ -683,6 +683,8 @@ fn sprite_state_at(runtime: &OsbTKRuntime, value: &Value) -> String {
         additive: sprite.additive_at(time),
         color: sprite.color_at(time),
         anchor: sprite.anchor_at(time),
+        flip_h: sprite.flip_h_at(time),
+        flip_v: sprite.flip_v_at(time),
     })
 }
 
@@ -889,6 +891,8 @@ mod tests {
             serde_json::json!({ "op": "Sprite.stateAt", "layer": layer, "sprite": sprite, "time": 50 }),
         );
         assert_eq!(state["additive"], true);
+        assert_eq!(state["flipH"], false);
+        assert_eq!(state["flipV"], true);
         let storyboard = run(
             &mut runtime,
             serde_json::json!({ "op": "Generator.storyboard" }),

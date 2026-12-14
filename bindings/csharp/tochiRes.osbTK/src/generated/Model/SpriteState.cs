@@ -45,11 +45,13 @@ namespace tochiRes.osbTK.Model
         /// <param name="additive">Whether the sprite is composited additively at this time. (required).</param>
         /// <param name="anchor">Sampled origin offset in texture pixels, added to the enum anchor. Zero when the origin is not animated. (required).</param>
         /// <param name="color">Sampled color. (required).</param>
+        /// <param name="flipH">Whether the sprite is horizontally flipped at this time. (required).</param>
+        /// <param name="flipV">Whether the sprite is vertically flipped at this time. (required).</param>
         /// <param name="opacity">Sampled opacity in &#x60;0.0..&#x3D;1.0&#x60;. (required).</param>
         /// <param name="position">Sampled position. (required).</param>
         /// <param name="rotation">Sampled rotation in radians. (required).</param>
         /// <param name="scale">Sampled scale (per axis). (required).</param>
-        public SpriteState(bool additive = default, Vector2 anchor = default, Color4 color = default, double opacity = default, Vector2 position = default, double rotation = default, Vector2 scale = default)
+        public SpriteState(bool additive = default, Vector2 anchor = default, Color4 color = default, bool flipH = default, bool flipV = default, double opacity = default, Vector2 position = default, double rotation = default, Vector2 scale = default)
         {
             this.Additive = additive;
             // to ensure "anchor" is required (not null)
@@ -64,6 +66,8 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("color is a required property for SpriteState and cannot be null");
             }
             this.Color = color;
+            this.FlipH = flipH;
+            this.FlipV = flipV;
             this.Opacity = opacity;
             // to ensure "position" is required (not null)
             if (position == null)
@@ -100,6 +104,20 @@ namespace tochiRes.osbTK.Model
         /// <value>Sampled color.</value>
         [DataMember(Name = "color", IsRequired = true, EmitDefaultValue = true)]
         public Color4 Color { get; set; }
+
+        /// <summary>
+        /// Whether the sprite is horizontally flipped at this time.
+        /// </summary>
+        /// <value>Whether the sprite is horizontally flipped at this time.</value>
+        [DataMember(Name = "flipH", IsRequired = true, EmitDefaultValue = true)]
+        public bool FlipH { get; set; }
+
+        /// <summary>
+        /// Whether the sprite is vertically flipped at this time.
+        /// </summary>
+        /// <value>Whether the sprite is vertically flipped at this time.</value>
+        [DataMember(Name = "flipV", IsRequired = true, EmitDefaultValue = true)]
+        public bool FlipV { get; set; }
 
         /// <summary>
         /// Sampled opacity in &#x60;0.0..&#x3D;1.0&#x60;.
@@ -140,6 +158,8 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Additive: ").Append(Additive).Append("\n");
             sb.Append("  Anchor: ").Append(Anchor).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  FlipH: ").Append(FlipH).Append("\n");
+            sb.Append("  FlipV: ").Append(FlipV).Append("\n");
             sb.Append("  Opacity: ").Append(Opacity).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");

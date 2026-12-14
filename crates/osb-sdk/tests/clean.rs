@@ -359,6 +359,8 @@ fn drives_the_clean_runtime_clients() {
                 .unwrap();
             let state = sprite.state_at(SpriteTimeOptions { time: 500.0 }).unwrap();
             assert!((state.position.x - 50.0).abs() < 0.1);
+            assert!(!state.flip_h);
+            assert!(!state.flip_v);
             assert_eq!(sprite.layer(), layer_index);
             sprite.sprite()
         };

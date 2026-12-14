@@ -86,6 +86,25 @@ func TestRuntime(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	for _, kind := range []string{"flipH", "flipV"} {
+		request, marshalErr := json.Marshal(map[string]any{
+			"op":        "Sprite.command",
+			"kind":      kind,
+			"layer":     handle.Layer,
+			"sprite":    handle.Sprite,
+			"startTime": 0,
+			"endTime":   1000,
+			"easing":    EASING_NONE,
+			"start":     1,
+			"end":       1,
+		})
+		if marshalErr != nil {
+			t.Fatal(marshalErr)
+		}
+		if _, err = instance.callExec(string(request)); err != nil {
+			t.Fatal(err)
+		}
+	}
 	state, _, err := spriteClient.StateAt(context.Background()).
 		SpriteTimeRequest(SpriteTimeRequest{Layer: handle.Layer, Sprite: handle.Sprite, Time: 500}).
 		Execute()
@@ -94,6 +113,9 @@ func TestRuntime(t *testing.T) {
 	}
 	if state.Position.X < 49.9 || state.Position.X > 50.1 {
 		t.Fatalf("state x: %v", state.Position.X)
+	}
+	if !state.FlipH || !state.FlipV {
+		t.Fatalf("state flips: %v/%v", state.FlipH, state.FlipV)
 	}
 }
 

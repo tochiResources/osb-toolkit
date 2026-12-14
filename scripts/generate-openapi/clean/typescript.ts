@@ -314,6 +314,12 @@ function tsSpriteExtras(): string {
     `    async additiveAt(time: number): Promise<boolean> {
         return (await this.stateAt(time)).additive;
     }`,
+    `    async flipHAt(time: number): Promise<boolean> {
+        return (await this.stateAt(time)).flipH;
+    }`,
+    `    async flipVAt(time: number): Promise<boolean> {
+        return (await this.stateAt(time)).flipV;
+    }`,
     `    async anchorAt(time: number): Promise<${point}> {
         return (await this.stateAt(time)).anchor;
     }`,

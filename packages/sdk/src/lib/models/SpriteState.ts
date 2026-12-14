@@ -48,6 +48,14 @@ export interface SpriteState {
      */
     color: Color4;
     /**
+     * Whether the sprite is horizontally flipped at this time.
+     */
+    flipH: boolean;
+    /**
+     * Whether the sprite is vertically flipped at this time.
+     */
+    flipV: boolean;
+    /**
      * Sampled opacity in `0.0..=1.0`.
      */
     opacity: number;
@@ -72,6 +80,8 @@ export function instanceOfSpriteState(value: object): value is SpriteState {
     if (!('additive' in value) || value['additive'] === undefined) return false;
     if (!('anchor' in value) || value['anchor'] === undefined) return false;
     if (!('color' in value) || value['color'] === undefined) return false;
+    if (!('flipH' in value) || value['flipH'] === undefined) return false;
+    if (!('flipV' in value) || value['flipV'] === undefined) return false;
     if (!('opacity' in value) || value['opacity'] === undefined) return false;
     if (!('position' in value) || value['position'] === undefined) return false;
     if (!('rotation' in value) || value['rotation'] === undefined) return false;
@@ -92,6 +102,8 @@ export function SpriteStateFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'additive': json['additive'],
         'anchor': Vector2FromJSON(json['anchor']),
         'color': Color4FromJSON(json['color']),
+        'flipH': json['flipH'],
+        'flipV': json['flipV'],
         'opacity': json['opacity'],
         'position': Vector2FromJSON(json['position']),
         'rotation': json['rotation'],
@@ -113,6 +125,8 @@ export function SpriteStateToJSONTyped(value?: SpriteState | null, ignoreDiscrim
         'additive': value['additive'],
         'anchor': Vector2ToJSON(value['anchor']),
         'color': Color4ToJSON(value['color']),
+        'flipH': value['flipH'],
+        'flipV': value['flipV'],
         'opacity': value['opacity'],
         'position': Vector2ToJSON(value['position']),
         'rotation': value['rotation'],

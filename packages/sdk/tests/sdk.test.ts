@@ -156,6 +156,10 @@ describe('@tochii/osb-sdk-js', () => {
       expect(state.anchor.x).toBeCloseTo(10, 4);
       expect(state.color.r).toBeCloseTo(1, 4);
       expect(state.additive).toBe(true);
+      expect(state.flipH).toBe(true);
+      expect(state.flipV).toBe(true);
+      expect(await sprite.flipHAt(0)).toBe(true);
+      expect(await sprite.flipVAt(0)).toBe(true);
 
       const axisState = await axis.stateAt(0);
       expect(axisState.position.x).toBeCloseTo(50, 4);

@@ -103,6 +103,28 @@ class OsbTKSdkTest {
                                     .easing(Easing.NONE)
                                     .start(Map.of("x", 0.0, "y", 0.0))
                                     .end(Map.of("x", 100.0, "y", 0.0)));
+                    runtime.sprite()
+                            .command(
+                                    new CommandRequest()
+                                            .kind("flipH")
+                                            .layer(handle.getLayer())
+                                            .sprite(handle.getSprite())
+                                            .startTime(0.0)
+                                            .endTime(1000.0)
+                                            .easing(Easing.NONE)
+                                            .start(1.0)
+                                            .end(1.0));
+                    runtime.sprite()
+                            .command(
+                                    new CommandRequest()
+                                            .kind("flipV")
+                                            .layer(handle.getLayer())
+                                            .sprite(handle.getSprite())
+                                            .startTime(0.0)
+                                            .endTime(1000.0)
+                                            .easing(Easing.NONE)
+                                            .start(1.0)
+                                            .end(1.0));
             SpriteState state =
                     runtime.sprite()
                             .stateAt(
@@ -111,6 +133,8 @@ class OsbTKSdkTest {
                                             .sprite(handle.getSprite())
                                             .time(500.0));
             assertEquals(50.0, state.getPosition().getX(), 0.1);
+                    assertTrue(state.getFlipH());
+                    assertTrue(state.getFlipV());
         }
     }
 

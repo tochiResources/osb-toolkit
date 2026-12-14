@@ -27,6 +27,10 @@ pub struct SpriteState {
     /// Sampled origin offset in texture pixels, added to the enum anchor.
     /// Zero when the origin is not animated.
     pub anchor: Vector2,
+    /// Whether the sprite is horizontally flipped at this time.
+    pub flip_h: bool,
+    /// Whether the sprite is vertically flipped at this time.
+    pub flip_v: bool,
 }
 
 /// Frame-cycling metadata for an animation sprite.

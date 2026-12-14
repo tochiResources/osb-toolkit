@@ -68,6 +68,16 @@ public class SpriteState {
   @javax.annotation.Nonnull
   private Color4 color;
 
+  public static final String SERIALIZED_NAME_FLIP_H = "flipH";
+  @SerializedName(SERIALIZED_NAME_FLIP_H)
+  @javax.annotation.Nonnull
+  private Boolean flipH;
+
+  public static final String SERIALIZED_NAME_FLIP_V = "flipV";
+  @SerializedName(SERIALIZED_NAME_FLIP_V)
+  @javax.annotation.Nonnull
+  private Boolean flipV;
+
   public static final String SERIALIZED_NAME_OPACITY = "opacity";
   @SerializedName(SERIALIZED_NAME_OPACITY)
   @javax.annotation.Nonnull
@@ -145,6 +155,44 @@ public class SpriteState {
 
   public void setColor(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
+  }
+
+
+  public SpriteState flipH(@javax.annotation.Nonnull Boolean flipH) {
+    this.flipH = flipH;
+    return this;
+  }
+
+  /**
+   * Whether the sprite is horizontally flipped at this time.
+   * @return flipH
+   */
+  @javax.annotation.Nonnull
+  public Boolean getFlipH() {
+    return flipH;
+  }
+
+  public void setFlipH(@javax.annotation.Nonnull Boolean flipH) {
+    this.flipH = flipH;
+  }
+
+
+  public SpriteState flipV(@javax.annotation.Nonnull Boolean flipV) {
+    this.flipV = flipV;
+    return this;
+  }
+
+  /**
+   * Whether the sprite is vertically flipped at this time.
+   * @return flipV
+   */
+  @javax.annotation.Nonnull
+  public Boolean getFlipV() {
+    return flipV;
+  }
+
+  public void setFlipV(@javax.annotation.Nonnull Boolean flipV) {
+    this.flipV = flipV;
   }
 
 
@@ -237,6 +285,8 @@ public class SpriteState {
     return Objects.equals(this.additive, spriteState.additive) &&
         Objects.equals(this.anchor, spriteState.anchor) &&
         Objects.equals(this.color, spriteState.color) &&
+        Objects.equals(this.flipH, spriteState.flipH) &&
+        Objects.equals(this.flipV, spriteState.flipV) &&
         Objects.equals(this.opacity, spriteState.opacity) &&
         Objects.equals(this.position, spriteState.position) &&
         Objects.equals(this.rotation, spriteState.rotation) &&
@@ -245,7 +295,7 @@ public class SpriteState {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, anchor, color, opacity, position, rotation, scale);
+    return Objects.hash(additive, anchor, color, flipH, flipV, opacity, position, rotation, scale);
   }
 
   @Override
@@ -255,6 +305,8 @@ public class SpriteState {
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
     sb.append("    anchor: ").append(toIndentedString(anchor)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
+    sb.append("    flipH: ").append(toIndentedString(flipH)).append("\n");
+    sb.append("    flipV: ").append(toIndentedString(flipV)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
@@ -277,10 +329,10 @@ public class SpriteState {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "opacity", "position", "rotation", "scale"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "flipH", "flipV", "opacity", "position", "rotation", "scale"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "opacity", "position", "rotation", "scale"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "flipH", "flipV", "opacity", "position", "rotation", "scale"));
   }
 
   /**

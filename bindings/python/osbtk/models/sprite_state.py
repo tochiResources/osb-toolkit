@@ -32,11 +32,13 @@ class SpriteState(BaseModel):
     additive: StrictBool = Field(description="Whether the sprite is composited additively at this time.")
     anchor: Vector2 = Field(description="Sampled origin offset in texture pixels, added to the enum anchor. Zero when the origin is not animated.")
     color: Color4 = Field(description="Sampled color.")
+    flip_h: StrictBool = Field(description="Whether the sprite is horizontally flipped at this time.", alias="flipH")
+    flip_v: StrictBool = Field(description="Whether the sprite is vertically flipped at this time.", alias="flipV")
     opacity: Union[StrictFloat, StrictInt] = Field(description="Sampled opacity in `0.0..=1.0`.")
     position: Vector2 = Field(description="Sampled position.")
     rotation: Union[StrictFloat, StrictInt] = Field(description="Sampled rotation in radians.")
     scale: Vector2 = Field(description="Sampled scale (per axis).")
-    __properties: ClassVar[List[str]] = ["additive", "anchor", "color", "opacity", "position", "rotation", "scale"]
+    __properties: ClassVar[List[str]] = ["additive", "anchor", "color", "flipH", "flipV", "opacity", "position", "rotation", "scale"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -104,6 +106,8 @@ class SpriteState(BaseModel):
             "additive": obj.get("additive"),
             "anchor": Vector2.from_dict(obj["anchor"]) if obj.get("anchor") is not None else None,
             "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
+            "flipH": obj.get("flipH"),
+            "flipV": obj.get("flipV"),
             "opacity": obj.get("opacity"),
             "position": Vector2.from_dict(obj["position"]) if obj.get("position") is not None else None,
             "rotation": obj.get("rotation"),

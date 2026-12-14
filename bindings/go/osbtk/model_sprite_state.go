@@ -27,6 +27,10 @@ type SpriteState struct {
 	Anchor Vector2 `json:"anchor"`
 	// Sampled color.
 	Color Color4 `json:"color"`
+	// Whether the sprite is horizontally flipped at this time.
+	FlipH bool `json:"flipH"`
+	// Whether the sprite is vertically flipped at this time.
+	FlipV bool `json:"flipV"`
 	// Sampled opacity in `0.0..=1.0`.
 	Opacity float64 `json:"opacity"`
 	// Sampled position.
@@ -43,11 +47,13 @@ type _SpriteState SpriteState
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSpriteState(additive bool, anchor Vector2, color Color4, opacity float64, position Vector2, rotation float64, scale Vector2) *SpriteState {
+func NewSpriteState(additive bool, anchor Vector2, color Color4, flipH bool, flipV bool, opacity float64, position Vector2, rotation float64, scale Vector2) *SpriteState {
 	this := SpriteState{}
 	this.Additive = additive
 	this.Anchor = anchor
 	this.Color = color
+	this.FlipH = flipH
+	this.FlipV = flipV
 	this.Opacity = opacity
 	this.Position = position
 	this.Rotation = rotation
@@ -133,6 +139,54 @@ func (o *SpriteState) GetColorOk() (*Color4, bool) {
 // SetColor sets field value
 func (o *SpriteState) SetColor(v Color4) {
 	o.Color = v
+}
+
+// GetFlipH returns the FlipH field value
+func (o *SpriteState) GetFlipH() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.FlipH
+}
+
+// GetFlipHOk returns a tuple with the FlipH field value
+// and a boolean to check if the value has been set.
+func (o *SpriteState) GetFlipHOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.FlipH, true
+}
+
+// SetFlipH sets field value
+func (o *SpriteState) SetFlipH(v bool) {
+	o.FlipH = v
+}
+
+// GetFlipV returns the FlipV field value
+func (o *SpriteState) GetFlipV() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.FlipV
+}
+
+// GetFlipVOk returns a tuple with the FlipV field value
+// and a boolean to check if the value has been set.
+func (o *SpriteState) GetFlipVOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.FlipV, true
+}
+
+// SetFlipV sets field value
+func (o *SpriteState) SetFlipV(v bool) {
+	o.FlipV = v
 }
 
 // GetOpacity returns the Opacity field value
@@ -244,6 +298,8 @@ func (o SpriteState) ToMap() (map[string]interface{}, error) {
 	toSerialize["additive"] = o.Additive
 	toSerialize["anchor"] = o.Anchor
 	toSerialize["color"] = o.Color
+	toSerialize["flipH"] = o.FlipH
+	toSerialize["flipV"] = o.FlipV
 	toSerialize["opacity"] = o.Opacity
 	toSerialize["position"] = o.Position
 	toSerialize["rotation"] = o.Rotation
@@ -259,6 +315,8 @@ func (o *SpriteState) UnmarshalJSON(data []byte) (err error) {
 		"additive",
 		"anchor",
 		"color",
+		"flipH",
+		"flipV",
 		"opacity",
 		"position",
 		"rotation",
