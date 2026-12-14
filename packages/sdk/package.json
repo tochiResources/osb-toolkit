@@ -12,7 +12,7 @@
         "directory": "packages/sdk"
     },
     "dependencies": {
-        "@tochii/errors": "^0.1.11",
+        "@tochii/errors": "^0.1.14",
         "@tochii/osb-toolkit-native": "workspace:*"
     },
     "devDependencies": {
