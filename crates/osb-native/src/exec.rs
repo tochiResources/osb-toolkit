@@ -42,31 +42,31 @@ pub fn exec(request: &str) -> String {
         "Scene3d.createSprite" => crate::scene3d::create_sprite(&value),
         "Scene3d.addChild" => crate::scene3d::add_child(&value),
         "Scene3d.timeRange" => crate::scene3d::time_range(&value),
-        "Parsing.parseOsu" | "Core.parseOsu" => parse_osu_op(&value),
-        "Parsing.parseOsb" | "Core.parseOsb" => parse_osb_op(&value),
+        "Parsing.parseOsu" => parse_osu_op(&value),
+        "Parsing.parseOsb" => parse_osb_op(&value),
         "Audio.fft" => fft_op(&value),
         "Core.applyEasing" => crate::json::apply_easing(&value),
         "Core.easingValue" => easing_value(&value),
         "math" => crate::math_ops::math_op(&value),
-        "Curve.length" | "Core.length" => curve_length_op(&value),
-        "Curve.boundingBox" | "Core.boundingBox" => curve_bounding_box_op(&value),
-        "Curve.point" | "Core.point" => curve_point_op(&value),
-        "Curve.tangent" | "Core.tangent" => curve_tangent_op(&value),
-        "Curve.sample" | "Core.sample" => curve_sample_op(&value),
-        "Parsing.simplify" | "Core.simplify" => simplify_op(&value),
-        "Curve.normal" | "Core.normal" => curve_normal_op(&value),
-        "Curve.curvature" | "Core.curvature" => curve_curvature_op(&value),
-        "Curve.distanceTo" | "Core.distanceTo" => curve_distance_to_op(&value),
-        "Curve.offset" | "Core.offset" => curve_offset_op(&value),
-        "Curve.arc" | "Core.arc" => curve_arc_op(&value),
-        "Curve.ellipse" | "Core.ellipse" => curve_ellipse_op(&value),
-        "Curve.lineIntersect" | "Core.lineIntersect" => line_intersect_op(&value),
+        "Curve.length" => curve_length_op(&value),
+        "Curve.boundingBox" => curve_bounding_box_op(&value),
+        "Curve.point" => curve_point_op(&value),
+        "Curve.tangent" => curve_tangent_op(&value),
+        "Curve.sample" => curve_sample_op(&value),
+        "Parsing.simplify" => simplify_op(&value),
+        "Curve.normal" => curve_normal_op(&value),
+        "Curve.curvature" => curve_curvature_op(&value),
+        "Curve.distanceTo" => curve_distance_to_op(&value),
+        "Curve.offset" => curve_offset_op(&value),
+        "Curve.arc" => curve_arc_op(&value),
+        "Curve.ellipse" => curve_ellipse_op(&value),
+        "Curve.lineIntersect" => line_intersect_op(&value),
         "Diagnostics.diagnoseOsb" => diagnose_osb_op(&value),
         "Diagnostics.diagnoseOsu" => diagnose_osu_op(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
         "Image.info" => image_info_op(&value),
         "Image.process" => image_process_op(&value),
-        "ImageGen.renderShapes" | "Imagegen.renderShapes" => render_shapes_op(&value),
+        "ImageGen.renderShapes" => render_shapes_op(&value),
         "Media.info" => media_info_op(&value),
         "Media.extractFrames" => extract_frames_op(&value),
         "Media.encodeVideo" => encode_video_op(&value),
@@ -490,7 +490,7 @@ mod tests {
     #[test]
     fn parses_a_beatmap_summary() {
         let request = serde_json::json!({
-            "op": "Core.parseOsu",
+            "op": "Parsing.parseOsu",
             "text": "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n\
                      [TimingPoints]\n0,500,4,2,1,100,1,0\n\
                      [HitObjects]\n256,192,1000,1,0\n"
@@ -507,7 +507,7 @@ mod tests {
     #[test]
     fn parses_an_osb_summary() {
         let request = serde_json::json!({
-            "op": "Core.parseOsb",
+            "op": "Parsing.parseOsb",
             "text": "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n"
         })
         .to_string();
@@ -524,7 +524,7 @@ mod tests {
     #[test]
     fn measures_a_curve() {
         let request = serde_json::json!({
-            "op": "Core.length",
+            "op": "Curve.length",
             "curve": { "kind": "Linear", "points": [{ "x": 0.0, "y": 0.0 }, { "x": 100.0, "y": 0.0 }] }
         })
         .to_string();
@@ -532,7 +532,7 @@ mod tests {
         assert_eq!(value["value"], 100.0);
 
         let request = serde_json::json!({
-            "op": "Core.boundingBox",
+            "op": "Curve.boundingBox",
             "curve": { "kind": "Quadratic", "points": [
                 { "x": 0.0, "y": 0.0 }, { "x": 50.0, "y": 100.0 }, { "x": 100.0, "y": 0.0 }
             ] }
@@ -551,18 +551,18 @@ mod tests {
         ] });
 
         let request =
-            serde_json::json!({ "op": "Core.point", "curve": curve, "t": 0.5 }).to_string();
+            serde_json::json!({ "op": "Curve.point", "curve": curve, "t": 0.5 }).to_string();
         let value: Value = serde_json::from_str(&exec(&request)).unwrap();
         assert_eq!(value["x"], 50.0);
         assert_eq!(value["y"], 0.0);
 
         let request =
-            serde_json::json!({ "op": "Core.tangent", "curve": curve, "t": 0.5 }).to_string();
+            serde_json::json!({ "op": "Curve.tangent", "curve": curve, "t": 0.5 }).to_string();
         let value: Value = serde_json::from_str(&exec(&request)).unwrap();
         assert!((value["x"].as_f64().unwrap() - 1.0).abs() < 1e-6);
 
         let request =
-            serde_json::json!({ "op": "Core.sample", "curve": curve, "count": 3 }).to_string();
+            serde_json::json!({ "op": "Curve.sample", "curve": curve, "count": 3 }).to_string();
         let value: Value = serde_json::from_str(&exec(&request)).unwrap();
         assert_eq!(value["points"].as_array().unwrap().len(), 3);
         assert_eq!(value["points"][2]["x"], 100.0);
@@ -571,7 +571,7 @@ mod tests {
     #[test]
     fn simplifies_a_polyline() {
         let request = serde_json::json!({
-            "op": "Core.simplify",
+            "op": "Parsing.simplify",
             "points": [
                 { "x": 0.0, "y": 0.0 }, { "x": 1.0, "y": 0.05 },
                 { "x": 2.0, "y": 0.0 }, { "x": 3.0, "y": 0.0 }
@@ -591,18 +591,18 @@ mod tests {
         ] });
 
         let request =
-            serde_json::json!({ "op": "Core.normal", "curve": curve, "t": 0.5 }).to_string();
+            serde_json::json!({ "op": "Curve.normal", "curve": curve, "t": 0.5 }).to_string();
         let value: Value = serde_json::from_str(&exec(&request)).unwrap();
         assert!(value["x"].as_f64().unwrap().abs() < 1e-6);
         assert!((value["y"].as_f64().unwrap().abs() - 1.0).abs() < 1e-6);
 
         let request =
-            serde_json::json!({ "op": "Core.curvature", "curve": curve, "t": 0.5 }).to_string();
+            serde_json::json!({ "op": "Curve.curvature", "curve": curve, "t": 0.5 }).to_string();
         let value: Value = serde_json::from_str(&exec(&request)).unwrap();
         assert!(value["value"].as_f64().unwrap().abs() < 1e-6);
 
         let request = serde_json::json!({
-            "op": "Core.distanceTo",
+            "op": "Curve.distanceTo",
             "curve": curve,
             "point": { "x": 50.0, "y": 10.0 }
         })
@@ -610,8 +610,8 @@ mod tests {
         let value: Value = serde_json::from_str(&exec(&request)).unwrap();
         assert!((value["value"].as_f64().unwrap() - 10.0).abs() < 1e-6);
 
-        let request =
-            serde_json::json!({ "op": "Core.offset", "curve": curve, "distance": 5.0 }).to_string();
+        let request = serde_json::json!({ "op": "Curve.offset", "curve": curve, "distance": 5.0 })
+            .to_string();
         let value: Value = serde_json::from_str(&exec(&request)).unwrap();
         assert_eq!(value["points"].as_array().unwrap().len(), 2);
         assert!((value["points"][0]["y"].as_f64().unwrap().abs() - 5.0).abs() < 1e-6);

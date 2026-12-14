@@ -994,12 +994,12 @@ public:
 
     /// A `Scene2d.createNode` request: an empty group node.
     Json create_node(const Scene2dCreateNodeOptions& options) const {
-        return detail::call(*library_, "Scene2d.createNode", request_json(options));
+        return detail::call(*library_, "Scene2d.createNode", "{\"layer\":" + sdk::detail::quote(sdk::to_string(options.layer)) + ",\"name\":" + sdk::detail::quote(options.name) + "}");
     }
 
     /// A `Scene2d.createSprite` request: a sprite leaf.
     Json create_sprite(const Scene2dCreateSpriteOptions& options) const {
-        return detail::call(*library_, "Scene2d.createSprite", request_json(options));
+        return detail::call(*library_, "Scene2d.createSprite", "{\"texturePath\":" + sdk::detail::quote(options.texture_path) + ",\"origin\":" + sdk::detail::quote(sdk::to_string(options.origin)) + ",\"additive\":" + (options.additive ? "true" : "false") + "}");
     }
 
     /// A `Scene2d.generate` request: a plain 2D scene.
@@ -1033,7 +1033,7 @@ public:
 
     /// A `Scene3d.createSprite` request: a sprite node.
     Json create_sprite(const Scene3dCreateSpriteOptions& options) const {
-        return detail::call(*library_, "Scene3d.createSprite", request_json(options));
+        return detail::call(*library_, "Scene3d.createSprite", "{\"texturePath\":" + sdk::detail::quote(options.texture_path) + ",\"origin\":" + std::to_string(options.origin) + ",\"additive\":" + (options.additive ? "true" : "false") + "}");
     }
 
     /// A `Scene3d.generate` request: a plain 3D scene.
@@ -1095,7 +1095,7 @@ public:
     }
 
     /// Calls the Generator.exportOsb bridge operation.
-    Json export_osb() {
+    std::string export_osb() {
         return runtime_->exec("Generator.exportOsb", "{}").at("text").string();
     }
 

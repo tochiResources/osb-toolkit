@@ -21,12 +21,12 @@ impl Client {
 
     /// Parses a `.osu` beatmap into the typed model.
     pub fn parse_beatmap(text: &str) -> Result<Beatmap, Error> {
-        call(json!({ "op": "Core.parseOsu", "text": text }))
+        call(json!({ "op": "Parsing.parseOsu", "text": text }))
     }
 
     /// Parses a `.osb` storyboard into a summary.
     pub fn parse_osb(text: &str) -> Result<ParseOsbResult, Error> {
-        call(json!({ "op": "Core.parseOsb", "text": text }))
+        call(json!({ "op": "Parsing.parseOsb", "text": text }))
     }
 
     /// Applies an easing function to a normalized time in `0..1`.
@@ -155,18 +155,18 @@ impl Client {
 
     /// The arc length of a curve.
     pub fn curve_length(curve: CurveSpec) -> Result<f64, Error> {
-        Ok(call::<ScalarResult>(json!({ "op": "Core.length", "curve": curve }))?.value)
+        Ok(call::<ScalarResult>(json!({ "op": "Curve.length", "curve": curve }))?.value)
     }
 
     /// The axis-aligned bounding box of a curve.
     pub fn curve_bounding_box(curve: CurveSpec) -> Result<Box2, Error> {
-        call(json!({ "op": "Core.boundingBox", "curve": curve }))
+        call(json!({ "op": "Curve.boundingBox", "curve": curve }))
     }
 
     /// The point at `t`, parametrically or by arc length.
     pub fn curve_point(curve: CurveSpec, t: f64, by_arc_length: bool) -> Result<Vector2, Error> {
         call(json!({
-            "op": "Core.point",
+            "op": "Curve.point",
             "curve": curve,
             "t": t,
             "byArcLength": by_arc_length,
@@ -175,7 +175,7 @@ impl Client {
 
     /// The unit tangent at `t`.
     pub fn curve_tangent(curve: CurveSpec, t: f64) -> Result<Vector2, Error> {
-        call(json!({ "op": "Core.tangent", "curve": curve, "t": t }))
+        call(json!({ "op": "Curve.tangent", "curve": curve, "t": t }))
     }
 
     /// `count` points along the curve, parametrically or by arc length.
@@ -185,7 +185,7 @@ impl Client {
         by_arc_length: bool,
     ) -> Result<PointListResult, Error> {
         call(json!({
-            "op": "Core.sample",
+            "op": "Curve.sample",
             "curve": curve,
             "count": count,
             "byArcLength": by_arc_length,
@@ -194,30 +194,30 @@ impl Client {
 
     /// Simplifies a polyline with the Douglas-Peucker algorithm.
     pub fn simplify(points: Vec<Vector2>, tolerance: f64) -> Result<PointListResult, Error> {
-        call(json!({ "op": "Core.simplify", "points": points, "tolerance": tolerance }))
+        call(json!({ "op": "Parsing.simplify", "points": points, "tolerance": tolerance }))
     }
 
     /// The unit normal at `t`.
     pub fn curve_normal(curve: CurveSpec, t: f64) -> Result<Vector2, Error> {
-        call(json!({ "op": "Core.normal", "curve": curve, "t": t }))
+        call(json!({ "op": "Curve.normal", "curve": curve, "t": t }))
     }
 
     /// The curvature at `t`.
     pub fn curve_curvature(curve: CurveSpec, t: f64) -> Result<f64, Error> {
-        Ok(call::<ScalarResult>(json!({ "op": "Core.curvature", "curve": curve, "t": t }))?.value)
+        Ok(call::<ScalarResult>(json!({ "op": "Curve.curvature", "curve": curve, "t": t }))?.value)
     }
 
     /// The distance from `point` to the curve.
     pub fn curve_distance_to(curve: CurveSpec, point: Vector2) -> Result<f64, Error> {
         Ok(call::<ScalarResult>(
-            json!({ "op": "Core.distanceTo", "curve": curve, "point": point }),
+            json!({ "op": "Curve.distanceTo", "curve": curve, "point": point }),
         )?
         .value)
     }
 
     /// The polyline offset along the curve's local normal.
     pub fn curve_offset(curve: CurveSpec, distance: f64) -> Result<PointListResult, Error> {
-        call(json!({ "op": "Core.offset", "curve": curve, "distance": distance }))
+        call(json!({ "op": "Curve.offset", "curve": curve, "distance": distance }))
     }
 
     /// Points along a circular arc.
@@ -229,7 +229,7 @@ impl Client {
         count: usize,
     ) -> Result<PointListResult, Error> {
         call(json!({
-            "op": "Core.arc",
+            "op": "Curve.arc",
             "center": center,
             "radius": radius,
             "startAngle": start_angle,
@@ -246,7 +246,7 @@ impl Client {
         count: usize,
     ) -> Result<PointListResult, Error> {
         call(json!({
-            "op": "Core.ellipse",
+            "op": "Curve.ellipse",
             "center": center,
             "radiusX": radius_x,
             "radiusY": radius_y,
@@ -261,7 +261,7 @@ impl Client {
         b1: Vector2,
         b2: Vector2,
     ) -> Result<OptionalPointResult, Error> {
-        call(json!({ "op": "Core.lineIntersect", "a1": a1, "a2": a2, "b1": b1, "b2": b2 }))
+        call(json!({ "op": "Curve.lineIntersect", "a1": a1, "a2": a2, "b1": b1, "b2": b2 }))
     }
 
     /// Diagnoses an `.osb` storyboard.
@@ -299,7 +299,7 @@ impl Client {
     /// Renders primitive shapes to a new image.
     pub fn render_shapes(request: RenderShapesRequest) -> Result<ImageInfo, Error> {
         let mut value = serde_json::to_value(request)?;
-        value["op"] = json!("Imagegen.renderShapes");
+        value["op"] = json!("ImageGen.renderShapes");
         call(value)
     }
 

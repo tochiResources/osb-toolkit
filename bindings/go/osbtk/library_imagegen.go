@@ -14,6 +14,6 @@ func (imageGenLib) RenderShapes(request RenderShapesRequest) (*ImageInfo, error)
 	if err != nil {
 		return nil, err
 	}
-	payload["op"] = "Imagegen.renderShapes"
+	payload["op"] = "ImageGen.renderShapes"
 	return decodeBridge[*ImageInfo](payload)
 }

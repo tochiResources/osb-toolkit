@@ -660,6 +660,7 @@ function cppResultType(tag: string, op: Operation): string {
       if (info.raw === 'Box2') return 'sdk::Box2';
       if (info.raw === 'Vector2') return 'sdk::Vector2';
       if (info.raw === 'PointListResult') return 'sdk::PointList';
+      if (info.raw === 'TextResult') return 'std::string';
       return 'Json';
   }
 }
@@ -783,9 +784,9 @@ function cppBody(tag: string, op: Operation): string {
     case 'Scene2d.generate':
       return 'return detail::call(*library_, "Scene2d.generate", "{\\"input\\":" + options.input_json + "}");';
     case 'Scene2d.createNode':
-      return 'return detail::call(*library_, "Scene2d.createNode", request_json(options));';
+      return 'return detail::call(*library_, "Scene2d.createNode", "{\\"layer\\":" + sdk::detail::quote(sdk::to_string(options.layer)) + ",\\"name\\":" + sdk::detail::quote(options.name) + "}");';
     case 'Scene2d.createSprite':
-      return 'return detail::call(*library_, "Scene2d.createSprite", request_json(options));';
+      return 'return detail::call(*library_, "Scene2d.createSprite", "{\\"texturePath\\":" + sdk::detail::quote(options.texture_path) + ",\\"origin\\":" + sdk::detail::quote(sdk::to_string(options.origin)) + ",\\"additive\\":" + (options.additive ? "true" : "false") + "}");';
     case 'Scene2d.addChild':
       return 'return detail::call(*library_, "Scene2d.addChild", "{\\"scene\\":" + options.scene_json + ",\\"child\\":" + options.child_json + "}");';
     case 'Scene2d.timeRange':
@@ -795,7 +796,7 @@ function cppBody(tag: string, op: Operation): string {
     case 'Scene3d.createNode':
       return 'return detail::call(*library_, "Scene3d.createNode", "{}");';
     case 'Scene3d.createSprite':
-      return 'return detail::call(*library_, "Scene3d.createSprite", request_json(options));';
+      return 'return detail::call(*library_, "Scene3d.createSprite", "{\\"texturePath\\":" + sdk::detail::quote(options.texture_path) + ",\\"origin\\":" + std::to_string(options.origin) + ",\\"additive\\":" + (options.additive ? "true" : "false") + "}");';
     case 'Scene3d.addChild':
       return 'return detail::call(*library_, "Scene3d.addChild", "{\\"scene\\":" + options.scene_json + ",\\"child\\":" + options.child_json + "}");';
     case 'Scene3d.timeRange':

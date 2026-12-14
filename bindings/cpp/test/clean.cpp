@@ -135,6 +135,37 @@ int main() {
         return fail("clean scene2d generate");
     }
 
+    osbtk::clean::Scene2dCreateNodeOptions node_options;
+    node_options.name = "group";
+    node_options.layer = osbtk::sdk::OsbLayer::Overlay;
+    osbtk::sdk::Json group = clean.scene2d.create_node(node_options);
+    if (group.at("name").string() != "group" || group.at("layer").string() != "Overlay") {
+        return fail("clean scene2d create node");
+    }
+
+    osbtk::clean::Scene3dCreateSpriteOptions node3d_options;
+    node3d_options.texture_path = "sb/3d.png";
+    node3d_options.origin = 4;
+    node3d_options.additive = true;
+    osbtk::sdk::Json node3d = clean.scene3d.create_sprite(node3d_options);
+    if (node3d.at("sprite").string() != "sb/3d.png" || !node3d.at("additive").boolean()) {
+        return fail("clean scene3d create sprite");
+    }
+
+    osbtk::sdk::Json embedded = clean.scene3d.generate(
+        {R"({"nodes":[{"sprite":"sb/3d.png","scene2d":{"root":{"children":[{"sprite":{"texturePath":"sb/2d.png","origin":"Centre"}}]}}}],"camera":{"position":[{"time":0,"value":[0,0,5]}]},"options":{"endTime":0}})"});
+    const std::vector<osbtk::sdk::Json>& sprites = embedded.at("sprites").array();
+    bool saw3d = false;
+    bool saw2d = false;
+    for (const osbtk::sdk::Json& baked_sprite : sprites) {
+        const std::string& baked_path = baked_sprite.at("spritePath").string();
+        saw3d = saw3d || baked_path == "sb/3d.png";
+        saw2d = saw2d || baked_path == "sb/2d.png";
+    }
+    if (!saw3d || !saw2d) {
+        return fail("clean scene3d embeds scene2d");
+    }
+
     osbtk::clean::RenderShapesOptions shapes;
     shapes.width = 32;
     shapes.height = 32;

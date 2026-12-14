@@ -110,12 +110,12 @@ var Storyboarding = storyboardingLib{}
 
 // ParseOsu parses a `.osu` beatmap into the typed model.
 func (storyboardingLib) ParseOsu(text string) (*Beatmap, error) {
-	return decodeBridge[*Beatmap](map[string]any{"op": "Core.parseOsu", "text": text})
+	return decodeBridge[*Beatmap](map[string]any{"op": "Parsing.parseOsu", "text": text})
 }
 
 // ParseOsb parses a `.osb` storyboard into a summary.
 func (storyboardingLib) ParseOsb(text string) (*ParseOsbResult, error) {
-	return decodeBridge[*ParseOsbResult](map[string]any{"op": "Core.parseOsb", "text": text})
+	return decodeBridge[*ParseOsbResult](map[string]any{"op": "Parsing.parseOsb", "text": text})
 }
 
 // GetOriginVector returns the anchor offset for an origin.

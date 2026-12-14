@@ -35,7 +35,10 @@ fn attach_scene2d(node: &mut Node3d, inputs: &[NodeInput]) {
     }
 }
 
-fn attach_scene2d_children(node: &mut dyn osb_runtime::storyboarding3d::Object3d, inputs: &[NodeInput]) {
+fn attach_scene2d_children(
+    node: &mut dyn osb_runtime::storyboarding3d::Object3d,
+    inputs: &[NodeInput],
+) {
     for (child, input) in node.children_mut().iter_mut().zip(inputs) {
         if let Some(value) = input.scene2d.as_ref() {
             if let Ok(scene) = parse_scene2d(value) {
@@ -51,9 +54,7 @@ fn attach_scene2d_children(node: &mut dyn osb_runtime::storyboarding3d::Object3d
 use serde_json::{json, Value};
 
 use osb_runtime::storyboarding::Scene2dOptions;
-use osb_runtime::storyboarding3d::{
-    build_scene, Bake3dInput, Node3d, NodeInput, World3d,
-};
+use osb_runtime::storyboarding3d::{build_scene, Bake3dInput, Node3d, NodeInput, World3d};
 
 use crate::helpers::parse_scene2d;
 use crate::{error_json, to_json};
@@ -164,4 +165,3 @@ mod tests {
         assert!(output.contains("sb/2d.png"), "output: {output}");
     }
 }
-
