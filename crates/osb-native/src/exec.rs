@@ -341,7 +341,8 @@ fn diagnose_osb_op(value: &Value) -> String {
     };
     let mut storyboard = Storyboard::new();
     osb_runtime::storyboarding::import_osb(&mut storyboard, text);
-    let diagnostics = osb_runtime::diagnostics::diagnose_storyboard(&storyboard);
+    let mut diagnostics = osb_runtime::diagnostics::diagnose_storyboard(&storyboard);
+    diagnostics.extend(osb_runtime::diagnostics::diagnose_osb_text(text));
     to_json(&osb_runtime::diagnostics::summarize(diagnostics))
 }
 

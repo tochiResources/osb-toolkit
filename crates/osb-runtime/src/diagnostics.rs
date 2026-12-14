@@ -49,6 +49,27 @@ pub enum DiagnosticCode {
     /// Two commands of the same kind overlap in time.
     #[serde(rename = "osb.command.overlap")]
     CommandOverlap,
+    /// A command is long enough that splitting it is recommended.
+    #[serde(rename = "osb.command.split_recommended")]
+    CommandSplitRecommended,
+    /// A layer has no sprites and no samples.
+    #[serde(rename = "osb.layer.empty")]
+    LayerEmpty,
+    /// A loop has an invalid iteration count.
+    #[serde(rename = "osb.loop.invalid_count")]
+    LoopInvalidCount,
+    /// A loop contains no commands.
+    #[serde(rename = "osb.loop.empty")]
+    LoopEmpty,
+    /// A trigger ends before it starts.
+    #[serde(rename = "osb.trigger.invalid_range")]
+    TriggerInvalidRange,
+    /// A trigger contains no commands.
+    #[serde(rename = "osb.trigger.empty")]
+    TriggerEmpty,
+    /// An `.osb` line could not be interpreted.
+    #[serde(rename = "osb.text.malformed_line")]
+    OsbMalformedLine,
     /// The beatmap has no audio filename.
     #[serde(rename = "osu.audio.missing")]
     OsuAudioMissing,
@@ -61,6 +82,15 @@ pub enum DiagnosticCode {
     /// A timing point has a non-positive beat duration.
     #[serde(rename = "osu.timing.invalid")]
     OsuTimingInvalid,
+    /// Timing points are not in chronological order or share a time.
+    #[serde(rename = "osu.timing.overlap")]
+    OsuTimingOverlap,
+    /// A hit object lies outside the osu! playfield.
+    #[serde(rename = "osu.hitobject.offscreen")]
+    OsuHitObjectOffscreen,
+    /// A hit object has an unusually large stacking offset.
+    #[serde(rename = "osu.stacking.overflow")]
+    OsuStackingOverflow,
 }
 
 impl DiagnosticCode {
@@ -73,10 +103,20 @@ impl DiagnosticCode {
             DiagnosticCode::CommandNoop => "osb.command.noop",
             DiagnosticCode::CommandDuplicate => "osb.command.duplicate",
             DiagnosticCode::CommandOverlap => "osb.command.overlap",
+            DiagnosticCode::CommandSplitRecommended => "osb.command.split_recommended",
+            DiagnosticCode::LayerEmpty => "osb.layer.empty",
+            DiagnosticCode::LoopInvalidCount => "osb.loop.invalid_count",
+            DiagnosticCode::LoopEmpty => "osb.loop.empty",
+            DiagnosticCode::TriggerInvalidRange => "osb.trigger.invalid_range",
+            DiagnosticCode::TriggerEmpty => "osb.trigger.empty",
+            DiagnosticCode::OsbMalformedLine => "osb.text.malformed_line",
             DiagnosticCode::OsuAudioMissing => "osu.audio.missing",
             DiagnosticCode::OsuTimingNone => "osu.timing.none",
             DiagnosticCode::OsuHitObjectsNone => "osu.hitobjects.none",
             DiagnosticCode::OsuTimingInvalid => "osu.timing.invalid",
+            DiagnosticCode::OsuTimingOverlap => "osu.timing.overlap",
+            DiagnosticCode::OsuHitObjectOffscreen => "osu.hitobject.offscreen",
+            DiagnosticCode::OsuStackingOverflow => "osu.stacking.overflow",
         }
     }
 }
@@ -125,6 +165,16 @@ pub struct DiagnosticReport {
 /// The command cost above which a sprite is flagged as expensive.
 const HIGH_COMMAND_COST: usize = 500;
 
+/// A command span above this many milliseconds is a split candidate.
+const SPLIT_RECOMMENDED_MS: f64 = 10_000.0;
+
+/// The osu! playfield bounds (the standard 512x384 play area).
+const PLAYFIELD_WIDTH: f64 = 512.0;
+const PLAYFIELD_HEIGHT: f64 = 384.0;
+
+/// A stacking offset above this magnitude is suspicious.
+const MAX_STACK_HEIGHT: i32 = 10;
+
 /// Analyzes a storyboard, returning its findings.
 pub fn diagnose_storyboard(storyboard: &Storyboard) -> Vec<Diagnostic> {
     let mut diagnostics = Vec::new();
@@ -135,6 +185,20 @@ pub fn diagnose_storyboard(storyboard: &Storyboard) -> Vec<Diagnostic> {
 }
 
 fn diagnose_layer(layer: &Layer, layer_index: usize, out: &mut Vec<Diagnostic>) {
+    let standard = matches!(
+        layer.identifier(),
+        "Background" | "Fail" | "Pass" | "Foreground" | "Overlay"
+    );
+    if !standard && layer.sprites().is_empty() && layer.samples().is_empty() {
+        out.push(finding(
+            DiagnosticCode::LayerEmpty,
+            DiagnosticSeverity::Info,
+            format!("layer {layer_index} ({}) is empty", layer.identifier()),
+            Some(layer_index),
+            None,
+            None,
+        ));
+    }
     for (sprite_index, sprite) in layer.sprites().iter().enumerate() {
         if sprite.exclude {
             continue;
@@ -164,9 +228,52 @@ fn diagnose_layer(layer: &Layer, layer_index: usize, out: &mut Vec<Diagnostic>) 
         }
         diagnose_timeline(sprite.commands(), layer_index, sprite_index, out);
         for loop_group in sprite.loops() {
+            if loop_group.count <= 0 {
+                out.push(finding(
+                    DiagnosticCode::LoopInvalidCount,
+                    DiagnosticSeverity::Error,
+                    format!(
+                        "sprite {sprite_index} on layer {layer_index} has a loop with count {}",
+                        loop_group.count
+                    ),
+                    Some(layer_index),
+                    Some(sprite_index),
+                    Some(loop_group.start_time),
+                ));
+            }
+            if loop_group.commands().values().all(Vec::is_empty) {
+                out.push(finding(
+                    DiagnosticCode::LoopEmpty,
+                    DiagnosticSeverity::Warning,
+                    format!("sprite {sprite_index} on layer {layer_index} has an empty loop"),
+                    Some(layer_index),
+                    Some(sprite_index),
+                    Some(loop_group.start_time),
+                ));
+            }
             diagnose_timeline(loop_group.commands(), layer_index, sprite_index, out);
         }
         for trigger in sprite.triggers() {
+            if trigger.end_time < trigger.start_time {
+                out.push(finding(
+                    DiagnosticCode::TriggerInvalidRange,
+                    DiagnosticSeverity::Error,
+                    format!("sprite {sprite_index} on layer {layer_index} has a trigger that ends before it starts"),
+                    Some(layer_index),
+                    Some(sprite_index),
+                    Some(trigger.start_time),
+                ));
+            }
+            if trigger.commands().values().all(Vec::is_empty) {
+                out.push(finding(
+                    DiagnosticCode::TriggerEmpty,
+                    DiagnosticSeverity::Warning,
+                    format!("sprite {sprite_index} on layer {layer_index} has an empty trigger"),
+                    Some(layer_index),
+                    Some(sprite_index),
+                    Some(trigger.start_time),
+                ));
+            }
             diagnose_timeline(trigger.commands(), layer_index, sprite_index, out);
         }
     }
@@ -200,6 +307,19 @@ fn diagnose_timeline(
                     DiagnosticCode::CommandNoop,
                     DiagnosticSeverity::Info,
                     format!("{kind:?} command is a no-op (zero duration, unchanged value)"),
+                    Some(layer),
+                    Some(sprite),
+                    Some(command.start_time),
+                ));
+            }
+            if command.end_time - command.start_time > SPLIT_RECOMMENDED_MS {
+                out.push(finding(
+                    DiagnosticCode::CommandSplitRecommended,
+                    DiagnosticSeverity::Info,
+                    format!(
+                        "{kind:?} command spans {} ms; consider splitting it",
+                        command.end_time - command.start_time
+                    ),
                     Some(layer),
                     Some(sprite),
                     Some(command.start_time),
@@ -283,6 +403,94 @@ pub fn diagnose_beatmap(beatmap: &Beatmap) -> Vec<Diagnostic> {
                 None,
                 None,
                 Some(point.time),
+            ));
+        }
+        if index > 0 && point.time <= beatmap.timing_points[index - 1].time {
+            diagnostics.push(finding(
+                DiagnosticCode::OsuTimingOverlap,
+                DiagnosticSeverity::Warning,
+                format!("timing point {index} is not after the previous timing point"),
+                None,
+                None,
+                Some(point.time),
+            ));
+        }
+    }
+    for (index, object) in beatmap.hit_objects.iter().enumerate() {
+        if !(0.0..=PLAYFIELD_WIDTH).contains(&object.position.x)
+            || !(0.0..=PLAYFIELD_HEIGHT).contains(&object.position.y)
+        {
+            diagnostics.push(finding(
+                DiagnosticCode::OsuHitObjectOffscreen,
+                DiagnosticSeverity::Warning,
+                format!("hit object {index} lies outside the osu! playfield"),
+                None,
+                None,
+                Some(object.start_time),
+            ));
+        }
+        if object.stack_height.abs() > MAX_STACK_HEIGHT {
+            diagnostics.push(finding(
+                DiagnosticCode::OsuStackingOverflow,
+                DiagnosticSeverity::Info,
+                format!(
+                    "hit object {index} has an unusually large stack height ({})",
+                    object.stack_height
+                ),
+                None,
+                None,
+                Some(object.start_time),
+            ));
+        }
+    }
+    diagnostics
+}
+
+/// Scans `.osb` text for lines that the importer cannot interpret.
+pub fn diagnose_osb_text(text: &str) -> Vec<Diagnostic> {
+    let mut diagnostics = Vec::new();
+    let mut in_events = false;
+    for (index, raw) in text.lines().enumerate() {
+        let line = raw.trim();
+        if line.is_empty() || line.starts_with("//") {
+            continue;
+        }
+        if line.starts_with('[') && line.ends_with(']') {
+            in_events = line.eq_ignore_ascii_case("[Events]");
+            continue;
+        }
+        if !in_events {
+            continue;
+        }
+        let first = line.split(',').next().unwrap_or("").trim();
+        let known = matches!(
+            first,
+            "Sprite"
+                | "Animation"
+                | "Sample"
+                | "F"
+                | "S"
+                | "V"
+                | "R"
+                | "M"
+                | "MX"
+                | "MY"
+                | "C"
+                | "P"
+                | "T"
+                | "L"
+        );
+        if !known {
+            diagnostics.push(finding(
+                DiagnosticCode::OsbMalformedLine,
+                DiagnosticSeverity::Warning,
+                format!(
+                    "line {} is not a recognised `.osb` event or command: {line}",
+                    index + 1
+                ),
+                None,
+                None,
+                None,
             ));
         }
     }
@@ -374,6 +582,52 @@ mod tests {
         assert!(codes.contains(&DiagnosticCode::SpriteEmptyTexture));
         assert!(codes.contains(&DiagnosticCode::CommandInvalidRange));
         assert!(report.error_count >= 2);
+    }
+
+    #[test]
+    fn flags_empty_layers_loops_triggers_and_long_commands() {
+        let mut storyboard = Storyboard::new();
+        storyboard.layer("Empty");
+        let sprite = storyboard
+            .layer("Foreground")
+            .create_sprite("sb/dot.png", OsbOrigin::Centre);
+        sprite.fade(0.0, 20_000.0, 0.0, 1.0, Easing::None);
+        sprite.start_loop_group(0.0, 0.0);
+        sprite.end_group();
+        sprite.start_trigger_group("Passing", 100.0, 0.0, 0);
+        sprite.end_group();
+
+        let report = summarize(diagnose_storyboard(&storyboard));
+        let codes = codes(&report);
+        assert!(codes.contains(&DiagnosticCode::LayerEmpty));
+        assert!(codes.contains(&DiagnosticCode::LoopInvalidCount));
+        assert!(codes.contains(&DiagnosticCode::LoopEmpty));
+        assert!(codes.contains(&DiagnosticCode::TriggerInvalidRange));
+        assert!(codes.contains(&DiagnosticCode::TriggerEmpty));
+        assert!(codes.contains(&DiagnosticCode::CommandSplitRecommended));
+    }
+
+    #[test]
+    fn flags_osb_text_that_the_importer_cannot_interpret() {
+        let diagnostics = diagnose_osb_text(
+            "osu file format v14\n\n[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\nGarbage,1,2\n",
+        );
+        assert_eq!(diagnostics.len(), 1);
+        assert_eq!(diagnostics[0].code, DiagnosticCode::OsbMalformedLine);
+    }
+
+    #[test]
+    fn flags_mapset_timing_and_offscreen_issues() {
+        let beatmap = crate::mapset::parse_osu(
+            "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n\
+             [TimingPoints]\n0,500,4,2,1,100,1,0\n0,500,4,2,1,100,1,0\n\
+             [HitObjects]\n600,500,1000,1,0\n",
+        )
+        .unwrap();
+        let report = summarize(diagnose_beatmap(&beatmap));
+        let codes = codes(&report);
+        assert!(codes.contains(&DiagnosticCode::OsuTimingOverlap));
+        assert!(codes.contains(&DiagnosticCode::OsuHitObjectOffscreen));
     }
 
     #[test]
