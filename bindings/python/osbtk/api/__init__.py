@@ -21,6 +21,7 @@ from osbtk.api.keyframe_api import KeyframeAPI
 from osbtk.api.layer_api import LayerAPI
 from osbtk.api.line2d_api import Line2dAPI
 from osbtk.api.line3d_api import Line3dAPI
+from osbtk.api.loop_api import LoopAPI
 from osbtk.api.media_api import MediaAPI
 from osbtk.api.mesh2d_api import Mesh2dAPI
 from osbtk.api.mesh3d_api import Mesh3dAPI
@@ -29,6 +30,7 @@ from osbtk.api.node3d_api import Node3dAPI
 from osbtk.api.object2d_api import Object2dAPI
 from osbtk.api.object3d_api import Object3dAPI
 from osbtk.api.optimize_api import OptimizeAPI
+from osbtk.api.orientation_api import OrientationAPI
 from osbtk.api.origin_api import OriginAPI
 from osbtk.api.parsing_api import ParsingAPI
 from osbtk.api.procedural_api import ProceduralAPI

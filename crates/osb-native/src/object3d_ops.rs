@@ -4,16 +4,20 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use osb_api::object3d::{
-    Camera3dState, GeneratedSpriteOutput, GlyphAtlasInput, ObjParseOptionsInput, ParseBytesRequest,
-    ParseObjRequest, PlacedGlyphOutput, ProjectionContextInput, SpriteGenerateRequest,
-    SpriteManifestResult, SpriteProjectionInput, SubSpriteOutput, SubdivisionRequest,
-    SubdivisionResult, TextLayoutRequest, TextLayoutResult, TextOptionsInput, UpAxis,
+    AxisAnchorInput, BillboardKindInput, Camera3dState, GeneratedSpriteOutput, GlyphAtlasInput,
+    LegacyAxisInput, LoopDetectRequest, LoopDetectResult, LoopDetectionOutput,
+    ObjParseOptionsInput, OrientationResolveRequest, ParseBytesRequest, ParseObjRequest,
+    PlacedGlyphOutput, ProjectionContextInput, ResolvedSpriteOutput, SpriteGenerateRequest,
+    SpriteManifestResult, SpriteOrientationInput, SpriteProjectionInput, SubSpriteOutput,
+    SubdivisionRequest, SubdivisionResult, TextLayoutRequest, TextLayoutResult, TextOptionsInput,
+    UpAxis,
 };
 use osb_runtime::math::Vec2;
 use osb_runtime::storyboarding::OsbOrigin;
 use osb_runtime::storyboarding3d::{
-    layout_text, parse_gltf, parse_obj, parse_stl, subdivide, CameraState, Glyph, GlyphAtlas,
-    ObjParseOptions, ProjectionContext, SpriteProjection, TextOptions,
+    detect_loop, layout_text, parse_gltf, parse_obj, parse_stl, resolve, subdivide,
+    AutoFlipSettings, AxisAnchor, BillboardKind, CameraState, Glyph, GlyphAtlas, LegacyAxis,
+    ObjParseOptions, ProjectionContext, SpriteOrientation, SpriteProjection, TextOptions,
 };
 use serde::de::DeserializeOwned;
 use serde_json::{json, Value};
@@ -134,6 +138,89 @@ fn projection(input: SpriteProjectionInput) -> SpriteProjection {
             max_slices,
         },
     }
+}
+
+fn legacy_axis(axis: LegacyAxisInput) -> LegacyAxis {
+    match axis {
+        LegacyAxisInput::Fixed => LegacyAxis::Fixed,
+        LegacyAxisInput::UnitX => LegacyAxis::UnitX,
+        LegacyAxisInput::UnitY => LegacyAxis::UnitY,
+    }
+}
+
+fn orientation(input: SpriteOrientationInput) -> SpriteOrientation {
+    match input {
+        SpriteOrientationInput::Legacy { axis } => SpriteOrientation::Legacy(legacy_axis(axis)),
+        SpriteOrientationInput::AutoFlip { axis, auto_flip } => SpriteOrientation::AutoFlip {
+            axis: legacy_axis(axis),
+            auto_flip: AutoFlipSettings {
+                enabled: auto_flip.enabled,
+                threshold: auto_flip.threshold,
+            },
+        },
+        SpriteOrientationInput::Free {
+            anchor,
+            origin_correction,
+        } => SpriteOrientation::Free {
+            anchor: match anchor {
+                AxisAnchorInput::Auto => AxisAnchor::Auto,
+                AxisAnchorInput::X => AxisAnchor::X,
+                AxisAnchorInput::Y => AxisAnchor::Y,
+            },
+            origin_correction,
+        },
+        SpriteOrientationInput::Mesh => SpriteOrientation::Mesh,
+        SpriteOrientationInput::Billboard { kind } => SpriteOrientation::Billboard(match kind {
+            BillboardKindInput::ScreenAligned => BillboardKind::ScreenAligned,
+            BillboardKindInput::ViewAligned => BillboardKind::ViewAligned,
+            BillboardKindInput::AxisY => BillboardKind::AxisY,
+            BillboardKindInput::AxisX => BillboardKind::AxisX,
+            BillboardKindInput::Fixed => BillboardKind::Fixed,
+        }),
+        SpriteOrientationInput::Hybrid {
+            upgrade_threshold_px,
+            max_slices,
+        } => SpriteOrientation::Hybrid {
+            upgrade_threshold_px,
+            max_slices,
+        },
+    }
+}
+
+pub fn orientation_resolve(value: &Value) -> String {
+    let request: OrientationResolveRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let resolved = resolve(orientation(request.orientation), &context(&request.context));
+    to_json(&ResolvedSpriteOutput {
+        rotation: resolved.rotation,
+        scale: resolved.scale,
+    })
+}
+
+pub fn loop_detect(value: &Value) -> String {
+    let request: LoopDetectRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let samples: Vec<(f64, f64)> = request
+        .samples
+        .iter()
+        .map(|sample| (sample.time, sample.value))
+        .collect();
+    let detection = detect_loop(
+        &samples,
+        request.min_period,
+        request.max_period,
+        request.tolerance,
+    )
+    .map(|found| LoopDetectionOutput {
+        period: found.period,
+        phase: found.phase,
+        error: found.error,
+    });
+    to_json(&LoopDetectResult { detection })
 }
 
 pub fn subdivision_sprite(value: &Value) -> String {

@@ -891,6 +891,32 @@ public sealed class LineIntersectOptions
 }
 
 /// <summary>
+/// A `Loop.detect` request.
+/// </summary>
+public sealed class LoopDetectOptions
+{
+    /// <summary>
+    /// Maximum candidate period.
+    /// </summary>
+    public double MaxPeriod { get; set; }
+
+    /// <summary>
+    /// Minimum candidate period.
+    /// </summary>
+    public double MinPeriod { get; set; }
+
+    /// <summary>
+    /// The sampled signal.
+    /// </summary>
+    public List<LoopSampleInput> Samples { get; set; }
+
+    /// <summary>
+    /// Maximum allowed mismatch.
+    /// </summary>
+    public double Tolerance { get; set; }
+}
+
+/// <summary>
 /// A stateless math operation: a function name plus its positional arguments.
 /// </summary>
 public sealed class MathOptions
@@ -1102,6 +1128,22 @@ public sealed class OptimizeStoryboardOptions
     /// The storyboard model (`Generator.storyboard` shape).
     /// </summary>
     public Storyboard Storyboard { get; set; }
+}
+
+/// <summary>
+/// An `Orientation.resolve` request.
+/// </summary>
+public sealed class OrientationResolveOptions
+{
+    /// <summary>
+    /// The projected sprite context.
+    /// </summary>
+    public ProjectionContextInput Context { get; set; }
+
+    /// <summary>
+    /// The orientation algorithm.
+    /// </summary>
+    public SpriteOrientationInput Orientation { get; set; }
 }
 
 /// <summary>

@@ -1,0 +1,40 @@
+#nullable disable
+using tochiRes.osbTK.Api;
+using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
+
+namespace tochiRes.osbTK.Client.Libraries;
+
+/// <summary>
+/// The clean `Loop` client.
+/// </summary>
+public sealed class Loop
+{
+    private readonly LoopAPI api;
+
+    public Loop(LoopAPI api)
+    {
+        this.api = api;
+    }
+
+    public static bool InstanceOf(object value) => value is Loop;
+
+    /// <summary>
+    /// A `Loop.detect` request.
+    /// </summary>
+    /// <param name="MaxPeriod">Maximum candidate period.</param>
+    /// <param name="MinPeriod">Minimum candidate period.</param>
+    /// <param name="Samples">The sampled signal.</param>
+    /// <param name="Tolerance">Maximum allowed mismatch.</param>
+    /// <returns>The detected loop period, if any</returns>
+    public Model.LoopDetectResult Detect(double MaxPeriod, double MinPeriod, List<Model.LoopSampleInput> Samples, double Tolerance) =>
+        Detect(new LoopDetectOptions { MaxPeriod = MaxPeriod, MinPeriod = MinPeriod, Samples = Samples, Tolerance = Tolerance });
+
+    /// <summary>
+    /// A `Loop.detect` request.
+    /// </summary>
+    /// <param name="options">A `Loop.detect` request.</param>
+    /// <returns>The detected loop period, if any</returns>
+    public Model.LoopDetectResult Detect(LoopDetectOptions options) => api.Detect(new Model.LoopDetectRequest(options.MaxPeriod, options.MinPeriod, options.Samples, options.Tolerance));
+}

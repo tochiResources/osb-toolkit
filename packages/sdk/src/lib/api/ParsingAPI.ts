@@ -49,6 +49,11 @@ import {
     ParseOsbResultToJSON,
 } from '../models/ParseOsbResult';
 import {
+    type PathRequest,
+    PathRequestFromJSON,
+    PathRequestToJSON,
+} from '../models/PathRequest';
+import {
     type PointListResult,
     PointListResultFromJSON,
     PointListResultToJSON,
@@ -97,6 +102,13 @@ export interface ApiParsingAPIParseOsuRequest {
      * 
      */
     textRequest: TextRequest;
+}
+
+export interface ApiParsingAPIParseOsuFileRequest {
+    /**
+     * 
+     */
+    pathRequest: PathRequest;
 }
 
 export interface ApiParsingAPISimplifyOperationRequest {
@@ -333,6 +345,51 @@ export class ParsingAPI extends runtime.BaseAPI {
      */
     async parseOsu(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
         const response = await this._parseOsuRaw({ textRequest: textRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for parseOsuFile without sending the request
+     */
+    protected async _parseOsuFileRequestOpts(requestParameters: ApiParsingAPIParseOsuFileRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['pathRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pathRequest',
+                'Required parameter "pathRequest" was null or undefined when calling parseOsuFile().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Parsing.parseOsuFile`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PathRequestToJSON(requestParameters['pathRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _parseOsuFileRaw(requestParameters: ApiParsingAPIParseOsuFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
+        const requestOptions = await this._parseOsuFileRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async parseOsuFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
+        const response = await this._parseOsuFileRaw({ pathRequest: pathRequest }, initOverrides);
         return await response.value();
     }
 

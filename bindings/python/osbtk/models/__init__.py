@@ -20,6 +20,8 @@ from osbtk.models.atlas_frame import AtlasFrame
 from osbtk.models.atlas_request import AtlasRequest
 from osbtk.models.atlas_result import AtlasResult
 from osbtk.models.audio_duration_result import AudioDurationResult
+from osbtk.models.auto_flip_settings_input import AutoFlipSettingsInput
+from osbtk.models.axis_anchor_input import AxisAnchorInput
 from osbtk.models.bake_options_input import BakeOptionsInput
 from osbtk.models.baked_command import BakedCommand
 from osbtk.models.baked_sprite import BakedSprite
@@ -31,6 +33,7 @@ from osbtk.models.baked_value_one_of2 import BakedValueOneOf2
 from osbtk.models.beatmap import Beatmap
 from osbtk.models.beatmap_time_request import BeatmapTimeRequest
 from osbtk.models.beatmap_value_request import BeatmapValueRequest
+from osbtk.models.billboard_kind_input import BillboardKindInput
 from osbtk.models.bool_result import BoolResult
 from osbtk.models.boolean_operation import BooleanOperation
 from osbtk.models.boolean_request import BooleanRequest
@@ -122,6 +125,7 @@ from osbtk.models.keyframe3 import Keyframe3
 from osbtk.models.keyframe4 import Keyframe4
 from osbtk.models.layer_handle import LayerHandle
 from osbtk.models.layer_handle_request import LayerHandleRequest
+from osbtk.models.legacy_axis_input import LegacyAxisInput
 from osbtk.models.line2d_create_request import Line2dCreateRequest
 from osbtk.models.line2d_input import Line2dInput
 from osbtk.models.line3d_create_request import Line3dCreateRequest
@@ -130,6 +134,10 @@ from osbtk.models.line_intersect_request import LineIntersectRequest
 from osbtk.models.line_join import LineJoin
 from osbtk.models.linear_gradient import LinearGradient
 from osbtk.models.load_beatmap_result import LoadBeatmapResult
+from osbtk.models.loop_detect_request import LoopDetectRequest
+from osbtk.models.loop_detect_result import LoopDetectResult
+from osbtk.models.loop_detection_output import LoopDetectionOutput
+from osbtk.models.loop_sample_input import LoopSampleInput
 from osbtk.models.math_request import MathRequest
 from osbtk.models.math_result import MathResult
 from osbtk.models.matrix4 import Matrix4
@@ -163,6 +171,7 @@ from osbtk.models.optimize_stats import OptimizeStats
 from osbtk.models.optimize_storyboard_request import OptimizeStoryboardRequest
 from osbtk.models.optional_control_point_result import OptionalControlPointResult
 from osbtk.models.optional_point_result import OptionalPointResult
+from osbtk.models.orientation_resolve_request import OrientationResolveRequest
 from osbtk.models.osb_layer import OsbLayer
 from osbtk.models.osb_loop_type import OsbLoopType
 from osbtk.models.osb_origin import OsbOrigin
@@ -185,6 +194,7 @@ from osbtk.models.projection_context_input import ProjectionContextInput
 from osbtk.models.random_request import RandomRequest
 from osbtk.models.random_result import RandomResult
 from osbtk.models.render_shapes_request import RenderShapesRequest
+from osbtk.models.resolved_sprite_output import ResolvedSpriteOutput
 from osbtk.models.rgba_color import RgbaColor
 from osbtk.models.scalar_result import ScalarResult
 from osbtk.models.scene2d_add_child_request import Scene2dAddChildRequest
@@ -224,6 +234,13 @@ from osbtk.models.sprite_count_result import SpriteCountResult
 from osbtk.models.sprite_generate_request import SpriteGenerateRequest
 from osbtk.models.sprite_info import SpriteInfo
 from osbtk.models.sprite_manifest_result import SpriteManifestResult
+from osbtk.models.sprite_orientation_input import SpriteOrientationInput
+from osbtk.models.sprite_orientation_input_one_of import SpriteOrientationInputOneOf
+from osbtk.models.sprite_orientation_input_one_of1 import SpriteOrientationInputOneOf1
+from osbtk.models.sprite_orientation_input_one_of2 import SpriteOrientationInputOneOf2
+from osbtk.models.sprite_orientation_input_one_of3 import SpriteOrientationInputOneOf3
+from osbtk.models.sprite_orientation_input_one_of4 import SpriteOrientationInputOneOf4
+from osbtk.models.sprite_orientation_input_one_of5 import SpriteOrientationInputOneOf5
 from osbtk.models.sprite_projection_input import SpriteProjectionInput
 from osbtk.models.sprite_projection_input_one_of import SpriteProjectionInputOneOf
 from osbtk.models.sprite_projection_input_one_of1 import SpriteProjectionInputOneOf1

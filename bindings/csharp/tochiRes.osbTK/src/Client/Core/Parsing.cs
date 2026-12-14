@@ -98,6 +98,21 @@ public sealed class Parsing
     public Model.Beatmap ParseOsu(TextOptions options) => api.ParseOsu(new Model.TextRequest(options.Text));
 
     /// <summary>
+    /// A request carrying a single file path.
+    /// </summary>
+    /// <param name="Path">The input file path.</param>
+    /// <returns>The parsed beatmap</returns>
+    public Model.Beatmap ParseOsuFile(string Path) =>
+        ParseOsuFile(new PathOptions { Path = Path });
+
+    /// <summary>
+    /// A request carrying a single file path.
+    /// </summary>
+    /// <param name="options">A request carrying a single file path.</param>
+    /// <returns>The parsed beatmap</returns>
+    public Model.Beatmap ParseOsuFile(PathOptions options) => api.ParseOsuFile(new Model.PathRequest(options.Path));
+
+    /// <summary>
     /// A Douglas-Peucker simplification request.
     /// </summary>
     /// <param name="Points">The polyline to simplify.</param>

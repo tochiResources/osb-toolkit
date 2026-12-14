@@ -77,6 +77,8 @@ pub fn exec(request: &str) -> String {
         "Camera2d.create" => crate::scene_ops::camera2d_create(&value),
         "Camera2d.stateAt" => crate::scene_ops::camera2d_state_at(&value),
         "Subdivision.sprite" => crate::object3d_ops::subdivision_sprite(&value),
+        "Orientation.resolve" => crate::object3d_ops::orientation_resolve(&value),
+        "Loop.detect" => crate::object3d_ops::loop_detect(&value),
         "Procedural.generate" => crate::object3d_ops::procedural_generate(&value),
         "Text.layout" => crate::object3d_ops::text_layout(&value),
         "Text.plane" => crate::object3d_ops::text_plane(&value),
@@ -90,6 +92,7 @@ pub fn exec(request: &str) -> String {
         "Generator.createTriangle" => crate::scene_ops::generator_create_triangle(&value),
         "Generator.createMesh" => crate::scene_ops::generator_create_mesh(&value),
         "Parsing.parseOsu" => parse_osu_op(&value),
+        "Parsing.parseOsuFile" => parse_osu_file_op(&value),
         "Parsing.parseOsb" => parse_osb_op(&value),
         "Parsing.exportOsu" => export_osu_op(&value),
         "Parsing.importOsz" => import_osz_op(&value),
@@ -159,6 +162,17 @@ fn parse_osu_op(value: &Value) -> String {
         return error_json("Parsing.parseOsu requires `text`");
     };
     match parse_osu(text) {
+        Ok(beatmap) => to_json(&Beatmap::from(&beatmap)),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn parse_osu_file_op(value: &Value) -> String {
+    let request: PathRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_runtime::mapset::parse_osu_file(&request.path) {
         Ok(beatmap) => to_json(&Beatmap::from(&beatmap)),
         Err(error) => error_json(&error.to_string()),
     }
@@ -1133,5 +1147,124 @@ mod tests {
         let value: Value = serde_json::from_str(&exec(&request)).unwrap();
         assert_eq!(value["stats"]["deduplicated"], 1);
         assert!(value["osb"].as_str().unwrap().contains("Sprite,Foreground"));
+    }
+    #[test]
+    fn every_openapi_operation_is_dispatched() {
+        let spec: Value = serde_json::from_str(&osb_api::openapi_json()).unwrap();
+        let mut runtime = crate::runtime::OsbTKRuntime::new(640.0, 480.0);
+        let mut openapi_ops = std::collections::BTreeSet::new();
+        for (_path, item) in spec["paths"].as_object().unwrap() {
+            let op = item["post"]["operationId"].as_str().unwrap();
+            openapi_ops.insert(op.to_string());
+            let request = serde_json::json!({ "op": op }).to_string();
+            let mut response = exec(&request);
+            if response.contains("unknown op") {
+                response = crate::runtime::runtime_exec(&mut runtime, &request);
+            }
+            assert!(
+                !response.contains("unknown op") && !response.contains("unknown runtime op"),
+                "OpenAPI operation is not dispatched: {op} -> {response}"
+            );
+        }
+
+        let mut dispatched = std::collections::BTreeSet::new();
+        for source in [include_str!("exec.rs"), include_str!("runtime.rs")] {
+            for line in source
+                .lines()
+                .take_while(|line| !line.contains("#[cfg(test)]"))
+            {
+                if !line.contains("=>") && !line.contains(" | ") {
+                    continue;
+                }
+                let mut quoted = false;
+                for part in line.split('"').skip(1).step_by(2) {
+                    quoted = !quoted;
+                    if quoted
+                        && part.contains('.')
+                        && !part.bytes().any(|byte| byte.is_ascii_whitespace())
+                    {
+                        dispatched.insert(part.to_string());
+                    }
+                }
+            }
+        }
+        let missing_from_openapi: Vec<_> = dispatched
+            .iter()
+            .filter(|op| !openapi_ops.contains(*op))
+            .cloned()
+            .collect();
+        assert!(
+            missing_from_openapi.is_empty(),
+            "native operations missing from OpenAPI: {missing_from_openapi:?}"
+        );
+    }
+
+    #[test]
+    fn parses_a_beatmap_file() {
+        let path = std::env::temp_dir().join("osbtk_parse_osu_file_test.osu");
+        std::fs::write(
+            &path,
+            "osu file format v14\n\n[General]\nAudioFilename: file.mp3\n[Metadata]\nTitle:File\nArtist:Artist\nCreator:Creator\nVersion:Hard\n[TimingPoints]\n0,500,4,2,1,100,1,0\n[HitObjects]\n100,100,1000,1,0\n",
+        )
+        .unwrap();
+        let response = exec(
+            &serde_json::json!({ "op": "Parsing.parseOsuFile", "path": path.to_string_lossy() })
+                .to_string(),
+        );
+        let _ = std::fs::remove_file(&path);
+        let value: Value = serde_json::from_str(&response).unwrap();
+        assert_eq!(value["audioFilename"], "file.mp3");
+        assert_eq!(value["title"], "File");
+    }
+
+    #[test]
+    fn parses_resolves_and_detects_source_operations() {
+        let orientation = exec(
+            &serde_json::json!({
+                "op": "Orientation.resolve",
+                "orientation": { "mode": "legacy", "axis": "unitX" },
+                "context": {
+                    "wvp": { "m": [1.0,0.0,0.0,0.0, 0.0,1.0,0.0,0.0, 0.0,0.0,1.0,0.0, 0.0,0.0,0.0,1.0] },
+                    "camera": {
+                        "viewProjection": { "m": [1.0,0.0,0.0,0.0, 0.0,1.0,0.0,0.0, 0.0,0.0,1.0,0.0, 0.0,0.0,0.0,1.0] },
+                        "aspectRatio": 1.0,
+                        "focusDistance": 1.0,
+                        "resolutionScale": 1.0,
+                        "nearClip": 0.0,
+                        "nearFade": 0.0,
+                        "farFade": 100.0,
+                        "farClip": 100.0,
+                        "dofFocus": 0.0,
+                        "dofRange": 0.0,
+                        "dofMaxBlur": 0.0
+                    },
+                    "spriteScale": { "x": 1.0, "y": 1.0 },
+                    "worldScale": { "x": 1.0, "y": 1.0, "z": 1.0 },
+                    "rotationXyz": { "x": 0.0, "y": 0.0, "z": 0.0 },
+                    "w": 1.0
+                }
+            })
+            .to_string(),
+        );
+        let orientation: Value = serde_json::from_str(&orientation).unwrap();
+        assert!(!orientation["rotation"].is_null(), "{orientation}");
+
+        let loop_result = exec(
+            &serde_json::json!({
+                "op": "Loop.detect",
+                "samples": [
+                    { "time": 0.0, "value": 0.0 },
+                    { "time": 10.0, "value": 0.0 },
+                    { "time": 20.0, "value": 0.0 },
+                    { "time": 30.0, "value": 0.0 }
+                ],
+                "minPeriod": 10.0,
+                "maxPeriod": 40.0,
+                "tolerance": 0.001
+            })
+            .to_string(),
+        );
+        let loop_result: Value = serde_json::from_str(&loop_result).unwrap();
+        assert_eq!(loop_result["detection"]["period"], 10.0);
     }
 }

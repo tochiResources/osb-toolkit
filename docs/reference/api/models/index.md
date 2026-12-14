@@ -7,6 +7,8 @@
 - [AtlasRequest](./AtlasRequest.md)
 - [AtlasResult](./AtlasResult.md)
 - [AudioDurationResult](./AudioDurationResult.md)
+- [AutoFlipSettingsInput](./AutoFlipSettingsInput.md)
+- [AxisAnchorInput](./AxisAnchorInput.md)
 - [BakeOptionsInput](./BakeOptionsInput.md)
 - [BakedCommand](./BakedCommand.md)
 - [BakedSprite](./BakedSprite.md)
@@ -18,6 +20,7 @@
 - [BeatmapTimeRequest](./BeatmapTimeRequest.md)
 - [BeatmapValueRequest](./BeatmapValueRequest.md)
 - [Beatmap](./Beatmap.md)
+- [BillboardKindInput](./BillboardKindInput.md)
 - [BoolResult](./BoolResult.md)
 - [BooleanOperation](./BooleanOperation.md)
 - [BooleanRequest](./BooleanRequest.md)
@@ -109,6 +112,7 @@
 - [Keyframe4](./Keyframe4.md)
 - [LayerHandleRequest](./LayerHandleRequest.md)
 - [LayerHandle](./LayerHandle.md)
+- [LegacyAxisInput](./LegacyAxisInput.md)
 - [Line2dCreateRequest](./Line2dCreateRequest.md)
 - [Line2dInput](./Line2dInput.md)
 - [Line3dCreateRequest](./Line3dCreateRequest.md)
@@ -117,6 +121,10 @@
 - [LineJoin](./LineJoin.md)
 - [LinearGradient](./LinearGradient.md)
 - [LoadBeatmapResult](./LoadBeatmapResult.md)
+- [LoopDetectRequest](./LoopDetectRequest.md)
+- [LoopDetectResult](./LoopDetectResult.md)
+- [LoopDetectionOutput](./LoopDetectionOutput.md)
+- [LoopSampleInput](./LoopSampleInput.md)
 - [MathRequest](./MathRequest.md)
 - [MathResult](./MathResult.md)
 - [Matrix4](./Matrix4.md)
@@ -150,6 +158,7 @@
 - [OptimizeStoryboardRequest](./OptimizeStoryboardRequest.md)
 - [OptionalControlPointResult](./OptionalControlPointResult.md)
 - [OptionalPointResult](./OptionalPointResult.md)
+- [OrientationResolveRequest](./OrientationResolveRequest.md)
 - [OsbLayer](./OsbLayer.md)
 - [OsbLoopType](./OsbLoopType.md)
 - [OsbOrigin](./OsbOrigin.md)
@@ -172,6 +181,7 @@
 - [RandomRequest](./RandomRequest.md)
 - [RandomResult](./RandomResult.md)
 - [RenderShapesRequest](./RenderShapesRequest.md)
+- [ResolvedSpriteOutput](./ResolvedSpriteOutput.md)
 - [RgbaColor](./RgbaColor.md)
 - [ScalarResult](./ScalarResult.md)
 - [Scene2dAddChildRequest](./Scene2dAddChildRequest.md)
@@ -211,6 +221,13 @@
 - [SpriteGenerateRequest](./SpriteGenerateRequest.md)
 - [SpriteInfo](./SpriteInfo.md)
 - [SpriteManifestResult](./SpriteManifestResult.md)
+- [SpriteOrientationInput](./SpriteOrientationInput.md)
+- [SpriteOrientationInput_oneOf](./SpriteOrientationInput_oneOf.md)
+- [SpriteOrientationInput_oneOf_1](./SpriteOrientationInput_oneOf_1.md)
+- [SpriteOrientationInput_oneOf_2](./SpriteOrientationInput_oneOf_2.md)
+- [SpriteOrientationInput_oneOf_3](./SpriteOrientationInput_oneOf_3.md)
+- [SpriteOrientationInput_oneOf_4](./SpriteOrientationInput_oneOf_4.md)
+- [SpriteOrientationInput_oneOf_5](./SpriteOrientationInput_oneOf_5.md)
 - [SpriteProjectionInput](./SpriteProjectionInput.md)
 - [SpriteProjectionInput_oneOf](./SpriteProjectionInput_oneOf.md)
 - [SpriteProjectionInput_oneOf_1](./SpriteProjectionInput_oneOf_1.md)
@@ -307,6 +324,7 @@ directly (shown as `—`).
 | [`Line2dCreateRequest`](./Line2dCreateRequest.md) | `Line2dCreateOptions` | [`Line2d`](../runtime/Line2d.md) |
 | [`Line3dCreateRequest`](./Line3dCreateRequest.md) | `Line3dCreateOptions` | [`Line3d`](../runtime/Line3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
 | [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Curve`](../core/Curve.md) |
+| [`LoopDetectRequest`](./LoopDetectRequest.md) | `LoopDetectOptions` | [`Loop`](../libraries/Loop.md) |
 | [`MathRequest`](./MathRequest.md) | `MathOptions` | [`Core`](../core/Core.md) |
 | [`Mesh2dCreateRequest`](./Mesh2dCreateRequest.md) | `Mesh2dCreateOptions` | [`Mesh2d`](../runtime/Mesh2d.md) |
 | [`Mesh3dCreateRequest`](./Mesh3dCreateRequest.md) | `Mesh3dCreateOptions` | [`Mesh3d`](../runtime/Mesh3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
@@ -321,11 +339,12 @@ directly (shown as `—`).
 | [`OptimizeOsuRequest`](./OptimizeOsuRequest.md) | `OptimizeOsuOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OptimizeRequest`](./OptimizeRequest.md) | `OptimizeOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OptimizeStoryboardRequest`](./OptimizeStoryboardRequest.md) | `OptimizeStoryboardOptions` | [`Optimize`](../libraries/Optimize.md) |
+| [`OrientationResolveRequest`](./OrientationResolveRequest.md) | `OrientationResolveOptions` | [`Orientation`](../libraries/Orientation.md) |
 | [`OszExportRequest`](./OszExportRequest.md) | `OszExportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`OszImportRequest`](./OszImportRequest.md) | `OszImportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`ParseBytesRequest`](./ParseBytesRequest.md) | `ParseBytesOptions` | [`Object3d`](../runtime/Object3d.md) |
 | [`ParseObjRequest`](./ParseObjRequest.md) | `ParseObjOptions` | [`Object3d`](../runtime/Object3d.md) |
-| [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md) |
+| [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md), [`Parsing`](../core/Parsing.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
 | [`Scene2dAddChildRequest`](./Scene2dAddChildRequest.md) | `Scene2dAddChildOptions` | [`Scene2d`](../runtime/Scene2d.md) |

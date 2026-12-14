@@ -14,6 +14,7 @@ from ..models.easing import Easing
 from ..models.glyph_atlas_input import GlyphAtlasInput
 from ..models.image_options import ImageOptions
 from ..models.layer_handle import LayerHandle
+from ..models.loop_sample_input import LoopSampleInput
 from ..models.node2d_input import Node2dInput
 from ..models.node3d_input import Node3dInput
 from ..models.obj_parse_options_input import ObjParseOptionsInput
@@ -29,6 +30,7 @@ from ..models.scene3d_input import Scene3dInput
 from ..models.scene_input import SceneInput
 from ..models.scene_kind import SceneKind
 from ..models.shape import Shape
+from ..models.sprite_orientation_input import SpriteOrientationInput
 from ..models.sprite_projection_input import SpriteProjectionInput
 from ..models.storyboard import Storyboard
 from ..models.text_options_input import TextOptionsInput
@@ -459,6 +461,18 @@ class LineIntersectOptions:
     b2: Vector2
 
 @dataclass
+class LoopDetectOptions:
+    """A `Loop.detect` request."""
+    # Maximum candidate period.
+    maxPeriod: float
+    # Minimum candidate period.
+    minPeriod: float
+    # The sampled signal.
+    samples: List[LoopSampleInput]
+    # Maximum allowed mismatch.
+    tolerance: float
+
+@dataclass
 class MathOptions:
     """A stateless math operation: a function name plus its positional arguments."""
     # The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
@@ -565,6 +579,14 @@ class OptimizeStoryboardOptions:
     options: OptimizeOptionsInput
     # The storyboard model (`Generator.storyboard` shape).
     storyboard: Storyboard
+
+@dataclass
+class OrientationResolveOptions:
+    """An `Orientation.resolve` request."""
+    # The projected sprite context.
+    context: ProjectionContextInput
+    # The orientation algorithm.
+    orientation: SpriteOrientationInput
 
 @dataclass
 class OszExportOptions:

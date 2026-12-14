@@ -5,8 +5,8 @@ import type { OszManifest } from '../../models/OszManifest';
 import type { ParseOsbResult } from '../../models/ParseOsbResult';
 import type { PointListResult } from '../../models/PointListResult';
 import type { Vector2 } from '../../models/Vector2';
-import type { ExportOsuOptions, OszExportOptions, OszImportOptions, SimplifyOptions, TextOptions } from '../options';
-import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isSimplifyOptions, isTextOptions } from '../options';
+import type { ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions, SimplifyOptions, TextOptions } from '../options';
+import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isPathOptions, isSimplifyOptions, isTextOptions } from '../options';
 
 /**
  * The clean `Parsing` client.
@@ -133,6 +133,29 @@ export class Parsing {
             ? optionsOrText
             : ({ text: optionsOrText } as TextOptions);
         return this.api.parseOsu(options);
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns The parsed beatmap
+     */
+    async parseOsuFile(path: string): Promise<Beatmap>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The parsed beatmap
+     */
+    async parseOsuFile(options: PathOptions): Promise<Beatmap>;
+    async parseOsuFile(optionsOrPath?: PathOptions | string): Promise<Beatmap> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        return this.api.parseOsuFile(options);
     }
 
     /**

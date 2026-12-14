@@ -67,8 +67,8 @@ pub use node::{
 };
 pub use optimize::{BakedCommand, BakedValue, CommandKind};
 pub use orientation::{
-    AxisAnchor, BillboardKind, LegacyAxis, ProjectionContext, ResolvedSprite, SpriteOrientation,
-    SpriteProjection,
+    resolve, AutoFlipSettings, AxisAnchor, BillboardKind, LegacyAxis, ProjectionContext,
+    ResolvedSprite, SpriteOrientation, SpriteProjection,
 };
 pub use parser::{parse_obj, parse_stl, ObjParseOptions, ParsedMesh, UpAxis};
 pub use procedural::{cache_key, generate, GeneratedSprite, SpriteGenOptions, SpriteManifest};

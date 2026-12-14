@@ -77,6 +77,17 @@ func (c *Parsing) ParseOsu(ctx context.Context, options clean.TextOptions) (*osb
 	return c.api.ParseOsu(ctx).TextRequest(*body).Execute()
 }
 
+// ParseOsuFile: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The parsed beatmap
+func (c *Parsing) ParseOsuFile(ctx context.Context, options clean.PathOptions) (*osbtk.Beatmap, *http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	return c.api.ParseOsuFile(ctx).PathRequest(*body).Execute()
+}
+
 // Simplify: A Douglas-Peucker simplification request.
 //
 // ctx: The request context.

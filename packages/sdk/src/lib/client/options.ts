@@ -9,6 +9,7 @@ import type { Easing } from '../models/Easing';
 import type { GlyphAtlasInput } from '../models/GlyphAtlasInput';
 import type { ImageOptions } from '../models/ImageOptions';
 import type { LayerHandle } from '../models/LayerHandle';
+import type { LoopSampleInput } from '../models/LoopSampleInput';
 import type { Node2dInput } from '../models/Node2dInput';
 import type { Node3dInput } from '../models/Node3dInput';
 import type { ObjParseOptionsInput } from '../models/ObjParseOptionsInput';
@@ -24,6 +25,7 @@ import type { Scene3dInput } from '../models/Scene3dInput';
 import type { SceneInput } from '../models/SceneInput';
 import type { SceneKind } from '../models/SceneKind';
 import type { Shape } from '../models/Shape';
+import type { SpriteOrientationInput } from '../models/SpriteOrientationInput';
 import type { SpriteProjectionInput } from '../models/SpriteProjectionInput';
 import type { Storyboard } from '../models/Storyboard';
 import type { TextOptionsInput } from '../models/TextOptionsInput';
@@ -958,6 +960,32 @@ export function isLineIntersectOptions(value: unknown): value is LineIntersectOp
 }
 
 /**
+ * A `Loop.detect` request.
+ */
+export interface LoopDetectOptions {
+    /**
+     * Maximum candidate period.
+     */
+    maxPeriod: number;
+    /**
+     * Minimum candidate period.
+     */
+    minPeriod: number;
+    /**
+     * The sampled signal.
+     */
+    samples: LoopSampleInput[];
+    /**
+     * Maximum allowed mismatch.
+     */
+    tolerance: number;
+}
+
+export function isLoopDetectOptions(value: unknown): value is LoopDetectOptions {
+    return typeof value === 'object' && value !== null && ('maxPeriod' in value && 'minPeriod' in value && 'samples' in value && 'tolerance' in value);
+}
+
+/**
  * A stateless math operation: a function name plus its positional arguments.
  */
 export interface MathOptions {
@@ -1199,6 +1227,24 @@ export interface OptimizeStoryboardOptions {
 
 export function isOptimizeStoryboardOptions(value: unknown): value is OptimizeStoryboardOptions {
     return typeof value === 'object' && value !== null && ('options' in value && 'storyboard' in value);
+}
+
+/**
+ * An `Orientation.resolve` request.
+ */
+export interface OrientationResolveOptions {
+    /**
+     * The projected sprite context.
+     */
+    context: ProjectionContextInput;
+    /**
+     * The orientation algorithm.
+     */
+    orientation: SpriteOrientationInput;
+}
+
+export function isOrientationResolveOptions(value: unknown): value is OrientationResolveOptions {
+    return typeof value === 'object' && value !== null && ('context' in value && 'orientation' in value);
 }
 
 /**

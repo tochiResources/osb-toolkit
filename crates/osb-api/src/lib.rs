@@ -58,11 +58,14 @@ pub use media::{
 };
 pub use model::{AnimationMeta, Handle, LayerHandle, SpriteInfo, SpriteState};
 pub use object3d::{
-    Camera3dState, GeneratedSpriteOutput, GlyphAtlasInput, GlyphInput, ObjParseOptionsInput,
-    ParseBytesRequest, ParseObjRequest, ParsedMeshResult, PlacedGlyphOutput,
-    ProjectionContextInput, SpriteGenerateRequest, SpriteManifestResult, SpriteProjectionInput,
-    SubSpriteOutput, SubdivisionRequest, SubdivisionResult, TextLayoutRequest, TextLayoutResult,
-    TextOptionsInput, UpAxis,
+    AutoFlipSettingsInput, AxisAnchorInput, BillboardKindInput, Camera3dState,
+    GeneratedSpriteOutput, GlyphAtlasInput, GlyphInput, LegacyAxisInput, LoopDetectRequest,
+    LoopDetectResult, LoopDetectionOutput, LoopSampleInput, ObjParseOptionsInput,
+    OrientationResolveRequest, ParseBytesRequest, ParseObjRequest, ParsedMeshResult,
+    PlacedGlyphOutput, ProjectionContextInput, ResolvedSpriteOutput, SpriteGenerateRequest,
+    SpriteManifestResult, SpriteOrientationInput, SpriteProjectionInput, SubSpriteOutput,
+    SubdivisionRequest, SubdivisionResult, TextLayoutRequest, TextLayoutResult, TextOptionsInput,
+    UpAxis,
 };
 pub use optimize::{
     OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,

@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+from ...api.loop_api import LoopAPI
+from ...models.loop_detect_request import LoopDetectRequest
+from ...models.loop_detect_result import LoopDetectResult
+from ...models.loop_sample_input import LoopSampleInput
+from ..options import LoopDetectOptions, to_kwargs
+from typing import Any, Dict, List, Optional
+from typing import overload
+
+
+class Loop:
+    """The clean `Loop` client."""
+
+    def __init__(self, api: LoopAPI) -> None:
+        self._api = api
+
+    @staticmethod
+    def instance_of(value: object) -> bool:
+        return isinstance(value, Loop)
+
+    @overload
+    def detect(self, maxPeriod: float, minPeriod: float, samples: List[LoopSampleInput], tolerance: float) -> LoopDetectResult:
+        """A `Loop.detect` request.
+
+        Args:
+            maxPeriod: Maximum candidate period.
+            minPeriod: Minimum candidate period.
+            samples: The sampled signal.
+            tolerance: Maximum allowed mismatch.
+
+        Returns:
+            The detected loop period, if any
+        """
+        ...
+
+    @overload
+    def detect(self, options: LoopDetectOptions) -> LoopDetectResult:
+        """A `Loop.detect` request.
+
+        Args:
+            options: A `Loop.detect` request.
+
+        Returns:
+            The detected loop period, if any
+        """
+        ...
+
+    def detect(self, *args: object, **kwargs: object) -> LoopDetectResult:
+        """A `Loop.detect` request.
+
+        Returns:
+            The detected loop period, if any
+        """
+        options = args[0] if args and isinstance(args[0], LoopDetectOptions) else LoopDetectOptions(*args, **kwargs)
+        return self._api.detect(LoopDetectRequest(**to_kwargs(options)))

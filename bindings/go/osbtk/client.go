@@ -88,6 +88,8 @@ type ClientAPI struct {
 
 	Line3dAPI *Line3dService
 
+	LoopAPI *LoopService
+
 	MediaAPI *MediaService
 
 	Mesh2dAPI *Mesh2dService
@@ -103,6 +105,8 @@ type ClientAPI struct {
 	Object3dAPI *Object3dService
 
 	OptimizeAPI *OptimizeService
+
+	OrientationAPI *OrientationService
 
 	OriginAPI *OriginService
 
@@ -169,6 +173,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.LayerAPI = (*LayerService)(&c.common)
 	c.Line2dAPI = (*Line2dService)(&c.common)
 	c.Line3dAPI = (*Line3dService)(&c.common)
+	c.LoopAPI = (*LoopService)(&c.common)
 	c.MediaAPI = (*MediaService)(&c.common)
 	c.Mesh2dAPI = (*Mesh2dService)(&c.common)
 	c.Mesh3dAPI = (*Mesh3dService)(&c.common)
@@ -177,6 +182,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.Object2dAPI = (*Object2dService)(&c.common)
 	c.Object3dAPI = (*Object3dService)(&c.common)
 	c.OptimizeAPI = (*OptimizeService)(&c.common)
+	c.OrientationAPI = (*OrientationService)(&c.common)
 	c.OriginAPI = (*OriginService)(&c.common)
 	c.ParsingAPI = (*ParsingService)(&c.common)
 	c.ProceduralAPI = (*ProceduralService)(&c.common)

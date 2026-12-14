@@ -8,11 +8,12 @@ from ...models.osz_export_request import OszExportRequest
 from ...models.osz_import_request import OszImportRequest
 from ...models.osz_manifest import OszManifest
 from ...models.parse_osb_result import ParseOsbResult
+from ...models.path_request import PathRequest
 from ...models.point_list_result import PointListResult
 from ...models.simplify_request import SimplifyRequest
 from ...models.text_request import TextRequest
 from ...models.vector2 import Vector2
-from ..options import ExportOsuOptions, OszExportOptions, OszImportOptions, SimplifyOptions, TextOptions, to_kwargs
+from ..options import ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions, SimplifyOptions, TextOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -193,6 +194,39 @@ class Parsing:
         """
         options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
         return self._api.parse_osu(TextRequest(**to_kwargs(options)))
+
+    @overload
+    def parse_osu_file(self, path: str) -> Beatmap:
+        """A request carrying a single file path.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            The parsed beatmap
+        """
+        ...
+
+    @overload
+    def parse_osu_file(self, options: PathOptions) -> Beatmap:
+        """A request carrying a single file path.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            The parsed beatmap
+        """
+        ...
+
+    def parse_osu_file(self, *args: object, **kwargs: object) -> Beatmap:
+        """A request carrying a single file path.
+
+        Returns:
+            The parsed beatmap
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return self._api.parse_osu_file(PathRequest(**to_kwargs(options)))
 
     @overload
     def simplify(self, points: List[Vector2], tolerance: float) -> PointListResult:

@@ -153,6 +153,192 @@ fn one_f64() -> f64 {
     1.0
 }
 
+/// The legacy screen-orientation axis for [`SpriteOrientationInput`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub enum LegacyAxisInput {
+    /// No screen-axis lock.
+    Fixed,
+    /// Anchor on the projected local X axis.
+    #[default]
+    UnitX,
+    /// Anchor on the projected local Y axis.
+    UnitY,
+}
+
+/// The billboard orientation taxonomy for [`SpriteOrientationInput`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub enum BillboardKindInput {
+    /// Always parallel to the screen.
+    #[default]
+    ScreenAligned,
+    /// Faces the camera while keeping the world up axis.
+    ViewAligned,
+    /// Keeps the world Y axis upright.
+    AxisY,
+    /// Keeps the world X axis upright.
+    AxisX,
+    /// Keeps the sprite's own screen rotation.
+    Fixed,
+}
+
+/// The axis used by the free decomposition orientation mode.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub enum AxisAnchorInput {
+    /// Pick the longer projected axis.
+    #[default]
+    Auto,
+    /// Anchor on the local X axis.
+    X,
+    /// Anchor on the local Y axis.
+    Y,
+}
+
+/// Auto-flip controls for the auto-flip orientation mode.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AutoFlipSettingsInput {
+    /// Whether automatic sign flipping is enabled.
+    #[serde(default = "default_true")]
+    pub enabled: bool,
+    /// Degrees past 90 in which the scale sign flips.
+    #[serde(default = "one_f64")]
+    pub threshold: f64,
+}
+
+impl Default for AutoFlipSettingsInput {
+    fn default() -> Self {
+        AutoFlipSettingsInput {
+            enabled: true,
+            threshold: 1.0,
+        }
+    }
+}
+
+fn default_true() -> bool {
+    true
+}
+
+/// A sprite screen-orientation algorithm.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(tag = "mode", rename_all = "camelCase")]
+pub enum SpriteOrientationInput {
+    /// Legacy single-axis orientation with unsigned scale.
+    Legacy {
+        /// The anchor axis.
+        #[serde(default)]
+        axis: LegacyAxisInput,
+    },
+    /// Signed scale with foreshortening and automatic sign flip.
+    AutoFlip {
+        /// The anchor axis.
+        #[serde(default)]
+        axis: LegacyAxisInput,
+        /// Auto-flip settings.
+        #[serde(default)]
+        auto_flip: AutoFlipSettingsInput,
+    },
+    /// Signed QR/Gram-Schmidt decomposition.
+    Free {
+        /// The anchor axis.
+        #[serde(default)]
+        anchor: AxisAnchorInput,
+        /// Whether to apply the origin correction.
+        #[serde(default)]
+        origin_correction: bool,
+    },
+    /// Subdivision/mesh orientation.
+    Mesh,
+    /// Billboard orientation taxonomy.
+    Billboard {
+        /// The billboard mode.
+        #[serde(default)]
+        kind: BillboardKindInput,
+    },
+    /// Free orientation with an automatic adaptive mesh upgrade.
+    Hybrid {
+        /// Distortion threshold in pixels.
+        upgrade_threshold_px: f64,
+        /// Maximum slices.
+        max_slices: u32,
+    },
+}
+
+impl Default for SpriteOrientationInput {
+    fn default() -> Self {
+        SpriteOrientationInput::Legacy {
+            axis: LegacyAxisInput::UnitX,
+        }
+    }
+}
+
+/// An `Orientation.resolve` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct OrientationResolveRequest {
+    /// The orientation algorithm.
+    pub orientation: SpriteOrientationInput,
+    /// The projected sprite context.
+    pub context: ProjectionContextInput,
+}
+
+/// The resolved affine rotation/scale for a sprite orientation.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ResolvedSpriteOutput {
+    /// Screen rotation in radians.
+    pub rotation: f64,
+    /// Screen scale.
+    pub scale: Vector2,
+}
+
+/// One sampled signal point used by loop detection.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct LoopSampleInput {
+    /// Sample time.
+    pub time: f64,
+    /// Sampled value.
+    pub value: f64,
+}
+
+/// A `Loop.detect` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct LoopDetectRequest {
+    /// The sampled signal.
+    pub samples: Vec<LoopSampleInput>,
+    /// Minimum candidate period.
+    pub min_period: f64,
+    /// Maximum candidate period.
+    pub max_period: f64,
+    /// Maximum allowed mismatch.
+    pub tolerance: f64,
+}
+
+/// The detected fundamental period of a sampled signal.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct LoopDetectionOutput {
+    /// The fundamental period.
+    pub period: f64,
+    /// Phase offset (the first sample time).
+    pub phase: f64,
+    /// Maximum mismatch for the detected period.
+    pub error: f64,
+}
+
+/// The `Loop.detect` result.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct LoopDetectResult {
+    /// The detected loop, or `null` when no period matched.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detection: Option<LoopDetectionOutput>,
+}
+
 /// A `Subdivision.sprite` request.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

@@ -428,6 +428,18 @@ type LineIntersectOptions struct {
 	B2 osbtk.Vector2
 }
 
+// A `Loop.detect` request.
+type LoopDetectOptions struct {
+	// Maximum candidate period.
+	MaxPeriod float64
+	// Minimum candidate period.
+	MinPeriod float64
+	// The sampled signal.
+	Samples []osbtk.LoopSampleInput
+	// Maximum allowed mismatch.
+	Tolerance float64
+}
+
 // A stateless math operation: a function name plus its positional arguments.
 type MathOptions struct {
 	// The positional arguments (numbers, vectors, matrices, quaternions, ...).
@@ -534,6 +546,14 @@ type OptimizeStoryboardOptions struct {
 	Options osbtk.OptimizeOptionsInput
 	// The storyboard model (`Generator.storyboard` shape).
 	Storyboard osbtk.Storyboard
+}
+
+// An `Orientation.resolve` request.
+type OrientationResolveOptions struct {
+	// The projected sprite context.
+	Context osbtk.ProjectionContextInput
+	// The orientation algorithm.
+	Orientation osbtk.SpriteOrientationInput
 }
 
 // An `.osz` export request.

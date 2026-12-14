@@ -83,6 +83,21 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 | --- | --- | --- | --- |
 | `text` | `string` | yes | The text payload. |
 
+### `parseOsuFile`
+
+```ts
+parseOsuFile(path: string): Beatmap
+parseOsuFile(options: PathOptions): Beatmap
+```
+
+**Options — `PathOptions`**
+
+A request carrying a single file path.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | `string` | yes | The input file path. |
+
 ### `simplify`
 
 ```ts

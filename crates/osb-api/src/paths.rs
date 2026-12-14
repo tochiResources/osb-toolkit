@@ -27,8 +27,10 @@ use crate::media::{
 };
 use crate::model::{AnimationMeta, Handle, LayerHandle, SpriteInfo, SpriteState};
 use crate::object3d::{
-    Camera3dState, ParseBytesRequest, ParseObjRequest, SpriteGenerateRequest, SpriteManifestResult,
-    SubdivisionRequest, SubdivisionResult, TextLayoutRequest, TextLayoutResult,
+    Camera3dState, LoopDetectRequest, LoopDetectResult, OrientationResolveRequest,
+    ParseBytesRequest, ParseObjRequest, ResolvedSpriteOutput, SpriteGenerateRequest,
+    SpriteManifestResult, SubdivisionRequest, SubdivisionResult, TextLayoutRequest,
+    TextLayoutResult,
 };
 use crate::optimize::{
     OptimizeOsuRequest, OptimizeOsuResult, OptimizeRequest, OptimizeResult,
@@ -206,6 +208,17 @@ pub(crate) fn scene3d_time_range() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn parse_osu() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Parsing.parseOsuFile",
+    tag = "Parsing",
+    operation_id = "Parsing.parseOsuFile",
+    request_body = PathRequest,
+    responses((status = 200, description = "The parsed beatmap", body = Beatmap))
+)]
+#[allow(dead_code)]
+pub(crate) fn parse_osu_file() {}
 
 #[utoipa::path(
     post,
@@ -1615,6 +1628,28 @@ pub(crate) fn object3d_parse_gltf() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn subdivision_sprite() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Orientation.resolve",
+    tag = "Orientation",
+    operation_id = "Orientation.resolve",
+    request_body = OrientationResolveRequest,
+    responses((status = 200, description = "The resolved screen rotation and scale", body = ResolvedSpriteOutput))
+)]
+#[allow(dead_code)]
+pub(crate) fn orientation_resolve() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Loop.detect",
+    tag = "Loop",
+    operation_id = "Loop.detect",
+    request_body = LoopDetectRequest,
+    responses((status = 200, description = "The detected loop period, if any", body = LoopDetectResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn loop_detect() {}
 
 #[utoipa::path(
     post,

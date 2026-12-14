@@ -9,6 +9,7 @@ import moe.tochi.osbtk.model.OszExportRequest;
 import moe.tochi.osbtk.model.OszImportRequest;
 import moe.tochi.osbtk.model.OszManifest;
 import moe.tochi.osbtk.model.ParseOsbResult;
+import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.SimplifyRequest;
 import moe.tochi.osbtk.model.TextRequest;
@@ -16,6 +17,7 @@ import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.ExportOsuOptions;
 import moe.tochi.osbtk.client.OszExportOptions;
 import moe.tochi.osbtk.client.OszImportOptions;
+import moe.tochi.osbtk.client.PathOptions;
 import moe.tochi.osbtk.client.SimplifyOptions;
 import moe.tochi.osbtk.client.TextOptions;
 import java.util.List;
@@ -151,6 +153,29 @@ public final class Parsing {
     public moe.tochi.osbtk.model.Beatmap parseOsu(TextOptions options) throws ApiException {
         return api.parseOsu(new TextRequest()
             .text(options.text));
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @return The parsed beatmap
+     */
+    public moe.tochi.osbtk.model.Beatmap parseOsuFile(String path) throws ApiException {
+        return parseOsuFile(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The parsed beatmap
+     */
+    public moe.tochi.osbtk.model.Beatmap parseOsuFile(PathOptions options) throws ApiException {
+        return api.parseOsuFile(new PathRequest()
+            .path(options.path));
     }
 
     /**

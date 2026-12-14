@@ -59,8 +59,10 @@ type Client struct {
 	Diagnostics *libraries.Diagnostics
 	Image       *libraries.Image
 	ImageGen    *libraries.ImageGen
+	Loop        *libraries.Loop
 	Media       *libraries.Media
 	Optimize    *libraries.Optimize
+	Orientation *libraries.Orientation
 	Procedural  *libraries.Procedural
 	Subdivision *libraries.Subdivision
 	Text        *libraries.Text
@@ -109,8 +111,10 @@ func New() (*Client, error) {
 		Diagnostics:  libraries.NewDiagnostics(api.DiagnosticsAPI),
 		Image:        libraries.NewImage(api.ImageAPI),
 		ImageGen:     libraries.NewImageGen(api.ImageGenAPI),
+		Loop:         libraries.NewLoop(api.LoopAPI),
 		Media:        libraries.NewMedia(api.MediaAPI),
 		Optimize:     libraries.NewOptimize(api.OptimizeAPI),
+		Orientation:  libraries.NewOrientation(api.OrientationAPI),
 		Procedural:   libraries.NewProcedural(api.ProceduralAPI),
 		Subdivision:  libraries.NewSubdivision(api.SubdivisionAPI),
 		Text:         libraries.NewText(api.TextAPI),
