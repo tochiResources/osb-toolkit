@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.2.0 (December 2026)
+## 0.3.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Codegen
+- Retire wire aliases and repair C++ clean clients ([#586ba93](https://github.com/tochiResources/osb-toolkit/commit/586ba93) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.2.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -130,5 +143,3 @@
 </ul>
 
 </details>
-
-<!-- release:end -->
