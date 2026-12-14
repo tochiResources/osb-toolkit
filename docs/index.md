@@ -15,15 +15,19 @@ hero:
 
 features:
   - title: 7 SDKs
-    details: JavaScript/TypeScript, C#, Python, Go, Java, C++ and Rust share one OpenAPI contract and one native bridge.
-  - title: General API
-    details: Layers, sprites, scenes, nodes, cameras, keyframes, loops, triggers, and much more!
-  - title: Pipelines
-    details: .osb/.osu/.osz -> importers/exporters, .osb -> video, 3D <-> 2D, etc.
+    details: C# / Java / Python / JS/TS / Go / C++ / Rust / produced from the same OpenAPI contract and native bridge.
+  - title: Storyboarding API
+    details: Layers / sprites / commands / animations / scenes / nodes / cameras / keyframes / loops / triggers / beatmaps / and much more.
+  - title: Browser support
+    details: The JS/TS SDK is based on WASM and can be used in browser environments.
+  - title: 2D and 3D
+    details: "All layers, sprites, scenes, nodes, commands etc. supports both 2D and 3D capabilities."
+  - title: Pipelines & operations
+    details: Runtime operations / generators / importers / exporters / storyboard to video / transactional error-handling / etc.
   - title: Image processing
-    details: Manipulate and generate image bitmaps using various of methods such as masking, image filters, transforms and splitting.
+    details: Manipulate and generate bitmaps with various effects such as masks, filters, patterns and transforms.
   - title: Super Fast
-    details: Communicates with the native bridge utilizing your GPU & CPU cores for maximum performance.
-  - title: Diagnostics
-    details: Provides insightful diagnostics such as overlapped commands, out-of-bound sprites, 
+    details: Communicates with the native bridge utilizing your GPU/CPU cores to speed up operations.
+  - title: Diagnostics & optimization
+    details: Insightful diagnostics such as overlapped commands, out-of-bounds sprites, and various optimization utilities.
 ---
