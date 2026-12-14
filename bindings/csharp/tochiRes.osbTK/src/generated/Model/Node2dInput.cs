@@ -50,12 +50,13 @@ namespace tochiRes.osbTK.Model
         /// <param name="inheritsTransform">Whether children inherit this node&#39;s transform..</param>
         /// <param name="layer">The osu! layer this node&#39;s sprites are written to..</param>
         /// <param name="line">A line leaf; absent for other node kinds..</param>
+        /// <param name="mesh">A mesh leaf; absent for other node kinds..</param>
         /// <param name="name">A label for debugging..</param>
         /// <param name="sprite">A sprite leaf; absent for a group node..</param>
         /// <param name="timeline">The node&#39;s per-field transform timeline..</param>
         /// <param name="transform">The node&#39;s static transform channels..</param>
         /// <param name="triangle">A triangle leaf; absent for other node kinds..</param>
-        public Node2dInput(List<Node2dInput> children = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsTransform = default, OsbLayer? layer = default, Line2dInput line = default, string name = default, Sprite2dInput sprite = default, TransformTimeline2dInput timeline = default, Transform2dInput transform = default, Triangle2dInput triangle = default)
+        public Node2dInput(List<Node2dInput> children = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsTransform = default, OsbLayer? layer = default, Line2dInput line = default, Mesh2dInput mesh = default, string name = default, Sprite2dInput sprite = default, TransformTimeline2dInput timeline = default, Transform2dInput transform = default, Triangle2dInput triangle = default)
         {
             this.Children = children;
             this.InheritsColor = inheritsColor;
@@ -63,6 +64,7 @@ namespace tochiRes.osbTK.Model
             this.InheritsTransform = inheritsTransform;
             this.Layer = layer;
             this.Line = line;
+            this.Mesh = mesh;
             this.Name = name;
             this.Sprite = sprite;
             this.Timeline = timeline;
@@ -104,6 +106,13 @@ namespace tochiRes.osbTK.Model
         /// <value>A line leaf; absent for other node kinds.</value>
         [DataMember(Name = "line", EmitDefaultValue = true)]
         public Line2dInput Line { get; set; }
+
+        /// <summary>
+        /// A mesh leaf; absent for other node kinds.
+        /// </summary>
+        /// <value>A mesh leaf; absent for other node kinds.</value>
+        [DataMember(Name = "mesh", EmitDefaultValue = true)]
+        public Mesh2dInput Mesh { get; set; }
 
         /// <summary>
         /// A label for debugging.
@@ -154,6 +163,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  InheritsTransform: ").Append(InheritsTransform).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  Line: ").Append(Line).Append("\n");
+            sb.Append("  Mesh: ").Append(Mesh).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Sprite: ").Append(Sprite).Append("\n");
             sb.Append("  Timeline: ").Append(Timeline).Append("\n");

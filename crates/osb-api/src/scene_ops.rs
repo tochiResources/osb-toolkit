@@ -325,6 +325,24 @@ pub struct Mesh3dCreateRequest {
     pub name: Option<String>,
 }
 
+/// A `Mesh2d.create` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Mesh2dCreateRequest {
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The default texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The texture anchor origin.
+    #[serde(default)]
+    pub origin: Option<OsbOrigin>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
 /// A `Camera3d.create` request.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 pub struct Camera3dCreateRequest {

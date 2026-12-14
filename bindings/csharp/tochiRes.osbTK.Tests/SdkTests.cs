@@ -260,12 +260,28 @@ public class SdkTests
             }
         );
         Assert.NotNull(triangle.Triangle);
+        Node2dInput mesh = Entry.Mesh2d.Create(
+            new Mesh2dCreateOptions
+            {
+                TexturePath = "sb/mesh.png",
+                Origin = OsbOrigin.TopLeft,
+                BitmapSize = [100, 100],
+            }
+        );
+        mesh.Mesh.Vertices =
+        [
+            new Vector2 { X = 0, Y = 0 },
+            new Vector2 { X = 100, Y = 0 },
+            new Vector2 { X = 0, Y = 100 },
+        ];
+        mesh.Mesh.Faces = [new MeshFaceInput { Indices = [0, 1, 2] }];
         Scene2dInput withLine = Entry.Scene2d.AddChild(line, withSprite);
-        Scene2dInput scene = Entry.Scene2d.AddChild(triangle, withLine);
+        Scene2dInput withTriangle = Entry.Scene2d.AddChild(triangle, withLine);
+        Scene2dInput scene = Entry.Scene2d.AddChild(mesh, withTriangle);
         Scene2dTimeRangeResult range = Entry.Scene2d.TimeRange(scene);
         Assert.NotNull(range);
         Storyboard storyboard = Entry.Scene2d.Generate(scene);
-        Assert.Equal(4, storyboard.Layers.SelectMany(layer => layer.Sprites).Count());
+        Assert.Equal(6, storyboard.Layers.SelectMany(layer => layer.Sprites).Count());
     }
 
     [Fact]

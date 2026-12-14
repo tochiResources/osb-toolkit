@@ -1723,6 +1723,36 @@
         }
       }
     },
+    "/bridge/Mesh2d.create": {
+      "post": {
+        "tags": [
+          "Mesh2d"
+        ],
+        "operationId": "Mesh2d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Mesh2dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 2D mesh node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Mesh3d.create": {
       "post": {
         "tags": [
@@ -8174,6 +8204,100 @@
           }
         }
       },
+      "Mesh2dCreateRequest": {
+        "type": "object",
+        "description": "A `Mesh2d.create` request.",
+        "properties": {
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The texture size used for scale conversion."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          },
+          "origin": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbOrigin",
+                "description": "The texture anchor origin."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "texturePath": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The default texture path."
+          }
+        }
+      },
+      "Mesh2dInput": {
+        "type": "object",
+        "description": "An indexed mesh leaf inside a 2D scene.",
+        "required": [
+          "origin"
+        ],
+        "properties": {
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The texture size used for scale conversion."
+          },
+          "faces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MeshFaceInput"
+            },
+            "description": "The mesh faces."
+          },
+          "materials": {
+            "type": "object",
+            "description": "Material name -> sprite path.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The texture anchor origin."
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The default texture path (used when a face has no material)."
+          },
+          "vertices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vector2"
+            },
+            "description": "The mesh vertices."
+          }
+        }
+      },
       "Mesh3dCreateRequest": {
         "type": "object",
         "description": "A `Mesh3d.create` request.",
@@ -8299,6 +8423,17 @@
               {
                 "$ref": "#/components/schemas/Line2dInput",
                 "description": "A line leaf; absent for other node kinds."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mesh": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Mesh2dInput",
+                "description": "A mesh leaf; absent for other node kinds."
               },
               {
                 "type": "null"

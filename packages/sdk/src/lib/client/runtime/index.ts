@@ -9,6 +9,7 @@ export { Helpers } from './Helpers';
 export { Layer } from './Layer';
 export { Line2d } from './Line2d';
 export { Line3d } from './Line3d';
+export { Mesh2d } from './Mesh2d';
 export { Mesh3d } from './Mesh3d';
 export { Node2d } from './Node2d';
 export { Node3d } from './Node3d';

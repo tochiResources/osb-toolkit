@@ -90,6 +90,8 @@ type ClientAPI struct {
 
 	MediaAPI *MediaService
 
+	Mesh2dAPI *Mesh2dService
+
 	Mesh3dAPI *Mesh3dService
 
 	Node2dAPI *Node2dService
@@ -168,6 +170,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.Line2dAPI = (*Line2dService)(&c.common)
 	c.Line3dAPI = (*Line3dService)(&c.common)
 	c.MediaAPI = (*MediaService)(&c.common)
+	c.Mesh2dAPI = (*Mesh2dService)(&c.common)
 	c.Mesh3dAPI = (*Mesh3dService)(&c.common)
 	c.Node2dAPI = (*Node2dService)(&c.common)
 	c.Node3dAPI = (*Node3dService)(&c.common)

@@ -21,6 +21,7 @@ export * from './LayerAPI';
 export * from './Line2dAPI';
 export * from './Line3dAPI';
 export * from './MediaAPI';
+export * from './Mesh2dAPI';
 export * from './Mesh3dAPI';
 export * from './Node2dAPI';
 export * from './Node3dAPI';

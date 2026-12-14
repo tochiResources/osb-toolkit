@@ -3,15 +3,15 @@
 use osb_api::scene_ops::{
     Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dStateRequest,
     GeneratorCameraCreateRequest, GeneratorNodeCreateRequest, GeneratorSpriteCreateRequest,
-    Line2dCreateRequest, Line3dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest,
-    Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest,
-    Node3dTimeRangeRequest, Object2dState, Object2dStateRequest, Object3dState,
-    Object3dStateRequest, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest, SceneInput,
-    SceneKind, SceneNodeValue, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
-    Triangle3dCreateRequest,
+    Line2dCreateRequest, Line3dCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest,
+    Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest,
+    Node3dCreateRequest, Node3dTimeRangeRequest, Object2dState, Object2dStateRequest,
+    Object3dState, Object3dStateRequest, SceneCameraValue, SceneCreateRequest,
+    SceneGenerateRequest, SceneInput, SceneKind, SceneNodeValue, Sprite3dCreateRequest,
+    TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
 use osb_api::storyboarding2d::{
-    Camera2dInput, Line2dInput, Scene2dCreateSpriteRequest, Triangle2dInput,
+    Camera2dInput, Line2dInput, Mesh2dInput, Scene2dCreateSpriteRequest, Triangle2dInput,
 };
 use osb_api::storyboarding3d::{Camera3dInput, Node3dInput, Scene3dInput};
 use osb_api::{OsbLayer, OsbOrigin};
@@ -152,6 +152,25 @@ pub fn triangle2d_create(value: &Value) -> String {
             texture_path: request.texture_path,
             origin: request.origin.unwrap_or(OsbOrigin::Centre),
             points: Vec::new(),
+            bitmap_size: request.bitmap_size,
+        }),
+        ..Default::default()
+    })
+}
+
+pub fn mesh2d_create(value: &Value) -> String {
+    let request: Mesh2dCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&osb_api::storyboarding2d::Node2dInput {
+        name: request.name,
+        mesh: Some(Mesh2dInput {
+            texture_path: request.texture_path.unwrap_or_default(),
+            origin: request.origin.unwrap_or(OsbOrigin::TopLeft),
+            vertices: Vec::new(),
+            faces: Vec::new(),
+            materials: std::collections::BTreeMap::new(),
             bitmap_size: request.bitmap_size,
         }),
         ..Default::default()

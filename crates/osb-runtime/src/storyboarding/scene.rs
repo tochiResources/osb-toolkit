@@ -8,6 +8,8 @@
 //! polymorphically and samples the composed transforms into per-sprite `.osb`
 //! command sets - the 2D counterpart of the 3D bake.
 
+use std::collections::BTreeMap;
+
 use crate::animations::keyframes::{Axis, Channel, FlattenMode};
 use crate::animations::{Easing, KeyframedValue};
 
@@ -50,6 +52,11 @@ pub trait Object2d: std::fmt::Debug + Send + Sync {
 
     /// The triangle leaf attached to this object, if any.
     fn triangle(&self) -> Option<&Triangle2d> {
+        None
+    }
+
+    /// The mesh leaf attached to this object, if any.
+    fn mesh(&self) -> Option<&Mesh2d> {
         None
     }
 
@@ -737,6 +744,112 @@ impl Object2d for Triangle2d {
     }
 }
 
+/// One face in a 2D mesh: three or four vertex indices plus an optional material.
+#[derive(Debug, Clone, Default)]
+pub struct MeshFace2d {
+    /// The triangle/quad vertex indices.
+    pub indices: Vec<u32>,
+    /// The material name, resolved via [`Mesh2d::materials`].
+    pub material: Option<String>,
+}
+
+/// An indexed 2D mesh leaf. Each face projects to one or two filled sprites.
+#[derive(Debug, Clone)]
+pub struct Mesh2d {
+    /// The mesh's transform node.
+    pub node: Node2d,
+    /// The default texture path (used when a face has no material).
+    pub texture_path: String,
+    /// The texture anchor origin.
+    pub origin: OsbOrigin,
+    /// The mesh vertices.
+    pub vertices: Vec<Vec2>,
+    /// The mesh faces.
+    pub faces: Vec<MeshFace2d>,
+    /// The texture size the faces scale against.
+    pub bitmap_size: Vec2,
+    /// Material name -> sprite path.
+    pub materials: BTreeMap<String, String>,
+}
+
+impl Mesh2d {
+    /// An empty mesh.
+    pub fn new() -> Self {
+        Mesh2d {
+            node: Node2d::default(),
+            texture_path: String::new(),
+            origin: OsbOrigin::TopLeft,
+            vertices: Vec::new(),
+            faces: Vec::new(),
+            bitmap_size: Vec2::new(1.0, 1.0),
+            materials: BTreeMap::new(),
+        }
+    }
+}
+
+impl Default for Mesh2d {
+    fn default() -> Self {
+        Mesh2d::new()
+    }
+}
+
+impl Object2d for Mesh2d {
+    fn name(&self) -> &str {
+        &self.node.name
+    }
+    fn layer(&self) -> Option<OsbLayer> {
+        self.node.layer
+    }
+    fn children(&self) -> &[Box<dyn Object2d>] {
+        &self.node.children
+    }
+    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object2d>> {
+        &mut self.node.children
+    }
+    fn clone_box(&self) -> Box<dyn Object2d> {
+        Box::new(self.clone())
+    }
+    fn mesh(&self) -> Option<&Mesh2d> {
+        Some(self)
+    }
+    fn node(&self) -> Option<&Node2d> {
+        Some(&self.node)
+    }
+    fn node_mut(&mut self) -> Option<&mut Node2d> {
+        Some(&mut self.node)
+    }
+    fn position_at(&self, time: f64) -> Vec2 {
+        self.node.position_at(time)
+    }
+    fn scale_at(&self, time: f64) -> Vec2 {
+        self.node.scale_at(time)
+    }
+    fn rotation_at(&self, time: f64) -> f64 {
+        self.node.rotation_at(time)
+    }
+    fn opacity_at(&self, time: f64) -> f64 {
+        self.node.opacity_at(time)
+    }
+    fn color_at(&self, time: f64) -> Color4 {
+        self.node.color_at(time)
+    }
+    fn anchor_at(&self, time: f64) -> Vec2 {
+        self.node.anchor_at(time)
+    }
+    fn inherits_transform(&self) -> bool {
+        self.node.inherits_transform
+    }
+    fn inherits_opacity(&self) -> bool {
+        self.node.inherits_opacity
+    }
+    fn inherits_color(&self) -> bool {
+        self.node.inherits_color
+    }
+    fn transform_range(&self) -> Option<(f64, f64)> {
+        self.node.own_time_range()
+    }
+}
+
 fn child_flatten(object: &mut dyn Object2d, axis: Option<Axis>, mode: FlattenMode) {
     if let Some(node) = object.node_mut() {
         node.flatten(axis, mode);
@@ -1080,6 +1193,7 @@ enum Leaf2d<'a> {
     Sprite(&'a Sprite2d),
     Line(&'a Line2d),
     Triangle(&'a Triangle2d),
+    Mesh(&'a Mesh2d),
 }
 
 type Leaf<'a> = (Vec<&'a dyn Object2d>, Leaf2d<'a>, OsbLayer);
@@ -1106,6 +1220,8 @@ fn collect_leaves<'a>(
             Leaf2d::Triangle(triangle),
             layer.unwrap_or_default(),
         ));
+    } else if let Some(mesh) = object.mesh() {
+        out.push((chain.clone(), Leaf2d::Mesh(mesh), layer.unwrap_or_default()));
     }
     for child in object.children() {
         collect_leaves(child.as_ref(), layer, chain, out);
@@ -1168,6 +1284,9 @@ fn resolve_leaf(
         }
         Leaf2d::Triangle(triangle) => {
             return resolve_triangle(camera, chain, triangle, layer, times, options);
+        }
+        Leaf2d::Mesh(mesh) => {
+            return resolve_mesh(camera, chain, mesh, layer, times, options);
         }
     };
     let mut position = KeyframedValue::new();
@@ -1408,6 +1527,155 @@ fn resolve_triangle(
             times,
         ),
     ]
+}
+
+#[derive(Clone, Copy)]
+struct ProjectedPart {
+    position: Vec2,
+    scale: Vec2,
+    rotation: f64,
+}
+
+fn project_triangle(points: [Vec2; 3], bitmap: Vec2) -> [ProjectedPart; 2] {
+    let base = points[2] - points[0];
+    let base_len = base.length();
+    let dir = if base_len > f64::EPSILON {
+        Vec2::new(base.x / base_len, base.y / base_len)
+    } else {
+        Vec2::new(1.0, 0.0)
+    };
+    let to_apex = points[1] - points[0];
+    let dot = dir.x * to_apex.x + dir.y * to_apex.y;
+    let foot = Vec2::new(points[0].x + dir.x * dot, points[0].y + dir.y * dot);
+    let apex_h = (points[1] - foot).length();
+    let rotation = base.y.atan2(base.x);
+    let bitmap = Vec2::new(bitmap.x.max(1.0), bitmap.y.max(1.0));
+    [
+        ProjectedPart {
+            position: foot,
+            scale: Vec2::new((base_len - dot) / bitmap.x, apex_h / bitmap.y),
+            rotation,
+        },
+        ProjectedPart {
+            position: foot,
+            scale: Vec2::new(dot / bitmap.x, apex_h / bitmap.y),
+            rotation,
+        },
+    ]
+}
+
+fn project_quad(points: [Vec2; 4], bitmap: Vec2) -> ProjectedPart {
+    let a = points[1] - points[0];
+    let b = points[3] - points[0];
+    let bitmap = Vec2::new(bitmap.x.max(1.0), bitmap.y.max(1.0));
+    ProjectedPart {
+        position: points[0],
+        scale: Vec2::new(a.length() / bitmap.x, b.length() / bitmap.y),
+        rotation: a.y.atan2(a.x),
+    }
+}
+
+struct MeshPart {
+    texture_path: String,
+    flip_h: bool,
+    position: KeyframedValue<Vec2>,
+    scale: KeyframedValue<Vec2>,
+    rotation: KeyframedValue<f64>,
+    opacity: KeyframedValue<f64>,
+    color: KeyframedValue<Color4>,
+}
+
+fn resolve_mesh(
+    camera: &Camera2d,
+    chain: &[&dyn Object2d],
+    mesh: &Mesh2d,
+    layer: OsbLayer,
+    times: &[f64],
+    options: &Scene2dOptions,
+) -> Vec<ResolvedChannels2d> {
+    let mut parts: Vec<MeshPart> = Vec::new();
+    for face in &mesh.faces {
+        let texture_path = face
+            .material
+            .as_ref()
+            .and_then(|name| mesh.materials.get(name))
+            .cloned()
+            .unwrap_or_else(|| mesh.texture_path.clone());
+        match face.indices.len() {
+            3 => {
+                for flip_h in [false, true] {
+                    parts.push(MeshPart {
+                        texture_path: texture_path.clone(),
+                        flip_h,
+                        position: KeyframedValue::new(),
+                        scale: KeyframedValue::new(),
+                        rotation: KeyframedValue::new(),
+                        opacity: KeyframedValue::new(),
+                        color: KeyframedValue::new(),
+                    });
+                }
+            }
+            4.. => parts.push(MeshPart {
+                texture_path,
+                flip_h: false,
+                position: KeyframedValue::new(),
+                scale: KeyframedValue::new(),
+                rotation: KeyframedValue::new(),
+                opacity: KeyframedValue::new(),
+                color: KeyframedValue::new(),
+            }),
+            _ => {}
+        }
+    }
+
+    for &time in times {
+        let (world, final_opacity, final_color) = compose_chain(camera, chain, time);
+        let mut cursor = 0;
+        for face in &mesh.faces {
+            let points: Vec<Vec2> = face
+                .indices
+                .iter()
+                .filter_map(|index| mesh.vertices.get(*index as usize))
+                .map(|point| world.apply(*point))
+                .collect();
+            let projected: Vec<ProjectedPart> = match points.len() {
+                3 => project_triangle([points[0], points[1], points[2]], mesh.bitmap_size).to_vec(),
+                4.. => vec![project_quad(
+                    [points[0], points[1], points[2], points[3]],
+                    mesh.bitmap_size,
+                )],
+                _ => Vec::new(),
+            };
+            for part in projected {
+                let target = &mut parts[cursor];
+                target.position.add(time, part.position);
+                target.scale.add(time, part.scale);
+                target.rotation.add(time, part.rotation);
+                target.opacity.add(time, final_opacity);
+                target.color.add(time, final_color);
+                cursor += 1;
+            }
+        }
+    }
+
+    parts
+        .into_iter()
+        .map(|part| {
+            triangle_sprite(
+                &part.texture_path,
+                mesh.origin,
+                layer,
+                part.flip_h,
+                part.position,
+                part.scale,
+                part.rotation,
+                part.opacity,
+                part.color,
+                options,
+                times,
+            )
+        })
+        .collect()
 }
 
 /// The local affine of an object at `time` (a node's channels + timeline).
@@ -1759,6 +2027,38 @@ mod tests {
             .all(|sprite| sprite.texture_path == "sb/tri.png"));
         assert!(resolved.iter().any(|sprite| sprite.flip_h));
         assert!(resolved.iter().any(|sprite| !sprite.flip_h));
+    }
+
+    #[test]
+    fn a_mesh_leaf_resolves_per_face() {
+        let mut mesh = Mesh2d::new();
+        mesh.texture_path = "sb/mesh.png".to_string();
+        mesh.bitmap_size = Vec2::new(100.0, 100.0);
+        mesh.vertices = vec![
+            Vec2::new(0.0, 0.0),
+            Vec2::new(100.0, 0.0),
+            Vec2::new(0.0, 100.0),
+            Vec2::new(100.0, 100.0),
+        ];
+        mesh.faces = vec![
+            MeshFace2d {
+                indices: vec![0, 1, 2],
+                material: None,
+            },
+            MeshFace2d {
+                indices: vec![1, 3, 2, 0],
+                material: None,
+            },
+        ];
+
+        let mut root = Node2d::default();
+        root.add(Box::new(mesh));
+        let scene = Scene2d::from_root(root);
+        let resolved = scene.resolve(&Scene2dOptions::default());
+        assert_eq!(resolved.len(), 3);
+        assert!(resolved
+            .iter()
+            .all(|sprite| sprite.texture_path == "sb/mesh.png"));
     }
 
     #[test]

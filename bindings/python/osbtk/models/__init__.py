@@ -134,6 +134,8 @@ from osbtk.models.math_request import MathRequest
 from osbtk.models.math_result import MathResult
 from osbtk.models.matrix4 import Matrix4
 from osbtk.models.media_info import MediaInfo
+from osbtk.models.mesh2d_create_request import Mesh2dCreateRequest
+from osbtk.models.mesh2d_input import Mesh2dInput
 from osbtk.models.mesh3d_create_request import Mesh3dCreateRequest
 from osbtk.models.mesh_face_input import MeshFaceInput
 from osbtk.models.node2d_add_child_request import Node2dAddChildRequest

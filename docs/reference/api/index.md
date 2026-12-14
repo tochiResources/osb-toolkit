@@ -24,6 +24,7 @@ options form only. Single-field results are unwrapped: `OkResult` is
 - [Layer](./runtime/Layer.md)
 - [Line2d](./runtime/Line2d.md)
 - [Line3d](./runtime/Line3d.md)
+- [Mesh2d](./runtime/Mesh2d.md)
 - [Mesh3d](./runtime/Mesh3d.md)
 - [Node2d](./runtime/Node2d.md)
 - [Node3d](./runtime/Node3d.md)

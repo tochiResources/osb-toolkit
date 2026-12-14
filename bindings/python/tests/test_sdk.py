@@ -184,9 +184,14 @@ class SdkTests(unittest.TestCase):
         self.assertIsNotNone(line.line)
         triangle = osb.triangle2d.create("sb/tri.png", [100.0, 100.0], OsbOrigin.TOPLEFT)
         self.assertIsNotNone(triangle.triangle)
+        mesh = osb.mesh2d.create(
+            texturePath="sb/mesh.png", bitmapSize=[100.0, 100.0], origin=OsbOrigin.TOPLEFT
+        )
+        self.assertIsNotNone(mesh.mesh)
         scene = osb.scene2d.add_child(sprite, Scene2dInput(root=root))
         scene = osb.scene2d.add_child(line, scene)
         scene = osb.scene2d.add_child(triangle, scene)
+        scene = osb.scene2d.add_child(mesh, scene)
         self.assertIsNotNone(osb.scene2d.time_range(scene))
         storyboard = osb.scene2d.generate(scene)
         self.assertEqual(4, sum(len(layer.sprites) for layer in storyboard.layers))

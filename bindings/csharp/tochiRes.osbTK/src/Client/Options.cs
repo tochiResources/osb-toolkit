@@ -907,6 +907,32 @@ public sealed class MathOptions
 }
 
 /// <summary>
+/// A `Mesh2d.create` request.
+/// </summary>
+public sealed class Mesh2dCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// A label for debugging.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The texture anchor origin.
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The default texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
 /// A `Mesh3d.create` request.
 /// </summary>
 public sealed class Mesh3dCreateOptions

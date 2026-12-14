@@ -1101,14 +1101,26 @@ describe('@tochii/osb-sdk-js', () => {
       { keys: [{ time: 0, value: [100, 0] }] },
       { keys: [{ time: 0, value: [0, 100] }] },
     ];
+    const mesh = await osb.mesh2d.create({
+      texturePath: 'sb/mesh.png',
+      origin: OsbOrigin.TopLeft,
+      bitmapSize: [100, 100],
+    });
+    mesh.mesh!.vertices = [
+      { x: 0, y: 0 },
+      { x: 100, y: 0 },
+      { x: 0, y: 100 },
+    ];
+    mesh.mesh!.faces = [{ indices: [0, 1, 2] }];
     const withSprite = await osb.scene2d.addChild(sprite, { root });
     const withLine = await osb.scene2d.addChild(line, { root: withSprite.root });
-    const scene = await osb.scene2d.addChild(triangle, { root: withLine.root });
+    const withTriangle = await osb.scene2d.addChild(triangle, { root: withLine.root });
+    const scene = await osb.scene2d.addChild(mesh, { root: withTriangle.root });
     const range = await osb.scene2d.timeRange(scene);
     expect(range).toBeDefined();
     const storyboard = await osb.scene2d.generate(scene);
     const total = storyboard.layers.reduce((sum, layer) => sum + layer.sprites.length, 0);
-    expect(total).toBe(4);
+    expect(total).toBe(6);
   });
 
   it('builds and bakes a 3D scene through Scene3d value ops', async () => {

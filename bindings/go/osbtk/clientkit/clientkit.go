@@ -42,6 +42,7 @@ type Client struct {
 	Helpers      *cleanruntime.Helpers
 	Line2d       *cleanruntime.Line2d
 	Line3d       *cleanruntime.Line3d
+	Mesh2d       *cleanruntime.Mesh2d
 	Mesh3d       *cleanruntime.Mesh3d
 	Node2d       *cleanruntime.Node2d
 	Node3d       *cleanruntime.Node3d
@@ -92,6 +93,7 @@ func New() (*Client, error) {
 		Helpers:      cleanruntime.NewHelpers(api.HelpersAPI),
 		Line2d:       cleanruntime.NewLine2d(api.Line2dAPI),
 		Line3d:       cleanruntime.NewLine3d(api.Line3dAPI),
+		Mesh2d:       cleanruntime.NewMesh2d(api.Mesh2dAPI),
 		Mesh3d:       cleanruntime.NewMesh3d(api.Mesh3dAPI),
 		Node2d:       cleanruntime.NewNode2d(api.Node2dAPI),
 		Node3d:       cleanruntime.NewNode3d(api.Node3dAPI),

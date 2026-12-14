@@ -179,6 +179,8 @@ class OsbTKSdkTest {
                 osb.Triangle2d.create(
                         "sb/tri.png", java.util.List.of(100.0, 100.0), OsbOrigin.TOP_LEFT);
         assertNotNull(triangle.getTriangle());
+        Node2dInput mesh = osb.Mesh2d.create("sb/mesh.png");
+        assertNotNull(mesh.getMesh());
         Scene2dInput scene =
                 osb.Scene2d.addChild(sprite, new Scene2dInput().root(root));
         scene = osb.Scene2d.addChild(line, scene);

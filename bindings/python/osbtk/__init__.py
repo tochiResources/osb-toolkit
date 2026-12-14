@@ -22,6 +22,7 @@ from osbtk.api.image_api import ImageAPI
 from osbtk.api.image_gen_api import ImageGenAPI
 from osbtk.api.layer_api import LayerAPI
 from osbtk.api.line2d_api import Line2dAPI
+from osbtk.api.mesh2d_api import Mesh2dAPI
 from osbtk.api.triangle2d_api import Triangle2dAPI
 from osbtk.api.media_api import MediaAPI
 from osbtk.api.optimize_api import OptimizeAPI
@@ -41,6 +42,7 @@ from osbtk.client import (
     ImageGen,
     Line2d,
     Media,
+    Mesh2d,
     Triangle2d,
     Optimize,
     Parsing,
@@ -89,6 +91,7 @@ class _Osb:
     scene2d = Scene2d(Scene2dAPI(STATELESS))
     line2d = Line2d(Line2dAPI(STATELESS))
     triangle2d = Triangle2d(Triangle2dAPI(STATELESS))
+    mesh2d = Mesh2d(Mesh2dAPI(STATELESS))
     scene3d = Scene3d(Scene3dAPI(STATELESS))
 
     def version(self) -> str:

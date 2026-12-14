@@ -22,6 +22,7 @@ from osbtk.api.layer_api import LayerAPI
 from osbtk.api.line2d_api import Line2dAPI
 from osbtk.api.line3d_api import Line3dAPI
 from osbtk.api.media_api import MediaAPI
+from osbtk.api.mesh2d_api import Mesh2dAPI
 from osbtk.api.mesh3d_api import Mesh3dAPI
 from osbtk.api.node2d_api import Node2dAPI
 from osbtk.api.node3d_api import Node3dAPI

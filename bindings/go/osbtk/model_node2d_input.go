@@ -31,6 +31,8 @@ type Node2dInput struct {
 	Layer NullableOsbLayer `json:"layer,omitempty"`
 	// A line leaf; absent for other node kinds.
 	Line NullableLine2dInput `json:"line,omitempty"`
+	// A mesh leaf; absent for other node kinds.
+	Mesh NullableMesh2dInput `json:"mesh,omitempty"`
 	// A label for debugging.
 	Name NullableString `json:"name,omitempty"`
 	// A sprite leaf; absent for a group node.
@@ -307,6 +309,49 @@ func (o *Node2dInput) UnsetLine() {
 	o.Line.Unset()
 }
 
+// GetMesh returns the Mesh field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node2dInput) GetMesh() Mesh2dInput {
+	if o == nil || IsNil(o.Mesh.Get()) {
+		var ret Mesh2dInput
+		return ret
+	}
+	return *o.Mesh.Get()
+}
+
+// GetMeshOk returns a tuple with the Mesh field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node2dInput) GetMeshOk() (*Mesh2dInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Mesh.Get(), o.Mesh.IsSet()
+}
+
+// HasMesh returns a boolean if a field has been set.
+func (o *Node2dInput) HasMesh() bool {
+	if o != nil && o.Mesh.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMesh gets a reference to the given NullableMesh2dInput and assigns it to the Mesh field.
+func (o *Node2dInput) SetMesh(v Mesh2dInput) {
+	o.Mesh.Set(&v)
+}
+
+// SetMeshNil sets the value for Mesh to be an explicit nil
+func (o *Node2dInput) SetMeshNil() {
+	o.Mesh.Set(nil)
+}
+
+// UnsetMesh ensures that no value is present for Mesh, not even an explicit nil
+func (o *Node2dInput) UnsetMesh() {
+	o.Mesh.Unset()
+}
+
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Node2dInput) GetName() string {
 	if o == nil || IsNil(o.Name.Get()) {
@@ -549,6 +594,9 @@ func (o Node2dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Line.IsSet() {
 		toSerialize["line"] = o.Line.Get()
+	}
+	if o.Mesh.IsSet() {
+		toSerialize["mesh"] = o.Mesh.Get()
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()

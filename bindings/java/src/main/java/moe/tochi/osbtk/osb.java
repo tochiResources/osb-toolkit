@@ -957,6 +957,29 @@ public final class osb {
         }
     }
 
+    /** The 2D mesh value library. */
+    public static final class Mesh2d {
+        private static final moe.tochi.osbtk.client.runtime.Mesh2d CLIENT =
+                new moe.tochi.osbtk.client.runtime.Mesh2d(
+                        new moe.tochi.osbtk.api.Mesh2dAPI(statelessClient()));
+
+        private Mesh2d() {}
+
+        /** Creates a 2D mesh node. */
+        public static moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
+            return CLIENT.create(
+                    moe.tochi.osbtk.client.Mesh2dCreateOptions.builder()
+                            .texturePath(texturePath)
+                            .build());
+        }
+
+        /** Creates a 2D mesh node. */
+        public static moe.tochi.osbtk.model.Node2dInput create(
+                moe.tochi.osbtk.client.Mesh2dCreateOptions options) throws ApiException {
+            return CLIENT.create(options);
+        }
+    }
+
     /** The 3D scene library: generate 2D command spans from a scene. */
     public static final class Scene3d {
         private static final moe.tochi.osbtk.client.runtime.Scene3d CLIENT =

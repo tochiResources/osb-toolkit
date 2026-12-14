@@ -1,0 +1,74 @@
+#nullable disable
+using tochiRes.osbTK.Api;
+using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
+
+namespace tochiRes.osbTK.Client.Runtime;
+
+/// <summary>
+/// The clean `Mesh2d` client.
+/// </summary>
+public sealed class Mesh2d
+{
+    private readonly Mesh2dAPI api;
+
+    public Mesh2d(Mesh2dAPI api)
+    {
+        this.api = api;
+    }
+
+    public static bool InstanceOf(object value) => value is Mesh2d;
+
+    /// <summary>
+    /// A `Mesh2d.create` request.
+    /// </summary>
+    /// <returns>A new 2D mesh node</returns>
+    public Model.Node2dInput Create() =>
+        Create(new Mesh2dCreateOptions {  });
+
+    /// <summary>
+    /// A `Mesh2d.create` request.
+    /// </summary>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <returns>A new 2D mesh node</returns>
+    public Model.Node2dInput Create(List<double> BitmapSize) =>
+        Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize });
+
+    /// <summary>
+    /// A `Mesh2d.create` request.
+    /// </summary>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">A label for debugging.</param>
+    /// <returns>A new 2D mesh node</returns>
+    public Model.Node2dInput Create(List<double> BitmapSize, string Name) =>
+        Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name });
+
+    /// <summary>
+    /// A `Mesh2d.create` request.
+    /// </summary>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">A label for debugging.</param>
+    /// <param name="Origin">The texture anchor origin.</param>
+    /// <returns>A new 2D mesh node</returns>
+    public Model.Node2dInput Create(List<double> BitmapSize, string Name, Model.OsbOrigin? Origin) =>
+        Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin });
+
+    /// <summary>
+    /// A `Mesh2d.create` request.
+    /// </summary>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">A label for debugging.</param>
+    /// <param name="Origin">The texture anchor origin.</param>
+    /// <param name="TexturePath">The default texture path.</param>
+    /// <returns>A new 2D mesh node</returns>
+    public Model.Node2dInput Create(List<double> BitmapSize, string Name, Model.OsbOrigin? Origin, string TexturePath) =>
+        Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin, TexturePath = TexturePath });
+
+    /// <summary>
+    /// A `Mesh2d.create` request.
+    /// </summary>
+    /// <param name="options">A `Mesh2d.create` request.</param>
+    /// <returns>A new 2D mesh node</returns>
+    public Model.Node2dInput Create(Mesh2dCreateOptions options) => api.Create(new Model.Mesh2dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
+}

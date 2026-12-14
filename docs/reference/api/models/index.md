@@ -121,6 +121,8 @@
 - [MathResult](./MathResult.md)
 - [Matrix4](./Matrix4.md)
 - [MediaInfo](./MediaInfo.md)
+- [Mesh2dCreateRequest](./Mesh2dCreateRequest.md)
+- [Mesh2dInput](./Mesh2dInput.md)
 - [Mesh3dCreateRequest](./Mesh3dCreateRequest.md)
 - [MeshFaceInput](./MeshFaceInput.md)
 - [Node2dAddChildRequest](./Node2dAddChildRequest.md)
@@ -306,6 +308,7 @@ directly (shown as `—`).
 | [`Line3dCreateRequest`](./Line3dCreateRequest.md) | `Line3dCreateOptions` | [`Line3d`](../runtime/Line3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
 | [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Curve`](../core/Curve.md) |
 | [`MathRequest`](./MathRequest.md) | `MathOptions` | [`Core`](../core/Core.md) |
+| [`Mesh2dCreateRequest`](./Mesh2dCreateRequest.md) | `Mesh2dCreateOptions` | [`Mesh2d`](../runtime/Mesh2d.md) |
 | [`Mesh3dCreateRequest`](./Mesh3dCreateRequest.md) | `Mesh3dCreateOptions` | [`Mesh3d`](../runtime/Mesh3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
 | [`Node2dAddChildRequest`](./Node2dAddChildRequest.md) | `Node2dAddChildOptions` | [`Node2d`](../runtime/Node2d.md), [`Object2d`](../runtime/Object2d.md) |
 | [`Node2dCreateRequest`](./Node2dCreateRequest.md) | `Node2dCreateOptions` | [`Node2d`](../runtime/Node2d.md) |

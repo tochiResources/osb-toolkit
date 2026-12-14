@@ -11,6 +11,7 @@ import {
   ImageGenAPI,
   Line2dAPI,
   MediaAPI,
+  Mesh2dAPI,
   Object2dAPI,
   Object3dAPI,
   OptimizeAPI,
@@ -29,6 +30,7 @@ import {
   ImageGen,
   Line2d,
   Media,
+  Mesh2d,
   Object2d,
   Object3d,
   Optimize,
@@ -53,6 +55,7 @@ export {
   ImageGen,
   Line2d,
   Media,
+  Mesh2d,
   Optimize,
   Scene2d,
   Scene3d,
@@ -118,6 +121,8 @@ export interface Client {
   line2d: Line2d;
   /** The 2D triangle value library. */
   triangle2d: Triangle2d;
+  /** The 2D mesh value library. */
+  mesh2d: Mesh2d;
   /** The 3D scene library: generate 2D command spans from a `Scene3d`. */
   scene3d: Scene3d;
   /** The 2D object-value library. */
@@ -153,6 +158,7 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     scene2d: new Scene2d(new Scene2dAPI(configuration)),
     line2d: new Line2d(new Line2dAPI(configuration)),
     triangle2d: new Triangle2d(new Triangle2dAPI(configuration)),
+    mesh2d: new Mesh2d(new Mesh2dAPI(configuration)),
     scene3d: new Scene3d(new Scene3dAPI(configuration)),
     object2d: new Object2d(new Object2dAPI(configuration)),
     object3d: new Object3d(new Object3dAPI(configuration)),

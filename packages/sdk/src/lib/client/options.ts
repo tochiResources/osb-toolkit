@@ -976,6 +976,32 @@ export function isMathOptions(value: unknown): value is MathOptions {
 }
 
 /**
+ * A `Mesh2d.create` request.
+ */
+export interface Mesh2dCreateOptions {
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The texture anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The default texture path.
+     */
+    texturePath?: string | null;
+}
+
+export function isMesh2dCreateOptions(value: unknown): value is Mesh2dCreateOptions {
+    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
+}
+
+/**
  * A `Mesh3d.create` request.
  */
 export interface Mesh3dCreateOptions {

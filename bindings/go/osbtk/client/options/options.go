@@ -436,6 +436,18 @@ type MathOptions struct {
 	Name string
 }
 
+// A `Mesh2d.create` request.
+type Mesh2dCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// A label for debugging.
+	Name *string
+	// The texture anchor origin.
+	Origin *osbtk.OsbOrigin
+	// The default texture path.
+	TexturePath *string
+}
+
 // A `Mesh3d.create` request.
 type Mesh3dCreateOptions struct {
 	// A label for debugging.

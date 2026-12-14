@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.line2d_input import Line2dInput
+from osbtk.models.mesh2d_input import Mesh2dInput
 from osbtk.models.osb_layer import OsbLayer
 from osbtk.models.sprite2d_input import Sprite2dInput
 from osbtk.models.transform2d_input import Transform2dInput
@@ -39,12 +40,13 @@ class Node2dInput(BaseModel):
     inherits_transform: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's transform.", alias="inheritsTransform")
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer this node's sprites are written to.")
     line: Optional[Line2dInput] = Field(default=None, description="A line leaf; absent for other node kinds.")
+    mesh: Optional[Mesh2dInput] = Field(default=None, description="A mesh leaf; absent for other node kinds.")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     sprite: Optional[Sprite2dInput] = Field(default=None, description="A sprite leaf; absent for a group node.")
     timeline: Optional[TransformTimeline2dInput] = Field(default=None, description="The node's per-field transform timeline.")
     transform: Optional[Transform2dInput] = Field(default=None, description="The node's static transform channels.")
     triangle: Optional[Triangle2dInput] = Field(default=None, description="A triangle leaf; absent for other node kinds.")
-    __properties: ClassVar[List[str]] = ["children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "name", "sprite", "timeline", "transform", "triangle"]
+    __properties: ClassVar[List[str]] = ["children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,6 +96,9 @@ class Node2dInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of line
         if self.line:
             _dict['line'] = self.line.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of mesh
+        if self.mesh:
+            _dict['mesh'] = self.mesh.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sprite
         if self.sprite:
             _dict['sprite'] = self.sprite.to_dict()
@@ -130,6 +135,11 @@ class Node2dInput(BaseModel):
         # and model_fields_set contains the field
         if self.line is None and "line" in self.model_fields_set:
             _dict['line'] = None
+
+        # set to None if mesh (nullable) is None
+        # and model_fields_set contains the field
+        if self.mesh is None and "mesh" in self.model_fields_set:
+            _dict['mesh'] = None
 
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
@@ -174,6 +184,7 @@ class Node2dInput(BaseModel):
             "inheritsTransform": obj.get("inheritsTransform"),
             "layer": obj.get("layer"),
             "line": Line2dInput.from_dict(obj["line"]) if obj.get("line") is not None else None,
+            "mesh": Mesh2dInput.from_dict(obj["mesh"]) if obj.get("mesh") is not None else None,
             "name": obj.get("name"),
             "sprite": Sprite2dInput.from_dict(obj["sprite"]) if obj.get("sprite") is not None else None,
             "timeline": TransformTimeline2dInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None,

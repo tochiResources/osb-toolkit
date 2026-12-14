@@ -121,6 +121,8 @@ export * from './MathRequest';
 export * from './MathResult';
 export * from './Matrix4';
 export * from './MediaInfo';
+export * from './Mesh2dCreateRequest';
+export * from './Mesh2dInput';
 export * from './Mesh3dCreateRequest';
 export * from './MeshFaceInput';
 export * from './Node2dAddChildRequest';

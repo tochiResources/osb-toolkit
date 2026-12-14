@@ -467,6 +467,18 @@ class MathOptions:
     args: Optional[List[Any]] = None
 
 @dataclass
+class Mesh2dCreateOptions:
+    """A `Mesh2d.create` request."""
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The texture anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The default texture path.
+    texturePath: Optional[str] = None
+
+@dataclass
 class Mesh3dCreateOptions:
     """A `Mesh3d.create` request."""
     # A label for debugging.

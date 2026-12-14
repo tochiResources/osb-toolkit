@@ -8,7 +8,9 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::enums::{Easing, OsbLayer, OsbOrigin};
+use crate::math::Vector2;
 use crate::storyboard::StoryboardCommand;
+use crate::storyboarding3d::MeshFaceInput;
 
 /// A keyframe with a scalar, vector or color value.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
@@ -108,6 +110,29 @@ pub struct Triangle2dInput {
     pub bitmap_size: Option<[f64; 2]>,
 }
 
+/// An indexed mesh leaf inside a 2D scene.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Mesh2dInput {
+    /// The default texture path (used when a face has no material).
+    #[serde(default)]
+    pub texture_path: String,
+    /// The texture anchor origin.
+    pub origin: OsbOrigin,
+    /// The mesh vertices.
+    #[serde(default)]
+    pub vertices: Vec<Vector2>,
+    /// The mesh faces.
+    #[serde(default)]
+    pub faces: Vec<MeshFaceInput>,
+    /// Material name -> sprite path.
+    #[serde(default)]
+    pub materials: std::collections::BTreeMap<String, String>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
 /// A timeline keyframe: a time, a value vector and an optional easing id.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
@@ -193,6 +218,9 @@ pub struct Node2dInput {
     /// A triangle leaf; absent for other node kinds.
     #[serde(default)]
     pub triangle: Option<Triangle2dInput>,
+    /// A mesh leaf; absent for other node kinds.
+    #[serde(default)]
+    pub mesh: Option<Mesh2dInput>,
     /// The node's per-field transform timeline.
     #[serde(default)]
     pub timeline: Option<TransformTimeline2dInput>,

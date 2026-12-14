@@ -1,0 +1,46 @@
+package runtime
+
+import (
+	"context"
+	"net/http"
+
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+)
+
+// Mesh2d is the clean high-level client.
+type Mesh2d struct {
+	api *osbtk.Mesh2dService
+}
+
+func NewMesh2d(api *osbtk.Mesh2dService) *Mesh2d {
+	return &Mesh2d{api: api}
+}
+
+func IsMesh2d(value any) bool {
+	_, ok := value.(*Mesh2d)
+	return ok
+}
+
+// Create: A `Mesh2d.create` request.
+//
+// ctx: The request context.
+// options: A `Mesh2d.create` request.
+//
+// returns: A new 2D mesh node
+func (c *Mesh2d) Create(ctx context.Context, options clean.Mesh2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
+	body := osbtk.NewMesh2dCreateRequest()
+	if options.BitmapSize != nil {
+		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	if options.TexturePath != nil {
+		body.SetTexturePath(*options.TexturePath)
+	}
+	return c.api.Create(ctx).Mesh2dCreateRequest(*body).Execute()
+}

@@ -117,6 +117,34 @@ mod tests {
     }
 
     #[test]
+    fn generates_a_2d_mesh() {
+        let value = serde_json::json!({
+            "input": {
+                "root": {
+                    "children": [{
+                        "mesh": {
+                            "texturePath": "sb/mesh.png",
+                            "origin": "TopLeft",
+                            "vertices": [
+                                { "x": 0, "y": 0 },
+                                { "x": 100, "y": 0 },
+                                { "x": 0, "y": 100 }
+                            ],
+                            "faces": [{ "indices": [0, 1, 2] }],
+                            "bitmapSize": [100, 100]
+                        }
+                    }]
+                },
+                "startTime": 0,
+                "endTime": 16
+            }
+        });
+        let output = generate_scene2d(&value);
+        assert!(!output.contains("\"error\""), "output: {output}");
+        assert!(output.contains("sb/mesh.png"), "output: {output}");
+    }
+
+    #[test]
     fn generates_a_2d_triangle() {
         let value = serde_json::json!({
             "input": {

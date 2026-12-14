@@ -80,6 +80,10 @@ public static partial class osb
     public static Client.Runtime.Triangle2d Triangle2d { get; } =
         new(new Triangle2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
+    /// <summary>The 2D mesh value client.</summary>
+    public static Client.Runtime.Mesh2d Mesh2d { get; } =
+        new(new Mesh2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
     /// <summary>The generated clean Generator client.</summary>
     public static Client.Runtime.Generator GeneratorClient { get; } =
         new(new GeneratorAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
