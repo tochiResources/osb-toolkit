@@ -7,7 +7,8 @@ use utoipa::ToSchema;
 
 use crate::curve::CurveSpec;
 use crate::enums::{Easing, OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
-use crate::math::Vector2;
+use crate::math::{Box2, Color4, Vector2};
+use crate::storyboard::{CommandValue, StoryboardCommandKind};
 use crate::storyboarding3d::Scene3dInput;
 
 /// A `Scene3d.generate` request: a plain 3D scene.
@@ -117,6 +118,148 @@ pub struct CommandRequest {
     /// The parameter kind for a `parameter` command.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parameter: Option<ParameterType>,
+    /// A typed start value (preferred over the legacy raw `start` field).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_value: Option<CommandValue>,
+    /// A typed end value (preferred over the legacy raw `end` field).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_value: Option<CommandValue>,
+    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<[f64; 4]>,
+}
+
+/// Update a sprite's initial state, name or exclusion flag.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteInitialStateRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sprite handle.
+    pub sprite: usize,
+    /// The new sprite name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The new texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The new anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<OsbOrigin>,
+    /// The new initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<Vector2>,
+    /// The new initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<Vector2>,
+    /// The new initial rotation in radians.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// The new initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The new initial color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<Color4>,
+    /// The new initial additive flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The new initial horizontal-flip flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_h: Option<bool>,
+    /// The new initial vertical-flip flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_v: Option<bool>,
+    /// The new excluded flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The new command split threshold.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+}
+
+/// Set a sprite's name.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteNameRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sprite handle.
+    pub sprite: usize,
+    /// The new sprite name.
+    pub name: String,
+}
+
+/// Set a sprite's excluded flag.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteExcludeRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sprite handle.
+    pub sprite: usize,
+    /// Whether the sprite is excluded from output.
+    pub exclude: bool,
+}
+
+/// Clear all commands on a sprite, optionally within a time range.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteClearRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sprite handle.
+    pub sprite: usize,
+    /// The range start in milliseconds (unbounded when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_time: Option<f64>,
+    /// The range end in milliseconds (unbounded when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_time: Option<f64>,
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clean_cut: Option<bool>,
+}
+
+/// Clear commands of one kind on a sprite, optionally within a time range.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteClearCommandsRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sprite handle.
+    pub sprite: usize,
+    /// The command kind to clear.
+    pub kind: StoryboardCommandKind,
+    /// The range start in milliseconds (unbounded when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_time: Option<f64>,
+    /// The range end in milliseconds (unbounded when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_time: Option<f64>,
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clean_cut: Option<bool>,
+}
+
+/// An instance screen-bounds query.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteBoundsRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sprite handle.
+    pub sprite: usize,
+    /// The sample time in milliseconds.
+    pub time: f64,
+    /// The sprite's bitmap size in pixels.
+    pub size: Vector2,
+    /// A custom storyboard bounds rectangle (defaults to the widescreen area).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bounds: Option<Box2>,
+    /// An additional origin offset in texture pixels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin_offset: Option<Vector2>,
 }
 
 /// Start a loop group.

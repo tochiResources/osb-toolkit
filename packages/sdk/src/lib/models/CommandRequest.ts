@@ -27,6 +27,13 @@ import {
     ParameterTypeToJSON,
     ParameterTypeToJSONTyped,
 } from './ParameterType';
+import type { CommandValue } from './CommandValue';
+import {
+    CommandValueFromJSON,
+    CommandValueFromJSONTyped,
+    CommandValueToJSON,
+    CommandValueToJSONTyped,
+} from './CommandValue';
 
 /**
  * A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
@@ -35,6 +42,10 @@ import {
  * @interface CommandRequest
  */
 export interface CommandRequest {
+    /**
+     * An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     */
+    cubicBezier?: Array<number> | null;
     /**
      * The easing function.
      */
@@ -47,6 +58,10 @@ export interface CommandRequest {
      * The command end time in milliseconds.
      */
     endTime: number;
+    /**
+     * A typed end value (preferred over the legacy raw `end` field).
+     */
+    endValue?: CommandValue | null;
     /**
      * The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
      * `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
@@ -73,6 +88,10 @@ export interface CommandRequest {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /**
+     * A typed start value (preferred over the legacy raw `start` field).
+     */
+    startValue?: CommandValue | null;
 }
 
 
@@ -100,15 +119,18 @@ export function CommandRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
+        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : json['cubicBezier'],
         'easing': EasingFromJSON(json['easing']),
         'end': json['end'] == null ? undefined : json['end'],
         'endTime': json['endTime'],
+        'endValue': json['endValue'] === undefined ? undefined : json['endValue'] === null ? null : CommandValueFromJSON(json['endValue']),
         'kind': json['kind'],
         'layer': json['layer'],
         'parameter': json['parameter'] === undefined ? undefined : json['parameter'] === null ? null : ParameterTypeFromJSON(json['parameter']),
         'sprite': json['sprite'],
         'start': json['start'] == null ? undefined : json['start'],
         'startTime': json['startTime'],
+        'startValue': json['startValue'] === undefined ? undefined : json['startValue'] === null ? null : CommandValueFromJSON(json['startValue']),
     };
 }
 
@@ -123,15 +145,18 @@ export function CommandRequestToJSONTyped(value?: CommandRequest | null, ignoreD
 
     return {
         
+        'cubicBezier': value['cubicBezier'],
         'easing': EasingToJSON(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],
+        'endValue': CommandValueToJSON(value['endValue']),
         'kind': value['kind'],
         'layer': value['layer'],
         'parameter': ParameterTypeToJSON(value['parameter']),
         'sprite': value['sprite'],
         'start': value['start'],
         'startTime': value['startTime'],
+        'startValue': CommandValueToJSON(value['startValue']),
     };
 }
 

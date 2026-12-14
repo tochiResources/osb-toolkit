@@ -93,12 +93,16 @@ type Camera3dStateOptions struct {
 // A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
 // depending on `kind`.
 type CommandOptions struct {
+	// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+	CubicBezier []float64
 	// The easing function.
 	Easing osbtk.Easing
 	// The end value (scalar, point or color).
 	End map[string]interface{}
 	// The command end time in milliseconds.
 	EndTime float64
+	// A typed end value (preferred over the legacy raw `end` field).
+	EndValue *osbtk.CommandValue
 	// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
 	// `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
 	// `flipV`, `additive`).
@@ -109,6 +113,8 @@ type CommandOptions struct {
 	Start map[string]interface{}
 	// The command start time in milliseconds.
 	StartTime float64
+	// A typed start value (preferred over the legacy raw `start` field).
+	StartValue *osbtk.CommandValue
 }
 
 // A `ControlPoint.*` value query.
@@ -758,6 +764,46 @@ type Sprite3dCreateOptions struct {
 	TexturePath string
 }
 
+// An instance screen-bounds query.
+type SpriteBoundsOptions struct {
+	// A custom storyboard bounds rectangle (defaults to the widescreen area).
+	Bounds *osbtk.Box2
+	// An additional origin offset in texture pixels.
+	OriginOffset *osbtk.Vector2
+	// The sprite's bitmap size in pixels.
+	Size osbtk.Vector2
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// Clear commands of one kind on a sprite, optionally within a time range.
+type SpriteClearCommandsOptions struct {
+	// Split/trim overlapping commands at the cut boundaries (default `true`).
+	CleanCut *bool
+	// The range start in milliseconds (unbounded when omitted).
+	FromTime *float64
+	// The command kind to clear.
+	Kind osbtk.StoryboardCommandKind
+	// The range end in milliseconds (unbounded when omitted).
+	ToTime *float64
+}
+
+// Clear all commands on a sprite, optionally within a time range.
+type SpriteClearOptions struct {
+	// Split/trim overlapping commands at the cut boundaries (default `true`).
+	CleanCut *bool
+	// The range start in milliseconds (unbounded when omitted).
+	FromTime *float64
+	// The range end in milliseconds (unbounded when omitted).
+	ToTime *float64
+}
+
+// Set a sprite's excluded flag.
+type SpriteExcludeOptions struct {
+	// Whether the sprite is excluded from output.
+	Exclude bool
+}
+
 // A `Procedural.generate` request.
 type SpriteGenerateOptions struct {
 	// The sprite anchor in local `0..1` space.
@@ -772,6 +818,42 @@ type SpriteGenerateOptions struct {
 	Projection osbtk.SpriteProjectionInput
 	// The source sprite path.
 	SourcePath string
+}
+
+// Update a sprite's initial state, name or exclusion flag.
+type SpriteInitialStateOptions struct {
+	// The new initial additive flag.
+	Additive *bool
+	// The new initial color.
+	Color *osbtk.Color4
+	// The new command split threshold.
+	CommandSplitThreshold *float64
+	// The new excluded flag.
+	Exclude *bool
+	// The new initial horizontal-flip flag.
+	FlipH *bool
+	// The new initial vertical-flip flag.
+	FlipV *bool
+	// The new sprite name.
+	Name *string
+	// The new initial opacity in `0..=1`.
+	Opacity *float64
+	// The new anchor origin.
+	Origin *osbtk.OsbOrigin
+	// The new initial position.
+	Position *osbtk.Vector2
+	// The new initial rotation in radians.
+	Rotation *float64
+	// The new initial scale.
+	Scale *osbtk.Vector2
+	// The new texture path.
+	TexturePath *string
+}
+
+// Set a sprite's name.
+type SpriteNameOptions struct {
+	// The new sprite name.
+	Name string
 }
 
 // A sprite handle pair plus a sample time.

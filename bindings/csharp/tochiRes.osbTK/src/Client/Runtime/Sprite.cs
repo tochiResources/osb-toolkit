@@ -25,6 +25,92 @@ public class Sprite
     public static bool InstanceOf(object value) => value is Sprite;
 
     /// <summary>
+    /// Clear all commands on a sprite, optionally within a time range.
+    /// </summary>
+    /// <returns>Whether any commands were cleared</returns>
+    public bool ClearAllCommands() =>
+        ClearAllCommands(new SpriteClearOptions {  });
+
+    /// <summary>
+    /// Clear all commands on a sprite, optionally within a time range.
+    /// </summary>
+    /// <param name="CleanCut">Split/trim overlapping commands at the cut boundaries (default `true`).</param>
+    /// <returns>Whether any commands were cleared</returns>
+    public bool ClearAllCommands(bool? CleanCut) =>
+        ClearAllCommands(new SpriteClearOptions { CleanCut = CleanCut });
+
+    /// <summary>
+    /// Clear all commands on a sprite, optionally within a time range.
+    /// </summary>
+    /// <param name="CleanCut">Split/trim overlapping commands at the cut boundaries (default `true`).</param>
+    /// <param name="FromTime">The range start in milliseconds (unbounded when omitted).</param>
+    /// <returns>Whether any commands were cleared</returns>
+    public bool ClearAllCommands(bool? CleanCut, double? FromTime) =>
+        ClearAllCommands(new SpriteClearOptions { CleanCut = CleanCut, FromTime = FromTime });
+
+    /// <summary>
+    /// Clear all commands on a sprite, optionally within a time range.
+    /// </summary>
+    /// <param name="CleanCut">Split/trim overlapping commands at the cut boundaries (default `true`).</param>
+    /// <param name="FromTime">The range start in milliseconds (unbounded when omitted).</param>
+    /// <param name="ToTime">The range end in milliseconds (unbounded when omitted).</param>
+    /// <returns>Whether any commands were cleared</returns>
+    public bool ClearAllCommands(bool? CleanCut, double? FromTime, double? ToTime) =>
+        ClearAllCommands(new SpriteClearOptions { CleanCut = CleanCut, FromTime = FromTime, ToTime = ToTime });
+
+    /// <summary>
+    /// Clear all commands on a sprite, optionally within a time range.
+    /// </summary>
+    /// <param name="options">Clear all commands on a sprite, optionally within a time range.</param>
+    /// <returns>Whether any commands were cleared</returns>
+    public bool ClearAllCommands(SpriteClearOptions options) => api.ClearAllCommands(new Model.SpriteClearRequest(options.CleanCut, options.FromTime, this.layer, this.sprite, options.ToTime)).Value;
+
+    /// <summary>
+    /// Clear commands of one kind on a sprite, optionally within a time range.
+    /// </summary>
+    /// <param name="Kind">The command kind to clear.</param>
+    /// <returns>Whether any commands were cleared</returns>
+    public bool ClearCommands(Model.StoryboardCommandKind Kind) =>
+        ClearCommands(new SpriteClearCommandsOptions { Kind = Kind });
+
+    /// <summary>
+    /// Clear commands of one kind on a sprite, optionally within a time range.
+    /// </summary>
+    /// <param name="Kind">The command kind to clear.</param>
+    /// <param name="CleanCut">Split/trim overlapping commands at the cut boundaries (default `true`).</param>
+    /// <returns>Whether any commands were cleared</returns>
+    public bool ClearCommands(Model.StoryboardCommandKind Kind, bool? CleanCut) =>
+        ClearCommands(new SpriteClearCommandsOptions { Kind = Kind, CleanCut = CleanCut });
+
+    /// <summary>
+    /// Clear commands of one kind on a sprite, optionally within a time range.
+    /// </summary>
+    /// <param name="Kind">The command kind to clear.</param>
+    /// <param name="CleanCut">Split/trim overlapping commands at the cut boundaries (default `true`).</param>
+    /// <param name="FromTime">The range start in milliseconds (unbounded when omitted).</param>
+    /// <returns>Whether any commands were cleared</returns>
+    public bool ClearCommands(Model.StoryboardCommandKind Kind, bool? CleanCut, double? FromTime) =>
+        ClearCommands(new SpriteClearCommandsOptions { Kind = Kind, CleanCut = CleanCut, FromTime = FromTime });
+
+    /// <summary>
+    /// Clear commands of one kind on a sprite, optionally within a time range.
+    /// </summary>
+    /// <param name="Kind">The command kind to clear.</param>
+    /// <param name="CleanCut">Split/trim overlapping commands at the cut boundaries (default `true`).</param>
+    /// <param name="FromTime">The range start in milliseconds (unbounded when omitted).</param>
+    /// <param name="ToTime">The range end in milliseconds (unbounded when omitted).</param>
+    /// <returns>Whether any commands were cleared</returns>
+    public bool ClearCommands(Model.StoryboardCommandKind Kind, bool? CleanCut, double? FromTime, double? ToTime) =>
+        ClearCommands(new SpriteClearCommandsOptions { Kind = Kind, CleanCut = CleanCut, FromTime = FromTime, ToTime = ToTime });
+
+    /// <summary>
+    /// Clear commands of one kind on a sprite, optionally within a time range.
+    /// </summary>
+    /// <param name="options">Clear commands of one kind on a sprite, optionally within a time range.</param>
+    /// <returns>Whether any commands were cleared</returns>
+    public bool ClearCommands(SpriteClearCommandsOptions options) => api.ClearCommands(new Model.SpriteClearCommandsRequest(options.CleanCut, options.FromTime, options.Kind, this.layer, this.sprite, options.ToTime)).Value;
+
+    /// <summary>
     /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
     /// </summary>
     /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
@@ -73,12 +159,69 @@ public class Sprite
     /// <summary>
     /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
     /// </summary>
+    /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="Start">The start value (scalar, point or color).</param>
+    /// <param name="End">The end value (scalar, point or color).</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
+    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.</param>
+    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, List<double> CubicBezier) =>
+        Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
+    /// </summary>
+    /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="Start">The start value (scalar, point or color).</param>
+    /// <param name="End">The end value (scalar, point or color).</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
+    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.</param>
+    /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
+    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, List<double> CubicBezier, Model.CommandValue EndValue) =>
+        Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue });
+
+    /// <summary>
+    /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
+    /// </summary>
+    /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="Start">The start value (scalar, point or color).</param>
+    /// <param name="End">The end value (scalar, point or color).</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
+    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.</param>
+    /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
+    /// <param name="StartValue">A typed start value (preferred over the legacy raw `start` field).</param>
+    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, List<double> CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
+        Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue, StartValue = StartValue });
+
+    /// <summary>
+    /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
+    /// </summary>
     /// <param name="options">A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.</param>
     public Sprite Command(CommandOptions options)
     {
-        api.Command(new Model.CommandRequest(options.Easing, options.End, options.EndTime, options.Kind, this.layer, options.Parameter, this.sprite, options.Start, options.StartTime));
+        api.Command(new Model.CommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.EndValue, options.Kind, this.layer, options.Parameter, this.sprite, options.Start, options.StartTime, options.StartValue));
         return this;
     }
+
+    /// <summary>
+    /// A sprite handle pair.
+    /// </summary>
+    /// <returns>The sprite's command counts, costs, bounds and diagnostics</returns>
+    public Model.SpriteCommandStats CommandStats() => api.CommandStats(new Model.HandleRequest(this.layer, this.sprite));
+
+    /// <summary>
+    /// A sprite handle pair.
+    /// </summary>
+    /// <returns>The sprite's commands, loops and triggers</returns>
+    public Model.SpriteCommandsResult Commands() => api.Commands(new Model.HandleRequest(this.layer, this.sprite));
 
     /// <summary>
     /// A sprite handle pair.
@@ -90,10 +233,292 @@ public class Sprite
     }
 
     /// <summary>
+    /// An instance screen-bounds query.
+    /// </summary>
+    /// <param name="Size">The sprite's bitmap size in pixels.</param>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Whether the sprite's sampled bounds intersect the screen</returns>
+    public bool InScreenBounds(Model.Vector2 Size, double Time) =>
+        InScreenBounds(new SpriteBoundsOptions { Size = Size, Time = Time });
+
+    /// <summary>
+    /// An instance screen-bounds query.
+    /// </summary>
+    /// <param name="Size">The sprite's bitmap size in pixels.</param>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="Bounds">A custom storyboard bounds rectangle (defaults to the widescreen area).</param>
+    /// <returns>Whether the sprite's sampled bounds intersect the screen</returns>
+    public bool InScreenBounds(Model.Vector2 Size, double Time, Model.Box2 Bounds) =>
+        InScreenBounds(new SpriteBoundsOptions { Size = Size, Time = Time, Bounds = Bounds });
+
+    /// <summary>
+    /// An instance screen-bounds query.
+    /// </summary>
+    /// <param name="Size">The sprite's bitmap size in pixels.</param>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="Bounds">A custom storyboard bounds rectangle (defaults to the widescreen area).</param>
+    /// <param name="OriginOffset">An additional origin offset in texture pixels.</param>
+    /// <returns>Whether the sprite's sampled bounds intersect the screen</returns>
+    public bool InScreenBounds(Model.Vector2 Size, double Time, Model.Box2 Bounds, Model.Vector2 OriginOffset) =>
+        InScreenBounds(new SpriteBoundsOptions { Size = Size, Time = Time, Bounds = Bounds, OriginOffset = OriginOffset });
+
+    /// <summary>
+    /// An instance screen-bounds query.
+    /// </summary>
+    /// <param name="options">An instance screen-bounds query.</param>
+    /// <returns>Whether the sprite's sampled bounds intersect the screen</returns>
+    public bool InScreenBounds(SpriteBoundsOptions options) => api.InScreenBounds(new Model.SpriteBoundsRequest(options.Bounds, this.layer, options.OriginOffset, options.Size, this.sprite, options.Time)).Value;
+
+    /// <summary>
     /// A sprite handle pair.
     /// </summary>
     /// <returns>The sprite's initial state</returns>
     public Model.SpriteInfo Info() => api.Info(new Model.HandleRequest(this.layer, this.sprite));
+
+    /// <summary>
+    /// A sprite handle pair plus a sample time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Whether any command is active at the time</returns>
+    public bool IsActive(double Time) =>
+        IsActive(new SpriteTimeOptions { Time = Time });
+
+    /// <summary>
+    /// A sprite handle pair plus a sample time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>Whether any command is active at the time</returns>
+    public bool IsActive(SpriteTimeOptions options) => api.IsActive(new Model.SpriteTimeRequest(this.layer, this.sprite, options.Time)).Value;
+
+    /// <summary>
+    /// Set a sprite's excluded flag.
+    /// </summary>
+    /// <param name="Exclude">Whether the sprite is excluded from output.</param>
+    public Sprite SetExclude(bool Exclude) =>
+        SetExclude(new SpriteExcludeOptions { Exclude = Exclude });
+
+    /// <summary>
+    /// Set a sprite's excluded flag.
+    /// </summary>
+    /// <param name="options">Set a sprite's excluded flag.</param>
+    public Sprite SetExclude(SpriteExcludeOptions options)
+    {
+        api.SetExclude(new Model.SpriteExcludeRequest(options.Exclude, this.layer, this.sprite));
+        return this;
+    }
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState() =>
+        SetInitialState(new SpriteInitialStateOptions {  });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <param name="Exclude">The new excluded flag.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <param name="Exclude">The new excluded flag.</param>
+    /// <param name="FlipH">The new initial horizontal-flip flag.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <param name="Exclude">The new excluded flag.</param>
+    /// <param name="FlipH">The new initial horizontal-flip flag.</param>
+    /// <param name="FlipV">The new initial vertical-flip flag.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <param name="Exclude">The new excluded flag.</param>
+    /// <param name="FlipH">The new initial horizontal-flip flag.</param>
+    /// <param name="FlipV">The new initial vertical-flip flag.</param>
+    /// <param name="Name">The new sprite name.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV, Name = Name });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <param name="Exclude">The new excluded flag.</param>
+    /// <param name="FlipH">The new initial horizontal-flip flag.</param>
+    /// <param name="FlipV">The new initial vertical-flip flag.</param>
+    /// <param name="Name">The new sprite name.</param>
+    /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV, Name = Name, Opacity = Opacity });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <param name="Exclude">The new excluded flag.</param>
+    /// <param name="FlipH">The new initial horizontal-flip flag.</param>
+    /// <param name="FlipV">The new initial vertical-flip flag.</param>
+    /// <param name="Name">The new sprite name.</param>
+    /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
+    /// <param name="Origin">The new anchor origin.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, Model.OsbOrigin? Origin) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV, Name = Name, Opacity = Opacity, Origin = Origin });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <param name="Exclude">The new excluded flag.</param>
+    /// <param name="FlipH">The new initial horizontal-flip flag.</param>
+    /// <param name="FlipV">The new initial vertical-flip flag.</param>
+    /// <param name="Name">The new sprite name.</param>
+    /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
+    /// <param name="Origin">The new anchor origin.</param>
+    /// <param name="Position">The new initial position.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, Model.OsbOrigin? Origin, Model.Vector2 Position) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV, Name = Name, Opacity = Opacity, Origin = Origin, Position = Position });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <param name="Exclude">The new excluded flag.</param>
+    /// <param name="FlipH">The new initial horizontal-flip flag.</param>
+    /// <param name="FlipV">The new initial vertical-flip flag.</param>
+    /// <param name="Name">The new sprite name.</param>
+    /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
+    /// <param name="Origin">The new anchor origin.</param>
+    /// <param name="Position">The new initial position.</param>
+    /// <param name="Rotation">The new initial rotation in radians.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, Model.OsbOrigin? Origin, Model.Vector2 Position, double? Rotation) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV, Name = Name, Opacity = Opacity, Origin = Origin, Position = Position, Rotation = Rotation });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <param name="Exclude">The new excluded flag.</param>
+    /// <param name="FlipH">The new initial horizontal-flip flag.</param>
+    /// <param name="FlipV">The new initial vertical-flip flag.</param>
+    /// <param name="Name">The new sprite name.</param>
+    /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
+    /// <param name="Origin">The new anchor origin.</param>
+    /// <param name="Position">The new initial position.</param>
+    /// <param name="Rotation">The new initial rotation in radians.</param>
+    /// <param name="Scale">The new initial scale.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, Model.OsbOrigin? Origin, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV, Name = Name, Opacity = Opacity, Origin = Origin, Position = Position, Rotation = Rotation, Scale = Scale });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="Additive">The new initial additive flag.</param>
+    /// <param name="Color">The new initial color.</param>
+    /// <param name="CommandSplitThreshold">The new command split threshold.</param>
+    /// <param name="Exclude">The new excluded flag.</param>
+    /// <param name="FlipH">The new initial horizontal-flip flag.</param>
+    /// <param name="FlipV">The new initial vertical-flip flag.</param>
+    /// <param name="Name">The new sprite name.</param>
+    /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
+    /// <param name="Origin">The new anchor origin.</param>
+    /// <param name="Position">The new initial position.</param>
+    /// <param name="Rotation">The new initial rotation in radians.</param>
+    /// <param name="Scale">The new initial scale.</param>
+    /// <param name="TexturePath">The new texture path.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, Model.OsbOrigin? Origin, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale, string TexturePath) =>
+        SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV, Name = Name, Opacity = Opacity, Origin = Origin, Position = Position, Rotation = Rotation, Scale = Scale, TexturePath = TexturePath });
+
+    /// <summary>
+    /// Update a sprite's initial state, name or exclusion flag.
+    /// </summary>
+    /// <param name="options">Update a sprite's initial state, name or exclusion flag.</param>
+    /// <returns>The updated sprite state</returns>
+    public Model.SpriteInfo SetInitialState(SpriteInitialStateOptions options) => api.SetInitialState(new Model.SpriteInitialStateRequest(options.Additive, options.Color, options.CommandSplitThreshold, options.Exclude, options.FlipH, options.FlipV, this.layer, options.Name, options.Opacity, options.Origin, options.Position, options.Rotation, options.Scale, this.sprite, options.TexturePath));
+
+    /// <summary>
+    /// Set a sprite's name.
+    /// </summary>
+    /// <param name="Name">The new sprite name.</param>
+    public Sprite SetName(string Name) =>
+        SetName(new SpriteNameOptions { Name = Name });
+
+    /// <summary>
+    /// Set a sprite's name.
+    /// </summary>
+    /// <param name="options">Set a sprite's name.</param>
+    public Sprite SetName(SpriteNameOptions options)
+    {
+        api.SetName(new Model.SpriteNameRequest(this.layer, options.Name, this.sprite));
+        return this;
+    }
 
     /// <summary>
     /// Start a loop group.
@@ -147,6 +572,12 @@ public class Sprite
     /// <param name="options">A sprite handle pair plus a sample time.</param>
     /// <returns>The sampled sprite state</returns>
     public Model.SpriteState StateAt(SpriteTimeOptions options) => api.StateAt(new Model.SpriteTimeRequest(this.layer, this.sprite, options.Time));
+
+    /// <summary>
+    /// A sprite handle pair.
+    /// </summary>
+    /// <returns>The sprite's command time span</returns>
+    public Model.TimeRangeResult TimeRange() => api.TimeRange(new Model.HandleRequest(this.layer, this.sprite));
 
     public Sprite MoveX(Easing easing, double startTime, double endTime, double start, double end)
     {

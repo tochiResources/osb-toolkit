@@ -86,6 +86,10 @@ export interface StoryboardSprite {
      */
     color: Color4;
     /**
+     * The command split threshold for `.osb` export (`0` disables splitting).
+     */
+    commandSplitThreshold: number;
+    /**
      * The sprite's top-level commands.
      */
     commands: Array<StoryboardCommand>;
@@ -105,6 +109,10 @@ export interface StoryboardSprite {
      * The sprite's loop groups.
      */
     loops: Array<StoryboardLoop>;
+    /**
+     * The sprite's name (authoring metadata; empty by default).
+     */
+    name: string;
     /**
      * The initial opacity.
      */
@@ -144,11 +152,13 @@ export function instanceOfStoryboardSprite(value: object): value is StoryboardSp
     if (!('additive' in value) || value['additive'] === undefined) return false;
     if (!('anchor' in value) || value['anchor'] === undefined) return false;
     if (!('color' in value) || value['color'] === undefined) return false;
+    if (!('commandSplitThreshold' in value) || value['commandSplitThreshold'] === undefined) return false;
     if (!('commands' in value) || value['commands'] === undefined) return false;
     if (!('exclude' in value) || value['exclude'] === undefined) return false;
     if (!('flipH' in value) || value['flipH'] === undefined) return false;
     if (!('flipV' in value) || value['flipV'] === undefined) return false;
     if (!('loops' in value) || value['loops'] === undefined) return false;
+    if (!('name' in value) || value['name'] === undefined) return false;
     if (!('opacity' in value) || value['opacity'] === undefined) return false;
     if (!('origin' in value) || value['origin'] === undefined) return false;
     if (!('position' in value) || value['position'] === undefined) return false;
@@ -173,11 +183,13 @@ export function StoryboardSpriteFromJSONTyped(json: any, ignoreDiscriminator: bo
         'anchor': Vector2FromJSON(json['anchor']),
         'animation': json['animation'] === undefined ? undefined : json['animation'] === null ? null : AnimationMetaFromJSON(json['animation']),
         'color': Color4FromJSON(json['color']),
+        'commandSplitThreshold': json['commandSplitThreshold'],
         'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
         'exclude': json['exclude'],
         'flipH': json['flipH'],
         'flipV': json['flipV'],
         'loops': ((json['loops'] as Array<any>).map(StoryboardLoopFromJSON)),
+        'name': json['name'],
         'opacity': json['opacity'],
         'origin': OsbOriginFromJSON(json['origin']),
         'position': Vector2FromJSON(json['position']),
@@ -203,11 +215,13 @@ export function StoryboardSpriteToJSONTyped(value?: StoryboardSprite | null, ign
         'anchor': Vector2ToJSON(value['anchor']),
         'animation': AnimationMetaToJSON(value['animation']),
         'color': Color4ToJSON(value['color']),
+        'commandSplitThreshold': value['commandSplitThreshold'],
         'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
         'exclude': value['exclude'],
         'flipH': value['flipH'],
         'flipV': value['flipV'],
         'loops': ((value['loops'] as Array<any>).map(StoryboardLoopToJSON)),
+        'name': value['name'],
         'opacity': value['opacity'],
         'origin': OsbOriginToJSON(value['origin']),
         'position': Vector2ToJSON(value['position']),

@@ -5,9 +5,12 @@ from typing import Any, Dict, List, Optional
 
 from ..models.beatmap import Beatmap
 from ..models.boolean_operation import BooleanOperation
+from ..models.box2 import Box2
 from ..models.camera2d_input import Camera2dInput
 from ..models.camera3d_input import Camera3dInput
 from ..models.camera3d_kind import Camera3dKind
+from ..models.color4 import Color4
+from ..models.command_value import CommandValue
 from ..models.control_point import ControlPoint
 from ..models.curve_spec import CurveSpec
 from ..models.easing import Easing
@@ -33,6 +36,7 @@ from ..models.shape import Shape
 from ..models.sprite_orientation_input import SpriteOrientationInput
 from ..models.sprite_projection_input import SpriteProjectionInput
 from ..models.storyboard import Storyboard
+from ..models.storyboard_command_kind import StoryboardCommandKind
 from ..models.text_options_input import TextOptionsInput
 from ..models.vector2 import Vector2
 
@@ -142,6 +146,12 @@ depending on `kind`."""
     end: Optional[Any] = None
     # The parameter kind for a `parameter` command.
     parameter: Optional[ParameterType] = None
+    # An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    cubicBezier: Optional[List[float]] = None
+    # A typed end value (preferred over the legacy raw `end` field).
+    endValue: Optional[CommandValue] = None
+    # A typed start value (preferred over the legacy raw `start` field).
+    startValue: Optional[CommandValue] = None
 
 @dataclass
 class ControlPointValueOptions:
@@ -791,6 +801,46 @@ class Sprite3dCreateOptions:
     origin: Optional[int] = None
 
 @dataclass
+class SpriteBoundsOptions:
+    """An instance screen-bounds query."""
+    # The sprite's bitmap size in pixels.
+    size: Vector2
+    # The sample time in milliseconds.
+    time: float
+    # A custom storyboard bounds rectangle (defaults to the widescreen area).
+    bounds: Optional[Box2] = None
+    # An additional origin offset in texture pixels.
+    originOffset: Optional[Vector2] = None
+
+@dataclass
+class SpriteClearCommandsOptions:
+    """Clear commands of one kind on a sprite, optionally within a time range."""
+    # The command kind to clear.
+    kind: StoryboardCommandKind
+    # Split/trim overlapping commands at the cut boundaries (default `true`).
+    cleanCut: Optional[bool] = None
+    # The range start in milliseconds (unbounded when omitted).
+    fromTime: Optional[float] = None
+    # The range end in milliseconds (unbounded when omitted).
+    toTime: Optional[float] = None
+
+@dataclass
+class SpriteClearOptions:
+    """Clear all commands on a sprite, optionally within a time range."""
+    # Split/trim overlapping commands at the cut boundaries (default `true`).
+    cleanCut: Optional[bool] = None
+    # The range start in milliseconds (unbounded when omitted).
+    fromTime: Optional[float] = None
+    # The range end in milliseconds (unbounded when omitted).
+    toTime: Optional[float] = None
+
+@dataclass
+class SpriteExcludeOptions:
+    """Set a sprite's excluded flag."""
+    # Whether the sprite is excluded from output.
+    exclude: bool
+
+@dataclass
 class SpriteGenerateOptions:
     """A `Procedural.generate` request."""
     # The sprite anchor in local `0..1` space.
@@ -805,6 +855,42 @@ class SpriteGenerateOptions:
     projection: SpriteProjectionInput
     # The source sprite path.
     sourcePath: str
+
+@dataclass
+class SpriteInitialStateOptions:
+    """Update a sprite's initial state, name or exclusion flag."""
+    # The new initial additive flag.
+    additive: Optional[bool] = None
+    # The new initial color.
+    color: Optional[Color4] = None
+    # The new command split threshold.
+    commandSplitThreshold: Optional[float] = None
+    # The new excluded flag.
+    exclude: Optional[bool] = None
+    # The new initial horizontal-flip flag.
+    flipH: Optional[bool] = None
+    # The new initial vertical-flip flag.
+    flipV: Optional[bool] = None
+    # The new sprite name.
+    name: Optional[str] = None
+    # The new initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The new anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The new initial position.
+    position: Optional[Vector2] = None
+    # The new initial rotation in radians.
+    rotation: Optional[float] = None
+    # The new initial scale.
+    scale: Optional[Vector2] = None
+    # The new texture path.
+    texturePath: Optional[str] = None
+
+@dataclass
+class SpriteNameOptions:
+    """Set a sprite's name."""
+    # The new sprite name.
+    name: str
 
 @dataclass
 class SpriteTimeOptions:

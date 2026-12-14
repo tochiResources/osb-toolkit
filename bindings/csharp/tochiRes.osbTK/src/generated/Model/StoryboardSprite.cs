@@ -53,11 +53,13 @@ namespace tochiRes.osbTK.Model
         /// <param name="anchor">The initial origin offset in texture pixels. (required).</param>
         /// <param name="animation">Animation metadata, or &#x60;null&#x60; for a plain sprite..</param>
         /// <param name="color">The initial color. (required).</param>
+        /// <param name="commandSplitThreshold">The command split threshold for &#x60;.osb&#x60; export (&#x60;0&#x60; disables splitting). (required).</param>
         /// <param name="commands">The sprite&#39;s top-level commands. (required).</param>
         /// <param name="exclude">Whether the sprite is excluded from output (&#x60;DiscardSprite&#x60;). (required).</param>
         /// <param name="flipH">Whether the sprite starts horizontally flipped. (required).</param>
         /// <param name="flipV">Whether the sprite starts vertically flipped. (required).</param>
         /// <param name="loops">The sprite&#39;s loop groups. (required).</param>
+        /// <param name="name">The sprite&#39;s name (authoring metadata; empty by default). (required).</param>
         /// <param name="opacity">The initial opacity. (required).</param>
         /// <param name="origin">The sprite anchor origin. (required).</param>
         /// <param name="position">The initial position. (required).</param>
@@ -65,7 +67,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="scale">The initial scale. (required).</param>
         /// <param name="texturePath">The sprite&#39;s texture path (relative to the mapset). (required).</param>
         /// <param name="triggers">The sprite&#39;s trigger groups. (required).</param>
-        public StoryboardSprite(bool additive = default, Vector2 anchor = default, AnimationMeta animation = default, Color4 color = default, List<StoryboardCommand> commands = default, bool exclude = default, bool flipH = default, bool flipV = default, List<StoryboardLoop> loops = default, double opacity = default, OsbOrigin origin = default, Vector2 position = default, double rotation = default, Vector2 scale = default, string texturePath = default, List<StoryboardTrigger> triggers = default)
+        public StoryboardSprite(bool additive = default, Vector2 anchor = default, AnimationMeta animation = default, Color4 color = default, double commandSplitThreshold = default, List<StoryboardCommand> commands = default, bool exclude = default, bool flipH = default, bool flipV = default, List<StoryboardLoop> loops = default, string name = default, double opacity = default, OsbOrigin origin = default, Vector2 position = default, double rotation = default, Vector2 scale = default, string texturePath = default, List<StoryboardTrigger> triggers = default)
         {
             this.Additive = additive;
             // to ensure "anchor" is required (not null)
@@ -80,6 +82,7 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("color is a required property for StoryboardSprite and cannot be null");
             }
             this.Color = color;
+            this.CommandSplitThreshold = commandSplitThreshold;
             // to ensure "commands" is required (not null)
             if (commands == null)
             {
@@ -95,6 +98,12 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("loops is a required property for StoryboardSprite and cannot be null");
             }
             this.Loops = loops;
+            // to ensure "name" is required (not null)
+            if (name == null)
+            {
+                throw new ArgumentNullException("name is a required property for StoryboardSprite and cannot be null");
+            }
+            this.Name = name;
             this.Opacity = opacity;
             this.Origin = origin;
             // to ensure "position" is required (not null)
@@ -154,6 +163,13 @@ namespace tochiRes.osbTK.Model
         public Color4 Color { get; set; }
 
         /// <summary>
+        /// The command split threshold for &#x60;.osb&#x60; export (&#x60;0&#x60; disables splitting).
+        /// </summary>
+        /// <value>The command split threshold for &#x60;.osb&#x60; export (&#x60;0&#x60; disables splitting).</value>
+        [DataMember(Name = "commandSplitThreshold", IsRequired = true, EmitDefaultValue = true)]
+        public double CommandSplitThreshold { get; set; }
+
+        /// <summary>
         /// The sprite&#39;s top-level commands.
         /// </summary>
         /// <value>The sprite&#39;s top-level commands.</value>
@@ -187,6 +203,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The sprite&#39;s loop groups.</value>
         [DataMember(Name = "loops", IsRequired = true, EmitDefaultValue = true)]
         public List<StoryboardLoop> Loops { get; set; }
+
+        /// <summary>
+        /// The sprite&#39;s name (authoring metadata; empty by default).
+        /// </summary>
+        /// <value>The sprite&#39;s name (authoring metadata; empty by default).</value>
+        [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
+        public string Name { get; set; }
 
         /// <summary>
         /// The initial opacity.
@@ -242,11 +265,13 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Anchor: ").Append(Anchor).Append("\n");
             sb.Append("  Animation: ").Append(Animation).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  CommandSplitThreshold: ").Append(CommandSplitThreshold).Append("\n");
             sb.Append("  Commands: ").Append(Commands).Append("\n");
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
             sb.Append("  FlipH: ").Append(FlipH).Append("\n");
             sb.Append("  FlipV: ").Append(FlipV).Append("\n");
             sb.Append("  Loops: ").Append(Loops).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Opacity: ").Append(Opacity).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");

@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.ParameterType;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -54,6 +57,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class CommandRequest {
+  public static final String SERIALIZED_NAME_CUBIC_BEZIER = "cubicBezier";
+  @SerializedName(SERIALIZED_NAME_CUBIC_BEZIER)
+  @javax.annotation.Nullable
+  private List<Double> cubicBezier;
+
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nonnull
@@ -68,6 +76,11 @@ public class CommandRequest {
   @SerializedName(SERIALIZED_NAME_END_TIME)
   @javax.annotation.Nonnull
   private Double endTime;
+
+  public static final String SERIALIZED_NAME_END_VALUE = "endValue";
+  @SerializedName(SERIALIZED_NAME_END_VALUE)
+  @javax.annotation.Nullable
+  private CommandValue endValue;
 
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
@@ -99,8 +112,40 @@ public class CommandRequest {
   @javax.annotation.Nonnull
   private Double startTime;
 
+  public static final String SERIALIZED_NAME_START_VALUE = "startValue";
+  @SerializedName(SERIALIZED_NAME_START_VALUE)
+  @javax.annotation.Nullable
+  private CommandValue startValue;
+
   public CommandRequest() {
   }
+
+  public CommandRequest cubicBezier(@javax.annotation.Nullable List<Double> cubicBezier) {
+    this.cubicBezier = cubicBezier;
+    return this;
+  }
+
+  public CommandRequest addCubicBezierItem(Double cubicBezierItem) {
+    if (this.cubicBezier == null) {
+      this.cubicBezier = new ArrayList<>();
+    }
+    this.cubicBezier.add(cubicBezierItem);
+    return this;
+  }
+
+  /**
+   * An optional CSS-style cubic-bezier custom easing &#x60;[x1, y1, x2, y2]&#x60;.
+   * @return cubicBezier
+   */
+  @javax.annotation.Nullable
+  public List<Double> getCubicBezier() {
+    return cubicBezier;
+  }
+
+  public void setCubicBezier(@javax.annotation.Nullable List<Double> cubicBezier) {
+    this.cubicBezier = cubicBezier;
+  }
+
 
   public CommandRequest easing(@javax.annotation.Nonnull Easing easing) {
     this.easing = easing;
@@ -156,6 +201,25 @@ public class CommandRequest {
 
   public void setEndTime(@javax.annotation.Nonnull Double endTime) {
     this.endTime = endTime;
+  }
+
+
+  public CommandRequest endValue(@javax.annotation.Nullable CommandValue endValue) {
+    this.endValue = endValue;
+    return this;
+  }
+
+  /**
+   * A typed end value (preferred over the legacy raw &#x60;end&#x60; field).
+   * @return endValue
+   */
+  @javax.annotation.Nullable
+  public CommandValue getEndValue() {
+    return endValue;
+  }
+
+  public void setEndValue(@javax.annotation.Nullable CommandValue endValue) {
+    this.endValue = endValue;
   }
 
 
@@ -275,6 +339,25 @@ public class CommandRequest {
   }
 
 
+  public CommandRequest startValue(@javax.annotation.Nullable CommandValue startValue) {
+    this.startValue = startValue;
+    return this;
+  }
+
+  /**
+   * A typed start value (preferred over the legacy raw &#x60;start&#x60; field).
+   * @return startValue
+   */
+  @javax.annotation.Nullable
+  public CommandValue getStartValue() {
+    return startValue;
+  }
+
+  public void setStartValue(@javax.annotation.Nullable CommandValue startValue) {
+    this.startValue = startValue;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -285,15 +368,18 @@ public class CommandRequest {
       return false;
     }
     CommandRequest commandRequest = (CommandRequest) o;
-    return Objects.equals(this.easing, commandRequest.easing) &&
+    return Objects.equals(this.cubicBezier, commandRequest.cubicBezier) &&
+        Objects.equals(this.easing, commandRequest.easing) &&
         Objects.equals(this.end, commandRequest.end) &&
         Objects.equals(this.endTime, commandRequest.endTime) &&
+        Objects.equals(this.endValue, commandRequest.endValue) &&
         Objects.equals(this.kind, commandRequest.kind) &&
         Objects.equals(this.layer, commandRequest.layer) &&
         Objects.equals(this.parameter, commandRequest.parameter) &&
         Objects.equals(this.sprite, commandRequest.sprite) &&
         Objects.equals(this.start, commandRequest.start) &&
-        Objects.equals(this.startTime, commandRequest.startTime);
+        Objects.equals(this.startTime, commandRequest.startTime) &&
+        Objects.equals(this.startValue, commandRequest.startValue);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -302,7 +388,7 @@ public class CommandRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(easing, end, endTime, kind, layer, parameter, sprite, start, startTime);
+    return Objects.hash(cubicBezier, easing, end, endTime, endValue, kind, layer, parameter, sprite, start, startTime, startValue);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -316,15 +402,18 @@ public class CommandRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CommandRequest {\n");
+    sb.append("    cubicBezier: ").append(toIndentedString(cubicBezier)).append("\n");
     sb.append("    easing: ").append(toIndentedString(easing)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
+    sb.append("    endValue: ").append(toIndentedString(endValue)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    parameter: ").append(toIndentedString(parameter)).append("\n");
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    start: ").append(toIndentedString(start)).append("\n");
     sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
+    sb.append("    startValue: ").append(toIndentedString(startValue)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -343,7 +432,7 @@ public class CommandRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("easing", "end", "endTime", "kind", "layer", "parameter", "sprite", "start", "startTime"));
+    openapiFields = new HashSet<String>(Arrays.asList("cubicBezier", "easing", "end", "endTime", "endValue", "kind", "layer", "parameter", "sprite", "start", "startTime", "startValue"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("easing", "endTime", "kind", "layer", "sprite", "startTime"));
@@ -377,14 +466,26 @@ public class CommandRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("cubicBezier") != null && !jsonObj.get("cubicBezier").isJsonNull() && !jsonObj.get("cubicBezier").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cubicBezier` to be an array in the JSON string but got `%s`", jsonObj.get("cubicBezier").toString()));
+      }
       // validate the required field `easing`
       Easing.validateJsonElement(jsonObj.get("easing"));
+      // validate the optional field `endValue`
+      if (jsonObj.get("endValue") != null && !jsonObj.get("endValue").isJsonNull()) {
+        CommandValue.validateJsonElement(jsonObj.get("endValue"));
+      }
       if (!jsonObj.get("kind").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `kind` to be a primitive type in the JSON string but got `%s`", jsonObj.get("kind").toString()));
       }
       // validate the optional field `parameter`
       if (jsonObj.get("parameter") != null && !jsonObj.get("parameter").isJsonNull()) {
         ParameterType.validateJsonElement(jsonObj.get("parameter"));
+      }
+      // validate the optional field `startValue`
+      if (jsonObj.get("startValue") != null && !jsonObj.get("startValue").isJsonNull()) {
+        CommandValue.validateJsonElement(jsonObj.get("startValue"));
       }
   }
 

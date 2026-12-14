@@ -130,6 +130,87 @@ public class SdkTests
     }
 
     [Fact]
+    public void EditsSpriteCommandsStatsBoundsAndState()
+    {
+        using Entry.Storyboarding.Runtime runtime = new();
+        Client.Runtime.Sprite sprite = runtime
+            .Layer(OsbLayer.Foreground)
+            .CreateSprite("sb/dot.png", OsbOrigin.Centre, new Vector2 { X = 320, Y = 240 });
+        sprite.Move(0, 1000, new Vector2 { X = 0, Y = 0 }, new Vector2 { X = 100, Y = 0 });
+        sprite.Command(
+            new CommandOptions
+            {
+                Kind = "fade",
+                StartTime = 0,
+                EndTime = 1000,
+                Easing = Easing.OutQuad,
+                Start = 0.0,
+                End = 1.0,
+                CubicBezier = new List<double> { 0.42, 0.0, 0.58, 1.0 },
+            }
+        );
+        Assert.Equal(50.0, sprite.PositionAt(500).X, 4);
+        SpriteCommandsResult commands = sprite.Commands();
+        Assert.Equal(2, commands.Commands.Count);
+        StoryboardCommand fade = commands.Commands.Single(command => command.Kind == StoryboardCommandKind.Fade);
+        Assert.Equal(new List<double> { 0.42, 0.0, 0.58, 1.0 }, fade.CubicBezier);
+        SpriteCommandStats stats = sprite.CommandStats();
+        Assert.Equal(2, stats.CommandCount);
+        Assert.Equal(2.0, stats.CommandCost);
+        Assert.True(stats.HasMoveCommand);
+        Assert.True(stats.HasFadeCommand);
+        Assert.True(sprite.IsActive(500));
+        Assert.False(sprite.IsActive(1500));
+        TimeRangeResult range = sprite.TimeRange();
+        Assert.Equal(0.0, range.Start);
+        Assert.Equal(1000.0, range.End);
+        Assert.True(
+            sprite.InScreenBounds(
+                new SpriteBoundsOptions
+                {
+                    Time = 500,
+                    Size = new Vector2 { X = 100, Y = 100 },
+                }
+            )
+        );
+        SpriteInfo updated = sprite.SetInitialState(
+            new SpriteInitialStateOptions
+            {
+                Name = "Dot",
+                TexturePath = "sb/new.png",
+                Position = new Vector2 { X = 10, Y = 20 },
+                Exclude = true,
+                CommandSplitThreshold = 5,
+                Opacity = 0.5,
+            }
+        );
+        Assert.Equal("Dot", updated.Name);
+        Assert.Equal("sb/new.png", updated.TexturePath);
+        Assert.True(updated.Exclude);
+        Assert.Equal(5.0, updated.CommandSplitThreshold);
+        sprite.SetName("Renamed");
+        sprite.SetExclude(false);
+        SpriteInfo info = sprite.Info();
+        Assert.Equal("Renamed", info.Name);
+        Assert.False(info.Exclude);
+        Assert.True(
+            sprite.ClearCommands(
+                new SpriteClearCommandsOptions
+                {
+                    Kind = StoryboardCommandKind.Fade,
+                    FromTime = 200,
+                    ToTime = 800,
+                    CleanCut = true,
+                }
+            )
+        );
+        SpriteCommandStats afterCut = sprite.CommandStats();
+        Assert.Equal(2, afterCut.ByKind.Single(entry => entry.Kind == StoryboardCommandKind.Fade).Count);
+        Assert.True(sprite.ClearAllCommands());
+        Assert.Empty(sprite.Commands().Commands);
+    }
+
+    [Fact]
     public void SamplesAnimationsAndLoopGroups()
     {
         using Entry.Storyboarding.Runtime runtime = new();

@@ -21,6 +21,8 @@ var _ MappedNullable = &StoryboardCommand{}
 
 // StoryboardCommand A single time-based command on a sprite timeline.
 type StoryboardCommand struct {
+	// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+	CubicBezier []float64 `json:"cubicBezier,omitempty"`
 	// The easing function.
 	Easing Easing `json:"easing"`
 	// The end value.
@@ -58,6 +60,39 @@ func NewStoryboardCommand(easing Easing, end CommandValue, endTime float64, kind
 func NewStoryboardCommandWithDefaults() *StoryboardCommand {
 	this := StoryboardCommand{}
 	return &this
+}
+
+// GetCubicBezier returns the CubicBezier field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardCommand) GetCubicBezier() []float64 {
+	if o == nil {
+		var ret []float64
+		return ret
+	}
+	return o.CubicBezier
+}
+
+// GetCubicBezierOk returns a tuple with the CubicBezier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardCommand) GetCubicBezierOk() ([]float64, bool) {
+	if o == nil || IsNil(o.CubicBezier) {
+		return nil, false
+	}
+	return o.CubicBezier, true
+}
+
+// HasCubicBezier returns a boolean if a field has been set.
+func (o *StoryboardCommand) HasCubicBezier() bool {
+	if o != nil && !IsNil(o.CubicBezier) {
+		return true
+	}
+
+	return false
+}
+
+// SetCubicBezier gets a reference to the given []float64 and assigns it to the CubicBezier field.
+func (o *StoryboardCommand) SetCubicBezier(v []float64) {
+	o.CubicBezier = v
 }
 
 // GetEasing returns the Easing field value
@@ -214,6 +249,9 @@ func (o StoryboardCommand) MarshalJSON() ([]byte, error) {
 
 func (o StoryboardCommand) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.CubicBezier != nil {
+		toSerialize["cubicBezier"] = o.CubicBezier
+	}
 	toSerialize["easing"] = o.Easing
 	toSerialize["end"] = o.End
 	toSerialize["endTime"] = o.EndTime

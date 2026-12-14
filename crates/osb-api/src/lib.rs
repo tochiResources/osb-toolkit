@@ -82,7 +82,9 @@ pub use request::{
     HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomRequest, SampleExcludeRequest,
     SampleHandleRequest, Scene3dGenerateRequest, SegmentAddIndexRequest,
     SegmentChangePositionRequest, SegmentRequest, SegmentReverseDepthRequest, SimplifyRequest,
-    SpriteTimeRequest, StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
+    SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
+    SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, StartLoopGroupRequest,
+    StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 pub use response::{
     AudioDurationResult, BoolResult, EasingResult, ErrorResult, FftResult, ImportOsbResult,
@@ -106,8 +108,9 @@ pub use scene_ops::{
     TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
 pub use storyboard::{
-    CommandValue, ParameterValue, Storyboard, StoryboardCommand, StoryboardCommandKind,
-    StoryboardLayer, StoryboardLoop, StoryboardSample, StoryboardSprite, StoryboardTrigger,
+    CommandKindStats, CommandValue, ParameterValue, SpriteCommandStats, SpriteCommandsResult,
+    Storyboard, StoryboardCommand, StoryboardCommandKind, StoryboardLayer, StoryboardLoop,
+    StoryboardSample, StoryboardSprite, StoryboardTrigger,
 };
 pub use storyboarding2d::{
     Camera2dInput, Channel2d, Keyframe2d, Line2dInput, Mesh2dInput, Node2dInput,

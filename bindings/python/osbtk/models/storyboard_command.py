@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.command_value import CommandValue
 from osbtk.models.easing import Easing
 from osbtk.models.storyboard_command_kind import StoryboardCommandKind
@@ -30,13 +30,14 @@ class StoryboardCommand(BaseModel):
     """
     A single time-based command on a sprite timeline.
     """ # noqa: E501
+    cubic_bezier: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.", alias="cubicBezier")
     easing: Easing = Field(description="The easing function.")
     end: CommandValue = Field(description="The end value.")
     end_time: Union[StrictFloat, StrictInt] = Field(description="The end time in milliseconds.", alias="endTime")
     kind: StoryboardCommandKind = Field(description="The command kind.")
     start: CommandValue = Field(description="The start value.")
     start_time: Union[StrictFloat, StrictInt] = Field(description="The start time in milliseconds.", alias="startTime")
-    __properties: ClassVar[List[str]] = ["easing", "end", "endTime", "kind", "start", "startTime"]
+    __properties: ClassVar[List[str]] = ["cubicBezier", "easing", "end", "endTime", "kind", "start", "startTime"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +84,11 @@ class StoryboardCommand(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of start
         if self.start:
             _dict['start'] = self.start.to_dict()
+        # set to None if cubic_bezier (nullable) is None
+        # and model_fields_set contains the field
+        if self.cubic_bezier is None and "cubic_bezier" in self.model_fields_set:
+            _dict['cubicBezier'] = None
+
         return _dict
 
     @classmethod
@@ -95,6 +101,7 @@ class StoryboardCommand(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "cubicBezier": obj.get("cubicBezier"),
             "easing": obj.get("easing"),
             "end": CommandValue.from_dict(obj["end"]) if obj.get("end") is not None else None,
             "endTime": obj.get("endTime"),

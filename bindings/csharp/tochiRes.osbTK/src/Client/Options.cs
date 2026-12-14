@@ -186,6 +186,11 @@ public sealed class Camera3dStateOptions
 public sealed class CommandOptions
 {
     /// <summary>
+    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    /// </summary>
+    public List<double> CubicBezier { get; set; }
+
+    /// <summary>
     /// The easing function.
     /// </summary>
     public Easing Easing { get; set; }
@@ -199,6 +204,11 @@ public sealed class CommandOptions
     /// The command end time in milliseconds.
     /// </summary>
     public double EndTime { get; set; }
+
+    /// <summary>
+    /// A typed end value (preferred over the legacy raw `end` field).
+    /// </summary>
+    public CommandValue EndValue { get; set; }
 
     /// <summary>
     /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
@@ -221,6 +231,11 @@ public sealed class CommandOptions
     /// The command start time in milliseconds.
     /// </summary>
     public double StartTime { get; set; }
+
+    /// <summary>
+    /// A typed start value (preferred over the legacy raw `start` field).
+    /// </summary>
+    public CommandValue StartValue { get; set; }
 }
 
 /// <summary>
@@ -1548,6 +1563,90 @@ public sealed class Sprite3dCreateOptions
 }
 
 /// <summary>
+/// An instance screen-bounds query.
+/// </summary>
+public sealed class SpriteBoundsOptions
+{
+    /// <summary>
+    /// A custom storyboard bounds rectangle (defaults to the widescreen area).
+    /// </summary>
+    public Box2 Bounds { get; set; }
+
+    /// <summary>
+    /// An additional origin offset in texture pixels.
+    /// </summary>
+    public Vector2 OriginOffset { get; set; }
+
+    /// <summary>
+    /// The sprite's bitmap size in pixels.
+    /// </summary>
+    public Vector2 Size { get; set; }
+
+    /// <summary>
+    /// The sample time in milliseconds.
+    /// </summary>
+    public double Time { get; set; }
+}
+
+/// <summary>
+/// Clear commands of one kind on a sprite, optionally within a time range.
+/// </summary>
+public sealed class SpriteClearCommandsOptions
+{
+    /// <summary>
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    /// </summary>
+    public bool? CleanCut { get; set; }
+
+    /// <summary>
+    /// The range start in milliseconds (unbounded when omitted).
+    /// </summary>
+    public double? FromTime { get; set; }
+
+    /// <summary>
+    /// The command kind to clear.
+    /// </summary>
+    public StoryboardCommandKind Kind { get; set; }
+
+    /// <summary>
+    /// The range end in milliseconds (unbounded when omitted).
+    /// </summary>
+    public double? ToTime { get; set; }
+}
+
+/// <summary>
+/// Clear all commands on a sprite, optionally within a time range.
+/// </summary>
+public sealed class SpriteClearOptions
+{
+    /// <summary>
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    /// </summary>
+    public bool? CleanCut { get; set; }
+
+    /// <summary>
+    /// The range start in milliseconds (unbounded when omitted).
+    /// </summary>
+    public double? FromTime { get; set; }
+
+    /// <summary>
+    /// The range end in milliseconds (unbounded when omitted).
+    /// </summary>
+    public double? ToTime { get; set; }
+}
+
+/// <summary>
+/// Set a sprite's excluded flag.
+/// </summary>
+public sealed class SpriteExcludeOptions
+{
+    /// <summary>
+    /// Whether the sprite is excluded from output.
+    /// </summary>
+    public bool Exclude { get; set; }
+}
+
+/// <summary>
 /// A `Procedural.generate` request.
 /// </summary>
 public sealed class SpriteGenerateOptions
@@ -1581,6 +1680,88 @@ public sealed class SpriteGenerateOptions
     /// The source sprite path.
     /// </summary>
     public string SourcePath { get; set; }
+}
+
+/// <summary>
+/// Update a sprite's initial state, name or exclusion flag.
+/// </summary>
+public sealed class SpriteInitialStateOptions
+{
+    /// <summary>
+    /// The new initial additive flag.
+    /// </summary>
+    public bool? Additive { get; set; }
+
+    /// <summary>
+    /// The new initial color.
+    /// </summary>
+    public Color4 Color { get; set; }
+
+    /// <summary>
+    /// The new command split threshold.
+    /// </summary>
+    public double? CommandSplitThreshold { get; set; }
+
+    /// <summary>
+    /// The new excluded flag.
+    /// </summary>
+    public bool? Exclude { get; set; }
+
+    /// <summary>
+    /// The new initial horizontal-flip flag.
+    /// </summary>
+    public bool? FlipH { get; set; }
+
+    /// <summary>
+    /// The new initial vertical-flip flag.
+    /// </summary>
+    public bool? FlipV { get; set; }
+
+    /// <summary>
+    /// The new sprite name.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The new initial opacity in `0..=1`.
+    /// </summary>
+    public double? Opacity { get; set; }
+
+    /// <summary>
+    /// The new anchor origin.
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The new initial position.
+    /// </summary>
+    public Vector2 Position { get; set; }
+
+    /// <summary>
+    /// The new initial rotation in radians.
+    /// </summary>
+    public double? Rotation { get; set; }
+
+    /// <summary>
+    /// The new initial scale.
+    /// </summary>
+    public Vector2 Scale { get; set; }
+
+    /// <summary>
+    /// The new texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
+/// Set a sprite's name.
+/// </summary>
+public sealed class SpriteNameOptions
+{
+    /// <summary>
+    /// The new sprite name.
+    /// </summary>
+    public string Name { get; set; }
 }
 
 /// <summary>

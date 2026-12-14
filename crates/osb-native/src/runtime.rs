@@ -5,12 +5,14 @@
 //! OpenAPI contract and, for compatibility, their legacy numeric ids.
 
 use osb_api::{
-    AnimationMeta, AudioDurationResult, Beatmap, BeatmapsResult, BoolResult, ControlPoint,
-    ControlPointsResult, FftResult, FrameIndexResult, Handle, HitObject, HitObjectsResult,
-    ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult, RandomResult, SampleHandle,
-    SampleInfo, SamplesResult, ScalarResult, SegmentCleanResult, SegmentDiscardResult,
-    SegmentIndexesResult, SpriteCountResult, SpriteInfo, SpriteState, SpritesResult,
-    Storyboard as ApiStoryboard, StringResult, TimingPointsResult, TimingTick, TimingTicksResult,
+    AnimationMeta, AudioDurationResult, Beatmap, BeatmapsResult, BoolResult, CommandKindStats,
+    ControlPoint, ControlPointsResult, FftResult, FrameIndexResult, Handle, HitObject,
+    HitObjectsResult, ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult, RandomResult,
+    SampleHandle, SampleInfo, SamplesResult, ScalarResult, SegmentCleanResult,
+    SegmentDiscardResult, SegmentIndexesResult, SpriteCommandStats, SpriteCommandsResult,
+    SpriteCountResult, SpriteInfo, SpriteState, SpritesResult, Storyboard as ApiStoryboard,
+    StoryboardCommandKind, StoryboardLoop, StoryboardTrigger, StringResult, TimeRangeResult,
+    TimingPointsResult, TimingTick, TimingTicksResult,
 };
 use osb_api::{
     OsbLayer as ApiLayer, OsbLoopType as ApiLoopType, OsbOrigin as ApiOrigin,
@@ -20,8 +22,8 @@ use osb_runtime::context::Context;
 use osb_runtime::mapset::{parse_osu, parse_osu_file};
 use osb_runtime::math::{Color4, Vec2};
 use osb_runtime::storyboarding::{
-    LayerHandle as RuntimeLayerHandle, OsbLayer, OsbLoopType, OsbOrigin, ParameterType,
-    SpriteHandle, Storyboard,
+    CommandType, LayerHandle as RuntimeLayerHandle, OsbLayer, OsbLoopType, OsbOrigin,
+    ParameterType, SpriteHandle, Storyboard,
 };
 use serde_json::Value;
 
@@ -135,6 +137,16 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Audio.getFft" => get_fft(runtime, &value),
         "Sprite.stateAt" => sprite_state_at(runtime, &value),
         "Sprite.info" => sprite_info(runtime, &value),
+        "Sprite.commands" => sprite_commands(runtime, &value),
+        "Sprite.commandStats" => sprite_command_stats(runtime, &value),
+        "Sprite.clearAllCommands" => sprite_clear_all_commands(runtime, &value),
+        "Sprite.clearCommands" => sprite_clear_commands(runtime, &value),
+        "Sprite.isActive" => sprite_is_active(runtime, &value),
+        "Sprite.inScreenBounds" => sprite_in_screen_bounds(runtime, &value),
+        "Sprite.timeRange" => sprite_time_range(runtime, &value),
+        "Sprite.setInitialState" => sprite_set_initial_state(runtime, &value),
+        "Sprite.setName" => sprite_set_name(runtime, &value),
+        "Sprite.setExclude" => sprite_set_exclude(runtime, &value),
         "Generator.random" => random(runtime, &value),
         "Core.applyEasing" => apply_easing(&value),
         "Generator.spriteCount" => to_json(&SpriteCountResult {
@@ -539,10 +551,58 @@ fn create_animation(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     })
 }
 
+fn command_value_to_raw(value: &osb_api::CommandValue) -> Value {
+    match value {
+        osb_api::CommandValue::Scalar(number) => serde_json::json!(number),
+        osb_api::CommandValue::Vector2(point) => {
+            serde_json::json!({ "x": point.x, "y": point.y })
+        }
+        osb_api::CommandValue::Color(color) => serde_json::json!({
+            "r": color.r,
+            "g": color.g,
+            "b": color.b,
+            "a": color.a
+        }),
+        osb_api::CommandValue::Parameter(parameter) => match parameter {
+            osb_api::ParameterValue::FlipHorizontal(amount)
+            | osb_api::ParameterValue::FlipVertical(amount)
+            | osb_api::ParameterValue::Additive(amount) => serde_json::json!(amount),
+        },
+        osb_api::CommandValue::None => Value::Null,
+    }
+}
+
+fn runtime_command_kind(kind: &str) -> Option<CommandType> {
+    match kind {
+        "move" => Some(CommandType::Move),
+        "moveX" => Some(CommandType::MoveX),
+        "moveY" => Some(CommandType::MoveY),
+        "scale" => Some(CommandType::Scale),
+        "scaleVec" => Some(CommandType::ScaleVec),
+        "rotate" => Some(CommandType::Rotate),
+        "fade" => Some(CommandType::Fade),
+        "color" => Some(CommandType::Color),
+        "colorHsb" => Some(CommandType::ColorHsb),
+        "anchor" => Some(CommandType::Anchor),
+        "flipH" | "flipV" | "additive" | "parameter" => Some(CommandType::Parameter),
+        _ => None,
+    }
+}
+
 fn command(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = handle(value) else {
         return error_json("Sprite.command requires `layer`/`sprite`");
     };
+    let mut owned = value.clone();
+    for (typed, raw) in [("startValue", "start"), ("endValue", "end")] {
+        if let Some(typed_value) = value.get(typed) {
+            if let Ok(parsed) = serde_json::from_value::<osb_api::CommandValue>(typed_value.clone())
+            {
+                owned[raw] = command_value_to_raw(&parsed);
+            }
+        }
+    }
+    let value = &owned;
     let start = scalar(value, "startTime");
     let end = value
         .get("endTime")
@@ -550,7 +610,8 @@ fn command(runtime: &mut OsbTKRuntime, value: &Value) -> String {
         .unwrap_or(start);
     let easing = easing(value);
     let commands = &mut runtime.storyboard;
-    match value.get("kind").and_then(Value::as_str).unwrap_or("") {
+    let kind_name = value.get("kind").and_then(Value::as_str).unwrap_or("");
+    match kind_name {
         "move" => commands.move_(
             handle,
             start,
@@ -650,6 +711,17 @@ fn command(runtime: &mut OsbTKRuntime, value: &Value) -> String {
             )
         }
         other => return error_json(&format!("unknown command: {other}")),
+    }
+    if let Some(cubic) = value
+        .get("cubicBezier")
+        .and_then(|value| serde_json::from_value::<[f64; 4]>(value.clone()).ok())
+    {
+        if let Some(kind) = runtime_command_kind(kind_name) {
+            runtime
+                .storyboard
+                .sprite_mut(handle)
+                .set_last_cubic_bezier(kind, Some(cubic));
+        }
     }
     to_json(&OkResult { ok: true })
 }
@@ -935,9 +1007,11 @@ fn sprite_info_value(
     sprite_index: usize,
     sprite: &osb_runtime::storyboarding::OsbSprite,
 ) -> SpriteInfo {
+    let (start_time, end_time) = sprite.command_time_span().unwrap_or((0.0, 0.0));
     SpriteInfo {
         layer,
         sprite: sprite_index,
+        name: sprite.name.clone(),
         texture_path: sprite.texture_path.clone(),
         origin: sprite.origin,
         position: sprite.initial_position,
@@ -948,6 +1022,10 @@ fn sprite_info_value(
         additive: sprite.additive,
         flip_h: sprite.flip_h,
         flip_v: sprite.flip_v,
+        exclude: sprite.exclude,
+        command_split_threshold: sprite.command_split_threshold,
+        start_time,
+        end_time,
         animation: sprite.animation.map(AnimationMeta::from),
         loop_count: sprite.loops().len(),
         trigger_count: sprite.triggers().len(),
@@ -960,6 +1038,272 @@ fn sprite_info(runtime: &OsbTKRuntime, value: &Value) -> String {
     };
     let sprite = runtime.storyboard.sprite(handle);
     to_json(&sprite_info_value(handle.layer, handle.sprite, sprite))
+}
+
+fn api_command_kind_to_runtime(kind: StoryboardCommandKind) -> CommandType {
+    match kind {
+        StoryboardCommandKind::Move => CommandType::Move,
+        StoryboardCommandKind::MoveX => CommandType::MoveX,
+        StoryboardCommandKind::MoveY => CommandType::MoveY,
+        StoryboardCommandKind::Scale => CommandType::Scale,
+        StoryboardCommandKind::ScaleVec => CommandType::ScaleVec,
+        StoryboardCommandKind::Rotate => CommandType::Rotate,
+        StoryboardCommandKind::Fade => CommandType::Fade,
+        StoryboardCommandKind::Color => CommandType::Color,
+        StoryboardCommandKind::ColorHsb => CommandType::ColorHsb,
+        StoryboardCommandKind::Parameter => CommandType::Parameter,
+        StoryboardCommandKind::Anchor => CommandType::Anchor,
+    }
+}
+
+fn sprite_commands(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.commands requires `layer`/`sprite`");
+    };
+    let sprite = runtime.storyboard.sprite(handle);
+    let commands = osb_api::storyboard::commands_to_wire(sprite.commands());
+    let loops: Vec<StoryboardLoop> = sprite.loops().iter().map(StoryboardLoop::from).collect();
+    let triggers: Vec<StoryboardTrigger> = sprite
+        .triggers()
+        .iter()
+        .map(StoryboardTrigger::from)
+        .collect();
+    to_json(&SpriteCommandsResult {
+        commands,
+        loops,
+        triggers,
+    })
+}
+
+fn sprite_command_stats(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.commandStats requires `layer`/`sprite`");
+    };
+    let sprite = runtime.storyboard.sprite(handle);
+    let (start_time, end_time) = sprite.command_time_span().unwrap_or((0.0, 0.0));
+    let kinds: [(StoryboardCommandKind, CommandType); 11] = [
+        (StoryboardCommandKind::Move, CommandType::Move),
+        (StoryboardCommandKind::MoveX, CommandType::MoveX),
+        (StoryboardCommandKind::MoveY, CommandType::MoveY),
+        (StoryboardCommandKind::Scale, CommandType::Scale),
+        (StoryboardCommandKind::ScaleVec, CommandType::ScaleVec),
+        (StoryboardCommandKind::Rotate, CommandType::Rotate),
+        (StoryboardCommandKind::Fade, CommandType::Fade),
+        (StoryboardCommandKind::Color, CommandType::Color),
+        (StoryboardCommandKind::ColorHsb, CommandType::ColorHsb),
+        (StoryboardCommandKind::Parameter, CommandType::Parameter),
+        (StoryboardCommandKind::Anchor, CommandType::Anchor),
+    ];
+    let by_kind: Vec<CommandKindStats> = kinds
+        .iter()
+        .map(|(api_kind, runtime_kind)| {
+            let count = sprite
+                .commands()
+                .get(runtime_kind)
+                .map(Vec::len)
+                .unwrap_or(0);
+            CommandKindStats {
+                kind: *api_kind,
+                count,
+                cost: count as f64,
+            }
+        })
+        .collect();
+    let has = |kind| sprite.has_command_kind(kind);
+    to_json(&SpriteCommandStats {
+        command_count: sprite.command_count(),
+        command_cost: sprite.command_cost() as f64,
+        start_time,
+        end_time,
+        loop_count: sprite.loops().len(),
+        trigger_count: sprite.triggers().len(),
+        has_incompatible_commands: sprite.has_incompatible_commands(),
+        has_overlapped_commands: sprite.has_overlapped_commands(),
+        has_color_command: has(CommandType::Color) || has(CommandType::ColorHsb),
+        has_fade_command: has(CommandType::Fade),
+        has_scale_command: has(CommandType::Scale),
+        has_scale_vec_command: has(CommandType::ScaleVec),
+        has_parameter_command: has(CommandType::Parameter),
+        has_move_command: has(CommandType::Move),
+        has_move_x_command: has(CommandType::MoveX),
+        has_move_y_command: has(CommandType::MoveY),
+        has_rotate_command: has(CommandType::Rotate),
+        has_anchor_command: has(CommandType::Anchor),
+        by_kind,
+    })
+}
+
+fn sprite_clear_all_commands(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SpriteClearRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.clearAllCommands requires `layer`/`sprite`");
+    };
+    let Some(sprite) = runtime.storyboard.sprite_mut_opt(handle) else {
+        return error_json("Sprite.clearAllCommands: unknown sprite handle");
+    };
+    let cleared = sprite.clear_commands(
+        None,
+        request.from_time,
+        request.to_time,
+        request.clean_cut.unwrap_or(true),
+    );
+    to_json(&BoolResult { value: cleared })
+}
+
+fn sprite_clear_commands(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SpriteClearCommandsRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.clearCommands requires `layer`/`sprite`");
+    };
+    let kind = api_command_kind_to_runtime(request.kind);
+    let Some(sprite) = runtime.storyboard.sprite_mut_opt(handle) else {
+        return error_json("Sprite.clearCommands: unknown sprite handle");
+    };
+    let cleared = sprite.clear_commands(
+        Some(&[kind]),
+        request.from_time,
+        request.to_time,
+        request.clean_cut.unwrap_or(true),
+    );
+    to_json(&BoolResult { value: cleared })
+}
+
+fn sprite_is_active(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.isActive requires `layer`/`sprite`");
+    };
+    to_json(&BoolResult {
+        value: runtime
+            .storyboard
+            .sprite(handle)
+            .is_active_at(scalar(value, "time")),
+    })
+}
+
+fn sprite_in_screen_bounds(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SpriteBoundsRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.inScreenBounds requires `layer`/`sprite`");
+    };
+    let size = Vec2::new(request.size.x, request.size.y);
+    let origin_offset = request
+        .origin_offset
+        .map(|point| Vec2::new(point.x, point.y))
+        .unwrap_or(Vec2::ZERO);
+    let in_bounds = runtime.storyboard.sprite(handle).in_bounds_at(
+        request.time,
+        size,
+        origin_offset,
+        request.bounds,
+    );
+    to_json(&BoolResult { value: in_bounds })
+}
+
+fn sprite_time_range(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.timeRange requires `layer`/`sprite`");
+    };
+    let span = runtime.storyboard.sprite(handle).command_time_span();
+    to_json(&TimeRangeResult {
+        start: span.map(|(start, _)| start),
+        end: span.map(|(_, end)| end),
+    })
+}
+
+fn sprite_set_initial_state(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SpriteInitialStateRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.setInitialState requires `layer`/`sprite`");
+    };
+    let Some(sprite) = runtime.storyboard.sprite_mut_opt(handle) else {
+        return error_json("Sprite.setInitialState: unknown sprite handle");
+    };
+    if let Some(name) = request.name {
+        sprite.name = name;
+    }
+    if let Some(texture_path) = request.texture_path {
+        sprite.texture_path = texture_path;
+    }
+    if let Some(origin) = request.origin {
+        sprite.origin = origin;
+    }
+    if let Some(position) = request.position {
+        sprite.initial_position = Vec2::new(position.x, position.y);
+    }
+    if let Some(scale) = request.scale {
+        sprite.initial_scale = Vec2::new(scale.x, scale.y);
+    }
+    if let Some(rotation) = request.rotation {
+        sprite.initial_rotation = rotation;
+    }
+    if let Some(opacity) = request.opacity {
+        sprite.initial_opacity = opacity;
+    }
+    if let Some(color) = request.color {
+        sprite.initial_color = color;
+    }
+    if let Some(additive) = request.additive {
+        sprite.additive = additive;
+    }
+    if let Some(flip_h) = request.flip_h {
+        sprite.flip_h = flip_h;
+    }
+    if let Some(flip_v) = request.flip_v {
+        sprite.flip_v = flip_v;
+    }
+    if let Some(exclude) = request.exclude {
+        sprite.exclude = exclude;
+    }
+    if let Some(threshold) = request.command_split_threshold {
+        sprite.command_split_threshold = threshold;
+    }
+    to_json(&sprite_info_value(
+        handle.layer,
+        handle.sprite,
+        runtime.storyboard.sprite(handle),
+    ))
+}
+
+fn sprite_set_name(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SpriteNameRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.setName requires `layer`/`sprite`");
+    };
+    let Some(sprite) = runtime.storyboard.sprite_mut_opt(handle) else {
+        return error_json("Sprite.setName: unknown sprite handle");
+    };
+    sprite.name = request.name;
+    to_json(&OkResult { ok: true })
+}
+
+fn sprite_set_exclude(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SpriteExcludeRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.setExclude requires `layer`/`sprite`");
+    };
+    let Some(sprite) = runtime.storyboard.sprite_mut_opt(handle) else {
+        return error_json("Sprite.setExclude: unknown sprite handle");
+    };
+    sprite.exclude = request.exclude;
+    to_json(&OkResult { ok: true })
 }
 
 fn animation_info(runtime: &OsbTKRuntime, value: &Value) -> String {
@@ -1577,5 +1921,155 @@ mod transaction_tests {
         );
         assert_eq!(current["version"], "Easy");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+    #[test]
+    fn edits_sprite_commands_state_and_bounds() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let handle = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer.createSprite", "layer": "Foreground", "path": "sb/dot.png",
+                "origin": "Centre", "position": { "x": 320, "y": 240 }
+            }),
+        );
+        let layer = handle["layer"].as_u64().unwrap();
+        let sprite = handle["sprite"].as_u64().unwrap();
+        run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sprite.command", "kind": "move", "layer": layer, "sprite": sprite,
+                "startTime": 0, "endTime": 1000, "easing": "None",
+                "startValue": { "kind": "vector2", "value": { "x": 0, "y": 0 } },
+                "endValue": { "kind": "vector2", "value": { "x": 100, "y": 0 } }
+            }),
+        );
+        run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sprite.command", "kind": "fade", "layer": layer, "sprite": sprite,
+                "startTime": 0, "endTime": 1000, "easing": "OutQuad",
+                "start": 0, "end": 1,
+                "cubicBezier": [0.42, 0.0, 0.58, 1.0]
+            }),
+        );
+        let state = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.stateAt", "layer": layer, "sprite": sprite, "time": 500 }),
+        );
+        assert_eq!(state["position"]["x"], 50.0);
+        assert!((state["opacity"].as_f64().unwrap() - 0.5).abs() < 0.15);
+
+        let commands = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.commands", "layer": layer, "sprite": sprite }),
+        );
+        assert_eq!(commands["commands"].as_array().unwrap().len(), 2);
+        let fade = commands["commands"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|command| command["kind"] == "fade")
+            .unwrap();
+        assert_eq!(
+            fade["cubicBezier"],
+            serde_json::json!([0.42, 0.0, 0.58, 1.0])
+        );
+        assert_eq!(fade["start"]["kind"], "scalar");
+
+        let stats = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.commandStats", "layer": layer, "sprite": sprite }),
+        );
+        assert_eq!(stats["commandCount"], 2);
+        assert_eq!(stats["commandCost"], 2.0);
+        assert_eq!(stats["startTime"], 0.0);
+        assert_eq!(stats["endTime"], 1000.0);
+        assert_eq!(stats["hasMoveCommand"], true);
+        assert_eq!(stats["hasFadeCommand"], true);
+        assert_eq!(stats["hasIncompatibleCommands"], false);
+        assert_eq!(stats["hasOverlappedCommands"], false);
+        let active = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.isActive", "layer": layer, "sprite": sprite, "time": 500 }),
+        );
+        assert_eq!(active["value"], true);
+        let inactive = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.isActive", "layer": layer, "sprite": sprite, "time": 1500 }),
+        );
+        assert_eq!(inactive["value"], false);
+        let range = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.timeRange", "layer": layer, "sprite": sprite }),
+        );
+        assert_eq!(range["start"], 0.0);
+        assert_eq!(range["end"], 1000.0);
+        let bounds = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sprite.inScreenBounds", "layer": layer, "sprite": sprite,
+                "time": 500, "size": { "x": 100, "y": 100 }
+            }),
+        );
+        assert_eq!(bounds["value"], true);
+
+        let updated = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sprite.setInitialState", "layer": layer, "sprite": sprite,
+                "name": "Dot", "texturePath": "sb/new.png", "position": { "x": 10, "y": 20 },
+                "exclude": true, "commandSplitThreshold": 5, "opacity": 0.5
+            }),
+        );
+        assert_eq!(updated["name"], "Dot");
+        assert_eq!(updated["texturePath"], "sb/new.png");
+        assert_eq!(updated["position"]["x"], 10.0);
+        assert_eq!(updated["exclude"], true);
+        assert_eq!(updated["commandSplitThreshold"], 5.0);
+        assert_eq!(updated["opacity"], 0.5);
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.setName", "layer": layer, "sprite": sprite, "name": "Renamed" }),
+        );
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.setExclude", "layer": layer, "sprite": sprite, "exclude": false }),
+        );
+        let info = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.info", "layer": layer, "sprite": sprite }),
+        );
+        assert_eq!(info["name"], "Renamed");
+        assert_eq!(info["exclude"], false);
+
+        let cleared = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sprite.clearCommands", "layer": layer, "sprite": sprite,
+                "kind": "fade", "fromTime": 200, "toTime": 800, "cleanCut": true
+            }),
+        );
+        assert_eq!(cleared["value"], true);
+        let stats = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.commandStats", "layer": layer, "sprite": sprite }),
+        );
+        let fade_stats = stats["byKind"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|entry| entry["kind"] == "fade")
+            .unwrap();
+        assert_eq!(fade_stats["count"], 2);
+        let cleared_all = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.clearAllCommands", "layer": layer, "sprite": sprite }),
+        );
+        assert_eq!(cleared_all["value"], true);
+        let empty = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.commands", "layer": layer, "sprite": sprite }),
+        );
+        assert!(empty["commands"].as_array().unwrap().is_empty());
     }
 }

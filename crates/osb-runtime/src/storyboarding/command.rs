@@ -107,6 +107,9 @@ pub struct Command {
     pub start_time: f64,
     pub end_time: f64,
     pub easing: Easing,
+    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    /// When set it takes precedence over `easing` during sampling.
+    pub cubic_bezier: Option<[f64; 4]>,
     pub start_value: CommandValue,
     pub end_value: CommandValue,
 }
@@ -123,6 +126,7 @@ impl Command {
             start_time,
             end_time,
             easing,
+            cubic_bezier: None,
             start_value,
             end_value,
         }
@@ -141,7 +145,12 @@ impl Command {
         } else {
             ((time - self.start_time) / span) as f32
         };
-        let eased = self.easing.apply(t) as f64;
+        let eased = match self.cubic_bezier {
+            Some([x1, y1, x2, y2]) => {
+                crate::common::animations::cubic_bezier(x1, y1, x2, y2, t as f64)
+            }
+            None => self.easing.apply(t) as f64,
+        };
         self.start_value.lerp(&self.end_value, eased)
     }
 }

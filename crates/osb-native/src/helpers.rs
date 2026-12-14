@@ -1570,6 +1570,7 @@ fn command_to_api(kind: CommandType, command: Command) -> StoryboardCommand {
         start_time: command.start_time,
         end_time: command.end_time,
         easing: command.easing,
+        cubic_bezier: command.cubic_bezier,
         start: command.start_value.into(),
         end: command.end_value.into(),
     }
@@ -1594,6 +1595,7 @@ fn parse_command_list(list: &[Value]) -> Result<Vec<sb::KindedCommand>, String> 
                 start_time: command.start_time,
                 end_time: command.end_time,
                 easing: command.easing,
+                cubic_bezier: command.cubic_bezier,
                 start_value: api_value_to_runtime(&command.start),
                 end_value: api_value_to_runtime(&command.end),
             },

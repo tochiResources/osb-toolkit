@@ -394,6 +394,9 @@ fn drives_the_clean_runtime_clients() {
                     start: Some(serde_json::json!({ "x": 0.0, "y": 0.0 })),
                     end: Some(serde_json::json!({ "x": 100.0, "y": 0.0 })),
                     parameter: None,
+                    start_value: None,
+                    end_value: None,
+                    cubic_bezier: None,
                 })
                 .unwrap();
             let state = sprite.state_at(SpriteTimeOptions { time: 500.0 }).unwrap();

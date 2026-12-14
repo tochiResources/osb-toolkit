@@ -38,6 +38,7 @@
 - [Camera3dState](./Camera3dState.md)
 - [Channel2d](./Channel2d.md)
 - [Color4](./Color4.md)
+- [CommandKindStats](./CommandKindStats.md)
 - [CommandKind](./CommandKind.md)
 - [CommandRequest](./CommandRequest.md)
 - [CommandValue](./CommandValue.md)
@@ -229,10 +230,18 @@
 - [SliderData](./SliderData.md)
 - [Sprite2dInput](./Sprite2dInput.md)
 - [Sprite3dCreateRequest](./Sprite3dCreateRequest.md)
+- [SpriteBoundsRequest](./SpriteBoundsRequest.md)
+- [SpriteClearCommandsRequest](./SpriteClearCommandsRequest.md)
+- [SpriteClearRequest](./SpriteClearRequest.md)
+- [SpriteCommandStats](./SpriteCommandStats.md)
+- [SpriteCommandsResult](./SpriteCommandsResult.md)
 - [SpriteCountResult](./SpriteCountResult.md)
+- [SpriteExcludeRequest](./SpriteExcludeRequest.md)
 - [SpriteGenerateRequest](./SpriteGenerateRequest.md)
 - [SpriteInfo](./SpriteInfo.md)
+- [SpriteInitialStateRequest](./SpriteInitialStateRequest.md)
 - [SpriteManifestResult](./SpriteManifestResult.md)
+- [SpriteNameRequest](./SpriteNameRequest.md)
 - [SpriteOrientationInput](./SpriteOrientationInput.md)
 - [SpriteOrientationInput_oneOf](./SpriteOrientationInput_oneOf.md)
 - [SpriteOrientationInput_oneOf_1](./SpriteOrientationInput_oneOf_1.md)
@@ -387,7 +396,13 @@ directly (shown as `—`).
 | [`SegmentReverseDepthRequest`](./SegmentReverseDepthRequest.md) | `SegmentReverseDepthOptions` | [`Layer`](../runtime/Layer.md) |
 | [`SimplifyRequest`](./SimplifyRequest.md) | `SimplifyOptions` | [`Parsing`](../core/Parsing.md) |
 | [`Sprite3dCreateRequest`](./Sprite3dCreateRequest.md) | `Sprite3dCreateOptions` | [`Sprite3d`](../runtime/Sprite3d.md) |
+| [`SpriteBoundsRequest`](./SpriteBoundsRequest.md) | `SpriteBoundsOptions` | [`Sprite`](../runtime/Sprite.md) |
+| [`SpriteClearCommandsRequest`](./SpriteClearCommandsRequest.md) | `SpriteClearCommandsOptions` | [`Sprite`](../runtime/Sprite.md) |
+| [`SpriteClearRequest`](./SpriteClearRequest.md) | `SpriteClearOptions` | [`Sprite`](../runtime/Sprite.md) |
+| [`SpriteExcludeRequest`](./SpriteExcludeRequest.md) | `SpriteExcludeOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`SpriteGenerateRequest`](./SpriteGenerateRequest.md) | `SpriteGenerateOptions` | [`Procedural`](../libraries/Procedural.md) |
+| [`SpriteInitialStateRequest`](./SpriteInitialStateRequest.md) | `SpriteInitialStateOptions` | [`Sprite`](../runtime/Sprite.md) |
+| [`SpriteNameRequest`](./SpriteNameRequest.md) | `SpriteNameOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`SpriteTimeRequest`](./SpriteTimeRequest.md) | `SpriteTimeOptions` | [`Animation`](../runtime/Animation.md), [`Sprite`](../runtime/Sprite.md) |
 | [`StartLoopGroupRequest`](./StartLoopGroupRequest.md) | `StartLoopGroupOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`StartTriggerGroupRequest`](./StartTriggerGroupRequest.md) | `StartTriggerGroupOptions` | [`Sprite`](../runtime/Sprite.md) |

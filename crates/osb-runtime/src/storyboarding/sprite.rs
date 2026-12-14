@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use crate::animations::Easing;
-use crate::math::{Color4, Vec2};
+use crate::math::{Box2, Color4, Vec2};
 
 use super::command::{Command, CommandType, CommandValue, ParameterTypeValue};
 use super::types::{OsbLoopType, OsbOrigin, ParameterType};
@@ -57,6 +57,8 @@ pub struct AnimationMeta {
 /// A storyboard sprite with its initial state and command timelines.
 #[derive(Debug, Clone, PartialEq)]
 pub struct OsbSprite {
+    /// The sprite's name (authoring metadata; empty by default).
+    pub name: String,
     pub texture_path: String,
     pub origin: OsbOrigin,
     /// An animatable origin offset in texture pixels, added to the enum
@@ -86,6 +88,7 @@ pub struct OsbSprite {
 impl OsbSprite {
     pub fn new(texture_path: impl Into<String>, origin: OsbOrigin) -> Self {
         OsbSprite {
+            name: String::new(),
             texture_path: texture_path.into(),
             origin,
             anchor_point: Vec2::ZERO,
@@ -783,9 +786,9 @@ impl OsbSprite {
         }
     }
 
-    /// The overall time span of the sprite's commands (`(start, end)`), or
-    /// `(0.0, 0.0)` when it has no commands.
-    pub fn time_span(&self) -> (f64, f64) {
+    /// The sprite's command time span, or `None` when it has no commands,
+    /// loops or triggers.
+    pub fn command_time_span(&self) -> Option<(f64, f64)> {
         let mut start = f64::INFINITY;
         let mut end = f64::NEG_INFINITY;
         let mut include = |at_start: f64, at_end: f64| {
@@ -818,11 +821,262 @@ impl OsbSprite {
             }
         }
         if start.is_finite() && end.is_finite() {
-            (start, end)
+            Some((start, end))
         } else {
-            (0.0, 0.0)
+            None
         }
     }
+
+    /// Whether any command is active at `time` (inclusive range).
+    pub fn is_active_at(&self, time: f64) -> bool {
+        self.command_time_span()
+            .is_some_and(|(start, end)| start <= time && time <= end)
+    }
+
+    /// The number of top-level commands, including loop/trigger groups as one
+    /// entry each (matching the source `CommandCount`).
+    pub fn command_count(&self) -> usize {
+        self.commands.values().map(Vec::len).sum::<usize>() + self.loops.len() + self.triggers.len()
+    }
+
+    /// The total command cost (one per leaf command, including nested loop and
+    /// trigger commands).
+    pub fn command_cost(&self) -> usize {
+        let nested: usize = self
+            .loops
+            .iter()
+            .map(|loop_group| loop_group.commands().values().map(Vec::len).sum::<usize>())
+            .sum::<usize>()
+            + self
+                .triggers
+                .iter()
+                .map(|trigger| trigger.commands().values().map(Vec::len).sum::<usize>())
+                .sum::<usize>();
+        self.commands.values().map(Vec::len).sum::<usize>() + nested
+    }
+
+    /// Whether move/X/Y or scale/scale-vec commands are mixed in a way that
+    /// makes deterministic sampling ambiguous.
+    pub fn has_incompatible_commands(&self) -> bool {
+        let has = |kind: CommandType| {
+            self.commands
+                .get(&kind)
+                .is_some_and(|commands| !commands.is_empty())
+        };
+        (has(CommandType::Move) && (has(CommandType::MoveX) || has(CommandType::MoveY)))
+            || (has(CommandType::Scale) && has(CommandType::ScaleVec))
+    }
+
+    /// Whether any per-kind command timeline has overlapping time ranges
+    /// (using rounded millisecond boundaries like the source writer).
+    pub fn has_overlapped_commands(&self) -> bool {
+        self.commands.values().any(|commands| {
+            let mut spans: Vec<(i64, i64)> = commands
+                .iter()
+                .map(|command| {
+                    (
+                        command.start_time.round() as i64,
+                        command.end_time.round() as i64,
+                    )
+                })
+                .collect();
+            spans.sort_unstable();
+            spans.windows(2).any(|pair| pair[1].0 < pair[0].1)
+        })
+    }
+
+    /// Whether the sprite has any command of `kind`.
+    pub fn has_command_kind(&self, kind: CommandType) -> bool {
+        self.commands
+            .get(&kind)
+            .is_some_and(|commands| !commands.is_empty())
+    }
+
+    /// Attaches a custom cubic-bezier easing to the most recently added
+    /// command of `kind` (top-level or in the active loop/trigger group).
+    pub fn set_last_cubic_bezier(&mut self, kind: CommandType, cubic_bezier: Option<[f64; 4]>) {
+        let map = match self.active_group {
+            Some(ActiveGroup::Loop(index)) => &mut self.loops[index].commands,
+            Some(ActiveGroup::Trigger(index)) => &mut self.triggers[index].commands,
+            None => &mut self.commands,
+        };
+        if let Some(command) = map.get_mut(&kind).and_then(|commands| commands.last_mut()) {
+            command.cubic_bezier = cubic_bezier;
+        }
+    }
+
+    /// Clears commands matching the optional kind filter and time range.
+    ///
+    /// With `clean_cut`, overlapping commands are split and trimmed at the cut
+    /// boundaries; otherwise any overlapping command is removed entirely.
+    pub fn clear_commands(
+        &mut self,
+        kinds: Option<&[CommandType]>,
+        from_time: Option<f64>,
+        to_time: Option<f64>,
+        clean_cut: bool,
+    ) -> bool {
+        if from_time.zip(to_time).is_some_and(|(from, to)| from > to) {
+            return false;
+        }
+        let clear_all = kinds.is_none();
+        let before = self.command_count();
+        clear_command_map(&mut self.commands, kinds, from_time, to_time, clean_cut);
+        if clear_all {
+            for loop_group in &mut self.loops {
+                clear_command_map(
+                    &mut loop_group.commands,
+                    None,
+                    from_time.map(|time| time - loop_group.start_time),
+                    to_time.map(|time| time - loop_group.start_time),
+                    clean_cut,
+                );
+            }
+            for trigger in &mut self.triggers {
+                clear_command_map(
+                    &mut trigger.commands,
+                    None,
+                    from_time.map(|time| time - trigger.start_time),
+                    to_time.map(|time| time - trigger.start_time),
+                    clean_cut,
+                );
+            }
+            if from_time.is_none() && to_time.is_none() {
+                self.loops.clear();
+                self.triggers.clear();
+                self.active_group = None;
+            } else {
+                self.loops.retain(|loop_group| {
+                    !loop_group
+                        .commands
+                        .values()
+                        .all(|commands| commands.is_empty())
+                });
+                self.triggers.retain(|trigger| {
+                    !trigger
+                        .commands
+                        .values()
+                        .all(|commands| commands.is_empty())
+                });
+            }
+        }
+        self.command_count() != before
+    }
+
+    /// Whether the sprite's sampled bounds at `time` intersect the screen (or a
+    /// custom storyboard `bounds` rectangle).
+    pub fn in_bounds_at(
+        &self,
+        time: f64,
+        size: Vec2,
+        origin_offset: Vec2,
+        bounds: Option<Box2>,
+    ) -> bool {
+        let position = self.position_at(time);
+        let scale = self.scale_at(time);
+        let rotation = self.rotation_at(time);
+        let (ox, oy) = self.origin.anchor();
+        let origin = Vec2::new(ox * size.x, oy * size.y) + self.anchor_at(time) + origin_offset;
+        let scaled_size = Vec2::new(size.x * scale.x.abs(), size.y * scale.y.abs());
+        let scaled_origin = Vec2::new(origin.x * scale.x.abs(), origin.y * scale.y.abs());
+        let (sin, cos) = rotation.sin_cos();
+        let corners = [
+            Vec2::new(-scaled_origin.x, -scaled_origin.y),
+            Vec2::new(scaled_size.x - scaled_origin.x, -scaled_origin.y),
+            Vec2::new(-scaled_origin.x, scaled_size.y - scaled_origin.y),
+            Vec2::new(
+                scaled_size.x - scaled_origin.x,
+                scaled_size.y - scaled_origin.y,
+            ),
+        ];
+        let mut min = Vec2::new(f64::MAX, f64::MAX);
+        let mut max = Vec2::new(f64::MIN, f64::MIN);
+        for corner in corners {
+            let rotated = Vec2::new(
+                corner.x * cos - corner.y * sin,
+                corner.x * sin + corner.y * cos,
+            );
+            let point = position + rotated;
+            min.x = min.x.min(point.x);
+            min.y = min.y.min(point.y);
+            max.x = max.x.max(point.x);
+            max.y = max.y.max(point.y);
+        }
+        let (bounds_min, bounds_max) = match bounds {
+            Some(bounds) => (
+                Vec2::new(bounds.min.x, bounds.min.y),
+                Vec2::new(bounds.max.x, bounds.max.y),
+            ),
+            None => (Vec2::new(-107.0, 0.0), Vec2::new(747.0, 480.0)),
+        };
+        min.x <= bounds_max.x
+            && max.x >= bounds_min.x
+            && min.y <= bounds_max.y
+            && max.y >= bounds_min.y
+    }
+
+    /// The overall time span of the sprite's commands (`(start, end)`), or
+    /// `(0.0, 0.0)` when it has no commands.
+    pub fn time_span(&self) -> (f64, f64) {
+        self.command_time_span().unwrap_or((0.0, 0.0))
+    }
+}
+
+fn clear_command_map(
+    map: &mut HashMap<CommandType, Vec<Command>>,
+    kinds: Option<&[CommandType]>,
+    from_time: Option<f64>,
+    to_time: Option<f64>,
+    clean_cut: bool,
+) -> bool {
+    let mut changed = false;
+    let selected: Vec<CommandType> = match kinds {
+        Some(kinds) => kinds.to_vec(),
+        None => map.keys().copied().collect(),
+    };
+    for kind in selected {
+        let Some(commands) = map.get_mut(&kind) else {
+            continue;
+        };
+        if from_time.is_none() && to_time.is_none() {
+            if !commands.is_empty() {
+                commands.clear();
+                changed = true;
+            }
+            continue;
+        }
+        let lower = from_time.unwrap_or(f64::NEG_INFINITY);
+        let upper = to_time.unwrap_or(f64::INFINITY);
+        let mut retained = Vec::with_capacity(commands.len());
+        for command in commands.drain(..) {
+            let start = command.start_time;
+            let end = command.end_time;
+            let overlaps = start < upper && end > lower;
+            if !overlaps {
+                retained.push(command);
+                continue;
+            }
+            changed = true;
+            if !clean_cut {
+                continue;
+            }
+            if start < lower {
+                let mut left = command;
+                let value_at_cut = left.value_at(lower);
+                left.end_time = lower;
+                left.end_value = value_at_cut;
+                retained.push(left);
+            }
+            if end > upper {
+                let mut right = command;
+                right.start_time = upper;
+                right.start_value = command.value_at(upper);
+                retained.push(right);
+            }
+        }
+        *commands = retained;
+    }
+    changed
 }
 
 impl Loop {

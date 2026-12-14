@@ -258,7 +258,10 @@ pub fn merge_commands(
             let continuous = values_close(&last.end_value, &command.start_value, tolerance);
             // Merging two commands into one linear span is only safe for linear
             // (non-eased) segments; merging eased segments changes their curve.
-            let linear = last.easing == Easing::None && command.easing == Easing::None;
+            let linear = last.easing == Easing::None
+                && last.cubic_bezier.is_none()
+                && command.easing == Easing::None
+                && command.cubic_bezier.is_none();
             if *last_kind == kind && touching && continuous && linear {
                 last.end_time = command.end_time;
                 last.end_value = command.end_value;
@@ -303,7 +306,9 @@ fn values_close(a: &CommandValue, b: &CommandValue, tolerance: f64) -> bool {
 fn can_merge(first: &Command, second: &Command) -> bool {
     // Only linear spans can be merged without changing the easing shape.
     first.easing == Easing::None
+        && first.cubic_bezier.is_none()
         && second.easing == Easing::None
+        && second.cubic_bezier.is_none()
         && first.end_time == second.start_time
         && first.end_value == second.start_value
         && first.end_time >= first.start_time
@@ -325,6 +330,7 @@ fn split_command(command: &Command, threshold: f64) -> Vec<Command> {
                 start_time: start,
                 end_time: end,
                 easing: Easing::None,
+                cubic_bezier: command.cubic_bezier,
                 start_value: command.value_at(start),
                 end_value: command.value_at(end),
             }
@@ -433,7 +439,11 @@ fn export_commands(out: &mut String, commands: &HashMap<CommandType, Vec<Command
 }
 
 fn command_line(kind: CommandType, command: &Command) -> Option<String> {
-    let easing = command.easing.id();
+    let easing = if command.cubic_bezier.is_some() {
+        0
+    } else {
+        command.easing.id()
+    };
     let start = number(command.start_time);
     let end = number(command.end_time);
     let start_scalar = number(command.start_value.as_scalar());

@@ -6,6 +6,47 @@ unwrapped into ordinary values.
 
 ## Methods
 
+### `clearAllCommands`
+
+```ts
+clearAllCommands(): boolean
+clearAllCommands(cleanCut: boolean | null): boolean
+clearAllCommands(cleanCut: boolean | null, fromTime: number | null): boolean
+clearAllCommands(cleanCut: boolean | null, fromTime: number | null, toTime: number | null): boolean
+clearAllCommands(options: SpriteClearOptions): boolean
+```
+
+**Options — `SpriteClearOptions`**
+
+Clear all commands on a sprite, optionally within a time range.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cleanCut` | `boolean | null` | no | Split/trim overlapping commands at the cut boundaries (default `true`). |
+| `fromTime` | `number | null` | no | The range start in milliseconds (unbounded when omitted). |
+| `toTime` | `number | null` | no | The range end in milliseconds (unbounded when omitted). |
+
+### `clearCommands`
+
+```ts
+clearCommands(kind: StoryboardCommandKind): boolean
+clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null): boolean
+clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null, fromTime: number | null): boolean
+clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null, fromTime: number | null, toTime: number | null): boolean
+clearCommands(options: SpriteClearCommandsOptions): boolean
+```
+
+**Options — `SpriteClearCommandsOptions`**
+
+Clear commands of one kind on a sprite, optionally within a time range.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `kind` | `StoryboardCommandKind` | yes | The command kind to clear. |
+| `cleanCut` | `boolean | null` | no | Split/trim overlapping commands at the cut boundaries (default `true`). |
+| `fromTime` | `number | null` | no | The range start in milliseconds (unbounded when omitted). |
+| `toTime` | `number | null` | no | The range end in milliseconds (unbounded when omitted). |
+
 ### `command`
 
 ```ts
@@ -13,6 +54,9 @@ command(kind: string, startTime: number, endTime: number, easing: Easing): void
 command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown): void
 command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown): void
 command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null): void
+command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null): void
+command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null, endValue: CommandValue | null): void
+command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null, endValue: CommandValue | null, startValue: CommandValue | null): void
 command(options: CommandOptions): void
 ```
 
@@ -32,6 +76,21 @@ depending on `kind`.
 | `start` | `unknown` | no | The start value (scalar, point or color). |
 | `end` | `unknown` | no | The end value (scalar, point or color). |
 | `parameter` | `ParameterType | null` | no | The parameter kind for a `parameter` command. |
+| `cubicBezier` | `number[] | null` | no | An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`. |
+| `endValue` | `CommandValue | null` | no | A typed end value (preferred over the legacy raw `end` field). |
+| `startValue` | `CommandValue | null` | no | A typed start value (preferred over the legacy raw `start` field). |
+
+### `commandStats`
+
+```ts
+commandStats(): SpriteCommandStats
+```
+
+### `commands`
+
+```ts
+commands(): SpriteCommandsResult
+```
 
 ### `endGroup`
 
@@ -39,11 +98,116 @@ depending on `kind`.
 endGroup(): void
 ```
 
+### `inScreenBounds`
+
+```ts
+inScreenBounds(size: Vector2, time: number): boolean
+inScreenBounds(size: Vector2, time: number, bounds: Box2 | null): boolean
+inScreenBounds(size: Vector2, time: number, bounds: Box2 | null, originOffset: Vector2 | null): boolean
+inScreenBounds(options: SpriteBoundsOptions): boolean
+```
+
+**Options — `SpriteBoundsOptions`**
+
+An instance screen-bounds query.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `size` | `Vector2` | yes | The sprite's bitmap size in pixels. |
+| `time` | `number` | yes | The sample time in milliseconds. |
+| `bounds` | `Box2 | null` | no | A custom storyboard bounds rectangle (defaults to the widescreen area). |
+| `originOffset` | `Vector2 | null` | no | An additional origin offset in texture pixels. |
+
 ### `info`
 
 ```ts
 info(): SpriteInfo
 ```
+
+### `isActive`
+
+```ts
+isActive(time: number): boolean
+isActive(options: SpriteTimeOptions): boolean
+```
+
+**Options — `SpriteTimeOptions`**
+
+A sprite handle pair plus a sample time.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `setExclude`
+
+```ts
+setExclude(exclude: boolean): void
+setExclude(options: SpriteExcludeOptions): void
+```
+
+**Options — `SpriteExcludeOptions`**
+
+Set a sprite's excluded flag.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `exclude` | `boolean` | yes | Whether the sprite is excluded from output. |
+
+### `setInitialState`
+
+```ts
+setInitialState(): SpriteInfo
+setInitialState(additive: boolean | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null, scale: Vector2 | null): SpriteInfo
+setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null, scale: Vector2 | null, texturePath: string | null): SpriteInfo
+setInitialState(options: SpriteInitialStateOptions): SpriteInfo
+```
+
+**Options — `SpriteInitialStateOptions`**
+
+Update a sprite's initial state, name or exclusion flag.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `additive` | `boolean | null` | no | The new initial additive flag. |
+| `color` | `Color4 | null` | no | The new initial color. |
+| `commandSplitThreshold` | `number | null` | no | The new command split threshold. |
+| `exclude` | `boolean | null` | no | The new excluded flag. |
+| `flipH` | `boolean | null` | no | The new initial horizontal-flip flag. |
+| `flipV` | `boolean | null` | no | The new initial vertical-flip flag. |
+| `name` | `string | null` | no | The new sprite name. |
+| `opacity` | `number | null` | no | The new initial opacity in `0..=1`. |
+| `origin` | `OsbOrigin | null` | no | The new anchor origin. |
+| `position` | `Vector2 | null` | no | The new initial position. |
+| `rotation` | `number | null` | no | The new initial rotation in radians. |
+| `scale` | `Vector2 | null` | no | The new initial scale. |
+| `texturePath` | `string | null` | no | The new texture path. |
+
+### `setName`
+
+```ts
+setName(name: string): void
+setName(options: SpriteNameOptions): void
+```
+
+**Options — `SpriteNameOptions`**
+
+Set a sprite's name.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | yes | The new sprite name. |
 
 ### `startLoopGroup`
 
@@ -93,3 +257,9 @@ A sprite handle pair plus a sample time.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The sample time in milliseconds. |
+
+### `timeRange`
+
+```ts
+timeRange(): TimeRangeResult
+```

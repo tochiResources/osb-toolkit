@@ -5073,6 +5073,66 @@
         }
       }
     },
+    "/runtime/Sprite.clearAllCommands": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.clearAllCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteClearRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether any commands were cleared",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.clearCommands": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.clearCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteClearCommandsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether any commands were cleared",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Sprite.command": {
       "post": {
         "tags": [
@@ -5096,6 +5156,66 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.commandStats": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.commandStats",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sprite's command counts, costs, bounds and diagnostics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpriteCommandStats"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.commands": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.commands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sprite's commands, loops and triggers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpriteCommandsResult"
                 }
               }
             }
@@ -5133,6 +5253,36 @@
         }
       }
     },
+    "/runtime/Sprite.inScreenBounds": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.inScreenBounds",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteBoundsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether the sprite's sampled bounds intersect the screen",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Sprite.info": {
       "post": {
         "tags": [
@@ -5156,6 +5306,126 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SpriteInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.isActive": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.isActive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether any command is active at the time",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.setExclude": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.setExclude",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteExcludeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.setInitialState": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.setInitialState",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteInitialStateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated sprite state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpriteInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.setName": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.setName",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteNameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
                 }
               }
             }
@@ -5246,6 +5516,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SpriteState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.timeRange": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.timeRange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sprite's command time span",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeRangeResult"
                 }
               }
             }
@@ -6460,6 +6760,31 @@
           "flipH"
         ]
       },
+      "CommandKindStats": {
+        "type": "object",
+        "description": "Statistics for one command kind.",
+        "required": [
+          "kind",
+          "count",
+          "cost"
+        ],
+        "properties": {
+          "cost": {
+            "type": "number",
+            "format": "double",
+            "description": "The total cost of those commands."
+          },
+          "count": {
+            "type": "integer",
+            "description": "The number of top-level commands of this kind.",
+            "minimum": 0
+          },
+          "kind": {
+            "$ref": "#/components/schemas/StoryboardCommandKind",
+            "description": "The command kind."
+          }
+        }
+      },
       "CommandRequest": {
         "type": "object",
         "description": "A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`\ndepending on `kind`.",
@@ -6472,6 +6797,17 @@
           "easing"
         ],
         "properties": {
+          "cubicBezier": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`."
+          },
           "easing": {
             "$ref": "#/components/schemas/Easing",
             "description": "The easing function."
@@ -6484,6 +6820,17 @@
             "type": "number",
             "format": "double",
             "description": "The command end time in milliseconds."
+          },
+          "endValue": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommandValue",
+                "description": "A typed end value (preferred over the legacy raw `end` field)."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "kind": {
             "type": "string",
@@ -6518,6 +6865,17 @@
             "type": "number",
             "format": "double",
             "description": "The command start time in milliseconds."
+          },
+          "startValue": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommandValue",
+                "description": "A typed start value (preferred over the legacy raw `start` field)."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -11936,6 +12294,294 @@
           }
         }
       },
+      "SpriteBoundsRequest": {
+        "type": "object",
+        "description": "An instance screen-bounds query.",
+        "required": [
+          "layer",
+          "sprite",
+          "time",
+          "size"
+        ],
+        "properties": {
+          "bounds": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Box2",
+                "description": "A custom storyboard bounds rectangle (defaults to the widescreen area)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "layer": {
+            "type": "integer",
+            "description": "The layer handle.",
+            "minimum": 0
+          },
+          "originOffset": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector2",
+                "description": "An additional origin offset in texture pixels."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The sprite's bitmap size in pixels."
+          },
+          "sprite": {
+            "type": "integer",
+            "description": "The sprite handle.",
+            "minimum": 0
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The sample time in milliseconds."
+          }
+        }
+      },
+      "SpriteClearCommandsRequest": {
+        "type": "object",
+        "description": "Clear commands of one kind on a sprite, optionally within a time range.",
+        "required": [
+          "layer",
+          "sprite",
+          "kind"
+        ],
+        "properties": {
+          "cleanCut": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Split/trim overlapping commands at the cut boundaries (default `true`)."
+          },
+          "fromTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start in milliseconds (unbounded when omitted)."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/StoryboardCommandKind",
+            "description": "The command kind to clear."
+          },
+          "layer": {
+            "type": "integer",
+            "description": "The layer handle.",
+            "minimum": 0
+          },
+          "sprite": {
+            "type": "integer",
+            "description": "The sprite handle.",
+            "minimum": 0
+          },
+          "toTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end in milliseconds (unbounded when omitted)."
+          }
+        }
+      },
+      "SpriteClearRequest": {
+        "type": "object",
+        "description": "Clear all commands on a sprite, optionally within a time range.",
+        "required": [
+          "layer",
+          "sprite"
+        ],
+        "properties": {
+          "cleanCut": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Split/trim overlapping commands at the cut boundaries (default `true`)."
+          },
+          "fromTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start in milliseconds (unbounded when omitted)."
+          },
+          "layer": {
+            "type": "integer",
+            "description": "The layer handle.",
+            "minimum": 0
+          },
+          "sprite": {
+            "type": "integer",
+            "description": "The sprite handle.",
+            "minimum": 0
+          },
+          "toTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end in milliseconds (unbounded when omitted)."
+          }
+        }
+      },
+      "SpriteCommandStats": {
+        "type": "object",
+        "description": "Command counts, costs, bounds and diagnostics for a sprite.",
+        "required": [
+          "commandCount",
+          "commandCost",
+          "startTime",
+          "endTime",
+          "loopCount",
+          "triggerCount",
+          "hasIncompatibleCommands",
+          "hasOverlappedCommands",
+          "hasColorCommand",
+          "hasFadeCommand",
+          "hasScaleCommand",
+          "hasScaleVecCommand",
+          "hasParameterCommand",
+          "hasMoveCommand",
+          "hasMoveXCommand",
+          "hasMoveYCommand",
+          "hasRotateCommand",
+          "hasAnchorCommand",
+          "byKind"
+        ],
+        "properties": {
+          "byKind": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommandKindStats"
+            },
+            "description": "Per-kind command counts and costs."
+          },
+          "commandCost": {
+            "type": "number",
+            "format": "double",
+            "description": "The total command cost (leaf commands including nested groups)."
+          },
+          "commandCount": {
+            "type": "integer",
+            "description": "The number of top-level commands plus loop/trigger groups.",
+            "minimum": 0
+          },
+          "endTime": {
+            "type": "number",
+            "format": "double",
+            "description": "The latest command/group time."
+          },
+          "hasAnchorCommand": {
+            "type": "boolean",
+            "description": "Whether the sprite has any anchor command."
+          },
+          "hasColorCommand": {
+            "type": "boolean",
+            "description": "Whether the sprite has any color command."
+          },
+          "hasFadeCommand": {
+            "type": "boolean",
+            "description": "Whether the sprite has any fade command."
+          },
+          "hasIncompatibleCommands": {
+            "type": "boolean",
+            "description": "Whether move and moveX/moveY (or scale and scaleVec) are mixed."
+          },
+          "hasMoveCommand": {
+            "type": "boolean",
+            "description": "Whether the sprite has any move command."
+          },
+          "hasMoveXCommand": {
+            "type": "boolean",
+            "description": "Whether the sprite has any horizontal move command."
+          },
+          "hasMoveYCommand": {
+            "type": "boolean",
+            "description": "Whether the sprite has any vertical move command."
+          },
+          "hasOverlappedCommands": {
+            "type": "boolean",
+            "description": "Whether per-kind command timelines overlap."
+          },
+          "hasParameterCommand": {
+            "type": "boolean",
+            "description": "Whether the sprite has any parameter command."
+          },
+          "hasRotateCommand": {
+            "type": "boolean",
+            "description": "Whether the sprite has any rotate command."
+          },
+          "hasScaleCommand": {
+            "type": "boolean",
+            "description": "Whether the sprite has any scale command."
+          },
+          "hasScaleVecCommand": {
+            "type": "boolean",
+            "description": "Whether the sprite has any per-axis scale command."
+          },
+          "loopCount": {
+            "type": "integer",
+            "description": "The number of loop groups.",
+            "minimum": 0
+          },
+          "startTime": {
+            "type": "number",
+            "format": "double",
+            "description": "The earliest command/group time."
+          },
+          "triggerCount": {
+            "type": "integer",
+            "description": "The number of trigger groups.",
+            "minimum": 0
+          }
+        }
+      },
+      "SpriteCommandsResult": {
+        "type": "object",
+        "description": "A sprite's command list including loops and triggers.",
+        "required": [
+          "commands",
+          "loops",
+          "triggers"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The sprite's top-level commands."
+          },
+          "loops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardLoop"
+            },
+            "description": "The sprite's loop groups."
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardTrigger"
+            },
+            "description": "The sprite's trigger groups."
+          }
+        }
+      },
       "SpriteCountResult": {
         "type": "object",
         "description": "The storyboard sprite count.",
@@ -11946,6 +12592,31 @@
           "spriteCount": {
             "type": "integer",
             "description": "The number of sprites.",
+            "minimum": 0
+          }
+        }
+      },
+      "SpriteExcludeRequest": {
+        "type": "object",
+        "description": "Set a sprite's excluded flag.",
+        "required": [
+          "layer",
+          "sprite",
+          "exclude"
+        ],
+        "properties": {
+          "exclude": {
+            "type": "boolean",
+            "description": "Whether the sprite is excluded from output."
+          },
+          "layer": {
+            "type": "integer",
+            "description": "The layer handle.",
+            "minimum": 0
+          },
+          "sprite": {
+            "type": "integer",
+            "description": "The sprite handle.",
             "minimum": 0
           }
         }
@@ -11998,6 +12669,7 @@
         "required": [
           "layer",
           "sprite",
+          "name",
           "texturePath",
           "origin",
           "position",
@@ -12008,6 +12680,10 @@
           "additive",
           "flipH",
           "flipV",
+          "exclude",
+          "commandSplitThreshold",
+          "startTime",
+          "endTime",
           "loopCount",
           "triggerCount"
         ],
@@ -12031,6 +12707,20 @@
             "$ref": "#/components/schemas/Color4",
             "description": "The sprite's initial color."
           },
+          "commandSplitThreshold": {
+            "type": "number",
+            "format": "double",
+            "description": "The command split threshold for `.osb` export (`0` disables splitting)."
+          },
+          "endTime": {
+            "type": "number",
+            "format": "double",
+            "description": "The latest command/group time, or `0` when the sprite has none."
+          },
+          "exclude": {
+            "type": "boolean",
+            "description": "Whether the sprite is excluded from output."
+          },
           "flipH": {
             "type": "boolean",
             "description": "Whether the sprite starts horizontally flipped."
@@ -12048,6 +12738,10 @@
             "type": "integer",
             "description": "The number of loop groups on the sprite.",
             "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "The sprite's name (authoring metadata; empty by default)."
           },
           "opacity": {
             "type": "number",
@@ -12076,6 +12770,11 @@
             "description": "The sprite index within its layer.",
             "minimum": 0
           },
+          "startTime": {
+            "type": "number",
+            "format": "double",
+            "description": "The earliest command/group time, or `0` when the sprite has none."
+          },
           "texturePath": {
             "type": "string",
             "description": "The sprite's texture path (relative to the mapset)."
@@ -12084,6 +12783,136 @@
             "type": "integer",
             "description": "The number of trigger groups on the sprite.",
             "minimum": 0
+          }
+        }
+      },
+      "SpriteInitialStateRequest": {
+        "type": "object",
+        "description": "Update a sprite's initial state, name or exclusion flag.",
+        "required": [
+          "layer",
+          "sprite"
+        ],
+        "properties": {
+          "additive": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "The new initial additive flag."
+          },
+          "color": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Color4",
+                "description": "The new initial color."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "commandSplitThreshold": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The new command split threshold."
+          },
+          "exclude": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "The new excluded flag."
+          },
+          "flipH": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "The new initial horizontal-flip flag."
+          },
+          "flipV": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "The new initial vertical-flip flag."
+          },
+          "layer": {
+            "type": "integer",
+            "description": "The layer handle.",
+            "minimum": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The new sprite name."
+          },
+          "opacity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The new initial opacity in `0..=1`."
+          },
+          "origin": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbOrigin",
+                "description": "The new anchor origin."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector2",
+                "description": "The new initial position."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rotation": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The new initial rotation in radians."
+          },
+          "scale": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector2",
+                "description": "The new initial scale."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sprite": {
+            "type": "integer",
+            "description": "The sprite handle.",
+            "minimum": 0
+          },
+          "texturePath": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The new texture path."
           }
         }
       },
@@ -12115,6 +12944,31 @@
           "subdivided": {
             "type": "boolean",
             "description": "Whether the sprite was subdivided."
+          }
+        }
+      },
+      "SpriteNameRequest": {
+        "type": "object",
+        "description": "Set a sprite's name.",
+        "required": [
+          "layer",
+          "sprite",
+          "name"
+        ],
+        "properties": {
+          "layer": {
+            "type": "integer",
+            "description": "The layer handle.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "The new sprite name."
+          },
+          "sprite": {
+            "type": "integer",
+            "description": "The sprite handle.",
+            "minimum": 0
           }
         }
       },
@@ -12544,6 +13398,17 @@
           "end"
         ],
         "properties": {
+          "cubicBezier": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`."
+          },
           "easing": {
             "$ref": "#/components/schemas/Easing",
             "description": "The easing function."
@@ -12701,6 +13566,7 @@
         "type": "object",
         "description": "A sprite with its full command surface.",
         "required": [
+          "name",
           "texturePath",
           "origin",
           "anchor",
@@ -12713,6 +13579,7 @@
           "flipH",
           "flipV",
           "exclude",
+          "commandSplitThreshold",
           "commands",
           "loops",
           "triggers"
@@ -12741,6 +13608,11 @@
             "$ref": "#/components/schemas/Color4",
             "description": "The initial color."
           },
+          "commandSplitThreshold": {
+            "type": "number",
+            "format": "double",
+            "description": "The command split threshold for `.osb` export (`0` disables splitting)."
+          },
           "commands": {
             "type": "array",
             "items": {
@@ -12766,6 +13638,10 @@
               "$ref": "#/components/schemas/StoryboardLoop"
             },
             "description": "The sprite's loop groups."
+          },
+          "name": {
+            "type": "string",
+            "description": "The sprite's name (authoring metadata; empty by default)."
           },
           "opacity": {
             "type": "number",

@@ -52,6 +52,7 @@ from osbtk.models.camera3d_state_request import Camera3dStateRequest
 from osbtk.models.channel2d import Channel2d
 from osbtk.models.color4 import Color4
 from osbtk.models.command_kind import CommandKind
+from osbtk.models.command_kind_stats import CommandKindStats
 from osbtk.models.command_request import CommandRequest
 from osbtk.models.command_value import CommandValue
 from osbtk.models.command_value_one_of import CommandValueOneOf
@@ -242,10 +243,18 @@ from osbtk.models.simplify_request import SimplifyRequest
 from osbtk.models.slider_data import SliderData
 from osbtk.models.sprite2d_input import Sprite2dInput
 from osbtk.models.sprite3d_create_request import Sprite3dCreateRequest
+from osbtk.models.sprite_bounds_request import SpriteBoundsRequest
+from osbtk.models.sprite_clear_commands_request import SpriteClearCommandsRequest
+from osbtk.models.sprite_clear_request import SpriteClearRequest
+from osbtk.models.sprite_command_stats import SpriteCommandStats
+from osbtk.models.sprite_commands_result import SpriteCommandsResult
 from osbtk.models.sprite_count_result import SpriteCountResult
+from osbtk.models.sprite_exclude_request import SpriteExcludeRequest
 from osbtk.models.sprite_generate_request import SpriteGenerateRequest
 from osbtk.models.sprite_info import SpriteInfo
+from osbtk.models.sprite_initial_state_request import SpriteInitialStateRequest
 from osbtk.models.sprite_manifest_result import SpriteManifestResult
+from osbtk.models.sprite_name_request import SpriteNameRequest
 from osbtk.models.sprite_orientation_input import SpriteOrientationInput
 from osbtk.models.sprite_orientation_input_one_of import SpriteOrientationInputOneOf
 from osbtk.models.sprite_orientation_input_one_of1 import SpriteOrientationInputOneOf1

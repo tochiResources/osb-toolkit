@@ -27,6 +27,12 @@ type SpriteInfo struct {
 	Animation NullableAnimationMeta `json:"animation,omitempty"`
 	// The sprite's initial color.
 	Color Color4 `json:"color"`
+	// The command split threshold for `.osb` export (`0` disables splitting).
+	CommandSplitThreshold float64 `json:"commandSplitThreshold"`
+	// The latest command/group time, or `0` when the sprite has none.
+	EndTime float64 `json:"endTime"`
+	// Whether the sprite is excluded from output.
+	Exclude bool `json:"exclude"`
 	// Whether the sprite starts horizontally flipped.
 	FlipH bool `json:"flipH"`
 	// Whether the sprite starts vertically flipped.
@@ -35,6 +41,8 @@ type SpriteInfo struct {
 	Layer int32 `json:"layer"`
 	// The number of loop groups on the sprite.
 	LoopCount int32 `json:"loopCount"`
+	// The sprite's name (authoring metadata; empty by default).
+	Name string `json:"name"`
 	// The sprite's initial opacity.
 	Opacity float64 `json:"opacity"`
 	// The sprite anchor origin.
@@ -47,6 +55,8 @@ type SpriteInfo struct {
 	Scale Vector2 `json:"scale"`
 	// The sprite index within its layer.
 	Sprite int32 `json:"sprite"`
+	// The earliest command/group time, or `0` when the sprite has none.
+	StartTime float64 `json:"startTime"`
 	// The sprite's texture path (relative to the mapset).
 	TexturePath string `json:"texturePath"`
 	// The number of trigger groups on the sprite.
@@ -59,20 +69,25 @@ type _SpriteInfo SpriteInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSpriteInfo(additive bool, color Color4, flipH bool, flipV bool, layer int32, loopCount int32, opacity float64, origin OsbOrigin, position Vector2, rotation float64, scale Vector2, sprite int32, texturePath string, triggerCount int32) *SpriteInfo {
+func NewSpriteInfo(additive bool, color Color4, commandSplitThreshold float64, endTime float64, exclude bool, flipH bool, flipV bool, layer int32, loopCount int32, name string, opacity float64, origin OsbOrigin, position Vector2, rotation float64, scale Vector2, sprite int32, startTime float64, texturePath string, triggerCount int32) *SpriteInfo {
 	this := SpriteInfo{}
 	this.Additive = additive
 	this.Color = color
+	this.CommandSplitThreshold = commandSplitThreshold
+	this.EndTime = endTime
+	this.Exclude = exclude
 	this.FlipH = flipH
 	this.FlipV = flipV
 	this.Layer = layer
 	this.LoopCount = loopCount
+	this.Name = name
 	this.Opacity = opacity
 	this.Origin = origin
 	this.Position = position
 	this.Rotation = rotation
 	this.Scale = scale
 	this.Sprite = sprite
+	this.StartTime = startTime
 	this.TexturePath = texturePath
 	this.TriggerCount = triggerCount
 	return &this
@@ -177,6 +192,78 @@ func (o *SpriteInfo) SetColor(v Color4) {
 	o.Color = v
 }
 
+// GetCommandSplitThreshold returns the CommandSplitThreshold field value
+func (o *SpriteInfo) GetCommandSplitThreshold() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.CommandSplitThreshold
+}
+
+// GetCommandSplitThresholdOk returns a tuple with the CommandSplitThreshold field value
+// and a boolean to check if the value has been set.
+func (o *SpriteInfo) GetCommandSplitThresholdOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CommandSplitThreshold, true
+}
+
+// SetCommandSplitThreshold sets field value
+func (o *SpriteInfo) SetCommandSplitThreshold(v float64) {
+	o.CommandSplitThreshold = v
+}
+
+// GetEndTime returns the EndTime field value
+func (o *SpriteInfo) GetEndTime() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.EndTime
+}
+
+// GetEndTimeOk returns a tuple with the EndTime field value
+// and a boolean to check if the value has been set.
+func (o *SpriteInfo) GetEndTimeOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.EndTime, true
+}
+
+// SetEndTime sets field value
+func (o *SpriteInfo) SetEndTime(v float64) {
+	o.EndTime = v
+}
+
+// GetExclude returns the Exclude field value
+func (o *SpriteInfo) GetExclude() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Exclude
+}
+
+// GetExcludeOk returns a tuple with the Exclude field value
+// and a boolean to check if the value has been set.
+func (o *SpriteInfo) GetExcludeOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Exclude, true
+}
+
+// SetExclude sets field value
+func (o *SpriteInfo) SetExclude(v bool) {
+	o.Exclude = v
+}
+
 // GetFlipH returns the FlipH field value
 func (o *SpriteInfo) GetFlipH() bool {
 	if o == nil {
@@ -271,6 +358,30 @@ func (o *SpriteInfo) GetLoopCountOk() (*int32, bool) {
 // SetLoopCount sets field value
 func (o *SpriteInfo) SetLoopCount(v int32) {
 	o.LoopCount = v
+}
+
+// GetName returns the Name field value
+func (o *SpriteInfo) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *SpriteInfo) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *SpriteInfo) SetName(v string) {
+	o.Name = v
 }
 
 // GetOpacity returns the Opacity field value
@@ -417,6 +528,30 @@ func (o *SpriteInfo) SetSprite(v int32) {
 	o.Sprite = v
 }
 
+// GetStartTime returns the StartTime field value
+func (o *SpriteInfo) GetStartTime() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.StartTime
+}
+
+// GetStartTimeOk returns a tuple with the StartTime field value
+// and a boolean to check if the value has been set.
+func (o *SpriteInfo) GetStartTimeOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.StartTime, true
+}
+
+// SetStartTime sets field value
+func (o *SpriteInfo) SetStartTime(v float64) {
+	o.StartTime = v
+}
+
 // GetTexturePath returns the TexturePath field value
 func (o *SpriteInfo) GetTexturePath() string {
 	if o == nil {
@@ -480,16 +615,21 @@ func (o SpriteInfo) ToMap() (map[string]interface{}, error) {
 		toSerialize["animation"] = o.Animation.Get()
 	}
 	toSerialize["color"] = o.Color
+	toSerialize["commandSplitThreshold"] = o.CommandSplitThreshold
+	toSerialize["endTime"] = o.EndTime
+	toSerialize["exclude"] = o.Exclude
 	toSerialize["flipH"] = o.FlipH
 	toSerialize["flipV"] = o.FlipV
 	toSerialize["layer"] = o.Layer
 	toSerialize["loopCount"] = o.LoopCount
+	toSerialize["name"] = o.Name
 	toSerialize["opacity"] = o.Opacity
 	toSerialize["origin"] = o.Origin
 	toSerialize["position"] = o.Position
 	toSerialize["rotation"] = o.Rotation
 	toSerialize["scale"] = o.Scale
 	toSerialize["sprite"] = o.Sprite
+	toSerialize["startTime"] = o.StartTime
 	toSerialize["texturePath"] = o.TexturePath
 	toSerialize["triggerCount"] = o.TriggerCount
 	return toSerialize, nil
@@ -502,16 +642,21 @@ func (o *SpriteInfo) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"additive",
 		"color",
+		"commandSplitThreshold",
+		"endTime",
+		"exclude",
 		"flipH",
 		"flipV",
 		"layer",
 		"loopCount",
+		"name",
 		"opacity",
 		"origin",
 		"position",
 		"rotation",
 		"scale",
 		"sprite",
+		"startTime",
 		"texturePath",
 		"triggerCount",
 	}

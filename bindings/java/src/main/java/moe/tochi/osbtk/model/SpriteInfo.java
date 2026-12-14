@@ -71,6 +71,21 @@ public class SpriteInfo {
   @javax.annotation.Nonnull
   private Color4 color;
 
+  public static final String SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD = "commandSplitThreshold";
+  @SerializedName(SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD)
+  @javax.annotation.Nonnull
+  private Double commandSplitThreshold;
+
+  public static final String SERIALIZED_NAME_END_TIME = "endTime";
+  @SerializedName(SERIALIZED_NAME_END_TIME)
+  @javax.annotation.Nonnull
+  private Double endTime;
+
+  public static final String SERIALIZED_NAME_EXCLUDE = "exclude";
+  @SerializedName(SERIALIZED_NAME_EXCLUDE)
+  @javax.annotation.Nonnull
+  private Boolean exclude;
+
   public static final String SERIALIZED_NAME_FLIP_H = "flipH";
   @SerializedName(SERIALIZED_NAME_FLIP_H)
   @javax.annotation.Nonnull
@@ -90,6 +105,11 @@ public class SpriteInfo {
   @SerializedName(SERIALIZED_NAME_LOOP_COUNT)
   @javax.annotation.Nonnull
   private Integer loopCount;
+
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  @javax.annotation.Nonnull
+  private String name;
 
   public static final String SERIALIZED_NAME_OPACITY = "opacity";
   @SerializedName(SERIALIZED_NAME_OPACITY)
@@ -120,6 +140,11 @@ public class SpriteInfo {
   @SerializedName(SERIALIZED_NAME_SPRITE)
   @javax.annotation.Nonnull
   private Integer sprite;
+
+  public static final String SERIALIZED_NAME_START_TIME = "startTime";
+  @SerializedName(SERIALIZED_NAME_START_TIME)
+  @javax.annotation.Nonnull
+  private Double startTime;
 
   public static final String SERIALIZED_NAME_TEXTURE_PATH = "texturePath";
   @SerializedName(SERIALIZED_NAME_TEXTURE_PATH)
@@ -188,6 +213,63 @@ public class SpriteInfo {
 
   public void setColor(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
+  }
+
+
+  public SpriteInfo commandSplitThreshold(@javax.annotation.Nonnull Double commandSplitThreshold) {
+    this.commandSplitThreshold = commandSplitThreshold;
+    return this;
+  }
+
+  /**
+   * The command split threshold for &#x60;.osb&#x60; export (&#x60;0&#x60; disables splitting).
+   * @return commandSplitThreshold
+   */
+  @javax.annotation.Nonnull
+  public Double getCommandSplitThreshold() {
+    return commandSplitThreshold;
+  }
+
+  public void setCommandSplitThreshold(@javax.annotation.Nonnull Double commandSplitThreshold) {
+    this.commandSplitThreshold = commandSplitThreshold;
+  }
+
+
+  public SpriteInfo endTime(@javax.annotation.Nonnull Double endTime) {
+    this.endTime = endTime;
+    return this;
+  }
+
+  /**
+   * The latest command/group time, or &#x60;0&#x60; when the sprite has none.
+   * @return endTime
+   */
+  @javax.annotation.Nonnull
+  public Double getEndTime() {
+    return endTime;
+  }
+
+  public void setEndTime(@javax.annotation.Nonnull Double endTime) {
+    this.endTime = endTime;
+  }
+
+
+  public SpriteInfo exclude(@javax.annotation.Nonnull Boolean exclude) {
+    this.exclude = exclude;
+    return this;
+  }
+
+  /**
+   * Whether the sprite is excluded from output.
+   * @return exclude
+   */
+  @javax.annotation.Nonnull
+  public Boolean getExclude() {
+    return exclude;
+  }
+
+  public void setExclude(@javax.annotation.Nonnull Boolean exclude) {
+    this.exclude = exclude;
   }
 
 
@@ -266,6 +348,25 @@ public class SpriteInfo {
 
   public void setLoopCount(@javax.annotation.Nonnull Integer loopCount) {
     this.loopCount = loopCount;
+  }
+
+
+  public SpriteInfo name(@javax.annotation.Nonnull String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * The sprite&#39;s name (authoring metadata; empty by default).
+   * @return name
+   */
+  @javax.annotation.Nonnull
+  public String getName() {
+    return name;
+  }
+
+  public void setName(@javax.annotation.Nonnull String name) {
+    this.name = name;
   }
 
 
@@ -384,6 +485,25 @@ public class SpriteInfo {
   }
 
 
+  public SpriteInfo startTime(@javax.annotation.Nonnull Double startTime) {
+    this.startTime = startTime;
+    return this;
+  }
+
+  /**
+   * The earliest command/group time, or &#x60;0&#x60; when the sprite has none.
+   * @return startTime
+   */
+  @javax.annotation.Nonnull
+  public Double getStartTime() {
+    return startTime;
+  }
+
+  public void setStartTime(@javax.annotation.Nonnull Double startTime) {
+    this.startTime = startTime;
+  }
+
+
   public SpriteInfo texturePath(@javax.annotation.Nonnull String texturePath) {
     this.texturePath = texturePath;
     return this;
@@ -436,16 +556,21 @@ public class SpriteInfo {
     return Objects.equals(this.additive, spriteInfo.additive) &&
         Objects.equals(this.animation, spriteInfo.animation) &&
         Objects.equals(this.color, spriteInfo.color) &&
+        Objects.equals(this.commandSplitThreshold, spriteInfo.commandSplitThreshold) &&
+        Objects.equals(this.endTime, spriteInfo.endTime) &&
+        Objects.equals(this.exclude, spriteInfo.exclude) &&
         Objects.equals(this.flipH, spriteInfo.flipH) &&
         Objects.equals(this.flipV, spriteInfo.flipV) &&
         Objects.equals(this.layer, spriteInfo.layer) &&
         Objects.equals(this.loopCount, spriteInfo.loopCount) &&
+        Objects.equals(this.name, spriteInfo.name) &&
         Objects.equals(this.opacity, spriteInfo.opacity) &&
         Objects.equals(this.origin, spriteInfo.origin) &&
         Objects.equals(this.position, spriteInfo.position) &&
         Objects.equals(this.rotation, spriteInfo.rotation) &&
         Objects.equals(this.scale, spriteInfo.scale) &&
         Objects.equals(this.sprite, spriteInfo.sprite) &&
+        Objects.equals(this.startTime, spriteInfo.startTime) &&
         Objects.equals(this.texturePath, spriteInfo.texturePath) &&
         Objects.equals(this.triggerCount, spriteInfo.triggerCount);
   }
@@ -456,7 +581,7 @@ public class SpriteInfo {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, animation, color, flipH, flipV, layer, loopCount, opacity, origin, position, rotation, scale, sprite, texturePath, triggerCount);
+    return Objects.hash(additive, animation, color, commandSplitThreshold, endTime, exclude, flipH, flipV, layer, loopCount, name, opacity, origin, position, rotation, scale, sprite, startTime, texturePath, triggerCount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -473,16 +598,21 @@ public class SpriteInfo {
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
     sb.append("    animation: ").append(toIndentedString(animation)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
+    sb.append("    commandSplitThreshold: ").append(toIndentedString(commandSplitThreshold)).append("\n");
+    sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
+    sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    flipH: ").append(toIndentedString(flipH)).append("\n");
     sb.append("    flipV: ").append(toIndentedString(flipV)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    loopCount: ").append(toIndentedString(loopCount)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
     sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
+    sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     sb.append("    texturePath: ").append(toIndentedString(texturePath)).append("\n");
     sb.append("    triggerCount: ").append(toIndentedString(triggerCount)).append("\n");
     sb.append("}");
@@ -503,10 +633,10 @@ public class SpriteInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "animation", "color", "flipH", "flipV", "layer", "loopCount", "opacity", "origin", "position", "rotation", "scale", "sprite", "texturePath", "triggerCount"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "color", "flipH", "flipV", "layer", "loopCount", "opacity", "origin", "position", "rotation", "scale", "sprite", "texturePath", "triggerCount"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
   }
 
   /**
@@ -543,6 +673,9 @@ public class SpriteInfo {
       }
       // validate the required field `color`
       Color4.validateJsonElement(jsonObj.get("color"));
+      if (!jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
       // validate the required field `origin`
       OsbOrigin.validateJsonElement(jsonObj.get("origin"));
       // validate the required field `position`

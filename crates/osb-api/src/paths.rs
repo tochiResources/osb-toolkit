@@ -46,7 +46,9 @@ use crate::request::{
     HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomRequest, SampleExcludeRequest,
     SampleHandleRequest, Scene3dGenerateRequest, SegmentAddIndexRequest,
     SegmentChangePositionRequest, SegmentRequest, SegmentReverseDepthRequest, SimplifyRequest,
-    SpriteTimeRequest, StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
+    SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
+    SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, StartLoopGroupRequest,
+    StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 use crate::response::{
     AudioDurationResult, BoolResult, EasingResult, FftResult, ImportOsbResult, LoadBeatmapResult,
@@ -71,7 +73,7 @@ use crate::scene_ops::{
     SceneCreateRequest, SceneGenerateRequest, SceneInput, SceneNodeValue, Sprite3dCreateRequest,
     TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
-use crate::storyboard::Storyboard;
+use crate::storyboard::{SpriteCommandStats, SpriteCommandsResult, Storyboard};
 use crate::storyboarding2d::{
     Camera2dInput, Node2dInput, Scene2dAddChildRequest, Scene2dCreateNodeRequest,
     Scene2dCreateSpriteRequest, Scene2dGenerateRequest, Scene2dInput, Scene2dTimeRangeRequest,
@@ -432,6 +434,116 @@ pub(crate) fn sprite_state_at() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn sprite_info() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.commands",
+    tag = "Sprite",
+    operation_id = "Sprite.commands",
+    request_body = HandleRequest,
+    responses((status = 200, description = "The sprite's commands, loops and triggers", body = SpriteCommandsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.commandStats",
+    tag = "Sprite",
+    operation_id = "Sprite.commandStats",
+    request_body = HandleRequest,
+    responses((status = 200, description = "The sprite's command counts, costs, bounds and diagnostics", body = SpriteCommandStats))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_command_stats() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.clearAllCommands",
+    tag = "Sprite",
+    operation_id = "Sprite.clearAllCommands",
+    request_body = SpriteClearRequest,
+    responses((status = 200, description = "Whether any commands were cleared", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_clear_all_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.clearCommands",
+    tag = "Sprite",
+    operation_id = "Sprite.clearCommands",
+    request_body = SpriteClearCommandsRequest,
+    responses((status = 200, description = "Whether any commands were cleared", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_clear_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.isActive",
+    tag = "Sprite",
+    operation_id = "Sprite.isActive",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "Whether any command is active at the time", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_is_active() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.inScreenBounds",
+    tag = "Sprite",
+    operation_id = "Sprite.inScreenBounds",
+    request_body = SpriteBoundsRequest,
+    responses((status = 200, description = "Whether the sprite's sampled bounds intersect the screen", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_in_screen_bounds() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.timeRange",
+    tag = "Sprite",
+    operation_id = "Sprite.timeRange",
+    request_body = HandleRequest,
+    responses((status = 200, description = "The sprite's command time span", body = TimeRangeResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_time_range() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.setInitialState",
+    tag = "Sprite",
+    operation_id = "Sprite.setInitialState",
+    request_body = SpriteInitialStateRequest,
+    responses((status = 200, description = "The updated sprite state", body = SpriteInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_set_initial_state() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.setName",
+    tag = "Sprite",
+    operation_id = "Sprite.setName",
+    request_body = SpriteNameRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_set_name() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.setExclude",
+    tag = "Sprite",
+    operation_id = "Sprite.setExclude",
+    request_body = SpriteExcludeRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_set_exclude() {}
 
 #[utoipa::path(
     post,

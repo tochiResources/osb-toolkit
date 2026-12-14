@@ -27,14 +27,24 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.BoolResult;
 import moe.tochi.osbtk.model.CommandRequest;
 import moe.tochi.osbtk.model.HandleRequest;
 import moe.tochi.osbtk.model.OkResult;
+import moe.tochi.osbtk.model.SpriteBoundsRequest;
+import moe.tochi.osbtk.model.SpriteClearCommandsRequest;
+import moe.tochi.osbtk.model.SpriteClearRequest;
+import moe.tochi.osbtk.model.SpriteCommandStats;
+import moe.tochi.osbtk.model.SpriteCommandsResult;
+import moe.tochi.osbtk.model.SpriteExcludeRequest;
 import moe.tochi.osbtk.model.SpriteInfo;
+import moe.tochi.osbtk.model.SpriteInitialStateRequest;
+import moe.tochi.osbtk.model.SpriteNameRequest;
 import moe.tochi.osbtk.model.SpriteState;
 import moe.tochi.osbtk.model.SpriteTimeRequest;
 import moe.tochi.osbtk.model.StartLoopGroupRequest;
 import moe.tochi.osbtk.model.StartTriggerGroupRequest;
+import moe.tochi.osbtk.model.TimeRangeResult;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -79,6 +89,260 @@ public class SpriteAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for clearAllCommands
+     * @param spriteClearRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any commands were cleared </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call clearAllCommandsCall(@javax.annotation.Nonnull SpriteClearRequest spriteClearRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteClearRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.clearAllCommands";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call clearAllCommandsValidateBeforeCall(@javax.annotation.Nonnull SpriteClearRequest spriteClearRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteClearRequest' is set
+        if (spriteClearRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteClearRequest' when calling clearAllCommands(Async)");
+        }
+
+        return clearAllCommandsCall(spriteClearRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteClearRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any commands were cleared </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult clearAllCommands(@javax.annotation.Nonnull SpriteClearRequest spriteClearRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _clearAllCommandsWithHttpInfo(spriteClearRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteClearRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any commands were cleared </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _clearAllCommandsWithHttpInfo(@javax.annotation.Nonnull SpriteClearRequest spriteClearRequest) throws ApiException {
+        okhttp3.Call localVarCall = clearAllCommandsValidateBeforeCall(spriteClearRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param spriteClearRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any commands were cleared </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call clearAllCommandsAsync(@javax.annotation.Nonnull SpriteClearRequest spriteClearRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = clearAllCommandsValidateBeforeCall(spriteClearRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for clearCommands
+     * @param spriteClearCommandsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any commands were cleared </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call clearCommandsCall(@javax.annotation.Nonnull SpriteClearCommandsRequest spriteClearCommandsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteClearCommandsRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.clearCommands";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call clearCommandsValidateBeforeCall(@javax.annotation.Nonnull SpriteClearCommandsRequest spriteClearCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteClearCommandsRequest' is set
+        if (spriteClearCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteClearCommandsRequest' when calling clearCommands(Async)");
+        }
+
+        return clearCommandsCall(spriteClearCommandsRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteClearCommandsRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any commands were cleared </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult clearCommands(@javax.annotation.Nonnull SpriteClearCommandsRequest spriteClearCommandsRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _clearCommandsWithHttpInfo(spriteClearCommandsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteClearCommandsRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any commands were cleared </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _clearCommandsWithHttpInfo(@javax.annotation.Nonnull SpriteClearCommandsRequest spriteClearCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = clearCommandsValidateBeforeCall(spriteClearCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param spriteClearCommandsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any commands were cleared </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call clearCommandsAsync(@javax.annotation.Nonnull SpriteClearCommandsRequest spriteClearCommandsRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = clearCommandsValidateBeforeCall(spriteClearCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for command
      * @param commandRequest  (required)
@@ -203,6 +467,260 @@ public class SpriteAPI {
 
         okhttp3.Call localVarCall = commandValidateBeforeCall(commandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for commandStats
+     * @param handleRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s command counts, costs, bounds and diagnostics </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call commandStatsCall(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = handleRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.commandStats";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call commandStatsValidateBeforeCall(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'handleRequest' is set
+        if (handleRequest == null) {
+            throw new ApiException("Missing the required parameter 'handleRequest' when calling commandStats(Async)");
+        }
+
+        return commandStatsCall(handleRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param handleRequest  (required)
+     * @return SpriteCommandStats
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s command counts, costs, bounds and diagnostics </td><td>  -  </td></tr>
+     </table>
+     */
+    public SpriteCommandStats commandStats(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
+        ApiResponse<SpriteCommandStats> localVarResp = _commandStatsWithHttpInfo(handleRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param handleRequest  (required)
+     * @return ApiResponse&lt;SpriteCommandStats&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s command counts, costs, bounds and diagnostics </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SpriteCommandStats> _commandStatsWithHttpInfo(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
+        okhttp3.Call localVarCall = commandStatsValidateBeforeCall(handleRequest, null);
+        Type localVarReturnType = new TypeToken<SpriteCommandStats>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param handleRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s command counts, costs, bounds and diagnostics </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call commandStatsAsync(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback<SpriteCommandStats> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = commandStatsValidateBeforeCall(handleRequest, _callback);
+        Type localVarReturnType = new TypeToken<SpriteCommandStats>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for commands
+     * @param handleRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s commands, loops and triggers </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call commandsCall(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = handleRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.commands";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call commandsValidateBeforeCall(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'handleRequest' is set
+        if (handleRequest == null) {
+            throw new ApiException("Missing the required parameter 'handleRequest' when calling commands(Async)");
+        }
+
+        return commandsCall(handleRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param handleRequest  (required)
+     * @return SpriteCommandsResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s commands, loops and triggers </td><td>  -  </td></tr>
+     </table>
+     */
+    public SpriteCommandsResult commands(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
+        ApiResponse<SpriteCommandsResult> localVarResp = _commandsWithHttpInfo(handleRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param handleRequest  (required)
+     * @return ApiResponse&lt;SpriteCommandsResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s commands, loops and triggers </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SpriteCommandsResult> _commandsWithHttpInfo(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
+        okhttp3.Call localVarCall = commandsValidateBeforeCall(handleRequest, null);
+        Type localVarReturnType = new TypeToken<SpriteCommandsResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param handleRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s commands, loops and triggers </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call commandsAsync(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback<SpriteCommandsResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = commandsValidateBeforeCall(handleRequest, _callback);
+        Type localVarReturnType = new TypeToken<SpriteCommandsResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -334,6 +852,133 @@ public class SpriteAPI {
         return localVarCall;
     }
     /**
+     * Build call for inScreenBounds
+     * @param spriteBoundsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the sprite&#39;s sampled bounds intersect the screen </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call inScreenBoundsCall(@javax.annotation.Nonnull SpriteBoundsRequest spriteBoundsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteBoundsRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.inScreenBounds";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call inScreenBoundsValidateBeforeCall(@javax.annotation.Nonnull SpriteBoundsRequest spriteBoundsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteBoundsRequest' is set
+        if (spriteBoundsRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteBoundsRequest' when calling inScreenBounds(Async)");
+        }
+
+        return inScreenBoundsCall(spriteBoundsRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteBoundsRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the sprite&#39;s sampled bounds intersect the screen </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult inScreenBounds(@javax.annotation.Nonnull SpriteBoundsRequest spriteBoundsRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _inScreenBoundsWithHttpInfo(spriteBoundsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteBoundsRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the sprite&#39;s sampled bounds intersect the screen </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _inScreenBoundsWithHttpInfo(@javax.annotation.Nonnull SpriteBoundsRequest spriteBoundsRequest) throws ApiException {
+        okhttp3.Call localVarCall = inScreenBoundsValidateBeforeCall(spriteBoundsRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param spriteBoundsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the sprite&#39;s sampled bounds intersect the screen </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call inScreenBoundsAsync(@javax.annotation.Nonnull SpriteBoundsRequest spriteBoundsRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = inScreenBoundsValidateBeforeCall(spriteBoundsRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for info
      * @param handleRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -457,6 +1102,514 @@ public class SpriteAPI {
 
         okhttp3.Call localVarCall = infoValidateBeforeCall(handleRequest, _callback);
         Type localVarReturnType = new TypeToken<SpriteInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for isActive
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any command is active at the time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call isActiveCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.isActive";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call isActiveValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling isActive(Async)");
+        }
+
+        return isActiveCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteTimeRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any command is active at the time </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult isActive(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _isActiveWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any command is active at the time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _isActiveWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = isActiveValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether any command is active at the time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call isActiveAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = isActiveValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setExclude
+     * @param spriteExcludeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setExcludeCall(@javax.annotation.Nonnull SpriteExcludeRequest spriteExcludeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteExcludeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.setExclude";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setExcludeValidateBeforeCall(@javax.annotation.Nonnull SpriteExcludeRequest spriteExcludeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteExcludeRequest' is set
+        if (spriteExcludeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteExcludeRequest' when calling setExclude(Async)");
+        }
+
+        return setExcludeCall(spriteExcludeRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteExcludeRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult setExclude(@javax.annotation.Nonnull SpriteExcludeRequest spriteExcludeRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _setExcludeWithHttpInfo(spriteExcludeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteExcludeRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _setExcludeWithHttpInfo(@javax.annotation.Nonnull SpriteExcludeRequest spriteExcludeRequest) throws ApiException {
+        okhttp3.Call localVarCall = setExcludeValidateBeforeCall(spriteExcludeRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param spriteExcludeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setExcludeAsync(@javax.annotation.Nonnull SpriteExcludeRequest spriteExcludeRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setExcludeValidateBeforeCall(spriteExcludeRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setInitialState
+     * @param spriteInitialStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated sprite state </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setInitialStateCall(@javax.annotation.Nonnull SpriteInitialStateRequest spriteInitialStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteInitialStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.setInitialState";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setInitialStateValidateBeforeCall(@javax.annotation.Nonnull SpriteInitialStateRequest spriteInitialStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteInitialStateRequest' is set
+        if (spriteInitialStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteInitialStateRequest' when calling setInitialState(Async)");
+        }
+
+        return setInitialStateCall(spriteInitialStateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteInitialStateRequest  (required)
+     * @return SpriteInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated sprite state </td><td>  -  </td></tr>
+     </table>
+     */
+    public SpriteInfo setInitialState(@javax.annotation.Nonnull SpriteInitialStateRequest spriteInitialStateRequest) throws ApiException {
+        ApiResponse<SpriteInfo> localVarResp = _setInitialStateWithHttpInfo(spriteInitialStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteInitialStateRequest  (required)
+     * @return ApiResponse&lt;SpriteInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated sprite state </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SpriteInfo> _setInitialStateWithHttpInfo(@javax.annotation.Nonnull SpriteInitialStateRequest spriteInitialStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(spriteInitialStateRequest, null);
+        Type localVarReturnType = new TypeToken<SpriteInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param spriteInitialStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated sprite state </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setInitialStateAsync(@javax.annotation.Nonnull SpriteInitialStateRequest spriteInitialStateRequest, final ApiCallback<SpriteInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(spriteInitialStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<SpriteInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setName
+     * @param spriteNameRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setNameCall(@javax.annotation.Nonnull SpriteNameRequest spriteNameRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteNameRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.setName";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setNameValidateBeforeCall(@javax.annotation.Nonnull SpriteNameRequest spriteNameRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteNameRequest' is set
+        if (spriteNameRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteNameRequest' when calling setName(Async)");
+        }
+
+        return setNameCall(spriteNameRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteNameRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult setName(@javax.annotation.Nonnull SpriteNameRequest spriteNameRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _setNameWithHttpInfo(spriteNameRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteNameRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _setNameWithHttpInfo(@javax.annotation.Nonnull SpriteNameRequest spriteNameRequest) throws ApiException {
+        okhttp3.Call localVarCall = setNameValidateBeforeCall(spriteNameRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param spriteNameRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setNameAsync(@javax.annotation.Nonnull SpriteNameRequest spriteNameRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setNameValidateBeforeCall(spriteNameRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -838,6 +1991,133 @@ public class SpriteAPI {
 
         okhttp3.Call localVarCall = stateAtValidateBeforeCall(spriteTimeRequest, _callback);
         Type localVarReturnType = new TypeToken<SpriteState>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for timeRange
+     * @param handleRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s command time span </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timeRangeCall(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = handleRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.timeRange";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call timeRangeValidateBeforeCall(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'handleRequest' is set
+        if (handleRequest == null) {
+            throw new ApiException("Missing the required parameter 'handleRequest' when calling timeRange(Async)");
+        }
+
+        return timeRangeCall(handleRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param handleRequest  (required)
+     * @return TimeRangeResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s command time span </td><td>  -  </td></tr>
+     </table>
+     */
+    public TimeRangeResult timeRange(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
+        ApiResponse<TimeRangeResult> localVarResp = _timeRangeWithHttpInfo(handleRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param handleRequest  (required)
+     * @return ApiResponse&lt;TimeRangeResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s command time span </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<TimeRangeResult> _timeRangeWithHttpInfo(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
+        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(handleRequest, null);
+        Type localVarReturnType = new TypeToken<TimeRangeResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param handleRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s command time span </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timeRangeAsync(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback<TimeRangeResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(handleRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimeRangeResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

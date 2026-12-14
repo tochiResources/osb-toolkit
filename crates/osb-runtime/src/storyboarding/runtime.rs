@@ -297,6 +297,13 @@ impl Storyboard {
             .expect("sprite handle is valid for the storyboard that produced it")
     }
 
+    /// Mutably borrows a sprite by handle, or `None` when the handle is stale.
+    pub fn sprite_mut_opt(&mut self, handle: SpriteHandle) -> Option<&mut OsbSprite> {
+        self.segments
+            .get_mut(handle.layer)?
+            .sprite_mut(handle.sprite)
+    }
+
     // Command forwarders used by generated code for a sprite held as a
     // [`SpriteHandle`]. The receiver is the storyboard itself, so a command whose
     // argument reads the same sprite (`scale(h, sprite(h).scale_at(t).x, ..)`)

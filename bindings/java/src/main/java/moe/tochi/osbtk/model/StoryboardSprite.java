@@ -81,6 +81,11 @@ public class StoryboardSprite {
   @javax.annotation.Nonnull
   private Color4 color;
 
+  public static final String SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD = "commandSplitThreshold";
+  @SerializedName(SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD)
+  @javax.annotation.Nonnull
+  private Double commandSplitThreshold;
+
   public static final String SERIALIZED_NAME_COMMANDS = "commands";
   @SerializedName(SERIALIZED_NAME_COMMANDS)
   @javax.annotation.Nonnull
@@ -105,6 +110,11 @@ public class StoryboardSprite {
   @SerializedName(SERIALIZED_NAME_LOOPS)
   @javax.annotation.Nonnull
   private List<StoryboardLoop> loops = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  @javax.annotation.Nonnull
+  private String name;
 
   public static final String SERIALIZED_NAME_OPACITY = "opacity";
   @SerializedName(SERIALIZED_NAME_OPACITY)
@@ -220,6 +230,25 @@ public class StoryboardSprite {
   }
 
 
+  public StoryboardSprite commandSplitThreshold(@javax.annotation.Nonnull Double commandSplitThreshold) {
+    this.commandSplitThreshold = commandSplitThreshold;
+    return this;
+  }
+
+  /**
+   * The command split threshold for &#x60;.osb&#x60; export (&#x60;0&#x60; disables splitting).
+   * @return commandSplitThreshold
+   */
+  @javax.annotation.Nonnull
+  public Double getCommandSplitThreshold() {
+    return commandSplitThreshold;
+  }
+
+  public void setCommandSplitThreshold(@javax.annotation.Nonnull Double commandSplitThreshold) {
+    this.commandSplitThreshold = commandSplitThreshold;
+  }
+
+
   public StoryboardSprite commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;
@@ -328,6 +357,25 @@ public class StoryboardSprite {
 
   public void setLoops(@javax.annotation.Nonnull List<StoryboardLoop> loops) {
     this.loops = loops;
+  }
+
+
+  public StoryboardSprite name(@javax.annotation.Nonnull String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * The sprite&#39;s name (authoring metadata; empty by default).
+   * @return name
+   */
+  @javax.annotation.Nonnull
+  public String getName() {
+    return name;
+  }
+
+  public void setName(@javax.annotation.Nonnull String name) {
+    this.name = name;
   }
 
 
@@ -486,11 +534,13 @@ public class StoryboardSprite {
         Objects.equals(this.anchor, storyboardSprite.anchor) &&
         Objects.equals(this.animation, storyboardSprite.animation) &&
         Objects.equals(this.color, storyboardSprite.color) &&
+        Objects.equals(this.commandSplitThreshold, storyboardSprite.commandSplitThreshold) &&
         Objects.equals(this.commands, storyboardSprite.commands) &&
         Objects.equals(this.exclude, storyboardSprite.exclude) &&
         Objects.equals(this.flipH, storyboardSprite.flipH) &&
         Objects.equals(this.flipV, storyboardSprite.flipV) &&
         Objects.equals(this.loops, storyboardSprite.loops) &&
+        Objects.equals(this.name, storyboardSprite.name) &&
         Objects.equals(this.opacity, storyboardSprite.opacity) &&
         Objects.equals(this.origin, storyboardSprite.origin) &&
         Objects.equals(this.position, storyboardSprite.position) &&
@@ -506,7 +556,7 @@ public class StoryboardSprite {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, anchor, animation, color, commands, exclude, flipH, flipV, loops, opacity, origin, position, rotation, scale, texturePath, triggers);
+    return Objects.hash(additive, anchor, animation, color, commandSplitThreshold, commands, exclude, flipH, flipV, loops, name, opacity, origin, position, rotation, scale, texturePath, triggers);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -524,11 +574,13 @@ public class StoryboardSprite {
     sb.append("    anchor: ").append(toIndentedString(anchor)).append("\n");
     sb.append("    animation: ").append(toIndentedString(animation)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
+    sb.append("    commandSplitThreshold: ").append(toIndentedString(commandSplitThreshold)).append("\n");
     sb.append("    commands: ").append(toIndentedString(commands)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    flipH: ").append(toIndentedString(flipH)).append("\n");
     sb.append("    flipV: ").append(toIndentedString(flipV)).append("\n");
     sb.append("    loops: ").append(toIndentedString(loops)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
@@ -554,10 +606,10 @@ public class StoryboardSprite {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "anchor", "animation", "color", "commands", "exclude", "flipH", "flipV", "loops", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggers"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "anchor", "animation", "color", "commandSplitThreshold", "commands", "exclude", "flipH", "flipV", "loops", "name", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggers"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "commands", "exclude", "flipH", "flipV", "loops", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggers"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "commandSplitThreshold", "commands", "exclude", "flipH", "flipV", "loops", "name", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggers"));
   }
 
   /**
@@ -615,6 +667,9 @@ public class StoryboardSprite {
         for (int i = 0; i < jsonArrayloops.size(); i++) {
           StoryboardLoop.validateJsonElement(jsonArrayloops.get(i));
         }
+      }
+      if (!jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
       // validate the required field `origin`
       OsbOrigin.validateJsonElement(jsonObj.get("origin"));

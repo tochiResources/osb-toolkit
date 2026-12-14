@@ -82,6 +82,7 @@ pub fn reverse_commands(commands: &[KindedCommand], start: f64, end: f64) -> Vec
                     start_time: start + end - command.end_time,
                     end_time: start + end - command.start_time,
                     easing: command.easing,
+                    cubic_bezier: command.cubic_bezier,
                     start_value: command.end_value,
                     end_value: command.start_value,
                 },
@@ -108,6 +109,7 @@ pub fn split_commands(commands: &[KindedCommand], at: f64) -> Vec<KindedCommand>
                     start_time: command.start_time,
                     end_time: at,
                     easing: Easing::None,
+                    cubic_bezier: None,
                     start_value: command.start_value,
                     end_value: mid,
                 },
@@ -118,6 +120,7 @@ pub fn split_commands(commands: &[KindedCommand], at: f64) -> Vec<KindedCommand>
                     start_time: at,
                     end_time: command.end_time,
                     easing: Easing::None,
+                    cubic_bezier: None,
                     start_value: mid,
                     end_value: command.end_value,
                 },
@@ -174,6 +177,7 @@ pub fn flatten_commands(
             start_time: start,
             end_time: end,
             easing: Easing::None,
+            cubic_bezier: None,
             start_value: constant_value,
             end_value: constant_value,
         },
@@ -514,7 +518,16 @@ pub fn apply_command_channel_eased(
 pub fn set_easing(commands: &[KindedCommand], easing: Easing) -> Vec<KindedCommand> {
     commands
         .iter()
-        .map(|(kind, command)| (*kind, Command { easing, ..*command }))
+        .map(|(kind, command)| {
+            (
+                *kind,
+                Command {
+                    easing,
+                    cubic_bezier: None,
+                    ..*command
+                },
+            )
+        })
         .collect()
 }
 
@@ -627,6 +640,7 @@ fn apply_command_channel_with(
                     start_time: start,
                     end_time: end,
                     easing,
+                    cubic_bezier: None,
                     start_value: value,
                     end_value: value,
                 },
@@ -643,6 +657,7 @@ fn apply_command_channel_with(
                     start_time: pair[0].0,
                     end_time: pair[1].0,
                     easing,
+                    cubic_bezier: None,
                     start_value: coerce(pair[0].1, subtype),
                     end_value: coerce(pair[1].1, subtype),
                 },

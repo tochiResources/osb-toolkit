@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// CommandRequest : A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandRequest {
+    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    #[serde(
+        rename = "cubicBezier",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cubic_bezier: Option<Option<Vec<f64>>>,
     /// The easing function.
     #[serde(rename = "easing")]
     pub easing: models::Easing,
@@ -23,6 +31,14 @@ pub struct CommandRequest {
     /// The command end time in milliseconds.
     #[serde(rename = "endTime")]
     pub end_time: f64,
+    /// A typed end value (preferred over the legacy raw `end` field).
+    #[serde(
+        rename = "endValue",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub end_value: Option<Option<Box<models::CommandValue>>>,
     /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
     #[serde(rename = "kind")]
     pub kind: String,
@@ -46,6 +62,14 @@ pub struct CommandRequest {
     /// The command start time in milliseconds.
     #[serde(rename = "startTime")]
     pub start_time: f64,
+    /// A typed start value (preferred over the legacy raw `start` field).
+    #[serde(
+        rename = "startValue",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_value: Option<Option<Box<models::CommandValue>>>,
 }
 
 impl CommandRequest {
@@ -59,15 +83,18 @@ impl CommandRequest {
         start_time: f64,
     ) -> CommandRequest {
         CommandRequest {
+            cubic_bezier: None,
             easing,
             end: None,
             end_time,
+            end_value: None,
             kind,
             layer,
             parameter: None,
             sprite,
             start: None,
             start_time,
+            start_value: None,
         }
     }
 }

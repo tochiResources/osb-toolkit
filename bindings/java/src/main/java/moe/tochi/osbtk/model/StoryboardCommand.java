@@ -20,10 +20,13 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,6 +57,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class StoryboardCommand {
+  public static final String SERIALIZED_NAME_CUBIC_BEZIER = "cubicBezier";
+  @SerializedName(SERIALIZED_NAME_CUBIC_BEZIER)
+  @javax.annotation.Nullable
+  private List<Double> cubicBezier;
+
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nonnull
@@ -86,6 +94,33 @@ public class StoryboardCommand {
 
   public StoryboardCommand() {
   }
+
+  public StoryboardCommand cubicBezier(@javax.annotation.Nullable List<Double> cubicBezier) {
+    this.cubicBezier = cubicBezier;
+    return this;
+  }
+
+  public StoryboardCommand addCubicBezierItem(Double cubicBezierItem) {
+    if (this.cubicBezier == null) {
+      this.cubicBezier = new ArrayList<>();
+    }
+    this.cubicBezier.add(cubicBezierItem);
+    return this;
+  }
+
+  /**
+   * An optional CSS-style cubic-bezier custom easing &#x60;[x1, y1, x2, y2]&#x60;.
+   * @return cubicBezier
+   */
+  @javax.annotation.Nullable
+  public List<Double> getCubicBezier() {
+    return cubicBezier;
+  }
+
+  public void setCubicBezier(@javax.annotation.Nullable List<Double> cubicBezier) {
+    this.cubicBezier = cubicBezier;
+  }
+
 
   public StoryboardCommand easing(@javax.annotation.Nonnull Easing easing) {
     this.easing = easing;
@@ -211,7 +246,8 @@ public class StoryboardCommand {
       return false;
     }
     StoryboardCommand storyboardCommand = (StoryboardCommand) o;
-    return Objects.equals(this.easing, storyboardCommand.easing) &&
+    return Objects.equals(this.cubicBezier, storyboardCommand.cubicBezier) &&
+        Objects.equals(this.easing, storyboardCommand.easing) &&
         Objects.equals(this.end, storyboardCommand.end) &&
         Objects.equals(this.endTime, storyboardCommand.endTime) &&
         Objects.equals(this.kind, storyboardCommand.kind) &&
@@ -219,15 +255,27 @@ public class StoryboardCommand {
         Objects.equals(this.startTime, storyboardCommand.startTime);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(easing, end, endTime, kind, start, startTime);
+    return Objects.hash(cubicBezier, easing, end, endTime, kind, start, startTime);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class StoryboardCommand {\n");
+    sb.append("    cubicBezier: ").append(toIndentedString(cubicBezier)).append("\n");
     sb.append("    easing: ").append(toIndentedString(easing)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
@@ -252,7 +300,7 @@ public class StoryboardCommand {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("easing", "end", "endTime", "kind", "start", "startTime"));
+    openapiFields = new HashSet<String>(Arrays.asList("cubicBezier", "easing", "end", "endTime", "kind", "start", "startTime"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("easing", "end", "endTime", "kind", "start", "startTime"));
@@ -286,6 +334,10 @@ public class StoryboardCommand {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("cubicBezier") != null && !jsonObj.get("cubicBezier").isJsonNull() && !jsonObj.get("cubicBezier").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cubicBezier` to be an array in the JSON string but got `%s`", jsonObj.get("cubicBezier").toString()));
+      }
       // validate the required field `easing`
       Easing.validateJsonElement(jsonObj.get("easing"));
       // validate the required field `end`

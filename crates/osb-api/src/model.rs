@@ -63,6 +63,8 @@ pub struct SpriteInfo {
     pub layer: usize,
     /// The sprite index within its layer.
     pub sprite: usize,
+    /// The sprite's name (authoring metadata; empty by default).
+    pub name: String,
     /// The sprite's texture path (relative to the mapset).
     pub texture_path: String,
     /// The sprite anchor origin.
@@ -83,6 +85,14 @@ pub struct SpriteInfo {
     pub flip_h: bool,
     /// Whether the sprite starts vertically flipped.
     pub flip_v: bool,
+    /// Whether the sprite is excluded from output.
+    pub exclude: bool,
+    /// The command split threshold for `.osb` export (`0` disables splitting).
+    pub command_split_threshold: f64,
+    /// The earliest command/group time, or `0` when the sprite has none.
+    pub start_time: f64,
+    /// The latest command/group time, or `0` when the sprite has none.
+    pub end_time: f64,
     /// Animation metadata, or `null` for a plain sprite.
     pub animation: Option<AnimationMeta>,
     /// The number of loop groups on the sprite.

@@ -52,19 +52,24 @@ namespace tochiRes.osbTK.Model
         /// <param name="additive">Whether the sprite starts additive. (required).</param>
         /// <param name="animation">Animation metadata, or &#x60;null&#x60; for a plain sprite..</param>
         /// <param name="color">The sprite&#39;s initial color. (required).</param>
+        /// <param name="commandSplitThreshold">The command split threshold for &#x60;.osb&#x60; export (&#x60;0&#x60; disables splitting). (required).</param>
+        /// <param name="endTime">The latest command/group time, or &#x60;0&#x60; when the sprite has none. (required).</param>
+        /// <param name="exclude">Whether the sprite is excluded from output. (required).</param>
         /// <param name="flipH">Whether the sprite starts horizontally flipped. (required).</param>
         /// <param name="flipV">Whether the sprite starts vertically flipped. (required).</param>
         /// <param name="layer">The layer index the sprite lives on. (required).</param>
         /// <param name="loopCount">The number of loop groups on the sprite. (required).</param>
+        /// <param name="name">The sprite&#39;s name (authoring metadata; empty by default). (required).</param>
         /// <param name="opacity">The sprite&#39;s initial opacity. (required).</param>
         /// <param name="origin">The sprite anchor origin. (required).</param>
         /// <param name="position">The sprite&#39;s initial position. (required).</param>
         /// <param name="rotation">The sprite&#39;s initial rotation in radians. (required).</param>
         /// <param name="scale">The sprite&#39;s initial scale. (required).</param>
         /// <param name="sprite">The sprite index within its layer. (required).</param>
+        /// <param name="startTime">The earliest command/group time, or &#x60;0&#x60; when the sprite has none. (required).</param>
         /// <param name="texturePath">The sprite&#39;s texture path (relative to the mapset). (required).</param>
         /// <param name="triggerCount">The number of trigger groups on the sprite. (required).</param>
-        public SpriteInfo(bool additive = default, AnimationMeta animation = default, Color4 color = default, bool flipH = default, bool flipV = default, int layer = default, int loopCount = default, double opacity = default, OsbOrigin origin = default, Vector2 position = default, double rotation = default, Vector2 scale = default, int sprite = default, string texturePath = default, int triggerCount = default)
+        public SpriteInfo(bool additive = default, AnimationMeta animation = default, Color4 color = default, double commandSplitThreshold = default, double endTime = default, bool exclude = default, bool flipH = default, bool flipV = default, int layer = default, int loopCount = default, string name = default, double opacity = default, OsbOrigin origin = default, Vector2 position = default, double rotation = default, Vector2 scale = default, int sprite = default, double startTime = default, string texturePath = default, int triggerCount = default)
         {
             this.Additive = additive;
             // to ensure "color" is required (not null)
@@ -73,10 +78,19 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("color is a required property for SpriteInfo and cannot be null");
             }
             this.Color = color;
+            this.CommandSplitThreshold = commandSplitThreshold;
+            this.EndTime = endTime;
+            this.Exclude = exclude;
             this.FlipH = flipH;
             this.FlipV = flipV;
             this.Layer = layer;
             this.LoopCount = loopCount;
+            // to ensure "name" is required (not null)
+            if (name == null)
+            {
+                throw new ArgumentNullException("name is a required property for SpriteInfo and cannot be null");
+            }
+            this.Name = name;
             this.Opacity = opacity;
             this.Origin = origin;
             // to ensure "position" is required (not null)
@@ -93,6 +107,7 @@ namespace tochiRes.osbTK.Model
             }
             this.Scale = scale;
             this.Sprite = sprite;
+            this.StartTime = startTime;
             // to ensure "texturePath" is required (not null)
             if (texturePath == null)
             {
@@ -125,6 +140,27 @@ namespace tochiRes.osbTK.Model
         public Color4 Color { get; set; }
 
         /// <summary>
+        /// The command split threshold for &#x60;.osb&#x60; export (&#x60;0&#x60; disables splitting).
+        /// </summary>
+        /// <value>The command split threshold for &#x60;.osb&#x60; export (&#x60;0&#x60; disables splitting).</value>
+        [DataMember(Name = "commandSplitThreshold", IsRequired = true, EmitDefaultValue = true)]
+        public double CommandSplitThreshold { get; set; }
+
+        /// <summary>
+        /// The latest command/group time, or &#x60;0&#x60; when the sprite has none.
+        /// </summary>
+        /// <value>The latest command/group time, or &#x60;0&#x60; when the sprite has none.</value>
+        [DataMember(Name = "endTime", IsRequired = true, EmitDefaultValue = true)]
+        public double EndTime { get; set; }
+
+        /// <summary>
+        /// Whether the sprite is excluded from output.
+        /// </summary>
+        /// <value>Whether the sprite is excluded from output.</value>
+        [DataMember(Name = "exclude", IsRequired = true, EmitDefaultValue = true)]
+        public bool Exclude { get; set; }
+
+        /// <summary>
         /// Whether the sprite starts horizontally flipped.
         /// </summary>
         /// <value>Whether the sprite starts horizontally flipped.</value>
@@ -151,6 +187,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The number of loop groups on the sprite.</value>
         [DataMember(Name = "loopCount", IsRequired = true, EmitDefaultValue = true)]
         public int LoopCount { get; set; }
+
+        /// <summary>
+        /// The sprite&#39;s name (authoring metadata; empty by default).
+        /// </summary>
+        /// <value>The sprite&#39;s name (authoring metadata; empty by default).</value>
+        [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
+        public string Name { get; set; }
 
         /// <summary>
         /// The sprite&#39;s initial opacity.
@@ -188,6 +231,13 @@ namespace tochiRes.osbTK.Model
         public int Sprite { get; set; }
 
         /// <summary>
+        /// The earliest command/group time, or &#x60;0&#x60; when the sprite has none.
+        /// </summary>
+        /// <value>The earliest command/group time, or &#x60;0&#x60; when the sprite has none.</value>
+        [DataMember(Name = "startTime", IsRequired = true, EmitDefaultValue = true)]
+        public double StartTime { get; set; }
+
+        /// <summary>
         /// The sprite&#39;s texture path (relative to the mapset).
         /// </summary>
         /// <value>The sprite&#39;s texture path (relative to the mapset).</value>
@@ -212,16 +262,21 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Additive: ").Append(Additive).Append("\n");
             sb.Append("  Animation: ").Append(Animation).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  CommandSplitThreshold: ").Append(CommandSplitThreshold).Append("\n");
+            sb.Append("  EndTime: ").Append(EndTime).Append("\n");
+            sb.Append("  Exclude: ").Append(Exclude).Append("\n");
             sb.Append("  FlipH: ").Append(FlipH).Append("\n");
             sb.Append("  FlipV: ").Append(FlipV).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  LoopCount: ").Append(LoopCount).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Opacity: ").Append(Opacity).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");
             sb.Append("  Scale: ").Append(Scale).Append("\n");
             sb.Append("  Sprite: ").Append(Sprite).Append("\n");
+            sb.Append("  StartTime: ").Append(StartTime).Append("\n");
             sb.Append("  TexturePath: ").Append(TexturePath).Append("\n");
             sb.Append("  TriggerCount: ").Append(TriggerCount).Append("\n");
             sb.Append("}\n");

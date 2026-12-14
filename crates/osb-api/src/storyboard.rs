@@ -88,6 +88,8 @@ pub struct StoryboardCommand {
     pub end_time: f64,
     /// The easing function.
     pub easing: Easing,
+    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    pub cubic_bezier: Option<[f64; 4]>,
     /// The start value.
     pub start: CommandValue,
     /// The end value.
@@ -130,6 +132,8 @@ pub struct StoryboardTrigger {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct StoryboardSprite {
+    /// The sprite's name (authoring metadata; empty by default).
+    pub name: String,
     /// The sprite's texture path (relative to the mapset).
     pub texture_path: String,
     /// The sprite anchor origin.
@@ -154,6 +158,8 @@ pub struct StoryboardSprite {
     pub flip_v: bool,
     /// Whether the sprite is excluded from output (`DiscardSprite`).
     pub exclude: bool,
+    /// The command split threshold for `.osb` export (`0` disables splitting).
+    pub command_split_threshold: f64,
     /// Animation metadata, or `null` for a plain sprite.
     pub animation: Option<AnimationMeta>,
     /// The sprite's top-level commands.
@@ -192,6 +198,74 @@ pub struct StoryboardLayer {
     pub sprites: Vec<StoryboardSprite>,
     /// The layer's sound samples.
     pub samples: Vec<StoryboardSample>,
+}
+
+/// A sprite's command list including loops and triggers.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteCommandsResult {
+    /// The sprite's top-level commands.
+    pub commands: Vec<StoryboardCommand>,
+    /// The sprite's loop groups.
+    pub loops: Vec<StoryboardLoop>,
+    /// The sprite's trigger groups.
+    pub triggers: Vec<StoryboardTrigger>,
+}
+
+/// Statistics for one command kind.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct CommandKindStats {
+    /// The command kind.
+    pub kind: StoryboardCommandKind,
+    /// The number of top-level commands of this kind.
+    pub count: usize,
+    /// The total cost of those commands.
+    pub cost: f64,
+}
+
+/// Command counts, costs, bounds and diagnostics for a sprite.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteCommandStats {
+    /// The number of top-level commands plus loop/trigger groups.
+    pub command_count: usize,
+    /// The total command cost (leaf commands including nested groups).
+    pub command_cost: f64,
+    /// The earliest command/group time.
+    pub start_time: f64,
+    /// The latest command/group time.
+    pub end_time: f64,
+    /// The number of loop groups.
+    pub loop_count: usize,
+    /// The number of trigger groups.
+    pub trigger_count: usize,
+    /// Whether move and moveX/moveY (or scale and scaleVec) are mixed.
+    pub has_incompatible_commands: bool,
+    /// Whether per-kind command timelines overlap.
+    pub has_overlapped_commands: bool,
+    /// Whether the sprite has any color command.
+    pub has_color_command: bool,
+    /// Whether the sprite has any fade command.
+    pub has_fade_command: bool,
+    /// Whether the sprite has any scale command.
+    pub has_scale_command: bool,
+    /// Whether the sprite has any per-axis scale command.
+    pub has_scale_vec_command: bool,
+    /// Whether the sprite has any parameter command.
+    pub has_parameter_command: bool,
+    /// Whether the sprite has any move command.
+    pub has_move_command: bool,
+    /// Whether the sprite has any horizontal move command.
+    pub has_move_x_command: bool,
+    /// Whether the sprite has any vertical move command.
+    pub has_move_y_command: bool,
+    /// Whether the sprite has any rotate command.
+    pub has_rotate_command: bool,
+    /// Whether the sprite has any anchor command.
+    pub has_anchor_command: bool,
+    /// Per-kind command counts and costs.
+    pub by_kind: Vec<CommandKindStats>,
 }
 
 /// The whole storyboard, in draw order.
@@ -262,6 +336,13 @@ impl From<RuntimeCommandType> for StoryboardCommandKind {
 }
 
 /// Flattens a command map into a stable, time-ordered list.
+/// Converts a runtime command map into the stable wire command list.
+pub fn commands_to_wire(
+    map: &HashMap<RuntimeCommandType, Vec<RuntimeCommand>>,
+) -> Vec<StoryboardCommand> {
+    commands(map)
+}
+
 fn commands(map: &HashMap<RuntimeCommandType, Vec<RuntimeCommand>>) -> Vec<StoryboardCommand> {
     let mut out = Vec::new();
     for kind in COMMAND_ORDER {
@@ -272,6 +353,7 @@ fn commands(map: &HashMap<RuntimeCommandType, Vec<RuntimeCommand>>) -> Vec<Story
                     start_time: command.start_time,
                     end_time: command.end_time,
                     easing: command.easing,
+                    cubic_bezier: command.cubic_bezier,
                     start: command.start_value.into(),
                     end: command.end_value.into(),
                 });
@@ -313,6 +395,7 @@ impl From<&RuntimeTrigger> for StoryboardTrigger {
 impl From<&RuntimeSprite> for StoryboardSprite {
     fn from(sprite: &RuntimeSprite) -> Self {
         StoryboardSprite {
+            name: sprite.name.clone(),
             texture_path: sprite.texture_path.clone(),
             origin: sprite.origin,
             anchor: sprite.anchor_point,
@@ -325,6 +408,7 @@ impl From<&RuntimeSprite> for StoryboardSprite {
             flip_h: sprite.flip_h,
             flip_v: sprite.flip_v,
             exclude: sprite.exclude,
+            command_split_threshold: sprite.command_split_threshold,
             animation: sprite.animation.map(AnimationMeta::from),
             commands: commands(sprite.commands()),
             loops: sprite.loops().iter().map(StoryboardLoop::from).collect(),
@@ -406,16 +490,15 @@ impl StoryboardCommandKind {
 
 fn push_commands(sprite: &mut RuntimeSprite, commands: &[StoryboardCommand]) {
     for command in commands {
-        sprite.push_command(
-            command.kind.to_runtime(),
-            RuntimeCommand::new(
-                command.start_time,
-                command.end_time,
-                command.easing,
-                command.start.to_runtime(),
-                command.end.to_runtime(),
-            ),
+        let mut runtime = RuntimeCommand::new(
+            command.start_time,
+            command.end_time,
+            command.easing,
+            command.start.to_runtime(),
+            command.end.to_runtime(),
         );
+        runtime.cubic_bezier = command.cubic_bezier;
+        sprite.push_command(command.kind.to_runtime(), runtime);
     }
 }
 
@@ -423,6 +506,7 @@ impl StoryboardSprite {
     fn to_runtime(&self) -> RuntimeSprite {
         let origin = self.origin;
         let mut sprite = RuntimeSprite::new(self.texture_path.clone(), origin);
+        sprite.name = self.name.clone();
         sprite.anchor_point = osb_runtime::math::Vec2::new(self.anchor.x, self.anchor.y);
         sprite.initial_position = osb_runtime::math::Vec2::new(self.position.x, self.position.y);
         sprite.initial_scale = osb_runtime::math::Vec2::new(self.scale.x, self.scale.y);
@@ -433,6 +517,7 @@ impl StoryboardSprite {
         sprite.flip_h = self.flip_h;
         sprite.flip_v = self.flip_v;
         sprite.exclude = self.exclude;
+        sprite.command_split_threshold = self.command_split_threshold;
         sprite.animation =
             self.animation
                 .map(|animation| osb_runtime::storyboarding::AnimationMeta {

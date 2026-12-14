@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.command_value import CommandValue
 from osbtk.models.easing import Easing
 from osbtk.models.parameter_type import ParameterType
 from typing import Optional, Set
@@ -30,16 +31,19 @@ class CommandRequest(BaseModel):
     """
     A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
     """ # noqa: E501
+    cubic_bezier: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.", alias="cubicBezier")
     easing: Easing = Field(description="The easing function.")
     end: Optional[Any] = Field(default=None, description="The end value (scalar, point or color).")
     end_time: Union[StrictFloat, StrictInt] = Field(description="The command end time in milliseconds.", alias="endTime")
+    end_value: Optional[CommandValue] = Field(default=None, description="A typed end value (preferred over the legacy raw `end` field).", alias="endValue")
     kind: StrictStr = Field(description="The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer handle.")
     parameter: Optional[ParameterType] = Field(default=None, description="The parameter kind for a `parameter` command.")
     sprite: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sprite handle.")
     start: Optional[Any] = Field(default=None, description="The start value (scalar, point or color).")
     start_time: Union[StrictFloat, StrictInt] = Field(description="The command start time in milliseconds.", alias="startTime")
-    __properties: ClassVar[List[str]] = ["easing", "end", "endTime", "kind", "layer", "parameter", "sprite", "start", "startTime"]
+    start_value: Optional[CommandValue] = Field(default=None, description="A typed start value (preferred over the legacy raw `start` field).", alias="startValue")
+    __properties: ClassVar[List[str]] = ["cubicBezier", "easing", "end", "endTime", "endValue", "kind", "layer", "parameter", "sprite", "start", "startTime", "startValue"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,10 +84,31 @@ class CommandRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of end_value
+        if self.end_value:
+            _dict['endValue'] = self.end_value.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of start_value
+        if self.start_value:
+            _dict['startValue'] = self.start_value.to_dict()
+        # set to None if cubic_bezier (nullable) is None
+        # and model_fields_set contains the field
+        if self.cubic_bezier is None and "cubic_bezier" in self.model_fields_set:
+            _dict['cubicBezier'] = None
+
+        # set to None if end_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.end_value is None and "end_value" in self.model_fields_set:
+            _dict['endValue'] = None
+
         # set to None if parameter (nullable) is None
         # and model_fields_set contains the field
         if self.parameter is None and "parameter" in self.model_fields_set:
             _dict['parameter'] = None
+
+        # set to None if start_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.start_value is None and "start_value" in self.model_fields_set:
+            _dict['startValue'] = None
 
         return _dict
 
@@ -97,15 +122,18 @@ class CommandRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "cubicBezier": obj.get("cubicBezier"),
             "easing": obj.get("easing"),
             "end": obj.get("end"),
             "endTime": obj.get("endTime"),
+            "endValue": CommandValue.from_dict(obj["endValue"]) if obj.get("endValue") is not None else None,
             "kind": obj.get("kind"),
             "layer": obj.get("layer"),
             "parameter": obj.get("parameter"),
             "sprite": obj.get("sprite"),
             "start": obj.get("start"),
-            "startTime": obj.get("startTime")
+            "startTime": obj.get("startTime"),
+            "startValue": CommandValue.from_dict(obj["startValue"]) if obj.get("startValue") is not None else None
         })
         return _obj
 

@@ -29,6 +29,8 @@ type StoryboardSprite struct {
 	Animation NullableAnimationMeta `json:"animation,omitempty"`
 	// The initial color.
 	Color Color4 `json:"color"`
+	// The command split threshold for `.osb` export (`0` disables splitting).
+	CommandSplitThreshold float64 `json:"commandSplitThreshold"`
 	// The sprite's top-level commands.
 	Commands []StoryboardCommand `json:"commands"`
 	// Whether the sprite is excluded from output (`DiscardSprite`).
@@ -39,6 +41,8 @@ type StoryboardSprite struct {
 	FlipV bool `json:"flipV"`
 	// The sprite's loop groups.
 	Loops []StoryboardLoop `json:"loops"`
+	// The sprite's name (authoring metadata; empty by default).
+	Name string `json:"name"`
 	// The initial opacity.
 	Opacity float64 `json:"opacity"`
 	// The sprite anchor origin.
@@ -61,16 +65,18 @@ type _StoryboardSprite StoryboardSprite
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStoryboardSprite(additive bool, anchor Vector2, color Color4, commands []StoryboardCommand, exclude bool, flipH bool, flipV bool, loops []StoryboardLoop, opacity float64, origin OsbOrigin, position Vector2, rotation float64, scale Vector2, texturePath string, triggers []StoryboardTrigger) *StoryboardSprite {
+func NewStoryboardSprite(additive bool, anchor Vector2, color Color4, commandSplitThreshold float64, commands []StoryboardCommand, exclude bool, flipH bool, flipV bool, loops []StoryboardLoop, name string, opacity float64, origin OsbOrigin, position Vector2, rotation float64, scale Vector2, texturePath string, triggers []StoryboardTrigger) *StoryboardSprite {
 	this := StoryboardSprite{}
 	this.Additive = additive
 	this.Anchor = anchor
 	this.Color = color
+	this.CommandSplitThreshold = commandSplitThreshold
 	this.Commands = commands
 	this.Exclude = exclude
 	this.FlipH = flipH
 	this.FlipV = flipV
 	this.Loops = loops
+	this.Name = name
 	this.Opacity = opacity
 	this.Origin = origin
 	this.Position = position
@@ -204,6 +210,30 @@ func (o *StoryboardSprite) SetColor(v Color4) {
 	o.Color = v
 }
 
+// GetCommandSplitThreshold returns the CommandSplitThreshold field value
+func (o *StoryboardSprite) GetCommandSplitThreshold() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.CommandSplitThreshold
+}
+
+// GetCommandSplitThresholdOk returns a tuple with the CommandSplitThreshold field value
+// and a boolean to check if the value has been set.
+func (o *StoryboardSprite) GetCommandSplitThresholdOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CommandSplitThreshold, true
+}
+
+// SetCommandSplitThreshold sets field value
+func (o *StoryboardSprite) SetCommandSplitThreshold(v float64) {
+	o.CommandSplitThreshold = v
+}
+
 // GetCommands returns the Commands field value
 func (o *StoryboardSprite) GetCommands() []StoryboardCommand {
 	if o == nil {
@@ -322,6 +352,30 @@ func (o *StoryboardSprite) GetLoopsOk() ([]StoryboardLoop, bool) {
 // SetLoops sets field value
 func (o *StoryboardSprite) SetLoops(v []StoryboardLoop) {
 	o.Loops = v
+}
+
+// GetName returns the Name field value
+func (o *StoryboardSprite) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *StoryboardSprite) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *StoryboardSprite) SetName(v string) {
+	o.Name = v
 }
 
 // GetOpacity returns the Opacity field value
@@ -508,11 +562,13 @@ func (o StoryboardSprite) ToMap() (map[string]interface{}, error) {
 		toSerialize["animation"] = o.Animation.Get()
 	}
 	toSerialize["color"] = o.Color
+	toSerialize["commandSplitThreshold"] = o.CommandSplitThreshold
 	toSerialize["commands"] = o.Commands
 	toSerialize["exclude"] = o.Exclude
 	toSerialize["flipH"] = o.FlipH
 	toSerialize["flipV"] = o.FlipV
 	toSerialize["loops"] = o.Loops
+	toSerialize["name"] = o.Name
 	toSerialize["opacity"] = o.Opacity
 	toSerialize["origin"] = o.Origin
 	toSerialize["position"] = o.Position
@@ -531,11 +587,13 @@ func (o *StoryboardSprite) UnmarshalJSON(data []byte) (err error) {
 		"additive",
 		"anchor",
 		"color",
+		"commandSplitThreshold",
 		"commands",
 		"exclude",
 		"flipH",
 		"flipV",
 		"loops",
+		"name",
 		"opacity",
 		"origin",
 		"position",

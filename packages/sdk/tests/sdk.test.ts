@@ -206,6 +206,76 @@ describe('@tochii/osb-sdk-js', () => {
     }
   });
 
+  it('edits sprite commands, stats, bounds and initial state', async () => {
+    const runtime = new Runtime();
+    try {
+      const layer = await runtime.layer('Foreground');
+      const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, { x: 320, y: 240 });
+      await sprite.command({
+        kind: 'move',
+        startTime: 0,
+        endTime: 1000,
+        easing: Easing.None,
+        start: { x: 0, y: 0 },
+        end: { x: 100, y: 0 },
+      });
+      await sprite.command({
+        kind: 'fade',
+        startTime: 0,
+        endTime: 1000,
+        easing: Easing.OutQuad,
+        start: 0,
+        end: 1,
+        cubicBezier: [0.42, 0, 0.58, 1],
+      });
+      const state = await sprite.stateAt(500);
+      expect(state.position.x).toBeCloseTo(50, 6);
+      const commands = await sprite.commands();
+      expect(commands.commands).toHaveLength(2);
+      const fade = commands.commands.find(command => command.kind === 'fade');
+      expect(fade?.cubicBezier).toEqual([0.42, 0, 0.58, 1]);
+      const stats = await sprite.commandStats();
+      expect(stats.commandCount).toBe(2);
+      expect(stats.commandCost).toBe(2);
+      expect(stats.hasMoveCommand).toBe(true);
+      expect(stats.hasFadeCommand).toBe(true);
+      expect(await sprite.isActive(500)).toBe(true);
+      expect(await sprite.isActive(1500)).toBe(false);
+      const range = await sprite.timeRange();
+      expect(range.start).toBe(0);
+      expect(range.end).toBe(1000);
+      expect(await sprite.inScreenBounds({ size: { x: 100, y: 100 }, time: 500 })).toBe(true);
+
+      const updated = await sprite.setInitialState({
+        name: 'Dot',
+        texturePath: 'sb/new.png',
+        position: { x: 10, y: 20 },
+        exclude: true,
+        commandSplitThreshold: 5,
+        opacity: 0.5,
+      });
+      expect(updated.name).toBe('Dot');
+      expect(updated.texturePath).toBe('sb/new.png');
+      expect(updated.exclude).toBe(true);
+      expect(updated.commandSplitThreshold).toBe(5);
+      await sprite.setName('Renamed');
+      await sprite.setExclude(false);
+      const info = await sprite.info();
+      expect(info.name).toBe('Renamed');
+      expect(info.exclude).toBe(false);
+
+      expect(
+        await sprite.clearCommands({ kind: 'fade', fromTime: 200, toTime: 800, cleanCut: true })
+      ).toBe(true);
+      const afterCut = await sprite.commandStats();
+      expect(afterCut.byKind.find(entry => entry.kind === 'fade')?.count).toBe(2);
+      expect(await sprite.clearAllCommands()).toBe(true);
+      expect((await sprite.commands()).commands).toHaveLength(0);
+    } finally {
+      runtime.free();
+    }
+  });
+
   it('accepts options objects for the handle-bound clean client', async () => {
     const runtime = new Runtime();
     try {

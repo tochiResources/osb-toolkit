@@ -28,6 +28,15 @@ pub struct SpriteInfo {
     /// The sprite's initial color.
     #[serde(rename = "color")]
     pub color: Box<models::Color4>,
+    /// The command split threshold for `.osb` export (`0` disables splitting).
+    #[serde(rename = "commandSplitThreshold")]
+    pub command_split_threshold: f64,
+    /// The latest command/group time, or `0` when the sprite has none.
+    #[serde(rename = "endTime")]
+    pub end_time: f64,
+    /// Whether the sprite is excluded from output.
+    #[serde(rename = "exclude")]
+    pub exclude: bool,
     /// Whether the sprite starts horizontally flipped.
     #[serde(rename = "flipH")]
     pub flip_h: bool,
@@ -40,6 +49,9 @@ pub struct SpriteInfo {
     /// The number of loop groups on the sprite.
     #[serde(rename = "loopCount")]
     pub loop_count: i32,
+    /// The sprite's name (authoring metadata; empty by default).
+    #[serde(rename = "name")]
+    pub name: String,
     /// The sprite's initial opacity.
     #[serde(rename = "opacity")]
     pub opacity: f64,
@@ -58,6 +70,9 @@ pub struct SpriteInfo {
     /// The sprite index within its layer.
     #[serde(rename = "sprite")]
     pub sprite: i32,
+    /// The earliest command/group time, or `0` when the sprite has none.
+    #[serde(rename = "startTime")]
+    pub start_time: f64,
     /// The sprite's texture path (relative to the mapset).
     #[serde(rename = "texturePath")]
     pub texture_path: String,
@@ -71,16 +86,21 @@ impl SpriteInfo {
     pub fn new(
         additive: bool,
         color: models::Color4,
+        command_split_threshold: f64,
+        end_time: f64,
+        exclude: bool,
         flip_h: bool,
         flip_v: bool,
         layer: i32,
         loop_count: i32,
+        name: String,
         opacity: f64,
         origin: models::OsbOrigin,
         position: models::Vector2,
         rotation: f64,
         scale: models::Vector2,
         sprite: i32,
+        start_time: f64,
         texture_path: String,
         trigger_count: i32,
     ) -> SpriteInfo {
@@ -88,16 +108,21 @@ impl SpriteInfo {
             additive,
             animation: None,
             color: Box::new(color),
+            command_split_threshold,
+            end_time,
+            exclude,
             flip_h,
             flip_v,
             layer,
             loop_count,
+            name,
             opacity,
             origin,
             position: Box::new(position),
             rotation,
             scale: Box::new(scale),
             sprite,
+            start_time,
             texture_path,
             trigger_count,
         }

@@ -75,6 +75,12 @@ pub struct CommandOptions {
     pub end: Option<serde_json::Value>,
     /// The parameter kind for a `parameter` command.
     pub parameter: Option<models::ParameterType>,
+    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    pub cubic_bezier: Option<Vec<f64>>,
+    /// A typed end value (preferred over the legacy raw `end` field).
+    pub end_value: Option<models::CommandValue>,
+    /// A typed start value (preferred over the legacy raw `start` field).
+    pub start_value: Option<models::CommandValue>,
 }
 
 /// Create an animation sprite.

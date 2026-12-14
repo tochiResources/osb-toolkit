@@ -21,12 +21,16 @@ var _ MappedNullable = &CommandRequest{}
 
 // CommandRequest A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 type CommandRequest struct {
+	// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+	CubicBezier []float64 `json:"cubicBezier,omitempty"`
 	// The easing function.
 	Easing Easing `json:"easing"`
 	// The end value (scalar, point or color).
 	End map[string]interface{} `json:"end,omitempty"`
 	// The command end time in milliseconds.
 	EndTime float64 `json:"endTime"`
+	// A typed end value (preferred over the legacy raw `end` field).
+	EndValue NullableCommandValue `json:"endValue,omitempty"`
 	// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
 	Kind string `json:"kind"`
 	// The layer handle.
@@ -39,6 +43,8 @@ type CommandRequest struct {
 	Start map[string]interface{} `json:"start,omitempty"`
 	// The command start time in milliseconds.
 	StartTime float64 `json:"startTime"`
+	// A typed start value (preferred over the legacy raw `start` field).
+	StartValue NullableCommandValue `json:"startValue,omitempty"`
 }
 
 type _CommandRequest CommandRequest
@@ -64,6 +70,39 @@ func NewCommandRequest(easing Easing, endTime float64, kind string, layer int32,
 func NewCommandRequestWithDefaults() *CommandRequest {
 	this := CommandRequest{}
 	return &this
+}
+
+// GetCubicBezier returns the CubicBezier field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CommandRequest) GetCubicBezier() []float64 {
+	if o == nil {
+		var ret []float64
+		return ret
+	}
+	return o.CubicBezier
+}
+
+// GetCubicBezierOk returns a tuple with the CubicBezier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CommandRequest) GetCubicBezierOk() ([]float64, bool) {
+	if o == nil || IsNil(o.CubicBezier) {
+		return nil, false
+	}
+	return o.CubicBezier, true
+}
+
+// HasCubicBezier returns a boolean if a field has been set.
+func (o *CommandRequest) HasCubicBezier() bool {
+	if o != nil && !IsNil(o.CubicBezier) {
+		return true
+	}
+
+	return false
+}
+
+// SetCubicBezier gets a reference to the given []float64 and assigns it to the CubicBezier field.
+func (o *CommandRequest) SetCubicBezier(v []float64) {
+	o.CubicBezier = v
 }
 
 // GetEasing returns the Easing field value
@@ -144,6 +183,49 @@ func (o *CommandRequest) GetEndTimeOk() (*float64, bool) {
 // SetEndTime sets field value
 func (o *CommandRequest) SetEndTime(v float64) {
 	o.EndTime = v
+}
+
+// GetEndValue returns the EndValue field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CommandRequest) GetEndValue() CommandValue {
+	if o == nil || IsNil(o.EndValue.Get()) {
+		var ret CommandValue
+		return ret
+	}
+	return *o.EndValue.Get()
+}
+
+// GetEndValueOk returns a tuple with the EndValue field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CommandRequest) GetEndValueOk() (*CommandValue, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EndValue.Get(), o.EndValue.IsSet()
+}
+
+// HasEndValue returns a boolean if a field has been set.
+func (o *CommandRequest) HasEndValue() bool {
+	if o != nil && o.EndValue.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndValue gets a reference to the given NullableCommandValue and assigns it to the EndValue field.
+func (o *CommandRequest) SetEndValue(v CommandValue) {
+	o.EndValue.Set(&v)
+}
+
+// SetEndValueNil sets the value for EndValue to be an explicit nil
+func (o *CommandRequest) SetEndValueNil() {
+	o.EndValue.Set(nil)
+}
+
+// UnsetEndValue ensures that no value is present for EndValue, not even an explicit nil
+func (o *CommandRequest) UnsetEndValue() {
+	o.EndValue.Unset()
 }
 
 // GetKind returns the Kind field value
@@ -317,6 +399,49 @@ func (o *CommandRequest) SetStartTime(v float64) {
 	o.StartTime = v
 }
 
+// GetStartValue returns the StartValue field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CommandRequest) GetStartValue() CommandValue {
+	if o == nil || IsNil(o.StartValue.Get()) {
+		var ret CommandValue
+		return ret
+	}
+	return *o.StartValue.Get()
+}
+
+// GetStartValueOk returns a tuple with the StartValue field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CommandRequest) GetStartValueOk() (*CommandValue, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StartValue.Get(), o.StartValue.IsSet()
+}
+
+// HasStartValue returns a boolean if a field has been set.
+func (o *CommandRequest) HasStartValue() bool {
+	if o != nil && o.StartValue.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartValue gets a reference to the given NullableCommandValue and assigns it to the StartValue field.
+func (o *CommandRequest) SetStartValue(v CommandValue) {
+	o.StartValue.Set(&v)
+}
+
+// SetStartValueNil sets the value for StartValue to be an explicit nil
+func (o *CommandRequest) SetStartValueNil() {
+	o.StartValue.Set(nil)
+}
+
+// UnsetStartValue ensures that no value is present for StartValue, not even an explicit nil
+func (o *CommandRequest) UnsetStartValue() {
+	o.StartValue.Unset()
+}
+
 func (o CommandRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -327,11 +452,17 @@ func (o CommandRequest) MarshalJSON() ([]byte, error) {
 
 func (o CommandRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.CubicBezier != nil {
+		toSerialize["cubicBezier"] = o.CubicBezier
+	}
 	toSerialize["easing"] = o.Easing
 	if !IsNil(o.End) {
 		toSerialize["end"] = o.End
 	}
 	toSerialize["endTime"] = o.EndTime
+	if o.EndValue.IsSet() {
+		toSerialize["endValue"] = o.EndValue.Get()
+	}
 	toSerialize["kind"] = o.Kind
 	toSerialize["layer"] = o.Layer
 	if o.Parameter.IsSet() {
@@ -342,6 +473,9 @@ func (o CommandRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["start"] = o.Start
 	}
 	toSerialize["startTime"] = o.StartTime
+	if o.StartValue.IsSet() {
+		toSerialize["startValue"] = o.StartValue.Get()
+	}
 	return toSerialize, nil
 }
 

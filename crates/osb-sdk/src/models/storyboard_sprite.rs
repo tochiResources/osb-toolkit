@@ -31,6 +31,9 @@ pub struct StoryboardSprite {
     /// The initial color.
     #[serde(rename = "color")]
     pub color: Box<models::Color4>,
+    /// The command split threshold for `.osb` export (`0` disables splitting).
+    #[serde(rename = "commandSplitThreshold")]
+    pub command_split_threshold: f64,
     /// The sprite's top-level commands.
     #[serde(rename = "commands")]
     pub commands: Vec<models::StoryboardCommand>,
@@ -46,6 +49,9 @@ pub struct StoryboardSprite {
     /// The sprite's loop groups.
     #[serde(rename = "loops")]
     pub loops: Vec<models::StoryboardLoop>,
+    /// The sprite's name (authoring metadata; empty by default).
+    #[serde(rename = "name")]
+    pub name: String,
     /// The initial opacity.
     #[serde(rename = "opacity")]
     pub opacity: f64,
@@ -75,11 +81,13 @@ impl StoryboardSprite {
         additive: bool,
         anchor: models::Vector2,
         color: models::Color4,
+        command_split_threshold: f64,
         commands: Vec<models::StoryboardCommand>,
         exclude: bool,
         flip_h: bool,
         flip_v: bool,
         loops: Vec<models::StoryboardLoop>,
+        name: String,
         opacity: f64,
         origin: models::OsbOrigin,
         position: models::Vector2,
@@ -93,11 +101,13 @@ impl StoryboardSprite {
             anchor: Box::new(anchor),
             animation: None,
             color: Box::new(color),
+            command_split_threshold,
             commands,
             exclude,
             flip_h,
             flip_v,
             loops,
+            name,
             opacity,
             origin,
             position: Box::new(position),

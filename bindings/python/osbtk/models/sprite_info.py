@@ -35,19 +35,24 @@ class SpriteInfo(BaseModel):
     additive: StrictBool = Field(description="Whether the sprite starts additive.")
     animation: Optional[AnimationMeta] = Field(default=None, description="Animation metadata, or `null` for a plain sprite.")
     color: Color4 = Field(description="The sprite's initial color.")
+    command_split_threshold: Union[StrictFloat, StrictInt] = Field(description="The command split threshold for `.osb` export (`0` disables splitting).", alias="commandSplitThreshold")
+    end_time: Union[StrictFloat, StrictInt] = Field(description="The latest command/group time, or `0` when the sprite has none.", alias="endTime")
+    exclude: StrictBool = Field(description="Whether the sprite is excluded from output.")
     flip_h: StrictBool = Field(description="Whether the sprite starts horizontally flipped.", alias="flipH")
     flip_v: StrictBool = Field(description="Whether the sprite starts vertically flipped.", alias="flipV")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer index the sprite lives on.")
     loop_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of loop groups on the sprite.", alias="loopCount")
+    name: StrictStr = Field(description="The sprite's name (authoring metadata; empty by default).")
     opacity: Union[StrictFloat, StrictInt] = Field(description="The sprite's initial opacity.")
     origin: OsbOrigin = Field(description="The sprite anchor origin.")
     position: Vector2 = Field(description="The sprite's initial position.")
     rotation: Union[StrictFloat, StrictInt] = Field(description="The sprite's initial rotation in radians.")
     scale: Vector2 = Field(description="The sprite's initial scale.")
     sprite: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sprite index within its layer.")
+    start_time: Union[StrictFloat, StrictInt] = Field(description="The earliest command/group time, or `0` when the sprite has none.", alias="startTime")
     texture_path: StrictStr = Field(description="The sprite's texture path (relative to the mapset).", alias="texturePath")
     trigger_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of trigger groups on the sprite.", alias="triggerCount")
-    __properties: ClassVar[List[str]] = ["additive", "animation", "color", "flipH", "flipV", "layer", "loopCount", "opacity", "origin", "position", "rotation", "scale", "sprite", "texturePath", "triggerCount"]
+    __properties: ClassVar[List[str]] = ["additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -120,16 +125,21 @@ class SpriteInfo(BaseModel):
             "additive": obj.get("additive"),
             "animation": AnimationMeta.from_dict(obj["animation"]) if obj.get("animation") is not None else None,
             "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
+            "commandSplitThreshold": obj.get("commandSplitThreshold"),
+            "endTime": obj.get("endTime"),
+            "exclude": obj.get("exclude"),
             "flipH": obj.get("flipH"),
             "flipV": obj.get("flipV"),
             "layer": obj.get("layer"),
             "loopCount": obj.get("loopCount"),
+            "name": obj.get("name"),
             "opacity": obj.get("opacity"),
             "origin": obj.get("origin"),
             "position": Vector2.from_dict(obj["position"]) if obj.get("position") is not None else None,
             "rotation": obj.get("rotation"),
             "scale": Vector2.from_dict(obj["scale"]) if obj.get("scale") is not None else None,
             "sprite": obj.get("sprite"),
+            "startTime": obj.get("startTime"),
             "texturePath": obj.get("texturePath"),
             "triggerCount": obj.get("triggerCount")
         })

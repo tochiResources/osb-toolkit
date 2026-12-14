@@ -1,8 +1,11 @@
 import type { Beatmap } from '../models/Beatmap';
 import type { BooleanOperation } from '../models/BooleanOperation';
+import type { Box2 } from '../models/Box2';
 import type { Camera2dInput } from '../models/Camera2dInput';
 import type { Camera3dInput } from '../models/Camera3dInput';
 import type { Camera3dKind } from '../models/Camera3dKind';
+import type { Color4 } from '../models/Color4';
+import type { CommandValue } from '../models/CommandValue';
 import type { ControlPoint } from '../models/ControlPoint';
 import type { CurveSpec } from '../models/CurveSpec';
 import type { Easing } from '../models/Easing';
@@ -28,6 +31,7 @@ import type { Shape } from '../models/Shape';
 import type { SpriteOrientationInput } from '../models/SpriteOrientationInput';
 import type { SpriteProjectionInput } from '../models/SpriteProjectionInput';
 import type { Storyboard } from '../models/Storyboard';
+import type { StoryboardCommandKind } from '../models/StoryboardCommandKind';
 import type { TextOptionsInput } from '../models/TextOptionsInput';
 import type { Vector2 } from '../models/Vector2';
 
@@ -229,6 +233,10 @@ export function isCamera3dStateOptions(value: unknown): value is Camera3dStateOp
  */
 export interface CommandOptions {
     /**
+     * An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     */
+    cubicBezier?: number[] | null;
+    /**
      * The easing function.
      */
     easing: Easing;
@@ -240,6 +248,10 @@ export interface CommandOptions {
      * The command end time in milliseconds.
      */
     endTime: number;
+    /**
+     * A typed end value (preferred over the legacy raw `end` field).
+     */
+    endValue?: CommandValue | null;
     /**
      * The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
      * `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
@@ -258,6 +270,10 @@ export interface CommandOptions {
      * The command start time in milliseconds.
      */
     startTime: number;
+    /**
+     * A typed start value (preferred over the legacy raw `start` field).
+     */
+    startValue?: CommandValue | null;
 }
 
 export function isCommandOptions(value: unknown): value is CommandOptions {
@@ -1704,6 +1720,94 @@ export function isSprite3dCreateOptions(value: unknown): value is Sprite3dCreate
 }
 
 /**
+ * An instance screen-bounds query.
+ */
+export interface SpriteBoundsOptions {
+    /**
+     * A custom storyboard bounds rectangle (defaults to the widescreen area).
+     */
+    bounds?: Box2 | null;
+    /**
+     * An additional origin offset in texture pixels.
+     */
+    originOffset?: Vector2 | null;
+    /**
+     * The sprite's bitmap size in pixels.
+     */
+    size: Vector2;
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+export function isSpriteBoundsOptions(value: unknown): value is SpriteBoundsOptions {
+    return typeof value === 'object' && value !== null && ('size' in value && 'time' in value);
+}
+
+/**
+ * Clear commands of one kind on a sprite, optionally within a time range.
+ */
+export interface SpriteClearCommandsOptions {
+    /**
+     * Split/trim overlapping commands at the cut boundaries (default `true`).
+     */
+    cleanCut?: boolean | null;
+    /**
+     * The range start in milliseconds (unbounded when omitted).
+     */
+    fromTime?: number | null;
+    /**
+     * The command kind to clear.
+     */
+    kind: StoryboardCommandKind;
+    /**
+     * The range end in milliseconds (unbounded when omitted).
+     */
+    toTime?: number | null;
+}
+
+export function isSpriteClearCommandsOptions(value: unknown): value is SpriteClearCommandsOptions {
+    return typeof value === 'object' && value !== null && ('kind' in value);
+}
+
+/**
+ * Clear all commands on a sprite, optionally within a time range.
+ */
+export interface SpriteClearOptions {
+    /**
+     * Split/trim overlapping commands at the cut boundaries (default `true`).
+     */
+    cleanCut?: boolean | null;
+    /**
+     * The range start in milliseconds (unbounded when omitted).
+     */
+    fromTime?: number | null;
+    /**
+     * The range end in milliseconds (unbounded when omitted).
+     */
+    toTime?: number | null;
+}
+
+export function isSpriteClearOptions(value: unknown): value is SpriteClearOptions {
+    return typeof value === 'object' && value !== null && ('cleanCut' in value || 'fromTime' in value || 'toTime' in value);
+}
+
+/**
+ * Set a sprite's excluded flag.
+ */
+export interface SpriteExcludeOptions {
+    /**
+     * Whether the sprite is excluded from output.
+     */
+    exclude: boolean;
+}
+
+export function isSpriteExcludeOptions(value: unknown): value is SpriteExcludeOptions {
+    return typeof value === 'object' && value !== null && ('exclude' in value);
+}
+
+/**
  * A `Procedural.generate` request.
  */
 export interface SpriteGenerateOptions {
@@ -1735,6 +1839,82 @@ export interface SpriteGenerateOptions {
 
 export function isSpriteGenerateOptions(value: unknown): value is SpriteGenerateOptions {
     return typeof value === 'object' && value !== null && ('anchor' in value && 'bitmapSize' in value && 'context' in value && 'outDir' in value && 'projection' in value && 'sourcePath' in value);
+}
+
+/**
+ * Update a sprite's initial state, name or exclusion flag.
+ */
+export interface SpriteInitialStateOptions {
+    /**
+     * The new initial additive flag.
+     */
+    additive?: boolean | null;
+    /**
+     * The new initial color.
+     */
+    color?: Color4 | null;
+    /**
+     * The new command split threshold.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * The new excluded flag.
+     */
+    exclude?: boolean | null;
+    /**
+     * The new initial horizontal-flip flag.
+     */
+    flipH?: boolean | null;
+    /**
+     * The new initial vertical-flip flag.
+     */
+    flipV?: boolean | null;
+    /**
+     * The new sprite name.
+     */
+    name?: string | null;
+    /**
+     * The new initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The new anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The new initial position.
+     */
+    position?: Vector2 | null;
+    /**
+     * The new initial rotation in radians.
+     */
+    rotation?: number | null;
+    /**
+     * The new initial scale.
+     */
+    scale?: Vector2 | null;
+    /**
+     * The new texture path.
+     */
+    texturePath?: string | null;
+}
+
+export function isSpriteInitialStateOptions(value: unknown): value is SpriteInitialStateOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'color' in value || 'commandSplitThreshold' in value || 'exclude' in value || 'flipH' in value || 'flipV' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'position' in value || 'rotation' in value || 'scale' in value || 'texturePath' in value);
+}
+
+/**
+ * Set a sprite's name.
+ */
+export interface SpriteNameOptions {
+    /**
+     * The new sprite name.
+     */
+    name: string;
+}
+
+export function isSpriteNameOptions(value: unknown): value is SpriteNameOptions {
+    return typeof value === 'object' && value !== null && ('name' in value);
 }
 
 /**
