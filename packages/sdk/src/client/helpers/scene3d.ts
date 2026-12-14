@@ -77,6 +77,8 @@ export interface Scene3dHelpers {
   ): Promise<Channel>;
   /** `count` copies of `channel`, each lagging by `spacing` ms. */
   trail(channel: Channel, options?: { count?: number; spacing?: number }): Promise<Channel[]>;
+  /** Lays `text` out against a bitmap glyph atlas, returning `{ glyphs }`. */
+  text(text: string, atlas: unknown, options?: unknown): Promise<unknown>;
 }
 
 /** Builds the strictly 3D constructor + world-bake client. */
@@ -100,5 +102,6 @@ export function createScene3dHelpers(call: Call): Scene3dHelpers {
     billboardChannel: (positions, camera, options = {}) =>
       call('scene3d.billboardChannel', { positions, camera, ...options }),
     trail: (channel, options = {}) => call('scene3d.trail', { channel, ...options }),
+    text: (text, atlas, options = {}) => call('scene3d.text', { text, atlas, options }),
   };
 }

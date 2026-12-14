@@ -406,6 +406,15 @@ public final class osb {
             return call("scene3d.trail", input);
         }
 
+        /** Lays {@code text} out against a bitmap glyph atlas. */
+        public static Object text(String text, Object atlas, Object options) throws ApiException {
+            Map<String, Object> input = new HashMap<>();
+            input.put("text", text);
+            input.put("atlas", atlas);
+            input.put("options", options);
+            return call("scene3d.text", input);
+        }
+
         private static Color4 colorOf(String name, Map<String, Object> input) throws ApiException {
             return JSON.getGson().fromJson(JSON.getGson().toJson(call(name, input)), Color4.class);
         }

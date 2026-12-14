@@ -353,6 +353,14 @@ int main() {
     if (trails.array().size() != 3) {
         return fail("trail");
     }
+    auto text = client.helpers().text(
+        "AB",
+        "{\"lineHeight\":16,\"glyphs\":{"
+        "\"A\":{\"sprite\":\"sb/a.png\",\"advance\":10,\"width\":8,\"height\":12},"
+        "\"B\":{\"sprite\":\"sb/b.png\",\"advance\":9,\"width\":8,\"height\":12}}}");
+    if (text.at("glyphs").array().size() != 2) {
+        return fail("text layout");
+    }
 
     std::cout << "ok\n";
     return 0;

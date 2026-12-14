@@ -32,6 +32,7 @@ use osb_runtime::storyboarding::{
 };
 use osb_runtime::storyboarding3d::helpers as h3;
 use osb_runtime::storyboarding3d::helpers::{Axis, FlattenMode};
+use osb_runtime::storyboarding3d::{layout_text, GlyphAtlas, TextOptions};
 use serde_json::{json, Value};
 
 use crate::{error_json, to_json};
@@ -543,6 +544,20 @@ fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, String> {
                 number(input, "spacing", 50.0),
             );
             json!(trails.iter().map(channel_json).collect::<Vec<Value>>())
+        }
+        "text" => {
+            let text = input
+                .get("text")
+                .and_then(Value::as_str)
+                .ok_or_else(|| "scene3d.text requires `text`".to_string())?;
+            let atlas: GlyphAtlas =
+                serde_json::from_value(input.get("atlas").cloned().unwrap_or_else(|| json!({})))
+                    .map_err(|error| error.to_string())?;
+            let options: TextOptions =
+                serde_json::from_value(input.get("options").cloned().unwrap_or_else(|| json!({})))
+                    .map_err(|error| error.to_string())?;
+            let glyphs = layout_text(text, &atlas, &options);
+            json!({ "glyphs": glyphs })
         }
         "applyEasing" | "applyEasingToScene" => {
             let mut scene = bake3d_from_input(input)?;
@@ -2118,6 +2133,28 @@ mod tests {
             .map(|layer| layer["sprites"].as_array().map(Vec::len).unwrap_or(0))
             .sum();
         assert_eq!(total, 2);
+    }
+
+    #[test]
+    fn text_helper_lays_out_glyphs() {
+        let value = run(
+            "scene3d.text",
+            json!({
+                "text": "AB A",
+                "atlas": {
+                    "lineHeight": 16,
+                    "glyphs": {
+                        "A": { "sprite": "sb/a.png", "advance": 10, "width": 8, "height": 12 },
+                        "B": { "sprite": "sb/b.png", "advance": 9, "width": 8, "height": 12 },
+                        " ": { "sprite": "", "advance": 5, "width": 5, "height": 12 }
+                    }
+                }
+            }),
+        );
+        let glyphs = value["value"]["glyphs"].as_array().unwrap();
+        assert_eq!(glyphs.len(), 3);
+        assert_eq!(glyphs[1]["character"], "B");
+        assert_eq!(glyphs[1]["position"][0], 10.0);
     }
 
     #[test]

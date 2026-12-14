@@ -152,6 +152,19 @@ func TestTypedEasingAndTimelineHelpers(t *testing.T) {
 	if len(trails) != 3 {
 		t.Fatalf("trails: %+v", trails)
 	}
+	text, err := client.Helpers.Text(ctx, "AB", map[string]any{
+		"lineHeight": 16.0,
+		"glyphs": map[string]any{
+			"A": map[string]any{"sprite": "sb/a.png", "advance": 10.0, "width": 8.0, "height": 12.0},
+			"B": map[string]any{"sprite": "sb/b.png", "advance": 9.0, "width": 8.0, "height": 12.0},
+		},
+	}, map[string]any{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if glyphs, ok := text["glyphs"].([]any); !ok || len(glyphs) != 2 {
+		t.Fatalf("text: %+v", text)
+	}
 }
 
 func TestGoldenEasingAndTimeline(t *testing.T) {

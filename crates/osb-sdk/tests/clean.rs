@@ -225,6 +225,20 @@ fn re_eases_and_retimes_a_whole_3d_scene() {
         osb_sdk::helpers::scene3d::billboard([0.0, 0.0, 0.0], [0.0, 0.0, 5.0], [0.0, 1.0, 0.0])
             .unwrap();
     assert!(billboard.iter().all(|component| component.abs() < 1e-6));
+
+    let text = osb_sdk::helpers::scene3d::text(
+        "AB",
+        serde_json::json!({
+            "lineHeight": 16,
+            "glyphs": {
+                "A": { "sprite": "sb/a.png", "advance": 10, "width": 8, "height": 12 },
+                "B": { "sprite": "sb/b.png", "advance": 9, "width": 8, "height": 12 }
+            }
+        }),
+        serde_json::json!({}),
+    )
+    .unwrap();
+    assert_eq!(text["glyphs"].as_array().unwrap().len(), 2);
 }
 
 #[test]

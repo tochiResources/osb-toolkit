@@ -45,6 +45,7 @@ pub mod parser;
 pub mod procedural;
 pub mod scene;
 pub mod subdivide;
+pub mod text;
 pub mod world;
 
 pub use camera::{CameraState, DofSample, OrthographicCamera, PerspectiveCamera};
@@ -73,6 +74,7 @@ pub use procedural::{cache_key, generate, GeneratedSprite, SpriteGenOptions, Spr
 pub use r#loop::{detect_loop, solve_loop_end, LoopDetection, LoopHelper, LoopItem};
 pub use scene::{bake, BakeOptions, BakedSprite, BakedStoryboard};
 pub use subdivide::{subdivide, SubSprite, SubdivisionResult};
+pub use text::{layout_text, text_plane, Glyph, GlyphAtlas, PlacedGlyph, TextOptions};
 pub use world::{bake_to_storyboard, StoryboardScene, World3d};
 
 /// The osu! storyboard canvas size (`OsuHitObject.StoryboardSize`).

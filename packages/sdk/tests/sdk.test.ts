@@ -501,6 +501,14 @@ describe('@tochii/osb-sdk-js', () => {
     expect(trails[2]!.keys[0]!.time).toBe(200);
     const billboard = await osb.helpers.scene3d.billboard([0, 0, 0], [0, 0, 5], { up: [0, 1, 0] });
     expect(billboard.every(value => Math.abs(value) < 1e-6)).toBe(true);
+    const text = (await osb.helpers.scene3d.text('AB', {
+      lineHeight: 16,
+      glyphs: {
+        A: { sprite: 'sb/a.png', advance: 10, width: 8, height: 12 },
+        B: { sprite: 'sb/b.png', advance: 9, width: 8, height: 12 },
+      },
+    })) as { glyphs: unknown[] };
+    expect(text.glyphs).toHaveLength(2);
   });
 
   it('runs the 2D command helpers', async () => {

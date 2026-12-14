@@ -76,3 +76,10 @@ class _Scene3d:
     def trail(channel: Any, count: int = 3, spacing: float = 50.0) -> Any:
         """`count` copies of `channel`, each lagging by `spacing` ms."""
         return call("scene3d.trail", {"channel": channel, "count": count, "spacing": spacing})
+
+    @staticmethod
+    def text(text: str, atlas: Any, options: Optional[Any] = None) -> Any:
+        """Lays `text` out against a bitmap glyph atlas."""
+        return call(
+            "scene3d.text", {"text": text, "atlas": atlas, "options": options or {}}
+        )

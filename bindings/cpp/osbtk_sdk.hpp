@@ -1115,6 +1115,13 @@ public:
                 + std::to_string(count) + ",\"spacing\":" + detail::number(spacing) + "}");
         }
 
+        /// Lays `text` out against a bitmap glyph atlas.
+        Json text(const std::string& text, const std::string& atlas_json,
+                  const std::string& options_json = "{}") const {
+            return call("scene3d.text", "{\"text\":" + detail::quote(text) + ",\"atlas\":"
+                + atlas_json + ",\"options\":" + options_json + "}");
+        }
+
     private:
         const Library* library_;
 

@@ -133,6 +133,14 @@ pub fn trail(channel: Channel, count: usize, spacing: f64) -> Result<Vec<Channel
     )?)?)
 }
 
+/// Lays `text` out against a bitmap glyph atlas, returning `{ glyphs }`.
+pub fn text(text: &str, atlas: Value, options: Value) -> Result<Value, Error> {
+    call(
+        "scene3d.text",
+        json!({ "text": text, "atlas": atlas, "options": options }),
+    )
+}
+
 /// A position channel sampled along a polyline.
 pub fn path_follow(
     points: Vec<[f64; 3]>,

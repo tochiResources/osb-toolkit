@@ -360,6 +360,15 @@ public static partial class osb
                     ["spacing"] = spacing,
                 }).ToObject<List<Channel>>()!;
 
+            /// <summary>Lays `text` out against a bitmap glyph atlas.</summary>
+            public static JObject Text(string text, JObject atlas, JObject? options = null) =>
+                Call("scene3d.text", new JObject
+                {
+                    ["text"] = text,
+                    ["atlas"] = atlas,
+                    ["options"] = options ?? new JObject(),
+                }).ToObject<JObject>()!;
+
             private static JObject Add(JObject input, params (string Key, object? Value)[] fields)
             {
                 foreach ((string key, object? value) in fields)

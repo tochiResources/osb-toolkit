@@ -575,6 +575,20 @@ class OsbTKSdkTest {
         assertEquals(0.0, look.get(0), 1e-6);
         var trails = osb.Helpers.trail(clip.get("channel"), 3, 100.0);
         assertNotNull(trails);
+        var glyphs =
+                osb.Helpers.text(
+                        "AB",
+                        Map.of(
+                                "lineHeight",
+                                16.0,
+                                "glyphs",
+                                Map.of(
+                                        "A",
+                                        Map.of("sprite", "sb/a.png", "advance", 10.0),
+                                        "B",
+                                        Map.of("sprite", "sb/b.png", "advance", 9.0))),
+                        Map.of());
+        assertNotNull(glyphs);
 
         var anchor =
                 osb.Helpers.call(

@@ -344,6 +344,11 @@ func (c *Helpers) Trail(ctx context.Context, channel map[string]any, count int, 
 		return nil, fmt.Errorf("helper scene3d.trail returned %T, want a list", value)
 	}
 	return trails, nil
+}
+
+// Text lays \`text\` out against a bitmap glyph atlas.
+func (c *Helpers) Text(ctx context.Context, text string, atlas map[string]any, options map[string]any) (map[string]any, error) {
+	return c.helperMap(ctx, "scene3d.text", map[string]any{"text": text, "atlas": atlas, "options": options})
 }`;
 }
 

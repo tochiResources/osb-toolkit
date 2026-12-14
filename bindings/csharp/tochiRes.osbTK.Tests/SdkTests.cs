@@ -429,6 +429,17 @@ public class SdkTests
         Assert.Equal(200.0, trails[2].Keys[0].Time, 6);
         var billboard = Entry.Storyboarding3d.Helpers.Billboard([0, 0, 0], [0, 0, 5]);
         Assert.All(billboard, component => Assert.True(Math.Abs(component) < 1e-6));
+        var text = Entry.Storyboarding3d.Helpers.Text(
+            "AB",
+            JObject.Parse(
+                """
+                { "lineHeight": 16, "glyphs": {
+                  "A": { "sprite": "sb/a.png", "advance": 10, "width": 8, "height": 12 },
+                  "B": { "sprite": "sb/b.png", "advance": 9, "width": 8, "height": 12 } } }
+                """
+            )
+        );
+        Assert.Equal(2, ((JArray)text["glyphs"]!).Count);
     }
 
     [Fact]

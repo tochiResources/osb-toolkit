@@ -478,6 +478,17 @@ class SdkTests(unittest.TestCase):
         self.assertEqual(trails[2]["keys"][0]["time"], 200.0)
         billboard = osb.helpers.billboard([0.0, 0.0, 0.0], [0.0, 0.0, 5.0])
         self.assertTrue(all(abs(component) < 1e-6 for component in billboard))
+        text = osb.helpers.text(
+            "AB",
+            {
+                "lineHeight": 16,
+                "glyphs": {
+                    "A": {"sprite": "sb/a.png", "advance": 10, "width": 8, "height": 12},
+                    "B": {"sprite": "sb/b.png", "advance": 9, "width": 8, "height": 12},
+                },
+            },
+        )
+        self.assertEqual(2, len(text["glyphs"]))
 
     def test_shares_the_motion_graphics_helpers(self) -> None:
         scaled = osb.helpers.call(            "keyframe.scaleKeyframes",
