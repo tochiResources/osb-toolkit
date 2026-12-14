@@ -1,8 +1,20 @@
 # Changelog
 
-## 0.6.0 (December 2026)
+## 0.6.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Refactors</summary>
+
+- Remove the unplanned Generator.exportOsb operation ([#52320f6](https://github.com/tochiResources/osb-toolkit/commit/52320f6) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.6.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -10,9 +22,6 @@
 - Add typed sprite command helpers to the generated clients ([#5163994](https://github.com/tochiResources/osb-toolkit/commit/5163994) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.5.0 (December 2026)
 
