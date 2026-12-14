@@ -1,8 +1,126 @@
 # Changelog
 
-## 0.8.0 (December 2026)
+## 0.9.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+<ul>
+<li>
+<details>
+<summary>Complete the typed Rust 2D primitive clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/74ab51f33c897c9429ea2ede00f25a58908135b0">#74ab51f</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Add Triangle2d and Mesh2d to the typed Rust clean surface, wire their create requests through the SDK client, and extend the clean 2D scene regression test.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Add the 2D mesh scene object (<a href="https://github.com/tochiResources/osb-toolkit/commit/130f9f41543b0ed5bea1f7a37468c8ebf3f71e20">#130f9f4</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Implement Mesh2d in the runtime resolver (triangles to two filled sprites, quads to one, per-face materials), add the mesh leaf and Mesh2d.create to the contract/native bridge, regenerate the 42-tag/154-operation SDKs, expose the TS/C#/Java/Python entries, and add Rust/TS/C#/Java/Python coverage. This closes the supported 2D primitive inventory.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Add the 2D triangle scene object (<a href="https://github.com/tochiResources/osb-toolkit/commit/56b2716880138d149a17ecd9d6deff4a7e530897">#56b2716</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Resolve Triangle2d to two filled sprites (including the horizontal-flip flag), add the triangle leaf and Triangle2d.create to the contract/native bridge, regenerate the 41-tag/153-operation SDKs, expose the TS/C#/Java/Python entries, and cover triangle baking in Rust, TypeScript, C#, Java and Python.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Expose the 2D line client everywhere (<a href="https://github.com/tochiResources/osb-toolkit/commit/981e9ecb9c02f77ebb0f69472a9653400964bb3a">#981e9ec</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Add the Line2d typed clean client to the Rust SDK, expose osb.line2d in Java and Python, and extend the Rust clean/Java/Python regression tests. The raw C++ client and every other generated entry already include Line2d.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Add the 2D line scene object (<a href="https://github.com/tochiResources/osb-toolkit/commit/2b3859eea000b5242d143a5f59e9755fb2d15207">#2b3859e</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Implement Line2d in the runtime scene resolver, add the line leaf to the 2D wire model with a native create operation, regenerate the 40-tag/152-operation contract and SDKs, expose the TS/C# entry clients, and cover line baking in Rust, TypeScript and C#.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Expose sampled flip state on sprites (<a href="https://github.com/tochiResources/osb-toolkit/commit/52b227bf7faedc2b714620927ccd2c2460af7e0e">#52b227b</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Add flipH/flipV to the sampled SpriteState in the Rust contract and native bridge, regenerate the SDK models, and expose FlipHAt/FlipVAt (flipHAt/flipVAt, flip_h_at/flip_v_at) on the clean and convenience sprite clients. Regression coverage now runs in the Rust, TypeScript, C#, Go, Java and Python suites.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+<ul>
+<li>
+<details>
+<summary>Restore the C# clean SetAnchor helper (<a href="https://github.com/tochiResources/osb-toolkit/commit/c65ab91ade5c4b094649b9637fed712cdedee416">#c65ab91</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Generate SetAnchor on the clean C# Sprite client and cover it in the SDK test after the generated-client switch.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Refactors</summary>
+
+<ul>
+<li>
+<details>
+<summary>Use generated C# layer and sprite clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/ff724da79c9f359eaef90ad518dbd45ad34cbe4e">#ff724da</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Delete the duplicated hand-written C# Layer/Sprite wrappers, return the generated clean Layer from Storyboarding.Runtime and Generator, and make generated command methods fluent so existing chains keep working. The C# SDK tests now run entirely against the generated clients.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+- Describe the 2D primitive scene leaves ([#66d0ba3](https://github.com/tochiResources/osb-toolkit/commit/66d0ba3) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Docs
+- Fix formatting ([#68e95fa](https://github.com/tochiResources/osb-toolkit/commit/68e95fa) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.8.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -115,9 +233,6 @@
 - Update feature cards ([#2ebc3d4](https://github.com/tochiResources/osb-toolkit/commit/2ebc3d4) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.7.0 (December 2026)
 
