@@ -446,6 +446,14 @@ fn dispatch_keyframe(name: &str, input: &Value) -> Result<Value, String> {
 
 // -- scene3d dispatch -------------------------------------------------------
 
+/// Parses an `{ scene, ... }` (or bare scene) input into a [`Bake3dInput`].
+fn bake3d_from_input(
+    input: &Value,
+) -> Result<osb_runtime::storyboarding3d::input::Bake3dInput, String> {
+    let value = input.get("scene").unwrap_or(input);
+    serde_json::from_value(value.clone()).map_err(|error| error.to_string())
+}
+
 fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, String> {
     Ok(match name {
         "orbit" => channel_json(&h3::orbit(
@@ -487,6 +495,32 @@ fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, String> {
                 usize_field(input, "count", 16),
                 bool_field(input, "byArcLength", false),
             ))
+        }
+        "applyEasing" | "applyEasingToScene" => {
+            let mut scene = bake3d_from_input(input)?;
+            scene.apply_easing(
+                easing_field(input, "easing"),
+                usize_field(input, "samples", 8),
+            );
+            serde_json::to_value(&scene).map_err(|error| error.to_string())?
+        }
+        "applyBezier" => {
+            let mut scene = bake3d_from_input(input)?;
+            scene.apply_bezier(
+                [
+                    number(input, "x1", 0.42),
+                    number(input, "y1", 0.0),
+                    number(input, "x2", 0.58),
+                    number(input, "y2", 1.0),
+                ],
+                usize_field(input, "samples", 8),
+            );
+            serde_json::to_value(&scene).map_err(|error| error.to_string())?
+        }
+        "retime" | "retimeEasing" => {
+            let mut scene = bake3d_from_input(input)?;
+            scene.retime(number(input, "factor", 1.0), number(input, "anchor", 0.0));
+            serde_json::to_value(&scene).map_err(|error| error.to_string())?
         }
         "bakeWorld" => {
             let world_value = input.get("world").unwrap_or(input);
@@ -2036,6 +2070,79 @@ mod tests {
             .map(|layer| layer["sprites"].as_array().map(Vec::len).unwrap_or(0))
             .sum();
         assert_eq!(total, 2);
+    }
+
+    #[test]
+    fn scene3d_easing_and_retime_walk_the_whole_scene() {
+        let scene = json!({
+            "nodes": [{
+                "sprite": "sb/dot.png",
+                "position": [
+                    { "time": 0, "value": [0, 0, 0] },
+                    { "time": 100, "value": [100, 0, 0] }
+                ],
+                "children": [{
+                    "sprite": "sb/child.png",
+                    "zDepth": [
+                        { "time": 0, "value": 0 },
+                        { "time": 100, "value": 10 }
+                    ]
+                }]
+            }],
+            "camera": {
+                "position": [
+                    { "time": 0, "value": [0, 0, 5] },
+                    { "time": 100, "value": [0, 0, 10] }
+                ]
+            }
+        });
+        let eased = run(
+            "scene3d.applyEasing",
+            json!({ "scene": scene.clone(), "easing": "InQuad", "samples": 4 }),
+        );
+        assert!(
+            eased["value"]["nodes"][0]["children"][0]["zDepth"]
+                .as_array()
+                .unwrap()
+                .len()
+                > 2,
+            "{eased}"
+        );
+        assert!(
+            eased["value"]["camera"]["position"]
+                .as_array()
+                .unwrap()
+                .len()
+                > 2,
+            "{eased}"
+        );
+
+        let retimed = run(
+            "scene3d.retime",
+            json!({ "scene": eased["value"].clone(), "factor": 2.0 }),
+        );
+        let last_time = |path: &Value| path.as_array().unwrap().last().unwrap()["time"].as_f64();
+        assert_eq!(
+            last_time(&retimed["value"]["nodes"][0]["position"]),
+            Some(200.0)
+        );
+        assert_eq!(
+            last_time(&retimed["value"]["camera"]["position"]),
+            Some(200.0)
+        );
+
+        let bezier = run(
+            "scene3d.applyBezier",
+            json!({ "scene": scene, "samples": 4, "x1": 0.42, "y1": 0.0, "x2": 0.58, "y2": 1.0 }),
+        );
+        assert!(
+            bezier["value"]["nodes"][0]["position"]
+                .as_array()
+                .unwrap()
+                .len()
+                > 2,
+            "{bezier}"
+        );
     }
 
     #[test]

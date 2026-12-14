@@ -354,6 +354,53 @@ describe('@tochii/osb-sdk-js', () => {
     expect(await osb.helpers.keyframe.stagger(3, 100)).toBe(300);
   });
 
+  it('re-eases and retimes a whole 3D scene', async () => {
+    const scene = {
+      nodes: [
+        {
+          sprite: 'sb/dot.png',
+          position: [
+            { time: 0, value: [0, 0, 0] },
+            { time: 100, value: [100, 0, 0] },
+          ],
+          children: [
+            {
+              sprite: 'sb/child.png',
+              zDepth: [
+                { time: 0, value: 0 },
+                { time: 100, value: 10 },
+              ],
+            },
+          ],
+        },
+      ],
+      camera: {
+        position: [
+          { time: 0, value: [0, 0, 5] },
+          { time: 100, value: [0, 0, 10] },
+        ],
+      },
+    };
+    const eased = (await osb.helpers.scene3d.applyEasing(scene, {
+      easing: 'InQuad',
+      samples: 4,
+    })) as typeof scene;
+    expect(eased.nodes[0]!.children[0]!.zDepth.length).toBeGreaterThan(2);
+    expect(eased.camera.position.length).toBeGreaterThan(2);
+    const retimed = (await osb.helpers.scene3d.retime(eased, {
+      factor: 2,
+    })) as typeof scene;
+    expect(retimed.nodes[0]!.position.at(-1)!.time).toBe(200);
+    const bezier = (await osb.helpers.scene3d.applyBezier(scene, {
+      x1: 0.42,
+      y1: 0,
+      x2: 0.58,
+      y2: 1,
+      samples: 4,
+    })) as typeof scene;
+    expect(bezier.nodes[0]!.position.length).toBeGreaterThan(2);
+  });
+
   it('runs the 2D command helpers', async () => {
     const commands = [
       {

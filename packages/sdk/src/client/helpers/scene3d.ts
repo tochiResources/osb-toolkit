@@ -47,6 +47,18 @@ export interface Scene3dHelpers {
    * into one storyboard model.
    */
   bakeScene(input: unknown): Promise<Storyboard>;
+  /**
+   * Re-eases every node and camera channel in a plain 3D scene, returning the
+   * updated scene value.
+   */
+  applyEasing(scene: unknown, options?: { easing?: string; samples?: number }): Promise<unknown>;
+  /** Re-eases every channel following a cubic-bezier curve. */
+  applyBezier(
+    scene: unknown,
+    options?: { x1?: number; y1?: number; x2?: number; y2?: number; samples?: number }
+  ): Promise<unknown>;
+  /** Scales a whole 3D scene in time about `anchor`. */
+  retime(scene: unknown, options?: { factor?: number; anchor?: number }): Promise<unknown>;
 }
 
 /** Builds the strictly 3D constructor + world-bake client. */
@@ -59,5 +71,8 @@ export function createScene3dHelpers(call: Call): Scene3dHelpers {
     pathFollow: (points, options = {}) => call('scene3d.pathFollow', { points, ...options }),
     bakeWorld: (world, options2d = {}) => call('scene3d.bakeWorld', { world, options2d }),
     bakeScene: input => call('scene3d.bakeScene', input),
+    applyEasing: (scene, options = {}) => call('scene3d.applyEasing', { scene, ...options }),
+    applyBezier: (scene, options = {}) => call('scene3d.applyBezier', { scene, ...options }),
+    retime: (scene, options = {}) => call('scene3d.retime', { scene, ...options }),
   };
 }

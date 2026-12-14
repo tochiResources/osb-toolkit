@@ -156,6 +156,52 @@ fn builds_a_3d_scene_with_value_ops() {
 }
 
 #[test]
+fn re_eases_and_retimes_a_whole_3d_scene() {
+    let scene = serde_json::json!({
+        "nodes": [{
+            "sprite": "sb/dot.png",
+            "position": [
+                { "time": 0, "value": [0, 0, 0] },
+                { "time": 100, "value": [100, 0, 0] }
+            ],
+            "children": [{
+                "sprite": "sb/child.png",
+                "zDepth": [
+                    { "time": 0, "value": 0 },
+                    { "time": 100, "value": 10 }
+                ]
+            }]
+        }],
+        "camera": {
+            "position": [
+                { "time": 0, "value": [0, 0, 5] },
+                { "time": 100, "value": [0, 0, 10] }
+            ]
+        }
+    });
+    let eased = osb_sdk::helpers::scene3d::apply_easing(scene.clone(), "InQuad", 4).unwrap();
+    assert!(
+        eased["nodes"][0]["children"][0]["zDepth"]
+            .as_array()
+            .unwrap()
+            .len()
+            > 2
+    );
+    assert!(eased["camera"]["position"].as_array().unwrap().len() > 2);
+    let retimed = osb_sdk::helpers::scene3d::retime(eased, 2.0, 0.0).unwrap();
+    assert_eq!(
+        retimed["nodes"][0]["position"]
+            .as_array()
+            .unwrap()
+            .last()
+            .unwrap()["time"],
+        200.0
+    );
+    let bezier = osb_sdk::helpers::scene3d::apply_bezier(scene, [0.42, 0.0, 0.58, 1.0], 4).unwrap();
+    assert!(bezier["nodes"][0]["position"].as_array().unwrap().len() > 2);
+}
+
+#[test]
 fn builds_a_2d_scene_with_value_ops() {
     let client = Client::new();
     let root = client

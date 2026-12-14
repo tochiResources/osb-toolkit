@@ -388,9 +388,43 @@ class SdkTests(unittest.TestCase):
         duplicated = osb.storyboarding.Commands.duplicate_commands(commands, offset=1000.0, count=2)
         self.assertEqual(len(duplicated), 4)
 
+    def test_re_eases_a_whole_3d_scene(self) -> None:
+        scene = {
+            "nodes": [
+                {
+                    "sprite": "sb/dot.png",
+                    "position": [
+                        {"time": 0.0, "value": [0.0, 0.0, 0.0]},
+                        {"time": 100.0, "value": [100.0, 0.0, 0.0]},
+                    ],
+                    "children": [
+                        {
+                            "sprite": "sb/child.png",
+                            "zDepth": [
+                                {"time": 0.0, "value": 0.0},
+                                {"time": 100.0, "value": 10.0},
+                            ],
+                        }
+                    ],
+                }
+            ],
+            "camera": {
+                "position": [
+                    {"time": 0.0, "value": [0.0, 0.0, 5.0]},
+                    {"time": 100.0, "value": [0.0, 0.0, 10.0]},
+                ]
+            },
+        }
+        eased = osb.helpers.apply_easing_to_scene(scene, "InQuad", 4)
+        self.assertGreater(len(eased["nodes"][0]["children"][0]["zDepth"]), 2)
+        self.assertGreater(len(eased["camera"]["position"]), 2)
+        retimed = osb.helpers.retime(eased, 2.0)
+        self.assertEqual(retimed["nodes"][0]["position"][-1]["time"], 200.0)
+        bezier = osb.helpers.apply_bezier(scene, samples=4)
+        self.assertGreater(len(bezier["nodes"][0]["position"]), 2)
+
     def test_shares_the_motion_graphics_helpers(self) -> None:
-        scaled = osb.helpers.call(
-            "keyframe.scaleKeyframes",
+        scaled = osb.helpers.call(            "keyframe.scaleKeyframes",
             {
                 "channel": {
                     "keys": [

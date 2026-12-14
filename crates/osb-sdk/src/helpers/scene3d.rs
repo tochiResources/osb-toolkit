@@ -59,6 +59,32 @@ pub fn tumble(turns: [f64; 3], duration: f64, count: usize) -> Result<Channel, E
     )
 }
 
+/// Re-eases every node and camera channel in a plain 3D scene.
+pub fn apply_easing(scene: Value, easing: &str, samples: usize) -> Result<Value, Error> {
+    call(
+        "scene3d.applyEasing",
+        json!({ "scene": scene, "easing": easing, "samples": samples }),
+    )
+}
+
+/// Re-eases every node and camera channel in a plain 3D scene following a
+/// cubic-bezier curve.
+pub fn apply_bezier(scene: Value, bezier: [f64; 4], samples: usize) -> Result<Value, Error> {
+    call(
+        "scene3d.applyBezier",
+        json!({ "scene": scene, "x1": bezier[0], "y1": bezier[1],
+                "x2": bezier[2], "y2": bezier[3], "samples": samples }),
+    )
+}
+
+/// Scales a whole 3D scene (nodes, timelines and camera) in time about `anchor`.
+pub fn retime(scene: Value, factor: f64, anchor: f64) -> Result<Value, Error> {
+    call(
+        "scene3d.retime",
+        json!({ "scene": scene, "factor": factor, "anchor": anchor }),
+    )
+}
+
 /// A position channel sampled along a polyline.
 pub fn path_follow(
     points: Vec<[f64; 3]>,

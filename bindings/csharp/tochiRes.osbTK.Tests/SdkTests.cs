@@ -387,6 +387,30 @@ public class SdkTests
         Assert.Equal(3, points.Count);
 
         Assert.Equal(300.0, Entry.Storyboarding3d.Helpers.Stagger(3, 100), 6);
+
+        var scene = JObject.Parse(
+            """
+            {
+              "nodes": [{
+                "sprite": "sb/dot.png",
+                "position": [{ "time": 0, "value": [0, 0, 0] }, { "time": 100, "value": [100, 0, 0] }],
+                "children": [{ "sprite": "sb/child.png",
+                  "zDepth": [{ "time": 0, "value": 0 }, { "time": 100, "value": 10 }] }]
+              }],
+              "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }, { "time": 100, "value": [0, 0, 10] }] }
+            }
+            """
+        );
+        var eased = Entry.Storyboarding3d.Helpers.ApplyEasing(scene, "InQuad", 4);
+        Assert.True(((JArray)eased.SelectToken("nodes[0].children[0].zDepth")!).Count > 2);
+        var retimed = Entry.Storyboarding3d.Helpers.Retime(eased, 2);
+        Assert.Equal(
+            200.0,
+            ((JArray)retimed.SelectToken("nodes[0].position")!).Last()["time"]!.Value<double>(),
+            6
+        );
+        var bezier = Entry.Storyboarding3d.Helpers.ApplyBezier(scene, samples: 4);
+        Assert.True(((JArray)bezier.SelectToken("camera.position")!).Count > 2);
     }
 
     [Fact]

@@ -199,6 +199,406 @@ pub struct Bake3dInput {
     pub options: OptionsInput,
 }
 
+// -- scene-level easing / retiming (M39) ------------------------------------
+
+fn channel_from_3(keys: &[Keyframe3]) -> Channel {
+    let mut kv = KeyframedValue::new();
+    for key in keys {
+        kv.add(
+            key.time,
+            Vec3::new(key.value[0], key.value[1], key.value[2]),
+        );
+    }
+    Channel::Vector3(kv)
+}
+
+fn channel_from_2(keys: &[Keyframe2]) -> Channel {
+    let mut kv = KeyframedValue::new();
+    for key in keys {
+        kv.add(key.time, Vec2::new(key.value[0], key.value[1]));
+    }
+    Channel::Vector2(kv)
+}
+
+fn channel_from_1(keys: &[Keyframe1]) -> Channel {
+    let mut kv = KeyframedValue::new();
+    for key in keys {
+        kv.add(key.time, key.value);
+    }
+    Channel::Scalar(kv)
+}
+
+fn write_3(channel: Channel, keys: &mut Vec<Keyframe3>) {
+    if let Channel::Vector3(kv) = channel {
+        *keys = kv
+            .keyframes()
+            .iter()
+            .map(|key| Keyframe3 {
+                time: key.time,
+                value: [key.value.x, key.value.y, key.value.z],
+            })
+            .collect();
+    }
+}
+
+fn write_2(channel: Channel, keys: &mut Vec<Keyframe2>) {
+    if let Channel::Vector2(kv) = channel {
+        *keys = kv
+            .keyframes()
+            .iter()
+            .map(|key| Keyframe2 {
+                time: key.time,
+                value: [key.value.x, key.value.y],
+            })
+            .collect();
+    }
+}
+
+fn write_1(channel: Channel, keys: &mut Vec<Keyframe1>) {
+    if let Channel::Scalar(kv) = channel {
+        *keys = kv
+            .keyframes()
+            .iter()
+            .map(|key| Keyframe1 {
+                time: key.time,
+                value: key.value,
+            })
+            .collect();
+    }
+}
+
+fn ease_3(keys: &mut Vec<Keyframe3>, easing: Easing, samples: usize) {
+    if keys.len() >= 2 {
+        write_3(channel_from_3(keys).ease(easing, samples), keys);
+    }
+}
+
+fn ease_2(keys: &mut Vec<Keyframe2>, easing: Easing, samples: usize) {
+    if keys.len() >= 2 {
+        write_2(channel_from_2(keys).ease(easing, samples), keys);
+    }
+}
+
+fn ease_1(keys: &mut Vec<Keyframe1>, easing: Easing, samples: usize) {
+    if keys.len() >= 2 {
+        write_1(channel_from_1(keys).ease(easing, samples), keys);
+    }
+}
+
+fn bezier_3(keys: &mut Vec<Keyframe3>, bezier: [f64; 4], samples: usize) {
+    if keys.len() >= 2 {
+        write_3(
+            channel_from_3(keys).ease_bezier(bezier[0], bezier[1], bezier[2], bezier[3], samples),
+            keys,
+        );
+    }
+}
+
+fn bezier_2(keys: &mut Vec<Keyframe2>, bezier: [f64; 4], samples: usize) {
+    if keys.len() >= 2 {
+        write_2(
+            channel_from_2(keys).ease_bezier(bezier[0], bezier[1], bezier[2], bezier[3], samples),
+            keys,
+        );
+    }
+}
+
+fn bezier_1(keys: &mut Vec<Keyframe1>, bezier: [f64; 4], samples: usize) {
+    if keys.len() >= 2 {
+        write_1(
+            channel_from_1(keys).ease_bezier(bezier[0], bezier[1], bezier[2], bezier[3], samples),
+            keys,
+        );
+    }
+}
+
+fn clip_channel(clip: &TimelineClipInput) -> Option<Channel> {
+    let first = clip.keys.first()?;
+    let components = first.value.len();
+    let mut scalar = KeyframedValue::new();
+    let mut vector2 = KeyframedValue::new();
+    let mut vector3 = KeyframedValue::new();
+    let mut color = KeyframedValue::new();
+    for key in &clip.keys {
+        let value = |index: usize| key.value.get(index).copied().unwrap_or(0.0);
+        match components {
+            1 => {
+                scalar.add(key.time, value(0));
+            }
+            2 => {
+                vector2.add(key.time, Vec2::new(value(0), value(1)));
+            }
+            3 => {
+                vector3.add(key.time, Vec3::new(value(0), value(1), value(2)));
+            }
+            4 => {
+                color.add(
+                    key.time,
+                    Color4::new(value(0), value(1), value(2), value(3)),
+                );
+            }
+            _ => return None,
+        }
+    }
+    Some(match components {
+        1 => Channel::Scalar(scalar),
+        2 => Channel::Vector2(vector2),
+        3 => Channel::Vector3(vector3),
+        4 => Channel::Color(color),
+        _ => return None,
+    })
+}
+
+fn write_clip_channel(clip: &mut TimelineClipInput, channel: Channel) {
+    match channel {
+        Channel::Scalar(kv) => {
+            clip.keys = kv
+                .keyframes()
+                .iter()
+                .map(|key| TimelineKeyInput {
+                    time: key.time,
+                    value: vec![key.value],
+                    easing: None,
+                })
+                .collect();
+        }
+        Channel::Vector2(kv) => {
+            clip.keys = kv
+                .keyframes()
+                .iter()
+                .map(|key| TimelineKeyInput {
+                    time: key.time,
+                    value: vec![key.value.x, key.value.y],
+                    easing: None,
+                })
+                .collect();
+        }
+        Channel::Vector3(kv) => {
+            clip.keys = kv
+                .keyframes()
+                .iter()
+                .map(|key| TimelineKeyInput {
+                    time: key.time,
+                    value: vec![key.value.x, key.value.y, key.value.z],
+                    easing: None,
+                })
+                .collect();
+        }
+        Channel::Color(kv) => {
+            clip.keys = kv
+                .keyframes()
+                .iter()
+                .map(|key| TimelineKeyInput {
+                    time: key.time,
+                    value: vec![key.value.r, key.value.g, key.value.b, key.value.a],
+                    easing: None,
+                })
+                .collect();
+        }
+    }
+}
+
+fn ease_timeline(timeline: &mut TimelineInput, easing: Easing, samples: usize) {
+    for clip in &mut timeline.clips {
+        if let Some(channel) = clip_channel(clip) {
+            write_clip_channel(clip, channel.ease(easing, samples));
+        }
+    }
+    for child in &mut timeline.children {
+        ease_timeline(child, easing, samples);
+    }
+}
+
+fn bezier_timeline(timeline: &mut TimelineInput, bezier: [f64; 4], samples: usize) {
+    for clip in &mut timeline.clips {
+        if let Some(channel) = clip_channel(clip) {
+            write_clip_channel(
+                clip,
+                channel.ease_bezier(bezier[0], bezier[1], bezier[2], bezier[3], samples),
+            );
+        }
+    }
+    for child in &mut timeline.children {
+        bezier_timeline(child, bezier, samples);
+    }
+}
+
+fn retime_timeline(timeline: &mut TimelineInput, factor: f64, anchor: f64) {
+    for clip in &mut timeline.clips {
+        clip.start = anchor + (clip.start - anchor) * factor;
+        for key in &mut clip.keys {
+            key.time *= factor;
+        }
+    }
+    for child in &mut timeline.children {
+        retime_timeline(child, factor, anchor);
+    }
+}
+
+fn retime_3(keys: &mut [Keyframe3], factor: f64, anchor: f64) {
+    for key in keys {
+        key.time = anchor + (key.time - anchor) * factor;
+    }
+}
+
+fn retime_2(keys: &mut [Keyframe2], factor: f64, anchor: f64) {
+    for key in keys {
+        key.time = anchor + (key.time - anchor) * factor;
+    }
+}
+
+fn retime_1(keys: &mut [Keyframe1], factor: f64, anchor: f64) {
+    for key in keys {
+        key.time = anchor + (key.time - anchor) * factor;
+    }
+}
+
+impl NodeInput {
+    /// Re-eases every keyframe channel (including the per-field timeline and
+    /// descendant nodes) so the resulting linear channel follows `easing`.
+    pub fn apply_easing(&mut self, easing: Easing, samples: usize) {
+        ease_3(&mut self.position, easing, samples);
+        ease_3(&mut self.scale, easing, samples);
+        ease_3(&mut self.rotation, easing, samples);
+        ease_3(&mut self.pivot, easing, samples);
+        ease_2(&mut self.sprite_scale, easing, samples);
+        ease_1(&mut self.sprite_rotation, easing, samples);
+        ease_1(&mut self.z_depth, easing, samples);
+        if let Some(timeline) = &mut self.timeline {
+            ease_timeline(&mut timeline.position, easing, samples);
+            ease_timeline(&mut timeline.scale, easing, samples);
+            ease_timeline(&mut timeline.rotation, easing, samples);
+            ease_timeline(&mut timeline.pivot, easing, samples);
+            ease_timeline(&mut timeline.z_depth, easing, samples);
+            ease_timeline(&mut timeline.color, easing, samples);
+            ease_timeline(&mut timeline.opacity, easing, samples);
+        }
+        for child in &mut self.children {
+            child.apply_easing(easing, samples);
+        }
+    }
+
+    /// Re-eases every channel following a cubic-bezier curve.
+    pub fn apply_bezier(&mut self, bezier: [f64; 4], samples: usize) {
+        bezier_3(&mut self.position, bezier, samples);
+        bezier_3(&mut self.scale, bezier, samples);
+        bezier_3(&mut self.rotation, bezier, samples);
+        bezier_3(&mut self.pivot, bezier, samples);
+        bezier_2(&mut self.sprite_scale, bezier, samples);
+        bezier_1(&mut self.sprite_rotation, bezier, samples);
+        bezier_1(&mut self.z_depth, bezier, samples);
+        if let Some(timeline) = &mut self.timeline {
+            bezier_timeline(&mut timeline.position, bezier, samples);
+            bezier_timeline(&mut timeline.scale, bezier, samples);
+            bezier_timeline(&mut timeline.rotation, bezier, samples);
+            bezier_timeline(&mut timeline.pivot, bezier, samples);
+            bezier_timeline(&mut timeline.z_depth, bezier, samples);
+            bezier_timeline(&mut timeline.color, bezier, samples);
+            bezier_timeline(&mut timeline.opacity, bezier, samples);
+        }
+        for child in &mut self.children {
+            child.apply_bezier(bezier, samples);
+        }
+    }
+
+    /// Scales every keyframe time about `anchor` by `factor` (the whole subtree).
+    pub fn retime(&mut self, factor: f64, anchor: f64) {
+        retime_3(&mut self.position, factor, anchor);
+        retime_3(&mut self.scale, factor, anchor);
+        retime_3(&mut self.rotation, factor, anchor);
+        retime_3(&mut self.pivot, factor, anchor);
+        retime_2(&mut self.sprite_scale, factor, anchor);
+        retime_1(&mut self.sprite_rotation, factor, anchor);
+        retime_1(&mut self.z_depth, factor, anchor);
+        if let Some(timeline) = &mut self.timeline {
+            retime_timeline(&mut timeline.position, factor, anchor);
+            retime_timeline(&mut timeline.scale, factor, anchor);
+            retime_timeline(&mut timeline.rotation, factor, anchor);
+            retime_timeline(&mut timeline.pivot, factor, anchor);
+            retime_timeline(&mut timeline.z_depth, factor, anchor);
+            retime_timeline(&mut timeline.color, factor, anchor);
+            retime_timeline(&mut timeline.opacity, factor, anchor);
+        }
+        for child in &mut self.children {
+            child.retime(factor, anchor);
+        }
+    }
+}
+
+impl CameraInput {
+    /// Re-eases every camera channel.
+    pub fn apply_easing(&mut self, easing: Easing, samples: usize) {
+        ease_3(&mut self.position, easing, samples);
+        ease_3(&mut self.target, easing, samples);
+        ease_3(&mut self.up, easing, samples);
+        ease_1(&mut self.vertical_fov, easing, samples);
+        ease_1(&mut self.horizontal_fov, easing, samples);
+        ease_1(&mut self.near_clip, easing, samples);
+        ease_1(&mut self.far_clip, easing, samples);
+        ease_1(&mut self.roll, easing, samples);
+        ease_1(&mut self.dof_focus, easing, samples);
+        ease_1(&mut self.dof_range, easing, samples);
+        ease_1(&mut self.dof_max_blur, easing, samples);
+    }
+
+    /// Re-eases every camera channel following a cubic-bezier curve.
+    pub fn apply_bezier(&mut self, bezier: [f64; 4], samples: usize) {
+        bezier_3(&mut self.position, bezier, samples);
+        bezier_3(&mut self.target, bezier, samples);
+        bezier_3(&mut self.up, bezier, samples);
+        bezier_1(&mut self.vertical_fov, bezier, samples);
+        bezier_1(&mut self.horizontal_fov, bezier, samples);
+        bezier_1(&mut self.near_clip, bezier, samples);
+        bezier_1(&mut self.far_clip, bezier, samples);
+        bezier_1(&mut self.roll, bezier, samples);
+        bezier_1(&mut self.dof_focus, bezier, samples);
+        bezier_1(&mut self.dof_range, bezier, samples);
+        bezier_1(&mut self.dof_max_blur, bezier, samples);
+    }
+
+    /// Scales every camera keyframe time about `anchor` by `factor`.
+    pub fn retime(&mut self, factor: f64, anchor: f64) {
+        retime_3(&mut self.position, factor, anchor);
+        retime_3(&mut self.target, factor, anchor);
+        retime_3(&mut self.up, factor, anchor);
+        retime_1(&mut self.vertical_fov, factor, anchor);
+        retime_1(&mut self.horizontal_fov, factor, anchor);
+        retime_1(&mut self.near_clip, factor, anchor);
+        retime_1(&mut self.far_clip, factor, anchor);
+        retime_1(&mut self.roll, factor, anchor);
+        retime_1(&mut self.dof_focus, factor, anchor);
+        retime_1(&mut self.dof_range, factor, anchor);
+        retime_1(&mut self.dof_max_blur, factor, anchor);
+    }
+}
+
+impl Bake3dInput {
+    /// Re-eases every node and camera channel in the whole scene.
+    pub fn apply_easing(&mut self, easing: Easing, samples: usize) {
+        for node in &mut self.nodes {
+            node.apply_easing(easing, samples);
+        }
+        self.camera.apply_easing(easing, samples);
+    }
+
+    /// Re-eases every node and camera channel following a cubic-bezier curve.
+    pub fn apply_bezier(&mut self, bezier: [f64; 4], samples: usize) {
+        for node in &mut self.nodes {
+            node.apply_bezier(bezier, samples);
+        }
+        self.camera.apply_bezier(bezier, samples);
+    }
+
+    /// Scales the whole scene (nodes, timelines and camera) in time about
+    /// `anchor` by `factor`.
+    pub fn retime(&mut self, factor: f64, anchor: f64) {
+        for node in &mut self.nodes {
+            node.retime(factor, anchor);
+        }
+        self.camera.retime(factor, anchor);
+    }
+}
+
 /// Builds the scene tree, camera and options from plain input.
 pub fn build_scene(input: &Bake3dInput) -> (Node3d, PerspectiveCamera, BakeOptions) {
     let mut camera = PerspectiveCamera::default();
@@ -486,5 +886,83 @@ mod tests {
         let pb = b.sprites[0].position.value_at(0.0).unwrap();
         assert!((pa.x - pb.x).abs() < 1e-6, "{pa:?} vs {pb:?}");
         assert!((pa.y - pb.y).abs() < 1e-6, "{pa:?} vs {pb:?}");
+    }
+
+    #[test]
+    fn scene_easing_expands_node_camera_and_timeline_channels() {
+        let mut scene: Bake3dInput = serde_json::from_str(
+            r#"{
+                "nodes": [{
+                    "sprite": "sb/dot.png",
+                    "position": [{ "time": 0, "value": [0, 0, 0] }, { "time": 100, "value": [100, 0, 0] }],
+                    "children": [{
+                        "sprite": "sb/child.png",
+                        "zDepth": [{ "time": 0, "value": 0 }, { "time": 100, "value": 10 }],
+                        "timeline": { "position": { "clips": [{ "start": 0, "keys": [
+                            { "time": 0, "value": [0, 0, 0] },
+                            { "time": 100, "value": [10, 0, 0] }
+                        ] }] } }
+                    }]
+                }],
+                "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }, { "time": 100, "value": [0, 0, 10] }] }
+            }"#,
+        )
+        .unwrap();
+        scene.apply_easing(crate::animations::Easing::InQuad, 4);
+        assert!(scene.nodes[0].position.len() > 2);
+        assert!(scene.nodes[0].children[0].z_depth.len() > 2);
+        assert!(scene.camera.position.len() > 2);
+        let timeline = scene.nodes[0].children[0].timeline.as_ref().unwrap();
+        assert!(timeline.position.clips[0].keys.len() > 2);
+        // The eased channel still spans the same time range.
+        assert_eq!(scene.nodes[0].position.last().unwrap().time, 100.0);
+    }
+
+    #[test]
+    fn scene_retime_scales_nodes_timelines_and_camera() {
+        let mut scene: Bake3dInput = serde_json::from_str(
+            r#"{
+                "nodes": [{
+                    "sprite": "sb/dot.png",
+                    "position": [{ "time": 0, "value": [0, 0, 0] }, { "time": 100, "value": [100, 0, 0] }],
+                    "timeline": { "scale": { "clips": [{ "start": 50, "keys": [
+                        { "time": 0, "value": [1, 1, 1] },
+                        { "time": 50, "value": [2, 2, 2] }
+                    ] }] } }
+                }],
+                "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }, { "time": 100, "value": [0, 0, 10] }] }
+            }"#,
+        )
+        .unwrap();
+        scene.retime(2.0, 0.0);
+        assert_eq!(scene.nodes[0].position.last().unwrap().time, 200.0);
+        assert_eq!(scene.camera.position.last().unwrap().time, 200.0);
+        let timeline = scene.nodes[0].timeline.as_ref().unwrap();
+        assert_eq!(timeline.scale.clips[0].start, 100.0);
+        assert_eq!(timeline.scale.clips[0].keys.last().unwrap().time, 100.0);
+    }
+
+    #[test]
+    fn scene_bezier_easing_matches_the_control_points() {
+        let mut scene: Bake3dInput = serde_json::from_str(
+            r#"{
+                "nodes": [{ "sprite": "sb/dot.png", "position": [
+                    { "time": 0, "value": [0, 0, 0] },
+                    { "time": 100, "value": [100, 0, 0] }
+                ] }],
+                "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }] }
+            }"#,
+        )
+        .unwrap();
+        scene.apply_bezier([0.42, 0.0, 0.58, 1.0], 8);
+        assert!(scene.nodes[0].position.len() > 2);
+        assert_eq!(
+            scene.nodes[0].position.first().unwrap().value,
+            [0.0, 0.0, 0.0]
+        );
+        assert_eq!(
+            scene.nodes[0].position.last().unwrap().value,
+            [100.0, 0.0, 0.0]
+        );
     }
 }

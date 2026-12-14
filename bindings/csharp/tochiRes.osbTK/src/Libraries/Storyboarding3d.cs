@@ -270,6 +270,43 @@ public static partial class osb
                     ["byArcLength"] = byArcLength,
                 });
 
+            /// <summary>Re-eases every node and camera channel in a 3D scene.</summary>
+            public static JObject ApplyEasing(JObject scene, string easing = "None", int samples = 8) =>
+                Call("scene3d.applyEasing", new JObject
+                {
+                    ["scene"] = scene,
+                    ["easing"] = easing,
+                    ["samples"] = samples,
+                }).ToObject<JObject>()!;
+
+            /// <summary>Re-eases every channel following a cubic-bezier curve.</summary>
+            public static JObject ApplyBezier(
+                JObject scene,
+                double x1 = 0.42,
+                double y1 = 0,
+                double x2 = 0.58,
+                double y2 = 1,
+                int samples = 8
+            ) =>
+                Call("scene3d.applyBezier", new JObject
+                {
+                    ["scene"] = scene,
+                    ["x1"] = x1,
+                    ["y1"] = y1,
+                    ["x2"] = x2,
+                    ["y2"] = y2,
+                    ["samples"] = samples,
+                }).ToObject<JObject>()!;
+
+            /// <summary>Scales a whole 3D scene in time about `anchor`.</summary>
+            public static JObject Retime(JObject scene, double factor = 1, double anchor = 0) =>
+                Call("scene3d.retime", new JObject
+                {
+                    ["scene"] = scene,
+                    ["factor"] = factor,
+                    ["anchor"] = anchor,
+                }).ToObject<JObject>()!;
+
             private static JObject Add(JObject input, params (string Key, object? Value)[] fields)
             {
                 foreach ((string key, object? value) in fields)
