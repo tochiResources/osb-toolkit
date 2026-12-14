@@ -180,10 +180,13 @@ class SdkTests(unittest.TestCase):
     def test_bakes_a_typed_2d_scene(self) -> None:
         root = osb.scene2d.create_node(None, "root")
         sprite = osb.scene2d.create_sprite(OsbOrigin.CENTRE, "sb/dot.png")
+        line = osb.line2d.create("sb/line.png", [100.0, 100.0], OsbOrigin.CENTRELEFT)
+        self.assertIsNotNone(line.line)
         scene = osb.scene2d.add_child(sprite, Scene2dInput(root=root))
+        scene = osb.scene2d.add_child(line, scene)
         self.assertIsNotNone(osb.scene2d.time_range(scene))
         storyboard = osb.scene2d.generate(scene)
-        self.assertEqual(1, sum(len(layer.sprites) for layer in storyboard.layers))
+        self.assertEqual(2, sum(len(layer.sprites) for layer in storyboard.layers))
 
     def test_bakes_a_typed_3d_scene_with_a_2d_subtree(self) -> None:
         leaf = osb.scene2d.create_sprite(OsbOrigin.CENTRE, "sb/2d.png")

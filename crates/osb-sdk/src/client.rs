@@ -180,6 +180,23 @@ impl Client {
         call(json!({ "op": "Scene2d.timeRange", "scene": request.scene }))
     }
 
+    /// Creates a 2D line node.
+    pub fn line2d_create(
+        request: crate::models::Line2dCreateRequest,
+    ) -> Result<crate::models::Node2dInput, Error> {
+        let mut value = json!({
+            "op": "Line2d.create",
+            "texturePath": request.texture_path,
+        });
+        if let Some(origin) = request.origin {
+            value["origin"] = json!(origin);
+        }
+        if let Some(size) = request.bitmap_size {
+            value["bitmapSize"] = json!(size);
+        }
+        call(value)
+    }
+
     /// The arc length of a curve.
     pub fn curve_length(curve: CurveSpec) -> Result<f64, Error> {
         Ok(call::<ScalarResult>(json!({ "op": "Curve.length", "curve": curve }))?.value)

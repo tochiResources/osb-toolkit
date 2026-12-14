@@ -333,6 +333,17 @@ pub struct LayerHandleOptions {
     pub name: String,
 }
 
+/// A `Line2d.create` request.
+#[derive(Clone, Debug)]
+pub struct Line2dCreateOptions {
+    /// The line texture path.
+    pub texture_path: String,
+    /// The texture size used for scale conversion.
+    pub bitmap_size: Option<Vec<f64>>,
+    /// The line anchor origin.
+    pub origin: Option<models::OsbOrigin>,
+}
+
 /// A line-segment intersection request.
 #[derive(Clone, Debug)]
 pub struct LineIntersectOptions {
@@ -1027,6 +1038,19 @@ impl Scene3d {
     }
 }
 
+/// The clean `Line2d` client.
+pub struct Line2d;
+
+impl Line2d {
+    pub fn create(&self, options: Line2dCreateOptions) -> Result<models::Node2dInput, Error> {
+        crate::Client::line2d_create(models::Line2dCreateRequest {
+            texture_path: options.texture_path,
+            origin: options.origin.map(Some),
+            bitmap_size: options.bitmap_size.map(Some),
+        })
+    }
+}
+
 /// The clean `Audio` client. `fft` is stateless; `get_fft` and
 /// `audio_duration` need a live runtime.
 pub struct Audio<'a> {
@@ -1410,6 +1434,7 @@ pub struct Client {
     pub optimize: Optimize,
     pub scene2d: Scene2d,
     pub scene3d: Scene3d,
+    pub line2d: Line2d,
 }
 
 impl Default for Client {
@@ -1433,6 +1458,7 @@ impl Client {
             optimize: Optimize,
             scene2d: Scene2d,
             scene3d: Scene3d,
+            line2d: Line2d,
         }
     }
 }

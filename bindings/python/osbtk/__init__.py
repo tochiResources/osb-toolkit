@@ -21,6 +21,7 @@ from osbtk.api.generator_api import GeneratorAPI
 from osbtk.api.image_api import ImageAPI
 from osbtk.api.image_gen_api import ImageGenAPI
 from osbtk.api.layer_api import LayerAPI
+from osbtk.api.line2d_api import Line2dAPI
 from osbtk.api.media_api import MediaAPI
 from osbtk.api.optimize_api import OptimizeAPI
 from osbtk.api.parsing_api import ParsingAPI
@@ -37,6 +38,7 @@ from osbtk.client import (
     Generator as GeneratorClient,
     Image,
     ImageGen,
+    Line2d,
     Media,
     Optimize,
     Parsing,
@@ -83,6 +85,7 @@ class _Osb:
     image_gen = ImageGen(ImageGenAPI(STATELESS))
     media = Media(MediaAPI(STATELESS))
     scene2d = Scene2d(Scene2dAPI(STATELESS))
+    line2d = Line2d(Line2dAPI(STATELESS))
     scene3d = Scene3d(Scene3dAPI(STATELESS))
 
     def version(self) -> str:

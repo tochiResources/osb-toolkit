@@ -267,6 +267,15 @@ fn builds_a_2d_scene_with_value_ops() {
             additive: None,
         })
         .unwrap();
+    let line = client
+        .line2d
+        .create(Line2dCreateOptions {
+            texture_path: "sb/line.png".to_string(),
+            bitmap_size: Some(vec![100.0, 100.0]),
+            origin: Some(models::OsbOrigin::CentreLeft),
+        })
+        .unwrap();
+    assert!(line.line.is_some());
     let scene = client
         .scene2d
         .add_child(Scene2dAddChildOptions {
@@ -276,6 +285,10 @@ fn builds_a_2d_scene_with_value_ops() {
                 ..Default::default()
             },
         })
+        .unwrap();
+    let scene = client
+        .scene2d
+        .add_child(Scene2dAddChildOptions { child: line, scene })
         .unwrap();
     let range = client
         .scene2d
@@ -293,7 +306,7 @@ fn builds_a_2d_scene_with_value_ops() {
         .iter()
         .map(|layer| layer.sprites.len())
         .sum();
-    assert_eq!(sprites, 1);
+    assert_eq!(sprites, 2);
 }
 
 #[test]

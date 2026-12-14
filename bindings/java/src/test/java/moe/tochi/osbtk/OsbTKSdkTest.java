@@ -171,8 +171,13 @@ class OsbTKSdkTest {
     void bakesATyped2dScene() throws Exception {
         Node2dInput root = osb.Scene2d.createNode(null, "root");
         Node2dInput sprite = osb.Scene2d.createSprite(OsbOrigin.CENTRE, "sb/dot.png");
+        Node2dInput line =
+                osb.Line2d.create(
+                        "sb/line.png", java.util.List.of(100.0, 100.0), OsbOrigin.CENTRE_LEFT);
+        assertNotNull(line.getLine());
         Scene2dInput scene =
                 osb.Scene2d.addChild(sprite, new Scene2dInput().root(root));
+        scene = osb.Scene2d.addChild(line, scene);
         Scene2dTimeRangeResult range = osb.Scene2d.timeRange(scene);
         assertNotNull(range);
         Storyboard storyboard = osb.Scene2d.generate(scene);
@@ -180,7 +185,7 @@ class OsbTKSdkTest {
                 storyboard.getLayers().stream()
                         .mapToInt(layer -> layer.getSprites().size())
                         .sum();
-        assertEquals(1, sprites);
+        assertEquals(2, sprites);
     }
 
     @Test
