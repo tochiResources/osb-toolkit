@@ -9,10 +9,10 @@
 //! command sets - the 2D counterpart of the 3D bake.
 
 use crate::animations::keyframes::{Axis, Channel, FlattenMode};
-use crate::animations::timeline::{
-    is_empty_all, reverse_all, scale_time_all, shift_all, time_range_of, Timeline,
-};
 use crate::animations::{Easing, KeyframedValue};
+
+#[cfg(test)]
+use crate::animations::timeline::Timeline;
 use crate::math::{Color4, Vec2};
 
 use super::helpers::apply_command_channel;
@@ -127,168 +127,15 @@ impl Clone for Box<dyn Object2d> {
     }
 }
 
-/// A node's per-field **timeline**: each 2D transform field is a [`Timeline`], so
-/// a node's motion can be authored as sequenced clips (with nested groups) on top
-/// of its static transform.
-///
-/// The timeline is an extra **local** transform composed after the node's own:
-/// translation adds, scale multiplies, rotation adds, opacity/color multiply, and
-/// a field with no active clip contributes identity.
-#[derive(Debug, Clone, PartialEq, Default)]
-pub struct TransformTimeline2d {
-    /// Sequenced translation clips (2-vector channels).
-    pub position: Timeline,
-    /// Sequenced per-axis scale clips (2-vector channels).
-    pub scale: Timeline,
-    /// Sequenced rotation clips in radians (scalar channels).
-    pub rotation: Timeline,
-    /// Sequenced opacity clips (scalar channels).
-    pub opacity: Timeline,
-    /// Sequenced tint clips (color channels).
-    pub color: Timeline,
-    /// Sequenced pivot clips (2-vector channels).
-    pub anchor: Timeline,
-}
+pub use crate::common::transform::TransformTimeline2d;
 
 impl TransformTimeline2d {
-    /// An empty transform timeline (every field contributes identity).
-    pub fn new() -> Self {
-        TransformTimeline2d::default()
-    }
-
-    /// The sampled translation at `time` (zero when no clip is active).
-    pub fn position_at(&self, time: f64) -> Vec2 {
-        self.position
-            .channel_at(time)
-            .and_then(|channel| channel.vec2_at(time))
-            .unwrap_or(Vec2::ZERO)
-    }
-
-    /// The sampled scale at `time` (unit when no clip is active).
-    pub fn scale_at(&self, time: f64) -> Vec2 {
-        self.scale
-            .channel_at(time)
-            .and_then(|channel| channel.vec2_at(time))
-            .unwrap_or(Vec2::ONE)
-    }
-
-    /// The sampled rotation at `time` in radians (zero when no clip is active).
-    pub fn rotation_at(&self, time: f64) -> f64 {
-        self.rotation
-            .channel_at(time)
-            .and_then(|channel| channel.scalar_at(time))
-            .unwrap_or(0.0)
-    }
-
-    /// The sampled opacity at `time` (one when no clip is active).
-    pub fn opacity_at(&self, time: f64) -> f64 {
-        self.opacity
-            .channel_at(time)
-            .and_then(|channel| channel.scalar_at(time))
-            .unwrap_or(1.0)
-    }
-
-    /// The sampled tint at `time` (white when no clip is active).
-    pub fn color_at(&self, time: f64) -> Color4 {
-        self.color
-            .channel_at(time)
-            .and_then(|channel| channel.color_at(time))
-            .unwrap_or(Color4::WHITE)
-    }
-
-    /// The sampled pivot at `time` (zero when no clip is active).
-    pub fn anchor_at(&self, time: f64) -> Vec2 {
-        self.anchor
-            .channel_at(time)
-            .and_then(|channel| channel.vec2_at(time))
-            .unwrap_or(Vec2::ZERO)
-    }
-
     /// The extra local affine at `time`: `T(pos) * R * S * T(-anchor)`.
     pub fn local_at(&self, time: f64) -> Affine2 {
         Affine2::translation(self.position_at(time))
             .mul(&Affine2::rotation(self.rotation_at(time)))
             .mul(&Affine2::scaling(self.scale_at(time)))
             .mul(&Affine2::translation(-self.anchor_at(time)))
-    }
-
-    /// The timeline's occupied `[start, end]` range across its fields.
-    pub fn time_range(&self) -> Option<(f64, f64)> {
-        time_range_of(&[
-            &self.position,
-            &self.scale,
-            &self.rotation,
-            &self.opacity,
-            &self.color,
-            &self.anchor,
-        ])
-    }
-
-    /// The timeline's natural duration (last time minus first time).
-    pub fn duration(&self) -> f64 {
-        self.time_range().map(|(a, b)| b - a).unwrap_or(0.0)
-    }
-
-    /// Whether every field is empty.
-    pub fn is_empty(&self) -> bool {
-        is_empty_all(&[
-            &self.position,
-            &self.scale,
-            &self.rotation,
-            &self.opacity,
-            &self.color,
-            &self.anchor,
-        ])
-    }
-
-    /// Shifts every field in time.
-    pub fn shift(&mut self, delta: f64) -> &mut Self {
-        shift_all(
-            &mut [
-                &mut self.position,
-                &mut self.scale,
-                &mut self.rotation,
-                &mut self.opacity,
-                &mut self.color,
-                &mut self.anchor,
-            ],
-            delta,
-        );
-        self
-    }
-
-    /// Scales every field in time about `anchor`.
-    pub fn scale_time(&mut self, factor: f64, anchor: f64) -> &mut Self {
-        scale_time_all(
-            &mut [
-                &mut self.position,
-                &mut self.scale,
-                &mut self.rotation,
-                &mut self.opacity,
-                &mut self.color,
-                &mut self.anchor,
-            ],
-            factor,
-            anchor,
-        );
-        self
-    }
-
-    /// Reverses every field in time about `[start, end]`.
-    pub fn reverse(&mut self, start: f64, end: f64) -> &mut Self {
-        reverse_all(
-            &mut [
-                &mut self.position,
-                &mut self.scale,
-                &mut self.rotation,
-                &mut self.opacity,
-                &mut self.color,
-                &mut self.anchor,
-            ],
-            start,
-            end,
-        );
-        self
     }
 }
 
