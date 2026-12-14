@@ -35,6 +35,12 @@ type OptimizeStats struct {
 	Removed int32 `json:"removed"`
 	// Extra commands introduced by splitting.
 	Split int32 `json:"split"`
+	// Sprites removed as duplicates.
+	SpritesDeduplicated int32 `json:"spritesDeduplicated"`
+	// Sprites reordered by their earliest command time.
+	SpritesSorted int32 `json:"spritesSorted"`
+	// Trigger groups flattened into top-level commands.
+	TriggersFlattened int32 `json:"triggersFlattened"`
 }
 
 type _OptimizeStats OptimizeStats
@@ -43,7 +49,7 @@ type _OptimizeStats OptimizeStats
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOptimizeStats(commandsAfter int32, commandsBefore int32, deduplicated int32, loopsFlattened int32, merged int32, removed int32, split int32) *OptimizeStats {
+func NewOptimizeStats(commandsAfter int32, commandsBefore int32, deduplicated int32, loopsFlattened int32, merged int32, removed int32, split int32, spritesDeduplicated int32, spritesSorted int32, triggersFlattened int32) *OptimizeStats {
 	this := OptimizeStats{}
 	this.CommandsAfter = commandsAfter
 	this.CommandsBefore = commandsBefore
@@ -52,6 +58,9 @@ func NewOptimizeStats(commandsAfter int32, commandsBefore int32, deduplicated in
 	this.Merged = merged
 	this.Removed = removed
 	this.Split = split
+	this.SpritesDeduplicated = spritesDeduplicated
+	this.SpritesSorted = spritesSorted
+	this.TriggersFlattened = triggersFlattened
 	return &this
 }
 
@@ -231,6 +240,78 @@ func (o *OptimizeStats) SetSplit(v int32) {
 	o.Split = v
 }
 
+// GetSpritesDeduplicated returns the SpritesDeduplicated field value
+func (o *OptimizeStats) GetSpritesDeduplicated() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.SpritesDeduplicated
+}
+
+// GetSpritesDeduplicatedOk returns a tuple with the SpritesDeduplicated field value
+// and a boolean to check if the value has been set.
+func (o *OptimizeStats) GetSpritesDeduplicatedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SpritesDeduplicated, true
+}
+
+// SetSpritesDeduplicated sets field value
+func (o *OptimizeStats) SetSpritesDeduplicated(v int32) {
+	o.SpritesDeduplicated = v
+}
+
+// GetSpritesSorted returns the SpritesSorted field value
+func (o *OptimizeStats) GetSpritesSorted() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.SpritesSorted
+}
+
+// GetSpritesSortedOk returns a tuple with the SpritesSorted field value
+// and a boolean to check if the value has been set.
+func (o *OptimizeStats) GetSpritesSortedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SpritesSorted, true
+}
+
+// SetSpritesSorted sets field value
+func (o *OptimizeStats) SetSpritesSorted(v int32) {
+	o.SpritesSorted = v
+}
+
+// GetTriggersFlattened returns the TriggersFlattened field value
+func (o *OptimizeStats) GetTriggersFlattened() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.TriggersFlattened
+}
+
+// GetTriggersFlattenedOk returns a tuple with the TriggersFlattened field value
+// and a boolean to check if the value has been set.
+func (o *OptimizeStats) GetTriggersFlattenedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TriggersFlattened, true
+}
+
+// SetTriggersFlattened sets field value
+func (o *OptimizeStats) SetTriggersFlattened(v int32) {
+	o.TriggersFlattened = v
+}
+
 func (o OptimizeStats) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -248,6 +329,9 @@ func (o OptimizeStats) ToMap() (map[string]interface{}, error) {
 	toSerialize["merged"] = o.Merged
 	toSerialize["removed"] = o.Removed
 	toSerialize["split"] = o.Split
+	toSerialize["spritesDeduplicated"] = o.SpritesDeduplicated
+	toSerialize["spritesSorted"] = o.SpritesSorted
+	toSerialize["triggersFlattened"] = o.TriggersFlattened
 	return toSerialize, nil
 }
 
@@ -263,6 +347,9 @@ func (o *OptimizeStats) UnmarshalJSON(data []byte) (err error) {
 		"merged",
 		"removed",
 		"split",
+		"spritesDeduplicated",
+		"spritesSorted",
+		"triggersFlattened",
 	}
 
 	allProperties := make(map[string]interface{})

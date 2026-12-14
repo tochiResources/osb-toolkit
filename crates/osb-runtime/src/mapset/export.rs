@@ -88,6 +88,24 @@ pub fn export_osu(beatmap: &Beatmap) -> String {
     out
 }
 
+/// Removes exact duplicate timing points from `.osu` text.
+///
+/// Returns the optimized text together with the timing-point counts before and
+/// after the pass.
+pub fn optimize_osu(text: &str) -> Result<(String, usize, usize), String> {
+    let mut beatmap = crate::mapset::parse_osu(text).map_err(|error| error.to_string())?;
+    let before = beatmap.timing_points.len();
+    let mut unique = Vec::with_capacity(before);
+    for point in &beatmap.timing_points {
+        if !unique.contains(point) {
+            unique.push(*point);
+        }
+    }
+    beatmap.timing_points = unique;
+    let after = beatmap.timing_points.len();
+    Ok((export_osu(&beatmap), before, after))
+}
+
 fn timing_point_line(point: &ControlPoint) -> String {
     let beat = if point.timing_change {
         point.beat_duration

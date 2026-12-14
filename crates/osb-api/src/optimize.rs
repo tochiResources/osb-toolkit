@@ -35,6 +35,15 @@ pub struct OptimizeOptionsInput {
     /// Expand loop groups into repeated top-level commands.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub flatten_loops: Option<bool>,
+    /// Expand trigger groups into top-level commands.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flatten_triggers: Option<bool>,
+    /// Remove sprites identical to an earlier sprite on the same layer.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub deduplicate_sprites: Option<bool>,
+    /// Stable-sort each layer's sprites by their earliest command time.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sort_sprites: Option<bool>,
 }
 
 /// The optimized `.osb` text plus the stats.
@@ -45,4 +54,33 @@ pub struct OptimizeResult {
     pub osb: String,
     /// The effect of the pass.
     pub stats: OptimizeStats,
+}
+
+/// An `.osu` optimization request.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+pub struct OptimizeOsuRequest {
+    /// The `.osu` beatmap text.
+    pub text: String,
+}
+
+/// The effect of an `.osu` optimization pass.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct OptimizeOsuStats {
+    /// Timing points before optimizing.
+    pub timing_points_before: usize,
+    /// Timing points after optimizing.
+    pub timing_points_after: usize,
+    /// Duplicate timing points removed.
+    pub timing_points_removed: usize,
+}
+
+/// The optimized `.osu` text plus the stats.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct OptimizeOsuResult {
+    /// The optimized `.osu` text.
+    pub text: String,
+    /// The effect of the pass.
+    pub stats: OptimizeOsuStats,
 }

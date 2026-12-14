@@ -14,6 +14,16 @@
 
 import * as runtime from '../runtime';
 import {
+    type OptimizeOsuRequest,
+    OptimizeOsuRequestFromJSON,
+    OptimizeOsuRequestToJSON,
+} from '../models/OptimizeOsuRequest';
+import {
+    type OptimizeOsuResult,
+    OptimizeOsuResultFromJSON,
+    OptimizeOsuResultToJSON,
+} from '../models/OptimizeOsuResult';
+import {
     type OptimizeRequest,
     OptimizeRequestFromJSON,
     OptimizeRequestToJSON,
@@ -29,6 +39,13 @@ export interface ApiOptimizeAPIOptimizeOsbRequest {
      * 
      */
     optimizeRequest: OptimizeRequest;
+}
+
+export interface ApiOptimizeAPIOptimizeOsuOperationRequest {
+    /**
+     * 
+     */
+    optimizeOsuRequest: OptimizeOsuRequest;
 }
 
 /**
@@ -78,6 +95,51 @@ export class OptimizeAPI extends runtime.BaseAPI {
      */
     async optimizeOsb(optimizeRequest: OptimizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeResult> {
         const response = await this._optimizeOsbRaw({ optimizeRequest: optimizeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for optimizeOsu without sending the request
+     */
+    protected async _optimizeOsuRequestOpts(requestParameters: ApiOptimizeAPIOptimizeOsuOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['optimizeOsuRequest'] == null) {
+            throw new runtime.RequiredError(
+                'optimizeOsuRequest',
+                'Required parameter "optimizeOsuRequest" was null or undefined when calling optimizeOsu().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Optimize.optimizeOsu`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OptimizeOsuRequestToJSON(requestParameters['optimizeOsuRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _optimizeOsuRaw(requestParameters: ApiOptimizeAPIOptimizeOsuOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeOsuResult>> {
+        const requestOptions = await this._optimizeOsuRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OptimizeOsuResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async optimizeOsu(optimizeOsuRequest: OptimizeOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeOsuResult> {
+        const response = await this._optimizeOsuRaw({ optimizeOsuRequest: optimizeOsuRequest }, initOverrides);
         return await response.value();
     }
 

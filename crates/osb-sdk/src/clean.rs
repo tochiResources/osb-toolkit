@@ -355,6 +355,13 @@ pub struct OptimizeOptions {
     pub text: String,
 }
 
+/// An `.osu` optimization request.
+#[derive(Clone, Debug)]
+pub struct OptimizeOsuOptions {
+    /// The `.osu` beatmap text.
+    pub text: String,
+}
+
 /// An `.osz` export request.
 #[derive(Clone, Debug)]
 pub struct OszExportOptions {
@@ -887,6 +894,13 @@ pub struct Optimize;
 impl Optimize {
     pub fn optimize_osb(&self, options: OptimizeOptions) -> Result<models::OptimizeResult, Error> {
         crate::Client::optimize_osb(&options.text, options.options)
+    }
+
+    pub fn optimize_osu(
+        &self,
+        options: OptimizeOsuOptions,
+    ) -> Result<models::OptimizeOsuResult, Error> {
+        crate::Client::optimize_osu(&options.text)
     }
 }
 

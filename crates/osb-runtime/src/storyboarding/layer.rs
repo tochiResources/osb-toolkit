@@ -157,6 +157,25 @@ impl Layer {
         &mut self.sprites
     }
 
+    /// Replaces the layer's sprites while keeping its samples and nested
+    /// segments (sprite entries are rebuilt ahead of the remaining entries).
+    pub fn replace_sprites(&mut self, sprites: Vec<OsbSprite>) {
+        self.sprites = sprites;
+        let mut entries: Vec<Entry> = (0..self.sprites.len()).map(Entry::Sprite).collect();
+        entries.extend(
+            self.entries
+                .iter()
+                .copied()
+                .filter(|entry| !matches!(entry, Entry::Sprite(_))),
+        );
+        self.entries = entries;
+    }
+
+    /// Removes and returns the layer's sprites, leaving the samples/segments.
+    pub fn take_sprites(&mut self) -> Vec<OsbSprite> {
+        std::mem::take(&mut self.sprites)
+    }
+
     /// Mutable access to a sprite by index (`create_sprite` order), used by the
     /// `.osb` importer to add commands without holding a long-lived borrow.
     pub fn sprite_mut(&mut self, index: usize) -> Option<&mut OsbSprite> {

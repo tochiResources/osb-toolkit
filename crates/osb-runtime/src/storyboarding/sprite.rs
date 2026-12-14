@@ -7,7 +7,7 @@ use super::command::{Command, CommandType, CommandValue, ParameterTypeValue};
 use super::types::{OsbLoopType, OsbOrigin, ParameterType};
 
 /// A group of commands repeated over a time range.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Loop {
     pub start_time: f64,
     pub end_time: f64,
@@ -17,7 +17,7 @@ pub struct Loop {
 }
 
 /// A command group fired by a matching hit object.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Trigger {
     pub trigger_name: String,
     pub start_time: f64,
@@ -40,7 +40,7 @@ impl Trigger {
 
 /// A command group a sprite is currently authoring into (`StartLoopGroup` /
 /// `StartTriggerGroup`), closed by [`OsbSprite::end_group`].
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 enum ActiveGroup {
     Loop(usize),
     Trigger(usize),
@@ -55,7 +55,7 @@ pub struct AnimationMeta {
 }
 
 /// A storyboard sprite with its initial state and command timelines.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct OsbSprite {
     pub texture_path: String,
     pub origin: OsbOrigin,
@@ -123,6 +123,11 @@ impl OsbSprite {
     /// Removes and returns the sprite's loop groups.
     pub fn take_loops(&mut self) -> Vec<Loop> {
         std::mem::take(&mut self.loops)
+    }
+
+    /// Removes and returns the sprite's trigger groups.
+    pub fn take_triggers(&mut self) -> Vec<Trigger> {
+        std::mem::take(&mut self.triggers)
     }
 
     /// Mutable access to the sprite's trigger groups.

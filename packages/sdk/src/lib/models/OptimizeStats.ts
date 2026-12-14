@@ -47,6 +47,18 @@ export interface OptimizeStats {
      * Extra commands introduced by splitting.
      */
     split: number;
+    /**
+     * Sprites removed as duplicates.
+     */
+    spritesDeduplicated: number;
+    /**
+     * Sprites reordered by their earliest command time.
+     */
+    spritesSorted: number;
+    /**
+     * Trigger groups flattened into top-level commands.
+     */
+    triggersFlattened: number;
 }
 
 /**
@@ -60,6 +72,9 @@ export function instanceOfOptimizeStats(value: object): value is OptimizeStats {
     if (!('merged' in value) || value['merged'] === undefined) return false;
     if (!('removed' in value) || value['removed'] === undefined) return false;
     if (!('split' in value) || value['split'] === undefined) return false;
+    if (!('spritesDeduplicated' in value) || value['spritesDeduplicated'] === undefined) return false;
+    if (!('spritesSorted' in value) || value['spritesSorted'] === undefined) return false;
+    if (!('triggersFlattened' in value) || value['triggersFlattened'] === undefined) return false;
     return true;
 }
 
@@ -80,6 +95,9 @@ export function OptimizeStatsFromJSONTyped(json: any, ignoreDiscriminator: boole
         'merged': json['merged'],
         'removed': json['removed'],
         'split': json['split'],
+        'spritesDeduplicated': json['spritesDeduplicated'],
+        'spritesSorted': json['spritesSorted'],
+        'triggersFlattened': json['triggersFlattened'],
     };
 }
 
@@ -101,6 +119,9 @@ export function OptimizeStatsToJSONTyped(value?: OptimizeStats | null, ignoreDis
         'merged': value['merged'],
         'removed': value['removed'],
         'split': value['split'],
+        'spritesDeduplicated': value['spritesDeduplicated'],
+        'spritesSorted': value['spritesSorted'],
+        'triggersFlattened': value['triggersFlattened'],
     };
 }
 

@@ -38,16 +38,22 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="OptimizeOptionsInput" /> class.
         /// </summary>
         /// <param name="deduplicate">Remove commands identical to an earlier command of the same type..</param>
+        /// <param name="deduplicateSprites">Remove sprites identical to an earlier sprite on the same layer..</param>
         /// <param name="flattenLoops">Expand loop groups into repeated top-level commands..</param>
+        /// <param name="flattenTriggers">Expand trigger groups into top-level commands..</param>
         /// <param name="mergeAdjacent">Merge a command with the next when they are continuous..</param>
         /// <param name="removeRedundant">Remove zero-duration commands whose value does not change..</param>
+        /// <param name="sortSprites">Stable-sort each layer&#39;s sprites by their earliest command time..</param>
         /// <param name="splitThreshold">Split commands longer than this many milliseconds (into linear pieces)..</param>
-        public OptimizeOptionsInput(bool? deduplicate = default, bool? flattenLoops = default, bool? mergeAdjacent = default, bool? removeRedundant = default, double? splitThreshold = default)
+        public OptimizeOptionsInput(bool? deduplicate = default, bool? deduplicateSprites = default, bool? flattenLoops = default, bool? flattenTriggers = default, bool? mergeAdjacent = default, bool? removeRedundant = default, bool? sortSprites = default, double? splitThreshold = default)
         {
             this.Deduplicate = deduplicate;
+            this.DeduplicateSprites = deduplicateSprites;
             this.FlattenLoops = flattenLoops;
+            this.FlattenTriggers = flattenTriggers;
             this.MergeAdjacent = mergeAdjacent;
             this.RemoveRedundant = removeRedundant;
+            this.SortSprites = sortSprites;
             this.SplitThreshold = splitThreshold;
         }
 
@@ -59,11 +65,25 @@ namespace tochiRes.osbTK.Model
         public bool? Deduplicate { get; set; }
 
         /// <summary>
+        /// Remove sprites identical to an earlier sprite on the same layer.
+        /// </summary>
+        /// <value>Remove sprites identical to an earlier sprite on the same layer.</value>
+        [DataMember(Name = "deduplicateSprites", EmitDefaultValue = true)]
+        public bool? DeduplicateSprites { get; set; }
+
+        /// <summary>
         /// Expand loop groups into repeated top-level commands.
         /// </summary>
         /// <value>Expand loop groups into repeated top-level commands.</value>
         [DataMember(Name = "flattenLoops", EmitDefaultValue = true)]
         public bool? FlattenLoops { get; set; }
+
+        /// <summary>
+        /// Expand trigger groups into top-level commands.
+        /// </summary>
+        /// <value>Expand trigger groups into top-level commands.</value>
+        [DataMember(Name = "flattenTriggers", EmitDefaultValue = true)]
+        public bool? FlattenTriggers { get; set; }
 
         /// <summary>
         /// Merge a command with the next when they are continuous.
@@ -78,6 +98,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Remove zero-duration commands whose value does not change.</value>
         [DataMember(Name = "removeRedundant", EmitDefaultValue = true)]
         public bool? RemoveRedundant { get; set; }
+
+        /// <summary>
+        /// Stable-sort each layer&#39;s sprites by their earliest command time.
+        /// </summary>
+        /// <value>Stable-sort each layer&#39;s sprites by their earliest command time.</value>
+        [DataMember(Name = "sortSprites", EmitDefaultValue = true)]
+        public bool? SortSprites { get; set; }
 
         /// <summary>
         /// Split commands longer than this many milliseconds (into linear pieces).
@@ -95,9 +122,12 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptimizeOptionsInput {\n");
             sb.Append("  Deduplicate: ").Append(Deduplicate).Append("\n");
+            sb.Append("  DeduplicateSprites: ").Append(DeduplicateSprites).Append("\n");
             sb.Append("  FlattenLoops: ").Append(FlattenLoops).Append("\n");
+            sb.Append("  FlattenTriggers: ").Append(FlattenTriggers).Append("\n");
             sb.Append("  MergeAdjacent: ").Append(MergeAdjacent).Append("\n");
             sb.Append("  RemoveRedundant: ").Append(RemoveRedundant).Append("\n");
+            sb.Append("  SortSprites: ").Append(SortSprites).Append("\n");
             sb.Append("  SplitThreshold: ").Append(SplitThreshold).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

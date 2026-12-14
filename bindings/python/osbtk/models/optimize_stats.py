@@ -35,7 +35,10 @@ class OptimizeStats(BaseModel):
     merged: Annotated[int, Field(strict=True, ge=0)] = Field(description="Commands merged into a neighbour.")
     removed: Annotated[int, Field(strict=True, ge=0)] = Field(description="Commands removed as redundant.")
     split: Annotated[int, Field(strict=True, ge=0)] = Field(description="Extra commands introduced by splitting.")
-    __properties: ClassVar[List[str]] = ["commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split"]
+    sprites_deduplicated: Annotated[int, Field(strict=True, ge=0)] = Field(description="Sprites removed as duplicates.", alias="spritesDeduplicated")
+    sprites_sorted: Annotated[int, Field(strict=True, ge=0)] = Field(description="Sprites reordered by their earliest command time.", alias="spritesSorted")
+    triggers_flattened: Annotated[int, Field(strict=True, ge=0)] = Field(description="Trigger groups flattened into top-level commands.", alias="triggersFlattened")
+    __properties: ClassVar[List[str]] = ["commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split", "spritesDeduplicated", "spritesSorted", "triggersFlattened"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,7 +97,10 @@ class OptimizeStats(BaseModel):
             "loopsFlattened": obj.get("loopsFlattened"),
             "merged": obj.get("merged"),
             "removed": obj.get("removed"),
-            "split": obj.get("split")
+            "split": obj.get("split"),
+            "spritesDeduplicated": obj.get("spritesDeduplicated"),
+            "spritesSorted": obj.get("spritesSorted"),
+            "triggersFlattened": obj.get("triggersFlattened")
         })
         return _obj
 

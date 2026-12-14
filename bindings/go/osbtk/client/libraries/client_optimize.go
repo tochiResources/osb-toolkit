@@ -32,3 +32,14 @@ func (c *Optimize) OptimizeOsb(ctx context.Context, options clean.OptimizeOption
 	body := osbtk.NewOptimizeRequest(options.Options, options.Text)
 	return c.api.OptimizeOsb(ctx).OptimizeRequest(*body).Execute()
 }
+
+// OptimizeOsu: An `.osu` optimization request.
+//
+// ctx: The request context.
+// options: An `.osu` optimization request.
+//
+// returns: The optimized `.osu` text and stats
+func (c *Optimize) OptimizeOsu(ctx context.Context, options clean.OptimizeOsuOptions) (*osbtk.OptimizeOsuResult, *http.Response, error) {
+	body := osbtk.NewOptimizeOsuRequest(options.Text)
+	return c.api.OptimizeOsu(ctx).OptimizeOsuRequest(*body).Execute()
+}

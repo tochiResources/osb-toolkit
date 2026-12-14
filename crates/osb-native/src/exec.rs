@@ -10,9 +10,10 @@ use osb_api::{
     EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsuRequest, ExportOsuResult,
     ExtractAudioRequest, ExtractFramesRequest, FftResult, FitRequest, FitResult,
     GetOriginVectorRequest, ImageProcessRequest, InScreenBoundsRequest, LineIntersectRequest,
-    OptimizeRequest, OptimizeResult, OptionalPointResult, OszExportRequest, OszImportRequest,
-    ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest, ScalarResult,
-    SimplifyRequest, StoryboardVideoRequest, StrokeRequest, VersionResult,
+    OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult,
+    OptionalPointResult, OszExportRequest, OszImportRequest, ParseOsbResult, PathRequest,
+    PointListResult, RenderShapesRequest, ScalarResult, SimplifyRequest, StoryboardVideoRequest,
+    StrokeRequest, VersionResult,
 };
 use osb_core::curve::{Curve, Vec2};
 use osb_runtime::animations::Easing;
@@ -72,6 +73,7 @@ pub fn exec(request: &str) -> String {
         "Diagnostics.diagnoseOsb" => diagnose_osb_op(&value),
         "Diagnostics.diagnoseOsu" => diagnose_osu_op(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
+        "Optimize.optimizeOsu" => optimize_osu_op(&value),
         "Image.info" => image_info_op(&value),
         "Image.process" => image_process_op(&value),
         "ImageGen.renderShapes" => render_shapes_op(&value),
@@ -491,10 +493,31 @@ fn optimize_osb_op(value: &Value) -> String {
         merge_adjacent: request.options.merge_adjacent.unwrap_or(false),
         split_threshold: request.options.split_threshold,
         flatten_loops: request.options.flatten_loops.unwrap_or(false),
+        flatten_triggers: request.options.flatten_triggers.unwrap_or(false),
+        deduplicate_sprites: request.options.deduplicate_sprites.unwrap_or(false),
+        sort_sprites: request.options.sort_sprites.unwrap_or(false),
     };
     let stats = osb_runtime::optimize::optimize_storyboard(&mut storyboard, &options);
     let osb = osb_runtime::optimize::export_osb(&storyboard);
     to_json(&OptimizeResult { osb, stats })
+}
+
+fn optimize_osu_op(value: &Value) -> String {
+    let request: OptimizeOsuRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_runtime::mapset::optimize_osu(&request.text) {
+        Ok((text, before, after)) => to_json(&OptimizeOsuResult {
+            text,
+            stats: OptimizeOsuStats {
+                timing_points_before: before,
+                timing_points_after: after,
+                timing_points_removed: before.saturating_sub(after),
+            },
+        }),
+        Err(error) => error_json(&error),
+    }
 }
 
 fn image_info_op(value: &Value) -> String {

@@ -22,6 +22,14 @@ pub struct OptimizeOptionsInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub deduplicate: Option<Option<bool>>,
+    /// Remove sprites identical to an earlier sprite on the same layer.
+    #[serde(
+        rename = "deduplicateSprites",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub deduplicate_sprites: Option<Option<bool>>,
     /// Expand loop groups into repeated top-level commands.
     #[serde(
         rename = "flattenLoops",
@@ -30,6 +38,14 @@ pub struct OptimizeOptionsInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub flatten_loops: Option<Option<bool>>,
+    /// Expand trigger groups into top-level commands.
+    #[serde(
+        rename = "flattenTriggers",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub flatten_triggers: Option<Option<bool>>,
     /// Merge a command with the next when they are continuous.
     #[serde(
         rename = "mergeAdjacent",
@@ -46,6 +62,14 @@ pub struct OptimizeOptionsInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub remove_redundant: Option<Option<bool>>,
+    /// Stable-sort each layer's sprites by their earliest command time.
+    #[serde(
+        rename = "sortSprites",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sort_sprites: Option<Option<bool>>,
     /// Split commands longer than this many milliseconds (into linear pieces).
     #[serde(
         rename = "splitThreshold",
@@ -61,9 +85,12 @@ impl OptimizeOptionsInput {
     pub fn new() -> OptimizeOptionsInput {
         OptimizeOptionsInput {
             deduplicate: None,
+            deduplicate_sprites: None,
             flatten_loops: None,
+            flatten_triggers: None,
             merge_adjacent: None,
             remove_redundant: None,
+            sort_sprites: None,
             split_threshold: None,
         }
     }

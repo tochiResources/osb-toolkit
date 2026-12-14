@@ -35,6 +35,15 @@ pub struct OptimizeStats {
     /// Extra commands introduced by splitting.
     #[serde(rename = "split")]
     pub split: i32,
+    /// Sprites removed as duplicates.
+    #[serde(rename = "spritesDeduplicated")]
+    pub sprites_deduplicated: i32,
+    /// Sprites reordered by their earliest command time.
+    #[serde(rename = "spritesSorted")]
+    pub sprites_sorted: i32,
+    /// Trigger groups flattened into top-level commands.
+    #[serde(rename = "triggersFlattened")]
+    pub triggers_flattened: i32,
 }
 
 impl OptimizeStats {
@@ -47,6 +56,9 @@ impl OptimizeStats {
         merged: i32,
         removed: i32,
         split: i32,
+        sprites_deduplicated: i32,
+        sprites_sorted: i32,
+        triggers_flattened: i32,
     ) -> OptimizeStats {
         OptimizeStats {
             commands_after,
@@ -56,6 +68,9 @@ impl OptimizeStats {
             merged,
             removed,
             split,
+            sprites_deduplicated,
+            sprites_sorted,
+            triggers_flattened,
         }
     }
 }

@@ -25,7 +25,7 @@ use crate::media::{
     StoryboardVideoRequest,
 };
 use crate::model::{Handle, LayerHandle, SpriteInfo, SpriteState};
-use crate::optimize::{OptimizeRequest, OptimizeResult};
+use crate::optimize::{OptimizeOsuRequest, OptimizeOsuResult, OptimizeRequest, OptimizeResult};
 use crate::request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
@@ -790,6 +790,17 @@ pub(crate) fn diagnose_osu() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn optimize_osb() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Optimize.optimizeOsu",
+    tag = "Optimize",
+    operation_id = "Optimize.optimizeOsu",
+    request_body = OptimizeOsuRequest,
+    responses((status = 200, description = "The optimized `.osu` text and stats", body = OptimizeOsuResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn optimize_osu() {}
 
 #[utoipa::path(
     post,

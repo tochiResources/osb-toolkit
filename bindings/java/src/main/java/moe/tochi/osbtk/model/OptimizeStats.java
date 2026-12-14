@@ -86,6 +86,21 @@ public class OptimizeStats {
   @javax.annotation.Nonnull
   private Integer split;
 
+  public static final String SERIALIZED_NAME_SPRITES_DEDUPLICATED = "spritesDeduplicated";
+  @SerializedName(SERIALIZED_NAME_SPRITES_DEDUPLICATED)
+  @javax.annotation.Nonnull
+  private Integer spritesDeduplicated;
+
+  public static final String SERIALIZED_NAME_SPRITES_SORTED = "spritesSorted";
+  @SerializedName(SERIALIZED_NAME_SPRITES_SORTED)
+  @javax.annotation.Nonnull
+  private Integer spritesSorted;
+
+  public static final String SERIALIZED_NAME_TRIGGERS_FLATTENED = "triggersFlattened";
+  @SerializedName(SERIALIZED_NAME_TRIGGERS_FLATTENED)
+  @javax.annotation.Nonnull
+  private Integer triggersFlattened;
+
   public OptimizeStats() {
   }
 
@@ -229,6 +244,66 @@ public class OptimizeStats {
   }
 
 
+  public OptimizeStats spritesDeduplicated(@javax.annotation.Nonnull Integer spritesDeduplicated) {
+    this.spritesDeduplicated = spritesDeduplicated;
+    return this;
+  }
+
+  /**
+   * Sprites removed as duplicates.
+   * minimum: 0
+   * @return spritesDeduplicated
+   */
+  @javax.annotation.Nonnull
+  public Integer getSpritesDeduplicated() {
+    return spritesDeduplicated;
+  }
+
+  public void setSpritesDeduplicated(@javax.annotation.Nonnull Integer spritesDeduplicated) {
+    this.spritesDeduplicated = spritesDeduplicated;
+  }
+
+
+  public OptimizeStats spritesSorted(@javax.annotation.Nonnull Integer spritesSorted) {
+    this.spritesSorted = spritesSorted;
+    return this;
+  }
+
+  /**
+   * Sprites reordered by their earliest command time.
+   * minimum: 0
+   * @return spritesSorted
+   */
+  @javax.annotation.Nonnull
+  public Integer getSpritesSorted() {
+    return spritesSorted;
+  }
+
+  public void setSpritesSorted(@javax.annotation.Nonnull Integer spritesSorted) {
+    this.spritesSorted = spritesSorted;
+  }
+
+
+  public OptimizeStats triggersFlattened(@javax.annotation.Nonnull Integer triggersFlattened) {
+    this.triggersFlattened = triggersFlattened;
+    return this;
+  }
+
+  /**
+   * Trigger groups flattened into top-level commands.
+   * minimum: 0
+   * @return triggersFlattened
+   */
+  @javax.annotation.Nonnull
+  public Integer getTriggersFlattened() {
+    return triggersFlattened;
+  }
+
+  public void setTriggersFlattened(@javax.annotation.Nonnull Integer triggersFlattened) {
+    this.triggersFlattened = triggersFlattened;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -245,12 +320,15 @@ public class OptimizeStats {
         Objects.equals(this.loopsFlattened, optimizeStats.loopsFlattened) &&
         Objects.equals(this.merged, optimizeStats.merged) &&
         Objects.equals(this.removed, optimizeStats.removed) &&
-        Objects.equals(this.split, optimizeStats.split);
+        Objects.equals(this.split, optimizeStats.split) &&
+        Objects.equals(this.spritesDeduplicated, optimizeStats.spritesDeduplicated) &&
+        Objects.equals(this.spritesSorted, optimizeStats.spritesSorted) &&
+        Objects.equals(this.triggersFlattened, optimizeStats.triggersFlattened);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(commandsAfter, commandsBefore, deduplicated, loopsFlattened, merged, removed, split);
+    return Objects.hash(commandsAfter, commandsBefore, deduplicated, loopsFlattened, merged, removed, split, spritesDeduplicated, spritesSorted, triggersFlattened);
   }
 
   @Override
@@ -264,6 +342,9 @@ public class OptimizeStats {
     sb.append("    merged: ").append(toIndentedString(merged)).append("\n");
     sb.append("    removed: ").append(toIndentedString(removed)).append("\n");
     sb.append("    split: ").append(toIndentedString(split)).append("\n");
+    sb.append("    spritesDeduplicated: ").append(toIndentedString(spritesDeduplicated)).append("\n");
+    sb.append("    spritesSorted: ").append(toIndentedString(spritesSorted)).append("\n");
+    sb.append("    triggersFlattened: ").append(toIndentedString(triggersFlattened)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -282,10 +363,10 @@ public class OptimizeStats {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split"));
+    openapiFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split", "spritesDeduplicated", "spritesSorted", "triggersFlattened"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split", "spritesDeduplicated", "spritesSorted", "triggersFlattened"));
   }
 
   /**

@@ -705,3 +705,12 @@ fn transactions_rollback_and_commit_through_the_guard() {
     }
     assert_eq!(runtime.sprite_count().unwrap(), 1);
 }
+
+#[test]
+fn removes_duplicate_osu_timing_points() {
+    let text = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n\n[TimingPoints]\n0,500,4,2,1,100,1,0\n0,500,4,2,1,100,1,0\n\n[HitObjects]\n256,192,1000,1,0\n";
+    let result = osb_sdk::Client::optimize_osu(text).unwrap();
+    assert_eq!(result.stats.timing_points_removed, 1);
+    let parsed = osb_sdk::Client::parse_beatmap(&result.text).unwrap();
+    assert_eq!(parsed.timing_points.len(), 1);
+}

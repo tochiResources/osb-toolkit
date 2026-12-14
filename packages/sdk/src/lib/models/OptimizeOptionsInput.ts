@@ -24,9 +24,17 @@ export interface OptimizeOptionsInput {
      */
     deduplicate?: boolean | null;
     /**
+     * Remove sprites identical to an earlier sprite on the same layer.
+     */
+    deduplicateSprites?: boolean | null;
+    /**
      * Expand loop groups into repeated top-level commands.
      */
     flattenLoops?: boolean | null;
+    /**
+     * Expand trigger groups into top-level commands.
+     */
+    flattenTriggers?: boolean | null;
     /**
      * Merge a command with the next when they are continuous.
      */
@@ -35,6 +43,10 @@ export interface OptimizeOptionsInput {
      * Remove zero-duration commands whose value does not change.
      */
     removeRedundant?: boolean | null;
+    /**
+     * Stable-sort each layer's sprites by their earliest command time.
+     */
+    sortSprites?: boolean | null;
     /**
      * Split commands longer than this many milliseconds (into linear pieces).
      */
@@ -59,9 +71,12 @@ export function OptimizeOptionsInputFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
         'deduplicate': json['deduplicate'] === undefined ? undefined : json['deduplicate'] === null ? null : json['deduplicate'],
+        'deduplicateSprites': json['deduplicateSprites'] === undefined ? undefined : json['deduplicateSprites'] === null ? null : json['deduplicateSprites'],
         'flattenLoops': json['flattenLoops'] === undefined ? undefined : json['flattenLoops'] === null ? null : json['flattenLoops'],
+        'flattenTriggers': json['flattenTriggers'] === undefined ? undefined : json['flattenTriggers'] === null ? null : json['flattenTriggers'],
         'mergeAdjacent': json['mergeAdjacent'] === undefined ? undefined : json['mergeAdjacent'] === null ? null : json['mergeAdjacent'],
         'removeRedundant': json['removeRedundant'] === undefined ? undefined : json['removeRedundant'] === null ? null : json['removeRedundant'],
+        'sortSprites': json['sortSprites'] === undefined ? undefined : json['sortSprites'] === null ? null : json['sortSprites'],
         'splitThreshold': json['splitThreshold'] === undefined ? undefined : json['splitThreshold'] === null ? null : json['splitThreshold'],
     };
 }
@@ -78,9 +93,12 @@ export function OptimizeOptionsInputToJSONTyped(value?: OptimizeOptionsInput | n
     return {
         
         'deduplicate': value['deduplicate'],
+        'deduplicateSprites': value['deduplicateSprites'],
         'flattenLoops': value['flattenLoops'],
+        'flattenTriggers': value['flattenTriggers'],
         'mergeAdjacent': value['mergeAdjacent'],
         'removeRedundant': value['removeRedundant'],
+        'sortSprites': value['sortSprites'],
         'splitThreshold': value['splitThreshold'],
     };
 }

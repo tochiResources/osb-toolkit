@@ -54,7 +54,10 @@ pub use media::{
     StoryboardVideoRequest,
 };
 pub use model::{AnimationMeta, Handle, LayerHandle, SpriteInfo, SpriteState};
-pub use optimize::{OptimizeOptionsInput, OptimizeRequest, OptimizeResult, OptimizeStats};
+pub use optimize::{
+    OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
+    OptimizeResult, OptimizeStats,
+};
 pub use osb_runtime::mapset::OszManifest;
 pub use request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,

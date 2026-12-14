@@ -21,12 +21,18 @@ var _ MappedNullable = &OptimizeOptionsInput{}
 type OptimizeOptionsInput struct {
 	// Remove commands identical to an earlier command of the same type.
 	Deduplicate NullableBool `json:"deduplicate,omitempty"`
+	// Remove sprites identical to an earlier sprite on the same layer.
+	DeduplicateSprites NullableBool `json:"deduplicateSprites,omitempty"`
 	// Expand loop groups into repeated top-level commands.
 	FlattenLoops NullableBool `json:"flattenLoops,omitempty"`
+	// Expand trigger groups into top-level commands.
+	FlattenTriggers NullableBool `json:"flattenTriggers,omitempty"`
 	// Merge a command with the next when they are continuous.
 	MergeAdjacent NullableBool `json:"mergeAdjacent,omitempty"`
 	// Remove zero-duration commands whose value does not change.
 	RemoveRedundant NullableBool `json:"removeRedundant,omitempty"`
+	// Stable-sort each layer's sprites by their earliest command time.
+	SortSprites NullableBool `json:"sortSprites,omitempty"`
 	// Split commands longer than this many milliseconds (into linear pieces).
 	SplitThreshold NullableFloat64 `json:"splitThreshold,omitempty"`
 }
@@ -91,6 +97,49 @@ func (o *OptimizeOptionsInput) UnsetDeduplicate() {
 	o.Deduplicate.Unset()
 }
 
+// GetDeduplicateSprites returns the DeduplicateSprites field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeOptionsInput) GetDeduplicateSprites() bool {
+	if o == nil || IsNil(o.DeduplicateSprites.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.DeduplicateSprites.Get()
+}
+
+// GetDeduplicateSpritesOk returns a tuple with the DeduplicateSprites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeOptionsInput) GetDeduplicateSpritesOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DeduplicateSprites.Get(), o.DeduplicateSprites.IsSet()
+}
+
+// HasDeduplicateSprites returns a boolean if a field has been set.
+func (o *OptimizeOptionsInput) HasDeduplicateSprites() bool {
+	if o != nil && o.DeduplicateSprites.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDeduplicateSprites gets a reference to the given NullableBool and assigns it to the DeduplicateSprites field.
+func (o *OptimizeOptionsInput) SetDeduplicateSprites(v bool) {
+	o.DeduplicateSprites.Set(&v)
+}
+
+// SetDeduplicateSpritesNil sets the value for DeduplicateSprites to be an explicit nil
+func (o *OptimizeOptionsInput) SetDeduplicateSpritesNil() {
+	o.DeduplicateSprites.Set(nil)
+}
+
+// UnsetDeduplicateSprites ensures that no value is present for DeduplicateSprites, not even an explicit nil
+func (o *OptimizeOptionsInput) UnsetDeduplicateSprites() {
+	o.DeduplicateSprites.Unset()
+}
+
 // GetFlattenLoops returns the FlattenLoops field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OptimizeOptionsInput) GetFlattenLoops() bool {
 	if o == nil || IsNil(o.FlattenLoops.Get()) {
@@ -132,6 +181,49 @@ func (o *OptimizeOptionsInput) SetFlattenLoopsNil() {
 // UnsetFlattenLoops ensures that no value is present for FlattenLoops, not even an explicit nil
 func (o *OptimizeOptionsInput) UnsetFlattenLoops() {
 	o.FlattenLoops.Unset()
+}
+
+// GetFlattenTriggers returns the FlattenTriggers field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeOptionsInput) GetFlattenTriggers() bool {
+	if o == nil || IsNil(o.FlattenTriggers.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.FlattenTriggers.Get()
+}
+
+// GetFlattenTriggersOk returns a tuple with the FlattenTriggers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeOptionsInput) GetFlattenTriggersOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FlattenTriggers.Get(), o.FlattenTriggers.IsSet()
+}
+
+// HasFlattenTriggers returns a boolean if a field has been set.
+func (o *OptimizeOptionsInput) HasFlattenTriggers() bool {
+	if o != nil && o.FlattenTriggers.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFlattenTriggers gets a reference to the given NullableBool and assigns it to the FlattenTriggers field.
+func (o *OptimizeOptionsInput) SetFlattenTriggers(v bool) {
+	o.FlattenTriggers.Set(&v)
+}
+
+// SetFlattenTriggersNil sets the value for FlattenTriggers to be an explicit nil
+func (o *OptimizeOptionsInput) SetFlattenTriggersNil() {
+	o.FlattenTriggers.Set(nil)
+}
+
+// UnsetFlattenTriggers ensures that no value is present for FlattenTriggers, not even an explicit nil
+func (o *OptimizeOptionsInput) UnsetFlattenTriggers() {
+	o.FlattenTriggers.Unset()
 }
 
 // GetMergeAdjacent returns the MergeAdjacent field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -220,6 +312,49 @@ func (o *OptimizeOptionsInput) UnsetRemoveRedundant() {
 	o.RemoveRedundant.Unset()
 }
 
+// GetSortSprites returns the SortSprites field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeOptionsInput) GetSortSprites() bool {
+	if o == nil || IsNil(o.SortSprites.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.SortSprites.Get()
+}
+
+// GetSortSpritesOk returns a tuple with the SortSprites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeOptionsInput) GetSortSpritesOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SortSprites.Get(), o.SortSprites.IsSet()
+}
+
+// HasSortSprites returns a boolean if a field has been set.
+func (o *OptimizeOptionsInput) HasSortSprites() bool {
+	if o != nil && o.SortSprites.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSortSprites gets a reference to the given NullableBool and assigns it to the SortSprites field.
+func (o *OptimizeOptionsInput) SetSortSprites(v bool) {
+	o.SortSprites.Set(&v)
+}
+
+// SetSortSpritesNil sets the value for SortSprites to be an explicit nil
+func (o *OptimizeOptionsInput) SetSortSpritesNil() {
+	o.SortSprites.Set(nil)
+}
+
+// UnsetSortSprites ensures that no value is present for SortSprites, not even an explicit nil
+func (o *OptimizeOptionsInput) UnsetSortSprites() {
+	o.SortSprites.Unset()
+}
+
 // GetSplitThreshold returns the SplitThreshold field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OptimizeOptionsInput) GetSplitThreshold() float64 {
 	if o == nil || IsNil(o.SplitThreshold.Get()) {
@@ -276,14 +411,23 @@ func (o OptimizeOptionsInput) ToMap() (map[string]interface{}, error) {
 	if o.Deduplicate.IsSet() {
 		toSerialize["deduplicate"] = o.Deduplicate.Get()
 	}
+	if o.DeduplicateSprites.IsSet() {
+		toSerialize["deduplicateSprites"] = o.DeduplicateSprites.Get()
+	}
 	if o.FlattenLoops.IsSet() {
 		toSerialize["flattenLoops"] = o.FlattenLoops.Get()
+	}
+	if o.FlattenTriggers.IsSet() {
+		toSerialize["flattenTriggers"] = o.FlattenTriggers.Get()
 	}
 	if o.MergeAdjacent.IsSet() {
 		toSerialize["mergeAdjacent"] = o.MergeAdjacent.Get()
 	}
 	if o.RemoveRedundant.IsSet() {
 		toSerialize["removeRedundant"] = o.RemoveRedundant.Get()
+	}
+	if o.SortSprites.IsSet() {
+		toSerialize["sortSprites"] = o.SortSprites.Get()
 	}
 	if o.SplitThreshold.IsSet() {
 		toSerialize["splitThreshold"] = o.SplitThreshold.Get()

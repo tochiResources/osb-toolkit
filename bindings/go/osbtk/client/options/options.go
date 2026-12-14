@@ -316,6 +316,12 @@ type LineIntersectOptions struct {
 	B2 osbtk.Vector2
 }
 
+// An `.osu` optimization request.
+type OptimizeOsuOptions struct {
+	// The `.osu` beatmap text.
+	Text string
+}
+
 // An `.osb` optimization request.
 type OptimizeOptions struct {
 	// The optimization options.

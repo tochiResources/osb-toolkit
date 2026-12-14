@@ -647,6 +647,12 @@ struct OptimizeOptions {
     bool deduplicate = false;
 };
 
+/// An `.osu` optimization request.
+struct OptimizeOsuOptions {
+    /// The `.osu` beatmap text.
+    std::string text = "";
+};
+
 /// An `.osz` export request.
 struct OszExportOptions {
     /// The output `.osz` path.
@@ -1647,6 +1653,11 @@ public:
     /// An `.osb` optimization request.
     Json optimize_osb(const OptimizeOptions& options) const {
         return impl_.optimize_osb(options.text, options.deduplicate);
+    }
+
+    /// An `.osu` optimization request.
+    Json optimize_osu(const OptimizeOsuOptions& options) const {
+        return impl_.optimize_osu(options.text);
     }
 
 private:

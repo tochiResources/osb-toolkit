@@ -6,9 +6,10 @@ use crate::models::{
     AtlasRequest, AtlasResult, BakedStoryboard, Beatmap, BoolResult, BooleanOperation, Box2,
     ContourListResult, CurveSpec, DiagnosticReport, Easing, EasingResult, EncodeVideoRequest,
     ExportOsuResult, ExtractFramesRequest, FftResult, FitResult, FrameResult, ImageInfo,
-    ImageOptions, MediaInfo, OptimizeOptionsInput, OptimizeResult, OptionalPointResult, OsbOrigin,
-    OszManifest, ParseOsbResult, PointListResult, RenderShapesRequest, ScalarResult, Scene2dInput,
-    Scene3dInput, Storyboard, StoryboardVideoRequest, Vector2, VersionResult,
+    ImageOptions, MediaInfo, OptimizeOptionsInput, OptimizeOsuResult, OptimizeResult,
+    OptionalPointResult, OsbOrigin, OszManifest, ParseOsbResult, PointListResult,
+    RenderShapesRequest, ScalarResult, Scene2dInput, Scene3dInput, Storyboard,
+    StoryboardVideoRequest, Vector2, VersionResult,
 };
 
 /// The stateless SDK entry point: version, parsing, easing, FFT and the 3D bake.
@@ -333,6 +334,11 @@ impl Client {
         options: OptimizeOptionsInput,
     ) -> Result<OptimizeResult, Error> {
         call(json!({ "op": "Optimize.optimizeOsb", "text": text, "options": options }))
+    }
+
+    /// Removes duplicate timing points from `.osu` text.
+    pub fn optimize_osu(text: &str) -> Result<OptimizeOsuResult, Error> {
+        call(json!({ "op": "Optimize.optimizeOsu", "text": text }))
     }
 
     /// Reads image metadata.

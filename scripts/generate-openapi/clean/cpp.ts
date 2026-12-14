@@ -831,6 +831,8 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.export_storyboard(request_json(options));';
     case 'Optimize.optimizeOsb':
       return 'return impl_.optimize_osb(options.text, options.deduplicate);';
+    case 'Optimize.optimizeOsu':
+      return 'return impl_.optimize_osu(options.text);';
     case 'Scene2d.generate':
       return 'return detail::call(*library_, "Scene2d.generate", "{\\"input\\":" + options.input_json + "}");';
     case 'Scene2d.createNode':

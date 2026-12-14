@@ -334,6 +334,12 @@ class LineIntersectOptions:
     b2: Vector2
 
 @dataclass
+class OptimizeOsuOptions:
+    """An `.osu` optimization request."""
+    # The `.osu` beatmap text.
+    text: str
+
+@dataclass
 class OptimizeOptions:
     """An `.osb` optimization request."""
     # The optimization options.

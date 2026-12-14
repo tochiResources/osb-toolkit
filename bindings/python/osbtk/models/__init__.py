@@ -112,6 +112,9 @@ from osbtk.models.node2d_input import Node2dInput
 from osbtk.models.node3d_input import Node3dInput
 from osbtk.models.ok_result import OkResult
 from osbtk.models.optimize_options_input import OptimizeOptionsInput
+from osbtk.models.optimize_osu_request import OptimizeOsuRequest
+from osbtk.models.optimize_osu_result import OptimizeOsuResult
+from osbtk.models.optimize_osu_stats import OptimizeOsuStats
 from osbtk.models.optimize_request import OptimizeRequest
 from osbtk.models.optimize_result import OptimizeResult
 from osbtk.models.optimize_stats import OptimizeStats

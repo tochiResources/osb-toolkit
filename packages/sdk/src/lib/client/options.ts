@@ -693,6 +693,20 @@ export function isLineIntersectOptions(value: unknown): value is LineIntersectOp
 }
 
 /**
+ * An `.osu` optimization request.
+ */
+export interface OptimizeOsuOptions {
+    /**
+     * The `.osu` beatmap text.
+     */
+    text: string;
+}
+
+export function isOptimizeOsuOptions(value: unknown): value is OptimizeOsuOptions {
+    return typeof value === 'object' && value !== null && ('text' in value);
+}
+
+/**
  * An `.osb` optimization request.
  */
 export interface OptimizeOptions {

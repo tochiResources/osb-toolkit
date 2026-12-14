@@ -49,7 +49,10 @@ namespace tochiRes.osbTK.Model
         /// <param name="merged">Commands merged into a neighbour. (required).</param>
         /// <param name="removed">Commands removed as redundant. (required).</param>
         /// <param name="split">Extra commands introduced by splitting. (required).</param>
-        public OptimizeStats(int commandsAfter = default, int commandsBefore = default, int deduplicated = default, int loopsFlattened = default, int merged = default, int removed = default, int split = default)
+        /// <param name="spritesDeduplicated">Sprites removed as duplicates. (required).</param>
+        /// <param name="spritesSorted">Sprites reordered by their earliest command time. (required).</param>
+        /// <param name="triggersFlattened">Trigger groups flattened into top-level commands. (required).</param>
+        public OptimizeStats(int commandsAfter = default, int commandsBefore = default, int deduplicated = default, int loopsFlattened = default, int merged = default, int removed = default, int split = default, int spritesDeduplicated = default, int spritesSorted = default, int triggersFlattened = default)
         {
             this.CommandsAfter = commandsAfter;
             this.CommandsBefore = commandsBefore;
@@ -58,6 +61,9 @@ namespace tochiRes.osbTK.Model
             this.Merged = merged;
             this.Removed = removed;
             this.Split = split;
+            this.SpritesDeduplicated = spritesDeduplicated;
+            this.SpritesSorted = spritesSorted;
+            this.TriggersFlattened = triggersFlattened;
         }
 
         /// <summary>
@@ -110,6 +116,27 @@ namespace tochiRes.osbTK.Model
         public int Split { get; set; }
 
         /// <summary>
+        /// Sprites removed as duplicates.
+        /// </summary>
+        /// <value>Sprites removed as duplicates.</value>
+        [DataMember(Name = "spritesDeduplicated", IsRequired = true, EmitDefaultValue = true)]
+        public int SpritesDeduplicated { get; set; }
+
+        /// <summary>
+        /// Sprites reordered by their earliest command time.
+        /// </summary>
+        /// <value>Sprites reordered by their earliest command time.</value>
+        [DataMember(Name = "spritesSorted", IsRequired = true, EmitDefaultValue = true)]
+        public int SpritesSorted { get; set; }
+
+        /// <summary>
+        /// Trigger groups flattened into top-level commands.
+        /// </summary>
+        /// <value>Trigger groups flattened into top-level commands.</value>
+        [DataMember(Name = "triggersFlattened", IsRequired = true, EmitDefaultValue = true)]
+        public int TriggersFlattened { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -124,6 +151,9 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Merged: ").Append(Merged).Append("\n");
             sb.Append("  Removed: ").Append(Removed).Append("\n");
             sb.Append("  Split: ").Append(Split).Append("\n");
+            sb.Append("  SpritesDeduplicated: ").Append(SpritesDeduplicated).Append("\n");
+            sb.Append("  SpritesSorted: ").Append(SpritesSorted).Append("\n");
+            sb.Append("  TriggersFlattened: ").Append(TriggersFlattened).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -184,6 +214,24 @@ namespace tochiRes.osbTK.Model
             if (this.Split < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Split, must be a value greater than or equal to 0.", new [] { "Split" });
+            }
+
+            // SpritesDeduplicated (int) minimum
+            if (this.SpritesDeduplicated < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for SpritesDeduplicated, must be a value greater than or equal to 0.", new [] { "SpritesDeduplicated" });
+            }
+
+            // SpritesSorted (int) minimum
+            if (this.SpritesSorted < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for SpritesSorted, must be a value greater than or equal to 0.", new [] { "SpritesSorted" });
+            }
+
+            // TriggersFlattened (int) minimum
+            if (this.TriggersFlattened < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for TriggersFlattened, must be a value greater than or equal to 0.", new [] { "TriggersFlattened" });
             }
 
             yield break;

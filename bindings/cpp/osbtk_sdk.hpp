@@ -1466,6 +1466,11 @@ public:
                     "{\"text\":" + detail::quote(osb_text) + ",\"options\":" + options + "}");
     }
 
+    /// Removes duplicate timing points from `.osu` text (the raw result JSON).
+    Json optimize_osu(const std::string& osu_text) const {
+        return call("Optimize.optimizeOsu", "{\"text\":" + detail::quote(osu_text) + "}");
+    }
+
 private:
     const Library* library_;
 

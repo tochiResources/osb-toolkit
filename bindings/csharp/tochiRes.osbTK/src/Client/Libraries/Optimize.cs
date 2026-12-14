@@ -34,4 +34,19 @@ public sealed class Optimize
     /// <param name="options">An `.osb` optimization request.</param>
     /// <returns>The optimized `.osb` text and stats</returns>
     public OptimizeResult OptimizeOsb(OptimizeOptions options) => api.OptimizeOsb(new OptimizeRequest(options.Options, options.Text));
+
+    /// <summary>
+    /// An `.osu` optimization request.
+    /// </summary>
+    /// <param name="Text">The `.osu` beatmap text.</param>
+    /// <returns>The optimized `.osu` text and stats</returns>
+    public OptimizeOsuResult OptimizeOsu(string Text) =>
+        OptimizeOsu(new OptimizeOsuOptions { Text = Text });
+
+    /// <summary>
+    /// An `.osu` optimization request.
+    /// </summary>
+    /// <param name="options">An `.osu` optimization request.</param>
+    /// <returns>The optimized `.osu` text and stats</returns>
+    public OptimizeOsuResult OptimizeOsu(OptimizeOsuOptions options) => api.OptimizeOsu(new OptimizeOsuRequest(options.Text));
 }

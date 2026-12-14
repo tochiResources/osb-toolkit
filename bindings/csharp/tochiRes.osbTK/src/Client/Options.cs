@@ -667,6 +667,17 @@ public sealed class LineIntersectOptions
 }
 
 /// <summary>
+/// An `.osu` optimization request.
+/// </summary>
+public sealed class OptimizeOsuOptions
+{
+    /// <summary>
+    /// The `.osu` beatmap text.
+    /// </summary>
+    public string Text { get; set; }
+}
+
+/// <summary>
 /// An `.osb` optimization request.
 /// </summary>
 public sealed class OptimizeOptions

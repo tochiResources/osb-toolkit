@@ -21,3 +21,18 @@ An `.osb` optimization request.
 | --- | --- | --- | --- |
 | `options` | `OptimizeOptionsInput` | yes | The optimization options. |
 | `text` | `string` | yes | The `.osb` storyboard text. |
+
+### `optimizeOsu`
+
+```ts
+optimizeOsu(text: string): OptimizeOsuResult
+optimizeOsu(options: OptimizeOsuOptions): OptimizeOsuResult
+```
+
+**Options — `OptimizeOsuOptions`**
+
+An `.osu` optimization request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | yes | The `.osu` beatmap text. |

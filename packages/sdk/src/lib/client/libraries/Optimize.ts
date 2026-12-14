@@ -1,8 +1,9 @@
 import { OptimizeAPI } from '../../api/OptimizeAPI';
 import type { OptimizeOptionsInput } from '../../models/OptimizeOptionsInput';
+import type { OptimizeOsuResult } from '../../models/OptimizeOsuResult';
 import type { OptimizeResult } from '../../models/OptimizeResult';
-import type { OptimizeOptions } from '../options';
-import { isOptimizeOptions } from '../options';
+import type { OptimizeOptions, OptimizeOsuOptions } from '../options';
+import { isOptimizeOptions, isOptimizeOsuOptions } from '../options';
 
 /**
  * The clean `Optimize` client.
@@ -36,5 +37,28 @@ export class Optimize {
             ? optionsOrOptions
             : ({ options: optionsOrOptions, text: text } as OptimizeOptions);
         return this.api.optimizeOsb(options);
+    }
+
+    /**
+     * An `.osu` optimization request.
+     *
+     * @param text The `.osu` beatmap text.
+     *
+     * @returns The optimized `.osu` text and stats
+     */
+    async optimizeOsu(text: string): Promise<OptimizeOsuResult>;
+    /**
+     * An `.osu` optimization request.
+     *
+     * @param options An `.osu` optimization request.
+     *
+     * @returns The optimized `.osu` text and stats
+     */
+    async optimizeOsu(options: OptimizeOsuOptions): Promise<OptimizeOsuResult>;
+    async optimizeOsu(optionsOrText?: OptimizeOsuOptions | string): Promise<OptimizeOsuResult> {
+        const options: OptimizeOsuOptions = isOptimizeOsuOptions(optionsOrText)
+            ? optionsOrText
+            : ({ text: optionsOrText } as OptimizeOsuOptions);
+        return this.api.optimizeOsu(options);
     }
 }

@@ -1133,6 +1133,36 @@
         }
       }
     },
+    "/bridge/Optimize.optimizeOsu": {
+      "post": {
+        "tags": [
+          "Optimize"
+        ],
+        "operationId": "Optimize.optimizeOsu",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptimizeOsuRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The optimized `.osu` text and stats",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptimizeOsuResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Parsing.exportOsu": {
       "post": {
         "tags": [
@@ -5632,12 +5662,26 @@
             ],
             "description": "Remove commands identical to an earlier command of the same type."
           },
+          "deduplicateSprites": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Remove sprites identical to an earlier sprite on the same layer."
+          },
           "flattenLoops": {
             "type": [
               "boolean",
               "null"
             ],
             "description": "Expand loop groups into repeated top-level commands."
+          },
+          "flattenTriggers": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Expand trigger groups into top-level commands."
           },
           "mergeAdjacent": {
             "type": [
@@ -5653,6 +5697,13 @@
             ],
             "description": "Remove zero-duration commands whose value does not change."
           },
+          "sortSprites": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Stable-sort each layer's sprites by their earliest command time."
+          },
           "splitThreshold": {
             "type": [
               "number",
@@ -5660,6 +5711,63 @@
             ],
             "format": "double",
             "description": "Split commands longer than this many milliseconds (into linear pieces)."
+          }
+        }
+      },
+      "OptimizeOsuRequest": {
+        "type": "object",
+        "description": "An `.osu` optimization request.",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The `.osu` beatmap text."
+          }
+        }
+      },
+      "OptimizeOsuResult": {
+        "type": "object",
+        "description": "The optimized `.osu` text plus the stats.",
+        "required": [
+          "text",
+          "stats"
+        ],
+        "properties": {
+          "stats": {
+            "$ref": "#/components/schemas/OptimizeOsuStats",
+            "description": "The effect of the pass."
+          },
+          "text": {
+            "type": "string",
+            "description": "The optimized `.osu` text."
+          }
+        }
+      },
+      "OptimizeOsuStats": {
+        "type": "object",
+        "description": "The effect of an `.osu` optimization pass.",
+        "required": [
+          "timingPointsBefore",
+          "timingPointsAfter",
+          "timingPointsRemoved"
+        ],
+        "properties": {
+          "timingPointsAfter": {
+            "type": "integer",
+            "description": "Timing points after optimizing.",
+            "minimum": 0
+          },
+          "timingPointsBefore": {
+            "type": "integer",
+            "description": "Timing points before optimizing.",
+            "minimum": 0
+          },
+          "timingPointsRemoved": {
+            "type": "integer",
+            "description": "Duplicate timing points removed.",
+            "minimum": 0
           }
         }
       },
@@ -5709,7 +5817,10 @@
           "deduplicated",
           "merged",
           "split",
-          "loopsFlattened"
+          "loopsFlattened",
+          "triggersFlattened",
+          "spritesDeduplicated",
+          "spritesSorted"
         ],
         "properties": {
           "commandsAfter": {
@@ -5745,6 +5856,21 @@
           "split": {
             "type": "integer",
             "description": "Extra commands introduced by splitting.",
+            "minimum": 0
+          },
+          "spritesDeduplicated": {
+            "type": "integer",
+            "description": "Sprites removed as duplicates.",
+            "minimum": 0
+          },
+          "spritesSorted": {
+            "type": "integer",
+            "description": "Sprites reordered by their earliest command time.",
+            "minimum": 0
+          },
+          "triggersFlattened": {
+            "type": "integer",
+            "description": "Trigger groups flattened into top-level commands.",
             "minimum": 0
           }
         }

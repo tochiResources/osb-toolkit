@@ -99,6 +99,9 @@
 - [Node3dInput](./Node3dInput.md)
 - [OkResult](./OkResult.md)
 - [OptimizeOptionsInput](./OptimizeOptionsInput.md)
+- [OptimizeOsuRequest](./OptimizeOsuRequest.md)
+- [OptimizeOsuResult](./OptimizeOsuResult.md)
+- [OptimizeOsuStats](./OptimizeOsuStats.md)
 - [OptimizeRequest](./OptimizeRequest.md)
 - [OptimizeResult](./OptimizeResult.md)
 - [OptimizeStats](./OptimizeStats.md)
@@ -217,6 +220,7 @@ directly (shown as `—`).
 | [`InScreenBoundsRequest`](./InScreenBoundsRequest.md) | `InScreenBoundsOptions` | [`Core`](../core/Core.md) |
 | [`LayerHandleRequest`](./LayerHandleRequest.md) | `LayerHandleOptions` | [`Generator`](../runtime/Generator.md) |
 | [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Curve`](../core/Curve.md) |
+| [`OptimizeOsuRequest`](./OptimizeOsuRequest.md) | `OptimizeOsuOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OptimizeRequest`](./OptimizeRequest.md) | `OptimizeOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OszExportRequest`](./OszExportRequest.md) | `OszExportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`OszImportRequest`](./OszImportRequest.md) | `OszImportOptions` | [`Parsing`](../core/Parsing.md) |

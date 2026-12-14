@@ -46,6 +46,23 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeRequest"></param>
         /// <returns>ApiResponse of OptimizeResult</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeOsuRequest"></param>
+        /// <returns>OptimizeOsuResult</returns>
+        OptimizeOsuResult OptimizeOsu(OptimizeOsuRequest optimizeOsuRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeOsuRequest"></param>
+        /// <returns>ApiResponse of OptimizeOsuResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -77,6 +94,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="optimizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OptimizeResult)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeOsuRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OptimizeOsuResult</returns>
+        System.Threading.Tasks.Task<OptimizeOsuResult> OptimizeOsuAsync(OptimizeOsuRequest optimizeOsuRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeOsuRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OptimizeOsuResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -401,6 +440,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("OptimizeOsb", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeOsuRequest"></param>
+        /// <returns>OptimizeOsuResult</returns>
+        public OptimizeOsuResult OptimizeOsu(OptimizeOsuRequest optimizeOsuRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OptimizeOsuResult> localVarResponse = _OptimizeOsuWithHttpInfo(optimizeOsuRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeOsuRequest"></param>
+        /// <returns>ApiResponse of OptimizeOsuResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OptimizeOsuResult> _OptimizeOsuWithHttpInfo(OptimizeOsuRequest optimizeOsuRequest)
+        {
+            // verify the required parameter 'optimizeOsuRequest' is set
+            if (optimizeOsuRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'optimizeOsuRequest' when calling OptimizeAPI->OptimizeOsu");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = optimizeOsuRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OptimizeOsuResult>("/bridge/Optimize.optimizeOsu", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OptimizeOsu", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeOsuRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OptimizeOsuResult</returns>
+        public async System.Threading.Tasks.Task<OptimizeOsuResult> OptimizeOsuAsync(OptimizeOsuRequest optimizeOsuRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OptimizeOsuResult> localVarResponse = await _OptimizeOsuWithHttpInfoAsync(optimizeOsuRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="optimizeOsuRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OptimizeOsuResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OptimizeOsuResult>> _OptimizeOsuWithHttpInfoAsync(OptimizeOsuRequest optimizeOsuRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'optimizeOsuRequest' is set
+            if (optimizeOsuRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'optimizeOsuRequest' when calling OptimizeAPI->OptimizeOsu");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = optimizeOsuRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OptimizeOsuResult>("/bridge/Optimize.optimizeOsu", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OptimizeOsu", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

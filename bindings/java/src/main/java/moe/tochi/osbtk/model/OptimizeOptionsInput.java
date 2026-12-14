@@ -57,10 +57,20 @@ public class OptimizeOptionsInput {
   @javax.annotation.Nullable
   private Boolean deduplicate;
 
+  public static final String SERIALIZED_NAME_DEDUPLICATE_SPRITES = "deduplicateSprites";
+  @SerializedName(SERIALIZED_NAME_DEDUPLICATE_SPRITES)
+  @javax.annotation.Nullable
+  private Boolean deduplicateSprites;
+
   public static final String SERIALIZED_NAME_FLATTEN_LOOPS = "flattenLoops";
   @SerializedName(SERIALIZED_NAME_FLATTEN_LOOPS)
   @javax.annotation.Nullable
   private Boolean flattenLoops;
+
+  public static final String SERIALIZED_NAME_FLATTEN_TRIGGERS = "flattenTriggers";
+  @SerializedName(SERIALIZED_NAME_FLATTEN_TRIGGERS)
+  @javax.annotation.Nullable
+  private Boolean flattenTriggers;
 
   public static final String SERIALIZED_NAME_MERGE_ADJACENT = "mergeAdjacent";
   @SerializedName(SERIALIZED_NAME_MERGE_ADJACENT)
@@ -71,6 +81,11 @@ public class OptimizeOptionsInput {
   @SerializedName(SERIALIZED_NAME_REMOVE_REDUNDANT)
   @javax.annotation.Nullable
   private Boolean removeRedundant;
+
+  public static final String SERIALIZED_NAME_SORT_SPRITES = "sortSprites";
+  @SerializedName(SERIALIZED_NAME_SORT_SPRITES)
+  @javax.annotation.Nullable
+  private Boolean sortSprites;
 
   public static final String SERIALIZED_NAME_SPLIT_THRESHOLD = "splitThreshold";
   @SerializedName(SERIALIZED_NAME_SPLIT_THRESHOLD)
@@ -99,6 +114,25 @@ public class OptimizeOptionsInput {
   }
 
 
+  public OptimizeOptionsInput deduplicateSprites(@javax.annotation.Nullable Boolean deduplicateSprites) {
+    this.deduplicateSprites = deduplicateSprites;
+    return this;
+  }
+
+  /**
+   * Remove sprites identical to an earlier sprite on the same layer.
+   * @return deduplicateSprites
+   */
+  @javax.annotation.Nullable
+  public Boolean getDeduplicateSprites() {
+    return deduplicateSprites;
+  }
+
+  public void setDeduplicateSprites(@javax.annotation.Nullable Boolean deduplicateSprites) {
+    this.deduplicateSprites = deduplicateSprites;
+  }
+
+
   public OptimizeOptionsInput flattenLoops(@javax.annotation.Nullable Boolean flattenLoops) {
     this.flattenLoops = flattenLoops;
     return this;
@@ -115,6 +149,25 @@ public class OptimizeOptionsInput {
 
   public void setFlattenLoops(@javax.annotation.Nullable Boolean flattenLoops) {
     this.flattenLoops = flattenLoops;
+  }
+
+
+  public OptimizeOptionsInput flattenTriggers(@javax.annotation.Nullable Boolean flattenTriggers) {
+    this.flattenTriggers = flattenTriggers;
+    return this;
+  }
+
+  /**
+   * Expand trigger groups into top-level commands.
+   * @return flattenTriggers
+   */
+  @javax.annotation.Nullable
+  public Boolean getFlattenTriggers() {
+    return flattenTriggers;
+  }
+
+  public void setFlattenTriggers(@javax.annotation.Nullable Boolean flattenTriggers) {
+    this.flattenTriggers = flattenTriggers;
   }
 
 
@@ -156,6 +209,25 @@ public class OptimizeOptionsInput {
   }
 
 
+  public OptimizeOptionsInput sortSprites(@javax.annotation.Nullable Boolean sortSprites) {
+    this.sortSprites = sortSprites;
+    return this;
+  }
+
+  /**
+   * Stable-sort each layer&#39;s sprites by their earliest command time.
+   * @return sortSprites
+   */
+  @javax.annotation.Nullable
+  public Boolean getSortSprites() {
+    return sortSprites;
+  }
+
+  public void setSortSprites(@javax.annotation.Nullable Boolean sortSprites) {
+    this.sortSprites = sortSprites;
+  }
+
+
   public OptimizeOptionsInput splitThreshold(@javax.annotation.Nullable Double splitThreshold) {
     this.splitThreshold = splitThreshold;
     return this;
@@ -186,9 +258,12 @@ public class OptimizeOptionsInput {
     }
     OptimizeOptionsInput optimizeOptionsInput = (OptimizeOptionsInput) o;
     return Objects.equals(this.deduplicate, optimizeOptionsInput.deduplicate) &&
+        Objects.equals(this.deduplicateSprites, optimizeOptionsInput.deduplicateSprites) &&
         Objects.equals(this.flattenLoops, optimizeOptionsInput.flattenLoops) &&
+        Objects.equals(this.flattenTriggers, optimizeOptionsInput.flattenTriggers) &&
         Objects.equals(this.mergeAdjacent, optimizeOptionsInput.mergeAdjacent) &&
         Objects.equals(this.removeRedundant, optimizeOptionsInput.removeRedundant) &&
+        Objects.equals(this.sortSprites, optimizeOptionsInput.sortSprites) &&
         Objects.equals(this.splitThreshold, optimizeOptionsInput.splitThreshold);
   }
 
@@ -198,7 +273,7 @@ public class OptimizeOptionsInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(deduplicate, flattenLoops, mergeAdjacent, removeRedundant, splitThreshold);
+    return Objects.hash(deduplicate, deduplicateSprites, flattenLoops, flattenTriggers, mergeAdjacent, removeRedundant, sortSprites, splitThreshold);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -213,9 +288,12 @@ public class OptimizeOptionsInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class OptimizeOptionsInput {\n");
     sb.append("    deduplicate: ").append(toIndentedString(deduplicate)).append("\n");
+    sb.append("    deduplicateSprites: ").append(toIndentedString(deduplicateSprites)).append("\n");
     sb.append("    flattenLoops: ").append(toIndentedString(flattenLoops)).append("\n");
+    sb.append("    flattenTriggers: ").append(toIndentedString(flattenTriggers)).append("\n");
     sb.append("    mergeAdjacent: ").append(toIndentedString(mergeAdjacent)).append("\n");
     sb.append("    removeRedundant: ").append(toIndentedString(removeRedundant)).append("\n");
+    sb.append("    sortSprites: ").append(toIndentedString(sortSprites)).append("\n");
     sb.append("    splitThreshold: ").append(toIndentedString(splitThreshold)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -235,7 +313,7 @@ public class OptimizeOptionsInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("deduplicate", "flattenLoops", "mergeAdjacent", "removeRedundant", "splitThreshold"));
+    openapiFields = new HashSet<String>(Arrays.asList("deduplicate", "deduplicateSprites", "flattenLoops", "flattenTriggers", "mergeAdjacent", "removeRedundant", "sortSprites", "splitThreshold"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

@@ -32,6 +32,12 @@ pub struct OptimizeOptions {
     pub split_threshold: Option<f64>,
     /// Expand loop groups into repeated top-level commands and remove the loops.
     pub flatten_loops: bool,
+    /// Expand trigger groups into top-level commands and remove the triggers.
+    pub flatten_triggers: bool,
+    /// Remove sprites identical to an earlier sprite on the same layer.
+    pub deduplicate_sprites: bool,
+    /// Stable-sort each layer's sprites by their earliest command time.
+    pub sort_sprites: bool,
 }
 
 /// The effect of an optimization pass.
@@ -52,6 +58,12 @@ pub struct OptimizeStats {
     pub split: usize,
     /// Loop groups flattened into top-level commands.
     pub loops_flattened: usize,
+    /// Trigger groups flattened into top-level commands.
+    pub triggers_flattened: usize,
+    /// Sprites removed as duplicates.
+    pub sprites_deduplicated: usize,
+    /// Sprites reordered by their earliest command time.
+    pub sprites_sorted: usize,
 }
 
 /// Optimizes every command timeline in `storyboard`, returning the stats.
@@ -75,9 +87,69 @@ pub fn optimize_storyboard(
                     flatten_loop(sprite, &group, &mut stats);
                 }
             }
+            if options.flatten_triggers {
+                let triggers = sprite.take_triggers();
+                for trigger in triggers {
+                    flatten_trigger(sprite, &trigger, &mut stats);
+                }
+            }
+        }
+        if options.deduplicate_sprites {
+            let mut kept: Vec<OsbSprite> = Vec::new();
+            for sprite in layer.take_sprites() {
+                if kept.contains(&sprite) {
+                    stats.sprites_deduplicated += 1;
+                } else {
+                    kept.push(sprite);
+                }
+            }
+            layer.replace_sprites(kept);
+        }
+        if options.sort_sprites {
+            let mut sprites = layer.take_sprites();
+            sprites.sort_by(|a, b| sprite_start(a).total_cmp(&sprite_start(b)));
+            stats.sprites_sorted = sprites.len();
+            layer.replace_sprites(sprites);
         }
     });
     stats
+}
+
+fn sprite_start(sprite: &OsbSprite) -> f64 {
+    let mut start = f64::INFINITY;
+    for commands in sprite.commands().values() {
+        for command in commands {
+            start = start.min(command.start_time);
+        }
+    }
+    for group in sprite.loops() {
+        start = start.min(group.start_time);
+    }
+    for trigger in sprite.triggers() {
+        start = start.min(trigger.start_time);
+    }
+    if start.is_finite() {
+        start
+    } else {
+        0.0
+    }
+}
+
+/// Expands one trigger group into top-level commands (dropping the trigger
+/// condition).
+fn flatten_trigger(sprite: &mut OsbSprite, trigger: &Trigger, stats: &mut OptimizeStats) {
+    for (kind, commands) in trigger.commands() {
+        for command in commands {
+            sprite
+                .commands_mut()
+                .entry(*kind)
+                .or_default()
+                .push(*command);
+            stats.commands_before += 1;
+            stats.commands_after += 1;
+        }
+    }
+    stats.triggers_flattened += 1;
 }
 
 /// Expands one loop group into repeated absolute-time commands.
@@ -455,6 +527,7 @@ mod tests {
                 merge_adjacent: true,
                 split_threshold: None,
                 flatten_loops: false,
+                ..Default::default()
             },
         );
         assert_eq!(stats.removed, 1);
@@ -533,5 +606,57 @@ mod tests {
             .map(|sprite| sprite.commands().values().map(Vec::len).sum::<usize>())
             .sum::<usize>();
         assert_eq!(before, after);
+    }
+
+    #[test]
+    fn flattens_trigger_groups_into_top_level_commands() {
+        let mut storyboard = Storyboard::new();
+        let sprite = storyboard
+            .layer("Foreground")
+            .create_sprite("sb/dot.png", OsbOrigin::Centre);
+        sprite.start_trigger_group("Passing", 0.0, 100.0, 0);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
+        sprite.end_group();
+
+        let stats = optimize_storyboard(
+            &mut storyboard,
+            &OptimizeOptions {
+                flatten_triggers: true,
+                ..OptimizeOptions::default()
+            },
+        );
+        assert_eq!(stats.triggers_flattened, 1);
+        let layer = storyboard.layer("Foreground");
+        let sprite = &layer.sprites()[0];
+        assert!(sprite.triggers().is_empty());
+        assert_eq!(sprite.commands().get(&CommandType::Fade).unwrap().len(), 1);
+    }
+
+    #[test]
+    fn deduplicates_and_sorts_sprites() {
+        let mut storyboard = Storyboard::new();
+        for (path, time) in [
+            ("sb/late.png", 100.0),
+            ("sb/early.png", 0.0),
+            ("sb/early.png", 0.0),
+        ] {
+            let sprite = storyboard
+                .layer("Foreground")
+                .create_sprite(path, OsbOrigin::Centre);
+            sprite.fade(time, time + 100.0, 0.0, 1.0, Easing::None);
+        }
+        let stats = optimize_storyboard(
+            &mut storyboard,
+            &OptimizeOptions {
+                deduplicate_sprites: true,
+                sort_sprites: true,
+                ..OptimizeOptions::default()
+            },
+        );
+        assert_eq!(stats.sprites_deduplicated, 1);
+        let layer = storyboard.layer("Foreground");
+        assert_eq!(layer.sprites().len(), 2);
+        assert_eq!(layer.sprites()[0].texture_path, "sb/early.png");
+        assert_eq!(layer.sprites()[1].texture_path, "sb/late.png");
     }
 }

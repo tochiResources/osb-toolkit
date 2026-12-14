@@ -28,11 +28,14 @@ class OptimizeOptionsInput(BaseModel):
     The knobs controlling an optimization pass (all default to `false`/none).
     """ # noqa: E501
     deduplicate: Optional[StrictBool] = Field(default=None, description="Remove commands identical to an earlier command of the same type.")
+    deduplicate_sprites: Optional[StrictBool] = Field(default=None, description="Remove sprites identical to an earlier sprite on the same layer.", alias="deduplicateSprites")
     flatten_loops: Optional[StrictBool] = Field(default=None, description="Expand loop groups into repeated top-level commands.", alias="flattenLoops")
+    flatten_triggers: Optional[StrictBool] = Field(default=None, description="Expand trigger groups into top-level commands.", alias="flattenTriggers")
     merge_adjacent: Optional[StrictBool] = Field(default=None, description="Merge a command with the next when they are continuous.", alias="mergeAdjacent")
     remove_redundant: Optional[StrictBool] = Field(default=None, description="Remove zero-duration commands whose value does not change.", alias="removeRedundant")
+    sort_sprites: Optional[StrictBool] = Field(default=None, description="Stable-sort each layer's sprites by their earliest command time.", alias="sortSprites")
     split_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Split commands longer than this many milliseconds (into linear pieces).", alias="splitThreshold")
-    __properties: ClassVar[List[str]] = ["deduplicate", "flattenLoops", "mergeAdjacent", "removeRedundant", "splitThreshold"]
+    __properties: ClassVar[List[str]] = ["deduplicate", "deduplicateSprites", "flattenLoops", "flattenTriggers", "mergeAdjacent", "removeRedundant", "sortSprites", "splitThreshold"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,10 +81,20 @@ class OptimizeOptionsInput(BaseModel):
         if self.deduplicate is None and "deduplicate" in self.model_fields_set:
             _dict['deduplicate'] = None
 
+        # set to None if deduplicate_sprites (nullable) is None
+        # and model_fields_set contains the field
+        if self.deduplicate_sprites is None and "deduplicate_sprites" in self.model_fields_set:
+            _dict['deduplicateSprites'] = None
+
         # set to None if flatten_loops (nullable) is None
         # and model_fields_set contains the field
         if self.flatten_loops is None and "flatten_loops" in self.model_fields_set:
             _dict['flattenLoops'] = None
+
+        # set to None if flatten_triggers (nullable) is None
+        # and model_fields_set contains the field
+        if self.flatten_triggers is None and "flatten_triggers" in self.model_fields_set:
+            _dict['flattenTriggers'] = None
 
         # set to None if merge_adjacent (nullable) is None
         # and model_fields_set contains the field
@@ -92,6 +105,11 @@ class OptimizeOptionsInput(BaseModel):
         # and model_fields_set contains the field
         if self.remove_redundant is None and "remove_redundant" in self.model_fields_set:
             _dict['removeRedundant'] = None
+
+        # set to None if sort_sprites (nullable) is None
+        # and model_fields_set contains the field
+        if self.sort_sprites is None and "sort_sprites" in self.model_fields_set:
+            _dict['sortSprites'] = None
 
         # set to None if split_threshold (nullable) is None
         # and model_fields_set contains the field
@@ -111,9 +129,12 @@ class OptimizeOptionsInput(BaseModel):
 
         _obj = cls.model_validate({
             "deduplicate": obj.get("deduplicate"),
+            "deduplicateSprites": obj.get("deduplicateSprites"),
             "flattenLoops": obj.get("flattenLoops"),
+            "flattenTriggers": obj.get("flattenTriggers"),
             "mergeAdjacent": obj.get("mergeAdjacent"),
             "removeRedundant": obj.get("removeRedundant"),
+            "sortSprites": obj.get("sortSprites"),
             "splitThreshold": obj.get("splitThreshold")
         })
         return _obj
