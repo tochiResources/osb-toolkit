@@ -117,6 +117,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.BakedValueOneOf1.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.BakedValueOneOf2.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Beatmap.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.BeatmapBreak.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.BeatmapTimeRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.BeatmapValueRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.BoolResult.CustomTypeAdapterFactory());

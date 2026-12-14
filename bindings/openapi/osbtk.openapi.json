@@ -5113,6 +5113,7 @@
         "description": "A parsed beatmap: metadata, difficulty, control points and hit objects.",
         "required": [
           "formatVersion",
+          "id",
           "audioFilename",
           "title",
           "artist",
@@ -5122,9 +5123,12 @@
           "approachRate",
           "circleSize",
           "overallDifficulty",
+          "hpDrainRate",
           "sliderMultiplier",
           "sliderTickRate",
           "stackLeniency",
+          "bookmarks",
+          "breaks",
           "comboColors",
           "timingPoints",
           "hitObjects"
@@ -5149,6 +5153,21 @@
               "null"
             ],
             "description": "The map's background filename from `[Events]`, if any."
+          },
+          "bookmarks": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Editor bookmark timestamps in milliseconds."
+          },
+          "breaks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BeatmapBreak"
+            },
+            "description": "Break intervals from `[Events]`."
           },
           "circleSize": {
             "type": "number",
@@ -5178,6 +5197,16 @@
               "$ref": "#/components/schemas/HitObject"
             },
             "description": "The map's hit objects."
+          },
+          "hpDrainRate": {
+            "type": "number",
+            "format": "double",
+            "description": "HP drain rate."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The beatmap id from `[Metadata]`."
           },
           "mode": {
             "type": "integer",
@@ -5219,6 +5248,26 @@
           "version": {
             "type": "string",
             "description": "The difficulty name."
+          }
+        }
+      },
+      "BeatmapBreak": {
+        "type": "object",
+        "description": "A break interval from the `.osu` `[Events]` section.",
+        "required": [
+          "startTime",
+          "endTime"
+        ],
+        "properties": {
+          "endTime": {
+            "type": "number",
+            "format": "double",
+            "description": "The break end time in milliseconds."
+          },
+          "startTime": {
+            "type": "number",
+            "format": "double",
+            "description": "The break start time in milliseconds."
           }
         }
       },
@@ -5925,7 +5974,12 @@
           "beatDuration",
           "speedMultiplier",
           "bpm",
+          "beatPerMeasure",
+          "sampleSet",
+          "customSampleSet",
+          "volume",
           "timingChange",
+          "isKiai",
           "omitFirstBarLine",
           "effectFlags"
         ],
@@ -5935,19 +5989,37 @@
             "format": "double",
             "description": "Beat duration in milliseconds (only meaningful on red lines)."
           },
+          "beatPerMeasure": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Beats per measure (`meter`)."
+          },
           "bpm": {
             "type": "number",
             "format": "double",
             "description": "Tempo in beats per minute derived from the beat duration."
+          },
+          "customSampleSet": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The custom sample-set index."
           },
           "effectFlags": {
             "type": "integer",
             "format": "int32",
             "description": "The osu! effect flags bitfield."
           },
+          "isKiai": {
+            "type": "boolean",
+            "description": "Whether kiai time is active."
+          },
           "omitFirstBarLine": {
             "type": "boolean",
             "description": "Whether the first bar line is omitted."
+          },
+          "sampleSet": {
+            "$ref": "#/components/schemas/SampleSet",
+            "description": "The sample set for hit objects under this point."
           },
           "speedMultiplier": {
             "type": "number",
@@ -5962,6 +6034,11 @@
           "timingChange": {
             "type": "boolean",
             "description": "Whether this is a red (uninherited) line."
+          },
+          "volume": {
+            "type": "number",
+            "format": "double",
+            "description": "The default sample volume (`0..=100`)."
           }
         }
       },
@@ -7217,19 +7294,71 @@
           "x",
           "y",
           "kind",
+          "flags",
+          "additions",
+          "sampleSet",
+          "additionsSampleSet",
+          "customSampleSet",
+          "volume",
+          "samplePath",
           "newCombo",
+          "comboOffset",
+          "comboIndex",
+          "colorIndex",
           "stackHeight",
+          "stackOffset",
+          "endPosition",
           "color"
         ],
         "properties": {
+          "additions": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The raw osu! hit-sound bitfield.",
+            "minimum": 0
+          },
+          "additionsSampleSet": {
+            "$ref": "#/components/schemas/SampleSet",
+            "description": "The sample set used by the object's hitsound additions."
+          },
           "color": {
             "$ref": "#/components/schemas/Color4",
             "description": "The combo color assigned to the object."
+          },
+          "colorIndex": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The combo color index."
+          },
+          "comboIndex": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The one-based combo number."
+          },
+          "comboOffset": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The combo offset encoded in the object flags (`0..=7`)."
+          },
+          "customSampleSet": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The custom sample-set index."
+          },
+          "endPosition": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The object's position at its end time."
           },
           "endTime": {
             "type": "number",
             "format": "double",
             "description": "The object's end time in milliseconds (equal to `start_time` for circles)."
+          },
+          "flags": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The raw osu! object-type/flags bitfield.",
+            "minimum": 0
           },
           "kind": {
             "$ref": "#/components/schemas/HitObjectKind",
@@ -7238,6 +7367,14 @@
           "newCombo": {
             "type": "boolean",
             "description": "Whether the object starts a new combo."
+          },
+          "samplePath": {
+            "type": "string",
+            "description": "The optional custom sample filename."
+          },
+          "sampleSet": {
+            "$ref": "#/components/schemas/SampleSet",
+            "description": "The sample set used by the object."
           },
           "slider": {
             "oneOf": [
@@ -7255,20 +7392,29 @@
             "format": "int32",
             "description": "The stacking height used for visual offsets."
           },
+          "stackOffset": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The visual stacking offset in storyboard pixels."
+          },
           "startTime": {
             "type": "number",
             "format": "double",
             "description": "The object's start time in milliseconds."
           },
+          "volume": {
+            "type": "number",
+            "format": "double",
+            "description": "The sample volume (`0..=100`)."
+          },
           "x": {
             "type": "number",
             "format": "double",
-            "description": "Horizontal position in osu! pixels."
+            "description": "Horizontal playfield position in osu! pixels."
           },
           "y": {
             "type": "number",
             "format": "double",
-            "description": "Vertical position in osu! pixels."
+            "description": "Vertical playfield position in osu! pixels."
           }
         }
       },
@@ -10048,6 +10194,16 @@
           }
         }
       },
+      "SampleSet": {
+        "type": "string",
+        "description": "An osu! hit-sample set.",
+        "enum": [
+          "None",
+          "Normal",
+          "Soft",
+          "Drum"
+        ]
+      },
       "ScalarResult": {
         "type": "object",
         "description": "A single scalar value.",
@@ -10805,7 +10961,11 @@
           "curveType",
           "controlPoints",
           "repeats",
-          "pixelLength"
+          "pixelLength",
+          "travelCount",
+          "repeatCount",
+          "travelDuration",
+          "tipPosition"
         ],
         "properties": {
           "controlPoints": {
@@ -10824,11 +10984,32 @@
             "format": "double",
             "description": "The pixel length."
           },
+          "repeatCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The number of repeats after the initial slide.",
+            "minimum": 0
+          },
           "repeats": {
             "type": "integer",
             "format": "int32",
-            "description": "The repeat count.",
+            "description": "The number of slides (osu! `slides`).",
             "minimum": 0
+          },
+          "tipPosition": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The final slider tip position."
+          },
+          "travelCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The number of slider travel segments.",
+            "minimum": 0
+          },
+          "travelDuration": {
+            "type": "number",
+            "format": "double",
+            "description": "The duration of one travel segment in milliseconds."
           }
         }
       },

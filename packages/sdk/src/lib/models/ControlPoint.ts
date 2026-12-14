@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { SampleSet } from './SampleSet';
+import {
+    SampleSetFromJSON,
+    SampleSetFromJSONTyped,
+    SampleSetToJSON,
+    SampleSetToJSONTyped,
+} from './SampleSet';
+
 /**
  * A timing or difficulty control point.
  * @export
@@ -24,17 +32,33 @@ export interface ControlPoint {
      */
     beatDuration: number;
     /**
+     * Beats per measure (`meter`).
+     */
+    beatPerMeasure: number;
+    /**
      * Tempo in beats per minute derived from the beat duration.
      */
     bpm: number;
+    /**
+     * The custom sample-set index.
+     */
+    customSampleSet: number;
     /**
      * The osu! effect flags bitfield.
      */
     effectFlags: number;
     /**
+     * Whether kiai time is active.
+     */
+    isKiai: boolean;
+    /**
      * Whether the first bar line is omitted.
      */
     omitFirstBarLine: boolean;
+    /**
+     * The sample set for hit objects under this point.
+     */
+    sampleSet: SampleSet;
     /**
      * Slider velocity multiplier (`1.0` on red lines).
      */
@@ -47,19 +71,30 @@ export interface ControlPoint {
      * Whether this is a red (uninherited) line.
      */
     timingChange: boolean;
+    /**
+     * The default sample volume (`0..=100`).
+     */
+    volume: number;
 }
+
+
 
 /**
  * Check if a given object implements the ControlPoint interface.
  */
 export function instanceOfControlPoint(value: object): value is ControlPoint {
     if (!('beatDuration' in value) || value['beatDuration'] === undefined) return false;
+    if (!('beatPerMeasure' in value) || value['beatPerMeasure'] === undefined) return false;
     if (!('bpm' in value) || value['bpm'] === undefined) return false;
+    if (!('customSampleSet' in value) || value['customSampleSet'] === undefined) return false;
     if (!('effectFlags' in value) || value['effectFlags'] === undefined) return false;
+    if (!('isKiai' in value) || value['isKiai'] === undefined) return false;
     if (!('omitFirstBarLine' in value) || value['omitFirstBarLine'] === undefined) return false;
+    if (!('sampleSet' in value) || value['sampleSet'] === undefined) return false;
     if (!('speedMultiplier' in value) || value['speedMultiplier'] === undefined) return false;
     if (!('time' in value) || value['time'] === undefined) return false;
     if (!('timingChange' in value) || value['timingChange'] === undefined) return false;
+    if (!('volume' in value) || value['volume'] === undefined) return false;
     return true;
 }
 
@@ -74,12 +109,17 @@ export function ControlPointFromJSONTyped(json: any, ignoreDiscriminator: boolea
     return {
         
         'beatDuration': json['beatDuration'],
+        'beatPerMeasure': json['beatPerMeasure'],
         'bpm': json['bpm'],
+        'customSampleSet': json['customSampleSet'],
         'effectFlags': json['effectFlags'],
+        'isKiai': json['isKiai'],
         'omitFirstBarLine': json['omitFirstBarLine'],
+        'sampleSet': SampleSetFromJSON(json['sampleSet']),
         'speedMultiplier': json['speedMultiplier'],
         'time': json['time'],
         'timingChange': json['timingChange'],
+        'volume': json['volume'],
     };
 }
 
@@ -95,12 +135,17 @@ export function ControlPointToJSONTyped(value?: ControlPoint | null, ignoreDiscr
     return {
         
         'beatDuration': value['beatDuration'],
+        'beatPerMeasure': value['beatPerMeasure'],
         'bpm': value['bpm'],
+        'customSampleSet': value['customSampleSet'],
         'effectFlags': value['effectFlags'],
+        'isKiai': value['isKiai'],
         'omitFirstBarLine': value['omitFirstBarLine'],
+        'sampleSet': SampleSetToJSON(value['sampleSet']),
         'speedMultiplier': value['speedMultiplier'],
         'time': value['time'],
         'timingChange': value['timingChange'],
+        'volume': value['volume'],
     };
 }
 

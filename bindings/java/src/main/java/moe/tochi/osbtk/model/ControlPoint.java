@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.SampleSet;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,20 +57,40 @@ public class ControlPoint {
   @javax.annotation.Nonnull
   private Double beatDuration;
 
+  public static final String SERIALIZED_NAME_BEAT_PER_MEASURE = "beatPerMeasure";
+  @SerializedName(SERIALIZED_NAME_BEAT_PER_MEASURE)
+  @javax.annotation.Nonnull
+  private Integer beatPerMeasure;
+
   public static final String SERIALIZED_NAME_BPM = "bpm";
   @SerializedName(SERIALIZED_NAME_BPM)
   @javax.annotation.Nonnull
   private Double bpm;
+
+  public static final String SERIALIZED_NAME_CUSTOM_SAMPLE_SET = "customSampleSet";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_SAMPLE_SET)
+  @javax.annotation.Nonnull
+  private Integer customSampleSet;
 
   public static final String SERIALIZED_NAME_EFFECT_FLAGS = "effectFlags";
   @SerializedName(SERIALIZED_NAME_EFFECT_FLAGS)
   @javax.annotation.Nonnull
   private Integer effectFlags;
 
+  public static final String SERIALIZED_NAME_IS_KIAI = "isKiai";
+  @SerializedName(SERIALIZED_NAME_IS_KIAI)
+  @javax.annotation.Nonnull
+  private Boolean isKiai;
+
   public static final String SERIALIZED_NAME_OMIT_FIRST_BAR_LINE = "omitFirstBarLine";
   @SerializedName(SERIALIZED_NAME_OMIT_FIRST_BAR_LINE)
   @javax.annotation.Nonnull
   private Boolean omitFirstBarLine;
+
+  public static final String SERIALIZED_NAME_SAMPLE_SET = "sampleSet";
+  @SerializedName(SERIALIZED_NAME_SAMPLE_SET)
+  @javax.annotation.Nonnull
+  private SampleSet sampleSet;
 
   public static final String SERIALIZED_NAME_SPEED_MULTIPLIER = "speedMultiplier";
   @SerializedName(SERIALIZED_NAME_SPEED_MULTIPLIER)
@@ -85,6 +106,11 @@ public class ControlPoint {
   @SerializedName(SERIALIZED_NAME_TIMING_CHANGE)
   @javax.annotation.Nonnull
   private Boolean timingChange;
+
+  public static final String SERIALIZED_NAME_VOLUME = "volume";
+  @SerializedName(SERIALIZED_NAME_VOLUME)
+  @javax.annotation.Nonnull
+  private Double volume;
 
   public ControlPoint() {
   }
@@ -108,6 +134,25 @@ public class ControlPoint {
   }
 
 
+  public ControlPoint beatPerMeasure(@javax.annotation.Nonnull Integer beatPerMeasure) {
+    this.beatPerMeasure = beatPerMeasure;
+    return this;
+  }
+
+  /**
+   * Beats per measure (&#x60;meter&#x60;).
+   * @return beatPerMeasure
+   */
+  @javax.annotation.Nonnull
+  public Integer getBeatPerMeasure() {
+    return beatPerMeasure;
+  }
+
+  public void setBeatPerMeasure(@javax.annotation.Nonnull Integer beatPerMeasure) {
+    this.beatPerMeasure = beatPerMeasure;
+  }
+
+
   public ControlPoint bpm(@javax.annotation.Nonnull Double bpm) {
     this.bpm = bpm;
     return this;
@@ -124,6 +169,25 @@ public class ControlPoint {
 
   public void setBpm(@javax.annotation.Nonnull Double bpm) {
     this.bpm = bpm;
+  }
+
+
+  public ControlPoint customSampleSet(@javax.annotation.Nonnull Integer customSampleSet) {
+    this.customSampleSet = customSampleSet;
+    return this;
+  }
+
+  /**
+   * The custom sample-set index.
+   * @return customSampleSet
+   */
+  @javax.annotation.Nonnull
+  public Integer getCustomSampleSet() {
+    return customSampleSet;
+  }
+
+  public void setCustomSampleSet(@javax.annotation.Nonnull Integer customSampleSet) {
+    this.customSampleSet = customSampleSet;
   }
 
 
@@ -146,6 +210,25 @@ public class ControlPoint {
   }
 
 
+  public ControlPoint isKiai(@javax.annotation.Nonnull Boolean isKiai) {
+    this.isKiai = isKiai;
+    return this;
+  }
+
+  /**
+   * Whether kiai time is active.
+   * @return isKiai
+   */
+  @javax.annotation.Nonnull
+  public Boolean getIsKiai() {
+    return isKiai;
+  }
+
+  public void setIsKiai(@javax.annotation.Nonnull Boolean isKiai) {
+    this.isKiai = isKiai;
+  }
+
+
   public ControlPoint omitFirstBarLine(@javax.annotation.Nonnull Boolean omitFirstBarLine) {
     this.omitFirstBarLine = omitFirstBarLine;
     return this;
@@ -162,6 +245,25 @@ public class ControlPoint {
 
   public void setOmitFirstBarLine(@javax.annotation.Nonnull Boolean omitFirstBarLine) {
     this.omitFirstBarLine = omitFirstBarLine;
+  }
+
+
+  public ControlPoint sampleSet(@javax.annotation.Nonnull SampleSet sampleSet) {
+    this.sampleSet = sampleSet;
+    return this;
+  }
+
+  /**
+   * The sample set for hit objects under this point.
+   * @return sampleSet
+   */
+  @javax.annotation.Nonnull
+  public SampleSet getSampleSet() {
+    return sampleSet;
+  }
+
+  public void setSampleSet(@javax.annotation.Nonnull SampleSet sampleSet) {
+    this.sampleSet = sampleSet;
   }
 
 
@@ -222,6 +324,25 @@ public class ControlPoint {
   }
 
 
+  public ControlPoint volume(@javax.annotation.Nonnull Double volume) {
+    this.volume = volume;
+    return this;
+  }
+
+  /**
+   * The default sample volume (&#x60;0..&#x3D;100&#x60;).
+   * @return volume
+   */
+  @javax.annotation.Nonnull
+  public Double getVolume() {
+    return volume;
+  }
+
+  public void setVolume(@javax.annotation.Nonnull Double volume) {
+    this.volume = volume;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -233,17 +354,22 @@ public class ControlPoint {
     }
     ControlPoint controlPoint = (ControlPoint) o;
     return Objects.equals(this.beatDuration, controlPoint.beatDuration) &&
+        Objects.equals(this.beatPerMeasure, controlPoint.beatPerMeasure) &&
         Objects.equals(this.bpm, controlPoint.bpm) &&
+        Objects.equals(this.customSampleSet, controlPoint.customSampleSet) &&
         Objects.equals(this.effectFlags, controlPoint.effectFlags) &&
+        Objects.equals(this.isKiai, controlPoint.isKiai) &&
         Objects.equals(this.omitFirstBarLine, controlPoint.omitFirstBarLine) &&
+        Objects.equals(this.sampleSet, controlPoint.sampleSet) &&
         Objects.equals(this.speedMultiplier, controlPoint.speedMultiplier) &&
         Objects.equals(this.time, controlPoint.time) &&
-        Objects.equals(this.timingChange, controlPoint.timingChange);
+        Objects.equals(this.timingChange, controlPoint.timingChange) &&
+        Objects.equals(this.volume, controlPoint.volume);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(beatDuration, bpm, effectFlags, omitFirstBarLine, speedMultiplier, time, timingChange);
+    return Objects.hash(beatDuration, beatPerMeasure, bpm, customSampleSet, effectFlags, isKiai, omitFirstBarLine, sampleSet, speedMultiplier, time, timingChange, volume);
   }
 
   @Override
@@ -251,12 +377,17 @@ public class ControlPoint {
     StringBuilder sb = new StringBuilder();
     sb.append("class ControlPoint {\n");
     sb.append("    beatDuration: ").append(toIndentedString(beatDuration)).append("\n");
+    sb.append("    beatPerMeasure: ").append(toIndentedString(beatPerMeasure)).append("\n");
     sb.append("    bpm: ").append(toIndentedString(bpm)).append("\n");
+    sb.append("    customSampleSet: ").append(toIndentedString(customSampleSet)).append("\n");
     sb.append("    effectFlags: ").append(toIndentedString(effectFlags)).append("\n");
+    sb.append("    isKiai: ").append(toIndentedString(isKiai)).append("\n");
     sb.append("    omitFirstBarLine: ").append(toIndentedString(omitFirstBarLine)).append("\n");
+    sb.append("    sampleSet: ").append(toIndentedString(sampleSet)).append("\n");
     sb.append("    speedMultiplier: ").append(toIndentedString(speedMultiplier)).append("\n");
     sb.append("    time: ").append(toIndentedString(time)).append("\n");
     sb.append("    timingChange: ").append(toIndentedString(timingChange)).append("\n");
+    sb.append("    volume: ").append(toIndentedString(volume)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -275,10 +406,10 @@ public class ControlPoint {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("beatDuration", "bpm", "effectFlags", "omitFirstBarLine", "speedMultiplier", "time", "timingChange"));
+    openapiFields = new HashSet<String>(Arrays.asList("beatDuration", "beatPerMeasure", "bpm", "customSampleSet", "effectFlags", "isKiai", "omitFirstBarLine", "sampleSet", "speedMultiplier", "time", "timingChange", "volume"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("beatDuration", "bpm", "effectFlags", "omitFirstBarLine", "speedMultiplier", "time", "timingChange"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("beatDuration", "beatPerMeasure", "bpm", "customSampleSet", "effectFlags", "isKiai", "omitFirstBarLine", "sampleSet", "speedMultiplier", "time", "timingChange", "volume"));
   }
 
   /**
@@ -309,6 +440,8 @@ public class ControlPoint {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the required field `sampleSet`
+      SampleSet.validateJsonElement(jsonObj.get("sampleSet"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

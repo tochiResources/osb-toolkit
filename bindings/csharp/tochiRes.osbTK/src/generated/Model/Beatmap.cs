@@ -46,11 +46,15 @@ namespace tochiRes.osbTK.Model
         /// <param name="artist">The map artist. (required).</param>
         /// <param name="audioFilename">The audio filename referenced by the map. (required).</param>
         /// <param name="backgroundPath">The map&#39;s background filename from &#x60;[Events]&#x60;, if any..</param>
+        /// <param name="bookmarks">Editor bookmark timestamps in milliseconds. (required).</param>
+        /// <param name="breaks">Break intervals from &#x60;[Events]&#x60;. (required).</param>
         /// <param name="circleSize">Circle size. (required).</param>
         /// <param name="comboColors">Combo colors from &#x60;[Colours]&#x60; (empty when the map has none). (required).</param>
         /// <param name="creator">The map creator. (required).</param>
         /// <param name="formatVersion">The &#x60;.osu&#x60; format version. (required).</param>
         /// <param name="hitObjects">The map&#39;s hit objects. (required).</param>
+        /// <param name="hpDrainRate">HP drain rate. (required).</param>
+        /// <param name="id">The beatmap id from &#x60;[Metadata]&#x60;. (required).</param>
         /// <param name="mode">The ruleset mode (&#x60;0&#x60; &#x3D; osu!standard, &#x60;1&#x60; &#x3D; taiko, &#x60;2&#x60; &#x3D; catch, &#x60;3&#x60; &#x3D; mania). (required).</param>
         /// <param name="overallDifficulty">Overall difficulty. (required).</param>
         /// <param name="sliderMultiplier">Slider velocity multiplier. (required).</param>
@@ -59,7 +63,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="timingPoints">The map&#39;s control points. (required).</param>
         /// <param name="title">The map title. (required).</param>
         /// <param name="varVersion">The difficulty name. (required).</param>
-        public Beatmap(double approachRate = default, string artist = default, string audioFilename = default, string backgroundPath = default, double circleSize = default, List<Color4> comboColors = default, string creator = default, int formatVersion = default, List<HitObject> hitObjects = default, int mode = default, double overallDifficulty = default, double sliderMultiplier = default, double sliderTickRate = default, double stackLeniency = default, List<ControlPoint> timingPoints = default, string title = default, string varVersion = default)
+        public Beatmap(double approachRate = default, string artist = default, string audioFilename = default, string backgroundPath = default, List<double> bookmarks = default, List<BeatmapBreak> breaks = default, double circleSize = default, List<Color4> comboColors = default, string creator = default, int formatVersion = default, List<HitObject> hitObjects = default, double hpDrainRate = default, long id = default, int mode = default, double overallDifficulty = default, double sliderMultiplier = default, double sliderTickRate = default, double stackLeniency = default, List<ControlPoint> timingPoints = default, string title = default, string varVersion = default)
         {
             this.ApproachRate = approachRate;
             // to ensure "artist" is required (not null)
@@ -74,6 +78,18 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("audioFilename is a required property for Beatmap and cannot be null");
             }
             this.AudioFilename = audioFilename;
+            // to ensure "bookmarks" is required (not null)
+            if (bookmarks == null)
+            {
+                throw new ArgumentNullException("bookmarks is a required property for Beatmap and cannot be null");
+            }
+            this.Bookmarks = bookmarks;
+            // to ensure "breaks" is required (not null)
+            if (breaks == null)
+            {
+                throw new ArgumentNullException("breaks is a required property for Beatmap and cannot be null");
+            }
+            this.Breaks = breaks;
             this.CircleSize = circleSize;
             // to ensure "comboColors" is required (not null)
             if (comboColors == null)
@@ -94,6 +110,8 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("hitObjects is a required property for Beatmap and cannot be null");
             }
             this.HitObjects = hitObjects;
+            this.HpDrainRate = hpDrainRate;
+            this.Id = id;
             this.Mode = mode;
             this.OverallDifficulty = overallDifficulty;
             this.SliderMultiplier = sliderMultiplier;
@@ -149,6 +167,20 @@ namespace tochiRes.osbTK.Model
         public string BackgroundPath { get; set; }
 
         /// <summary>
+        /// Editor bookmark timestamps in milliseconds.
+        /// </summary>
+        /// <value>Editor bookmark timestamps in milliseconds.</value>
+        [DataMember(Name = "bookmarks", IsRequired = true, EmitDefaultValue = true)]
+        public List<double> Bookmarks { get; set; }
+
+        /// <summary>
+        /// Break intervals from &#x60;[Events]&#x60;.
+        /// </summary>
+        /// <value>Break intervals from &#x60;[Events]&#x60;.</value>
+        [DataMember(Name = "breaks", IsRequired = true, EmitDefaultValue = true)]
+        public List<BeatmapBreak> Breaks { get; set; }
+
+        /// <summary>
         /// Circle size.
         /// </summary>
         /// <value>Circle size.</value>
@@ -182,6 +214,20 @@ namespace tochiRes.osbTK.Model
         /// <value>The map&#39;s hit objects.</value>
         [DataMember(Name = "hitObjects", IsRequired = true, EmitDefaultValue = true)]
         public List<HitObject> HitObjects { get; set; }
+
+        /// <summary>
+        /// HP drain rate.
+        /// </summary>
+        /// <value>HP drain rate.</value>
+        [DataMember(Name = "hpDrainRate", IsRequired = true, EmitDefaultValue = true)]
+        public double HpDrainRate { get; set; }
+
+        /// <summary>
+        /// The beatmap id from &#x60;[Metadata]&#x60;.
+        /// </summary>
+        /// <value>The beatmap id from &#x60;[Metadata]&#x60;.</value>
+        [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
+        public long Id { get; set; }
 
         /// <summary>
         /// The ruleset mode (&#x60;0&#x60; &#x3D; osu!standard, &#x60;1&#x60; &#x3D; taiko, &#x60;2&#x60; &#x3D; catch, &#x60;3&#x60; &#x3D; mania).
@@ -251,11 +297,15 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Artist: ").Append(Artist).Append("\n");
             sb.Append("  AudioFilename: ").Append(AudioFilename).Append("\n");
             sb.Append("  BackgroundPath: ").Append(BackgroundPath).Append("\n");
+            sb.Append("  Bookmarks: ").Append(Bookmarks).Append("\n");
+            sb.Append("  Breaks: ").Append(Breaks).Append("\n");
             sb.Append("  CircleSize: ").Append(CircleSize).Append("\n");
             sb.Append("  ComboColors: ").Append(ComboColors).Append("\n");
             sb.Append("  Creator: ").Append(Creator).Append("\n");
             sb.Append("  FormatVersion: ").Append(FormatVersion).Append("\n");
             sb.Append("  HitObjects: ").Append(HitObjects).Append("\n");
+            sb.Append("  HpDrainRate: ").Append(HpDrainRate).Append("\n");
+            sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Mode: ").Append(Mode).Append("\n");
             sb.Append("  OverallDifficulty: ").Append(OverallDifficulty).Append("\n");
             sb.Append("  SliderMultiplier: ").Append(SliderMultiplier).Append("\n");

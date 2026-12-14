@@ -31,6 +31,12 @@ pub struct Beatmap {
         skip_serializing_if = "Option::is_none"
     )]
     pub background_path: Option<Option<String>>,
+    /// Editor bookmark timestamps in milliseconds.
+    #[serde(rename = "bookmarks")]
+    pub bookmarks: Vec<f64>,
+    /// Break intervals from `[Events]`.
+    #[serde(rename = "breaks")]
+    pub breaks: Vec<models::BeatmapBreak>,
     /// Circle size.
     #[serde(rename = "circleSize")]
     pub circle_size: f64,
@@ -46,6 +52,12 @@ pub struct Beatmap {
     /// The map's hit objects.
     #[serde(rename = "hitObjects")]
     pub hit_objects: Vec<models::HitObject>,
+    /// HP drain rate.
+    #[serde(rename = "hpDrainRate")]
+    pub hp_drain_rate: f64,
+    /// The beatmap id from `[Metadata]`.
+    #[serde(rename = "id")]
+    pub id: i64,
     /// The ruleset mode (`0` = osu!standard, `1` = taiko, `2` = catch, `3` = mania).
     #[serde(rename = "mode")]
     pub mode: i32,
@@ -78,11 +90,15 @@ impl Beatmap {
         approach_rate: f64,
         artist: String,
         audio_filename: String,
+        bookmarks: Vec<f64>,
+        breaks: Vec<models::BeatmapBreak>,
         circle_size: f64,
         combo_colors: Vec<models::Color4>,
         creator: String,
         format_version: i32,
         hit_objects: Vec<models::HitObject>,
+        hp_drain_rate: f64,
+        id: i64,
         mode: i32,
         overall_difficulty: f64,
         slider_multiplier: f64,
@@ -97,11 +113,15 @@ impl Beatmap {
             artist,
             audio_filename,
             background_path: None,
+            bookmarks,
+            breaks,
             circle_size,
             combo_colors,
             creator,
             format_version,
             hit_objects,
+            hp_drain_rate,
+            id,
             mode,
             overall_difficulty,
             slider_multiplier,

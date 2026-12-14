@@ -69,10 +69,30 @@ public class SliderData {
   @javax.annotation.Nonnull
   private Double pixelLength;
 
+  public static final String SERIALIZED_NAME_REPEAT_COUNT = "repeatCount";
+  @SerializedName(SERIALIZED_NAME_REPEAT_COUNT)
+  @javax.annotation.Nonnull
+  private Integer repeatCount;
+
   public static final String SERIALIZED_NAME_REPEATS = "repeats";
   @SerializedName(SERIALIZED_NAME_REPEATS)
   @javax.annotation.Nonnull
   private Integer repeats;
+
+  public static final String SERIALIZED_NAME_TIP_POSITION = "tipPosition";
+  @SerializedName(SERIALIZED_NAME_TIP_POSITION)
+  @javax.annotation.Nonnull
+  private Vector2 tipPosition;
+
+  public static final String SERIALIZED_NAME_TRAVEL_COUNT = "travelCount";
+  @SerializedName(SERIALIZED_NAME_TRAVEL_COUNT)
+  @javax.annotation.Nonnull
+  private Integer travelCount;
+
+  public static final String SERIALIZED_NAME_TRAVEL_DURATION = "travelDuration";
+  @SerializedName(SERIALIZED_NAME_TRAVEL_DURATION)
+  @javax.annotation.Nonnull
+  private Double travelDuration;
 
   public SliderData() {
   }
@@ -142,13 +162,33 @@ public class SliderData {
   }
 
 
+  public SliderData repeatCount(@javax.annotation.Nonnull Integer repeatCount) {
+    this.repeatCount = repeatCount;
+    return this;
+  }
+
+  /**
+   * The number of repeats after the initial slide.
+   * minimum: 0
+   * @return repeatCount
+   */
+  @javax.annotation.Nonnull
+  public Integer getRepeatCount() {
+    return repeatCount;
+  }
+
+  public void setRepeatCount(@javax.annotation.Nonnull Integer repeatCount) {
+    this.repeatCount = repeatCount;
+  }
+
+
   public SliderData repeats(@javax.annotation.Nonnull Integer repeats) {
     this.repeats = repeats;
     return this;
   }
 
   /**
-   * The repeat count.
+   * The number of slides (osu! &#x60;slides&#x60;).
    * minimum: 0
    * @return repeats
    */
@@ -159,6 +199,64 @@ public class SliderData {
 
   public void setRepeats(@javax.annotation.Nonnull Integer repeats) {
     this.repeats = repeats;
+  }
+
+
+  public SliderData tipPosition(@javax.annotation.Nonnull Vector2 tipPosition) {
+    this.tipPosition = tipPosition;
+    return this;
+  }
+
+  /**
+   * The final slider tip position.
+   * @return tipPosition
+   */
+  @javax.annotation.Nonnull
+  public Vector2 getTipPosition() {
+    return tipPosition;
+  }
+
+  public void setTipPosition(@javax.annotation.Nonnull Vector2 tipPosition) {
+    this.tipPosition = tipPosition;
+  }
+
+
+  public SliderData travelCount(@javax.annotation.Nonnull Integer travelCount) {
+    this.travelCount = travelCount;
+    return this;
+  }
+
+  /**
+   * The number of slider travel segments.
+   * minimum: 0
+   * @return travelCount
+   */
+  @javax.annotation.Nonnull
+  public Integer getTravelCount() {
+    return travelCount;
+  }
+
+  public void setTravelCount(@javax.annotation.Nonnull Integer travelCount) {
+    this.travelCount = travelCount;
+  }
+
+
+  public SliderData travelDuration(@javax.annotation.Nonnull Double travelDuration) {
+    this.travelDuration = travelDuration;
+    return this;
+  }
+
+  /**
+   * The duration of one travel segment in milliseconds.
+   * @return travelDuration
+   */
+  @javax.annotation.Nonnull
+  public Double getTravelDuration() {
+    return travelDuration;
+  }
+
+  public void setTravelDuration(@javax.annotation.Nonnull Double travelDuration) {
+    this.travelDuration = travelDuration;
   }
 
 
@@ -175,12 +273,16 @@ public class SliderData {
     return Objects.equals(this.controlPoints, sliderData.controlPoints) &&
         Objects.equals(this.curveType, sliderData.curveType) &&
         Objects.equals(this.pixelLength, sliderData.pixelLength) &&
-        Objects.equals(this.repeats, sliderData.repeats);
+        Objects.equals(this.repeatCount, sliderData.repeatCount) &&
+        Objects.equals(this.repeats, sliderData.repeats) &&
+        Objects.equals(this.tipPosition, sliderData.tipPosition) &&
+        Objects.equals(this.travelCount, sliderData.travelCount) &&
+        Objects.equals(this.travelDuration, sliderData.travelDuration);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(controlPoints, curveType, pixelLength, repeats);
+    return Objects.hash(controlPoints, curveType, pixelLength, repeatCount, repeats, tipPosition, travelCount, travelDuration);
   }
 
   @Override
@@ -190,7 +292,11 @@ public class SliderData {
     sb.append("    controlPoints: ").append(toIndentedString(controlPoints)).append("\n");
     sb.append("    curveType: ").append(toIndentedString(curveType)).append("\n");
     sb.append("    pixelLength: ").append(toIndentedString(pixelLength)).append("\n");
+    sb.append("    repeatCount: ").append(toIndentedString(repeatCount)).append("\n");
     sb.append("    repeats: ").append(toIndentedString(repeats)).append("\n");
+    sb.append("    tipPosition: ").append(toIndentedString(tipPosition)).append("\n");
+    sb.append("    travelCount: ").append(toIndentedString(travelCount)).append("\n");
+    sb.append("    travelDuration: ").append(toIndentedString(travelDuration)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -209,10 +315,10 @@ public class SliderData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("controlPoints", "curveType", "pixelLength", "repeats"));
+    openapiFields = new HashSet<String>(Arrays.asList("controlPoints", "curveType", "pixelLength", "repeatCount", "repeats", "tipPosition", "travelCount", "travelDuration"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("controlPoints", "curveType", "pixelLength", "repeats"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("controlPoints", "curveType", "pixelLength", "repeatCount", "repeats", "tipPosition", "travelCount", "travelDuration"));
   }
 
   /**
@@ -256,6 +362,8 @@ public class SliderData {
       if (!jsonObj.get("curveType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `curveType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("curveType").toString()));
       }
+      // validate the required field `tipPosition`
+      Vector2.validateJsonElement(jsonObj.get("tipPosition"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

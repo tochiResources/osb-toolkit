@@ -32,8 +32,12 @@ class SliderData(BaseModel):
     control_points: List[Vector2] = Field(description="The control points.", alias="controlPoints")
     curve_type: StrictStr = Field(description="The curve type (`linear`, `bezier`, `catmull` or `perfect`).", alias="curveType")
     pixel_length: Union[StrictFloat, StrictInt] = Field(description="The pixel length.", alias="pixelLength")
-    repeats: Annotated[int, Field(strict=True, ge=0)] = Field(description="The repeat count.")
-    __properties: ClassVar[List[str]] = ["controlPoints", "curveType", "pixelLength", "repeats"]
+    repeat_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of repeats after the initial slide.", alias="repeatCount")
+    repeats: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of slides (osu! `slides`).")
+    tip_position: Vector2 = Field(description="The final slider tip position.", alias="tipPosition")
+    travel_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of slider travel segments.", alias="travelCount")
+    travel_duration: Union[StrictFloat, StrictInt] = Field(description="The duration of one travel segment in milliseconds.", alias="travelDuration")
+    __properties: ClassVar[List[str]] = ["controlPoints", "curveType", "pixelLength", "repeatCount", "repeats", "tipPosition", "travelCount", "travelDuration"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +84,9 @@ class SliderData(BaseModel):
             for _item_control_points in self.control_points:
                 _items.append(_item_control_points.to_dict() if _item_control_points is not None else None)
             _dict['controlPoints'] = _items
+        # override the default output from pydantic by calling `to_dict()` of tip_position
+        if self.tip_position:
+            _dict['tipPosition'] = self.tip_position.to_dict()
         return _dict
 
     @classmethod
@@ -95,7 +102,11 @@ class SliderData(BaseModel):
             "controlPoints": [Vector2.from_dict(_item) for _item in obj["controlPoints"]] if obj.get("controlPoints") is not None else None,
             "curveType": obj.get("curveType"),
             "pixelLength": obj.get("pixelLength"),
-            "repeats": obj.get("repeats")
+            "repeatCount": obj.get("repeatCount"),
+            "repeats": obj.get("repeats"),
+            "tipPosition": Vector2.from_dict(obj["tipPosition"]) if obj.get("tipPosition") is not None else None,
+            "travelCount": obj.get("travelCount"),
+            "travelDuration": obj.get("travelDuration")
         })
         return _obj
 

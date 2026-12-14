@@ -1110,6 +1110,7 @@ mod tests {
     fn reads_beatmap_values() {
         let beatmap = serde_json::json!({
             "formatVersion": 14,
+            "id": 0,
             "audioFilename": "song.mp3",
             "title": "T",
             "artist": "A",
@@ -1119,11 +1120,15 @@ mod tests {
             "approachRate": 5,
             "circleSize": 5,
             "overallDifficulty": 5,
+            "hpDrainRate": 5,
             "sliderMultiplier": 1.4,
             "sliderTickRate": 1,
             "stackLeniency": 0.7,
             "comboColors": [],
-            "timingPoints": [{ "time": 0, "beatDuration": 500, "speedMultiplier": 1, "bpm": 120, "timingChange": true, "omitFirstBarLine": false, "effectFlags": 0 }],
+            "backgroundPath": null,
+            "bookmarks": [],
+            "breaks": [],
+            "timingPoints": [{ "time": 0, "beatDuration": 500, "speedMultiplier": 1, "bpm": 120, "beatPerMeasure": 4, "sampleSet": "Normal", "customSampleSet": 0, "volume": 100, "timingChange": true, "isKiai": false, "omitFirstBarLine": false, "effectFlags": 0 }],
             "hitObjects": []
         });
         let request = serde_json::json!({

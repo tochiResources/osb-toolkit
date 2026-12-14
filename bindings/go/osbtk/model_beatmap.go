@@ -29,6 +29,10 @@ type Beatmap struct {
 	AudioFilename string `json:"audioFilename"`
 	// The map's background filename from `[Events]`, if any.
 	BackgroundPath NullableString `json:"backgroundPath,omitempty"`
+	// Editor bookmark timestamps in milliseconds.
+	Bookmarks []float64 `json:"bookmarks"`
+	// Break intervals from `[Events]`.
+	Breaks []BeatmapBreak `json:"breaks"`
 	// Circle size.
 	CircleSize float64 `json:"circleSize"`
 	// Combo colors from `[Colours]` (empty when the map has none).
@@ -39,6 +43,10 @@ type Beatmap struct {
 	FormatVersion int32 `json:"formatVersion"`
 	// The map's hit objects.
 	HitObjects []HitObject `json:"hitObjects"`
+	// HP drain rate.
+	HpDrainRate float64 `json:"hpDrainRate"`
+	// The beatmap id from `[Metadata]`.
+	Id int64 `json:"id"`
 	// The ruleset mode (`0` = osu!standard, `1` = taiko, `2` = catch, `3` = mania).
 	Mode int32 `json:"mode"`
 	// Overall difficulty.
@@ -63,16 +71,20 @@ type _Beatmap Beatmap
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBeatmap(approachRate float64, artist string, audioFilename string, circleSize float64, comboColors []Color4, creator string, formatVersion int32, hitObjects []HitObject, mode int32, overallDifficulty float64, sliderMultiplier float64, sliderTickRate float64, stackLeniency float64, timingPoints []ControlPoint, title string, version string) *Beatmap {
+func NewBeatmap(approachRate float64, artist string, audioFilename string, bookmarks []float64, breaks []BeatmapBreak, circleSize float64, comboColors []Color4, creator string, formatVersion int32, hitObjects []HitObject, hpDrainRate float64, id int64, mode int32, overallDifficulty float64, sliderMultiplier float64, sliderTickRate float64, stackLeniency float64, timingPoints []ControlPoint, title string, version string) *Beatmap {
 	this := Beatmap{}
 	this.ApproachRate = approachRate
 	this.Artist = artist
 	this.AudioFilename = audioFilename
+	this.Bookmarks = bookmarks
+	this.Breaks = breaks
 	this.CircleSize = circleSize
 	this.ComboColors = comboColors
 	this.Creator = creator
 	this.FormatVersion = formatVersion
 	this.HitObjects = hitObjects
+	this.HpDrainRate = hpDrainRate
+	this.Id = id
 	this.Mode = mode
 	this.OverallDifficulty = overallDifficulty
 	this.SliderMultiplier = sliderMultiplier
@@ -207,6 +219,54 @@ func (o *Beatmap) UnsetBackgroundPath() {
 	o.BackgroundPath.Unset()
 }
 
+// GetBookmarks returns the Bookmarks field value
+func (o *Beatmap) GetBookmarks() []float64 {
+	if o == nil {
+		var ret []float64
+		return ret
+	}
+
+	return o.Bookmarks
+}
+
+// GetBookmarksOk returns a tuple with the Bookmarks field value
+// and a boolean to check if the value has been set.
+func (o *Beatmap) GetBookmarksOk() ([]float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Bookmarks, true
+}
+
+// SetBookmarks sets field value
+func (o *Beatmap) SetBookmarks(v []float64) {
+	o.Bookmarks = v
+}
+
+// GetBreaks returns the Breaks field value
+func (o *Beatmap) GetBreaks() []BeatmapBreak {
+	if o == nil {
+		var ret []BeatmapBreak
+		return ret
+	}
+
+	return o.Breaks
+}
+
+// GetBreaksOk returns a tuple with the Breaks field value
+// and a boolean to check if the value has been set.
+func (o *Beatmap) GetBreaksOk() ([]BeatmapBreak, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Breaks, true
+}
+
+// SetBreaks sets field value
+func (o *Beatmap) SetBreaks(v []BeatmapBreak) {
+	o.Breaks = v
+}
+
 // GetCircleSize returns the CircleSize field value
 func (o *Beatmap) GetCircleSize() float64 {
 	if o == nil {
@@ -325,6 +385,54 @@ func (o *Beatmap) GetHitObjectsOk() ([]HitObject, bool) {
 // SetHitObjects sets field value
 func (o *Beatmap) SetHitObjects(v []HitObject) {
 	o.HitObjects = v
+}
+
+// GetHpDrainRate returns the HpDrainRate field value
+func (o *Beatmap) GetHpDrainRate() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.HpDrainRate
+}
+
+// GetHpDrainRateOk returns a tuple with the HpDrainRate field value
+// and a boolean to check if the value has been set.
+func (o *Beatmap) GetHpDrainRateOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.HpDrainRate, true
+}
+
+// SetHpDrainRate sets field value
+func (o *Beatmap) SetHpDrainRate(v float64) {
+	o.HpDrainRate = v
+}
+
+// GetId returns the Id field value
+func (o *Beatmap) GetId() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *Beatmap) GetIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *Beatmap) SetId(v int64) {
+	o.Id = v
 }
 
 // GetMode returns the Mode field value
@@ -535,11 +643,15 @@ func (o Beatmap) ToMap() (map[string]interface{}, error) {
 	if o.BackgroundPath.IsSet() {
 		toSerialize["backgroundPath"] = o.BackgroundPath.Get()
 	}
+	toSerialize["bookmarks"] = o.Bookmarks
+	toSerialize["breaks"] = o.Breaks
 	toSerialize["circleSize"] = o.CircleSize
 	toSerialize["comboColors"] = o.ComboColors
 	toSerialize["creator"] = o.Creator
 	toSerialize["formatVersion"] = o.FormatVersion
 	toSerialize["hitObjects"] = o.HitObjects
+	toSerialize["hpDrainRate"] = o.HpDrainRate
+	toSerialize["id"] = o.Id
 	toSerialize["mode"] = o.Mode
 	toSerialize["overallDifficulty"] = o.OverallDifficulty
 	toSerialize["sliderMultiplier"] = o.SliderMultiplier
@@ -559,11 +671,15 @@ func (o *Beatmap) UnmarshalJSON(data []byte) (err error) {
 		"approachRate",
 		"artist",
 		"audioFilename",
+		"bookmarks",
+		"breaks",
 		"circleSize",
 		"comboColors",
 		"creator",
 		"formatVersion",
 		"hitObjects",
+		"hpDrainRate",
+		"id",
 		"mode",
 		"overallDifficulty",
 		"sliderMultiplier",

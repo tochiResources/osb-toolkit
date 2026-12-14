@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
+from osbtk.models.sample_set import SampleSet
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,13 +29,18 @@ class ControlPoint(BaseModel):
     A timing or difficulty control point.
     """ # noqa: E501
     beat_duration: Union[StrictFloat, StrictInt] = Field(description="Beat duration in milliseconds (only meaningful on red lines).", alias="beatDuration")
+    beat_per_measure: StrictInt = Field(description="Beats per measure (`meter`).", alias="beatPerMeasure")
     bpm: Union[StrictFloat, StrictInt] = Field(description="Tempo in beats per minute derived from the beat duration.")
+    custom_sample_set: StrictInt = Field(description="The custom sample-set index.", alias="customSampleSet")
     effect_flags: StrictInt = Field(description="The osu! effect flags bitfield.", alias="effectFlags")
+    is_kiai: StrictBool = Field(description="Whether kiai time is active.", alias="isKiai")
     omit_first_bar_line: StrictBool = Field(description="Whether the first bar line is omitted.", alias="omitFirstBarLine")
+    sample_set: SampleSet = Field(description="The sample set for hit objects under this point.", alias="sampleSet")
     speed_multiplier: Union[StrictFloat, StrictInt] = Field(description="Slider velocity multiplier (`1.0` on red lines).", alias="speedMultiplier")
     time: Union[StrictFloat, StrictInt] = Field(description="The point's start time in milliseconds.")
     timing_change: StrictBool = Field(description="Whether this is a red (uninherited) line.", alias="timingChange")
-    __properties: ClassVar[List[str]] = ["beatDuration", "bpm", "effectFlags", "omitFirstBarLine", "speedMultiplier", "time", "timingChange"]
+    volume: Union[StrictFloat, StrictInt] = Field(description="The default sample volume (`0..=100`).")
+    __properties: ClassVar[List[str]] = ["beatDuration", "beatPerMeasure", "bpm", "customSampleSet", "effectFlags", "isKiai", "omitFirstBarLine", "sampleSet", "speedMultiplier", "time", "timingChange", "volume"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,12 +94,17 @@ class ControlPoint(BaseModel):
 
         _obj = cls.model_validate({
             "beatDuration": obj.get("beatDuration"),
+            "beatPerMeasure": obj.get("beatPerMeasure"),
             "bpm": obj.get("bpm"),
+            "customSampleSet": obj.get("customSampleSet"),
             "effectFlags": obj.get("effectFlags"),
+            "isKiai": obj.get("isKiai"),
             "omitFirstBarLine": obj.get("omitFirstBarLine"),
+            "sampleSet": obj.get("sampleSet"),
             "speedMultiplier": obj.get("speedMultiplier"),
             "time": obj.get("time"),
-            "timingChange": obj.get("timingChange")
+            "timingChange": obj.get("timingChange"),
+            "volume": obj.get("volume")
         })
         return _obj
 

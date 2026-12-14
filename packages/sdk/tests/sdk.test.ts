@@ -565,14 +565,23 @@ describe('@tochii/osb-sdk-js', () => {
     expect(beatmap.comboColors).toHaveLength(2);
     expect(beatmap.timingPoints[0]?.omitFirstBarLine).toBe(true);
     expect(beatmap.timingPoints[0]?.effectFlags).toBe(8);
+    expect(beatmap.timingPoints[0]?.sampleSet).toBe('Soft');
+    expect(beatmap.timingPoints[0]?.volume).toBe(60);
+    expect(beatmap.hitObjects[0]?.endPosition).toBeDefined();
+    expect(beatmap.hitObjects[0]?.slider?.travelCount).toBe(2);
     const exported = await Parsing.exportOsu({ beatmap });
     expect(exported.text).toContain('osu file format v13');
-    expect(exported.text).toContain('1000,500,4,0,0,100,1,8');
-    expect(exported.text).toContain('5000,-50,4,0,0,100,0,8');
+    expect(exported.text).toContain('1000,500,4,2,0,60,1,8');
+    expect(exported.text).toContain('5000,-50,4,2,0,60,0,8');
     const reparsed = await Parsing.parseOsu({ text: exported.text });
     expect(reparsed.formatVersion).toBe(13);
+    expect(reparsed.timingPoints[0]?.sampleSet).toBe('Soft');
+    expect(reparsed.timingPoints[0]?.volume).toBe(60);
     expect(reparsed.hitObjects).toHaveLength(beatmap.hitObjects.length);
     expect(reparsed.hitObjects[0]?.slider?.repeats).toBe(2);
+    expect(reparsed.hitObjects[0]?.slider?.tipPosition).toEqual(
+      beatmap.hitObjects[0]?.slider?.tipPosition
+    );
     const report = await osb.diagnostics.diagnoseOsu({ text: exported.text });
     expect(report.errorCount).toBe(0);
   });

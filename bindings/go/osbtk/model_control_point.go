@@ -23,18 +23,28 @@ var _ MappedNullable = &ControlPoint{}
 type ControlPoint struct {
 	// Beat duration in milliseconds (only meaningful on red lines).
 	BeatDuration float64 `json:"beatDuration"`
+	// Beats per measure (`meter`).
+	BeatPerMeasure int32 `json:"beatPerMeasure"`
 	// Tempo in beats per minute derived from the beat duration.
 	Bpm float64 `json:"bpm"`
+	// The custom sample-set index.
+	CustomSampleSet int32 `json:"customSampleSet"`
 	// The osu! effect flags bitfield.
 	EffectFlags int32 `json:"effectFlags"`
+	// Whether kiai time is active.
+	IsKiai bool `json:"isKiai"`
 	// Whether the first bar line is omitted.
 	OmitFirstBarLine bool `json:"omitFirstBarLine"`
+	// The sample set for hit objects under this point.
+	SampleSet SampleSet `json:"sampleSet"`
 	// Slider velocity multiplier (`1.0` on red lines).
 	SpeedMultiplier float64 `json:"speedMultiplier"`
 	// The point's start time in milliseconds.
 	Time float64 `json:"time"`
 	// Whether this is a red (uninherited) line.
 	TimingChange bool `json:"timingChange"`
+	// The default sample volume (`0..=100`).
+	Volume float64 `json:"volume"`
 }
 
 type _ControlPoint ControlPoint
@@ -43,15 +53,20 @@ type _ControlPoint ControlPoint
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewControlPoint(beatDuration float64, bpm float64, effectFlags int32, omitFirstBarLine bool, speedMultiplier float64, time float64, timingChange bool) *ControlPoint {
+func NewControlPoint(beatDuration float64, beatPerMeasure int32, bpm float64, customSampleSet int32, effectFlags int32, isKiai bool, omitFirstBarLine bool, sampleSet SampleSet, speedMultiplier float64, time float64, timingChange bool, volume float64) *ControlPoint {
 	this := ControlPoint{}
 	this.BeatDuration = beatDuration
+	this.BeatPerMeasure = beatPerMeasure
 	this.Bpm = bpm
+	this.CustomSampleSet = customSampleSet
 	this.EffectFlags = effectFlags
+	this.IsKiai = isKiai
 	this.OmitFirstBarLine = omitFirstBarLine
+	this.SampleSet = sampleSet
 	this.SpeedMultiplier = speedMultiplier
 	this.Time = time
 	this.TimingChange = timingChange
+	this.Volume = volume
 	return &this
 }
 
@@ -87,6 +102,30 @@ func (o *ControlPoint) SetBeatDuration(v float64) {
 	o.BeatDuration = v
 }
 
+// GetBeatPerMeasure returns the BeatPerMeasure field value
+func (o *ControlPoint) GetBeatPerMeasure() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.BeatPerMeasure
+}
+
+// GetBeatPerMeasureOk returns a tuple with the BeatPerMeasure field value
+// and a boolean to check if the value has been set.
+func (o *ControlPoint) GetBeatPerMeasureOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.BeatPerMeasure, true
+}
+
+// SetBeatPerMeasure sets field value
+func (o *ControlPoint) SetBeatPerMeasure(v int32) {
+	o.BeatPerMeasure = v
+}
+
 // GetBpm returns the Bpm field value
 func (o *ControlPoint) GetBpm() float64 {
 	if o == nil {
@@ -109,6 +148,30 @@ func (o *ControlPoint) GetBpmOk() (*float64, bool) {
 // SetBpm sets field value
 func (o *ControlPoint) SetBpm(v float64) {
 	o.Bpm = v
+}
+
+// GetCustomSampleSet returns the CustomSampleSet field value
+func (o *ControlPoint) GetCustomSampleSet() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.CustomSampleSet
+}
+
+// GetCustomSampleSetOk returns a tuple with the CustomSampleSet field value
+// and a boolean to check if the value has been set.
+func (o *ControlPoint) GetCustomSampleSetOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CustomSampleSet, true
+}
+
+// SetCustomSampleSet sets field value
+func (o *ControlPoint) SetCustomSampleSet(v int32) {
+	o.CustomSampleSet = v
 }
 
 // GetEffectFlags returns the EffectFlags field value
@@ -135,6 +198,30 @@ func (o *ControlPoint) SetEffectFlags(v int32) {
 	o.EffectFlags = v
 }
 
+// GetIsKiai returns the IsKiai field value
+func (o *ControlPoint) GetIsKiai() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsKiai
+}
+
+// GetIsKiaiOk returns a tuple with the IsKiai field value
+// and a boolean to check if the value has been set.
+func (o *ControlPoint) GetIsKiaiOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IsKiai, true
+}
+
+// SetIsKiai sets field value
+func (o *ControlPoint) SetIsKiai(v bool) {
+	o.IsKiai = v
+}
+
 // GetOmitFirstBarLine returns the OmitFirstBarLine field value
 func (o *ControlPoint) GetOmitFirstBarLine() bool {
 	if o == nil {
@@ -157,6 +244,30 @@ func (o *ControlPoint) GetOmitFirstBarLineOk() (*bool, bool) {
 // SetOmitFirstBarLine sets field value
 func (o *ControlPoint) SetOmitFirstBarLine(v bool) {
 	o.OmitFirstBarLine = v
+}
+
+// GetSampleSet returns the SampleSet field value
+func (o *ControlPoint) GetSampleSet() SampleSet {
+	if o == nil {
+		var ret SampleSet
+		return ret
+	}
+
+	return o.SampleSet
+}
+
+// GetSampleSetOk returns a tuple with the SampleSet field value
+// and a boolean to check if the value has been set.
+func (o *ControlPoint) GetSampleSetOk() (*SampleSet, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SampleSet, true
+}
+
+// SetSampleSet sets field value
+func (o *ControlPoint) SetSampleSet(v SampleSet) {
+	o.SampleSet = v
 }
 
 // GetSpeedMultiplier returns the SpeedMultiplier field value
@@ -231,6 +342,30 @@ func (o *ControlPoint) SetTimingChange(v bool) {
 	o.TimingChange = v
 }
 
+// GetVolume returns the Volume field value
+func (o *ControlPoint) GetVolume() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.Volume
+}
+
+// GetVolumeOk returns a tuple with the Volume field value
+// and a boolean to check if the value has been set.
+func (o *ControlPoint) GetVolumeOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Volume, true
+}
+
+// SetVolume sets field value
+func (o *ControlPoint) SetVolume(v float64) {
+	o.Volume = v
+}
+
 func (o ControlPoint) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -242,12 +377,17 @@ func (o ControlPoint) MarshalJSON() ([]byte, error) {
 func (o ControlPoint) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["beatDuration"] = o.BeatDuration
+	toSerialize["beatPerMeasure"] = o.BeatPerMeasure
 	toSerialize["bpm"] = o.Bpm
+	toSerialize["customSampleSet"] = o.CustomSampleSet
 	toSerialize["effectFlags"] = o.EffectFlags
+	toSerialize["isKiai"] = o.IsKiai
 	toSerialize["omitFirstBarLine"] = o.OmitFirstBarLine
+	toSerialize["sampleSet"] = o.SampleSet
 	toSerialize["speedMultiplier"] = o.SpeedMultiplier
 	toSerialize["time"] = o.Time
 	toSerialize["timingChange"] = o.TimingChange
+	toSerialize["volume"] = o.Volume
 	return toSerialize, nil
 }
 
@@ -257,12 +397,17 @@ func (o *ControlPoint) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"beatDuration",
+		"beatPerMeasure",
 		"bpm",
+		"customSampleSet",
 		"effectFlags",
+		"isKiai",
 		"omitFirstBarLine",
+		"sampleSet",
 		"speedMultiplier",
 		"time",
 		"timingChange",
+		"volume",
 	}
 
 	allProperties := make(map[string]interface{})

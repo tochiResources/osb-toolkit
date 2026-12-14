@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { SampleSet } from './SampleSet';
+import {
+    SampleSetFromJSON,
+    SampleSetFromJSONTyped,
+    SampleSetToJSON,
+    SampleSetToJSONTyped,
+} from './SampleSet';
 import type { Color4 } from './Color4';
 import {
     Color4FromJSON,
@@ -27,6 +34,13 @@ import {
     SliderDataToJSON,
     SliderDataToJSONTyped,
 } from './SliderData';
+import type { Vector2 } from './Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from './Vector2';
 import type { HitObjectKind } from './HitObjectKind';
 import {
     HitObjectKindFromJSON,
@@ -42,13 +56,45 @@ import {
  */
 export interface HitObject {
     /**
+     * The raw osu! hit-sound bitfield.
+     */
+    additions: number;
+    /**
+     * The sample set used by the object's hitsound additions.
+     */
+    additionsSampleSet: SampleSet;
+    /**
      * The combo color assigned to the object.
      */
     color: Color4;
     /**
+     * The combo color index.
+     */
+    colorIndex: number;
+    /**
+     * The one-based combo number.
+     */
+    comboIndex: number;
+    /**
+     * The combo offset encoded in the object flags (`0..=7`).
+     */
+    comboOffset: number;
+    /**
+     * The custom sample-set index.
+     */
+    customSampleSet: number;
+    /**
+     * The object's position at its end time.
+     */
+    endPosition: Vector2;
+    /**
      * The object's end time in milliseconds (equal to `start_time` for circles).
      */
     endTime: number;
+    /**
+     * The raw osu! object-type/flags bitfield.
+     */
+    flags: number;
     /**
      * The object kind.
      */
@@ -58,6 +104,14 @@ export interface HitObject {
      */
     newCombo: boolean;
     /**
+     * The optional custom sample filename.
+     */
+    samplePath: string;
+    /**
+     * The sample set used by the object.
+     */
+    sampleSet: SampleSet;
+    /**
      * Slider geometry, when the object is a slider.
      */
     slider?: SliderData | null;
@@ -66,15 +120,23 @@ export interface HitObject {
      */
     stackHeight: number;
     /**
+     * The visual stacking offset in storyboard pixels.
+     */
+    stackOffset: Vector2;
+    /**
      * The object's start time in milliseconds.
      */
     startTime: number;
     /**
-     * Horizontal position in osu! pixels.
+     * The sample volume (`0..=100`).
+     */
+    volume: number;
+    /**
+     * Horizontal playfield position in osu! pixels.
      */
     x: number;
     /**
-     * Vertical position in osu! pixels.
+     * Vertical playfield position in osu! pixels.
      */
     y: number;
 }
@@ -85,12 +147,24 @@ export interface HitObject {
  * Check if a given object implements the HitObject interface.
  */
 export function instanceOfHitObject(value: object): value is HitObject {
+    if (!('additions' in value) || value['additions'] === undefined) return false;
+    if (!('additionsSampleSet' in value) || value['additionsSampleSet'] === undefined) return false;
     if (!('color' in value) || value['color'] === undefined) return false;
+    if (!('colorIndex' in value) || value['colorIndex'] === undefined) return false;
+    if (!('comboIndex' in value) || value['comboIndex'] === undefined) return false;
+    if (!('comboOffset' in value) || value['comboOffset'] === undefined) return false;
+    if (!('customSampleSet' in value) || value['customSampleSet'] === undefined) return false;
+    if (!('endPosition' in value) || value['endPosition'] === undefined) return false;
     if (!('endTime' in value) || value['endTime'] === undefined) return false;
+    if (!('flags' in value) || value['flags'] === undefined) return false;
     if (!('kind' in value) || value['kind'] === undefined) return false;
     if (!('newCombo' in value) || value['newCombo'] === undefined) return false;
+    if (!('samplePath' in value) || value['samplePath'] === undefined) return false;
+    if (!('sampleSet' in value) || value['sampleSet'] === undefined) return false;
     if (!('stackHeight' in value) || value['stackHeight'] === undefined) return false;
+    if (!('stackOffset' in value) || value['stackOffset'] === undefined) return false;
     if (!('startTime' in value) || value['startTime'] === undefined) return false;
+    if (!('volume' in value) || value['volume'] === undefined) return false;
     if (!('x' in value) || value['x'] === undefined) return false;
     if (!('y' in value) || value['y'] === undefined) return false;
     return true;
@@ -106,13 +180,25 @@ export function HitObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
+        'additions': json['additions'],
+        'additionsSampleSet': SampleSetFromJSON(json['additionsSampleSet']),
         'color': Color4FromJSON(json['color']),
+        'colorIndex': json['colorIndex'],
+        'comboIndex': json['comboIndex'],
+        'comboOffset': json['comboOffset'],
+        'customSampleSet': json['customSampleSet'],
+        'endPosition': Vector2FromJSON(json['endPosition']),
         'endTime': json['endTime'],
+        'flags': json['flags'],
         'kind': HitObjectKindFromJSON(json['kind']),
         'newCombo': json['newCombo'],
+        'samplePath': json['samplePath'],
+        'sampleSet': SampleSetFromJSON(json['sampleSet']),
         'slider': json['slider'] === undefined ? undefined : json['slider'] === null ? null : SliderDataFromJSON(json['slider']),
         'stackHeight': json['stackHeight'],
+        'stackOffset': Vector2FromJSON(json['stackOffset']),
         'startTime': json['startTime'],
+        'volume': json['volume'],
         'x': json['x'],
         'y': json['y'],
     };
@@ -129,13 +215,25 @@ export function HitObjectToJSONTyped(value?: HitObject | null, ignoreDiscriminat
 
     return {
         
+        'additions': value['additions'],
+        'additionsSampleSet': SampleSetToJSON(value['additionsSampleSet']),
         'color': Color4ToJSON(value['color']),
+        'colorIndex': value['colorIndex'],
+        'comboIndex': value['comboIndex'],
+        'comboOffset': value['comboOffset'],
+        'customSampleSet': value['customSampleSet'],
+        'endPosition': Vector2ToJSON(value['endPosition']),
         'endTime': value['endTime'],
+        'flags': value['flags'],
         'kind': HitObjectKindToJSON(value['kind']),
         'newCombo': value['newCombo'],
+        'samplePath': value['samplePath'],
+        'sampleSet': SampleSetToJSON(value['sampleSet']),
         'slider': SliderDataToJSON(value['slider']),
         'stackHeight': value['stackHeight'],
+        'stackOffset': Vector2ToJSON(value['stackOffset']),
         'startTime': value['startTime'],
+        'volume': value['volume'],
         'x': value['x'],
         'y': value['y'],
     };

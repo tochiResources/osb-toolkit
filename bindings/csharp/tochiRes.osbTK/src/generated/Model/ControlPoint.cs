@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ControlPoint")]
     public partial class ControlPoint : IValidatableObject
     {
+
+        /// <summary>
+        /// The sample set for hit objects under this point.
+        /// </summary>
+        /// <value>The sample set for hit objects under this point.</value>
+        [DataMember(Name = "sampleSet", IsRequired = true, EmitDefaultValue = true)]
+        public SampleSet SampleSet { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ControlPoint" /> class.
         /// </summary>
@@ -43,21 +50,31 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="ControlPoint" /> class.
         /// </summary>
         /// <param name="beatDuration">Beat duration in milliseconds (only meaningful on red lines). (required).</param>
+        /// <param name="beatPerMeasure">Beats per measure (&#x60;meter&#x60;). (required).</param>
         /// <param name="bpm">Tempo in beats per minute derived from the beat duration. (required).</param>
+        /// <param name="customSampleSet">The custom sample-set index. (required).</param>
         /// <param name="effectFlags">The osu! effect flags bitfield. (required).</param>
+        /// <param name="isKiai">Whether kiai time is active. (required).</param>
         /// <param name="omitFirstBarLine">Whether the first bar line is omitted. (required).</param>
+        /// <param name="sampleSet">The sample set for hit objects under this point. (required).</param>
         /// <param name="speedMultiplier">Slider velocity multiplier (&#x60;1.0&#x60; on red lines). (required).</param>
         /// <param name="time">The point&#39;s start time in milliseconds. (required).</param>
         /// <param name="timingChange">Whether this is a red (uninherited) line. (required).</param>
-        public ControlPoint(double beatDuration = default, double bpm = default, int effectFlags = default, bool omitFirstBarLine = default, double speedMultiplier = default, double time = default, bool timingChange = default)
+        /// <param name="volume">The default sample volume (&#x60;0..&#x3D;100&#x60;). (required).</param>
+        public ControlPoint(double beatDuration = default, int beatPerMeasure = default, double bpm = default, int customSampleSet = default, int effectFlags = default, bool isKiai = default, bool omitFirstBarLine = default, SampleSet sampleSet = default, double speedMultiplier = default, double time = default, bool timingChange = default, double volume = default)
         {
             this.BeatDuration = beatDuration;
+            this.BeatPerMeasure = beatPerMeasure;
             this.Bpm = bpm;
+            this.CustomSampleSet = customSampleSet;
             this.EffectFlags = effectFlags;
+            this.IsKiai = isKiai;
             this.OmitFirstBarLine = omitFirstBarLine;
+            this.SampleSet = sampleSet;
             this.SpeedMultiplier = speedMultiplier;
             this.Time = time;
             this.TimingChange = timingChange;
+            this.Volume = volume;
         }
 
         /// <summary>
@@ -68,6 +85,13 @@ namespace tochiRes.osbTK.Model
         public double BeatDuration { get; set; }
 
         /// <summary>
+        /// Beats per measure (&#x60;meter&#x60;).
+        /// </summary>
+        /// <value>Beats per measure (&#x60;meter&#x60;).</value>
+        [DataMember(Name = "beatPerMeasure", IsRequired = true, EmitDefaultValue = true)]
+        public int BeatPerMeasure { get; set; }
+
+        /// <summary>
         /// Tempo in beats per minute derived from the beat duration.
         /// </summary>
         /// <value>Tempo in beats per minute derived from the beat duration.</value>
@@ -75,11 +99,25 @@ namespace tochiRes.osbTK.Model
         public double Bpm { get; set; }
 
         /// <summary>
+        /// The custom sample-set index.
+        /// </summary>
+        /// <value>The custom sample-set index.</value>
+        [DataMember(Name = "customSampleSet", IsRequired = true, EmitDefaultValue = true)]
+        public int CustomSampleSet { get; set; }
+
+        /// <summary>
         /// The osu! effect flags bitfield.
         /// </summary>
         /// <value>The osu! effect flags bitfield.</value>
         [DataMember(Name = "effectFlags", IsRequired = true, EmitDefaultValue = true)]
         public int EffectFlags { get; set; }
+
+        /// <summary>
+        /// Whether kiai time is active.
+        /// </summary>
+        /// <value>Whether kiai time is active.</value>
+        [DataMember(Name = "isKiai", IsRequired = true, EmitDefaultValue = true)]
+        public bool IsKiai { get; set; }
 
         /// <summary>
         /// Whether the first bar line is omitted.
@@ -110,6 +148,13 @@ namespace tochiRes.osbTK.Model
         public bool TimingChange { get; set; }
 
         /// <summary>
+        /// The default sample volume (&#x60;0..&#x3D;100&#x60;).
+        /// </summary>
+        /// <value>The default sample volume (&#x60;0..&#x3D;100&#x60;).</value>
+        [DataMember(Name = "volume", IsRequired = true, EmitDefaultValue = true)]
+        public double Volume { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -118,12 +163,17 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class ControlPoint {\n");
             sb.Append("  BeatDuration: ").Append(BeatDuration).Append("\n");
+            sb.Append("  BeatPerMeasure: ").Append(BeatPerMeasure).Append("\n");
             sb.Append("  Bpm: ").Append(Bpm).Append("\n");
+            sb.Append("  CustomSampleSet: ").Append(CustomSampleSet).Append("\n");
             sb.Append("  EffectFlags: ").Append(EffectFlags).Append("\n");
+            sb.Append("  IsKiai: ").Append(IsKiai).Append("\n");
             sb.Append("  OmitFirstBarLine: ").Append(OmitFirstBarLine).Append("\n");
+            sb.Append("  SampleSet: ").Append(SampleSet).Append("\n");
             sb.Append("  SpeedMultiplier: ").Append(SpeedMultiplier).Append("\n");
             sb.Append("  Time: ").Append(Time).Append("\n");
             sb.Append("  TimingChange: ").Append(TimingChange).Append("\n");
+            sb.Append("  Volume: ").Append(Volume).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

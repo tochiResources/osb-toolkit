@@ -27,6 +27,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from './Color4';
+import type { BeatmapBreak } from './BeatmapBreak';
+import {
+    BeatmapBreakFromJSON,
+    BeatmapBreakFromJSONTyped,
+    BeatmapBreakToJSON,
+    BeatmapBreakToJSONTyped,
+} from './BeatmapBreak';
 import type { ControlPoint } from './ControlPoint';
 import {
     ControlPointFromJSON,
@@ -58,6 +65,14 @@ export interface Beatmap {
      */
     backgroundPath?: string | null;
     /**
+     * Editor bookmark timestamps in milliseconds.
+     */
+    bookmarks: Array<number>;
+    /**
+     * Break intervals from `[Events]`.
+     */
+    breaks: Array<BeatmapBreak>;
+    /**
      * Circle size.
      */
     circleSize: number;
@@ -77,6 +92,14 @@ export interface Beatmap {
      * The map's hit objects.
      */
     hitObjects: Array<HitObject>;
+    /**
+     * HP drain rate.
+     */
+    hpDrainRate: number;
+    /**
+     * The beatmap id from `[Metadata]`.
+     */
+    id: number;
     /**
      * The ruleset mode (`0` = osu!standard, `1` = taiko, `2` = catch, `3` = mania).
      */
@@ -118,11 +141,15 @@ export function instanceOfBeatmap(value: object): value is Beatmap {
     if (!('approachRate' in value) || value['approachRate'] === undefined) return false;
     if (!('artist' in value) || value['artist'] === undefined) return false;
     if (!('audioFilename' in value) || value['audioFilename'] === undefined) return false;
+    if (!('bookmarks' in value) || value['bookmarks'] === undefined) return false;
+    if (!('breaks' in value) || value['breaks'] === undefined) return false;
     if (!('circleSize' in value) || value['circleSize'] === undefined) return false;
     if (!('comboColors' in value) || value['comboColors'] === undefined) return false;
     if (!('creator' in value) || value['creator'] === undefined) return false;
     if (!('formatVersion' in value) || value['formatVersion'] === undefined) return false;
     if (!('hitObjects' in value) || value['hitObjects'] === undefined) return false;
+    if (!('hpDrainRate' in value) || value['hpDrainRate'] === undefined) return false;
+    if (!('id' in value) || value['id'] === undefined) return false;
     if (!('mode' in value) || value['mode'] === undefined) return false;
     if (!('overallDifficulty' in value) || value['overallDifficulty'] === undefined) return false;
     if (!('sliderMultiplier' in value) || value['sliderMultiplier'] === undefined) return false;
@@ -148,11 +175,15 @@ export function BeatmapFromJSONTyped(json: any, ignoreDiscriminator: boolean): B
         'artist': json['artist'],
         'audioFilename': json['audioFilename'],
         'backgroundPath': json['backgroundPath'] === undefined ? undefined : json['backgroundPath'] === null ? null : json['backgroundPath'],
+        'bookmarks': json['bookmarks'],
+        'breaks': ((json['breaks'] as Array<any>).map(BeatmapBreakFromJSON)),
         'circleSize': json['circleSize'],
         'comboColors': ((json['comboColors'] as Array<any>).map(Color4FromJSON)),
         'creator': json['creator'],
         'formatVersion': json['formatVersion'],
         'hitObjects': ((json['hitObjects'] as Array<any>).map(HitObjectFromJSON)),
+        'hpDrainRate': json['hpDrainRate'],
+        'id': json['id'],
         'mode': json['mode'],
         'overallDifficulty': json['overallDifficulty'],
         'sliderMultiplier': json['sliderMultiplier'],
@@ -179,11 +210,15 @@ export function BeatmapToJSONTyped(value?: Beatmap | null, ignoreDiscriminator: 
         'artist': value['artist'],
         'audioFilename': value['audioFilename'],
         'backgroundPath': value['backgroundPath'],
+        'bookmarks': value['bookmarks'],
+        'breaks': ((value['breaks'] as Array<any>).map(BeatmapBreakToJSON)),
         'circleSize': value['circleSize'],
         'comboColors': ((value['comboColors'] as Array<any>).map(Color4ToJSON)),
         'creator': value['creator'],
         'formatVersion': value['formatVersion'],
         'hitObjects': ((value['hitObjects'] as Array<any>).map(HitObjectToJSON)),
+        'hpDrainRate': value['hpDrainRate'],
+        'id': value['id'],
         'mode': value['mode'],
         'overallDifficulty': value['overallDifficulty'],
         'sliderMultiplier': value['sliderMultiplier'],

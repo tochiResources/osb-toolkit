@@ -36,11 +36,25 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
+        /// The sample set used by the object&#39;s hitsound additions.
+        /// </summary>
+        /// <value>The sample set used by the object&#39;s hitsound additions.</value>
+        [DataMember(Name = "additionsSampleSet", IsRequired = true, EmitDefaultValue = true)]
+        public SampleSet AdditionsSampleSet { get; set; }
+
+        /// <summary>
         /// The object kind.
         /// </summary>
         /// <value>The object kind.</value>
         [DataMember(Name = "kind", IsRequired = true, EmitDefaultValue = true)]
         public HitObjectKind Kind { get; set; }
+
+        /// <summary>
+        /// The sample set used by the object.
+        /// </summary>
+        /// <value>The sample set used by the object.</value>
+        [DataMember(Name = "sampleSet", IsRequired = true, EmitDefaultValue = true)]
+        public SampleSet SampleSet { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="HitObject" /> class.
         /// </summary>
@@ -49,32 +63,78 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="HitObject" /> class.
         /// </summary>
+        /// <param name="additions">The raw osu! hit-sound bitfield. (required).</param>
+        /// <param name="additionsSampleSet">The sample set used by the object&#39;s hitsound additions. (required).</param>
         /// <param name="color">The combo color assigned to the object. (required).</param>
+        /// <param name="colorIndex">The combo color index. (required).</param>
+        /// <param name="comboIndex">The one-based combo number. (required).</param>
+        /// <param name="comboOffset">The combo offset encoded in the object flags (&#x60;0..&#x3D;7&#x60;). (required).</param>
+        /// <param name="customSampleSet">The custom sample-set index. (required).</param>
+        /// <param name="endPosition">The object&#39;s position at its end time. (required).</param>
         /// <param name="endTime">The object&#39;s end time in milliseconds (equal to &#x60;start_time&#x60; for circles). (required).</param>
+        /// <param name="flags">The raw osu! object-type/flags bitfield. (required).</param>
         /// <param name="kind">The object kind. (required).</param>
         /// <param name="newCombo">Whether the object starts a new combo. (required).</param>
+        /// <param name="samplePath">The optional custom sample filename. (required).</param>
+        /// <param name="sampleSet">The sample set used by the object. (required).</param>
         /// <param name="slider">Slider geometry, when the object is a slider..</param>
         /// <param name="stackHeight">The stacking height used for visual offsets. (required).</param>
+        /// <param name="stackOffset">The visual stacking offset in storyboard pixels. (required).</param>
         /// <param name="startTime">The object&#39;s start time in milliseconds. (required).</param>
-        /// <param name="x">Horizontal position in osu! pixels. (required).</param>
-        /// <param name="y">Vertical position in osu! pixels. (required).</param>
-        public HitObject(Color4 color = default, double endTime = default, HitObjectKind kind = default, bool newCombo = default, SliderData slider = default, int stackHeight = default, double startTime = default, double x = default, double y = default)
+        /// <param name="volume">The sample volume (&#x60;0..&#x3D;100&#x60;). (required).</param>
+        /// <param name="x">Horizontal playfield position in osu! pixels. (required).</param>
+        /// <param name="y">Vertical playfield position in osu! pixels. (required).</param>
+        public HitObject(int additions = default, SampleSet additionsSampleSet = default, Color4 color = default, int colorIndex = default, int comboIndex = default, int comboOffset = default, int customSampleSet = default, Vector2 endPosition = default, double endTime = default, int flags = default, HitObjectKind kind = default, bool newCombo = default, string samplePath = default, SampleSet sampleSet = default, SliderData slider = default, int stackHeight = default, Vector2 stackOffset = default, double startTime = default, double volume = default, double x = default, double y = default)
         {
+            this.Additions = additions;
+            this.AdditionsSampleSet = additionsSampleSet;
             // to ensure "color" is required (not null)
             if (color == null)
             {
                 throw new ArgumentNullException("color is a required property for HitObject and cannot be null");
             }
             this.Color = color;
+            this.ColorIndex = colorIndex;
+            this.ComboIndex = comboIndex;
+            this.ComboOffset = comboOffset;
+            this.CustomSampleSet = customSampleSet;
+            // to ensure "endPosition" is required (not null)
+            if (endPosition == null)
+            {
+                throw new ArgumentNullException("endPosition is a required property for HitObject and cannot be null");
+            }
+            this.EndPosition = endPosition;
             this.EndTime = endTime;
+            this.Flags = flags;
             this.Kind = kind;
             this.NewCombo = newCombo;
+            // to ensure "samplePath" is required (not null)
+            if (samplePath == null)
+            {
+                throw new ArgumentNullException("samplePath is a required property for HitObject and cannot be null");
+            }
+            this.SamplePath = samplePath;
+            this.SampleSet = sampleSet;
             this.StackHeight = stackHeight;
+            // to ensure "stackOffset" is required (not null)
+            if (stackOffset == null)
+            {
+                throw new ArgumentNullException("stackOffset is a required property for HitObject and cannot be null");
+            }
+            this.StackOffset = stackOffset;
             this.StartTime = startTime;
+            this.Volume = volume;
             this.X = x;
             this.Y = y;
             this.Slider = slider;
         }
+
+        /// <summary>
+        /// The raw osu! hit-sound bitfield.
+        /// </summary>
+        /// <value>The raw osu! hit-sound bitfield.</value>
+        [DataMember(Name = "additions", IsRequired = true, EmitDefaultValue = true)]
+        public int Additions { get; set; }
 
         /// <summary>
         /// The combo color assigned to the object.
@@ -84,6 +144,41 @@ namespace tochiRes.osbTK.Model
         public Color4 Color { get; set; }
 
         /// <summary>
+        /// The combo color index.
+        /// </summary>
+        /// <value>The combo color index.</value>
+        [DataMember(Name = "colorIndex", IsRequired = true, EmitDefaultValue = true)]
+        public int ColorIndex { get; set; }
+
+        /// <summary>
+        /// The one-based combo number.
+        /// </summary>
+        /// <value>The one-based combo number.</value>
+        [DataMember(Name = "comboIndex", IsRequired = true, EmitDefaultValue = true)]
+        public int ComboIndex { get; set; }
+
+        /// <summary>
+        /// The combo offset encoded in the object flags (&#x60;0..&#x3D;7&#x60;).
+        /// </summary>
+        /// <value>The combo offset encoded in the object flags (&#x60;0..&#x3D;7&#x60;).</value>
+        [DataMember(Name = "comboOffset", IsRequired = true, EmitDefaultValue = true)]
+        public int ComboOffset { get; set; }
+
+        /// <summary>
+        /// The custom sample-set index.
+        /// </summary>
+        /// <value>The custom sample-set index.</value>
+        [DataMember(Name = "customSampleSet", IsRequired = true, EmitDefaultValue = true)]
+        public int CustomSampleSet { get; set; }
+
+        /// <summary>
+        /// The object&#39;s position at its end time.
+        /// </summary>
+        /// <value>The object&#39;s position at its end time.</value>
+        [DataMember(Name = "endPosition", IsRequired = true, EmitDefaultValue = true)]
+        public Vector2 EndPosition { get; set; }
+
+        /// <summary>
         /// The object&#39;s end time in milliseconds (equal to &#x60;start_time&#x60; for circles).
         /// </summary>
         /// <value>The object&#39;s end time in milliseconds (equal to &#x60;start_time&#x60; for circles).</value>
@@ -91,11 +186,25 @@ namespace tochiRes.osbTK.Model
         public double EndTime { get; set; }
 
         /// <summary>
+        /// The raw osu! object-type/flags bitfield.
+        /// </summary>
+        /// <value>The raw osu! object-type/flags bitfield.</value>
+        [DataMember(Name = "flags", IsRequired = true, EmitDefaultValue = true)]
+        public int Flags { get; set; }
+
+        /// <summary>
         /// Whether the object starts a new combo.
         /// </summary>
         /// <value>Whether the object starts a new combo.</value>
         [DataMember(Name = "newCombo", IsRequired = true, EmitDefaultValue = true)]
         public bool NewCombo { get; set; }
+
+        /// <summary>
+        /// The optional custom sample filename.
+        /// </summary>
+        /// <value>The optional custom sample filename.</value>
+        [DataMember(Name = "samplePath", IsRequired = true, EmitDefaultValue = true)]
+        public string SamplePath { get; set; }
 
         /// <summary>
         /// Slider geometry, when the object is a slider.
@@ -112,6 +221,13 @@ namespace tochiRes.osbTK.Model
         public int StackHeight { get; set; }
 
         /// <summary>
+        /// The visual stacking offset in storyboard pixels.
+        /// </summary>
+        /// <value>The visual stacking offset in storyboard pixels.</value>
+        [DataMember(Name = "stackOffset", IsRequired = true, EmitDefaultValue = true)]
+        public Vector2 StackOffset { get; set; }
+
+        /// <summary>
         /// The object&#39;s start time in milliseconds.
         /// </summary>
         /// <value>The object&#39;s start time in milliseconds.</value>
@@ -119,16 +235,23 @@ namespace tochiRes.osbTK.Model
         public double StartTime { get; set; }
 
         /// <summary>
-        /// Horizontal position in osu! pixels.
+        /// The sample volume (&#x60;0..&#x3D;100&#x60;).
         /// </summary>
-        /// <value>Horizontal position in osu! pixels.</value>
+        /// <value>The sample volume (&#x60;0..&#x3D;100&#x60;).</value>
+        [DataMember(Name = "volume", IsRequired = true, EmitDefaultValue = true)]
+        public double Volume { get; set; }
+
+        /// <summary>
+        /// Horizontal playfield position in osu! pixels.
+        /// </summary>
+        /// <value>Horizontal playfield position in osu! pixels.</value>
         [DataMember(Name = "x", IsRequired = true, EmitDefaultValue = true)]
         public double X { get; set; }
 
         /// <summary>
-        /// Vertical position in osu! pixels.
+        /// Vertical playfield position in osu! pixels.
         /// </summary>
-        /// <value>Vertical position in osu! pixels.</value>
+        /// <value>Vertical playfield position in osu! pixels.</value>
         [DataMember(Name = "y", IsRequired = true, EmitDefaultValue = true)]
         public double Y { get; set; }
 
@@ -140,13 +263,25 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class HitObject {\n");
+            sb.Append("  Additions: ").Append(Additions).Append("\n");
+            sb.Append("  AdditionsSampleSet: ").Append(AdditionsSampleSet).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  ColorIndex: ").Append(ColorIndex).Append("\n");
+            sb.Append("  ComboIndex: ").Append(ComboIndex).Append("\n");
+            sb.Append("  ComboOffset: ").Append(ComboOffset).Append("\n");
+            sb.Append("  CustomSampleSet: ").Append(CustomSampleSet).Append("\n");
+            sb.Append("  EndPosition: ").Append(EndPosition).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");
+            sb.Append("  Flags: ").Append(Flags).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  NewCombo: ").Append(NewCombo).Append("\n");
+            sb.Append("  SamplePath: ").Append(SamplePath).Append("\n");
+            sb.Append("  SampleSet: ").Append(SampleSet).Append("\n");
             sb.Append("  Slider: ").Append(Slider).Append("\n");
             sb.Append("  StackHeight: ").Append(StackHeight).Append("\n");
+            sb.Append("  StackOffset: ").Append(StackOffset).Append("\n");
             sb.Append("  StartTime: ").Append(StartTime).Append("\n");
+            sb.Append("  Volume: ").Append(Volume).Append("\n");
             sb.Append("  X: ").Append(X).Append("\n");
             sb.Append("  Y: ").Append(Y).Append("\n");
             sb.Append("}\n");
@@ -169,6 +304,18 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Additions (int) minimum
+            if (this.Additions < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Additions, must be a value greater than or equal to 0.", new [] { "Additions" });
+            }
+
+            // Flags (int) minimum
+            if (this.Flags < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Flags, must be a value greater than or equal to 0.", new [] { "Flags" });
+            }
+
             yield break;
         }
     }

@@ -4,10 +4,21 @@ use super::control_point::ControlPoint;
 use super::hitobject::HitObject;
 use super::stacking;
 
+/// A break interval from the `.osu` `[Events]` section.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct BeatmapBreak {
+    /// The break start time in milliseconds.
+    pub start_time: f64,
+    /// The break end time in milliseconds.
+    pub end_time: f64,
+}
+
 /// A parsed beatmap: metadata, difficulty, control points and hit objects.
 #[derive(Debug, Clone, Default)]
 pub struct Beatmap {
     pub format_version: u32,
+    /// The beatmap id from `[Metadata]` (`BeatmapID`).
+    pub id: i64,
     pub audio_filename: String,
     pub title: String,
     pub artist: String,
@@ -17,11 +28,16 @@ pub struct Beatmap {
     pub approach_rate: f64,
     pub circle_size: f64,
     pub overall_difficulty: f64,
+    pub hp_drain_rate: f64,
     pub slider_multiplier: f64,
     pub slider_tick_rate: f64,
     pub stack_leniency: f64,
     /// The map's background filename from the `[Events]` section, if any.
     pub background_path: Option<String>,
+    /// Editor bookmark timestamps in milliseconds.
+    pub bookmarks: Vec<f64>,
+    /// Break intervals from `[Events]`.
+    pub breaks: Vec<BeatmapBreak>,
     /// Combo colours from the `[Colours]` section (`Combo1..Combo8`).
     pub combo_colors: Vec<Color4>,
     pub timing_points: Vec<ControlPoint>,
@@ -34,6 +50,7 @@ impl Beatmap {
             approach_rate: 5.0,
             circle_size: 5.0,
             overall_difficulty: 5.0,
+            hp_drain_rate: 5.0,
             slider_multiplier: 1.4,
             slider_tick_rate: 1.0,
             stack_leniency: 0.7,

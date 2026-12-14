@@ -45,8 +45,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="controlPoints">The control points. (required).</param>
         /// <param name="curveType">The curve type (&#x60;linear&#x60;, &#x60;bezier&#x60;, &#x60;catmull&#x60; or &#x60;perfect&#x60;). (required).</param>
         /// <param name="pixelLength">The pixel length. (required).</param>
-        /// <param name="repeats">The repeat count. (required).</param>
-        public SliderData(List<Vector2> controlPoints = default, string curveType = default, double pixelLength = default, int repeats = default)
+        /// <param name="repeatCount">The number of repeats after the initial slide. (required).</param>
+        /// <param name="repeats">The number of slides (osu! &#x60;slides&#x60;). (required).</param>
+        /// <param name="tipPosition">The final slider tip position. (required).</param>
+        /// <param name="travelCount">The number of slider travel segments. (required).</param>
+        /// <param name="travelDuration">The duration of one travel segment in milliseconds. (required).</param>
+        public SliderData(List<Vector2> controlPoints = default, string curveType = default, double pixelLength = default, int repeatCount = default, int repeats = default, Vector2 tipPosition = default, int travelCount = default, double travelDuration = default)
         {
             // to ensure "controlPoints" is required (not null)
             if (controlPoints == null)
@@ -61,7 +65,16 @@ namespace tochiRes.osbTK.Model
             }
             this.CurveType = curveType;
             this.PixelLength = pixelLength;
+            this.RepeatCount = repeatCount;
             this.Repeats = repeats;
+            // to ensure "tipPosition" is required (not null)
+            if (tipPosition == null)
+            {
+                throw new ArgumentNullException("tipPosition is a required property for SliderData and cannot be null");
+            }
+            this.TipPosition = tipPosition;
+            this.TravelCount = travelCount;
+            this.TravelDuration = travelDuration;
         }
 
         /// <summary>
@@ -86,11 +99,39 @@ namespace tochiRes.osbTK.Model
         public double PixelLength { get; set; }
 
         /// <summary>
-        /// The repeat count.
+        /// The number of repeats after the initial slide.
         /// </summary>
-        /// <value>The repeat count.</value>
+        /// <value>The number of repeats after the initial slide.</value>
+        [DataMember(Name = "repeatCount", IsRequired = true, EmitDefaultValue = true)]
+        public int RepeatCount { get; set; }
+
+        /// <summary>
+        /// The number of slides (osu! &#x60;slides&#x60;).
+        /// </summary>
+        /// <value>The number of slides (osu! &#x60;slides&#x60;).</value>
         [DataMember(Name = "repeats", IsRequired = true, EmitDefaultValue = true)]
         public int Repeats { get; set; }
+
+        /// <summary>
+        /// The final slider tip position.
+        /// </summary>
+        /// <value>The final slider tip position.</value>
+        [DataMember(Name = "tipPosition", IsRequired = true, EmitDefaultValue = true)]
+        public Vector2 TipPosition { get; set; }
+
+        /// <summary>
+        /// The number of slider travel segments.
+        /// </summary>
+        /// <value>The number of slider travel segments.</value>
+        [DataMember(Name = "travelCount", IsRequired = true, EmitDefaultValue = true)]
+        public int TravelCount { get; set; }
+
+        /// <summary>
+        /// The duration of one travel segment in milliseconds.
+        /// </summary>
+        /// <value>The duration of one travel segment in milliseconds.</value>
+        [DataMember(Name = "travelDuration", IsRequired = true, EmitDefaultValue = true)]
+        public double TravelDuration { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -103,7 +144,11 @@ namespace tochiRes.osbTK.Model
             sb.Append("  ControlPoints: ").Append(ControlPoints).Append("\n");
             sb.Append("  CurveType: ").Append(CurveType).Append("\n");
             sb.Append("  PixelLength: ").Append(PixelLength).Append("\n");
+            sb.Append("  RepeatCount: ").Append(RepeatCount).Append("\n");
             sb.Append("  Repeats: ").Append(Repeats).Append("\n");
+            sb.Append("  TipPosition: ").Append(TipPosition).Append("\n");
+            sb.Append("  TravelCount: ").Append(TravelCount).Append("\n");
+            sb.Append("  TravelDuration: ").Append(TravelDuration).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -124,10 +169,22 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // RepeatCount (int) minimum
+            if (this.RepeatCount < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for RepeatCount, must be a value greater than or equal to 0.", new [] { "RepeatCount" });
+            }
+
             // Repeats (int) minimum
             if (this.Repeats < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Repeats, must be a value greater than or equal to 0.", new [] { "Repeats" });
+            }
+
+            // TravelCount (int) minimum
+            if (this.TravelCount < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for TravelCount, must be a value greater than or equal to 0.", new [] { "TravelCount" });
             }
 
             yield break;

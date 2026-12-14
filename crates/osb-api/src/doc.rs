@@ -208,6 +208,8 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
         mapset::HitObject,
         mapset::SliderData,
         mapset::Beatmap,
+        mapset::BeatmapBreak,
+        mapset::SampleSet,
         mapset::ExportOsuRequest,
         mapset::ExportOsuResult,
         mapset::OszImportRequest,

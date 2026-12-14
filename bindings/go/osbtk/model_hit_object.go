@@ -21,23 +21,47 @@ var _ MappedNullable = &HitObject{}
 
 // HitObject A single beatmap hit object.
 type HitObject struct {
+	// The raw osu! hit-sound bitfield.
+	Additions int32 `json:"additions"`
+	// The sample set used by the object's hitsound additions.
+	AdditionsSampleSet SampleSet `json:"additionsSampleSet"`
 	// The combo color assigned to the object.
 	Color Color4 `json:"color"`
+	// The combo color index.
+	ColorIndex int32 `json:"colorIndex"`
+	// The one-based combo number.
+	ComboIndex int32 `json:"comboIndex"`
+	// The combo offset encoded in the object flags (`0..=7`).
+	ComboOffset int32 `json:"comboOffset"`
+	// The custom sample-set index.
+	CustomSampleSet int32 `json:"customSampleSet"`
+	// The object's position at its end time.
+	EndPosition Vector2 `json:"endPosition"`
 	// The object's end time in milliseconds (equal to `start_time` for circles).
 	EndTime float64 `json:"endTime"`
+	// The raw osu! object-type/flags bitfield.
+	Flags int32 `json:"flags"`
 	// The object kind.
 	Kind HitObjectKind `json:"kind"`
 	// Whether the object starts a new combo.
 	NewCombo bool `json:"newCombo"`
+	// The optional custom sample filename.
+	SamplePath string `json:"samplePath"`
+	// The sample set used by the object.
+	SampleSet SampleSet `json:"sampleSet"`
 	// Slider geometry, when the object is a slider.
 	Slider NullableSliderData `json:"slider,omitempty"`
 	// The stacking height used for visual offsets.
 	StackHeight int32 `json:"stackHeight"`
+	// The visual stacking offset in storyboard pixels.
+	StackOffset Vector2 `json:"stackOffset"`
 	// The object's start time in milliseconds.
 	StartTime float64 `json:"startTime"`
-	// Horizontal position in osu! pixels.
+	// The sample volume (`0..=100`).
+	Volume float64 `json:"volume"`
+	// Horizontal playfield position in osu! pixels.
 	X float64 `json:"x"`
-	// Vertical position in osu! pixels.
+	// Vertical playfield position in osu! pixels.
 	Y float64 `json:"y"`
 }
 
@@ -47,14 +71,26 @@ type _HitObject HitObject
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHitObject(color Color4, endTime float64, kind HitObjectKind, newCombo bool, stackHeight int32, startTime float64, x float64, y float64) *HitObject {
+func NewHitObject(additions int32, additionsSampleSet SampleSet, color Color4, colorIndex int32, comboIndex int32, comboOffset int32, customSampleSet int32, endPosition Vector2, endTime float64, flags int32, kind HitObjectKind, newCombo bool, samplePath string, sampleSet SampleSet, stackHeight int32, stackOffset Vector2, startTime float64, volume float64, x float64, y float64) *HitObject {
 	this := HitObject{}
+	this.Additions = additions
+	this.AdditionsSampleSet = additionsSampleSet
 	this.Color = color
+	this.ColorIndex = colorIndex
+	this.ComboIndex = comboIndex
+	this.ComboOffset = comboOffset
+	this.CustomSampleSet = customSampleSet
+	this.EndPosition = endPosition
 	this.EndTime = endTime
+	this.Flags = flags
 	this.Kind = kind
 	this.NewCombo = newCombo
+	this.SamplePath = samplePath
+	this.SampleSet = sampleSet
 	this.StackHeight = stackHeight
+	this.StackOffset = stackOffset
 	this.StartTime = startTime
+	this.Volume = volume
 	this.X = x
 	this.Y = y
 	return &this
@@ -66,6 +102,54 @@ func NewHitObject(color Color4, endTime float64, kind HitObjectKind, newCombo bo
 func NewHitObjectWithDefaults() *HitObject {
 	this := HitObject{}
 	return &this
+}
+
+// GetAdditions returns the Additions field value
+func (o *HitObject) GetAdditions() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Additions
+}
+
+// GetAdditionsOk returns a tuple with the Additions field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetAdditionsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Additions, true
+}
+
+// SetAdditions sets field value
+func (o *HitObject) SetAdditions(v int32) {
+	o.Additions = v
+}
+
+// GetAdditionsSampleSet returns the AdditionsSampleSet field value
+func (o *HitObject) GetAdditionsSampleSet() SampleSet {
+	if o == nil {
+		var ret SampleSet
+		return ret
+	}
+
+	return o.AdditionsSampleSet
+}
+
+// GetAdditionsSampleSetOk returns a tuple with the AdditionsSampleSet field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetAdditionsSampleSetOk() (*SampleSet, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AdditionsSampleSet, true
+}
+
+// SetAdditionsSampleSet sets field value
+func (o *HitObject) SetAdditionsSampleSet(v SampleSet) {
+	o.AdditionsSampleSet = v
 }
 
 // GetColor returns the Color field value
@@ -92,6 +176,126 @@ func (o *HitObject) SetColor(v Color4) {
 	o.Color = v
 }
 
+// GetColorIndex returns the ColorIndex field value
+func (o *HitObject) GetColorIndex() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ColorIndex
+}
+
+// GetColorIndexOk returns a tuple with the ColorIndex field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetColorIndexOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ColorIndex, true
+}
+
+// SetColorIndex sets field value
+func (o *HitObject) SetColorIndex(v int32) {
+	o.ColorIndex = v
+}
+
+// GetComboIndex returns the ComboIndex field value
+func (o *HitObject) GetComboIndex() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ComboIndex
+}
+
+// GetComboIndexOk returns a tuple with the ComboIndex field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetComboIndexOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ComboIndex, true
+}
+
+// SetComboIndex sets field value
+func (o *HitObject) SetComboIndex(v int32) {
+	o.ComboIndex = v
+}
+
+// GetComboOffset returns the ComboOffset field value
+func (o *HitObject) GetComboOffset() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ComboOffset
+}
+
+// GetComboOffsetOk returns a tuple with the ComboOffset field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetComboOffsetOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ComboOffset, true
+}
+
+// SetComboOffset sets field value
+func (o *HitObject) SetComboOffset(v int32) {
+	o.ComboOffset = v
+}
+
+// GetCustomSampleSet returns the CustomSampleSet field value
+func (o *HitObject) GetCustomSampleSet() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.CustomSampleSet
+}
+
+// GetCustomSampleSetOk returns a tuple with the CustomSampleSet field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetCustomSampleSetOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CustomSampleSet, true
+}
+
+// SetCustomSampleSet sets field value
+func (o *HitObject) SetCustomSampleSet(v int32) {
+	o.CustomSampleSet = v
+}
+
+// GetEndPosition returns the EndPosition field value
+func (o *HitObject) GetEndPosition() Vector2 {
+	if o == nil {
+		var ret Vector2
+		return ret
+	}
+
+	return o.EndPosition
+}
+
+// GetEndPositionOk returns a tuple with the EndPosition field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetEndPositionOk() (*Vector2, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.EndPosition, true
+}
+
+// SetEndPosition sets field value
+func (o *HitObject) SetEndPosition(v Vector2) {
+	o.EndPosition = v
+}
+
 // GetEndTime returns the EndTime field value
 func (o *HitObject) GetEndTime() float64 {
 	if o == nil {
@@ -114,6 +318,30 @@ func (o *HitObject) GetEndTimeOk() (*float64, bool) {
 // SetEndTime sets field value
 func (o *HitObject) SetEndTime(v float64) {
 	o.EndTime = v
+}
+
+// GetFlags returns the Flags field value
+func (o *HitObject) GetFlags() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Flags
+}
+
+// GetFlagsOk returns a tuple with the Flags field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetFlagsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Flags, true
+}
+
+// SetFlags sets field value
+func (o *HitObject) SetFlags(v int32) {
+	o.Flags = v
 }
 
 // GetKind returns the Kind field value
@@ -162,6 +390,54 @@ func (o *HitObject) GetNewComboOk() (*bool, bool) {
 // SetNewCombo sets field value
 func (o *HitObject) SetNewCombo(v bool) {
 	o.NewCombo = v
+}
+
+// GetSamplePath returns the SamplePath field value
+func (o *HitObject) GetSamplePath() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SamplePath
+}
+
+// GetSamplePathOk returns a tuple with the SamplePath field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetSamplePathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SamplePath, true
+}
+
+// SetSamplePath sets field value
+func (o *HitObject) SetSamplePath(v string) {
+	o.SamplePath = v
+}
+
+// GetSampleSet returns the SampleSet field value
+func (o *HitObject) GetSampleSet() SampleSet {
+	if o == nil {
+		var ret SampleSet
+		return ret
+	}
+
+	return o.SampleSet
+}
+
+// GetSampleSetOk returns a tuple with the SampleSet field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetSampleSetOk() (*SampleSet, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SampleSet, true
+}
+
+// SetSampleSet sets field value
+func (o *HitObject) SetSampleSet(v SampleSet) {
+	o.SampleSet = v
 }
 
 // GetSlider returns the Slider field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -231,6 +507,30 @@ func (o *HitObject) SetStackHeight(v int32) {
 	o.StackHeight = v
 }
 
+// GetStackOffset returns the StackOffset field value
+func (o *HitObject) GetStackOffset() Vector2 {
+	if o == nil {
+		var ret Vector2
+		return ret
+	}
+
+	return o.StackOffset
+}
+
+// GetStackOffsetOk returns a tuple with the StackOffset field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetStackOffsetOk() (*Vector2, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.StackOffset, true
+}
+
+// SetStackOffset sets field value
+func (o *HitObject) SetStackOffset(v Vector2) {
+	o.StackOffset = v
+}
+
 // GetStartTime returns the StartTime field value
 func (o *HitObject) GetStartTime() float64 {
 	if o == nil {
@@ -253,6 +553,30 @@ func (o *HitObject) GetStartTimeOk() (*float64, bool) {
 // SetStartTime sets field value
 func (o *HitObject) SetStartTime(v float64) {
 	o.StartTime = v
+}
+
+// GetVolume returns the Volume field value
+func (o *HitObject) GetVolume() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.Volume
+}
+
+// GetVolumeOk returns a tuple with the Volume field value
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetVolumeOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Volume, true
+}
+
+// SetVolume sets field value
+func (o *HitObject) SetVolume(v float64) {
+	o.Volume = v
 }
 
 // GetX returns the X field value
@@ -313,15 +637,27 @@ func (o HitObject) MarshalJSON() ([]byte, error) {
 
 func (o HitObject) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["additions"] = o.Additions
+	toSerialize["additionsSampleSet"] = o.AdditionsSampleSet
 	toSerialize["color"] = o.Color
+	toSerialize["colorIndex"] = o.ColorIndex
+	toSerialize["comboIndex"] = o.ComboIndex
+	toSerialize["comboOffset"] = o.ComboOffset
+	toSerialize["customSampleSet"] = o.CustomSampleSet
+	toSerialize["endPosition"] = o.EndPosition
 	toSerialize["endTime"] = o.EndTime
+	toSerialize["flags"] = o.Flags
 	toSerialize["kind"] = o.Kind
 	toSerialize["newCombo"] = o.NewCombo
+	toSerialize["samplePath"] = o.SamplePath
+	toSerialize["sampleSet"] = o.SampleSet
 	if o.Slider.IsSet() {
 		toSerialize["slider"] = o.Slider.Get()
 	}
 	toSerialize["stackHeight"] = o.StackHeight
+	toSerialize["stackOffset"] = o.StackOffset
 	toSerialize["startTime"] = o.StartTime
+	toSerialize["volume"] = o.Volume
 	toSerialize["x"] = o.X
 	toSerialize["y"] = o.Y
 	return toSerialize, nil
@@ -332,12 +668,24 @@ func (o *HitObject) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"additions",
+		"additionsSampleSet",
 		"color",
+		"colorIndex",
+		"comboIndex",
+		"comboOffset",
+		"customSampleSet",
+		"endPosition",
 		"endTime",
+		"flags",
 		"kind",
 		"newCombo",
+		"samplePath",
+		"sampleSet",
 		"stackHeight",
+		"stackOffset",
 		"startTime",
+		"volume",
 		"x",
 		"y",
 	}

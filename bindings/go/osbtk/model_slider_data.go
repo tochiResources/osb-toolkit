@@ -27,8 +27,16 @@ type SliderData struct {
 	CurveType string `json:"curveType"`
 	// The pixel length.
 	PixelLength float64 `json:"pixelLength"`
-	// The repeat count.
+	// The number of repeats after the initial slide.
+	RepeatCount int32 `json:"repeatCount"`
+	// The number of slides (osu! `slides`).
 	Repeats int32 `json:"repeats"`
+	// The final slider tip position.
+	TipPosition Vector2 `json:"tipPosition"`
+	// The number of slider travel segments.
+	TravelCount int32 `json:"travelCount"`
+	// The duration of one travel segment in milliseconds.
+	TravelDuration float64 `json:"travelDuration"`
 }
 
 type _SliderData SliderData
@@ -37,12 +45,16 @@ type _SliderData SliderData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSliderData(controlPoints []Vector2, curveType string, pixelLength float64, repeats int32) *SliderData {
+func NewSliderData(controlPoints []Vector2, curveType string, pixelLength float64, repeatCount int32, repeats int32, tipPosition Vector2, travelCount int32, travelDuration float64) *SliderData {
 	this := SliderData{}
 	this.ControlPoints = controlPoints
 	this.CurveType = curveType
 	this.PixelLength = pixelLength
+	this.RepeatCount = repeatCount
 	this.Repeats = repeats
+	this.TipPosition = tipPosition
+	this.TravelCount = travelCount
+	this.TravelDuration = travelDuration
 	return &this
 }
 
@@ -126,6 +138,30 @@ func (o *SliderData) SetPixelLength(v float64) {
 	o.PixelLength = v
 }
 
+// GetRepeatCount returns the RepeatCount field value
+func (o *SliderData) GetRepeatCount() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.RepeatCount
+}
+
+// GetRepeatCountOk returns a tuple with the RepeatCount field value
+// and a boolean to check if the value has been set.
+func (o *SliderData) GetRepeatCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.RepeatCount, true
+}
+
+// SetRepeatCount sets field value
+func (o *SliderData) SetRepeatCount(v int32) {
+	o.RepeatCount = v
+}
+
 // GetRepeats returns the Repeats field value
 func (o *SliderData) GetRepeats() int32 {
 	if o == nil {
@@ -150,6 +186,78 @@ func (o *SliderData) SetRepeats(v int32) {
 	o.Repeats = v
 }
 
+// GetTipPosition returns the TipPosition field value
+func (o *SliderData) GetTipPosition() Vector2 {
+	if o == nil {
+		var ret Vector2
+		return ret
+	}
+
+	return o.TipPosition
+}
+
+// GetTipPositionOk returns a tuple with the TipPosition field value
+// and a boolean to check if the value has been set.
+func (o *SliderData) GetTipPositionOk() (*Vector2, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TipPosition, true
+}
+
+// SetTipPosition sets field value
+func (o *SliderData) SetTipPosition(v Vector2) {
+	o.TipPosition = v
+}
+
+// GetTravelCount returns the TravelCount field value
+func (o *SliderData) GetTravelCount() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.TravelCount
+}
+
+// GetTravelCountOk returns a tuple with the TravelCount field value
+// and a boolean to check if the value has been set.
+func (o *SliderData) GetTravelCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TravelCount, true
+}
+
+// SetTravelCount sets field value
+func (o *SliderData) SetTravelCount(v int32) {
+	o.TravelCount = v
+}
+
+// GetTravelDuration returns the TravelDuration field value
+func (o *SliderData) GetTravelDuration() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.TravelDuration
+}
+
+// GetTravelDurationOk returns a tuple with the TravelDuration field value
+// and a boolean to check if the value has been set.
+func (o *SliderData) GetTravelDurationOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TravelDuration, true
+}
+
+// SetTravelDuration sets field value
+func (o *SliderData) SetTravelDuration(v float64) {
+	o.TravelDuration = v
+}
+
 func (o SliderData) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -163,7 +271,11 @@ func (o SliderData) ToMap() (map[string]interface{}, error) {
 	toSerialize["controlPoints"] = o.ControlPoints
 	toSerialize["curveType"] = o.CurveType
 	toSerialize["pixelLength"] = o.PixelLength
+	toSerialize["repeatCount"] = o.RepeatCount
 	toSerialize["repeats"] = o.Repeats
+	toSerialize["tipPosition"] = o.TipPosition
+	toSerialize["travelCount"] = o.TravelCount
+	toSerialize["travelDuration"] = o.TravelDuration
 	return toSerialize, nil
 }
 
@@ -175,7 +287,11 @@ func (o *SliderData) UnmarshalJSON(data []byte) (err error) {
 		"controlPoints",
 		"curveType",
 		"pixelLength",
+		"repeatCount",
 		"repeats",
+		"tipPosition",
+		"travelCount",
+		"travelDuration",
 	}
 
 	allProperties := make(map[string]interface{})

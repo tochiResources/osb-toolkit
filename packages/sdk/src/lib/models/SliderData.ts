@@ -40,9 +40,25 @@ export interface SliderData {
      */
     pixelLength: number;
     /**
-     * The repeat count.
+     * The number of repeats after the initial slide.
+     */
+    repeatCount: number;
+    /**
+     * The number of slides (osu! `slides`).
      */
     repeats: number;
+    /**
+     * The final slider tip position.
+     */
+    tipPosition: Vector2;
+    /**
+     * The number of slider travel segments.
+     */
+    travelCount: number;
+    /**
+     * The duration of one travel segment in milliseconds.
+     */
+    travelDuration: number;
 }
 
 /**
@@ -52,7 +68,11 @@ export function instanceOfSliderData(value: object): value is SliderData {
     if (!('controlPoints' in value) || value['controlPoints'] === undefined) return false;
     if (!('curveType' in value) || value['curveType'] === undefined) return false;
     if (!('pixelLength' in value) || value['pixelLength'] === undefined) return false;
+    if (!('repeatCount' in value) || value['repeatCount'] === undefined) return false;
     if (!('repeats' in value) || value['repeats'] === undefined) return false;
+    if (!('tipPosition' in value) || value['tipPosition'] === undefined) return false;
+    if (!('travelCount' in value) || value['travelCount'] === undefined) return false;
+    if (!('travelDuration' in value) || value['travelDuration'] === undefined) return false;
     return true;
 }
 
@@ -69,7 +89,11 @@ export function SliderDataFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'controlPoints': ((json['controlPoints'] as Array<any>).map(Vector2FromJSON)),
         'curveType': json['curveType'],
         'pixelLength': json['pixelLength'],
+        'repeatCount': json['repeatCount'],
         'repeats': json['repeats'],
+        'tipPosition': Vector2FromJSON(json['tipPosition']),
+        'travelCount': json['travelCount'],
+        'travelDuration': json['travelDuration'],
     };
 }
 
@@ -87,7 +111,11 @@ export function SliderDataToJSONTyped(value?: SliderData | null, ignoreDiscrimin
         'controlPoints': ((value['controlPoints'] as Array<any>).map(Vector2ToJSON)),
         'curveType': value['curveType'],
         'pixelLength': value['pixelLength'],
+        'repeatCount': value['repeatCount'],
         'repeats': value['repeats'],
+        'tipPosition': Vector2ToJSON(value['tipPosition']),
+        'travelCount': value['travelCount'],
+        'travelDuration': value['travelDuration'],
     };
 }
 

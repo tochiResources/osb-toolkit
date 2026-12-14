@@ -1,5 +1,6 @@
 use crate::math::{Color4, Vec2};
 
+use super::control_point::SampleSet;
 use super::slider::SliderPath;
 
 /// The kind-specific data of a hit object.
@@ -25,8 +26,24 @@ pub struct HitObject {
     pub stack_offset: Vec2,
     /// The combo colour assigned to this object.
     pub color: Color4,
+    /// The raw osu! object-type/flags bitfield.
+    pub flags: u32,
+    /// The raw osu! hit-sound bitfield.
+    pub additions: u32,
+    /// The active sample set for this object.
+    pub sample_set: SampleSet,
+    /// The sample set for the object's hitsound additions.
+    pub additions_sample_set: SampleSet,
+    /// The custom sample-set index.
+    pub custom_sample_set: i32,
+    /// The sample volume (`0..=100`).
+    pub volume: f64,
+    /// The optional custom sample filename.
+    pub sample_path: String,
     /// Whether this object starts a new combo (osu! `kind` bit 2).
     pub new_combo: bool,
+    /// The combo offset encoded in the object flags (`0..=7`).
+    pub combo_offset: i32,
     pub combo_index: usize,
     pub combo_color_index: usize,
 }
@@ -42,7 +59,15 @@ impl HitObject {
             stack_height: 0,
             stack_offset: Vec2::ZERO,
             color: Color4::WHITE,
+            flags: 0,
+            additions: 0,
+            sample_set: SampleSet::Normal,
+            additions_sample_set: SampleSet::Normal,
+            custom_sample_set: 0,
+            volume: 100.0,
+            sample_path: String::new(),
             new_combo: false,
+            combo_offset: 0,
             combo_index: 0,
             combo_color_index: 0,
         }

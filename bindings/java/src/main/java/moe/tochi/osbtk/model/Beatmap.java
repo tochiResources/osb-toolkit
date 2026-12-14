@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.BeatmapBreak;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.ControlPoint;
 import moe.tochi.osbtk.model.HitObject;
@@ -77,6 +78,16 @@ public class Beatmap {
   @javax.annotation.Nullable
   private String backgroundPath;
 
+  public static final String SERIALIZED_NAME_BOOKMARKS = "bookmarks";
+  @SerializedName(SERIALIZED_NAME_BOOKMARKS)
+  @javax.annotation.Nonnull
+  private List<Double> bookmarks = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_BREAKS = "breaks";
+  @SerializedName(SERIALIZED_NAME_BREAKS)
+  @javax.annotation.Nonnull
+  private List<BeatmapBreak> breaks = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_CIRCLE_SIZE = "circleSize";
   @SerializedName(SERIALIZED_NAME_CIRCLE_SIZE)
   @javax.annotation.Nonnull
@@ -101,6 +112,16 @@ public class Beatmap {
   @SerializedName(SERIALIZED_NAME_HIT_OBJECTS)
   @javax.annotation.Nonnull
   private List<HitObject> hitObjects = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_HP_DRAIN_RATE = "hpDrainRate";
+  @SerializedName(SERIALIZED_NAME_HP_DRAIN_RATE)
+  @javax.annotation.Nonnull
+  private Double hpDrainRate;
+
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  @javax.annotation.Nonnull
+  private Long id;
 
   public static final String SERIALIZED_NAME_MODE = "mode";
   @SerializedName(SERIALIZED_NAME_MODE)
@@ -221,6 +242,60 @@ public class Beatmap {
   }
 
 
+  public Beatmap bookmarks(@javax.annotation.Nonnull List<Double> bookmarks) {
+    this.bookmarks = bookmarks;
+    return this;
+  }
+
+  public Beatmap addBookmarksItem(Double bookmarksItem) {
+    if (this.bookmarks == null) {
+      this.bookmarks = new ArrayList<>();
+    }
+    this.bookmarks.add(bookmarksItem);
+    return this;
+  }
+
+  /**
+   * Editor bookmark timestamps in milliseconds.
+   * @return bookmarks
+   */
+  @javax.annotation.Nonnull
+  public List<Double> getBookmarks() {
+    return bookmarks;
+  }
+
+  public void setBookmarks(@javax.annotation.Nonnull List<Double> bookmarks) {
+    this.bookmarks = bookmarks;
+  }
+
+
+  public Beatmap breaks(@javax.annotation.Nonnull List<BeatmapBreak> breaks) {
+    this.breaks = breaks;
+    return this;
+  }
+
+  public Beatmap addBreaksItem(BeatmapBreak breaksItem) {
+    if (this.breaks == null) {
+      this.breaks = new ArrayList<>();
+    }
+    this.breaks.add(breaksItem);
+    return this;
+  }
+
+  /**
+   * Break intervals from &#x60;[Events]&#x60;.
+   * @return breaks
+   */
+  @javax.annotation.Nonnull
+  public List<BeatmapBreak> getBreaks() {
+    return breaks;
+  }
+
+  public void setBreaks(@javax.annotation.Nonnull List<BeatmapBreak> breaks) {
+    this.breaks = breaks;
+  }
+
+
   public Beatmap circleSize(@javax.annotation.Nonnull Double circleSize) {
     this.circleSize = circleSize;
     return this;
@@ -330,6 +405,44 @@ public class Beatmap {
 
   public void setHitObjects(@javax.annotation.Nonnull List<HitObject> hitObjects) {
     this.hitObjects = hitObjects;
+  }
+
+
+  public Beatmap hpDrainRate(@javax.annotation.Nonnull Double hpDrainRate) {
+    this.hpDrainRate = hpDrainRate;
+    return this;
+  }
+
+  /**
+   * HP drain rate.
+   * @return hpDrainRate
+   */
+  @javax.annotation.Nonnull
+  public Double getHpDrainRate() {
+    return hpDrainRate;
+  }
+
+  public void setHpDrainRate(@javax.annotation.Nonnull Double hpDrainRate) {
+    this.hpDrainRate = hpDrainRate;
+  }
+
+
+  public Beatmap id(@javax.annotation.Nonnull Long id) {
+    this.id = id;
+    return this;
+  }
+
+  /**
+   * The beatmap id from &#x60;[Metadata]&#x60;.
+   * @return id
+   */
+  @javax.annotation.Nonnull
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(@javax.annotation.Nonnull Long id) {
+    this.id = id;
   }
 
 
@@ -508,11 +621,15 @@ public class Beatmap {
         Objects.equals(this.artist, beatmap.artist) &&
         Objects.equals(this.audioFilename, beatmap.audioFilename) &&
         Objects.equals(this.backgroundPath, beatmap.backgroundPath) &&
+        Objects.equals(this.bookmarks, beatmap.bookmarks) &&
+        Objects.equals(this.breaks, beatmap.breaks) &&
         Objects.equals(this.circleSize, beatmap.circleSize) &&
         Objects.equals(this.comboColors, beatmap.comboColors) &&
         Objects.equals(this.creator, beatmap.creator) &&
         Objects.equals(this.formatVersion, beatmap.formatVersion) &&
         Objects.equals(this.hitObjects, beatmap.hitObjects) &&
+        Objects.equals(this.hpDrainRate, beatmap.hpDrainRate) &&
+        Objects.equals(this.id, beatmap.id) &&
         Objects.equals(this.mode, beatmap.mode) &&
         Objects.equals(this.overallDifficulty, beatmap.overallDifficulty) &&
         Objects.equals(this.sliderMultiplier, beatmap.sliderMultiplier) &&
@@ -529,7 +646,7 @@ public class Beatmap {
 
   @Override
   public int hashCode() {
-    return Objects.hash(approachRate, artist, audioFilename, backgroundPath, circleSize, comboColors, creator, formatVersion, hitObjects, mode, overallDifficulty, sliderMultiplier, sliderTickRate, stackLeniency, timingPoints, title, version);
+    return Objects.hash(approachRate, artist, audioFilename, backgroundPath, bookmarks, breaks, circleSize, comboColors, creator, formatVersion, hitObjects, hpDrainRate, id, mode, overallDifficulty, sliderMultiplier, sliderTickRate, stackLeniency, timingPoints, title, version);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -547,11 +664,15 @@ public class Beatmap {
     sb.append("    artist: ").append(toIndentedString(artist)).append("\n");
     sb.append("    audioFilename: ").append(toIndentedString(audioFilename)).append("\n");
     sb.append("    backgroundPath: ").append(toIndentedString(backgroundPath)).append("\n");
+    sb.append("    bookmarks: ").append(toIndentedString(bookmarks)).append("\n");
+    sb.append("    breaks: ").append(toIndentedString(breaks)).append("\n");
     sb.append("    circleSize: ").append(toIndentedString(circleSize)).append("\n");
     sb.append("    comboColors: ").append(toIndentedString(comboColors)).append("\n");
     sb.append("    creator: ").append(toIndentedString(creator)).append("\n");
     sb.append("    formatVersion: ").append(toIndentedString(formatVersion)).append("\n");
     sb.append("    hitObjects: ").append(toIndentedString(hitObjects)).append("\n");
+    sb.append("    hpDrainRate: ").append(toIndentedString(hpDrainRate)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    overallDifficulty: ").append(toIndentedString(overallDifficulty)).append("\n");
     sb.append("    sliderMultiplier: ").append(toIndentedString(sliderMultiplier)).append("\n");
@@ -578,10 +699,10 @@ public class Beatmap {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("approachRate", "artist", "audioFilename", "backgroundPath", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "mode", "overallDifficulty", "sliderMultiplier", "sliderTickRate", "stackLeniency", "timingPoints", "title", "version"));
+    openapiFields = new HashSet<String>(Arrays.asList("approachRate", "artist", "audioFilename", "backgroundPath", "bookmarks", "breaks", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "hpDrainRate", "id", "mode", "overallDifficulty", "sliderMultiplier", "sliderTickRate", "stackLeniency", "timingPoints", "title", "version"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("approachRate", "artist", "audioFilename", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "mode", "overallDifficulty", "sliderMultiplier", "sliderTickRate", "stackLeniency", "timingPoints", "title", "version"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("approachRate", "artist", "audioFilename", "bookmarks", "breaks", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "hpDrainRate", "id", "mode", "overallDifficulty", "sliderMultiplier", "sliderTickRate", "stackLeniency", "timingPoints", "title", "version"));
   }
 
   /**
@@ -620,6 +741,22 @@ public class Beatmap {
       }
       if ((jsonObj.get("backgroundPath") != null && !jsonObj.get("backgroundPath").isJsonNull()) && !jsonObj.get("backgroundPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `backgroundPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("backgroundPath").toString()));
+      }
+      // ensure the required json array is present
+      if (jsonObj.get("bookmarks") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("bookmarks").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bookmarks` to be an array in the JSON string but got `%s`", jsonObj.get("bookmarks").toString()));
+      }
+      if (jsonObj.get("breaks") != null) {
+        if (!jsonObj.get("breaks").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `breaks` to be an array in the JSON string but got `%s`", jsonObj.get("breaks").toString()));
+        }
+        JsonArray jsonArraybreaks = jsonObj.getAsJsonArray("breaks");
+        // validate the required field `breaks` (array)
+        for (int i = 0; i < jsonArraybreaks.size(); i++) {
+          BeatmapBreak.validateJsonElement(jsonArraybreaks.get(i));
+        }
       }
       if (jsonObj.get("comboColors") != null) {
         if (!jsonObj.get("comboColors").isJsonArray()) {

@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.beatmap_break import BeatmapBreak
 from osbtk.models.color4 import Color4
 from osbtk.models.control_point import ControlPoint
 from osbtk.models.hit_object import HitObject
@@ -35,11 +36,15 @@ class Beatmap(BaseModel):
     artist: StrictStr = Field(description="The map artist.")
     audio_filename: StrictStr = Field(description="The audio filename referenced by the map.", alias="audioFilename")
     background_path: Optional[StrictStr] = Field(default=None, description="The map's background filename from `[Events]`, if any.", alias="backgroundPath")
+    bookmarks: List[Union[StrictFloat, StrictInt]] = Field(description="Editor bookmark timestamps in milliseconds.")
+    breaks: List[BeatmapBreak] = Field(description="Break intervals from `[Events]`.")
     circle_size: Union[StrictFloat, StrictInt] = Field(description="Circle size.", alias="circleSize")
     combo_colors: List[Color4] = Field(description="Combo colors from `[Colours]` (empty when the map has none).", alias="comboColors")
     creator: StrictStr = Field(description="The map creator.")
     format_version: Annotated[int, Field(strict=True, ge=0)] = Field(description="The `.osu` format version.", alias="formatVersion")
     hit_objects: List[HitObject] = Field(description="The map's hit objects.", alias="hitObjects")
+    hp_drain_rate: Union[StrictFloat, StrictInt] = Field(description="HP drain rate.", alias="hpDrainRate")
+    id: StrictInt = Field(description="The beatmap id from `[Metadata]`.")
     mode: Annotated[int, Field(strict=True, ge=0)] = Field(description="The ruleset mode (`0` = osu!standard, `1` = taiko, `2` = catch, `3` = mania).")
     overall_difficulty: Union[StrictFloat, StrictInt] = Field(description="Overall difficulty.", alias="overallDifficulty")
     slider_multiplier: Union[StrictFloat, StrictInt] = Field(description="Slider velocity multiplier.", alias="sliderMultiplier")
@@ -48,7 +53,7 @@ class Beatmap(BaseModel):
     timing_points: List[ControlPoint] = Field(description="The map's control points.", alias="timingPoints")
     title: StrictStr = Field(description="The map title.")
     version: StrictStr = Field(description="The difficulty name.")
-    __properties: ClassVar[List[str]] = ["approachRate", "artist", "audioFilename", "backgroundPath", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "mode", "overallDifficulty", "sliderMultiplier", "sliderTickRate", "stackLeniency", "timingPoints", "title", "version"]
+    __properties: ClassVar[List[str]] = ["approachRate", "artist", "audioFilename", "backgroundPath", "bookmarks", "breaks", "circleSize", "comboColors", "creator", "formatVersion", "hitObjects", "hpDrainRate", "id", "mode", "overallDifficulty", "sliderMultiplier", "sliderTickRate", "stackLeniency", "timingPoints", "title", "version"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +94,12 @@ class Beatmap(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in breaks (list)
+        _items = []
+        if self.breaks:
+            for _item_breaks in self.breaks:
+                _items.append(_item_breaks.to_dict() if _item_breaks is not None else None)
+            _dict['breaks'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in combo_colors (list)
         _items = []
         if self.combo_colors:
@@ -128,11 +139,15 @@ class Beatmap(BaseModel):
             "artist": obj.get("artist"),
             "audioFilename": obj.get("audioFilename"),
             "backgroundPath": obj.get("backgroundPath"),
+            "bookmarks": obj.get("bookmarks"),
+            "breaks": [BeatmapBreak.from_dict(_item) for _item in obj["breaks"]] if obj.get("breaks") is not None else None,
             "circleSize": obj.get("circleSize"),
             "comboColors": [Color4.from_dict(_item) for _item in obj["comboColors"]] if obj.get("comboColors") is not None else None,
             "creator": obj.get("creator"),
             "formatVersion": obj.get("formatVersion"),
             "hitObjects": [HitObject.from_dict(_item) for _item in obj["hitObjects"]] if obj.get("hitObjects") is not None else None,
+            "hpDrainRate": obj.get("hpDrainRate"),
+            "id": obj.get("id"),
             "mode": obj.get("mode"),
             "overallDifficulty": obj.get("overallDifficulty"),
             "sliderMultiplier": obj.get("sliderMultiplier"),

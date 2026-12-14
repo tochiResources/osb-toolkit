@@ -23,7 +23,9 @@ import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.HitObjectKind;
+import moe.tochi.osbtk.model.SampleSet;
 import moe.tochi.osbtk.model.SliderData;
+import moe.tochi.osbtk.model.Vector2;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -55,15 +57,55 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class HitObject {
+  public static final String SERIALIZED_NAME_ADDITIONS = "additions";
+  @SerializedName(SERIALIZED_NAME_ADDITIONS)
+  @javax.annotation.Nonnull
+  private Integer additions;
+
+  public static final String SERIALIZED_NAME_ADDITIONS_SAMPLE_SET = "additionsSampleSet";
+  @SerializedName(SERIALIZED_NAME_ADDITIONS_SAMPLE_SET)
+  @javax.annotation.Nonnull
+  private SampleSet additionsSampleSet;
+
   public static final String SERIALIZED_NAME_COLOR = "color";
   @SerializedName(SERIALIZED_NAME_COLOR)
   @javax.annotation.Nonnull
   private Color4 color;
 
+  public static final String SERIALIZED_NAME_COLOR_INDEX = "colorIndex";
+  @SerializedName(SERIALIZED_NAME_COLOR_INDEX)
+  @javax.annotation.Nonnull
+  private Integer colorIndex;
+
+  public static final String SERIALIZED_NAME_COMBO_INDEX = "comboIndex";
+  @SerializedName(SERIALIZED_NAME_COMBO_INDEX)
+  @javax.annotation.Nonnull
+  private Integer comboIndex;
+
+  public static final String SERIALIZED_NAME_COMBO_OFFSET = "comboOffset";
+  @SerializedName(SERIALIZED_NAME_COMBO_OFFSET)
+  @javax.annotation.Nonnull
+  private Integer comboOffset;
+
+  public static final String SERIALIZED_NAME_CUSTOM_SAMPLE_SET = "customSampleSet";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_SAMPLE_SET)
+  @javax.annotation.Nonnull
+  private Integer customSampleSet;
+
+  public static final String SERIALIZED_NAME_END_POSITION = "endPosition";
+  @SerializedName(SERIALIZED_NAME_END_POSITION)
+  @javax.annotation.Nonnull
+  private Vector2 endPosition;
+
   public static final String SERIALIZED_NAME_END_TIME = "endTime";
   @SerializedName(SERIALIZED_NAME_END_TIME)
   @javax.annotation.Nonnull
   private Double endTime;
+
+  public static final String SERIALIZED_NAME_FLAGS = "flags";
+  @SerializedName(SERIALIZED_NAME_FLAGS)
+  @javax.annotation.Nonnull
+  private Integer flags;
 
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
@@ -75,6 +117,16 @@ public class HitObject {
   @javax.annotation.Nonnull
   private Boolean newCombo;
 
+  public static final String SERIALIZED_NAME_SAMPLE_PATH = "samplePath";
+  @SerializedName(SERIALIZED_NAME_SAMPLE_PATH)
+  @javax.annotation.Nonnull
+  private String samplePath;
+
+  public static final String SERIALIZED_NAME_SAMPLE_SET = "sampleSet";
+  @SerializedName(SERIALIZED_NAME_SAMPLE_SET)
+  @javax.annotation.Nonnull
+  private SampleSet sampleSet;
+
   public static final String SERIALIZED_NAME_SLIDER = "slider";
   @SerializedName(SERIALIZED_NAME_SLIDER)
   @javax.annotation.Nullable
@@ -85,10 +137,20 @@ public class HitObject {
   @javax.annotation.Nonnull
   private Integer stackHeight;
 
+  public static final String SERIALIZED_NAME_STACK_OFFSET = "stackOffset";
+  @SerializedName(SERIALIZED_NAME_STACK_OFFSET)
+  @javax.annotation.Nonnull
+  private Vector2 stackOffset;
+
   public static final String SERIALIZED_NAME_START_TIME = "startTime";
   @SerializedName(SERIALIZED_NAME_START_TIME)
   @javax.annotation.Nonnull
   private Double startTime;
+
+  public static final String SERIALIZED_NAME_VOLUME = "volume";
+  @SerializedName(SERIALIZED_NAME_VOLUME)
+  @javax.annotation.Nonnull
+  private Double volume;
 
   public static final String SERIALIZED_NAME_X = "x";
   @SerializedName(SERIALIZED_NAME_X)
@@ -102,6 +164,45 @@ public class HitObject {
 
   public HitObject() {
   }
+
+  public HitObject additions(@javax.annotation.Nonnull Integer additions) {
+    this.additions = additions;
+    return this;
+  }
+
+  /**
+   * The raw osu! hit-sound bitfield.
+   * minimum: 0
+   * @return additions
+   */
+  @javax.annotation.Nonnull
+  public Integer getAdditions() {
+    return additions;
+  }
+
+  public void setAdditions(@javax.annotation.Nonnull Integer additions) {
+    this.additions = additions;
+  }
+
+
+  public HitObject additionsSampleSet(@javax.annotation.Nonnull SampleSet additionsSampleSet) {
+    this.additionsSampleSet = additionsSampleSet;
+    return this;
+  }
+
+  /**
+   * The sample set used by the object&#39;s hitsound additions.
+   * @return additionsSampleSet
+   */
+  @javax.annotation.Nonnull
+  public SampleSet getAdditionsSampleSet() {
+    return additionsSampleSet;
+  }
+
+  public void setAdditionsSampleSet(@javax.annotation.Nonnull SampleSet additionsSampleSet) {
+    this.additionsSampleSet = additionsSampleSet;
+  }
+
 
   public HitObject color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
@@ -122,6 +223,101 @@ public class HitObject {
   }
 
 
+  public HitObject colorIndex(@javax.annotation.Nonnull Integer colorIndex) {
+    this.colorIndex = colorIndex;
+    return this;
+  }
+
+  /**
+   * The combo color index.
+   * @return colorIndex
+   */
+  @javax.annotation.Nonnull
+  public Integer getColorIndex() {
+    return colorIndex;
+  }
+
+  public void setColorIndex(@javax.annotation.Nonnull Integer colorIndex) {
+    this.colorIndex = colorIndex;
+  }
+
+
+  public HitObject comboIndex(@javax.annotation.Nonnull Integer comboIndex) {
+    this.comboIndex = comboIndex;
+    return this;
+  }
+
+  /**
+   * The one-based combo number.
+   * @return comboIndex
+   */
+  @javax.annotation.Nonnull
+  public Integer getComboIndex() {
+    return comboIndex;
+  }
+
+  public void setComboIndex(@javax.annotation.Nonnull Integer comboIndex) {
+    this.comboIndex = comboIndex;
+  }
+
+
+  public HitObject comboOffset(@javax.annotation.Nonnull Integer comboOffset) {
+    this.comboOffset = comboOffset;
+    return this;
+  }
+
+  /**
+   * The combo offset encoded in the object flags (&#x60;0..&#x3D;7&#x60;).
+   * @return comboOffset
+   */
+  @javax.annotation.Nonnull
+  public Integer getComboOffset() {
+    return comboOffset;
+  }
+
+  public void setComboOffset(@javax.annotation.Nonnull Integer comboOffset) {
+    this.comboOffset = comboOffset;
+  }
+
+
+  public HitObject customSampleSet(@javax.annotation.Nonnull Integer customSampleSet) {
+    this.customSampleSet = customSampleSet;
+    return this;
+  }
+
+  /**
+   * The custom sample-set index.
+   * @return customSampleSet
+   */
+  @javax.annotation.Nonnull
+  public Integer getCustomSampleSet() {
+    return customSampleSet;
+  }
+
+  public void setCustomSampleSet(@javax.annotation.Nonnull Integer customSampleSet) {
+    this.customSampleSet = customSampleSet;
+  }
+
+
+  public HitObject endPosition(@javax.annotation.Nonnull Vector2 endPosition) {
+    this.endPosition = endPosition;
+    return this;
+  }
+
+  /**
+   * The object&#39;s position at its end time.
+   * @return endPosition
+   */
+  @javax.annotation.Nonnull
+  public Vector2 getEndPosition() {
+    return endPosition;
+  }
+
+  public void setEndPosition(@javax.annotation.Nonnull Vector2 endPosition) {
+    this.endPosition = endPosition;
+  }
+
+
   public HitObject endTime(@javax.annotation.Nonnull Double endTime) {
     this.endTime = endTime;
     return this;
@@ -138,6 +334,26 @@ public class HitObject {
 
   public void setEndTime(@javax.annotation.Nonnull Double endTime) {
     this.endTime = endTime;
+  }
+
+
+  public HitObject flags(@javax.annotation.Nonnull Integer flags) {
+    this.flags = flags;
+    return this;
+  }
+
+  /**
+   * The raw osu! object-type/flags bitfield.
+   * minimum: 0
+   * @return flags
+   */
+  @javax.annotation.Nonnull
+  public Integer getFlags() {
+    return flags;
+  }
+
+  public void setFlags(@javax.annotation.Nonnull Integer flags) {
+    this.flags = flags;
   }
 
 
@@ -179,6 +395,44 @@ public class HitObject {
   }
 
 
+  public HitObject samplePath(@javax.annotation.Nonnull String samplePath) {
+    this.samplePath = samplePath;
+    return this;
+  }
+
+  /**
+   * The optional custom sample filename.
+   * @return samplePath
+   */
+  @javax.annotation.Nonnull
+  public String getSamplePath() {
+    return samplePath;
+  }
+
+  public void setSamplePath(@javax.annotation.Nonnull String samplePath) {
+    this.samplePath = samplePath;
+  }
+
+
+  public HitObject sampleSet(@javax.annotation.Nonnull SampleSet sampleSet) {
+    this.sampleSet = sampleSet;
+    return this;
+  }
+
+  /**
+   * The sample set used by the object.
+   * @return sampleSet
+   */
+  @javax.annotation.Nonnull
+  public SampleSet getSampleSet() {
+    return sampleSet;
+  }
+
+  public void setSampleSet(@javax.annotation.Nonnull SampleSet sampleSet) {
+    this.sampleSet = sampleSet;
+  }
+
+
   public HitObject slider(@javax.annotation.Nullable SliderData slider) {
     this.slider = slider;
     return this;
@@ -217,6 +471,25 @@ public class HitObject {
   }
 
 
+  public HitObject stackOffset(@javax.annotation.Nonnull Vector2 stackOffset) {
+    this.stackOffset = stackOffset;
+    return this;
+  }
+
+  /**
+   * The visual stacking offset in storyboard pixels.
+   * @return stackOffset
+   */
+  @javax.annotation.Nonnull
+  public Vector2 getStackOffset() {
+    return stackOffset;
+  }
+
+  public void setStackOffset(@javax.annotation.Nonnull Vector2 stackOffset) {
+    this.stackOffset = stackOffset;
+  }
+
+
   public HitObject startTime(@javax.annotation.Nonnull Double startTime) {
     this.startTime = startTime;
     return this;
@@ -236,13 +509,32 @@ public class HitObject {
   }
 
 
+  public HitObject volume(@javax.annotation.Nonnull Double volume) {
+    this.volume = volume;
+    return this;
+  }
+
+  /**
+   * The sample volume (&#x60;0..&#x3D;100&#x60;).
+   * @return volume
+   */
+  @javax.annotation.Nonnull
+  public Double getVolume() {
+    return volume;
+  }
+
+  public void setVolume(@javax.annotation.Nonnull Double volume) {
+    this.volume = volume;
+  }
+
+
   public HitObject x(@javax.annotation.Nonnull Double x) {
     this.x = x;
     return this;
   }
 
   /**
-   * Horizontal position in osu! pixels.
+   * Horizontal playfield position in osu! pixels.
    * @return x
    */
   @javax.annotation.Nonnull
@@ -261,7 +553,7 @@ public class HitObject {
   }
 
   /**
-   * Vertical position in osu! pixels.
+   * Vertical playfield position in osu! pixels.
    * @return y
    */
   @javax.annotation.Nonnull
@@ -284,13 +576,25 @@ public class HitObject {
       return false;
     }
     HitObject hitObject = (HitObject) o;
-    return Objects.equals(this.color, hitObject.color) &&
+    return Objects.equals(this.additions, hitObject.additions) &&
+        Objects.equals(this.additionsSampleSet, hitObject.additionsSampleSet) &&
+        Objects.equals(this.color, hitObject.color) &&
+        Objects.equals(this.colorIndex, hitObject.colorIndex) &&
+        Objects.equals(this.comboIndex, hitObject.comboIndex) &&
+        Objects.equals(this.comboOffset, hitObject.comboOffset) &&
+        Objects.equals(this.customSampleSet, hitObject.customSampleSet) &&
+        Objects.equals(this.endPosition, hitObject.endPosition) &&
         Objects.equals(this.endTime, hitObject.endTime) &&
+        Objects.equals(this.flags, hitObject.flags) &&
         Objects.equals(this.kind, hitObject.kind) &&
         Objects.equals(this.newCombo, hitObject.newCombo) &&
+        Objects.equals(this.samplePath, hitObject.samplePath) &&
+        Objects.equals(this.sampleSet, hitObject.sampleSet) &&
         Objects.equals(this.slider, hitObject.slider) &&
         Objects.equals(this.stackHeight, hitObject.stackHeight) &&
+        Objects.equals(this.stackOffset, hitObject.stackOffset) &&
         Objects.equals(this.startTime, hitObject.startTime) &&
+        Objects.equals(this.volume, hitObject.volume) &&
         Objects.equals(this.x, hitObject.x) &&
         Objects.equals(this.y, hitObject.y);
   }
@@ -301,7 +605,7 @@ public class HitObject {
 
   @Override
   public int hashCode() {
-    return Objects.hash(color, endTime, kind, newCombo, slider, stackHeight, startTime, x, y);
+    return Objects.hash(additions, additionsSampleSet, color, colorIndex, comboIndex, comboOffset, customSampleSet, endPosition, endTime, flags, kind, newCombo, samplePath, sampleSet, slider, stackHeight, stackOffset, startTime, volume, x, y);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -315,13 +619,25 @@ public class HitObject {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class HitObject {\n");
+    sb.append("    additions: ").append(toIndentedString(additions)).append("\n");
+    sb.append("    additionsSampleSet: ").append(toIndentedString(additionsSampleSet)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
+    sb.append("    colorIndex: ").append(toIndentedString(colorIndex)).append("\n");
+    sb.append("    comboIndex: ").append(toIndentedString(comboIndex)).append("\n");
+    sb.append("    comboOffset: ").append(toIndentedString(comboOffset)).append("\n");
+    sb.append("    customSampleSet: ").append(toIndentedString(customSampleSet)).append("\n");
+    sb.append("    endPosition: ").append(toIndentedString(endPosition)).append("\n");
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
+    sb.append("    flags: ").append(toIndentedString(flags)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    newCombo: ").append(toIndentedString(newCombo)).append("\n");
+    sb.append("    samplePath: ").append(toIndentedString(samplePath)).append("\n");
+    sb.append("    sampleSet: ").append(toIndentedString(sampleSet)).append("\n");
     sb.append("    slider: ").append(toIndentedString(slider)).append("\n");
     sb.append("    stackHeight: ").append(toIndentedString(stackHeight)).append("\n");
+    sb.append("    stackOffset: ").append(toIndentedString(stackOffset)).append("\n");
     sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
+    sb.append("    volume: ").append(toIndentedString(volume)).append("\n");
     sb.append("    x: ").append(toIndentedString(x)).append("\n");
     sb.append("    y: ").append(toIndentedString(y)).append("\n");
     sb.append("}");
@@ -342,10 +658,10 @@ public class HitObject {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("color", "endTime", "kind", "newCombo", "slider", "stackHeight", "startTime", "x", "y"));
+    openapiFields = new HashSet<String>(Arrays.asList("additions", "additionsSampleSet", "color", "colorIndex", "comboIndex", "comboOffset", "customSampleSet", "endPosition", "endTime", "flags", "kind", "newCombo", "samplePath", "sampleSet", "slider", "stackHeight", "stackOffset", "startTime", "volume", "x", "y"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("color", "endTime", "kind", "newCombo", "stackHeight", "startTime", "x", "y"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("additions", "additionsSampleSet", "color", "colorIndex", "comboIndex", "comboOffset", "customSampleSet", "endPosition", "endTime", "flags", "kind", "newCombo", "samplePath", "sampleSet", "stackHeight", "stackOffset", "startTime", "volume", "x", "y"));
   }
 
   /**
@@ -376,14 +692,25 @@ public class HitObject {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the required field `additionsSampleSet`
+      SampleSet.validateJsonElement(jsonObj.get("additionsSampleSet"));
       // validate the required field `color`
       Color4.validateJsonElement(jsonObj.get("color"));
+      // validate the required field `endPosition`
+      Vector2.validateJsonElement(jsonObj.get("endPosition"));
       // validate the required field `kind`
       HitObjectKind.validateJsonElement(jsonObj.get("kind"));
+      if (!jsonObj.get("samplePath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `samplePath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("samplePath").toString()));
+      }
+      // validate the required field `sampleSet`
+      SampleSet.validateJsonElement(jsonObj.get("sampleSet"));
       // validate the optional field `slider`
       if (jsonObj.get("slider") != null && !jsonObj.get("slider").isJsonNull()) {
         SliderData.validateJsonElement(jsonObj.get("slider"));
       }
+      // validate the required field `stackOffset`
+      Vector2.validateJsonElement(jsonObj.get("stackOffset"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

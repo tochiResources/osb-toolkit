@@ -29,11 +29,21 @@ pub fn export_osu(beatmap: &Beatmap) -> String {
     out.push('\n');
 
     out.push_str("[Metadata]\n");
+    if beatmap.id != 0 {
+        let _ = writeln!(out, "BeatmapID:{}", beatmap.id);
+    }
     let _ = writeln!(out, "Title:{}", beatmap.title);
     let _ = writeln!(out, "Artist:{}", beatmap.artist);
     let _ = writeln!(out, "Creator:{}", beatmap.creator);
     let _ = writeln!(out, "Version:{}", beatmap.version);
     out.push('\n');
+
+    if !beatmap.bookmarks.is_empty() {
+        out.push_str("[Editor]\n");
+        let bookmarks: Vec<String> = beatmap.bookmarks.iter().map(|time| number(*time)).collect();
+        let _ = writeln!(out, "Bookmarks: {}", bookmarks.join(","));
+        out.push('\n');
+    }
 
     out.push_str("[Difficulty]\n");
     let _ = writeln!(out, "ApproachRate:{}", number(beatmap.approach_rate));
@@ -43,6 +53,7 @@ pub fn export_osu(beatmap: &Beatmap) -> String {
         "OverallDifficulty:{}",
         number(beatmap.overall_difficulty)
     );
+    let _ = writeln!(out, "HPDrainRate:{}", number(beatmap.hp_drain_rate));
     let _ = writeln!(
         out,
         "SliderMultiplier:{}",
@@ -55,6 +66,14 @@ pub fn export_osu(beatmap: &Beatmap) -> String {
     let _ = writeln!(out, "//Background and Video events");
     if let Some(background) = &beatmap.background_path {
         let _ = writeln!(out, "0,0,\"{background}\",0,0");
+    }
+    for item in &beatmap.breaks {
+        let _ = writeln!(
+            out,
+            "2,{},{},0",
+            number(item.start_time),
+            number(item.end_time)
+        );
     }
     out.push('\n');
 
@@ -114,13 +133,30 @@ fn timing_point_line(point: &ControlPoint) -> String {
         -100.0 / point.speed_multiplier.max(1e-6)
     };
     let uninherited = if point.timing_change { 1 } else { 0 };
-    let effects = point.effect_flags | if point.omit_first_bar_line { 8 } else { 0 };
+    let effects = point.effect_flags
+        | if point.is_kiai { 1 } else { 0 }
+        | if point.omit_first_bar_line { 8 } else { 0 };
     format!(
-        "{},{},4,0,0,100,{},{}",
+        "{},{},{},{},{},{},{},{}",
         number(point.time),
         number(beat),
+        point.beat_per_measure,
+        point.sample_set.index(),
+        point.custom_sample_set,
+        number(point.volume),
         uninherited,
         effects
+    )
+}
+
+fn hit_sample(object: &HitObject) -> String {
+    format!(
+        "{}:{}:{}:{}:{}",
+        object.sample_set.index(),
+        object.additions_sample_set.index(),
+        object.custom_sample_set,
+        number(object.volume),
+        object.sample_path
     )
 }
 
@@ -128,14 +164,16 @@ fn hit_object_line(object: &HitObject) -> String {
     let (x, y) = (number(object.position.x), number(object.position.y));
     let time = number(object.start_time);
     let new_combo = if object.new_combo { 4 } else { 0 };
+    let sample = hit_sample(object);
+    let additions = object.additions;
     match &object.kind {
         HitObjectKind::Circle => {
-            format!("{x},{y},{time},{},0,0:0:0:0:", 1 | new_combo)
+            format!("{x},{y},{time},{},{additions},{sample}", 1 | new_combo)
         }
         HitObjectKind::Slider(path) => {
             let definition = slider_definition(path);
             format!(
-                "{x},{y},{time},{},0,{},{},{}",
+                "{x},{y},{time},{},{additions},{},{},{},{sample}",
                 { 2 | new_combo },
                 definition,
                 object.repeats.max(1),
@@ -143,12 +181,12 @@ fn hit_object_line(object: &HitObject) -> String {
             )
         }
         HitObjectKind::Spinner => format!(
-            "{x},{y},{time},{},0,{}",
+            "{x},{y},{time},{},{additions},{},{sample}",
             8 | new_combo,
             number(object.end_time)
         ),
         HitObjectKind::Hold => format!(
-            "{x},{y},{time},{},0,{}:0:0:0:0:",
+            "{x},{y},{time},{},{additions},{}:{sample}",
             { 128 | new_combo },
             number(object.end_time)
         ),
@@ -204,5 +242,43 @@ mod tests {
         assert_eq!(round_trip.hit_objects.len(), beatmap.hit_objects.len());
         assert_eq!(round_trip.background_path, beatmap.background_path);
         assert_eq!(round_trip.hit_objects[1].repeats, 2);
+
+        let mut beatmap = beatmap;
+        beatmap.id = 7;
+        beatmap.hp_drain_rate = 6.5;
+        beatmap.bookmarks = vec![100.0, 250.5];
+        beatmap.breaks.push(crate::mapset::BeatmapBreak {
+            start_time: 500.0,
+            end_time: 1500.0,
+        });
+        beatmap.timing_points[0].beat_per_measure = 3;
+        beatmap.timing_points[0].sample_set = crate::mapset::SampleSet::Soft;
+        beatmap.timing_points[0].custom_sample_set = 2;
+        beatmap.timing_points[0].volume = 70.0;
+        beatmap.timing_points[0].is_kiai = true;
+        let object = &mut beatmap.hit_objects[0];
+        object.additions = 4;
+        object.sample_set = crate::mapset::SampleSet::Drum;
+        object.custom_sample_set = 3;
+        object.volume = 55.0;
+        object.sample_path = "hit.wav".to_string();
+        let round_trip = parse_osu(&export_osu(&beatmap)).unwrap();
+        assert_eq!(round_trip.id, 7);
+        assert_eq!(round_trip.hp_drain_rate, 6.5);
+        assert_eq!(round_trip.bookmarks, vec![100.0, 250.5]);
+        assert_eq!(round_trip.breaks.len(), 1);
+        assert_eq!(round_trip.breaks[0].end_time, 1500.0);
+        assert_eq!(round_trip.timing_points[0].beat_per_measure, 3);
+        assert_eq!(
+            round_trip.timing_points[0].sample_set,
+            crate::mapset::SampleSet::Soft
+        );
+        assert!(round_trip.timing_points[0].is_kiai);
+        let object = &round_trip.hit_objects[0];
+        assert_eq!(object.additions, 4);
+        assert_eq!(object.sample_set, crate::mapset::SampleSet::Drum);
+        assert_eq!(object.custom_sample_set, 3);
+        assert_eq!(object.volume, 55.0);
+        assert_eq!(object.sample_path, "hit.wav");
     }
 }

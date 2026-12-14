@@ -17,11 +17,14 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from osbtk.models.color4 import Color4
 from osbtk.models.hit_object_kind import HitObjectKind
+from osbtk.models.sample_set import SampleSet
 from osbtk.models.slider_data import SliderData
+from osbtk.models.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,16 +33,28 @@ class HitObject(BaseModel):
     """
     A single beatmap hit object.
     """ # noqa: E501
+    additions: Annotated[int, Field(strict=True, ge=0)] = Field(description="The raw osu! hit-sound bitfield.")
+    additions_sample_set: SampleSet = Field(description="The sample set used by the object's hitsound additions.", alias="additionsSampleSet")
     color: Color4 = Field(description="The combo color assigned to the object.")
+    color_index: StrictInt = Field(description="The combo color index.", alias="colorIndex")
+    combo_index: StrictInt = Field(description="The one-based combo number.", alias="comboIndex")
+    combo_offset: StrictInt = Field(description="The combo offset encoded in the object flags (`0..=7`).", alias="comboOffset")
+    custom_sample_set: StrictInt = Field(description="The custom sample-set index.", alias="customSampleSet")
+    end_position: Vector2 = Field(description="The object's position at its end time.", alias="endPosition")
     end_time: Union[StrictFloat, StrictInt] = Field(description="The object's end time in milliseconds (equal to `start_time` for circles).", alias="endTime")
+    flags: Annotated[int, Field(strict=True, ge=0)] = Field(description="The raw osu! object-type/flags bitfield.")
     kind: HitObjectKind = Field(description="The object kind.")
     new_combo: StrictBool = Field(description="Whether the object starts a new combo.", alias="newCombo")
+    sample_path: StrictStr = Field(description="The optional custom sample filename.", alias="samplePath")
+    sample_set: SampleSet = Field(description="The sample set used by the object.", alias="sampleSet")
     slider: Optional[SliderData] = Field(default=None, description="Slider geometry, when the object is a slider.")
     stack_height: StrictInt = Field(description="The stacking height used for visual offsets.", alias="stackHeight")
+    stack_offset: Vector2 = Field(description="The visual stacking offset in storyboard pixels.", alias="stackOffset")
     start_time: Union[StrictFloat, StrictInt] = Field(description="The object's start time in milliseconds.", alias="startTime")
-    x: Union[StrictFloat, StrictInt] = Field(description="Horizontal position in osu! pixels.")
-    y: Union[StrictFloat, StrictInt] = Field(description="Vertical position in osu! pixels.")
-    __properties: ClassVar[List[str]] = ["color", "endTime", "kind", "newCombo", "slider", "stackHeight", "startTime", "x", "y"]
+    volume: Union[StrictFloat, StrictInt] = Field(description="The sample volume (`0..=100`).")
+    x: Union[StrictFloat, StrictInt] = Field(description="Horizontal playfield position in osu! pixels.")
+    y: Union[StrictFloat, StrictInt] = Field(description="Vertical playfield position in osu! pixels.")
+    __properties: ClassVar[List[str]] = ["additions", "additionsSampleSet", "color", "colorIndex", "comboIndex", "comboOffset", "customSampleSet", "endPosition", "endTime", "flags", "kind", "newCombo", "samplePath", "sampleSet", "slider", "stackHeight", "stackOffset", "startTime", "volume", "x", "y"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,9 +98,15 @@ class HitObject(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of color
         if self.color:
             _dict['color'] = self.color.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of end_position
+        if self.end_position:
+            _dict['endPosition'] = self.end_position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of slider
         if self.slider:
             _dict['slider'] = self.slider.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of stack_offset
+        if self.stack_offset:
+            _dict['stackOffset'] = self.stack_offset.to_dict()
         # set to None if slider (nullable) is None
         # and model_fields_set contains the field
         if self.slider is None and "slider" in self.model_fields_set:
@@ -103,13 +124,25 @@ class HitObject(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "additions": obj.get("additions"),
+            "additionsSampleSet": obj.get("additionsSampleSet"),
             "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
+            "colorIndex": obj.get("colorIndex"),
+            "comboIndex": obj.get("comboIndex"),
+            "comboOffset": obj.get("comboOffset"),
+            "customSampleSet": obj.get("customSampleSet"),
+            "endPosition": Vector2.from_dict(obj["endPosition"]) if obj.get("endPosition") is not None else None,
             "endTime": obj.get("endTime"),
+            "flags": obj.get("flags"),
             "kind": obj.get("kind"),
             "newCombo": obj.get("newCombo"),
+            "samplePath": obj.get("samplePath"),
+            "sampleSet": obj.get("sampleSet"),
             "slider": SliderData.from_dict(obj["slider"]) if obj.get("slider") is not None else None,
             "stackHeight": obj.get("stackHeight"),
+            "stackOffset": Vector2.from_dict(obj["stackOffset"]) if obj.get("stackOffset") is not None else None,
             "startTime": obj.get("startTime"),
+            "volume": obj.get("volume"),
             "x": obj.get("x"),
             "y": obj.get("y")
         })

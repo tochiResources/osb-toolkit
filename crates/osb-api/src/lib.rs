@@ -47,8 +47,8 @@ pub use image_gen::{
     RenderShapesRequest, RgbaColor, Shape, ShapeKind, ShapePatternKind,
 };
 pub use mapset::{
-    Beatmap, ControlPoint, ExportOsuRequest, ExportOsuResult, HitObject, OszExportRequest,
-    OszImportRequest, SliderData,
+    Beatmap, BeatmapBreak, ControlPoint, ExportOsuRequest, ExportOsuResult, HitObject,
+    OszExportRequest, OszImportRequest, SampleSet, SliderData,
 };
 pub use math::{Box2, Color4, Matrix4, Quaternion, Vector2, Vector3, Vector4};
 pub use math_ops::{MathRequest, MathResult};

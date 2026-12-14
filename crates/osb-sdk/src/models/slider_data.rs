@@ -23,9 +23,21 @@ pub struct SliderData {
     /// The pixel length.
     #[serde(rename = "pixelLength")]
     pub pixel_length: f64,
-    /// The repeat count.
+    /// The number of repeats after the initial slide.
+    #[serde(rename = "repeatCount")]
+    pub repeat_count: i32,
+    /// The number of slides (osu! `slides`).
     #[serde(rename = "repeats")]
     pub repeats: i32,
+    /// The final slider tip position.
+    #[serde(rename = "tipPosition")]
+    pub tip_position: Box<models::Vector2>,
+    /// The number of slider travel segments.
+    #[serde(rename = "travelCount")]
+    pub travel_count: i32,
+    /// The duration of one travel segment in milliseconds.
+    #[serde(rename = "travelDuration")]
+    pub travel_duration: f64,
 }
 
 impl SliderData {
@@ -34,13 +46,21 @@ impl SliderData {
         control_points: Vec<models::Vector2>,
         curve_type: String,
         pixel_length: f64,
+        repeat_count: i32,
         repeats: i32,
+        tip_position: models::Vector2,
+        travel_count: i32,
+        travel_duration: f64,
     ) -> SliderData {
         SliderData {
             control_points,
             curve_type,
             pixel_length,
+            repeat_count,
             repeats,
+            tip_position: Box::new(tip_position),
+            travel_count,
+            travel_duration,
         }
     }
 }

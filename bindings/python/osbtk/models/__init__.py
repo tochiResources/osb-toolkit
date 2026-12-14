@@ -31,6 +31,7 @@ from osbtk.models.baked_value_one_of import BakedValueOneOf
 from osbtk.models.baked_value_one_of1 import BakedValueOneOf1
 from osbtk.models.baked_value_one_of2 import BakedValueOneOf2
 from osbtk.models.beatmap import Beatmap
+from osbtk.models.beatmap_break import BeatmapBreak
 from osbtk.models.beatmap_time_request import BeatmapTimeRequest
 from osbtk.models.beatmap_value_request import BeatmapValueRequest
 from osbtk.models.billboard_kind_input import BillboardKindInput
@@ -196,6 +197,7 @@ from osbtk.models.random_result import RandomResult
 from osbtk.models.render_shapes_request import RenderShapesRequest
 from osbtk.models.resolved_sprite_output import ResolvedSpriteOutput
 from osbtk.models.rgba_color import RgbaColor
+from osbtk.models.sample_set import SampleSet
 from osbtk.models.scalar_result import ScalarResult
 from osbtk.models.scene2d_add_child_request import Scene2dAddChildRequest
 from osbtk.models.scene2d_create_node_request import Scene2dCreateNodeRequest

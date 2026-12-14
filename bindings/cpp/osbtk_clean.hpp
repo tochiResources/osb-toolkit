@@ -46,6 +46,14 @@ inline Json call(const Library& library, const std::string& op, const std::strin
 
 } // namespace detail
 
+/// A break interval from the `.osu` `[Events]` section.
+struct BeatmapBreak {
+    /// The break end time in milliseconds.
+    double end_time = 0.0;
+    /// The break start time in milliseconds.
+    double start_time = 0.0;
+};
+
 /// The geometry a slider needs to be written back to `.osu`.
 struct SliderData {
     /// The control points.
@@ -54,28 +62,60 @@ struct SliderData {
     std::string curve_type = "";
     /// The pixel length.
     double pixel_length = 0.0;
-    /// The repeat count.
+    /// The number of repeats after the initial slide.
+    int repeat_count = 0;
+    /// The number of slides (osu! `slides`).
     int repeats = 0;
+    /// The final slider tip position.
+    sdk::Vector2 tip_position = {};
+    /// The number of slider travel segments.
+    int travel_count = 0;
+    /// The duration of one travel segment in milliseconds.
+    double travel_duration = 0.0;
 };
 
 /// A single beatmap hit object.
 struct HitObject {
+    /// The raw osu! hit-sound bitfield.
+    int additions = 0;
+    /// The sample set used by the object's hitsound additions.
+    std::string additions_sample_set = "";
     /// The combo color assigned to the object.
     sdk::Color4 color = {};
+    /// The combo color index.
+    int color_index = 0;
+    /// The one-based combo number.
+    int combo_index = 0;
+    /// The combo offset encoded in the object flags (`0..=7`).
+    int combo_offset = 0;
+    /// The custom sample-set index.
+    int custom_sample_set = 0;
+    /// The object's position at its end time.
+    sdk::Vector2 end_position = {};
     /// The object's end time in milliseconds (equal to `start_time` for circles).
     double end_time = 0.0;
+    /// The raw osu! object-type/flags bitfield.
+    int flags = 0;
     /// The object kind.
     std::string kind = "";
     /// Whether the object starts a new combo.
     bool new_combo = false;
+    /// The optional custom sample filename.
+    std::string sample_path = "";
+    /// The sample set used by the object.
+    std::string sample_set = "";
     std::optional<SliderData> slider;
     /// The stacking height used for visual offsets.
     int stack_height = 0;
+    /// The visual stacking offset in storyboard pixels.
+    sdk::Vector2 stack_offset = {};
     /// The object's start time in milliseconds.
     double start_time = 0.0;
-    /// Horizontal position in osu! pixels.
+    /// The sample volume (`0..=100`).
+    double volume = 0.0;
+    /// Horizontal playfield position in osu! pixels.
     double x = 0.0;
-    /// Vertical position in osu! pixels.
+    /// Vertical playfield position in osu! pixels.
     double y = 0.0;
 };
 
@@ -83,18 +123,28 @@ struct HitObject {
 struct ControlPoint {
     /// Beat duration in milliseconds (only meaningful on red lines).
     double beat_duration = 0.0;
+    /// Beats per measure (`meter`).
+    int beat_per_measure = 0;
     /// Tempo in beats per minute derived from the beat duration.
     double bpm = 0.0;
+    /// The custom sample-set index.
+    int custom_sample_set = 0;
     /// The osu! effect flags bitfield.
     int effect_flags = 0;
+    /// Whether kiai time is active.
+    bool is_kiai = false;
     /// Whether the first bar line is omitted.
     bool omit_first_bar_line = false;
+    /// The sample set for hit objects under this point.
+    std::string sample_set = "";
     /// Slider velocity multiplier (`1.0` on red lines).
     double speed_multiplier = 0.0;
     /// The point's start time in milliseconds.
     double time = 0.0;
     /// Whether this is a red (uninherited) line.
     bool timing_change = false;
+    /// The default sample volume (`0..=100`).
+    double volume = 0.0;
 };
 
 /// A parsed beatmap: metadata, difficulty, control points and hit objects.
@@ -107,6 +157,10 @@ struct Beatmap {
     std::string audio_filename = "";
     /// The map's background filename from `[Events]`, if any.
     std::optional<std::string> background_path;
+    /// Editor bookmark timestamps in milliseconds.
+    std::vector<double> bookmarks = {};
+    /// Break intervals from `[Events]`.
+    std::vector<BeatmapBreak> breaks = {};
     /// Circle size.
     double circle_size = 0.0;
     /// Combo colors from `[Colours]` (empty when the map has none).
@@ -117,6 +171,10 @@ struct Beatmap {
     int format_version = 0;
     /// The map's hit objects.
     std::vector<HitObject> hit_objects = {};
+    /// HP drain rate.
+    double hp_drain_rate = 0.0;
+    /// The beatmap id from `[Metadata]`.
+    int id = 0;
     /// The ruleset mode (`0` = osu!standard, `1` = taiko, `2` = catch, `3` = mania).
     int mode = 0;
     /// Overall difficulty.
@@ -899,6 +957,7 @@ struct TimeOptions {
     double time = 0.0;
 };
 
+inline std::string json(const BeatmapBreak& value);
 inline std::string json(const SliderData& value);
 inline std::string json(const HitObject& value);
 inline std::string json(const ControlPoint& value);
@@ -917,16 +976,31 @@ inline std::string json(const LinearGradient& value);
 inline std::string json(const PatternFill& value);
 inline std::string json(const Shape& value);
 inline std::string json(const std::vector<sdk::Vector2>& value);
+inline std::string json(const std::vector<double>& value);
+inline std::string json(const std::vector<BeatmapBreak>& value);
 inline std::string json(const std::vector<sdk::Color4>& value);
 inline std::string json(const std::vector<HitObject>& value);
 inline std::string json(const std::vector<ControlPoint>& value);
-inline std::string json(const std::vector<double>& value);
 inline std::string json(const std::vector<std::string>& value);
 inline std::string json(const std::vector<Shape>& value);
 
 inline std::string json(const sdk::Color4& value) {
         return "{\"r\":" + sdk::detail::number(value.r) + ",\"g\":" + sdk::detail::number(value.g) + ",\"b\":" + sdk::detail::number(value.b) + ",\"a\":" + sdk::detail::number(value.a) + "}";
     }
+
+inline std::string json(const BeatmapBreak& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("endTime", sdk::detail::number(value.end_time));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
 
 inline std::string json(const SliderData& value) {
     std::string body = "{";
@@ -939,7 +1013,11 @@ inline std::string json(const SliderData& value) {
     add("controlPoints", json(value.control_points));
     add("curveType", sdk::detail::quote(value.curve_type));
     add("pixelLength", sdk::detail::number(value.pixel_length));
+    add("repeatCount", std::to_string(value.repeat_count));
     add("repeats", std::to_string(value.repeats));
+    add("tipPosition", detail::vec(value.tip_position));
+    add("travelCount", std::to_string(value.travel_count));
+    add("travelDuration", sdk::detail::number(value.travel_duration));
     body += "}";
     return body;
 }
@@ -952,13 +1030,25 @@ inline std::string json(const HitObject& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    add("additions", std::to_string(value.additions));
+    add("additionsSampleSet", sdk::detail::quote(value.additions_sample_set));
     add("color", json(value.color));
+    add("colorIndex", std::to_string(value.color_index));
+    add("comboIndex", std::to_string(value.combo_index));
+    add("comboOffset", std::to_string(value.combo_offset));
+    add("customSampleSet", std::to_string(value.custom_sample_set));
+    add("endPosition", detail::vec(value.end_position));
     add("endTime", sdk::detail::number(value.end_time));
+    add("flags", std::to_string(value.flags));
     add("kind", sdk::detail::quote(value.kind));
     add("newCombo", (value.new_combo ? "true" : "false"));
+    add("samplePath", sdk::detail::quote(value.sample_path));
+    add("sampleSet", sdk::detail::quote(value.sample_set));
     if (value.slider) add("slider", json(*value.slider));
     add("stackHeight", std::to_string(value.stack_height));
+    add("stackOffset", detail::vec(value.stack_offset));
     add("startTime", sdk::detail::number(value.start_time));
+    add("volume", sdk::detail::number(value.volume));
     add("x", sdk::detail::number(value.x));
     add("y", sdk::detail::number(value.y));
     body += "}";
@@ -974,12 +1064,17 @@ inline std::string json(const ControlPoint& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("beatDuration", sdk::detail::number(value.beat_duration));
+    add("beatPerMeasure", std::to_string(value.beat_per_measure));
     add("bpm", sdk::detail::number(value.bpm));
+    add("customSampleSet", std::to_string(value.custom_sample_set));
     add("effectFlags", std::to_string(value.effect_flags));
+    add("isKiai", (value.is_kiai ? "true" : "false"));
     add("omitFirstBarLine", (value.omit_first_bar_line ? "true" : "false"));
+    add("sampleSet", sdk::detail::quote(value.sample_set));
     add("speedMultiplier", sdk::detail::number(value.speed_multiplier));
     add("time", sdk::detail::number(value.time));
     add("timingChange", (value.timing_change ? "true" : "false"));
+    add("volume", sdk::detail::number(value.volume));
     body += "}";
     return body;
 }
@@ -996,11 +1091,15 @@ inline std::string json(const Beatmap& value) {
     add("artist", sdk::detail::quote(value.artist));
     add("audioFilename", sdk::detail::quote(value.audio_filename));
     if (value.background_path) add("backgroundPath", sdk::detail::quote(*value.background_path));
+    add("bookmarks", json(value.bookmarks));
+    add("breaks", json(value.breaks));
     add("circleSize", sdk::detail::number(value.circle_size));
     add("comboColors", json(value.combo_colors));
     add("creator", sdk::detail::quote(value.creator));
     add("formatVersion", std::to_string(value.format_version));
     add("hitObjects", json(value.hit_objects));
+    add("hpDrainRate", sdk::detail::number(value.hp_drain_rate));
+    add("id", std::to_string(value.id));
     add("mode", std::to_string(value.mode));
     add("overallDifficulty", sdk::detail::number(value.overall_difficulty));
     add("sliderMultiplier", sdk::detail::number(value.slider_multiplier));
@@ -1255,6 +1354,18 @@ inline std::string json(const std::vector<sdk::Vector2>& value) {
     });
 }
 
+inline std::string json(const std::vector<double>& value) {
+    return detail::array_json(value, [](const double& item) {
+        return sdk::detail::number(item);
+    });
+}
+
+inline std::string json(const std::vector<BeatmapBreak>& value) {
+    return detail::array_json(value, [](const BeatmapBreak& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<sdk::Color4>& value) {
     return detail::array_json(value, [](const sdk::Color4& item) {
         return json(item);
@@ -1270,12 +1381,6 @@ inline std::string json(const std::vector<HitObject>& value) {
 inline std::string json(const std::vector<ControlPoint>& value) {
     return detail::array_json(value, [](const ControlPoint& item) {
         return json(item);
-    });
-}
-
-inline std::string json(const std::vector<double>& value) {
-    return detail::array_json(value, [](const double& item) {
-        return sdk::detail::number(item);
     });
 }
 
