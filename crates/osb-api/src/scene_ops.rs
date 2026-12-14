@@ -241,6 +241,7 @@ pub struct Camera2dStateRequest {
 
 /// A `Sprite3d.create` request.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct Sprite3dCreateRequest {
     /// The sprite texture path.
     pub texture_path: String,
@@ -254,6 +255,7 @@ pub struct Sprite3dCreateRequest {
 
 /// A `Line3d.create` request.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct Line3dCreateRequest {
     /// The line texture path.
     pub texture_path: String,
@@ -267,6 +269,7 @@ pub struct Line3dCreateRequest {
 
 /// A `Triangle3d.create` request.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct Triangle3dCreateRequest {
     /// The triangle texture path.
     pub texture_path: String,

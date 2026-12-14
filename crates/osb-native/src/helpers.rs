@@ -627,7 +627,7 @@ fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, String> {
 
 /// Builds a [`StoryboardScene`](osb_runtime::storyboarding3d::StoryboardScene) from
 /// a `{ worlds2d, worlds3d, options, options2d }` request, with its 2D/3D bake
-/// options. Shared by the `scene3d.bakeScene` helper and the `bakeScene` runtime op.
+/// options. Used by the `scene3d.bakeScene` helper.
 pub(crate) fn build_storyboard_scene(
     input: &Value,
 ) -> Result<
@@ -1121,7 +1121,7 @@ fn parse_node2d_base(value: &Value) -> Result<Node2d, String> {
 
 /// Parses a scene-tree object: a [`Node2d`] group, or a [`Sprite2d`] when the
 /// object carries a `sprite` leaf.
-fn parse_node2d(value: &Value) -> Result<Box<dyn Object2d>, String> {
+pub(crate) fn parse_node2d(value: &Value) -> Result<Box<dyn Object2d>, String> {
     let mut node = parse_node2d_base(value)?;
     match value.get("sprite").filter(|value| !value.is_null()) {
         Some(sprite) => {
@@ -1167,7 +1167,7 @@ fn node2d_json(object: &dyn Object2d) -> Value {
     })
 }
 
-fn parse_camera2d(value: Option<&Value>) -> Result<Camera2d, String> {
+pub(crate) fn parse_camera2d(value: Option<&Value>) -> Result<Camera2d, String> {
     let mut camera = Camera2d::identity();
     let Some(value) = value else {
         return Ok(camera);

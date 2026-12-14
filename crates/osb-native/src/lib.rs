@@ -17,9 +17,11 @@ mod ffi;
 mod helpers;
 mod json;
 mod math_ops;
+mod object3d_ops;
 mod runtime;
 mod scene2d;
 mod scene3d;
+mod scene_ops;
 
 pub use bake::{bake_scene_to_json, bake_to_json};
 pub use exec::exec;

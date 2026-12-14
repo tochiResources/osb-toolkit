@@ -50,11 +50,6 @@ use osb_runtime::storyboarding3d::{build_scene_with_camera, Bake3dInput, NodeInp
 use crate::helpers::parse_scene2d;
 use crate::{error_json, to_json};
 
-/// `Scene3d.createNode`: an empty node.
-pub fn create_node(_value: &Value) -> String {
-    to_json(&json!({ "sprite": "" }))
-}
-
 /// `Scene3d.createSprite`: a sprite node.
 pub fn create_sprite(value: &Value) -> String {
     let Some(sprite) = value.get("texturePath").and_then(Value::as_str) else {

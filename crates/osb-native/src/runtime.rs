@@ -5,10 +5,10 @@
 //! OpenAPI contract and, for compatibility, their legacy numeric ids.
 
 use osb_api::{
-    AnimationMeta, AudioDurationResult, Beatmap, BoolResult, ControlPoint, FftResult, Handle,
-    ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult, RandomResult, SegmentCleanResult,
-    SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, SpriteInfo, SpriteState,
-    Storyboard as ApiStoryboard,
+    AnimationMeta, AudioDurationResult, Beatmap, BoolResult, ControlPoint, FftResult,
+    FrameIndexResult, Handle, ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult,
+    RandomResult, SegmentCleanResult, SegmentDiscardResult, SegmentIndexesResult,
+    SpriteCountResult, SpriteInfo, SpriteState, Storyboard as ApiStoryboard,
 };
 use osb_api::{
     OsbLayer as ApiLayer, OsbLoopType as ApiLoopType, OsbOrigin as ApiOrigin,
@@ -73,6 +73,12 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
     };
     match value.get("op").and_then(Value::as_str).unwrap_or("") {
         "Generator.importOsb" => import_osb(runtime, &value),
+        "Generator.createLayer" | "Generator.getLayer" => layer_handle(runtime, &value),
+        "Generator.createSegment" => create_segment(runtime, &value),
+        "Generator.generate" => to_json(&ApiStoryboard::from(&runtime.storyboard)),
+        "Animation.info" => animation_info(runtime, &value),
+        "Animation.frameAt" => animation_frame_at(runtime, &value),
+        "Sample.create" => create_sample(runtime, &value),
         "Generator.beginTransaction" => {
             runtime.begin_transaction();
             to_json(&OkResult { ok: true })
@@ -83,7 +89,6 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.rollbackTransaction" => to_json(&BoolResult {
             value: runtime.rollback_transaction(),
         }),
-        "bakeScene" => bake_scene(runtime, &value),
         "Generator.loadBeatmap" => load_beatmap(runtime, &value),
         "Generator.beatmap" => beatmap(runtime),
         "Generator.timingPointAt" => timing_point_at(runtime, &value),
@@ -244,20 +249,6 @@ fn import_osb(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     to_json(&ImportOsbResult {
         sprite_count: runtime.storyboard.sprite_count(),
     })
-}
-
-/// Bakes a `{ worlds2d, worlds3d, options, options2d }` scene into the runtime's
-/// storyboard (so a generator can compose baked worlds with authored sprites).
-fn bake_scene(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    match crate::helpers::build_storyboard_scene(value) {
-        Ok((scene, options2d, options3d)) => {
-            scene.bake_into(&mut runtime.storyboard, &options2d, &options3d);
-            to_json(&SpriteCountResult {
-                sprite_count: runtime.storyboard.sprite_count(),
-            })
-        }
-        Err(message) => error_json(&message),
-    }
 }
 
 fn load_beatmap(runtime: &mut OsbTKRuntime, value: &Value) -> String {
@@ -703,6 +694,40 @@ fn sprite_info(runtime: &OsbTKRuntime, value: &Value) -> String {
     })
 }
 
+fn animation_info(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Animation.info requires `layer`/`sprite`");
+    };
+    match runtime.storyboard.sprite(handle).animation {
+        Some(animation) => to_json(&AnimationMeta::from(animation)),
+        None => error_json("the sprite is not an animation"),
+    }
+}
+
+fn animation_frame_at(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Animation.frameAt requires `layer`/`sprite`");
+    };
+    let sprite = runtime.storyboard.sprite(handle);
+    let Some(animation) = sprite.animation else {
+        return error_json("the sprite is not an animation");
+    };
+    if animation.frame_count <= 0 || animation.frame_delay <= 0.0 {
+        return error_json("the animation has no frames");
+    }
+    let start = sprite.time_span().0;
+    let elapsed = (scalar(value, "time") - start).max(0.0);
+    let frame = (elapsed / animation.frame_delay).floor() as i64 % animation.frame_count as i64;
+    let frame = if animation.loop_type == OsbLoopType::LoopOnce {
+        frame.min(animation.frame_count as i64 - 1)
+    } else {
+        frame
+    };
+    to_json(&FrameIndexResult {
+        frame: frame.max(0) as usize,
+    })
+}
+
 fn random(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let min = scalar(value, "min");
     let max = value.get("max").and_then(Value::as_f64).unwrap_or(1.0);
@@ -943,6 +968,38 @@ mod tests {
         assert_eq!(info["animation"]["frames"], 4);
         assert_eq!(info["animation"]["loopType"], "LoopForever");
         assert_eq!(info["loopCount"], 1);
+    }
+
+    #[test]
+    fn exposes_animation_metadata_and_frames() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let handle = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer.createAnimation", "layer": "Foreground", "path": "sb/frame.png",
+                "frames": 4, "frameDelay": 50.0, "loopType": "LoopForever", "origin": "Centre",
+                "position": { "x": 0, "y": 0 }
+            }),
+        );
+        let layer = handle["layer"].as_u64().unwrap();
+        let sprite = handle["sprite"].as_u64().unwrap();
+        let info = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Animation.info", "layer": layer, "sprite": sprite }),
+        );
+        assert_eq!(info["frames"], 4);
+        let frame = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Animation.frameAt", "layer": layer, "sprite": sprite, "time": 75 }),
+        );
+        assert_eq!(frame["frame"], 1);
+
+        let sample = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sample.create", "layer": "Pass", "path": "audio/hit.wav", "time": 100, "volume": 80 }),
+        );
+        assert_eq!(sample["ok"], true);
+        assert_eq!(runtime.storyboard.layer("Pass").samples().len(), 1);
     }
 
     #[test]

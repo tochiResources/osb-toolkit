@@ -5,13 +5,14 @@
 
 use osb_api::response::OkResult;
 use osb_api::{
-    ArcRequest, Beatmap, BoolResult, BooleanRequest, ContourListResult, CurveDistanceRequest,
-    CurveKind, CurveOffsetRequest, CurvePointRequest, CurveRequest, CurveSampleRequest, CurveSpec,
-    EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsuRequest, ExportOsuResult,
-    ExtractAudioRequest, ExtractFramesRequest, FftResult, FitRequest, FitResult,
-    GetOriginVectorRequest, ImageProcessRequest, InScreenBoundsRequest, LineIntersectRequest,
-    OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
-    OptimizeResult, OptimizeStoryboardRequest, OptionalPointResult, OszExportRequest,
+    ArcRequest, Beatmap, BeatmapTimeRequest, BoolResult, BooleanRequest, ContourListResult,
+    ControlPoint, ControlPointValueRequest, CurveDistanceRequest, CurveKind, CurveOffsetRequest,
+    CurvePointRequest, CurveRequest, CurveSampleRequest, CurveSpec, EasingResult, EllipseRequest,
+    EncodeVideoRequest, ExportOsuRequest, ExportOsuResult, ExtractAudioRequest,
+    ExtractFramesRequest, FftResult, FitRequest, FitResult, GetOriginVectorRequest,
+    ImageProcessRequest, InScreenBoundsRequest, LineIntersectRequest, OptimizeOptionsInput,
+    OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult,
+    OptimizeStoryboardRequest, OptionalControlPointResult, OptionalPointResult, OszExportRequest,
     OszImportRequest, ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest,
     ScalarResult, SimplifyRequest, StoryboardVideoRequest, StrokeRequest, VersionResult,
 };
@@ -40,11 +41,51 @@ pub fn exec(request: &str) -> String {
         "Scene2d.createSprite" => crate::scene2d::create_sprite(&value),
         "Scene2d.addChild" => crate::scene2d::add_child(&value),
         "Scene2d.timeRange" => crate::scene2d::time_range(&value),
+        "Scene2d.createCamera" => crate::scene_ops::scene2d_create_camera(&value),
         "Scene3d.generate" => crate::scene3d::generate_scene3d(&value),
-        "Scene3d.createNode" => crate::scene3d::create_node(&value),
+        "Scene3d.createNode" => crate::scene_ops::node3d_create(&value),
         "Scene3d.createSprite" => crate::scene3d::create_sprite(&value),
+        "Scene3d.createLine" => crate::scene_ops::scene3d_create_line(&value),
+        "Scene3d.createTriangle" => crate::scene_ops::scene3d_create_triangle(&value),
+        "Scene3d.createMesh" => crate::scene_ops::scene3d_create_mesh(&value),
+        "Scene3d.createCamera" => crate::scene_ops::scene3d_create_camera(&value),
         "Scene3d.addChild" => crate::scene3d::add_child(&value),
         "Scene3d.timeRange" => crate::scene3d::time_range(&value),
+        "Object3d.addChild" => crate::scene_ops::object3d_add_child(&value),
+        "Object3d.stateAt" => crate::scene_ops::object3d_state_at(&value),
+        "Object3d.parseObj" => crate::object3d_ops::parse_obj_op(&value),
+        "Object3d.parseStl" => crate::object3d_ops::parse_stl_op(&value),
+        "Object3d.parseGltf" => crate::object3d_ops::parse_gltf_op(&value),
+        "Object2d.addChild" => crate::scene_ops::object2d_add_child(&value),
+        "Object2d.stateAt" => crate::scene_ops::object2d_state_at(&value),
+        "Node3d.create" => crate::scene_ops::node3d_create(&value),
+        "Node3d.addChild" => crate::scene_ops::node3d_add_child(&value),
+        "Node3d.timeRange" => crate::scene_ops::node3d_time_range(&value),
+        "Node2d.create" => crate::scene_ops::node2d_create(&value),
+        "Node2d.addChild" => crate::scene_ops::node2d_add_child(&value),
+        "Node2d.timeRange" => crate::scene_ops::node2d_time_range(&value),
+        "Sprite3d.create" => crate::scene_ops::sprite3d_create(&value),
+        "Sprite2d.create" => crate::scene_ops::sprite2d_create(&value),
+        "Line3d.create" => crate::scene_ops::line3d_create(&value),
+        "Triangle3d.create" => crate::scene_ops::triangle3d_create(&value),
+        "Mesh3d.create" => crate::scene_ops::mesh3d_create(&value),
+        "Camera3d.create" => crate::scene_ops::camera3d_create(&value),
+        "Camera3d.stateAt" => crate::scene_ops::camera3d_state_at(&value),
+        "Camera2d.create" => crate::scene_ops::camera2d_create(&value),
+        "Camera2d.stateAt" => crate::scene_ops::camera2d_state_at(&value),
+        "Subdivision.sprite" => crate::object3d_ops::subdivision_sprite(&value),
+        "Procedural.generate" => crate::object3d_ops::procedural_generate(&value),
+        "Text.layout" => crate::object3d_ops::text_layout(&value),
+        "Text.plane" => crate::object3d_ops::text_plane(&value),
+        "Generator.createScene" => crate::scene_ops::generator_create_scene(&value),
+        "Generator.createWorld" => crate::scene_ops::generator_create_scene(&value),
+        "Generator.generateScene" => crate::scene_ops::generator_generate_scene(&value),
+        "Generator.createNode" => crate::scene_ops::generator_create_node(&value),
+        "Generator.createSprite" => crate::scene_ops::generator_create_sprite(&value),
+        "Generator.createCamera" => crate::scene_ops::generator_create_camera(&value),
+        "Generator.createLine" => crate::scene_ops::generator_create_line(&value),
+        "Generator.createTriangle" => crate::scene_ops::generator_create_triangle(&value),
+        "Generator.createMesh" => crate::scene_ops::generator_create_mesh(&value),
         "Parsing.parseOsu" => parse_osu_op(&value),
         "Parsing.parseOsb" => parse_osb_op(&value),
         "Parsing.exportOsu" => export_osu_op(&value),
@@ -76,6 +117,13 @@ pub fn exec(request: &str) -> String {
         "Diagnostics.diagnoseOsu" => diagnose_osu_op(&value),
         "Diagnostics.diagnoseStoryboard" => diagnose_storyboard_model_op(&value),
         "Diagnostics.diagnoseBeatmap" => diagnose_beatmap_model_op(&value),
+        "Beatmap.timingPointAt" => beatmap_timing_point_at(&value),
+        "Beatmap.controlPointAt" => beatmap_control_point_at(&value),
+        "Beatmap.bpmAt" => beatmap_bpm_at(&value),
+        "Beatmap.beatDurationAt" => beatmap_beat_duration_at(&value),
+        "Beatmap.hitObjectCount" => beatmap_hit_object_count(&value),
+        "ControlPoint.bpm" => control_point_bpm(&value),
+        "ControlPoint.isInherited" => control_point_is_inherited(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
         "Optimize.optimizeStoryboard" => optimize_storyboard_op(&value),
         "Optimize.optimizeOsu" => optimize_osu_op(&value),
@@ -248,7 +296,7 @@ fn curve_flatten_op(value: &Value) -> String {
     };
     match curve_from_spec(&request.curve) {
         Ok(curve) => to_json(&PointListResult {
-            points: curve.flatten().into_iter().map(Into::into).collect(),
+            points: curve.flatten(),
         }),
         Err(error) => error_json(&error),
     }
@@ -522,6 +570,81 @@ fn diagnose_beatmap_model_op(value: &Value) -> String {
     let beatmap = request.to_runtime();
     let diagnostics = osb_runtime::diagnostics::diagnose_beatmap(&beatmap);
     to_json(&osb_runtime::diagnostics::summarize(diagnostics))
+}
+
+fn beatmap_timing_point_at(value: &Value) -> String {
+    let request: BeatmapTimeRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let beatmap = request.beatmap.to_runtime();
+    match beatmap.timing_point_at(request.time) {
+        Some(point) => to_json(&ControlPoint::from(point)),
+        None => error_json("no active timing point"),
+    }
+}
+
+fn beatmap_control_point_at(value: &Value) -> String {
+    let request: BeatmapTimeRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let beatmap = request.beatmap.to_runtime();
+    to_json(&OptionalControlPointResult {
+        control_point: beatmap
+            .control_point_at(request.time)
+            .map(ControlPoint::from),
+    })
+}
+
+fn beatmap_bpm_at(value: &Value) -> String {
+    let request: BeatmapTimeRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&ScalarResult {
+        value: request.beatmap.to_runtime().bpm_at(request.time),
+    })
+}
+
+fn beatmap_beat_duration_at(value: &Value) -> String {
+    let request: BeatmapTimeRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&ScalarResult {
+        value: request.beatmap.to_runtime().beat_duration_at(request.time),
+    })
+}
+
+fn beatmap_hit_object_count(value: &Value) -> String {
+    let request: Beatmap = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&ScalarResult {
+        value: request.to_runtime().hit_objects.len() as f64,
+    })
+}
+
+fn control_point_bpm(value: &Value) -> String {
+    let request: ControlPointValueRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&ScalarResult {
+        value: request.control_point.bpm,
+    })
+}
+
+fn control_point_is_inherited(value: &Value) -> String {
+    let request: ControlPointValueRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&BoolResult {
+        value: !request.control_point.timing_change,
+    })
 }
 
 fn optimize_osb_op(value: &Value) -> String {
@@ -862,6 +985,138 @@ mod tests {
         let value: Value = serde_json::from_str(&exec(&request)).unwrap();
         assert!(value["diagnostics"].is_array());
         assert!(value["errorCount"].as_u64().unwrap() >= 1);
+    }
+
+    #[test]
+    fn builds_scene_objects_and_generates_a_scene() {
+        let request = serde_json::json!({
+            "op": "Sprite3d.create",
+            "texturePath": "sb/dot.png",
+            "origin": 4
+        })
+        .to_string();
+        let sprite: Value = serde_json::from_str(&exec(&request)).unwrap();
+        assert_eq!(sprite["kind"], "sprite", "{sprite}");
+
+        let request = serde_json::json!({
+            "op": "Node3d.addChild",
+            "node": { "kind": "group", "name": "root" },
+            "child": sprite
+        })
+        .to_string();
+        let node: Value = serde_json::from_str(&exec(&request)).unwrap();
+        assert_eq!(node["children"].as_array().unwrap().len(), 1);
+
+        let request = serde_json::json!({
+            "op": "Generator.generateScene",
+            "scene": {
+                "scene3d": {
+                    "nodes": [node],
+                    "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }] },
+                    "options": { "endTime": 0 }
+                }
+            }
+        })
+        .to_string();
+        let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+        assert!(value["layers"].is_array(), "{value}");
+        let sprites = value["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .flat_map(|layer| layer["sprites"].as_array().unwrap())
+            .count();
+        assert_eq!(sprites, 1);
+    }
+
+    #[test]
+    fn parses_meshes_and_lays_out_text() {
+        let request = serde_json::json!({
+            "op": "Object3d.parseObj",
+            "text": "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n",
+            "options": { "spritePath": "sb/tri.png", "bitmapSize": [64, 64] }
+        })
+        .to_string();
+        let attr: Value = serde_json::from_str(&exec(&request)).unwrap();
+        assert_eq!(attr["kind"], "mesh");
+        assert_eq!(attr["vertices"].as_array().unwrap().len(), 3);
+        assert_eq!(attr["faces"][0]["indices"], serde_json::json!([0, 1, 2]));
+
+        let request = serde_json::json!({
+            "op": "Text.layout",
+            "text": "ab",
+            "atlas": {
+                "lineHeight": 10,
+                "glyphs": {
+                    "a": { "sprite": "sb/a.png", "width": 10, "height": 10 },
+                    "b": { "sprite": "sb/b.png", "width": 10, "height": 10 }
+                }
+            }
+        })
+        .to_string();
+        let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+        assert_eq!(value["glyphs"].as_array().unwrap().len(), 2);
+        assert_eq!(value["glyphs"][1]["position"][0], 10.0);
+    }
+
+    #[test]
+    fn samples_scene_cameras_and_objects() {
+        let request = serde_json::json!({
+            "op": "Camera3d.stateAt",
+            "camera": {
+                "kind": "orthographic",
+                "position": [{ "time": 0, "value": [0, 0, 5] }],
+                "viewHeight": [{ "time": 0, "value": 480 }]
+            },
+            "time": 0
+        })
+        .to_string();
+        let state: Value = serde_json::from_str(&exec(&request)).unwrap();
+        assert!((state["focusDistance"].as_f64().unwrap() - 1.6).abs() < 1e-6);
+
+        let request = serde_json::json!({
+            "op": "Object3d.stateAt",
+            "node": {
+                "kind": "group",
+                "position": [{ "time": 0, "value": [2, 3, 4] }],
+                "color": [{ "time": 0, "value": [1, 0.5, 0.25, 1] }]
+            },
+            "time": 0
+        })
+        .to_string();
+        let state: Value = serde_json::from_str(&exec(&request)).unwrap();
+        assert_eq!(state["worldTransform"]["m"][12], 2.0);
+        assert_eq!(state["color"]["g"], 0.5);
+    }
+
+    #[test]
+    fn reads_beatmap_values() {
+        let beatmap = serde_json::json!({
+            "formatVersion": 14,
+            "audioFilename": "song.mp3",
+            "title": "T",
+            "artist": "A",
+            "creator": "C",
+            "version": "V",
+            "mode": 0,
+            "approachRate": 5,
+            "circleSize": 5,
+            "overallDifficulty": 5,
+            "sliderMultiplier": 1.4,
+            "sliderTickRate": 1,
+            "stackLeniency": 0.7,
+            "comboColors": [],
+            "timingPoints": [{ "time": 0, "beatDuration": 500, "speedMultiplier": 1, "bpm": 120, "timingChange": true, "omitFirstBarLine": false, "effectFlags": 0 }],
+            "hitObjects": []
+        });
+        let request = serde_json::json!({
+            "op": "Beatmap.bpmAt",
+            "beatmap": beatmap,
+            "time": 100
+        })
+        .to_string();
+        let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+        assert_eq!(value["value"], 120.0);
     }
 
     #[test]

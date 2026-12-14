@@ -1,0 +1,599 @@
+//! Scene/object value operations and the generator's scene factories.
+
+use osb_api::scene_ops::{
+    Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dStateRequest,
+    GeneratorCameraCreateRequest, GeneratorNodeCreateRequest, GeneratorSpriteCreateRequest,
+    Line3dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest,
+    Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
+    Object2dState, Object2dStateRequest, Object3dState, Object3dStateRequest, SceneCameraValue,
+    SceneCreateRequest, SceneGenerateRequest, SceneInput, SceneKind, SceneNodeValue,
+    Sprite3dCreateRequest, TimeRangeResult, Triangle3dCreateRequest,
+};
+use osb_api::storyboarding2d::{Camera2dInput, Scene2dCreateSpriteRequest};
+use osb_api::storyboarding3d::{Camera3dInput, Node3dInput, Scene3dInput};
+use osb_api::OsbLayer;
+use osb_runtime::storyboarding::{Camera2d, Scene2dOptions};
+use osb_runtime::storyboarding3d::{
+    build_scene_with_camera, input::Bake3dInput, state_of, Camera, Camera3d,
+    Object3dState as RuntimeObject3dState, World3d,
+};
+use serde::de::DeserializeOwned;
+use serde_json::{json, Value};
+
+use crate::{error_json, to_json};
+
+fn parse<T: DeserializeOwned>(value: &Value) -> Result<T, String> {
+    serde_json::from_value(value.clone()).map_err(|error| error.to_string())
+}
+
+fn time_range(times: &[f64]) -> TimeRangeResult {
+    TimeRangeResult {
+        start: times.iter().copied().reduce(f64::min),
+        end: times.iter().copied().reduce(f64::max),
+    }
+}
+
+fn collect_times(value: &Value, times: &mut Vec<f64>) {
+    match value {
+        Value::Object(object) => {
+            if let Some(time) = object.get("time").and_then(Value::as_f64) {
+                times.push(time);
+            }
+            for value in object.values() {
+                collect_times(value, times);
+            }
+        }
+        Value::Array(items) => {
+            for item in items {
+                collect_times(item, times);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn node_json(kind: &str, extra: Value) -> Value {
+    let mut object = extra.as_object().cloned().unwrap_or_default();
+    object.insert("kind".to_string(), json!(kind));
+    Value::Object(object)
+}
+
+pub fn node3d_create(value: &Value) -> String {
+    let request: Node3dCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut object = serde_json::Map::new();
+    object.insert("kind".to_string(), json!("group"));
+    if let Some(name) = request.name {
+        object.insert("name".to_string(), json!(name));
+    }
+    if let Some(layer) = request.layer {
+        object.insert("layer".to_string(), json!(layer));
+    }
+    to_json(&Value::Object(object))
+}
+
+pub fn node3d_add_child(value: &Value) -> String {
+    let request: Node3dAddChildRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut node = serde_json::to_value(request.node).unwrap_or_default();
+    let Some(object) = node.as_object_mut() else {
+        return error_json("Node3d.addChild requires an object node");
+    };
+    let children = object
+        .entry("children".to_string())
+        .or_insert_with(|| json!([]));
+    let Some(children) = children.as_array_mut() else {
+        return error_json("Node3d.addChild requires an array `children`");
+    };
+    children.push(serde_json::to_value(request.child).unwrap_or_default());
+    to_json(&node)
+}
+
+pub fn node3d_time_range(value: &Value) -> String {
+    let request: Node3dTimeRangeRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut times = Vec::new();
+    collect_times(
+        &serde_json::to_value(request.node).unwrap_or_default(),
+        &mut times,
+    );
+    to_json(&time_range(&times))
+}
+
+pub fn sprite3d_create(value: &Value) -> String {
+    let request: Sprite3dCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&node_json(
+        "sprite",
+        json!({
+            "sprite": request.texture_path,
+            "origin": request.origin.unwrap_or(4),
+            "additive": request.additive.unwrap_or(false),
+        }),
+    ))
+}
+
+pub fn line3d_create(value: &Value) -> String {
+    let request: Line3dCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut extra = json!({
+        "sprite": request.texture_path,
+        "origin": request.origin.unwrap_or(4),
+    });
+    if let Some(size) = request.bitmap_size {
+        extra["bitmapSize"] = json!(size);
+    }
+    to_json(&node_json("line", extra))
+}
+
+pub fn triangle3d_create(value: &Value) -> String {
+    let request: Triangle3dCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut extra = json!({
+        "sprite": request.texture_path,
+        "origin": request.origin.unwrap_or(4),
+    });
+    if let Some(size) = request.bitmap_size {
+        extra["bitmapSize"] = json!(size);
+    }
+    to_json(&node_json("triangle", extra))
+}
+
+pub fn mesh3d_create(value: &Value) -> String {
+    let request: Mesh3dCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut extra = json!({});
+    if let Some(name) = request.name {
+        extra["name"] = json!(name);
+    }
+    to_json(&node_json("mesh", extra))
+}
+
+pub fn camera3d_create(value: &Value) -> String {
+    let request: Camera3dCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&Camera3dInput {
+        kind: request.kind,
+        ..Camera3dInput::default()
+    })
+}
+
+fn camera3d_from_api(input: &Camera3dInput) -> Result<Camera3d, String> {
+    let json = serde_json::to_value(input).map_err(|error| error.to_string())?;
+    let runtime: osb_runtime::storyboarding3d::input::CameraInput = parse(&json)?;
+    Ok(osb_runtime::storyboarding3d::build_camera(&runtime))
+}
+
+pub fn camera3d_state_at(value: &Value) -> String {
+    let request: Camera3dStateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let camera = match camera3d_from_api(&request.camera) {
+        Ok(camera) => camera,
+        Err(error) => return error_json(&error),
+    };
+    let state = camera.state_at(request.time);
+    to_json(&osb_api::object3d::Camera3dState {
+        view_projection: state.view_projection,
+        aspect_ratio: state.aspect_ratio,
+        focus_distance: state.focus_distance,
+        resolution_scale: state.resolution_scale,
+        near_clip: state.near_clip,
+        near_fade: state.near_fade,
+        far_fade: state.far_fade,
+        far_clip: state.far_clip,
+        dof_focus: state.dof_focus,
+        dof_range: state.dof_range,
+        dof_max_blur: state.dof_max_blur,
+    })
+}
+
+pub fn object3d_state_at(value: &Value) -> String {
+    let request: Object3dStateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let node_json = match serde_json::to_value(request.node) {
+        Ok(value) => value,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let input: osb_runtime::storyboarding3d::input::NodeInput = match parse(&node_json) {
+        Ok(input) => input,
+        Err(error) => return error_json(&error),
+    };
+    let bake = Bake3dInput {
+        nodes: vec![input],
+        ..Bake3dInput::default()
+    };
+    let (root, _, _) = build_scene_with_camera(&bake);
+    let Some(node) = root.children.first() else {
+        return error_json("Object3d.stateAt could not build the node");
+    };
+    let state = state_of(
+        node.as_ref(),
+        request.time,
+        &RuntimeObject3dState::initial(),
+    );
+    to_json(&Object3dState {
+        world_transform: state.world_transform,
+        color: state.color,
+        opacity: state.opacity,
+        rotation_xyz: state.rotation_xyz,
+        z_depth: state.z_depth,
+        determinant: state.determinant,
+    })
+}
+
+pub fn node2d_create(value: &Value) -> String {
+    let request: Node2dCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut object = serde_json::Map::new();
+    if let Some(name) = request.name {
+        object.insert("name".to_string(), json!(name));
+    }
+    if let Some(layer) = request.layer {
+        object.insert("layer".to_string(), json!(layer));
+    }
+    to_json(&Value::Object(object))
+}
+
+pub fn node2d_add_child(value: &Value) -> String {
+    let request: Node2dAddChildRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut node = serde_json::to_value(request.node).unwrap_or_default();
+    let Some(object) = node.as_object_mut() else {
+        return error_json("Node2d.addChild requires an object node");
+    };
+    let children = object
+        .entry("children".to_string())
+        .or_insert_with(|| json!([]));
+    let Some(children) = children.as_array_mut() else {
+        return error_json("Node2d.addChild requires an array `children`");
+    };
+    children.push(serde_json::to_value(request.child).unwrap_or_default());
+    to_json(&node)
+}
+
+pub fn node2d_time_range(value: &Value) -> String {
+    let request: Node2dTimeRangeRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let node_value = match serde_json::to_value(request.node) {
+        Ok(value) => value,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let node = match crate::helpers::parse_node2d(&node_value) {
+        Ok(node) => node,
+        Err(error) => return error_json(&error),
+    };
+    let (start, end) = node
+        .time_range()
+        .map(|(start, end)| (Some(start), Some(end)))
+        .unwrap_or((None, None));
+    to_json(&TimeRangeResult { start, end })
+}
+
+pub fn object2d_state_at(value: &Value) -> String {
+    let request: Object2dStateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let node_value = match serde_json::to_value(request.node) {
+        Ok(value) => value,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let node = match crate::helpers::parse_node2d(&node_value) {
+        Ok(node) => node,
+        Err(error) => return error_json(&error),
+    };
+    let time = request.time;
+    to_json(&Object2dState {
+        position: node.position_at(time),
+        scale: node.scale_at(time),
+        rotation: node.rotation_at(time),
+        opacity: node.opacity_at(time),
+        color: node.color_at(time),
+        anchor: node.anchor_at(time),
+    })
+}
+
+pub fn sprite2d_create(value: &Value) -> String {
+    let request: Scene2dCreateSpriteRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&json!({
+        "sprite": {
+            "texturePath": request.texture_path,
+            "origin": request.origin,
+            "additive": request.additive.unwrap_or(false),
+        }
+    }))
+}
+
+pub fn camera2d_create(_value: &Value) -> String {
+    to_json(&Camera2dInput::default())
+}
+
+pub fn camera2d_state_at(value: &Value) -> String {
+    let request: Camera2dStateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let camera_value = match serde_json::to_value(request.camera) {
+        Ok(value) => value,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let camera: Camera2d = match crate::helpers::parse_camera2d(Some(&camera_value)) {
+        Ok(camera) => camera,
+        Err(error) => return error_json(&error),
+    };
+    let time = request.time;
+    to_json(&Camera2dState {
+        position: camera.position.vec2_at(time).unwrap_or_default(),
+        zoom: camera
+            .zoom
+            .vec2_at(time)
+            .unwrap_or(osb_runtime::math::Vec2::ONE),
+        rotation: camera.rotation.scalar_at(time).unwrap_or(0.0),
+        anchor: camera.anchor.vec2_at(time).unwrap_or_default(),
+    })
+}
+
+pub fn generator_create_scene(value: &Value) -> String {
+    let request: SceneCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let scene = match request.kind {
+        SceneKind::Scene2d => SceneInput {
+            scene2d: Some(osb_api::storyboarding2d::Scene2dInput::default()),
+            scene3d: None,
+        },
+        SceneKind::Scene3d => SceneInput {
+            scene2d: None,
+            scene3d: Some(Scene3dInput::default()),
+        },
+    };
+    to_json(&scene)
+}
+
+pub fn generator_generate_scene(value: &Value) -> String {
+    let request: SceneGenerateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    if let Some(scene) = request.scene.scene2d {
+        let scene_value = match serde_json::to_value(scene) {
+            Ok(value) => value,
+            Err(error) => return error_json(&error.to_string()),
+        };
+        let scene = match crate::helpers::parse_scene2d(&scene_value) {
+            Ok(scene) => scene,
+            Err(error) => return error_json(&error),
+        };
+        return to_json(&osb_api::storyboard::Storyboard::from(
+            &scene.bake(&Scene2dOptions::default()),
+        ));
+    }
+    let Some(scene) = request.scene.scene3d else {
+        return error_json("Generator.generateScene requires a 2d or 3d scene");
+    };
+    let scene_value = match serde_json::to_value(scene) {
+        Ok(value) => value,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let input: Bake3dInput = match parse(&scene_value) {
+        Ok(input) => input,
+        Err(error) => return error_json(&error),
+    };
+    let (mut root, camera, options) = build_scene_with_camera(&input);
+    if let Err(error) = crate::scene3d::attach_scene2d(&mut root, &input.nodes) {
+        return error_json(&error);
+    }
+    let world = World3d {
+        root,
+        camera,
+        ..Default::default()
+    };
+    let storyboard = world.bake(&options, &Scene2dOptions::default());
+    to_json(&osb_api::storyboard::Storyboard::from(&storyboard))
+}
+
+pub fn generator_create_node(value: &Value) -> String {
+    let request: GeneratorNodeCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let node = match scaffold_node(request.dimension, request.name, request.layer) {
+        Ok(node) => node,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&node)
+}
+
+fn scaffold_node(
+    dimension: SceneKind,
+    name: Option<String>,
+    layer: Option<OsbLayer>,
+) -> Result<SceneNodeValue, String> {
+    match dimension {
+        SceneKind::Scene2d => Ok(SceneNodeValue {
+            node2d: Some(osb_api::storyboarding2d::Node2dInput {
+                name,
+                layer,
+                ..Default::default()
+            }),
+            node3d: None,
+        }),
+        SceneKind::Scene3d => {
+            let mut node = Node3dInput {
+                kind: Some(osb_api::storyboarding3d::Node3dKind::Group),
+                name,
+                layer,
+                ..empty_node3d()
+            };
+            node.layer = layer;
+            Ok(SceneNodeValue {
+                node2d: None,
+                node3d: Some(node),
+            })
+        }
+    }
+}
+
+fn empty_node3d() -> Node3dInput {
+    Node3dInput {
+        name: None,
+        layer: None,
+        kind: None,
+        sprite: String::new(),
+        origin: None,
+        additive: None,
+        position: Vec::new(),
+        scale: Vec::new(),
+        rotation: Vec::new(),
+        pivot: Vec::new(),
+        sprite_scale: Vec::new(),
+        sprite_rotation: Vec::new(),
+        rotation_mode: None,
+        frames: Vec::new(),
+        frame_delay: None,
+        z_depth: Vec::new(),
+        color: Vec::new(),
+        opacity: Vec::new(),
+        inherits_color: None,
+        inherits_opacity: None,
+        inherits_rotation: None,
+        inherits_z_depth: None,
+        use_distance_fade: None,
+        start: Vec::new(),
+        end: Vec::new(),
+        thickness: Vec::new(),
+        points: Vec::new(),
+        vertices: Vec::new(),
+        faces: Vec::new(),
+        materials: Default::default(),
+        bitmap_size: None,
+        timeline: None,
+        children: Vec::new(),
+        scene2d: None,
+    }
+}
+
+pub fn generator_create_sprite(value: &Value) -> String {
+    let request: GeneratorSpriteCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match request.dimension {
+        SceneKind::Scene2d => {
+            let node2d = osb_api::storyboarding2d::Node2dInput {
+                sprite: Some(osb_api::storyboarding2d::Sprite2dInput {
+                    texture_path: request.texture_path,
+                    origin: request.origin.unwrap_or_default(),
+                    additive: request.additive,
+                    commands: Vec::new(),
+                }),
+                ..Default::default()
+            };
+            to_json(&SceneNodeValue {
+                node2d: Some(node2d),
+                node3d: None,
+            })
+        }
+        SceneKind::Scene3d => {
+            let mut node = empty_node3d();
+            node.kind = Some(osb_api::storyboarding3d::Node3dKind::Sprite);
+            node.sprite = request.texture_path;
+            node.origin = request.origin3d.or(Some(4));
+            node.additive = request.additive;
+            to_json(&SceneNodeValue {
+                node2d: None,
+                node3d: Some(node),
+            })
+        }
+    }
+}
+
+pub fn generator_create_camera(value: &Value) -> String {
+    let request: GeneratorCameraCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match request.dimension {
+        SceneKind::Scene2d => to_json(&SceneCameraValue {
+            camera2d: Some(osb_api::storyboarding2d::Camera2dInput::default()),
+            camera3d: None,
+        }),
+        SceneKind::Scene3d => to_json(&SceneCameraValue {
+            camera2d: None,
+            camera3d: Some(Camera3dInput {
+                kind: request.kind,
+                ..Camera3dInput::default()
+            }),
+        }),
+    }
+}
+
+pub fn generator_create_line(value: &Value) -> String {
+    line3d_create(value)
+}
+
+pub fn generator_create_triangle(value: &Value) -> String {
+    triangle3d_create(value)
+}
+
+pub fn generator_create_mesh(value: &Value) -> String {
+    mesh3d_create(value)
+}
+
+pub fn scene2d_create_camera(_value: &Value) -> String {
+    to_json(&osb_api::storyboarding2d::Camera2dInput::default())
+}
+
+pub fn scene3d_create_line(value: &Value) -> String {
+    line3d_create(value)
+}
+
+pub fn scene3d_create_triangle(value: &Value) -> String {
+    triangle3d_create(value)
+}
+
+pub fn scene3d_create_mesh(value: &Value) -> String {
+    mesh3d_create(value)
+}
+
+pub fn scene3d_create_camera(value: &Value) -> String {
+    camera3d_create(value)
+}
+
+pub fn object3d_add_child(value: &Value) -> String {
+    node3d_add_child(value)
+}
+
+pub fn object2d_add_child(value: &Value) -> String {
+    node2d_add_child(value)
+}
