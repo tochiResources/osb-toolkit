@@ -2,7 +2,7 @@
 //! into the wire `Storyboard` model. Reuses the existing `scene2d` parser that
 //! powers the legacy helper namespace.
 
-use serde_json::Value;
+use serde_json::{json, Value};
 
 use crate::helpers::{parse_scene2d, scene2d_options_from};
 use crate::{error_json, to_json};
@@ -19,6 +19,79 @@ pub fn generate_scene2d(value: &Value) -> String {
     let options = scene2d_options_from(input);
     let storyboard = scene.bake(&options);
     to_json(&osb_api::storyboard::Storyboard::from(&storyboard))
+}
+
+/// `Scene2d.createNode`: an empty group node.
+pub fn create_node(value: &Value) -> String {
+    let mut node = serde_json::Map::new();
+    if let Some(name) = value.get("name").filter(|name| !name.is_null()) {
+        node.insert("name".to_string(), name.clone());
+    }
+    if let Some(layer) = value.get("layer").filter(|layer| !layer.is_null()) {
+        node.insert("layer".to_string(), layer.clone());
+    }
+    to_json(&Value::Object(node))
+}
+
+/// `Scene2d.createSprite`: a sprite leaf wrapped in a node.
+pub fn create_sprite(value: &Value) -> String {
+    let Some(texture) = value.get("texturePath").and_then(Value::as_str) else {
+        return error_json("Scene2d.createSprite requires `texturePath`");
+    };
+    let Some(origin) = value.get("origin").filter(|origin| !origin.is_null()) else {
+        return error_json("Scene2d.createSprite requires `origin`");
+    };
+    let mut sprite = serde_json::Map::new();
+    sprite.insert("texturePath".to_string(), json!(texture));
+    sprite.insert("origin".to_string(), origin.clone());
+    if let Some(additive) = value.get("additive").filter(|additive| !additive.is_null()) {
+        sprite.insert("additive".to_string(), additive.clone());
+    }
+    to_json(&json!({ "sprite": Value::Object(sprite) }))
+}
+
+/// `Scene2d.addChild`: append a child to the scene's root node.
+pub fn add_child(value: &Value) -> String {
+    let Some(scene) = value.get("scene") else {
+        return error_json("Scene2d.addChild requires `scene`");
+    };
+    let Some(child) = value.get("child") else {
+        return error_json("Scene2d.addChild requires `child`");
+    };
+    let mut scene = scene.clone();
+    let Some(scene_object) = scene.as_object_mut() else {
+        return error_json("Scene2d.addChild requires an object `scene`");
+    };
+    let root = scene_object
+        .entry("root".to_string())
+        .or_insert_with(|| json!({}));
+    let Some(root_object) = root.as_object_mut() else {
+        return error_json("Scene2d.addChild requires an object `root`");
+    };
+    let children = root_object
+        .entry("children".to_string())
+        .or_insert_with(|| json!([]));
+    let Some(children) = children.as_array_mut() else {
+        return error_json("Scene2d.addChild requires an array `children`");
+    };
+    children.push(child.clone());
+    to_json(&scene)
+}
+
+/// `Scene2d.timeRange`: the scene's keyframed span.
+pub fn time_range(value: &Value) -> String {
+    let Some(scene_value) = value.get("scene") else {
+        return error_json("Scene2d.timeRange requires `scene`");
+    };
+    let scene = match parse_scene2d(scene_value) {
+        Ok(scene) => scene,
+        Err(error) => return error_json(&error),
+    };
+    let (start, end) = scene
+        .time_range()
+        .map(|(start, end)| (Some(start), Some(end)))
+        .unwrap_or((None, None));
+    to_json(&osb_api::storyboarding2d::Scene2dTimeRangeResult { start, end })
 }
 
 #[cfg(test)]

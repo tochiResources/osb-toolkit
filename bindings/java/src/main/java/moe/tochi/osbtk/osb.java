@@ -787,6 +787,30 @@ public final class osb {
         public static Storyboard generate(Scene2dInput scene) throws ApiException {
             return CLIENT.generate(scene);
         }
+
+        /** Creates an empty group node. */
+        public static moe.tochi.osbtk.model.Node2dInput createNode(
+                moe.tochi.osbtk.model.OsbLayer layer, String name) throws ApiException {
+            return CLIENT.createNode(layer, name);
+        }
+
+        /** Creates a sprite node. */
+        public static moe.tochi.osbtk.model.Node2dInput createSprite(
+                moe.tochi.osbtk.model.OsbOrigin origin, String texturePath) throws ApiException {
+            return CLIENT.createSprite(origin, texturePath);
+        }
+
+        /** Appends a child node to a scene's root. */
+        public static Scene2dInput addChild(
+                moe.tochi.osbtk.model.Node2dInput child, Scene2dInput scene) throws ApiException {
+            return CLIENT.addChild(child, scene);
+        }
+
+        /** Reads a scene's keyframed span. */
+        public static moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(
+                Scene2dInput scene) throws ApiException {
+            return CLIENT.timeRange(scene);
+        }
     }
 
     /** The 3D scene library: generate 2D command spans from a scene. */

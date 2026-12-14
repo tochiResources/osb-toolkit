@@ -33,6 +33,57 @@ namespace tochiRes.osbTK.Api
         /// 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildRequest"></param>
+        /// <returns>Scene2dInput</returns>
+        Scene2dInput AddChild(Scene2dAddChildRequest scene2dAddChildRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildRequest"></param>
+        /// <returns>ApiResponse of Scene2dInput</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateNodeRequest"></param>
+        /// <returns>Node2dInput</returns>
+        Node2dInput CreateNode(Scene2dCreateNodeRequest scene2dCreateNodeRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateNodeRequest"></param>
+        /// <returns>ApiResponse of Node2dInput</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateSpriteRequest"></param>
+        /// <returns>Node2dInput</returns>
+        Node2dInput CreateSprite(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateSpriteRequest"></param>
+        /// <returns>ApiResponse of Node2dInput</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
         /// <returns>Storyboard</returns>
         Storyboard Generate(Scene2dGenerateRequest scene2dGenerateRequest);
@@ -46,6 +97,23 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
         /// <returns>ApiResponse of Storyboard</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dTimeRangeRequest"></param>
+        /// <returns>Scene2dTimeRangeResult</returns>
+        Scene2dTimeRangeResult TimeRange(Scene2dTimeRangeRequest scene2dTimeRangeRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dTimeRangeRequest"></param>
+        /// <returns>ApiResponse of Scene2dTimeRangeResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -55,6 +123,72 @@ namespace tochiRes.osbTK.Api
     public interface IScene2dAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Scene2dInput</returns>
+        System.Threading.Tasks.Task<Scene2dInput> AddChildAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Scene2dInput)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateNodeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2dInput</returns>
+        System.Threading.Tasks.Task<Node2dInput> CreateNodeAsync(Scene2dCreateNodeRequest scene2dCreateNodeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateNodeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2dInput)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateSpriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2dInput</returns>
+        System.Threading.Tasks.Task<Node2dInput> CreateSpriteAsync(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateSpriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2dInput)</returns>
         /// <summary>
         /// 
         /// </summary>
@@ -77,6 +211,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="scene2dGenerateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Storyboard)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dTimeRangeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Scene2dTimeRangeResult</returns>
+        System.Threading.Tasks.Task<Scene2dTimeRangeResult> TimeRangeAsync(Scene2dTimeRangeRequest scene2dTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dTimeRangeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Scene2dTimeRangeResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -294,6 +450,357 @@ namespace tochiRes.osbTK.Api
         ///  
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildRequest"></param>
+        /// <returns>Scene2dInput</returns>
+        public Scene2dInput AddChild(Scene2dAddChildRequest scene2dAddChildRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Scene2dInput> localVarResponse = _AddChildWithHttpInfo(scene2dAddChildRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildRequest"></param>
+        /// <returns>ApiResponse of Scene2dInput</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Scene2dInput> _AddChildWithHttpInfo(Scene2dAddChildRequest scene2dAddChildRequest)
+        {
+            // verify the required parameter 'scene2dAddChildRequest' is set
+            if (scene2dAddChildRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dAddChildRequest' when calling Scene2dAPI->AddChild");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene2dAddChildRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Scene2dInput>("/bridge/Scene2d.addChild", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AddChild", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Scene2dInput</returns>
+        public async System.Threading.Tasks.Task<Scene2dInput> AddChildAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Scene2dInput> localVarResponse = await _AddChildWithHttpInfoAsync(scene2dAddChildRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Scene2dInput)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2dInput>> _AddChildWithHttpInfoAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'scene2dAddChildRequest' is set
+            if (scene2dAddChildRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dAddChildRequest' when calling Scene2dAPI->AddChild");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene2dAddChildRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene2dInput>("/bridge/Scene2d.addChild", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AddChild", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateNodeRequest"></param>
+        /// <returns>Node2dInput</returns>
+        public Node2dInput CreateNode(Scene2dCreateNodeRequest scene2dCreateNodeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = _CreateNodeWithHttpInfo(scene2dCreateNodeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateNodeRequest"></param>
+        /// <returns>ApiResponse of Node2dInput</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2dInput> _CreateNodeWithHttpInfo(Scene2dCreateNodeRequest scene2dCreateNodeRequest)
+        {
+            // verify the required parameter 'scene2dCreateNodeRequest' is set
+            if (scene2dCreateNodeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dCreateNodeRequest' when calling Scene2dAPI->CreateNode");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene2dCreateNodeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node2dInput>("/bridge/Scene2d.createNode", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateNode", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateNodeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2dInput</returns>
+        public async System.Threading.Tasks.Task<Node2dInput> CreateNodeAsync(Scene2dCreateNodeRequest scene2dCreateNodeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = await _CreateNodeWithHttpInfoAsync(scene2dCreateNodeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateNodeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2dInput)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2dInput>> _CreateNodeWithHttpInfoAsync(Scene2dCreateNodeRequest scene2dCreateNodeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'scene2dCreateNodeRequest' is set
+            if (scene2dCreateNodeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dCreateNodeRequest' when calling Scene2dAPI->CreateNode");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene2dCreateNodeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2dInput>("/bridge/Scene2d.createNode", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateNode", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateSpriteRequest"></param>
+        /// <returns>Node2dInput</returns>
+        public Node2dInput CreateSprite(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = _CreateSpriteWithHttpInfo(scene2dCreateSpriteRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateSpriteRequest"></param>
+        /// <returns>ApiResponse of Node2dInput</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2dInput> _CreateSpriteWithHttpInfo(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest)
+        {
+            // verify the required parameter 'scene2dCreateSpriteRequest' is set
+            if (scene2dCreateSpriteRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dCreateSpriteRequest' when calling Scene2dAPI->CreateSprite");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene2dCreateSpriteRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node2dInput>("/bridge/Scene2d.createSprite", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateSprite", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateSpriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2dInput</returns>
+        public async System.Threading.Tasks.Task<Node2dInput> CreateSpriteAsync(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = await _CreateSpriteWithHttpInfoAsync(scene2dCreateSpriteRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dCreateSpriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2dInput)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2dInput>> _CreateSpriteWithHttpInfoAsync(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'scene2dCreateSpriteRequest' is set
+            if (scene2dCreateSpriteRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dCreateSpriteRequest' when calling Scene2dAPI->CreateSprite");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene2dCreateSpriteRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2dInput>("/bridge/Scene2d.createSprite", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateSprite", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
         /// <returns>Storyboard</returns>
         public Storyboard Generate(Scene2dGenerateRequest scene2dGenerateRequest)
@@ -401,6 +908,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Generate", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dTimeRangeRequest"></param>
+        /// <returns>Scene2dTimeRangeResult</returns>
+        public Scene2dTimeRangeResult TimeRange(Scene2dTimeRangeRequest scene2dTimeRangeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Scene2dTimeRangeResult> localVarResponse = _TimeRangeWithHttpInfo(scene2dTimeRangeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dTimeRangeRequest"></param>
+        /// <returns>ApiResponse of Scene2dTimeRangeResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Scene2dTimeRangeResult> _TimeRangeWithHttpInfo(Scene2dTimeRangeRequest scene2dTimeRangeRequest)
+        {
+            // verify the required parameter 'scene2dTimeRangeRequest' is set
+            if (scene2dTimeRangeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dTimeRangeRequest' when calling Scene2dAPI->TimeRange");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene2dTimeRangeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Scene2dTimeRangeResult>("/bridge/Scene2d.timeRange", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TimeRange", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dTimeRangeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Scene2dTimeRangeResult</returns>
+        public async System.Threading.Tasks.Task<Scene2dTimeRangeResult> TimeRangeAsync(Scene2dTimeRangeRequest scene2dTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Scene2dTimeRangeResult> localVarResponse = await _TimeRangeWithHttpInfoAsync(scene2dTimeRangeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dTimeRangeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Scene2dTimeRangeResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2dTimeRangeResult>> _TimeRangeWithHttpInfoAsync(Scene2dTimeRangeRequest scene2dTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'scene2dTimeRangeRequest' is set
+            if (scene2dTimeRangeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dTimeRangeRequest' when calling Scene2dAPI->TimeRange");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene2dTimeRangeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene2dTimeRangeResult>("/bridge/Scene2d.timeRange", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TimeRange", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

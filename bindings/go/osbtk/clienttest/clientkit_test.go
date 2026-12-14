@@ -35,17 +35,43 @@ func TestComposedScene2dClient(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	sprite := osbtk.NewSprite2dInput(osbtk.OSBORIGIN_CENTRE, "sb/dot.png")
-	scene := osbtk.Scene2dInput{
-		Root: &osbtk.Node2dInput{
-			Children: []osbtk.Node2dInput{{
-				Sprite: *osbtk.NewNullableSprite2dInput(sprite),
-			}},
+	sprite, _, err := client.Scene2d.CreateSprite(
+		context.Background(),
+		clean.Scene2dCreateSpriteOptions{
+			Origin:      osbtk.OSBORIGIN_CENTRE,
+			TexturePath: "sb/dot.png",
 		},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	name := "root"
+	root, _, err := client.Scene2d.CreateNode(
+		context.Background(),
+		clean.Scene2dCreateNodeOptions{Name: &name},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	scene, _, err := client.Scene2d.AddChild(
+		context.Background(),
+		clean.Scene2dAddChildOptions{
+			Child: *sprite,
+			Scene: osbtk.Scene2dInput{Root: root},
+		},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := client.Scene2d.TimeRange(
+		context.Background(),
+		clean.Scene2dTimeRangeOptions{Scene: *scene},
+	); err != nil {
+		t.Fatal(err)
 	}
 	storyboard, _, err := client.Scene2d.Generate(
 		context.Background(),
-		clean.Scene2dGenerateOptions{Input: scene},
+		clean.Scene2dGenerateOptions{Input: *scene},
 	)
 	if err != nil {
 		t.Fatal(err)

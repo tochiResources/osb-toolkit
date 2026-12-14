@@ -141,19 +141,10 @@ class SdkTests(unittest.TestCase):
         self.assertAlmostEqual(scaled["keys"][1]["value"][1], 8.0, 6)
 
     def test_bakes_a_typed_2d_scene(self) -> None:
-        scene = Scene2dInput(
-            root=Node2dInput(
-                children=[
-                    Node2dInput(
-                        sprite=Sprite2dInput(
-                            texture_path="sb/dot.png", origin=OsbOrigin.CENTRE
-                        )
-                    )
-                ]
-            ),
-            start_time=0.0,
-            end_time=100.0,
-        )
+        root = osb.scene2d.create_node(None, "root")
+        sprite = osb.scene2d.create_sprite(OsbOrigin.CENTRE, "sb/dot.png")
+        scene = osb.scene2d.add_child(sprite, Scene2dInput(root=root))
+        self.assertIsNotNone(osb.scene2d.time_range(scene))
         storyboard = osb.scene2d.generate(scene)
         self.assertEqual(1, sum(len(layer.sprites) for layer in storyboard.layers))
 

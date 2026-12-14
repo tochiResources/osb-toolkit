@@ -31,7 +31,7 @@ function tsGuard(option: OptionModel): string {
     property => `'${property.name}' in value`
   );
   const check = names.join(keys.length ? ' && ' : ' || ');
-  return `export function ${tsGuardName(option)}(value: unknown): value is ${option.name} {\n    return typeof value === 'object' && value !== null && ${check};\n}`;
+  return `export function ${tsGuardName(option)}(value: unknown): value is ${option.name} {\n    return typeof value === 'object' && value !== null && (${check});\n}`;
 }
 
 function emitTypeScriptOptions(dir: string, contract: Contract): void {

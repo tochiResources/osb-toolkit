@@ -190,18 +190,17 @@ public class SdkTests
     [Fact]
     public void BakesATyped2dScene()
     {
-        Scene2dInput scene = new(
-            root: new Node2dInput(
-                children:
-                [
-                    new Node2dInput(
-                        sprite: new Sprite2dInput(texturePath: "sb/dot.png", origin: OsbOrigin.Centre)
-                    ),
-                ]
-            ),
-            startTime: 0,
-            endTime: 100
+        Node2dInput root = Entry.Scene2d.CreateNode(new Scene2dCreateNodeOptions { Name = "root" });
+        Node2dInput sprite = Entry.Scene2d.CreateSprite(
+            new Scene2dCreateSpriteOptions
+            {
+                Origin = OsbOrigin.Centre,
+                TexturePath = "sb/dot.png",
+            }
         );
+        Scene2dInput scene = Entry.Scene2d.AddChild(sprite, new Scene2dInput(root: root));
+        Scene2dTimeRangeResult range = Entry.Scene2d.TimeRange(scene);
+        Assert.NotNull(range);
         Storyboard storyboard = Entry.Scene2d.Generate(scene);
         Assert.Single(storyboard.Layers.SelectMany(layer => layer.Sprites));
     }

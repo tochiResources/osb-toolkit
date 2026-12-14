@@ -557,25 +557,15 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('bakes a typed 2D scene through Scene2d.generate', async () => {
-    const storyboard = await osb.scene2d.generate({
-      root: {
-        children: [
-          {
-            transform: {
-              position: {
-                keys: [
-                  { time: 0, value: [0, 0] },
-                  { time: 100, value: [100, 0] },
-                ],
-              },
-            },
-            sprite: { texturePath: 'sb/dot.png', origin: OsbOrigin.Centre },
-          },
-        ],
-      },
-      startTime: 0,
-      endTime: 100,
+    const root = await osb.scene2d.createNode({ name: 'root' });
+    const sprite = await osb.scene2d.createSprite({
+      texturePath: 'sb/dot.png',
+      origin: OsbOrigin.Centre,
     });
+    const scene = await osb.scene2d.addChild(sprite, { root });
+    const range = await osb.scene2d.timeRange(scene);
+    expect(range).toBeDefined();
+    const storyboard = await osb.scene2d.generate(scene);
     const total = storyboard.layers.reduce((sum, layer) => sum + layer.sprites.length, 0);
     expect(total).toBe(1);
   });

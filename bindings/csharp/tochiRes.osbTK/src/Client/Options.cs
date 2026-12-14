@@ -652,6 +652,59 @@ public sealed class RenderShapesOptions
 }
 
 /// <summary>
+/// A `Scene2d.addChild` request: append a node to a scene's root.
+/// </summary>
+public sealed class Scene2dAddChildOptions
+{
+    /// <summary>
+    /// The node to append.
+    /// </summary>
+    public Node2dInput Child { get; set; }
+
+    /// <summary>
+    /// The scene to update.
+    /// </summary>
+    public Scene2dInput Scene { get; set; }
+}
+
+/// <summary>
+/// A `Scene2d.createNode` request: an empty group node.
+/// </summary>
+public sealed class Scene2dCreateNodeOptions
+{
+    /// <summary>
+    /// The osu! layer this node writes to.
+    /// </summary>
+    public OsbLayer? Layer { get; set; }
+
+    /// <summary>
+    /// A label for debugging.
+    /// </summary>
+    public string Name { get; set; }
+}
+
+/// <summary>
+/// A `Scene2d.createSprite` request: a sprite leaf.
+/// </summary>
+public sealed class Scene2dCreateSpriteOptions
+{
+    /// <summary>
+    /// Whether the sprite composites additively.
+    /// </summary>
+    public bool? Additive { get; set; }
+
+    /// <summary>
+    /// The sprite anchor origin.
+    /// </summary>
+    public OsbOrigin Origin { get; set; }
+
+    /// <summary>
+    /// The texture path (relative to the mapset).
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
 /// A `Scene2d.generate` request: a plain 2D scene.
 /// </summary>
 public sealed class Scene2dGenerateOptions
@@ -660,6 +713,17 @@ public sealed class Scene2dGenerateOptions
     /// The 2D scene.
     /// </summary>
     public Scene2dInput Input { get; set; }
+}
+
+/// <summary>
+/// A `Scene2d.timeRange` request: read a scene's keyframed span.
+/// </summary>
+public sealed class Scene2dTimeRangeOptions
+{
+    /// <summary>
+    /// The scene to inspect.
+    /// </summary>
+    public Scene2dInput Scene { get; set; }
 }
 
 /// <summary>

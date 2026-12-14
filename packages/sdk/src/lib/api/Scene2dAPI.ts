@@ -14,15 +14,71 @@
 
 import * as runtime from '../runtime';
 import {
+    type Node2dInput,
+    Node2dInputFromJSON,
+    Node2dInputToJSON,
+} from '../models/Node2dInput';
+import {
+    type Scene2dAddChildRequest,
+    Scene2dAddChildRequestFromJSON,
+    Scene2dAddChildRequestToJSON,
+} from '../models/Scene2dAddChildRequest';
+import {
+    type Scene2dCreateNodeRequest,
+    Scene2dCreateNodeRequestFromJSON,
+    Scene2dCreateNodeRequestToJSON,
+} from '../models/Scene2dCreateNodeRequest';
+import {
+    type Scene2dCreateSpriteRequest,
+    Scene2dCreateSpriteRequestFromJSON,
+    Scene2dCreateSpriteRequestToJSON,
+} from '../models/Scene2dCreateSpriteRequest';
+import {
     type Scene2dGenerateRequest,
     Scene2dGenerateRequestFromJSON,
     Scene2dGenerateRequestToJSON,
 } from '../models/Scene2dGenerateRequest';
 import {
+    type Scene2dInput,
+    Scene2dInputFromJSON,
+    Scene2dInputToJSON,
+} from '../models/Scene2dInput';
+import {
+    type Scene2dTimeRangeRequest,
+    Scene2dTimeRangeRequestFromJSON,
+    Scene2dTimeRangeRequestToJSON,
+} from '../models/Scene2dTimeRangeRequest';
+import {
+    type Scene2dTimeRangeResult,
+    Scene2dTimeRangeResultFromJSON,
+    Scene2dTimeRangeResultToJSON,
+} from '../models/Scene2dTimeRangeResult';
+import {
     type Storyboard,
     StoryboardFromJSON,
     StoryboardToJSON,
 } from '../models/Storyboard';
+
+export interface ApiScene2dAPIAddChildRequest {
+    /**
+     * 
+     */
+    scene2dAddChildRequest: Scene2dAddChildRequest;
+}
+
+export interface ApiScene2dAPICreateNodeRequest {
+    /**
+     * 
+     */
+    scene2dCreateNodeRequest: Scene2dCreateNodeRequest;
+}
+
+export interface ApiScene2dAPICreateSpriteRequest {
+    /**
+     * 
+     */
+    scene2dCreateSpriteRequest: Scene2dCreateSpriteRequest;
+}
 
 export interface ApiScene2dAPIGenerateRequest {
     /**
@@ -31,10 +87,152 @@ export interface ApiScene2dAPIGenerateRequest {
     scene2dGenerateRequest: Scene2dGenerateRequest;
 }
 
+export interface ApiScene2dAPITimeRangeRequest {
+    /**
+     * 
+     */
+    scene2dTimeRangeRequest: Scene2dTimeRangeRequest;
+}
+
 /**
  * 
  */
 export class Scene2dAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for addChild without sending the request
+     */
+    protected async _addChildRequestOpts(requestParameters: ApiScene2dAPIAddChildRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene2dAddChildRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene2dAddChildRequest',
+                'Required parameter "scene2dAddChildRequest" was null or undefined when calling addChild().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.addChild`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene2dAddChildRequestToJSON(requestParameters['scene2dAddChildRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _addChildRaw(requestParameters: ApiScene2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2dInput>> {
+        const requestOptions = await this._addChildRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dInputFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async addChild(scene2dAddChildRequest: Scene2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dInput> {
+        const response = await this._addChildRaw({ scene2dAddChildRequest: scene2dAddChildRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createNode without sending the request
+     */
+    protected async _createNodeRequestOpts(requestParameters: ApiScene2dAPICreateNodeRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene2dCreateNodeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene2dCreateNodeRequest',
+                'Required parameter "scene2dCreateNodeRequest" was null or undefined when calling createNode().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.createNode`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene2dCreateNodeRequestToJSON(requestParameters['scene2dCreateNodeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _createNodeRaw(requestParameters: ApiScene2dAPICreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
+        const requestOptions = await this._createNodeRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dInputFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async createNode(scene2dCreateNodeRequest: Scene2dCreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
+        const response = await this._createNodeRaw({ scene2dCreateNodeRequest: scene2dCreateNodeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createSprite without sending the request
+     */
+    protected async _createSpriteRequestOpts(requestParameters: ApiScene2dAPICreateSpriteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene2dCreateSpriteRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene2dCreateSpriteRequest',
+                'Required parameter "scene2dCreateSpriteRequest" was null or undefined when calling createSprite().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.createSprite`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene2dCreateSpriteRequestToJSON(requestParameters['scene2dCreateSpriteRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _createSpriteRaw(requestParameters: ApiScene2dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
+        const requestOptions = await this._createSpriteRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dInputFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async createSprite(scene2dCreateSpriteRequest: Scene2dCreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
+        const response = await this._createSpriteRaw({ scene2dCreateSpriteRequest: scene2dCreateSpriteRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for generate without sending the request
@@ -78,6 +276,51 @@ export class Scene2dAPI extends runtime.BaseAPI {
      */
     async generate(scene2dGenerateRequest: Scene2dGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
         const response = await this._generateRaw({ scene2dGenerateRequest: scene2dGenerateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for timeRange without sending the request
+     */
+    protected async _timeRangeRequestOpts(requestParameters: ApiScene2dAPITimeRangeRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene2dTimeRangeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene2dTimeRangeRequest',
+                'Required parameter "scene2dTimeRangeRequest" was null or undefined when calling timeRange().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.timeRange`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene2dTimeRangeRequestToJSON(requestParameters['scene2dTimeRangeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _timeRangeRaw(requestParameters: ApiScene2dAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2dTimeRangeResult>> {
+        const requestOptions = await this._timeRangeRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dTimeRangeResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async timeRange(scene2dTimeRangeRequest: Scene2dTimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dTimeRangeResult> {
+        const response = await this._timeRangeRaw({ scene2dTimeRangeRequest: scene2dTimeRangeRequest }, initOverrides);
         return await response.value();
     }
 

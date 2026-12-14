@@ -310,10 +310,42 @@ type RenderShapesOptions struct {
 	Width int32
 }
 
+// A `Scene2d.addChild` request: append a node to a scene's root.
+type Scene2dAddChildOptions struct {
+	// The node to append.
+	Child osbtk.Node2dInput
+	// The scene to update.
+	Scene osbtk.Scene2dInput
+}
+
+// A `Scene2d.createNode` request: an empty group node.
+type Scene2dCreateNodeOptions struct {
+	// The osu! layer this node writes to.
+	Layer *osbtk.OsbLayer
+	// A label for debugging.
+	Name *string
+}
+
+// A `Scene2d.createSprite` request: a sprite leaf.
+type Scene2dCreateSpriteOptions struct {
+	// Whether the sprite composites additively.
+	Additive *bool
+	// The sprite anchor origin.
+	Origin osbtk.OsbOrigin
+	// The texture path (relative to the mapset).
+	TexturePath string
+}
+
 // A `Scene2d.generate` request: a plain 2D scene.
 type Scene2dGenerateOptions struct {
 	// The 2D scene.
 	Input osbtk.Scene2dInput
+}
+
+// A `Scene2d.timeRange` request: read a scene's keyframed span.
+type Scene2dTimeRangeOptions struct {
+	// The scene to inspect.
+	Scene osbtk.Scene2dInput
 }
 
 // A `Scene3d.generate` request: a plain 3D scene.

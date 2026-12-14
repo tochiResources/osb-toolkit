@@ -121,6 +121,14 @@ int main() {
         return fail("clean scene3d generate");
     }
 
+    osbtk::clean::Scene2dCreateSpriteOptions sprite_options;
+    sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
+    sprite_options.texture_path = "sb/dot.png";
+    osbtk::sdk::Json sprite_node = clean.scene2d.create_sprite(sprite_options);
+    if (sprite_node.find("sprite") == nullptr) {
+        return fail("clean scene2d create sprite");
+    }
+
     osbtk::sdk::Json scene2d = clean.scene2d.generate(
         {R"({"root":{"children":[{"sprite":{"texturePath":"sb/dot.png","origin":"Centre"}}]},"startTime":0,"endTime":100})"});
     if (scene2d.find("layers") == nullptr) {

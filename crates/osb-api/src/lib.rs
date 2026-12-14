@@ -63,8 +63,9 @@ pub use storyboard::{
     StoryboardLayer, StoryboardLoop, StoryboardSample, StoryboardSprite, StoryboardTrigger,
 };
 pub use storyboarding2d::{
-    Camera2dInput, Channel2d, Keyframe2d, Node2dInput, Scene2dGenerateRequest, Scene2dInput,
-    Sprite2dInput, Transform2dInput,
+    Camera2dInput, Channel2d, Keyframe2d, Node2dInput, Scene2dAddChildRequest,
+    Scene2dCreateNodeRequest, Scene2dCreateSpriteRequest, Scene2dGenerateRequest, Scene2dInput,
+    Scene2dTimeRangeRequest, Scene2dTimeRangeResult, Sprite2dInput, Transform2dInput,
 };
 pub use storyboarding3d::{
     BakeOptionsInput, BakedCommand, BakedSprite, BakedStoryboard, BakedValue, Camera3dInput,

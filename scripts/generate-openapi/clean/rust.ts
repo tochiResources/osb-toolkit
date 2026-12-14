@@ -188,6 +188,14 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::extract_audio(&options.input, &options.output)';
     case 'Scene2d.generate':
       return 'crate::Client::generate_scene2d(options.input)';
+    case 'Scene2d.createNode':
+      return 'crate::Client::scene2d_create_node(models::Scene2dCreateNodeRequest {\n            layer: Some(options.layer),\n            name: Some(options.name),\n        })';
+    case 'Scene2d.createSprite':
+      return 'crate::Client::scene2d_create_sprite(models::Scene2dCreateSpriteRequest {\n            additive: Some(options.additive),\n            origin: options.origin,\n            texture_path: options.texture_path,\n        })';
+    case 'Scene2d.addChild':
+      return 'crate::Client::scene2d_add_child(models::Scene2dAddChildRequest {\n            child: Box::new(options.child),\n            scene: Box::new(options.scene),\n        })';
+    case 'Scene2d.timeRange':
+      return 'crate::Client::scene2d_time_range(models::Scene2dTimeRangeRequest { scene: Box::new(options.scene) })';
     case 'Scene3d.generate':
       return 'crate::Client::generate_scene3d(options.input)';
     case 'Helpers.call':

@@ -98,8 +98,13 @@
 - [RenderShapesRequest](./RenderShapesRequest.md)
 - [RgbaColor](./RgbaColor.md)
 - [ScalarResult](./ScalarResult.md)
+- [Scene2dAddChildRequest](./Scene2dAddChildRequest.md)
+- [Scene2dCreateNodeRequest](./Scene2dCreateNodeRequest.md)
+- [Scene2dCreateSpriteRequest](./Scene2dCreateSpriteRequest.md)
 - [Scene2dGenerateRequest](./Scene2dGenerateRequest.md)
 - [Scene2dInput](./Scene2dInput.md)
+- [Scene2dTimeRangeRequest](./Scene2dTimeRangeRequest.md)
+- [Scene2dTimeRangeResult](./Scene2dTimeRangeResult.md)
 - [Scene3dGenerateRequest](./Scene3dGenerateRequest.md)
 - [Scene3dInput](./Scene3dInput.md)
 - [SegmentAddIndexRequest](./SegmentAddIndexRequest.md)
@@ -174,7 +179,11 @@ directly (shown as `—`).
 | [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
+| [`Scene2dAddChildRequest`](./Scene2dAddChildRequest.md) | `Scene2dAddChildOptions` | [`Scene2d`](../runtime/Scene2d.md) |
+| [`Scene2dCreateNodeRequest`](./Scene2dCreateNodeRequest.md) | `Scene2dCreateNodeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
+| [`Scene2dCreateSpriteRequest`](./Scene2dCreateSpriteRequest.md) | `Scene2dCreateSpriteOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dGenerateRequest`](./Scene2dGenerateRequest.md) | `Scene2dGenerateOptions` | [`Scene2d`](../runtime/Scene2d.md) |
+| [`Scene2dTimeRangeRequest`](./Scene2dTimeRangeRequest.md) | `Scene2dTimeRangeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene3dGenerateRequest`](./Scene3dGenerateRequest.md) | `Scene3dGenerateOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`SegmentAddIndexRequest`](./SegmentAddIndexRequest.md) | `SegmentAddIndexOptions` | [`Layer`](../runtime/Layer.md) |
 | [`SegmentChangePositionRequest`](./SegmentChangePositionRequest.md) | `SegmentChangePositionOptions` | [`Layer`](../runtime/Layer.md) |

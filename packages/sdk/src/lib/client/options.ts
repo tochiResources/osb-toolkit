@@ -1,6 +1,7 @@
 import type { CurveSpec } from '../models/CurveSpec';
 import type { Easing } from '../models/Easing';
 import type { ImageOptions } from '../models/ImageOptions';
+import type { Node2dInput } from '../models/Node2dInput';
 import type { OptimizeOptionsInput } from '../models/OptimizeOptionsInput';
 import type { OsbLayer } from '../models/OsbLayer';
 import type { OsbLoopType } from '../models/OsbLoopType';
@@ -27,7 +28,7 @@ export interface ApplyEasingOptions {
 }
 
 export function isApplyEasingOptions(value: unknown): value is ApplyEasingOptions {
-    return typeof value === 'object' && value !== null && 'easing' in value && 't' in value;
+    return typeof value === 'object' && value !== null && ('easing' in value && 't' in value);
 }
 
 /**
@@ -57,7 +58,7 @@ export interface ArcOptions {
 }
 
 export function isArcOptions(value: unknown): value is ArcOptions {
-    return typeof value === 'object' && value !== null && 'center' in value && 'radius' in value && 'startAngle' in value && 'sweepAngle' in value;
+    return typeof value === 'object' && value !== null && ('center' in value && 'radius' in value && 'startAngle' in value && 'sweepAngle' in value);
 }
 
 /**
@@ -98,7 +99,7 @@ export interface CommandOptions {
 }
 
 export function isCommandOptions(value: unknown): value is CommandOptions {
-    return typeof value === 'object' && value !== null && 'easing' in value && 'endTime' in value && 'kind' in value && 'startTime' in value;
+    return typeof value === 'object' && value !== null && ('easing' in value && 'endTime' in value && 'kind' in value && 'startTime' in value);
 }
 
 /**
@@ -136,7 +137,7 @@ export interface CreateAnimationOptions {
 }
 
 export function isCreateAnimationOptions(value: unknown): value is CreateAnimationOptions {
-    return typeof value === 'object' && value !== null && 'frameDelay' in value && 'frames' in value && 'loopType' in value && 'origin' in value && 'path' in value && 'position' in value;
+    return typeof value === 'object' && value !== null && ('frameDelay' in value && 'frames' in value && 'loopType' in value && 'origin' in value && 'path' in value && 'position' in value);
 }
 
 /**
@@ -162,7 +163,7 @@ export interface CreateSampleOptions {
 }
 
 export function isCreateSampleOptions(value: unknown): value is CreateSampleOptions {
-    return typeof value === 'object' && value !== null && 'path' in value && 'time' in value;
+    return typeof value === 'object' && value !== null && ('path' in value && 'time' in value);
 }
 
 /**
@@ -188,7 +189,7 @@ export interface CreateSpriteOptions {
 }
 
 export function isCreateSpriteOptions(value: unknown): value is CreateSpriteOptions {
-    return typeof value === 'object' && value !== null && 'origin' in value && 'path' in value;
+    return typeof value === 'object' && value !== null && ('origin' in value && 'path' in value);
 }
 
 /**
@@ -206,7 +207,7 @@ export interface CurveDistanceOptions {
 }
 
 export function isCurveDistanceOptions(value: unknown): value is CurveDistanceOptions {
-    return typeof value === 'object' && value !== null && 'curve' in value && 'point' in value;
+    return typeof value === 'object' && value !== null && ('curve' in value && 'point' in value);
 }
 
 /**
@@ -224,7 +225,7 @@ export interface CurveOffsetOptions {
 }
 
 export function isCurveOffsetOptions(value: unknown): value is CurveOffsetOptions {
-    return typeof value === 'object' && value !== null && 'curve' in value && 'distance' in value;
+    return typeof value === 'object' && value !== null && ('curve' in value && 'distance' in value);
 }
 
 /**
@@ -246,7 +247,7 @@ export interface CurvePointOptions {
 }
 
 export function isCurvePointOptions(value: unknown): value is CurvePointOptions {
-    return typeof value === 'object' && value !== null && 'curve' in value && 't' in value;
+    return typeof value === 'object' && value !== null && ('curve' in value && 't' in value);
 }
 
 /**
@@ -260,7 +261,7 @@ export interface CurveOptions {
 }
 
 export function isCurveOptions(value: unknown): value is CurveOptions {
-    return typeof value === 'object' && value !== null && 'curve' in value;
+    return typeof value === 'object' && value !== null && ('curve' in value);
 }
 
 /**
@@ -282,7 +283,7 @@ export interface CurveSampleOptions {
 }
 
 export function isCurveSampleOptions(value: unknown): value is CurveSampleOptions {
-    return typeof value === 'object' && value !== null && 'count' in value && 'curve' in value;
+    return typeof value === 'object' && value !== null && ('count' in value && 'curve' in value);
 }
 
 /**
@@ -304,7 +305,7 @@ export interface EasingValueOptions {
 }
 
 export function isEasingValueOptions(value: unknown): value is EasingValueOptions {
-    return typeof value === 'object' && value !== null && 't' in value;
+    return typeof value === 'object' && value !== null && ('t' in value);
 }
 
 /**
@@ -330,7 +331,7 @@ export interface EllipseOptions {
 }
 
 export function isEllipseOptions(value: unknown): value is EllipseOptions {
-    return typeof value === 'object' && value !== null && 'center' in value && 'radiusX' in value && 'radiusY' in value;
+    return typeof value === 'object' && value !== null && ('center' in value && 'radiusX' in value && 'radiusY' in value);
 }
 
 /**
@@ -360,7 +361,7 @@ export interface EncodeVideoOptions {
 }
 
 export function isEncodeVideoOptions(value: unknown): value is EncodeVideoOptions {
-    return typeof value === 'object' && value !== null && 'fps' in value && 'inputPattern' in value && 'output' in value;
+    return typeof value === 'object' && value !== null && ('fps' in value && 'inputPattern' in value && 'output' in value);
 }
 
 /**
@@ -378,7 +379,7 @@ export interface ExtractAudioOptions {
 }
 
 export function isExtractAudioOptions(value: unknown): value is ExtractAudioOptions {
-    return typeof value === 'object' && value !== null && 'input' in value && 'output' in value;
+    return typeof value === 'object' && value !== null && ('input' in value && 'output' in value);
 }
 
 /**
@@ -416,7 +417,7 @@ export interface ExtractFramesOptions {
 }
 
 export function isExtractFramesOptions(value: unknown): value is ExtractFramesOptions {
-    return typeof value === 'object' && value !== null && 'input' in value && 'outputDir' in value;
+    return typeof value === 'object' && value !== null && ('input' in value && 'outputDir' in value);
 }
 
 /**
@@ -438,7 +439,7 @@ export interface FftOptions {
 }
 
 export function isFftOptions(value: unknown): value is FftOptions {
-    return typeof value === 'object' && value !== null && 'path' in value;
+    return typeof value === 'object' && value !== null && ('path' in value);
 }
 
 /**
@@ -464,7 +465,7 @@ export interface GetFftOptions {
 }
 
 export function isGetFftOptions(value: unknown): value is GetFftOptions {
-    return typeof value === 'object' && value !== null && 'magnitudes' in value && 'time' in value;
+    return typeof value === 'object' && value !== null && ('magnitudes' in value && 'time' in value);
 }
 
 /**
@@ -486,7 +487,7 @@ export interface GetOriginVectorOptions {
 }
 
 export function isGetOriginVectorOptions(value: unknown): value is GetOriginVectorOptions {
-    return typeof value === 'object' && value !== null && 'height' in value && 'origin' in value && 'width' in value;
+    return typeof value === 'object' && value !== null && ('height' in value && 'origin' in value && 'width' in value);
 }
 
 /**
@@ -504,7 +505,7 @@ export interface HelperOptions {
 }
 
 export function isHelperOptions(value: unknown): value is HelperOptions {
-    return typeof value === 'object' && value !== null && 'name' in value;
+    return typeof value === 'object' && value !== null && ('name' in value);
 }
 
 /**
@@ -526,7 +527,7 @@ export interface ImageProcessOptions {
 }
 
 export function isImageProcessOptions(value: unknown): value is ImageProcessOptions {
-    return typeof value === 'object' && value !== null && 'options' in value && 'output' in value && 'path' in value;
+    return typeof value === 'object' && value !== null && ('options' in value && 'output' in value && 'path' in value);
 }
 
 /**
@@ -553,7 +554,7 @@ export interface InScreenBoundsOptions {
 }
 
 export function isInScreenBoundsOptions(value: unknown): value is InScreenBoundsOptions {
-    return typeof value === 'object' && value !== null && 'origin' in value && 'position' in value && 'rotation' in value && 'size' in value;
+    return typeof value === 'object' && value !== null && ('origin' in value && 'position' in value && 'rotation' in value && 'size' in value);
 }
 
 /**
@@ -567,7 +568,7 @@ export interface LayerHandleOptions {
 }
 
 export function isLayerHandleOptions(value: unknown): value is LayerHandleOptions {
-    return typeof value === 'object' && value !== null && 'name' in value;
+    return typeof value === 'object' && value !== null && ('name' in value);
 }
 
 /**
@@ -593,7 +594,7 @@ export interface LineIntersectOptions {
 }
 
 export function isLineIntersectOptions(value: unknown): value is LineIntersectOptions {
-    return typeof value === 'object' && value !== null && 'a1' in value && 'a2' in value && 'b1' in value && 'b2' in value;
+    return typeof value === 'object' && value !== null && ('a1' in value && 'a2' in value && 'b1' in value && 'b2' in value);
 }
 
 /**
@@ -611,7 +612,7 @@ export interface OptimizeOptions {
 }
 
 export function isOptimizeOptions(value: unknown): value is OptimizeOptions {
-    return typeof value === 'object' && value !== null && 'options' in value && 'text' in value;
+    return typeof value === 'object' && value !== null && ('options' in value && 'text' in value);
 }
 
 /**
@@ -625,7 +626,7 @@ export interface PathOptions {
 }
 
 export function isPathOptions(value: unknown): value is PathOptions {
-    return typeof value === 'object' && value !== null && 'path' in value;
+    return typeof value === 'object' && value !== null && ('path' in value);
 }
 
 /**
@@ -643,7 +644,7 @@ export interface RandomOptions {
 }
 
 export function isRandomOptions(value: unknown): value is RandomOptions {
-    return typeof value === 'object' && value !== null && 'max' in value && 'min' in value;
+    return typeof value === 'object' && value !== null && ('max' in value && 'min' in value);
 }
 
 /**
@@ -673,7 +674,65 @@ export interface RenderShapesOptions {
 }
 
 export function isRenderShapesOptions(value: unknown): value is RenderShapesOptions {
-    return typeof value === 'object' && value !== null && 'height' in value && 'output' in value && 'shapes' in value && 'width' in value;
+    return typeof value === 'object' && value !== null && ('height' in value && 'output' in value && 'shapes' in value && 'width' in value);
+}
+
+/**
+ * A `Scene2d.addChild` request: append a node to a scene's root.
+ */
+export interface Scene2dAddChildOptions {
+    /**
+     * The node to append.
+     */
+    child: Node2dInput;
+    /**
+     * The scene to update.
+     */
+    scene: Scene2dInput;
+}
+
+export function isScene2dAddChildOptions(value: unknown): value is Scene2dAddChildOptions {
+    return typeof value === 'object' && value !== null && ('child' in value && 'scene' in value);
+}
+
+/**
+ * A `Scene2d.createNode` request: an empty group node.
+ */
+export interface Scene2dCreateNodeOptions {
+    /**
+     * The osu! layer this node writes to.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+}
+
+export function isScene2dCreateNodeOptions(value: unknown): value is Scene2dCreateNodeOptions {
+    return typeof value === 'object' && value !== null && ('layer' in value || 'name' in value);
+}
+
+/**
+ * A `Scene2d.createSprite` request: a sprite leaf.
+ */
+export interface Scene2dCreateSpriteOptions {
+    /**
+     * Whether the sprite composites additively.
+     */
+    additive?: boolean | null;
+    /**
+     * The sprite anchor origin.
+     */
+    origin: OsbOrigin;
+    /**
+     * The texture path (relative to the mapset).
+     */
+    texturePath: string;
+}
+
+export function isScene2dCreateSpriteOptions(value: unknown): value is Scene2dCreateSpriteOptions {
+    return typeof value === 'object' && value !== null && ('origin' in value && 'texturePath' in value);
 }
 
 /**
@@ -687,7 +746,21 @@ export interface Scene2dGenerateOptions {
 }
 
 export function isScene2dGenerateOptions(value: unknown): value is Scene2dGenerateOptions {
-    return typeof value === 'object' && value !== null && 'input' in value;
+    return typeof value === 'object' && value !== null && ('input' in value);
+}
+
+/**
+ * A `Scene2d.timeRange` request: read a scene's keyframed span.
+ */
+export interface Scene2dTimeRangeOptions {
+    /**
+     * The scene to inspect.
+     */
+    scene: Scene2dInput;
+}
+
+export function isScene2dTimeRangeOptions(value: unknown): value is Scene2dTimeRangeOptions {
+    return typeof value === 'object' && value !== null && ('scene' in value);
 }
 
 /**
@@ -701,7 +774,7 @@ export interface Scene3dGenerateOptions {
 }
 
 export function isScene3dGenerateOptions(value: unknown): value is Scene3dGenerateOptions {
-    return typeof value === 'object' && value !== null && 'input' in value;
+    return typeof value === 'object' && value !== null && ('input' in value);
 }
 
 /**
@@ -715,7 +788,7 @@ export interface SegmentAddIndexOptions {
 }
 
 export function isSegmentAddIndexOptions(value: unknown): value is SegmentAddIndexOptions {
-    return typeof value === 'object' && value !== null && 'index' in value;
+    return typeof value === 'object' && value !== null && ('index' in value);
 }
 
 /**
@@ -729,7 +802,7 @@ export interface SegmentChangePositionOptions {
 }
 
 export function isSegmentChangePositionOptions(value: unknown): value is SegmentChangePositionOptions {
-    return typeof value === 'object' && value !== null && 'osbLayer' in value;
+    return typeof value === 'object' && value !== null && ('osbLayer' in value);
 }
 
 /**
@@ -743,7 +816,7 @@ export interface SegmentReverseDepthOptions {
 }
 
 export function isSegmentReverseDepthOptions(value: unknown): value is SegmentReverseDepthOptions {
-    return typeof value === 'object' && value !== null && 'value' in value;
+    return typeof value === 'object' && value !== null && ('value' in value);
 }
 
 /**
@@ -761,7 +834,7 @@ export interface SimplifyOptions {
 }
 
 export function isSimplifyOptions(value: unknown): value is SimplifyOptions {
-    return typeof value === 'object' && value !== null && 'points' in value && 'tolerance' in value;
+    return typeof value === 'object' && value !== null && ('points' in value && 'tolerance' in value);
 }
 
 /**
@@ -775,7 +848,7 @@ export interface SpriteTimeOptions {
 }
 
 export function isSpriteTimeOptions(value: unknown): value is SpriteTimeOptions {
-    return typeof value === 'object' && value !== null && 'time' in value;
+    return typeof value === 'object' && value !== null && ('time' in value);
 }
 
 /**
@@ -793,7 +866,7 @@ export interface StartLoopGroupOptions {
 }
 
 export function isStartLoopGroupOptions(value: unknown): value is StartLoopGroupOptions {
-    return typeof value === 'object' && value !== null && 'count' in value && 'startTime' in value;
+    return typeof value === 'object' && value !== null && ('count' in value && 'startTime' in value);
 }
 
 /**
@@ -819,7 +892,7 @@ export interface StartTriggerGroupOptions {
 }
 
 export function isStartTriggerGroupOptions(value: unknown): value is StartTriggerGroupOptions {
-    return typeof value === 'object' && value !== null && 'endTime' in value && 'group' in value && 'name' in value && 'startTime' in value;
+    return typeof value === 'object' && value !== null && ('endTime' in value && 'group' in value && 'name' in value && 'startTime' in value);
 }
 
 /**
@@ -833,7 +906,7 @@ export interface TextOptions {
 }
 
 export function isTextOptions(value: unknown): value is TextOptions {
-    return typeof value === 'object' && value !== null && 'text' in value;
+    return typeof value === 'object' && value !== null && ('text' in value);
 }
 
 /**
@@ -847,5 +920,5 @@ export interface TimeOptions {
 }
 
 export function isTimeOptions(value: unknown): value is TimeOptions {
-    return typeof value === 'object' && value !== null && 'time' in value;
+    return typeof value === 'object' && value !== null && ('time' in value);
 }

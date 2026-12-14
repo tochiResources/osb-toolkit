@@ -414,10 +414,41 @@ struct RenderShapesOptions {
     std::optional<RgbaColor> background;
 };
 
+/// A `Scene2d.addChild` request: append a node to a scene's root.
+struct Scene2dAddChildOptions {
+    /// The scene as JSON.
+    std::string scene_json = "{}";
+    /// The child node as JSON.
+    std::string child_json = "{}";
+};
+
+/// A `Scene2d.createNode` request: an empty group node.
+struct Scene2dCreateNodeOptions {
+    sdk::OsbLayer layer = {};
+    /// A label for debugging.
+    std::string name = "";
+};
+
+/// A `Scene2d.createSprite` request: a sprite leaf.
+struct Scene2dCreateSpriteOptions {
+    /// Whether the sprite composites additively.
+    bool additive = false;
+    /// The sprite anchor origin.
+    sdk::OsbOrigin origin = sdk::OsbOrigin::Centre;
+    /// The texture path (relative to the mapset).
+    std::string texture_path = "";
+};
+
 /// A `Scene2d.generate` request: a plain 2D scene.
 struct Scene2dGenerateOptions {
     /// The 2D scene as JSON.
     std::string input_json = "{}";
+};
+
+/// A `Scene2d.timeRange` request: read a scene's keyframed span.
+struct Scene2dTimeRangeOptions {
+    /// The scene as JSON.
+    std::string scene_json = "{}";
 };
 
 /// A `Scene3d.generate` request: a plain 3D scene.
@@ -932,9 +963,29 @@ class Scene2d {
 public:
     explicit Scene2d(const Library& library) : library_(&library) {}
 
+    /// A `Scene2d.addChild` request: append a node to a scene's root.
+    Json add_child(const Scene2dAddChildOptions& options) const {
+        return detail::call(*library_, "Scene2d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
+    }
+
+    /// A `Scene2d.createNode` request: an empty group node.
+    Json create_node(const Scene2dCreateNodeOptions& options) const {
+        return detail::call(*library_, "Scene2d.createNode", request_json(options));
+    }
+
+    /// A `Scene2d.createSprite` request: a sprite leaf.
+    Json create_sprite(const Scene2dCreateSpriteOptions& options) const {
+        return detail::call(*library_, "Scene2d.createSprite", request_json(options));
+    }
+
     /// A `Scene2d.generate` request: a plain 2D scene.
     Json generate(const Scene2dGenerateOptions& options) const {
         return detail::call(*library_, "Scene2d.generate", "{\"input\":" + options.input_json + "}");
+    }
+
+    /// A `Scene2d.timeRange` request: read a scene's keyframed span.
+    Json time_range(const Scene2dTimeRangeOptions& options) const {
+        return detail::call(*library_, "Scene2d.timeRange", "{\"scene\":" + options.scene_json + "}");
     }
 
 private:

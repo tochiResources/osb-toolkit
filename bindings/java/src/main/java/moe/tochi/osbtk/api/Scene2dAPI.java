@@ -27,7 +27,14 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Scene2dAddChildRequest;
+import moe.tochi.osbtk.model.Scene2dCreateNodeRequest;
+import moe.tochi.osbtk.model.Scene2dCreateSpriteRequest;
 import moe.tochi.osbtk.model.Scene2dGenerateRequest;
+import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.Scene2dTimeRangeRequest;
+import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
 import moe.tochi.osbtk.model.Storyboard;
 
 import java.lang.reflect.Type;
@@ -73,6 +80,387 @@ public class Scene2dAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for addChild
+     * @param scene2dAddChildRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call addChildCall(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dAddChildRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Scene2d.addChild";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call addChildValidateBeforeCall(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dAddChildRequest' is set
+        if (scene2dAddChildRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dAddChildRequest' when calling addChild(Async)");
+        }
+
+        return addChildCall(scene2dAddChildRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param scene2dAddChildRequest  (required)
+     * @return Scene2dInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
+     </table>
+     */
+    public Scene2dInput addChild(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest) throws ApiException {
+        ApiResponse<Scene2dInput> localVarResp = _addChildWithHttpInfo(scene2dAddChildRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param scene2dAddChildRequest  (required)
+     * @return ApiResponse&lt;Scene2dInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Scene2dInput> _addChildWithHttpInfo(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest) throws ApiException {
+        okhttp3.Call localVarCall = addChildValidateBeforeCall(scene2dAddChildRequest, null);
+        Type localVarReturnType = new TypeToken<Scene2dInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param scene2dAddChildRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest, final ApiCallback<Scene2dInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = addChildValidateBeforeCall(scene2dAddChildRequest, _callback);
+        Type localVarReturnType = new TypeToken<Scene2dInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createNode
+     * @param scene2dCreateNodeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createNodeCall(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dCreateNodeRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Scene2d.createNode";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createNodeValidateBeforeCall(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dCreateNodeRequest' is set
+        if (scene2dCreateNodeRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dCreateNodeRequest' when calling createNode(Async)");
+        }
+
+        return createNodeCall(scene2dCreateNodeRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param scene2dCreateNodeRequest  (required)
+     * @return Node2dInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2dInput createNode(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest) throws ApiException {
+        ApiResponse<Node2dInput> localVarResp = _createNodeWithHttpInfo(scene2dCreateNodeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param scene2dCreateNodeRequest  (required)
+     * @return ApiResponse&lt;Node2dInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2dInput> _createNodeWithHttpInfo(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest) throws ApiException {
+        okhttp3.Call localVarCall = createNodeValidateBeforeCall(scene2dCreateNodeRequest, null);
+        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param scene2dCreateNodeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createNodeAsync(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest, final ApiCallback<Node2dInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createNodeValidateBeforeCall(scene2dCreateNodeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createSprite
+     * @param scene2dCreateSpriteRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSpriteCall(@javax.annotation.Nonnull Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dCreateSpriteRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Scene2d.createSprite";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createSpriteValidateBeforeCall(@javax.annotation.Nonnull Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dCreateSpriteRequest' is set
+        if (scene2dCreateSpriteRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dCreateSpriteRequest' when calling createSprite(Async)");
+        }
+
+        return createSpriteCall(scene2dCreateSpriteRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param scene2dCreateSpriteRequest  (required)
+     * @return Node2dInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2dInput createSprite(@javax.annotation.Nonnull Scene2dCreateSpriteRequest scene2dCreateSpriteRequest) throws ApiException {
+        ApiResponse<Node2dInput> localVarResp = _createSpriteWithHttpInfo(scene2dCreateSpriteRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param scene2dCreateSpriteRequest  (required)
+     * @return ApiResponse&lt;Node2dInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2dInput> _createSpriteWithHttpInfo(@javax.annotation.Nonnull Scene2dCreateSpriteRequest scene2dCreateSpriteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSpriteValidateBeforeCall(scene2dCreateSpriteRequest, null);
+        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param scene2dCreateSpriteRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSpriteAsync(@javax.annotation.Nonnull Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, final ApiCallback<Node2dInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createSpriteValidateBeforeCall(scene2dCreateSpriteRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for generate
      * @param scene2dGenerateRequest  (required)
@@ -197,6 +585,133 @@ public class Scene2dAPI {
 
         okhttp3.Call localVarCall = generateValidateBeforeCall(scene2dGenerateRequest, _callback);
         Type localVarReturnType = new TypeToken<Storyboard>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for timeRange
+     * @param scene2dTimeRangeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timeRangeCall(@javax.annotation.Nonnull Scene2dTimeRangeRequest scene2dTimeRangeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dTimeRangeRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Scene2d.timeRange";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call timeRangeValidateBeforeCall(@javax.annotation.Nonnull Scene2dTimeRangeRequest scene2dTimeRangeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dTimeRangeRequest' is set
+        if (scene2dTimeRangeRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dTimeRangeRequest' when calling timeRange(Async)");
+        }
+
+        return timeRangeCall(scene2dTimeRangeRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param scene2dTimeRangeRequest  (required)
+     * @return Scene2dTimeRangeResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+     </table>
+     */
+    public Scene2dTimeRangeResult timeRange(@javax.annotation.Nonnull Scene2dTimeRangeRequest scene2dTimeRangeRequest) throws ApiException {
+        ApiResponse<Scene2dTimeRangeResult> localVarResp = _timeRangeWithHttpInfo(scene2dTimeRangeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param scene2dTimeRangeRequest  (required)
+     * @return ApiResponse&lt;Scene2dTimeRangeResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Scene2dTimeRangeResult> _timeRangeWithHttpInfo(@javax.annotation.Nonnull Scene2dTimeRangeRequest scene2dTimeRangeRequest) throws ApiException {
+        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(scene2dTimeRangeRequest, null);
+        Type localVarReturnType = new TypeToken<Scene2dTimeRangeResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param scene2dTimeRangeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timeRangeAsync(@javax.annotation.Nonnull Scene2dTimeRangeRequest scene2dTimeRangeRequest, final ApiCallback<Scene2dTimeRangeResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(scene2dTimeRangeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Scene2dTimeRangeResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -340,11 +340,47 @@ pub struct RenderShapesOptions {
     pub background: Option<models::RgbaColor>,
 }
 
+/// A `Scene2d.addChild` request: append a node to a scene's root.
+#[derive(Clone, Debug)]
+pub struct Scene2dAddChildOptions {
+    /// The node to append.
+    pub child: models::Node2dInput,
+    /// The scene to update.
+    pub scene: models::Scene2dInput,
+}
+
+/// A `Scene2d.createNode` request: an empty group node.
+#[derive(Clone, Debug)]
+pub struct Scene2dCreateNodeOptions {
+    /// The osu! layer this node writes to.
+    pub layer: Option<models::OsbLayer>,
+    /// A label for debugging.
+    pub name: Option<String>,
+}
+
+/// A `Scene2d.createSprite` request: a sprite leaf.
+#[derive(Clone, Debug)]
+pub struct Scene2dCreateSpriteOptions {
+    /// The sprite anchor origin.
+    pub origin: models::OsbOrigin,
+    /// The texture path (relative to the mapset).
+    pub texture_path: String,
+    /// Whether the sprite composites additively.
+    pub additive: Option<bool>,
+}
+
 /// A `Scene2d.generate` request: a plain 2D scene.
 #[derive(Clone, Debug)]
 pub struct Scene2dGenerateOptions {
     /// The 2D scene.
     pub input: models::Scene2dInput,
+}
+
+/// A `Scene2d.timeRange` request: read a scene's keyframed span.
+#[derive(Clone, Debug)]
+pub struct Scene2dTimeRangeOptions {
+    /// The scene to inspect.
+    pub scene: models::Scene2dInput,
 }
 
 /// A `Scene3d.generate` request: a plain 3D scene.
@@ -661,8 +697,48 @@ impl Optimize {
 pub struct Scene2d;
 
 impl Scene2d {
+    pub fn add_child(
+        &self,
+        options: Scene2dAddChildOptions,
+    ) -> Result<models::Scene2dInput, Error> {
+        crate::Client::scene2d_add_child(models::Scene2dAddChildRequest {
+            child: Box::new(options.child),
+            scene: Box::new(options.scene),
+        })
+    }
+
+    pub fn create_node(
+        &self,
+        options: Scene2dCreateNodeOptions,
+    ) -> Result<models::Node2dInput, Error> {
+        crate::Client::scene2d_create_node(models::Scene2dCreateNodeRequest {
+            layer: Some(options.layer),
+            name: Some(options.name),
+        })
+    }
+
+    pub fn create_sprite(
+        &self,
+        options: Scene2dCreateSpriteOptions,
+    ) -> Result<models::Node2dInput, Error> {
+        crate::Client::scene2d_create_sprite(models::Scene2dCreateSpriteRequest {
+            additive: Some(options.additive),
+            origin: options.origin,
+            texture_path: options.texture_path,
+        })
+    }
+
     pub fn generate(&self, options: Scene2dGenerateOptions) -> Result<models::Storyboard, Error> {
         crate::Client::generate_scene2d(options.input)
+    }
+
+    pub fn time_range(
+        &self,
+        options: Scene2dTimeRangeOptions,
+    ) -> Result<models::Scene2dTimeRangeResult, Error> {
+        crate::Client::scene2d_time_range(models::Scene2dTimeRangeRequest {
+            scene: Box::new(options.scene),
+        })
     }
 }
 

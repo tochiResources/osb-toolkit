@@ -1073,6 +1073,96 @@
         }
       }
     },
+    "/bridge/Scene2d.addChild": {
+      "post": {
+        "tags": [
+          "Scene2d"
+        ],
+        "operationId": "Scene2d.addChild",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene2dAddChildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated scene",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Scene2d.createNode": {
+      "post": {
+        "tags": [
+          "Scene2d"
+        ],
+        "operationId": "Scene2d.createNode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene2dCreateNodeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new group node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Scene2d.createSprite": {
+      "post": {
+        "tags": [
+          "Scene2d"
+        ],
+        "operationId": "Scene2d.createSprite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene2dCreateSpriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new sprite node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Scene2d.generate": {
       "post": {
         "tags": [
@@ -1096,6 +1186,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Storyboard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Scene2d.timeRange": {
+      "post": {
+        "tags": [
+          "Scene2d"
+        ],
+        "operationId": "Scene2d.timeRange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene2dTimeRangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The scene's keyframed span",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene2dTimeRangeResult"
                 }
               }
             }
@@ -4824,6 +4944,73 @@
           }
         }
       },
+      "Scene2dAddChildRequest": {
+        "type": "object",
+        "description": "A `Scene2d.addChild` request: append a node to a scene's root.",
+        "required": [
+          "scene",
+          "child"
+        ],
+        "properties": {
+          "child": {
+            "$ref": "#/components/schemas/Node2dInput",
+            "description": "The node to append."
+          },
+          "scene": {
+            "$ref": "#/components/schemas/Scene2dInput",
+            "description": "The scene to update."
+          }
+        }
+      },
+      "Scene2dCreateNodeRequest": {
+        "type": "object",
+        "description": "A `Scene2d.createNode` request: an empty group node.",
+        "properties": {
+          "layer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The osu! layer this node writes to."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          }
+        }
+      },
+      "Scene2dCreateSpriteRequest": {
+        "type": "object",
+        "description": "A `Scene2d.createSprite` request: a sprite leaf.",
+        "required": [
+          "texturePath",
+          "origin"
+        ],
+        "properties": {
+          "additive": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the sprite composites additively."
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The sprite anchor origin."
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The texture path (relative to the mapset)."
+          }
+        }
+      },
       "Scene2dGenerateRequest": {
         "type": "object",
         "description": "A `Scene2d.generate` request: a plain 2D scene.",
@@ -4878,6 +5065,41 @@
             ],
             "format": "double",
             "description": "The bake start time in milliseconds."
+          }
+        }
+      },
+      "Scene2dTimeRangeRequest": {
+        "type": "object",
+        "description": "A `Scene2d.timeRange` request: read a scene's keyframed span.",
+        "required": [
+          "scene"
+        ],
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/Scene2dInput",
+            "description": "The scene to inspect."
+          }
+        }
+      },
+      "Scene2dTimeRangeResult": {
+        "type": "object",
+        "description": "A scene's keyframed time span (`None` when the scene has no keys).",
+        "properties": {
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The latest keyframe time."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The earliest keyframe time."
           }
         }
       },

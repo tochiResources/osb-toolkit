@@ -2,6 +2,7 @@ package moe.tochi.osbtk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -31,6 +32,7 @@ import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.RenderShapesRequest;
 import moe.tochi.osbtk.model.RgbaColor;
 import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
 import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.ShapeKind;
@@ -136,19 +138,12 @@ class OsbTKSdkTest {
 
     @Test
     void bakesATyped2dScene() throws Exception {
+        Node2dInput root = osb.Scene2d.createNode(null, "root");
+        Node2dInput sprite = osb.Scene2d.createSprite(OsbOrigin.CENTRE, "sb/dot.png");
         Scene2dInput scene =
-                new Scene2dInput()
-                        .root(
-                                new Node2dInput()
-                                        .children(
-                                                List.of(
-                                                        new Node2dInput()
-                                                                .sprite(
-                                                                        new Sprite2dInput()
-                                                                                .texturePath("sb/dot.png")
-                                                                                .origin(OsbOrigin.CENTRE)))))
-                        .startTime(0.0)
-                        .endTime(100.0);
+                osb.Scene2d.addChild(sprite, new Scene2dInput().root(root));
+        Scene2dTimeRangeResult range = osb.Scene2d.timeRange(scene);
+        assertNotNull(range);
         Storyboard storyboard = osb.Scene2d.generate(scene);
         int sprites =
                 storyboard.getLayers().stream()

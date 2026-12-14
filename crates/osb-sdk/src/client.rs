@@ -77,6 +77,47 @@ impl Client {
         call(json!({ "op": "Scene2d.generate", "input": scene }))
     }
 
+    /// Creates an empty 2D group node.
+    pub fn scene2d_create_node(
+        request: crate::models::Scene2dCreateNodeRequest,
+    ) -> Result<crate::models::Node2dInput, Error> {
+        call(json!({
+            "op": "Scene2d.createNode",
+            "name": request.name,
+            "layer": request.layer,
+        }))
+    }
+
+    /// Creates a 2D sprite node.
+    pub fn scene2d_create_sprite(
+        request: crate::models::Scene2dCreateSpriteRequest,
+    ) -> Result<crate::models::Node2dInput, Error> {
+        call(json!({
+            "op": "Scene2d.createSprite",
+            "texturePath": request.texture_path,
+            "origin": request.origin,
+            "additive": request.additive,
+        }))
+    }
+
+    /// Appends a child node to a 2D scene's root.
+    pub fn scene2d_add_child(
+        request: crate::models::Scene2dAddChildRequest,
+    ) -> Result<crate::models::Scene2dInput, Error> {
+        call(json!({
+            "op": "Scene2d.addChild",
+            "scene": request.scene,
+            "child": request.child,
+        }))
+    }
+
+    /// Reads a 2D scene's keyframed span.
+    pub fn scene2d_time_range(
+        request: crate::models::Scene2dTimeRangeRequest,
+    ) -> Result<crate::models::Scene2dTimeRangeResult, Error> {
+        call(json!({ "op": "Scene2d.timeRange", "scene": request.scene }))
+    }
+
     /// The arc length of a curve.
     pub fn curve_length(curve: CurveSpec) -> Result<f64, Error> {
         Ok(call::<ScalarResult>(json!({ "op": "Core.length", "curve": curve }))?.value)

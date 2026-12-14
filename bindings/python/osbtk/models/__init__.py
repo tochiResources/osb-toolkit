@@ -111,8 +111,13 @@ from osbtk.models.random_result import RandomResult
 from osbtk.models.render_shapes_request import RenderShapesRequest
 from osbtk.models.rgba_color import RgbaColor
 from osbtk.models.scalar_result import ScalarResult
+from osbtk.models.scene2d_add_child_request import Scene2dAddChildRequest
+from osbtk.models.scene2d_create_node_request import Scene2dCreateNodeRequest
+from osbtk.models.scene2d_create_sprite_request import Scene2dCreateSpriteRequest
 from osbtk.models.scene2d_generate_request import Scene2dGenerateRequest
 from osbtk.models.scene2d_input import Scene2dInput
+from osbtk.models.scene2d_time_range_request import Scene2dTimeRangeRequest
+from osbtk.models.scene2d_time_range_result import Scene2dTimeRangeResult
 from osbtk.models.scene3d_generate_request import Scene3dGenerateRequest
 from osbtk.models.scene3d_input import Scene3dInput
 from osbtk.models.segment_add_index_request import SegmentAddIndexRequest

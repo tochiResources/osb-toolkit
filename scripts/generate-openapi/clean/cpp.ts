@@ -91,6 +91,28 @@ const fieldOverrides: Record<string, CppField[]> = {
       doc: 'The 2D scene as JSON.',
     },
   ],
+  Scene2dAddChildRequest: [
+    {
+      name: 'scene_json',
+      type: 'std::string',
+      default: '"{}"',
+      doc: 'The scene as JSON.',
+    },
+    {
+      name: 'child_json',
+      type: 'std::string',
+      default: '"{}"',
+      doc: 'The child node as JSON.',
+    },
+  ],
+  Scene2dTimeRangeRequest: [
+    {
+      name: 'scene_json',
+      type: 'std::string',
+      default: '"{}"',
+      doc: 'The scene as JSON.',
+    },
+  ],
   Scene3dGenerateRequest: [
     {
       name: 'input_json',
@@ -738,6 +760,14 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.optimize_osb(options.text, options.deduplicate);';
     case 'Scene2d.generate':
       return 'return detail::call(*library_, "Scene2d.generate", "{\\"input\\":" + options.input_json + "}");';
+    case 'Scene2d.createNode':
+      return 'return detail::call(*library_, "Scene2d.createNode", request_json(options));';
+    case 'Scene2d.createSprite':
+      return 'return detail::call(*library_, "Scene2d.createSprite", request_json(options));';
+    case 'Scene2d.addChild':
+      return 'return detail::call(*library_, "Scene2d.addChild", "{\\"scene\\":" + options.scene_json + ",\\"child\\":" + options.child_json + "}");';
+    case 'Scene2d.timeRange':
+      return 'return detail::call(*library_, "Scene2d.timeRange", "{\\"scene\\":" + options.scene_json + "}");';
     case 'Scene3d.generate':
       return 'return impl_.generate(options.input_json);';
     default:

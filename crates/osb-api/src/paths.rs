@@ -35,7 +35,10 @@ use crate::response::{
     SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, VersionResult,
 };
 use crate::storyboard::Storyboard;
-use crate::storyboarding2d::Scene2dGenerateRequest;
+use crate::storyboarding2d::{
+    Node2dInput, Scene2dAddChildRequest, Scene2dCreateNodeRequest, Scene2dCreateSpriteRequest,
+    Scene2dGenerateRequest, Scene2dInput, Scene2dTimeRangeRequest, Scene2dTimeRangeResult,
+};
 use crate::storyboarding3d::BakedStoryboard;
 
 #[utoipa::path(
@@ -58,6 +61,50 @@ pub(crate) fn version() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn generate_scene2d() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.createNode",
+    tag = "Scene2d",
+    operation_id = "Scene2d.createNode",
+    request_body = Scene2dCreateNodeRequest,
+    responses((status = 200, description = "A new group node", body = Node2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn create_scene2d_node() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.createSprite",
+    tag = "Scene2d",
+    operation_id = "Scene2d.createSprite",
+    request_body = Scene2dCreateSpriteRequest,
+    responses((status = 200, description = "A new sprite node", body = Node2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn create_scene2d_sprite() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.addChild",
+    tag = "Scene2d",
+    operation_id = "Scene2d.addChild",
+    request_body = Scene2dAddChildRequest,
+    responses((status = 200, description = "The updated scene", body = Scene2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn add_scene2d_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.timeRange",
+    tag = "Scene2d",
+    operation_id = "Scene2d.timeRange",
+    request_body = Scene2dTimeRangeRequest,
+    responses((status = 200, description = "The scene's keyframed span", body = Scene2dTimeRangeResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene2d_time_range() {}
 
 #[utoipa::path(
     post,

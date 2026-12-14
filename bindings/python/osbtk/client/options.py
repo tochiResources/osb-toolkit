@@ -6,6 +6,7 @@ from typing import Any, Dict, List, Optional
 from ..models.curve_spec import CurveSpec
 from ..models.easing import Easing
 from ..models.image_options import ImageOptions
+from ..models.node2d_input import Node2dInput
 from ..models.optimize_options_input import OptimizeOptionsInput
 from ..models.osb_layer import OsbLayer
 from ..models.osb_loop_type import OsbLoopType
@@ -324,10 +325,42 @@ class RenderShapesOptions:
     background: Optional[RgbaColor] = None
 
 @dataclass
+class Scene2dAddChildOptions:
+    """A `Scene2d.addChild` request: append a node to a scene's root."""
+    # The node to append.
+    child: Node2dInput
+    # The scene to update.
+    scene: Scene2dInput
+
+@dataclass
+class Scene2dCreateNodeOptions:
+    """A `Scene2d.createNode` request: an empty group node."""
+    # The osu! layer this node writes to.
+    layer: Optional[OsbLayer] = None
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
+class Scene2dCreateSpriteOptions:
+    """A `Scene2d.createSprite` request: a sprite leaf."""
+    # The sprite anchor origin.
+    origin: OsbOrigin
+    # The texture path (relative to the mapset).
+    texturePath: str
+    # Whether the sprite composites additively.
+    additive: Optional[bool] = None
+
+@dataclass
 class Scene2dGenerateOptions:
     """A `Scene2d.generate` request: a plain 2D scene."""
     # The 2D scene.
     input: Scene2dInput
+
+@dataclass
+class Scene2dTimeRangeOptions:
+    """A `Scene2d.timeRange` request: read a scene's keyframed span."""
+    # The scene to inspect.
+    scene: Scene2dInput
 
 @dataclass
 class Scene3dGenerateOptions:

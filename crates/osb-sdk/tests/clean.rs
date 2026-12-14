@@ -60,6 +60,53 @@ fn drives_the_clean_core_and_library_clients() {
 }
 
 #[test]
+fn builds_a_2d_scene_with_value_ops() {
+    let client = Client::new();
+    let root = client
+        .scene2d
+        .create_node(Scene2dCreateNodeOptions {
+            name: Some("root".to_string()),
+            layer: None,
+        })
+        .unwrap();
+    let sprite = client
+        .scene2d
+        .create_sprite(Scene2dCreateSpriteOptions {
+            texture_path: "sb/dot.png".to_string(),
+            origin: models::OsbOrigin::Centre,
+            additive: None,
+        })
+        .unwrap();
+    let scene = client
+        .scene2d
+        .add_child(Scene2dAddChildOptions {
+            child: sprite,
+            scene: models::Scene2dInput {
+                root: Some(Box::new(root)),
+                ..Default::default()
+            },
+        })
+        .unwrap();
+    let range = client
+        .scene2d
+        .time_range(Scene2dTimeRangeOptions {
+            scene: scene.clone(),
+        })
+        .unwrap();
+    let _ = range;
+    let storyboard = client
+        .scene2d
+        .generate(Scene2dGenerateOptions { input: scene })
+        .unwrap();
+    let sprites: usize = storyboard
+        .layers
+        .iter()
+        .map(|layer| layer.sprites.len())
+        .sum();
+    assert_eq!(sprites, 1);
+}
+
+#[test]
 fn bakes_a_typed_2d_scene() {
     let client = Client::new();
     let scene = models::Scene2dInput {

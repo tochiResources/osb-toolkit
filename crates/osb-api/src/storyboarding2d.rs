@@ -147,3 +147,58 @@ pub struct Scene2dGenerateRequest {
     /// The 2D scene.
     pub input: Scene2dInput,
 }
+
+/// A `Scene2d.createNode` request: an empty group node.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene2dCreateNodeRequest {
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer this node writes to.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+}
+
+/// A `Scene2d.createSprite` request: a sprite leaf.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene2dCreateSpriteRequest {
+    /// The texture path (relative to the mapset).
+    pub texture_path: String,
+    /// The sprite anchor origin.
+    pub origin: OsbOrigin,
+    /// Whether the sprite composites additively.
+    #[serde(default)]
+    pub additive: Option<bool>,
+}
+
+/// A `Scene2d.addChild` request: append a node to a scene's root.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene2dAddChildRequest {
+    /// The scene to update.
+    pub scene: Scene2dInput,
+    /// The node to append.
+    pub child: Node2dInput,
+}
+
+/// A `Scene2d.timeRange` request: read a scene's keyframed span.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene2dTimeRangeRequest {
+    /// The scene to inspect.
+    pub scene: Scene2dInput,
+}
+
+/// A scene's keyframed time span (`None` when the scene has no keys).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene2dTimeRangeResult {
+    /// The earliest keyframe time.
+    #[serde(default)]
+    pub start: Option<f64>,
+    /// The latest keyframe time.
+    #[serde(default)]
+    pub end: Option<f64>,
+}
