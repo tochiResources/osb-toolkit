@@ -21,7 +21,7 @@ features:
   - title: Browser support
     details: The JS/TS SDK is based on WASM and can be used in browser environments.
   - title: 2D and 3D
-    details: "All layers, sprites, scenes, nodes, commands etc. supports both 2D and 3D capabilities."
+    details: All layers, sprites, scenes, nodes, commands etc. supports both 2D and 3D capabilities.
   - title: Pipelines & operations
     details: Runtime operations / generators / importers / exporters / storyboard to video / transactional error-handling / etc.
   - title: Image processing
