@@ -72,11 +72,17 @@ export default defineConfig({
               before: [
                 {
                   uses: 'dtolnay/rust-toolchain@stable',
-                  with: { components: 'rustfmt, clippy' },
+                  with: {
+                    components: 'rustfmt, clippy',
+                    targets: 'wasm32-unknown-unknown',
+                  },
                 },
                 {
                   uses: 'actions/setup-dotnet@v4',
                   with: { 'dotnet-version': '10.0.x' },
+                },
+                {
+                  run: 'cargo install wasm-bindgen-cli --version 0.2.129 --locked',
                 },
               ],
               after: [
@@ -86,10 +92,6 @@ export default defineConfig({
                 { run: 'yarn test' },
                 { run: 'yarn clean:rust:if-large' },
                 { run: 'tsx scripts/cargo.ts test --workspace' },
-                { run: 'rustup target add wasm32-unknown-unknown' },
-                {
-                  run: 'cargo install wasm-bindgen-cli --version 0.2.129 --locked',
-                },
                 { run: 'yarn build:native' },
                 { run: 'yarn test:csharp' },
                 { run: 'yarn test:cpp' },
