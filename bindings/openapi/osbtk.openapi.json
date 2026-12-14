@@ -93,6 +93,386 @@
         }
       }
     },
+    "/bridge/Beatmap.beatDurationAt": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.beatDurationAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The beat duration at the time",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Beatmap.bpmAt": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.bpmAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The BPM at the time",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Beatmap.controlPointAt": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.controlPointAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active control point, if any",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptionalControlPointResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Beatmap.hitObjectCount": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.hitObjectCount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapValueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The number of hit objects",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Beatmap.timingPointAt": {
+      "post": {
+        "tags": [
+          "Beatmap"
+        ],
+        "operationId": "Beatmap.timingPointAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active red timing point",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlPoint"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Camera2d.create": {
+      "post": {
+        "tags": [
+          "Camera2d"
+        ],
+        "operationId": "Camera2d.create",
+        "responses": {
+          "200": {
+            "description": "A new 2D camera value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Camera2d.stateAt": {
+      "post": {
+        "tags": [
+          "Camera2d"
+        ],
+        "operationId": "Camera2d.stateAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Camera2dStateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sampled 2D camera",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera2dState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Camera3d.create": {
+      "post": {
+        "tags": [
+          "Camera3d"
+        ],
+        "operationId": "Camera3d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Camera3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D camera value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Camera3d.stateAt": {
+      "post": {
+        "tags": [
+          "Camera3d"
+        ],
+        "operationId": "Camera3d.stateAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Camera3dStateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sampled 3D camera",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera3dState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.call": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.call",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The color helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.call": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.call",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The command helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/ControlPoint.bpm": {
+      "post": {
+        "tags": [
+          "ControlPoint"
+        ],
+        "operationId": "ControlPoint.bpm",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlPointValueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The BPM for the control point",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/ControlPoint.isInherited": {
+      "post": {
+        "tags": [
+          "ControlPoint"
+        ],
+        "operationId": "ControlPoint.isInherited",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlPointValueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether the control point is inherited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Core.applyEasing": {
       "post": {
         "tags": [
@@ -206,6 +586,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Core.math": {
+      "post": {
+        "tags": [
+          "Core"
+        ],
+        "operationId": "Core.math",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The stateless math result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MathResult"
                 }
               }
             }
@@ -436,6 +846,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FitResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Curve.flatten": {
+      "post": {
+        "tags": [
+          "Curve"
+        ],
+        "operationId": "Curve.flatten",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The flattened polyline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointListResult"
                 }
               }
             }
@@ -683,6 +1123,36 @@
         }
       }
     },
+    "/bridge/Diagnostics.diagnoseBeatmap": {
+      "post": {
+        "tags": [
+          "Diagnostics"
+        ],
+        "operationId": "Diagnostics.diagnoseBeatmap",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnoseBeatmapRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Diagnostics for the beatmap model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosticReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Diagnostics.diagnoseOsb": {
       "post": {
         "tags": [
@@ -736,6 +1206,66 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DiagnosticReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Diagnostics.diagnoseStoryboard": {
+      "post": {
+        "tags": [
+          "Diagnostics"
+        ],
+        "operationId": "Diagnostics.diagnoseStoryboard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnoseStoryboardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Diagnostics for the storyboard model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosticReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.call": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.call",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The easing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
                 }
               }
             }
@@ -953,6 +1483,66 @@
         }
       }
     },
+    "/bridge/Keyframe.call": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.call",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The keyframe helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Line3d.create": {
+      "post": {
+        "tags": [
+          "Line3d"
+        ],
+        "operationId": "Line3d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Line3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D line node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Media.encodeVideo": {
       "post": {
         "tags": [
@@ -1103,6 +1693,426 @@
         }
       }
     },
+    "/bridge/Mesh3d.create": {
+      "post": {
+        "tags": [
+          "Mesh3d"
+        ],
+        "operationId": "Mesh3d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Mesh3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D mesh node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Node2d.addChild": {
+      "post": {
+        "tags": [
+          "Node2d"
+        ],
+        "operationId": "Node2d.addChild",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node2dAddChildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated 2D node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Node2d.create": {
+      "post": {
+        "tags": [
+          "Node2d"
+        ],
+        "operationId": "Node2d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node2dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "An empty 2D group node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Node2d.timeRange": {
+      "post": {
+        "tags": [
+          "Node2d"
+        ],
+        "operationId": "Node2d.timeRange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node2dTimeRangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The node's keyframed span",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeRangeResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Node3d.addChild": {
+      "post": {
+        "tags": [
+          "Node3d"
+        ],
+        "operationId": "Node3d.addChild",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dAddChildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated 3D node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Node3d.create": {
+      "post": {
+        "tags": [
+          "Node3d"
+        ],
+        "operationId": "Node3d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "An empty 3D group node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Node3d.timeRange": {
+      "post": {
+        "tags": [
+          "Node3d"
+        ],
+        "operationId": "Node3d.timeRange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dTimeRangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The node's keyframed span",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeRangeResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Object2d.addChild": {
+      "post": {
+        "tags": [
+          "Object2d"
+        ],
+        "operationId": "Object2d.addChild",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node2dAddChildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated 2D node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Object2d.stateAt": {
+      "post": {
+        "tags": [
+          "Object2d"
+        ],
+        "operationId": "Object2d.stateAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dStateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sampled 2D object state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object2dState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Object3d.addChild": {
+      "post": {
+        "tags": [
+          "Object3d"
+        ],
+        "operationId": "Object3d.addChild",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dAddChildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated 3D node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Object3d.parseGltf": {
+      "post": {
+        "tags": [
+          "Object3d"
+        ],
+        "operationId": "Object3d.parseGltf",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParseBytesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The parsed mesh node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Object3d.parseObj": {
+      "post": {
+        "tags": [
+          "Object3d"
+        ],
+        "operationId": "Object3d.parseObj",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParseObjRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The parsed mesh node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Object3d.parseStl": {
+      "post": {
+        "tags": [
+          "Object3d"
+        ],
+        "operationId": "Object3d.parseStl",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParseBytesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The parsed mesh node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Object3d.stateAt": {
+      "post": {
+        "tags": [
+          "Object3d"
+        ],
+        "operationId": "Object3d.stateAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dStateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sampled 3D object state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object3dState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Optimize.optimizeOsb": {
       "post": {
         "tags": [
@@ -1186,6 +2196,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OptimizeResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Origin.call": {
+      "post": {
+        "tags": [
+          "Origin"
+        ],
+        "operationId": "Origin.call",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The origin helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
                 }
               }
             }
@@ -1373,6 +2413,36 @@
         }
       }
     },
+    "/bridge/Procedural.generate": {
+      "post": {
+        "tags": [
+          "Procedural"
+        ],
+        "operationId": "Procedural.generate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteGenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The generated sprite manifest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpriteManifestResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Scene2d.addChild": {
       "post": {
         "tags": [
@@ -1396,6 +2466,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Scene2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Scene2d.createCamera": {
+      "post": {
+        "tags": [
+          "Scene2d"
+        ],
+        "operationId": "Scene2d.createCamera",
+        "responses": {
+          "200": {
+            "description": "A new 2D camera value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera2dInput"
                 }
               }
             }
@@ -1553,12 +2643,112 @@
         }
       }
     },
+    "/bridge/Scene3d.createCamera": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "operationId": "Scene3d.createCamera",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Camera3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D camera value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Scene3d.createLine": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "operationId": "Scene3d.createLine",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Line3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D line node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Scene3d.createMesh": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "operationId": "Scene3d.createMesh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Mesh3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D mesh node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Scene3d.createNode": {
       "post": {
         "tags": [
           "Scene3d"
         ],
         "operationId": "Scene3d.createNode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": "A new 3D node",
@@ -1592,6 +2782,36 @@
         "responses": {
           "200": {
             "description": "A new 3D sprite node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Scene3d.createTriangle": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "operationId": "Scene3d.createTriangle",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Triangle3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D triangle node",
             "content": {
               "application/json": {
                 "schema": {
@@ -1663,6 +2883,276 @@
         }
       }
     },
+    "/bridge/Sprite2d.create": {
+      "post": {
+        "tags": [
+          "Sprite2d"
+        ],
+        "operationId": "Sprite2d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene2dCreateSpriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 2D sprite node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Sprite3d.create": {
+      "post": {
+        "tags": [
+          "Sprite3d"
+        ],
+        "operationId": "Sprite3d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sprite3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D sprite node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Subdivision.sprite": {
+      "post": {
+        "tags": [
+          "Subdivision"
+        ],
+        "operationId": "Subdivision.sprite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubdivisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The subdivision cells",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubdivisionResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Text.layout": {
+      "post": {
+        "tags": [
+          "Text"
+        ],
+        "operationId": "Text.layout",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextLayoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The laid-out glyphs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextLayoutResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Text.plane": {
+      "post": {
+        "tags": [
+          "Text"
+        ],
+        "operationId": "Text.plane",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextLayoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A text node ready for a scene",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.call": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.call",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The timeline helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Triangle3d.create": {
+      "post": {
+        "tags": [
+          "Triangle3d"
+        ],
+        "operationId": "Triangle3d.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Triangle3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D triangle node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Animation.frameAt": {
+      "post": {
+        "tags": [
+          "Animation"
+        ],
+        "operationId": "Animation.frameAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active animation frame",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FrameIndexResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Animation.info": {
+      "post": {
+        "tags": [
+          "Animation"
+        ],
+        "operationId": "Animation.info",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sprite's animation metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnimationMeta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Generator.beatmap": {
       "post": {
         "tags": [
@@ -1676,6 +3166,46 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Beatmap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.beginTransaction": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.beginTransaction",
+        "responses": {
+          "200": {
+            "description": "Acknowledged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.commitTransaction": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.commitTransaction",
+        "responses": {
+          "200": {
+            "description": "Whether a transaction was committed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
                 }
               }
             }
@@ -1706,6 +3236,386 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ControlPoint"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.createCamera": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.createCamera",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorCameraCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 2D or 3D camera value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneCameraValue"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.createLayer": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.createLayer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LayerHandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The layer handle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayerHandle"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.createLine": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.createLine",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Line3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D line node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.createMesh": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.createMesh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Mesh3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D mesh node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.createNode": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.createNode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorNodeCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 2D or 3D node value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneNodeValue"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.createScene": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.createScene",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SceneCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "An empty scene value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.createSegment": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.createSegment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorSegmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new segment handle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayerHandle"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.createSprite": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.createSprite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorSpriteCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 2D or 3D sprite node value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneNodeValue"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.createTriangle": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.createTriangle",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Triangle3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D triangle node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.createWorld": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.createWorld",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SceneCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "An empty world value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.generate": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.generate",
+        "responses": {
+          "200": {
+            "description": "The built storyboard model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Storyboard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.generateScene": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.generateScene",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SceneGenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The baked storyboard model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Storyboard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.getLayer": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.getLayer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LayerHandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The layer handle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayerHandle"
                 }
               }
             }
@@ -1826,6 +3736,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RandomResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.rollbackTransaction": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.rollbackTransaction",
+        "responses": {
+          "200": {
+            "description": "Whether a transaction was rolled back",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
                 }
               }
             }
@@ -2274,6 +4204,36 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SegmentReverseDepthRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sample.create": {
+      "post": {
+        "tags": [
+          "Sample"
+        ],
+        "operationId": "Sample.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSampleRequest"
               }
             }
           },
@@ -3058,6 +5018,38 @@
           }
         }
       },
+      "BeatmapTimeRequest": {
+        "type": "object",
+        "description": "A `Beatmap.*` value query.",
+        "required": [
+          "beatmap",
+          "time"
+        ],
+        "properties": {
+          "beatmap": {
+            "$ref": "#/components/schemas/Beatmap",
+            "description": "The beatmap value."
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The query time in milliseconds."
+          }
+        }
+      },
+      "BeatmapValueRequest": {
+        "type": "object",
+        "description": "A value request carrying a beatmap.",
+        "required": [
+          "beatmap"
+        ],
+        "properties": {
+          "beatmap": {
+            "$ref": "#/components/schemas/Beatmap",
+            "description": "The beatmap model."
+          }
+        }
+      },
       "BoolResult": {
         "type": "object",
         "description": "A single boolean value.",
@@ -3177,9 +5169,74 @@
           }
         }
       },
+      "Camera2dState": {
+        "type": "object",
+        "description": "A sampled 2D camera state.",
+        "required": [
+          "position",
+          "zoom",
+          "rotation",
+          "anchor"
+        ],
+        "properties": {
+          "anchor": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "Sampled anchor."
+          },
+          "position": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "Sampled camera position."
+          },
+          "rotation": {
+            "type": "number",
+            "format": "double",
+            "description": "Sampled roll."
+          },
+          "zoom": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "Sampled zoom."
+          }
+        }
+      },
+      "Camera2dStateRequest": {
+        "type": "object",
+        "description": "A request to sample a 2D camera.",
+        "required": [
+          "camera",
+          "time"
+        ],
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/Camera2dInput",
+            "description": "The camera to sample."
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The sample time in milliseconds."
+          }
+        }
+      },
+      "Camera3dCreateRequest": {
+        "type": "object",
+        "description": "A `Camera3d.create` request.",
+        "properties": {
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Camera3dKind",
+                "description": "The camera projection (default perspective)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
       "Camera3dInput": {
         "type": "object",
-        "description": "A keyframed perspective camera.",
+        "description": "A keyframed 3D camera (perspective or orthographic).",
         "properties": {
           "dofFocus": {
             "type": "array",
@@ -3209,6 +5266,13 @@
             },
             "description": "Far-clip keyframes."
           },
+          "farFade": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Far-fade keyframes."
+          },
           "horizontalFov": {
             "type": "array",
             "items": {
@@ -3216,12 +5280,30 @@
             },
             "description": "Horizontal FOV keyframes (degrees)."
           },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Camera3dKind",
+                "description": "The projection kind (default perspective)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "nearClip": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Keyframe1"
             },
             "description": "Near-clip keyframes."
+          },
+          "nearFade": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Near-fade keyframes."
           },
           "position": {
             "type": "array",
@@ -3268,6 +5350,113 @@
               "$ref": "#/components/schemas/Keyframe1"
             },
             "description": "Vertical FOV keyframes (degrees)."
+          },
+          "viewHeight": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Orthographic view-height keyframes in world units."
+          }
+        }
+      },
+      "Camera3dKind": {
+        "type": "string",
+        "description": "Which projection a 3D camera uses.",
+        "enum": [
+          "perspective",
+          "orthographic"
+        ]
+      },
+      "Camera3dState": {
+        "type": "object",
+        "description": "The sampled camera values needed by the orientation/subdivision algorithms.",
+        "required": [
+          "viewProjection",
+          "aspectRatio",
+          "focusDistance",
+          "resolutionScale",
+          "nearClip",
+          "nearFade",
+          "farFade",
+          "farClip",
+          "dofFocus",
+          "dofRange",
+          "dofMaxBlur"
+        ],
+        "properties": {
+          "aspectRatio": {
+            "type": "number",
+            "format": "double",
+            "description": "The camera aspect ratio."
+          },
+          "dofFocus": {
+            "type": "number",
+            "format": "double",
+            "description": "DOF focus."
+          },
+          "dofMaxBlur": {
+            "type": "number",
+            "format": "double",
+            "description": "DOF max blur."
+          },
+          "dofRange": {
+            "type": "number",
+            "format": "double",
+            "description": "DOF range."
+          },
+          "farClip": {
+            "type": "number",
+            "format": "double",
+            "description": "Far clip."
+          },
+          "farFade": {
+            "type": "number",
+            "format": "double",
+            "description": "Far fade."
+          },
+          "focusDistance": {
+            "type": "number",
+            "format": "double",
+            "description": "The focus distance."
+          },
+          "nearClip": {
+            "type": "number",
+            "format": "double",
+            "description": "Near clip."
+          },
+          "nearFade": {
+            "type": "number",
+            "format": "double",
+            "description": "Near fade."
+          },
+          "resolutionScale": {
+            "type": "number",
+            "format": "double",
+            "description": "Screen pixels per world unit."
+          },
+          "viewProjection": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The camera view-projection matrix."
+          }
+        }
+      },
+      "Camera3dStateRequest": {
+        "type": "object",
+        "description": "A request to sample a 3D camera.",
+        "required": [
+          "camera",
+          "time"
+        ],
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/Camera3dInput",
+            "description": "The camera to sample."
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The sample time in milliseconds."
           }
         }
       },
@@ -3558,6 +5747,19 @@
           "timingChange": {
             "type": "boolean",
             "description": "Whether this is a red (uninherited) line."
+          }
+        }
+      },
+      "ControlPointValueRequest": {
+        "type": "object",
+        "description": "A `ControlPoint.*` value query.",
+        "required": [
+          "controlPoint"
+        ],
+        "properties": {
+          "controlPoint": {
+            "$ref": "#/components/schemas/ControlPoint",
+            "description": "The control point value."
           }
         }
       },
@@ -3855,6 +6057,32 @@
               "format": "double"
             },
             "description": "Per-point weights for a NURBS (uniform weights when omitted)."
+          }
+        }
+      },
+      "DiagnoseBeatmapRequest": {
+        "type": "object",
+        "description": "A diagnostics request for the beatmap model.",
+        "required": [
+          "beatmap"
+        ],
+        "properties": {
+          "beatmap": {
+            "$ref": "#/components/schemas/Beatmap",
+            "description": "The beatmap model."
+          }
+        }
+      },
+      "DiagnoseStoryboardRequest": {
+        "type": "object",
+        "description": "A diagnostics request for the storyboard model.",
+        "required": [
+          "storyboard"
+        ],
+        "properties": {
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The storyboard model."
           }
         }
       },
@@ -4363,6 +6591,20 @@
           }
         }
       },
+      "FrameIndexResult": {
+        "type": "object",
+        "description": "An animation frame query result.",
+        "required": [
+          "frame"
+        ],
+        "properties": {
+          "frame": {
+            "type": "integer",
+            "description": "The zero-based frame index.",
+            "minimum": 0
+          }
+        }
+      },
       "FrameResult": {
         "type": "object",
         "description": "The result of a frame extraction.",
@@ -4385,6 +6627,178 @@
           "pattern": {
             "type": "string",
             "description": "The frame filename pattern (`frame_%04d.png`)."
+          }
+        }
+      },
+      "GeneratedSpriteOutput": {
+        "type": "object",
+        "description": "One generated sub-sprite entry.",
+        "required": [
+          "index",
+          "uv",
+          "spritePath",
+          "position",
+          "scale",
+          "rotation"
+        ],
+        "properties": {
+          "index": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "The cell index."
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The screen position."
+          },
+          "rotation": {
+            "type": "number",
+            "format": "double",
+            "description": "The screen rotation."
+          },
+          "scale": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The screen scale."
+          },
+          "spritePath": {
+            "type": "string",
+            "description": "The generated sprite path."
+          },
+          "uv": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              }
+            },
+            "description": "The `[min, max]` UV rectangle."
+          }
+        }
+      },
+      "GeneratorCameraCreateRequest": {
+        "type": "object",
+        "description": "A `Generator.createCamera` request.",
+        "required": [
+          "dimension"
+        ],
+        "properties": {
+          "dimension": {
+            "$ref": "#/components/schemas/SceneKind",
+            "description": "The scene dimension."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Camera3dKind",
+                "description": "The 3D projection kind (ignored for 2D cameras)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "GeneratorNodeCreateRequest": {
+        "type": "object",
+        "description": "A `Generator.createNode` request.",
+        "required": [
+          "dimension"
+        ],
+        "properties": {
+          "dimension": {
+            "$ref": "#/components/schemas/SceneKind",
+            "description": "The scene dimension."
+          },
+          "layer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The osu! layer."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          }
+        }
+      },
+      "GeneratorSegmentRequest": {
+        "type": "object",
+        "description": "A `Generator.createSegment` request.",
+        "required": [
+          "parent"
+        ],
+        "properties": {
+          "parent": {
+            "$ref": "#/components/schemas/LayerHandle",
+            "description": "The parent layer handle."
+          }
+        }
+      },
+      "GeneratorSpriteCreateRequest": {
+        "type": "object",
+        "description": "A `Generator.createSprite` request.",
+        "required": [
+          "dimension",
+          "texturePath"
+        ],
+        "properties": {
+          "additive": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the sprite composites additively."
+          },
+          "dimension": {
+            "$ref": "#/components/schemas/SceneKind",
+            "description": "The scene dimension."
+          },
+          "origin": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbOrigin",
+                "description": "The 2D anchor origin (used for `scene2d`)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "origin3d": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The 3D anchor origin id (used for `scene3d`).",
+            "minimum": 0
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The sprite texture path."
           }
         }
       },
@@ -4449,6 +6863,65 @@
             "type": "number",
             "format": "double",
             "description": "The sprite width."
+          }
+        }
+      },
+      "GlyphAtlasInput": {
+        "type": "object",
+        "description": "A bitmap glyph atlas keyed by character.",
+        "properties": {
+          "glyphs": {
+            "type": "object",
+            "description": "The glyphs keyed by character.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/GlyphInput"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "lineHeight": {
+            "type": "number",
+            "format": "double",
+            "description": "The line height."
+          }
+        }
+      },
+      "GlyphInput": {
+        "type": "object",
+        "description": "One glyph in a bitmap atlas.",
+        "required": [
+          "sprite"
+        ],
+        "properties": {
+          "advance": {
+            "type": "number",
+            "format": "double",
+            "description": "The horizontal advance."
+          },
+          "height": {
+            "type": "number",
+            "format": "double",
+            "description": "The draw height."
+          },
+          "offsetX": {
+            "type": "number",
+            "format": "double",
+            "description": "The horizontal bearing."
+          },
+          "offsetY": {
+            "type": "number",
+            "format": "double",
+            "description": "The vertical bearing."
+          },
+          "sprite": {
+            "type": "string",
+            "description": "The glyph sprite path."
+          },
+          "width": {
+            "type": "number",
+            "format": "double",
+            "description": "The draw width."
           }
         }
       },
@@ -5277,6 +7750,29 @@
           }
         }
       },
+      "Keyframe4": {
+        "type": "object",
+        "description": "A keyframed RGBA colour.",
+        "required": [
+          "time",
+          "value"
+        ],
+        "properties": {
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The keyframe time in milliseconds."
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The value `[r, g, b, a]`."
+          }
+        }
+      },
       "LayerHandle": {
         "type": "object",
         "description": "A stable handle to a layer in a runtime's storyboard.",
@@ -5301,6 +7797,39 @@
           "name": {
             "type": "string",
             "description": "The layer name."
+          }
+        }
+      },
+      "Line3dCreateRequest": {
+        "type": "object",
+        "description": "A `Line3d.create` request.",
+        "required": [
+          "texturePath"
+        ],
+        "properties": {
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The texture size used for scale conversion."
+          },
+          "origin": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The line anchor origin id (`0..8`).",
+            "minimum": 0
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The line texture path."
           }
         }
       },
@@ -5394,6 +7923,53 @@
           }
         }
       },
+      "MathRequest": {
+        "type": "object",
+        "description": "A stateless math operation: a function name plus its positional arguments.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "args": {
+            "type": "array",
+            "items": {},
+            "description": "The positional arguments (numbers, vectors, matrices, quaternions, ...)."
+          },
+          "name": {
+            "type": "string",
+            "description": "The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`."
+          }
+        }
+      },
+      "MathResult": {
+        "type": "object",
+        "description": "The result of a math operation (a number, boolean, vector, matrix, ...).",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "description": "The result value."
+          }
+        }
+      },
+      "Matrix4": {
+        "type": "object",
+        "description": "A 4x4 matrix, column-major (OpenGL convention): element `m[col * 4 + row]`.",
+        "required": [
+          "m"
+        ],
+        "properties": {
+          "m": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The 16 column-major elements."
+          }
+        }
+      },
       "MediaInfo": {
         "type": "object",
         "description": "Media metadata.",
@@ -5438,6 +8014,83 @@
             "format": "int32",
             "description": "The video width in pixels (`0` for audio-only).",
             "minimum": 0
+          }
+        }
+      },
+      "Mesh3dCreateRequest": {
+        "type": "object",
+        "description": "A `Mesh3d.create` request.",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          }
+        }
+      },
+      "MeshFaceInput": {
+        "type": "object",
+        "description": "One face in a plain mesh input.",
+        "properties": {
+          "indices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "The triangle/quad vertex indices."
+          },
+          "material": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The material name (mapped by the node's `materials`)."
+          }
+        }
+      },
+      "Node2dAddChildRequest": {
+        "type": "object",
+        "description": "A `Node2d.addChild` request.",
+        "required": [
+          "node",
+          "child"
+        ],
+        "properties": {
+          "child": {
+            "$ref": "#/components/schemas/Node2dInput",
+            "description": "The child to append."
+          },
+          "node": {
+            "$ref": "#/components/schemas/Node2dInput",
+            "description": "The node to update."
+          }
+        }
+      },
+      "Node2dCreateRequest": {
+        "type": "object",
+        "description": "A `Node2d.create` request.",
+        "properties": {
+          "layer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The osu! layer this node writes to."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
           }
         }
       },
@@ -5526,12 +8179,64 @@
           }
         }
       },
+      "Node2dTimeRangeRequest": {
+        "type": "object",
+        "description": "A `Node2d.timeRange` request.",
+        "required": [
+          "node"
+        ],
+        "properties": {
+          "node": {
+            "$ref": "#/components/schemas/Node2dInput",
+            "description": "The node to inspect."
+          }
+        }
+      },
+      "Node3dAddChildRequest": {
+        "type": "object",
+        "description": "A `Node3d.addChild` request.",
+        "required": [
+          "node",
+          "child"
+        ],
+        "properties": {
+          "child": {
+            "$ref": "#/components/schemas/Node3dInput",
+            "description": "The child to append."
+          },
+          "node": {
+            "$ref": "#/components/schemas/Node3dInput",
+            "description": "The node to update."
+          }
+        }
+      },
+      "Node3dCreateRequest": {
+        "type": "object",
+        "description": "A `Node3d.create` request: an empty group node.",
+        "properties": {
+          "layer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The osu! layer this node writes to."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          }
+        }
+      },
       "Node3dInput": {
         "type": "object",
-        "description": "A node in a plain 3D scene tree.",
-        "required": [
-          "sprite"
-        ],
+        "description": "An object node in a plain 3D scene tree.\n\nA sprite-only node (`sprite` plus optional sprite fields) remains the\ncompatibility shape. Set `kind` or the corresponding primitive fields to\nbuild a group, line, triangle or mesh.",
         "properties": {
           "additive": {
             "type": [
@@ -5540,12 +8245,44 @@
             ],
             "description": "Whether the sprite composites additively."
           },
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The sprite bitmap size used for primitive scale conversion."
+          },
           "children": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Node3dInput"
             },
             "description": "Child nodes."
+          },
+          "color": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe4"
+            },
+            "description": "Tint colour keyframes."
+          },
+          "end": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "description": "The line end point."
+          },
+          "faces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MeshFaceInput"
+            },
+            "description": "Mesh faces."
           },
           "frameDelay": {
             "type": [
@@ -5562,6 +8299,20 @@
             },
             "description": "Animation frame paths (empty = a still sprite)."
           },
+          "inheritsColor": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the node inherits its parent's tint."
+          },
+          "inheritsOpacity": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the node inherits its parent's opacity."
+          },
           "inheritsRotation": {
             "type": [
               "boolean",
@@ -5575,6 +8326,52 @@
               "null"
             ],
             "description": "Whether the node inherits its parent's depth."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Node3dKind",
+                "description": "The object kind; omitted inputs are inferred from their fields."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "layer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The osu! layer this object's sprites are written to."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "materials": {
+            "type": "object",
+            "description": "Material name -> sprite path.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          },
+          "opacity": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Opacity keyframes."
           },
           "origin": {
             "type": [
@@ -5591,6 +8388,16 @@
               "$ref": "#/components/schemas/Keyframe3"
             },
             "description": "The local pivot rotation/scale act about."
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Keyframe3"
+              }
+            },
+            "description": "The triangle points `[p0, p1, p2]`."
           },
           "position": {
             "type": "array",
@@ -5633,7 +8440,7 @@
           },
           "sprite": {
             "type": "string",
-            "description": "The sprite texture path."
+            "description": "The sprite texture path (required for a sprite, optional otherwise)."
           },
           "spriteRotation": {
             "type": "array",
@@ -5649,6 +8456,20 @@
             },
             "description": "Per-sprite scale keyframes."
           },
+          "start": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "description": "The line start point."
+          },
+          "thickness": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "The line thickness."
+          },
           "timeline": {
             "oneOf": [
               {
@@ -5660,12 +8481,222 @@
               }
             ]
           },
+          "useDistanceFade": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether distance fade applies to the node's sprite leaves."
+          },
+          "vertices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vector3"
+            },
+            "description": "Mesh vertices."
+          },
           "zDepth": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Keyframe1"
             },
             "description": "Painter's-algorithm depth keyframes."
+          }
+        }
+      },
+      "Node3dKind": {
+        "type": "string",
+        "description": "The kind of object in a plain 3D scene tree.",
+        "enum": [
+          "group",
+          "sprite",
+          "line",
+          "triangle",
+          "mesh"
+        ]
+      },
+      "Node3dTimeRangeRequest": {
+        "type": "object",
+        "description": "A `Node3d.timeRange` request.",
+        "required": [
+          "node"
+        ],
+        "properties": {
+          "node": {
+            "$ref": "#/components/schemas/Node3dInput",
+            "description": "The node to inspect."
+          }
+        }
+      },
+      "ObjParseOptionsInput": {
+        "type": "object",
+        "description": "Fine-grained mesh parsing/material options.",
+        "properties": {
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The sprite bitmap size used for scale conversion."
+          },
+          "materials": {
+            "type": "object",
+            "description": "Material name -> sprite path.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "scale": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Uniform vertex scale."
+          },
+          "spritePath": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The sprite path used by untextured faces."
+          },
+          "upAxis": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/UpAxis",
+                "description": "Source up-axis."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Object2dState": {
+        "type": "object",
+        "description": "A sampled 2D object state.",
+        "required": [
+          "position",
+          "scale",
+          "rotation",
+          "opacity",
+          "color",
+          "anchor"
+        ],
+        "properties": {
+          "anchor": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "Sampled anchor offset."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "Sampled tint."
+          },
+          "opacity": {
+            "type": "number",
+            "format": "double",
+            "description": "Sampled opacity."
+          },
+          "position": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "Sampled translation."
+          },
+          "rotation": {
+            "type": "number",
+            "format": "double",
+            "description": "Sampled rotation in radians."
+          },
+          "scale": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "Sampled per-axis scale."
+          }
+        }
+      },
+      "Object2dStateRequest": {
+        "type": "object",
+        "description": "A request to sample a 2D node.",
+        "required": [
+          "node",
+          "time"
+        ],
+        "properties": {
+          "node": {
+            "$ref": "#/components/schemas/Node2dInput",
+            "description": "The node to sample."
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The sample time in milliseconds."
+          }
+        }
+      },
+      "Object3dState": {
+        "type": "object",
+        "description": "A sampled 3D object state.",
+        "required": [
+          "worldTransform",
+          "color",
+          "opacity",
+          "rotationXyz",
+          "zDepth",
+          "determinant"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The inherited tint."
+          },
+          "determinant": {
+            "type": "number",
+            "format": "double",
+            "description": "The world-transform determinant (negative means mirrored)."
+          },
+          "opacity": {
+            "type": "number",
+            "format": "double",
+            "description": "The inherited opacity."
+          },
+          "rotationXyz": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "Accumulated Euler rotation in radians."
+          },
+          "worldTransform": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The accumulated world transform."
+          },
+          "zDepth": {
+            "type": "number",
+            "format": "double",
+            "description": "Accumulated painter's-algorithm depth."
+          }
+        }
+      },
+      "Object3dStateRequest": {
+        "type": "object",
+        "description": "A request to sample a 3D node.",
+        "required": [
+          "node",
+          "time"
+        ],
+        "properties": {
+          "node": {
+            "$ref": "#/components/schemas/Node3dInput",
+            "description": "The node to sample."
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The sample time in milliseconds."
           }
         }
       },
@@ -5924,6 +8955,23 @@
           }
         }
       },
+      "OptionalControlPointResult": {
+        "type": "object",
+        "description": "An optional control point result.",
+        "properties": {
+          "controlPoint": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ControlPoint",
+                "description": "The control point, if one is active."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
       "OptionalPointResult": {
         "type": "object",
         "description": "An optional point result.",
@@ -6100,6 +9148,45 @@
         ],
         "description": "A parameter command's numeric payload."
       },
+      "ParseBytesRequest": {
+        "type": "object",
+        "description": "A binary STL/GLB parsing request.",
+        "required": [
+          "bytes"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "The file bytes."
+          },
+          "parseOptions": {
+            "$ref": "#/components/schemas/ObjParseOptionsInput",
+            "description": "Parsing/material options."
+          }
+        }
+      },
+      "ParseObjRequest": {
+        "type": "object",
+        "description": "A text-based OBJ parsing request.",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "parseOptions": {
+            "$ref": "#/components/schemas/ObjParseOptionsInput",
+            "description": "Parsing/material options."
+          },
+          "text": {
+            "type": "string",
+            "description": "The OBJ text."
+          }
+        }
+      },
       "ParseOsbResult": {
         "type": "object",
         "description": "A summary of a parsed `.osb` storyboard.",
@@ -6163,6 +9250,42 @@
           }
         }
       },
+      "PlacedGlyphOutput": {
+        "type": "object",
+        "description": "One laid-out glyph.",
+        "required": [
+          "character",
+          "sprite",
+          "position",
+          "size"
+        ],
+        "properties": {
+          "character": {
+            "type": "string",
+            "description": "The source character."
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The local position."
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The draw size."
+          },
+          "sprite": {
+            "type": "string",
+            "description": "The glyph sprite path."
+          }
+        }
+      },
       "PointListResult": {
         "type": "object",
         "description": "A list of points.",
@@ -6176,6 +9299,45 @@
               "$ref": "#/components/schemas/Vector2"
             },
             "description": "The points."
+          }
+        }
+      },
+      "ProjectionContextInput": {
+        "type": "object",
+        "description": "The projected sprite context used by subdivision and orientation.",
+        "required": [
+          "wvp",
+          "camera",
+          "spriteScale",
+          "worldScale",
+          "rotationXyz",
+          "w"
+        ],
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/Camera3dState",
+            "description": "The sampled camera."
+          },
+          "rotationXyz": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The node's Euler rotation in radians."
+          },
+          "spriteScale": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The sprite's own scale."
+          },
+          "w": {
+            "type": "number",
+            "format": "double",
+            "description": "The projected `w` at the sprite origin."
+          },
+          "worldScale": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The node's world scale."
+          },
+          "wvp": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The world-view-projection matrix for the sprite's local space."
           }
         }
       },
@@ -6596,6 +9758,124 @@
           }
         }
       },
+      "SceneCameraValue": {
+        "type": "object",
+        "description": "A 2D-or-3D camera value returned by the common generator factories.",
+        "properties": {
+          "camera2d": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Camera2dInput",
+                "description": "A 2D camera."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "camera3d": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Camera3dInput",
+                "description": "A 3D camera."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "SceneCreateRequest": {
+        "type": "object",
+        "description": "A `Generator.createScene` request: the scene dimension.",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/SceneKind",
+            "description": "The dimension of the empty scene."
+          }
+        }
+      },
+      "SceneGenerateRequest": {
+        "type": "object",
+        "description": "A `Generator.generateScene` request: the scene to bake.",
+        "required": [
+          "scene"
+        ],
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/SceneInput",
+            "description": "The 2D or 3D scene."
+          }
+        }
+      },
+      "SceneInput": {
+        "type": "object",
+        "description": "A 2D-or-3D scene value. Exactly one field is expected.",
+        "properties": {
+          "scene2d": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Scene2dInput",
+                "description": "A 2D scene."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scene3d": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Scene3dInput",
+                "description": "A 3D scene."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "SceneKind": {
+        "type": "string",
+        "description": "The dimension of an empty scene created by the generator.",
+        "enum": [
+          "scene2d",
+          "scene3d"
+        ]
+      },
+      "SceneNodeValue": {
+        "type": "object",
+        "description": "A 2D-or-3D node value returned by the common generator factories.",
+        "properties": {
+          "node2d": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Node2dInput",
+                "description": "A 2D node."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "node3d": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Node3dInput",
+                "description": "A 3D node."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
       "SegmentAddIndexRequest": {
         "type": "object",
         "description": "Record a depth index on a segment.",
@@ -7002,6 +10282,35 @@
           }
         }
       },
+      "Sprite3dCreateRequest": {
+        "type": "object",
+        "description": "A `Sprite3d.create` request.",
+        "required": [
+          "texturePath"
+        ],
+        "properties": {
+          "additive": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the sprite composites additively."
+          },
+          "origin": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The sprite anchor origin id (`0..8`).",
+            "minimum": 0
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The sprite texture path."
+          }
+        }
+      },
       "SpriteCountResult": {
         "type": "object",
         "description": "The storyboard sprite count.",
@@ -7013,6 +10322,48 @@
             "type": "integer",
             "description": "The number of sprites.",
             "minimum": 0
+          }
+        }
+      },
+      "SpriteGenerateRequest": {
+        "type": "object",
+        "description": "A `Procedural.generate` request.",
+        "required": [
+          "context",
+          "sourcePath",
+          "outDir",
+          "anchor",
+          "projection",
+          "bitmapSize"
+        ],
+        "properties": {
+          "anchor": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The sprite anchor in local `0..1` space."
+          },
+          "bitmapSize": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The source bitmap size."
+          },
+          "context": {
+            "$ref": "#/components/schemas/ProjectionContextInput",
+            "description": "The projected sprite context."
+          },
+          "outDir": {
+            "type": "string",
+            "description": "The output directory."
+          },
+          "projection": {
+            "$ref": "#/components/schemas/SpriteProjectionInput",
+            "description": "The subdivision strategy."
+          },
+          "sourcePath": {
+            "type": "string",
+            "description": "The source sprite path."
           }
         }
       },
@@ -7098,6 +10449,131 @@
             "minimum": 0
           }
         }
+      },
+      "SpriteManifestResult": {
+        "type": "object",
+        "description": "The generated sprite manifest.",
+        "required": [
+          "cacheKey",
+          "sourcePath",
+          "subdivided",
+          "cells"
+        ],
+        "properties": {
+          "cacheKey": {
+            "type": "string",
+            "description": "The content-addressed cache key."
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GeneratedSpriteOutput"
+            },
+            "description": "The generated cells."
+          },
+          "sourcePath": {
+            "type": "string",
+            "description": "The source sprite path."
+          },
+          "subdivided": {
+            "type": "boolean",
+            "description": "Whether the sprite was subdivided."
+          }
+        }
+      },
+      "SpriteProjectionInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "One affine sprite.",
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "affine"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "One-dimensional strips.",
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "strips"
+                ]
+              },
+              "slices": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Number of slices.",
+                "minimum": 0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "An NxM grid.",
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "grid"
+                ]
+              },
+              "slices_x": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Columns.",
+                "minimum": 0
+              },
+              "slices_y": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Rows.",
+                "minimum": 0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Adaptive quadtree subdivision.",
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "max_slices": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Maximum slices.",
+                "minimum": 0
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "adaptive"
+                ]
+              },
+              "threshold_px": {
+                "type": "number",
+                "format": "double",
+                "description": "Per-cell distortion threshold in pixels."
+              }
+            }
+          }
+        ],
+        "description": "A sprite subdivision strategy."
       },
       "SpriteState": {
         "type": "object",
@@ -7694,6 +11170,219 @@
           }
         }
       },
+      "SubSpriteOutput": {
+        "type": "object",
+        "description": "One subdivided cell.",
+        "required": [
+          "index",
+          "uv",
+          "position",
+          "scale",
+          "rotation",
+          "origin",
+          "depth"
+        ],
+        "properties": {
+          "depth": {
+            "type": "number",
+            "format": "double",
+            "description": "The depth."
+          },
+          "index": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            },
+            "description": "The cell index."
+          },
+          "origin": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The osu! origin id.",
+            "minimum": 0
+          },
+          "position": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "Screen position."
+          },
+          "rotation": {
+            "type": "number",
+            "format": "double",
+            "description": "Screen rotation in radians."
+          },
+          "scale": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "Screen scale."
+          },
+          "uv": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              }
+            },
+            "description": "The `[min, max]` UV rectangle."
+          }
+        }
+      },
+      "SubdivisionRequest": {
+        "type": "object",
+        "description": "A `Subdivision.sprite` request.",
+        "required": [
+          "context",
+          "anchor",
+          "projection",
+          "bitmapSize"
+        ],
+        "properties": {
+          "anchor": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The sprite anchor in local `0..1` space."
+          },
+          "bitmapSize": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The source bitmap size."
+          },
+          "context": {
+            "$ref": "#/components/schemas/ProjectionContextInput",
+            "description": "The projected sprite context."
+          },
+          "projection": {
+            "$ref": "#/components/schemas/SpriteProjectionInput",
+            "description": "The subdivision strategy."
+          }
+        }
+      },
+      "SubdivisionResult": {
+        "type": "object",
+        "description": "The subdivision result.",
+        "required": [
+          "subdivided",
+          "reason",
+          "cells"
+        ],
+        "properties": {
+          "cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubSpriteOutput"
+            },
+            "description": "The cells."
+          },
+          "reason": {
+            "type": "string",
+            "description": "A human-readable reason for the result."
+          },
+          "subdivided": {
+            "type": "boolean",
+            "description": "Whether more than one cell was produced."
+          }
+        }
+      },
+      "TextLayoutRequest": {
+        "type": "object",
+        "description": "A text layout/plane request.",
+        "required": [
+          "text",
+          "atlas"
+        ],
+        "properties": {
+          "atlas": {
+            "$ref": "#/components/schemas/GlyphAtlasInput",
+            "description": "The glyph atlas."
+          },
+          "layoutOptions": {
+            "$ref": "#/components/schemas/TextOptionsInput",
+            "description": "The layout options."
+          },
+          "text": {
+            "type": "string",
+            "description": "The text."
+          }
+        }
+      },
+      "TextLayoutResult": {
+        "type": "object",
+        "description": "The laid-out glyphs.",
+        "required": [
+          "glyphs"
+        ],
+        "properties": {
+          "glyphs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacedGlyphOutput"
+            },
+            "description": "The glyph placements."
+          }
+        }
+      },
+      "TextOptionsInput": {
+        "type": "object",
+        "description": "Text layout options.",
+        "properties": {
+          "color": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Color4",
+                "description": "The tint."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fallbackAdvance": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The fallback advance."
+          },
+          "lineSpacing": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Line-height multiplier."
+          },
+          "origin": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The glyph origin id (`0..8`).",
+            "minimum": 0
+          },
+          "size": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The glyph scale."
+          },
+          "tracking": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Extra tracking."
+          }
+        }
+      },
       "TextRequest": {
         "type": "object",
         "description": "A request carrying a block of text (an effect script, `.osu` or `.osb`).",
@@ -7704,6 +11393,28 @@
           "text": {
             "type": "string",
             "description": "The text payload."
+          }
+        }
+      },
+      "TimeRangeResult": {
+        "type": "object",
+        "description": "A keyframed span (`None` when a node has no keys).",
+        "properties": {
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The latest keyframe time."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The earliest keyframe time."
           }
         }
       },
@@ -7925,6 +11636,47 @@
             "description": "Depth offset over time."
           }
         }
+      },
+      "Triangle3dCreateRequest": {
+        "type": "object",
+        "description": "A `Triangle3d.create` request.",
+        "required": [
+          "texturePath"
+        ],
+        "properties": {
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The texture size used for scale conversion."
+          },
+          "origin": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The triangle anchor origin id (`0..8`).",
+            "minimum": 0
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The triangle texture path."
+          }
+        }
+      },
+      "UpAxis": {
+        "type": "string",
+        "description": "The source up-axis for mesh parsing.",
+        "enum": [
+          "y",
+          "z"
+        ]
       },
       "Vector2": {
         "type": "object",

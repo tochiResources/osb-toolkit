@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from ...api.scene2d_api import Scene2dAPI
+from ...models.camera2d_input import Camera2dInput
 from ...models.node2d_input import Node2dInput
 from ...models.osb_layer import OsbLayer
 from ...models.osb_origin import OsbOrigin
@@ -60,6 +61,14 @@ class Scene2d:
         """
         options = args[0] if args and isinstance(args[0], Scene2dAddChildOptions) else Scene2dAddChildOptions(*args, **kwargs)
         return self._api.add_child(Scene2dAddChildRequest(**to_kwargs(options)))
+
+    def create_camera(self) -> Camera2dInput:
+        """Calls the Scene2d.createCamera bridge operation.
+
+        Returns:
+            A new 2D camera value
+        """
+        return self._api.create_camera()
 
     @overload
     def create_node(self) -> Node2dInput:

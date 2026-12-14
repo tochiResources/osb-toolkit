@@ -1,0 +1,40 @@
+package runtime
+
+import (
+	"context"
+	"net/http"
+
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+)
+
+// Sprite3d is the clean high-level client.
+type Sprite3d struct {
+	api *osbtk.Sprite3dService
+}
+
+func NewSprite3d(api *osbtk.Sprite3dService) *Sprite3d {
+	return &Sprite3d{api: api}
+}
+
+func IsSprite3d(value any) bool {
+	_, ok := value.(*Sprite3d)
+	return ok
+}
+
+// Create: A `Sprite3d.create` request.
+//
+// ctx: The request context.
+// options: A `Sprite3d.create` request.
+//
+// returns: A new 3D sprite node
+func (c *Sprite3d) Create(ctx context.Context, options clean.Sprite3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+	body := osbtk.NewSprite3dCreateRequest(options.TexturePath)
+	if options.Additive != nil {
+		body.SetAdditive(*options.Additive)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	return c.api.Create(ctx).Sprite3dCreateRequest(*body).Execute()
+}

@@ -2,6 +2,7 @@
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
 
 namespace tochiRes.osbTK.Client.Libraries;
 
@@ -24,7 +25,7 @@ public sealed class Image
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The image's metadata</returns>
-    public ImageInfo Info(string Path) =>
+    public Model.ImageInfo Info(string Path) =>
         Info(new PathOptions { Path = Path });
 
     /// <summary>
@@ -32,7 +33,7 @@ public sealed class Image
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The image's metadata</returns>
-    public ImageInfo Info(PathOptions options) => api.Info(new PathRequest(options.Path));
+    public Model.ImageInfo Info(PathOptions options) => api.Info(new Model.PathRequest(options.Path));
 
     /// <summary>
     /// An image processing request: read `path`, apply `options`, write `output`.
@@ -41,7 +42,7 @@ public sealed class Image
     /// <param name="Output">The output file path (its extension selects the format).</param>
     /// <param name="Path">The input file path.</param>
     /// <returns>The processed image's metadata</returns>
-    public ImageInfo Process(ImageOptions Options, string Output, string Path) =>
+    public Model.ImageInfo Process(Model.ImageOptions Options, string Output, string Path) =>
         Process(new ImageProcessOptions { Options = Options, Output = Output, Path = Path });
 
     /// <summary>
@@ -49,5 +50,5 @@ public sealed class Image
     /// </summary>
     /// <param name="options">An image processing request: read `path`, apply `options`, write `output`.</param>
     /// <returns>The processed image's metadata</returns>
-    public ImageInfo Process(ImageProcessOptions options) => api.Process(new ImageProcessRequest(options.Options, options.Output, options.Path));
+    public Model.ImageInfo Process(ImageProcessOptions options) => api.Process(new Model.ImageProcessRequest(options.Options, options.Output, options.Path));
 }

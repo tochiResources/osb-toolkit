@@ -14,6 +14,16 @@
 
 import * as runtime from '../runtime';
 import {
+    type DiagnoseBeatmapRequest,
+    DiagnoseBeatmapRequestFromJSON,
+    DiagnoseBeatmapRequestToJSON,
+} from '../models/DiagnoseBeatmapRequest';
+import {
+    type DiagnoseStoryboardRequest,
+    DiagnoseStoryboardRequestFromJSON,
+    DiagnoseStoryboardRequestToJSON,
+} from '../models/DiagnoseStoryboardRequest';
+import {
     type DiagnosticReport,
     DiagnosticReportFromJSON,
     DiagnosticReportToJSON,
@@ -23,6 +33,13 @@ import {
     TextRequestFromJSON,
     TextRequestToJSON,
 } from '../models/TextRequest';
+
+export interface ApiDiagnosticsAPIDiagnoseBeatmapOperationRequest {
+    /**
+     * 
+     */
+    diagnoseBeatmapRequest: DiagnoseBeatmapRequest;
+}
 
 export interface ApiDiagnosticsAPIDiagnoseOsbRequest {
     /**
@@ -38,10 +55,62 @@ export interface ApiDiagnosticsAPIDiagnoseOsuRequest {
     textRequest: TextRequest;
 }
 
+export interface ApiDiagnosticsAPIDiagnoseStoryboardOperationRequest {
+    /**
+     * 
+     */
+    diagnoseStoryboardRequest: DiagnoseStoryboardRequest;
+}
+
 /**
  * 
  */
 export class DiagnosticsAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for diagnoseBeatmap without sending the request
+     */
+    protected async _diagnoseBeatmapRequestOpts(requestParameters: ApiDiagnosticsAPIDiagnoseBeatmapOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['diagnoseBeatmapRequest'] == null) {
+            throw new runtime.RequiredError(
+                'diagnoseBeatmapRequest',
+                'Required parameter "diagnoseBeatmapRequest" was null or undefined when calling diagnoseBeatmap().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Diagnostics.diagnoseBeatmap`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: DiagnoseBeatmapRequestToJSON(requestParameters['diagnoseBeatmapRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _diagnoseBeatmapRaw(requestParameters: ApiDiagnosticsAPIDiagnoseBeatmapOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticReport>> {
+        const requestOptions = await this._diagnoseBeatmapRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DiagnosticReportFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async diagnoseBeatmap(diagnoseBeatmapRequest: DiagnoseBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
+        const response = await this._diagnoseBeatmapRaw({ diagnoseBeatmapRequest: diagnoseBeatmapRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for diagnoseOsb without sending the request
@@ -130,6 +199,51 @@ export class DiagnosticsAPI extends runtime.BaseAPI {
      */
     async diagnoseOsu(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
         const response = await this._diagnoseOsuRaw({ textRequest: textRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for diagnoseStoryboard without sending the request
+     */
+    protected async _diagnoseStoryboardRequestOpts(requestParameters: ApiDiagnosticsAPIDiagnoseStoryboardOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['diagnoseStoryboardRequest'] == null) {
+            throw new runtime.RequiredError(
+                'diagnoseStoryboardRequest',
+                'Required parameter "diagnoseStoryboardRequest" was null or undefined when calling diagnoseStoryboard().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Diagnostics.diagnoseStoryboard`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: DiagnoseStoryboardRequestToJSON(requestParameters['diagnoseStoryboardRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _diagnoseStoryboardRaw(requestParameters: ApiDiagnosticsAPIDiagnoseStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticReport>> {
+        const requestOptions = await this._diagnoseStoryboardRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DiagnosticReportFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async diagnoseStoryboard(diagnoseStoryboardRequest: DiagnoseStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
+        const response = await this._diagnoseStoryboardRaw({ diagnoseStoryboardRequest: diagnoseStoryboardRequest }, initOverrides);
         return await response.value();
     }
 

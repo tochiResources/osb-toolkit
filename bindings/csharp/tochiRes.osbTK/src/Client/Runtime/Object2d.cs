@@ -1,0 +1,54 @@
+#nullable disable
+using tochiRes.osbTK.Api;
+using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
+
+namespace tochiRes.osbTK.Client.Runtime;
+
+/// <summary>
+/// The clean `Object2d` client.
+/// </summary>
+public sealed class Object2d
+{
+    private readonly Object2dAPI api;
+
+    public Object2d(Object2dAPI api)
+    {
+        this.api = api;
+    }
+
+    public static bool InstanceOf(object value) => value is Object2d;
+
+    /// <summary>
+    /// A `Node2d.addChild` request.
+    /// </summary>
+    /// <param name="Child">The child to append.</param>
+    /// <param name="Node">The node to update.</param>
+    /// <returns>The updated 2D node</returns>
+    public Model.Node2dInput AddChild(Model.Node2dInput Child, Model.Node2dInput Node) =>
+        AddChild(new Node2dAddChildOptions { Child = Child, Node = Node });
+
+    /// <summary>
+    /// A `Node2d.addChild` request.
+    /// </summary>
+    /// <param name="options">A `Node2d.addChild` request.</param>
+    /// <returns>The updated 2D node</returns>
+    public Model.Node2dInput AddChild(Node2dAddChildOptions options) => api.AddChild(new Model.Node2dAddChildRequest(options.Child, options.Node));
+
+    /// <summary>
+    /// A request to sample a 2D node.
+    /// </summary>
+    /// <param name="Node">The node to sample.</param>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>The sampled 2D object state</returns>
+    public Model.Object2dState StateAt(Model.Node2dInput Node, double Time) =>
+        StateAt(new Object2dStateOptions { Node = Node, Time = Time });
+
+    /// <summary>
+    /// A request to sample a 2D node.
+    /// </summary>
+    /// <param name="options">A request to sample a 2D node.</param>
+    /// <returns>The sampled 2D object state</returns>
+    public Model.Object2dState StateAt(Object2dStateOptions options) => api.StateAt(new Model.Object2dStateRequest(options.Node, options.Time));
+}

@@ -2,6 +2,7 @@
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
 
 namespace tochiRes.osbTK.Client.Runtime;
 
@@ -41,7 +42,7 @@ public sealed class Helpers
     /// </summary>
     /// <param name="options">A motion-graphics helper call: a helper `name` plus its input.</param>
     /// <returns>The shared motion-graphics helper's result</returns>
-    public object Call(HelperOptions options) => api.Call(new HelperRequest(options.Input, options.Name)).Value;
+    public object Call(HelperOptions options) => api.Call(new Model.HelperRequest(options.Input, options.Name)).Value;
 
     /// <summary>
     /// A motion-graphics helper call: a helper `name` plus its input.
@@ -65,7 +66,7 @@ public sealed class Helpers
     /// </summary>
     /// <param name="options">A motion-graphics helper call: a helper `name` plus its input.</param>
     /// <returns>The helper's result (a command list or scalar)</returns>
-    public object Commands(HelperOptions options) => api.Commands(new HelperRequest(options.Input, options.Name)).Value;
+    public object Commands(HelperOptions options) => api.Commands(new Model.HelperRequest(options.Input, options.Name)).Value;
 
     /// <summary>
     /// A motion-graphics helper call: a helper `name` plus its input.
@@ -89,5 +90,5 @@ public sealed class Helpers
     /// </summary>
     /// <param name="options">A motion-graphics helper call: a helper `name` plus its input.</param>
     /// <returns>The helper's result (a keyframe channel or vectors)</returns>
-    public object Keyframes(HelperOptions options) => api.Keyframes(new HelperRequest(options.Input, options.Name)).Value;
+    public object Keyframes(HelperOptions options) => api.Keyframes(new Model.HelperRequest(options.Input, options.Name)).Value;
 }

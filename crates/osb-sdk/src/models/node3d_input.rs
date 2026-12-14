@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Node3dInput : A node in a plain 3D scene tree.
+/// Node3dInput : An object node in a plain 3D scene tree.  A sprite-only node (`sprite` plus optional sprite fields) remains the compatibility shape. Set `kind` or the corresponding primitive fields to build a group, line, triangle or mesh.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node3dInput {
     /// Whether the sprite composites additively.
@@ -22,9 +22,26 @@ pub struct Node3dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub additive: Option<Option<bool>>,
+    /// The sprite bitmap size used for primitive scale conversion.
+    #[serde(
+        rename = "bitmapSize",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bitmap_size: Option<Option<Vec<f64>>>,
     /// Child nodes.
     #[serde(rename = "children", skip_serializing_if = "Option::is_none")]
     pub children: Option<Vec<models::Node3dInput>>,
+    /// Tint colour keyframes.
+    #[serde(rename = "color", skip_serializing_if = "Option::is_none")]
+    pub color: Option<Vec<models::Keyframe4>>,
+    /// The line end point.
+    #[serde(rename = "end", skip_serializing_if = "Option::is_none")]
+    pub end: Option<Vec<models::Keyframe3>>,
+    /// Mesh faces.
+    #[serde(rename = "faces", skip_serializing_if = "Option::is_none")]
+    pub faces: Option<Vec<models::MeshFaceInput>>,
     /// Delay between animation frames, in milliseconds.
     #[serde(
         rename = "frameDelay",
@@ -36,6 +53,22 @@ pub struct Node3dInput {
     /// Animation frame paths (empty = a still sprite).
     #[serde(rename = "frames", skip_serializing_if = "Option::is_none")]
     pub frames: Option<Vec<String>>,
+    /// Whether the node inherits its parent's tint.
+    #[serde(
+        rename = "inheritsColor",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub inherits_color: Option<Option<bool>>,
+    /// Whether the node inherits its parent's opacity.
+    #[serde(
+        rename = "inheritsOpacity",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub inherits_opacity: Option<Option<bool>>,
     /// Whether the node inherits its parent's rotation.
     #[serde(
         rename = "inheritsRotation",
@@ -52,6 +85,36 @@ pub struct Node3dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub inherits_z_depth: Option<Option<bool>>,
+    /// The object kind; omitted inputs are inferred from their fields.
+    #[serde(
+        rename = "kind",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kind: Option<Option<models::Node3dKind>>,
+    /// The osu! layer this object's sprites are written to.
+    #[serde(
+        rename = "layer",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub layer: Option<Option<models::OsbLayer>>,
+    /// Material name -> sprite path.
+    #[serde(rename = "materials", skip_serializing_if = "Option::is_none")]
+    pub materials: Option<std::collections::HashMap<String, String>>,
+    /// A label for debugging.
+    #[serde(
+        rename = "name",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub name: Option<Option<String>>,
+    /// Opacity keyframes.
+    #[serde(rename = "opacity", skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<Vec<models::Keyframe1>>,
     /// The sprite anchor origin id (`0..8`).
     #[serde(
         rename = "origin",
@@ -63,6 +126,9 @@ pub struct Node3dInput {
     /// The local pivot rotation/scale act about.
     #[serde(rename = "pivot", skip_serializing_if = "Option::is_none")]
     pub pivot: Option<Vec<models::Keyframe3>>,
+    /// The triangle points `[p0, p1, p2]`.
+    #[serde(rename = "points", skip_serializing_if = "Option::is_none")]
+    pub points: Option<Vec<Vec<models::Keyframe3>>>,
     /// World position keyframes.
     #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
     pub position: Option<Vec<models::Keyframe3>>,
@@ -88,15 +154,21 @@ pub struct Node3dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub scene2d: Option<Option<Box<models::Scene2dInput>>>,
-    /// The sprite texture path.
-    #[serde(rename = "sprite")]
-    pub sprite: String,
+    /// The sprite texture path (required for a sprite, optional otherwise).
+    #[serde(rename = "sprite", skip_serializing_if = "Option::is_none")]
+    pub sprite: Option<String>,
     /// Per-sprite rotation keyframes (radians).
     #[serde(rename = "spriteRotation", skip_serializing_if = "Option::is_none")]
     pub sprite_rotation: Option<Vec<models::Keyframe1>>,
     /// Per-sprite scale keyframes.
     #[serde(rename = "spriteScale", skip_serializing_if = "Option::is_none")]
     pub sprite_scale: Option<Vec<models::Keyframe2>>,
+    /// The line start point.
+    #[serde(rename = "start", skip_serializing_if = "Option::is_none")]
+    pub start: Option<Vec<models::Keyframe3>>,
+    /// The line thickness.
+    #[serde(rename = "thickness", skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<Vec<models::Keyframe1>>,
     /// The node's per-field transform timeline.
     #[serde(
         rename = "timeline",
@@ -105,32 +177,59 @@ pub struct Node3dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub timeline: Option<Option<Box<models::TransformTimeline3dInput>>>,
+    /// Whether distance fade applies to the node's sprite leaves.
+    #[serde(
+        rename = "useDistanceFade",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub use_distance_fade: Option<Option<bool>>,
+    /// Mesh vertices.
+    #[serde(rename = "vertices", skip_serializing_if = "Option::is_none")]
+    pub vertices: Option<Vec<models::Vector3>>,
     /// Painter's-algorithm depth keyframes.
     #[serde(rename = "zDepth", skip_serializing_if = "Option::is_none")]
     pub z_depth: Option<Vec<models::Keyframe1>>,
 }
 
 impl Node3dInput {
-    /// A node in a plain 3D scene tree.
-    pub fn new(sprite: String) -> Node3dInput {
+    /// An object node in a plain 3D scene tree.  A sprite-only node (`sprite` plus optional sprite fields) remains the compatibility shape. Set `kind` or the corresponding primitive fields to build a group, line, triangle or mesh.
+    pub fn new() -> Node3dInput {
         Node3dInput {
             additive: None,
+            bitmap_size: None,
             children: None,
+            color: None,
+            end: None,
+            faces: None,
             frame_delay: None,
             frames: None,
+            inherits_color: None,
+            inherits_opacity: None,
             inherits_rotation: None,
             inherits_z_depth: None,
+            kind: None,
+            layer: None,
+            materials: None,
+            name: None,
+            opacity: None,
             origin: None,
             pivot: None,
+            points: None,
             position: None,
             rotation: None,
             rotation_mode: None,
             scale: None,
             scene2d: None,
-            sprite,
+            sprite: None,
             sprite_rotation: None,
             sprite_scale: None,
+            start: None,
+            thickness: None,
             timeline: None,
+            use_distance_fade: None,
+            vertices: None,
             z_depth: None,
         }
     }

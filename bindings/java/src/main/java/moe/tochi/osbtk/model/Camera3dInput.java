@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -52,7 +53,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A keyframed perspective camera.
+ * A keyframed 3D camera (perspective or orthographic).
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Camera3dInput {
@@ -76,15 +77,30 @@ public class Camera3dInput {
   @javax.annotation.Nullable
   private List<Keyframe1> farClip = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_FAR_FADE = "farFade";
+  @SerializedName(SERIALIZED_NAME_FAR_FADE)
+  @javax.annotation.Nullable
+  private List<Keyframe1> farFade = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_HORIZONTAL_FOV = "horizontalFov";
   @SerializedName(SERIALIZED_NAME_HORIZONTAL_FOV)
   @javax.annotation.Nullable
   private List<Keyframe1> horizontalFov = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_KIND = "kind";
+  @SerializedName(SERIALIZED_NAME_KIND)
+  @javax.annotation.Nullable
+  private Camera3dKind kind;
+
   public static final String SERIALIZED_NAME_NEAR_CLIP = "nearClip";
   @SerializedName(SERIALIZED_NAME_NEAR_CLIP)
   @javax.annotation.Nullable
   private List<Keyframe1> nearClip = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_NEAR_FADE = "nearFade";
+  @SerializedName(SERIALIZED_NAME_NEAR_FADE)
+  @javax.annotation.Nullable
+  private List<Keyframe1> nearFade = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_POSITION = "position";
   @SerializedName(SERIALIZED_NAME_POSITION)
@@ -115,6 +131,11 @@ public class Camera3dInput {
   @SerializedName(SERIALIZED_NAME_VERTICAL_FOV)
   @javax.annotation.Nullable
   private List<Keyframe1> verticalFov = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_VIEW_HEIGHT = "viewHeight";
+  @SerializedName(SERIALIZED_NAME_VIEW_HEIGHT)
+  @javax.annotation.Nullable
+  private List<Keyframe1> viewHeight = new ArrayList<>();
 
   public Camera3dInput() {
   }
@@ -227,6 +248,33 @@ public class Camera3dInput {
   }
 
 
+  public Camera3dInput farFade(@javax.annotation.Nullable List<Keyframe1> farFade) {
+    this.farFade = farFade;
+    return this;
+  }
+
+  public Camera3dInput addFarFadeItem(Keyframe1 farFadeItem) {
+    if (this.farFade == null) {
+      this.farFade = new ArrayList<>();
+    }
+    this.farFade.add(farFadeItem);
+    return this;
+  }
+
+  /**
+   * Far-fade keyframes.
+   * @return farFade
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getFarFade() {
+    return farFade;
+  }
+
+  public void setFarFade(@javax.annotation.Nullable List<Keyframe1> farFade) {
+    this.farFade = farFade;
+  }
+
+
   public Camera3dInput horizontalFov(@javax.annotation.Nullable List<Keyframe1> horizontalFov) {
     this.horizontalFov = horizontalFov;
     return this;
@@ -254,6 +302,25 @@ public class Camera3dInput {
   }
 
 
+  public Camera3dInput kind(@javax.annotation.Nullable Camera3dKind kind) {
+    this.kind = kind;
+    return this;
+  }
+
+  /**
+   * The projection kind (default perspective).
+   * @return kind
+   */
+  @javax.annotation.Nullable
+  public Camera3dKind getKind() {
+    return kind;
+  }
+
+  public void setKind(@javax.annotation.Nullable Camera3dKind kind) {
+    this.kind = kind;
+  }
+
+
   public Camera3dInput nearClip(@javax.annotation.Nullable List<Keyframe1> nearClip) {
     this.nearClip = nearClip;
     return this;
@@ -278,6 +345,33 @@ public class Camera3dInput {
 
   public void setNearClip(@javax.annotation.Nullable List<Keyframe1> nearClip) {
     this.nearClip = nearClip;
+  }
+
+
+  public Camera3dInput nearFade(@javax.annotation.Nullable List<Keyframe1> nearFade) {
+    this.nearFade = nearFade;
+    return this;
+  }
+
+  public Camera3dInput addNearFadeItem(Keyframe1 nearFadeItem) {
+    if (this.nearFade == null) {
+      this.nearFade = new ArrayList<>();
+    }
+    this.nearFade.add(nearFadeItem);
+    return this;
+  }
+
+  /**
+   * Near-fade keyframes.
+   * @return nearFade
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getNearFade() {
+    return nearFade;
+  }
+
+  public void setNearFade(@javax.annotation.Nullable List<Keyframe1> nearFade) {
+    this.nearFade = nearFade;
   }
 
 
@@ -443,6 +537,33 @@ public class Camera3dInput {
   }
 
 
+  public Camera3dInput viewHeight(@javax.annotation.Nullable List<Keyframe1> viewHeight) {
+    this.viewHeight = viewHeight;
+    return this;
+  }
+
+  public Camera3dInput addViewHeightItem(Keyframe1 viewHeightItem) {
+    if (this.viewHeight == null) {
+      this.viewHeight = new ArrayList<>();
+    }
+    this.viewHeight.add(viewHeightItem);
+    return this;
+  }
+
+  /**
+   * Orthographic view-height keyframes in world units.
+   * @return viewHeight
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getViewHeight() {
+    return viewHeight;
+  }
+
+  public void setViewHeight(@javax.annotation.Nullable List<Keyframe1> viewHeight) {
+    this.viewHeight = viewHeight;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -457,14 +578,18 @@ public class Camera3dInput {
         Objects.equals(this.dofMaxBlur, camera3dInput.dofMaxBlur) &&
         Objects.equals(this.dofRange, camera3dInput.dofRange) &&
         Objects.equals(this.farClip, camera3dInput.farClip) &&
+        Objects.equals(this.farFade, camera3dInput.farFade) &&
         Objects.equals(this.horizontalFov, camera3dInput.horizontalFov) &&
+        Objects.equals(this.kind, camera3dInput.kind) &&
         Objects.equals(this.nearClip, camera3dInput.nearClip) &&
+        Objects.equals(this.nearFade, camera3dInput.nearFade) &&
         Objects.equals(this.position, camera3dInput.position) &&
         Objects.equals(this.resolution, camera3dInput.resolution) &&
         Objects.equals(this.roll, camera3dInput.roll) &&
         Objects.equals(this.target, camera3dInput.target) &&
         Objects.equals(this.up, camera3dInput.up) &&
-        Objects.equals(this.verticalFov, camera3dInput.verticalFov);
+        Objects.equals(this.verticalFov, camera3dInput.verticalFov) &&
+        Objects.equals(this.viewHeight, camera3dInput.viewHeight);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -473,7 +598,7 @@ public class Camera3dInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dofFocus, dofMaxBlur, dofRange, farClip, horizontalFov, nearClip, position, resolution, roll, target, up, verticalFov);
+    return Objects.hash(dofFocus, dofMaxBlur, dofRange, farClip, farFade, horizontalFov, kind, nearClip, nearFade, position, resolution, roll, target, up, verticalFov, viewHeight);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -491,14 +616,18 @@ public class Camera3dInput {
     sb.append("    dofMaxBlur: ").append(toIndentedString(dofMaxBlur)).append("\n");
     sb.append("    dofRange: ").append(toIndentedString(dofRange)).append("\n");
     sb.append("    farClip: ").append(toIndentedString(farClip)).append("\n");
+    sb.append("    farFade: ").append(toIndentedString(farFade)).append("\n");
     sb.append("    horizontalFov: ").append(toIndentedString(horizontalFov)).append("\n");
+    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    nearClip: ").append(toIndentedString(nearClip)).append("\n");
+    sb.append("    nearFade: ").append(toIndentedString(nearFade)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    resolution: ").append(toIndentedString(resolution)).append("\n");
     sb.append("    roll: ").append(toIndentedString(roll)).append("\n");
     sb.append("    target: ").append(toIndentedString(target)).append("\n");
     sb.append("    up: ").append(toIndentedString(up)).append("\n");
     sb.append("    verticalFov: ").append(toIndentedString(verticalFov)).append("\n");
+    sb.append("    viewHeight: ").append(toIndentedString(viewHeight)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -517,7 +646,7 @@ public class Camera3dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("dofFocus", "dofMaxBlur", "dofRange", "farClip", "horizontalFov", "nearClip", "position", "resolution", "roll", "target", "up", "verticalFov"));
+    openapiFields = new HashSet<String>(Arrays.asList("dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "kind", "nearClip", "nearFade", "position", "resolution", "roll", "target", "up", "verticalFov", "viewHeight"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -600,6 +729,20 @@ public class Camera3dInput {
           };
         }
       }
+      if (jsonObj.get("farFade") != null && !jsonObj.get("farFade").isJsonNull()) {
+        JsonArray jsonArrayfarFade = jsonObj.getAsJsonArray("farFade");
+        if (jsonArrayfarFade != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("farFade").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `farFade` to be an array in the JSON string but got `%s`", jsonObj.get("farFade").toString()));
+          }
+
+          // validate the optional field `farFade` (array)
+          for (int i = 0; i < jsonArrayfarFade.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayfarFade.get(i));
+          };
+        }
+      }
       if (jsonObj.get("horizontalFov") != null && !jsonObj.get("horizontalFov").isJsonNull()) {
         JsonArray jsonArrayhorizontalFov = jsonObj.getAsJsonArray("horizontalFov");
         if (jsonArrayhorizontalFov != null) {
@@ -614,6 +757,10 @@ public class Camera3dInput {
           };
         }
       }
+      // validate the optional field `kind`
+      if (jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) {
+        Camera3dKind.validateJsonElement(jsonObj.get("kind"));
+      }
       if (jsonObj.get("nearClip") != null && !jsonObj.get("nearClip").isJsonNull()) {
         JsonArray jsonArraynearClip = jsonObj.getAsJsonArray("nearClip");
         if (jsonArraynearClip != null) {
@@ -625,6 +772,20 @@ public class Camera3dInput {
           // validate the optional field `nearClip` (array)
           for (int i = 0; i < jsonArraynearClip.size(); i++) {
             Keyframe1.validateJsonElement(jsonArraynearClip.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("nearFade") != null && !jsonObj.get("nearFade").isJsonNull()) {
+        JsonArray jsonArraynearFade = jsonObj.getAsJsonArray("nearFade");
+        if (jsonArraynearFade != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("nearFade").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `nearFade` to be an array in the JSON string but got `%s`", jsonObj.get("nearFade").toString()));
+          }
+
+          // validate the optional field `nearFade` (array)
+          for (int i = 0; i < jsonArraynearFade.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArraynearFade.get(i));
           };
         }
       }
@@ -699,6 +860,20 @@ public class Camera3dInput {
           // validate the optional field `verticalFov` (array)
           for (int i = 0; i < jsonArrayverticalFov.size(); i++) {
             Keyframe1.validateJsonElement(jsonArrayverticalFov.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("viewHeight") != null && !jsonObj.get("viewHeight").isJsonNull()) {
+        JsonArray jsonArrayviewHeight = jsonObj.getAsJsonArray("viewHeight");
+        if (jsonArrayviewHeight != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("viewHeight").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `viewHeight` to be an array in the JSON string but got `%s`", jsonObj.get("viewHeight").toString()));
+          }
+
+          // validate the optional field `viewHeight` (array)
+          for (int i = 0; i < jsonArrayviewHeight.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayviewHeight.get(i));
           };
         }
       }

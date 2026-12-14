@@ -85,15 +85,16 @@ pub use response::{
     VersionResult,
 };
 pub use runtime_classes::{
-    BeatmapBpmResult, BeatmapCountResult, BeatmapTimeRequest, ControlPointBpmResult,
-    ControlPointInheritedResult, ControlPointValueRequest, FrameIndexResult,
-    OptionalControlPointResult,
+    BeatmapBpmResult, BeatmapCountResult, BeatmapHitObjectCountResult, BeatmapTimeRequest,
+    BeatmapValueRequest, ControlPointBpmResult, ControlPointInheritedResult,
+    ControlPointValueRequest, DiagnoseBeatmapRequest, DiagnoseStoryboardRequest,
+    DiagnosticsReportResult, FrameIndexResult, OptionalControlPointResult,
 };
 pub use scene_ops::{
     Camera3dCreateRequest, Line3dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest,
     Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest,
-    Node3dTimeRangeRequest, SceneCreateRequest, SceneGenerateRequest, SceneInput, SceneKind,
-    Sprite3dCreateRequest, TimeRangeResult, Triangle3dCreateRequest,
+    GeneratorSegmentRequest, Node3dTimeRangeRequest, SceneCreateRequest, SceneGenerateRequest,
+    SceneInput, SceneKind, Sprite3dCreateRequest, TimeRangeResult, Triangle3dCreateRequest,
 };
 pub use storyboard::{
     CommandValue, ParameterValue, Storyboard, StoryboardCommand, StoryboardCommandKind,

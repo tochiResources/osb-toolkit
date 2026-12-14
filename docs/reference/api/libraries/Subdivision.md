@@ -1,0 +1,25 @@
+# Subdivision
+
+The clean `Subdivision` client. Its overloads take positional values from the
+smallest required arity upward, then the `<X>Options` form; results are
+unwrapped into ordinary values.
+
+## Methods
+
+### `sprite`
+
+```ts
+sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput): SubdivisionResult
+sprite(options: SubdivisionOptions): SubdivisionResult
+```
+
+**Options — `SubdivisionOptions`**
+
+A `Subdivision.sprite` request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `anchor` | `number[]` | yes | The sprite anchor in local `0..1` space. |
+| `bitmapSize` | `Vector2` | yes | The source bitmap size. |
+| `context` | `ProjectionContextInput` | yes | The projected sprite context. |
+| `projection` | `SpriteProjectionInput` | yes | The subdivision strategy. |

@@ -27,6 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.DiagnoseBeatmapRequest;
+import moe.tochi.osbtk.model.DiagnoseStoryboardRequest;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.TextRequest;
 
@@ -73,6 +75,133 @@ public class DiagnosticsAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for diagnoseBeatmap
+     * @param diagnoseBeatmapRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Diagnostics for the beatmap model </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call diagnoseBeatmapCall(@javax.annotation.Nonnull DiagnoseBeatmapRequest diagnoseBeatmapRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = diagnoseBeatmapRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Diagnostics.diagnoseBeatmap";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call diagnoseBeatmapValidateBeforeCall(@javax.annotation.Nonnull DiagnoseBeatmapRequest diagnoseBeatmapRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'diagnoseBeatmapRequest' is set
+        if (diagnoseBeatmapRequest == null) {
+            throw new ApiException("Missing the required parameter 'diagnoseBeatmapRequest' when calling diagnoseBeatmap(Async)");
+        }
+
+        return diagnoseBeatmapCall(diagnoseBeatmapRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param diagnoseBeatmapRequest  (required)
+     * @return DiagnosticReport
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Diagnostics for the beatmap model </td><td>  -  </td></tr>
+     </table>
+     */
+    public DiagnosticReport diagnoseBeatmap(@javax.annotation.Nonnull DiagnoseBeatmapRequest diagnoseBeatmapRequest) throws ApiException {
+        ApiResponse<DiagnosticReport> localVarResp = _diagnoseBeatmapWithHttpInfo(diagnoseBeatmapRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param diagnoseBeatmapRequest  (required)
+     * @return ApiResponse&lt;DiagnosticReport&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Diagnostics for the beatmap model </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<DiagnosticReport> _diagnoseBeatmapWithHttpInfo(@javax.annotation.Nonnull DiagnoseBeatmapRequest diagnoseBeatmapRequest) throws ApiException {
+        okhttp3.Call localVarCall = diagnoseBeatmapValidateBeforeCall(diagnoseBeatmapRequest, null);
+        Type localVarReturnType = new TypeToken<DiagnosticReport>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param diagnoseBeatmapRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Diagnostics for the beatmap model </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call diagnoseBeatmapAsync(@javax.annotation.Nonnull DiagnoseBeatmapRequest diagnoseBeatmapRequest, final ApiCallback<DiagnosticReport> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = diagnoseBeatmapValidateBeforeCall(diagnoseBeatmapRequest, _callback);
+        Type localVarReturnType = new TypeToken<DiagnosticReport>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for diagnoseOsb
      * @param textRequest  (required)
@@ -323,6 +452,133 @@ public class DiagnosticsAPI {
     public okhttp3.Call diagnoseOsuAsync(@javax.annotation.Nonnull TextRequest textRequest, final ApiCallback<DiagnosticReport> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = diagnoseOsuValidateBeforeCall(textRequest, _callback);
+        Type localVarReturnType = new TypeToken<DiagnosticReport>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for diagnoseStoryboard
+     * @param diagnoseStoryboardRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Diagnostics for the storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call diagnoseStoryboardCall(@javax.annotation.Nonnull DiagnoseStoryboardRequest diagnoseStoryboardRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = diagnoseStoryboardRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Diagnostics.diagnoseStoryboard";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call diagnoseStoryboardValidateBeforeCall(@javax.annotation.Nonnull DiagnoseStoryboardRequest diagnoseStoryboardRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'diagnoseStoryboardRequest' is set
+        if (diagnoseStoryboardRequest == null) {
+            throw new ApiException("Missing the required parameter 'diagnoseStoryboardRequest' when calling diagnoseStoryboard(Async)");
+        }
+
+        return diagnoseStoryboardCall(diagnoseStoryboardRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param diagnoseStoryboardRequest  (required)
+     * @return DiagnosticReport
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Diagnostics for the storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    public DiagnosticReport diagnoseStoryboard(@javax.annotation.Nonnull DiagnoseStoryboardRequest diagnoseStoryboardRequest) throws ApiException {
+        ApiResponse<DiagnosticReport> localVarResp = _diagnoseStoryboardWithHttpInfo(diagnoseStoryboardRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param diagnoseStoryboardRequest  (required)
+     * @return ApiResponse&lt;DiagnosticReport&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Diagnostics for the storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<DiagnosticReport> _diagnoseStoryboardWithHttpInfo(@javax.annotation.Nonnull DiagnoseStoryboardRequest diagnoseStoryboardRequest) throws ApiException {
+        okhttp3.Call localVarCall = diagnoseStoryboardValidateBeforeCall(diagnoseStoryboardRequest, null);
+        Type localVarReturnType = new TypeToken<DiagnosticReport>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param diagnoseStoryboardRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Diagnostics for the storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call diagnoseStoryboardAsync(@javax.annotation.Nonnull DiagnoseStoryboardRequest diagnoseStoryboardRequest, final ApiCallback<DiagnosticReport> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = diagnoseStoryboardValidateBeforeCall(diagnoseStoryboardRequest, _callback);
         Type localVarReturnType = new TypeToken<DiagnosticReport>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -1,0 +1,73 @@
+package moe.tochi.osbtk.client.runtime;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.api.Triangle3dAPI;
+import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Triangle3dCreateRequest;
+import moe.tochi.osbtk.client.Triangle3dCreateOptions;
+import java.util.List;
+
+/**
+ * The clean `Triangle3d` client.
+ */
+public final class Triangle3d {
+    private final Triangle3dAPI api;
+
+    public Triangle3d(Triangle3dAPI api) {
+        this.api = api;
+    }
+
+    public static boolean instanceOf(Object value) {
+        return value instanceof Triangle3d;
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput create(String texturePath) throws ApiException {
+        return create(Triangle3dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput create(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return create(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin id (`0..8`).
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput create(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+        return create(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param options A `Triangle3d.create` request.
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput create(Triangle3dCreateOptions options) throws ApiException {
+        return api.create(new Triangle3dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .origin(options.origin)
+            .texturePath(options.texturePath));
+    }
+}

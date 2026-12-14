@@ -228,6 +228,29 @@ export class Curve {
      *
      * @param curve The curve.
      *
+     * @returns The flattened polyline
+     */
+    async flatten(curve: CurveSpec): Promise<PointListResult>;
+    /**
+     * A curve query.
+     *
+     * @param options A curve query.
+     *
+     * @returns The flattened polyline
+     */
+    async flatten(options: CurveOptions): Promise<PointListResult>;
+    async flatten(optionsOrCurve?: CurveOptions | CurveSpec): Promise<PointListResult> {
+        const options: CurveOptions = isCurveOptions(optionsOrCurve)
+            ? optionsOrCurve
+            : ({ curve: optionsOrCurve } as CurveOptions);
+        return this.api.flatten(options);
+    }
+
+    /**
+     * A curve query.
+     *
+     * @param curve The curve.
+     *
      * @returns The curve's arc length
      */
     async length(curve: CurveSpec): Promise<number>;

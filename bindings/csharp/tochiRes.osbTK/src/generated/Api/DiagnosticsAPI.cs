@@ -33,6 +33,23 @@ namespace tochiRes.osbTK.Api
         /// 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseBeatmapRequest"></param>
+        /// <returns>DiagnosticReport</returns>
+        DiagnosticReport DiagnoseBeatmap(DiagnoseBeatmapRequest diagnoseBeatmapRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseBeatmapRequest"></param>
+        /// <returns>ApiResponse of DiagnosticReport</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <returns>DiagnosticReport</returns>
         DiagnosticReport DiagnoseOsb(TextRequest textRequest);
@@ -63,6 +80,23 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of DiagnosticReport</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseStoryboardRequest"></param>
+        /// <returns>DiagnosticReport</returns>
+        DiagnosticReport DiagnoseStoryboard(DiagnoseStoryboardRequest diagnoseStoryboardRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseStoryboardRequest"></param>
+        /// <returns>ApiResponse of DiagnosticReport</returns>
         #endregion Synchronous Operations
     }
 
@@ -72,6 +106,28 @@ namespace tochiRes.osbTK.Api
     public interface IDiagnosticsAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseBeatmapRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DiagnosticReport</returns>
+        System.Threading.Tasks.Task<DiagnosticReport> DiagnoseBeatmapAsync(DiagnoseBeatmapRequest diagnoseBeatmapRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseBeatmapRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
         /// <summary>
         /// 
         /// </summary>
@@ -114,6 +170,28 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DiagnosticReport</returns>
+        System.Threading.Tasks.Task<DiagnosticReport> DiagnoseStoryboardAsync(DiagnoseStoryboardRequest diagnoseStoryboardRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseStoryboardRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
         #endregion Asynchronous Operations
@@ -327,6 +405,123 @@ namespace tochiRes.osbTK.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseBeatmapRequest"></param>
+        /// <returns>DiagnosticReport</returns>
+        public DiagnosticReport DiagnoseBeatmap(DiagnoseBeatmapRequest diagnoseBeatmapRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<DiagnosticReport> localVarResponse = _DiagnoseBeatmapWithHttpInfo(diagnoseBeatmapRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseBeatmapRequest"></param>
+        /// <returns>ApiResponse of DiagnosticReport</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<DiagnosticReport> _DiagnoseBeatmapWithHttpInfo(DiagnoseBeatmapRequest diagnoseBeatmapRequest)
+        {
+            // verify the required parameter 'diagnoseBeatmapRequest' is set
+            if (diagnoseBeatmapRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'diagnoseBeatmapRequest' when calling DiagnosticsAPI->DiagnoseBeatmap");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = diagnoseBeatmapRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<DiagnosticReport>("/bridge/Diagnostics.diagnoseBeatmap", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DiagnoseBeatmap", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseBeatmapRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DiagnosticReport</returns>
+        public async System.Threading.Tasks.Task<DiagnosticReport> DiagnoseBeatmapAsync(DiagnoseBeatmapRequest diagnoseBeatmapRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<DiagnosticReport> localVarResponse = await _DiagnoseBeatmapWithHttpInfoAsync(diagnoseBeatmapRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseBeatmapRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<DiagnosticReport>> _DiagnoseBeatmapWithHttpInfoAsync(DiagnoseBeatmapRequest diagnoseBeatmapRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'diagnoseBeatmapRequest' is set
+            if (diagnoseBeatmapRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'diagnoseBeatmapRequest' when calling DiagnosticsAPI->DiagnoseBeatmap");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = diagnoseBeatmapRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DiagnosticReport>("/bridge/Diagnostics.diagnoseBeatmap", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DiagnoseBeatmap", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>
@@ -557,6 +752,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DiagnoseOsu", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseStoryboardRequest"></param>
+        /// <returns>DiagnosticReport</returns>
+        public DiagnosticReport DiagnoseStoryboard(DiagnoseStoryboardRequest diagnoseStoryboardRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<DiagnosticReport> localVarResponse = _DiagnoseStoryboardWithHttpInfo(diagnoseStoryboardRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseStoryboardRequest"></param>
+        /// <returns>ApiResponse of DiagnosticReport</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<DiagnosticReport> _DiagnoseStoryboardWithHttpInfo(DiagnoseStoryboardRequest diagnoseStoryboardRequest)
+        {
+            // verify the required parameter 'diagnoseStoryboardRequest' is set
+            if (diagnoseStoryboardRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'diagnoseStoryboardRequest' when calling DiagnosticsAPI->DiagnoseStoryboard");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = diagnoseStoryboardRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<DiagnosticReport>("/bridge/Diagnostics.diagnoseStoryboard", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DiagnoseStoryboard", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DiagnosticReport</returns>
+        public async System.Threading.Tasks.Task<DiagnosticReport> DiagnoseStoryboardAsync(DiagnoseStoryboardRequest diagnoseStoryboardRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<DiagnosticReport> localVarResponse = await _DiagnoseStoryboardWithHttpInfoAsync(diagnoseStoryboardRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="diagnoseStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<DiagnosticReport>> _DiagnoseStoryboardWithHttpInfoAsync(DiagnoseStoryboardRequest diagnoseStoryboardRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'diagnoseStoryboardRequest' is set
+            if (diagnoseStoryboardRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'diagnoseStoryboardRequest' when calling DiagnosticsAPI->DiagnoseStoryboard");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = diagnoseStoryboardRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DiagnosticReport>("/bridge/Diagnostics.diagnoseStoryboard", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DiagnoseStoryboard", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

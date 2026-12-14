@@ -2,6 +2,7 @@
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
 
 namespace tochiRes.osbTK.Client.Runtime;
 
@@ -25,7 +26,7 @@ public sealed class Scene2d
     /// <param name="Child">The node to append.</param>
     /// <param name="Scene">The scene to update.</param>
     /// <returns>The updated scene</returns>
-    public Scene2dInput AddChild(Node2dInput Child, Scene2dInput Scene) =>
+    public Model.Scene2dInput AddChild(Model.Node2dInput Child, Model.Scene2dInput Scene) =>
         AddChild(new Scene2dAddChildOptions { Child = Child, Scene = Scene });
 
     /// <summary>
@@ -33,13 +34,19 @@ public sealed class Scene2d
     /// </summary>
     /// <param name="options">A `Scene2d.addChild` request: append a node to a scene's root.</param>
     /// <returns>The updated scene</returns>
-    public Scene2dInput AddChild(Scene2dAddChildOptions options) => api.AddChild(new Scene2dAddChildRequest(options.Child, options.Scene));
+    public Model.Scene2dInput AddChild(Scene2dAddChildOptions options) => api.AddChild(new Model.Scene2dAddChildRequest(options.Child, options.Scene));
+
+    /// <summary>
+    /// Calls the Scene2d.createCamera bridge operation.
+    /// </summary>
+    /// <returns>A new 2D camera value</returns>
+    public Model.Camera2dInput CreateCamera() => api.CreateCamera();
 
     /// <summary>
     /// A `Scene2d.createNode` request: an empty group node.
     /// </summary>
     /// <returns>A new group node</returns>
-    public Node2dInput CreateNode() =>
+    public Model.Node2dInput CreateNode() =>
         CreateNode(new Scene2dCreateNodeOptions {  });
 
     /// <summary>
@@ -47,7 +54,7 @@ public sealed class Scene2d
     /// </summary>
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <returns>A new group node</returns>
-    public Node2dInput CreateNode(OsbLayer? Layer) =>
+    public Model.Node2dInput CreateNode(Model.OsbLayer? Layer) =>
         CreateNode(new Scene2dCreateNodeOptions { Layer = Layer });
 
     /// <summary>
@@ -56,7 +63,7 @@ public sealed class Scene2d
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new group node</returns>
-    public Node2dInput CreateNode(OsbLayer? Layer, string Name) =>
+    public Model.Node2dInput CreateNode(Model.OsbLayer? Layer, string Name) =>
         CreateNode(new Scene2dCreateNodeOptions { Layer = Layer, Name = Name });
 
     /// <summary>
@@ -64,7 +71,7 @@ public sealed class Scene2d
     /// </summary>
     /// <param name="options">A `Scene2d.createNode` request: an empty group node.</param>
     /// <returns>A new group node</returns>
-    public Node2dInput CreateNode(Scene2dCreateNodeOptions options) => api.CreateNode(new Scene2dCreateNodeRequest(options.Layer, options.Name));
+    public Model.Node2dInput CreateNode(Scene2dCreateNodeOptions options) => api.CreateNode(new Model.Scene2dCreateNodeRequest(options.Layer, options.Name));
 
     /// <summary>
     /// A `Scene2d.createSprite` request: a sprite leaf.
@@ -72,7 +79,7 @@ public sealed class Scene2d
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="TexturePath">The texture path (relative to the mapset).</param>
     /// <returns>A new sprite node</returns>
-    public Node2dInput CreateSprite(OsbOrigin Origin, string TexturePath) =>
+    public Model.Node2dInput CreateSprite(Model.OsbOrigin Origin, string TexturePath) =>
         CreateSprite(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath });
 
     /// <summary>
@@ -82,7 +89,7 @@ public sealed class Scene2d
     /// <param name="TexturePath">The texture path (relative to the mapset).</param>
     /// <param name="Additive">Whether the sprite composites additively.</param>
     /// <returns>A new sprite node</returns>
-    public Node2dInput CreateSprite(OsbOrigin Origin, string TexturePath, bool? Additive) =>
+    public Model.Node2dInput CreateSprite(Model.OsbOrigin Origin, string TexturePath, bool? Additive) =>
         CreateSprite(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath, Additive = Additive });
 
     /// <summary>
@@ -90,14 +97,14 @@ public sealed class Scene2d
     /// </summary>
     /// <param name="options">A `Scene2d.createSprite` request: a sprite leaf.</param>
     /// <returns>A new sprite node</returns>
-    public Node2dInput CreateSprite(Scene2dCreateSpriteOptions options) => api.CreateSprite(new Scene2dCreateSpriteRequest(options.Additive, options.Origin, options.TexturePath));
+    public Model.Node2dInput CreateSprite(Scene2dCreateSpriteOptions options) => api.CreateSprite(new Model.Scene2dCreateSpriteRequest(options.Additive, options.Origin, options.TexturePath));
 
     /// <summary>
     /// A `Scene2d.generate` request: a plain 2D scene.
     /// </summary>
     /// <param name="Input">The 2D scene.</param>
     /// <returns>The baked 2D storyboard</returns>
-    public Storyboard Generate(Scene2dInput Input) =>
+    public Model.Storyboard Generate(Model.Scene2dInput Input) =>
         Generate(new Scene2dGenerateOptions { Input = Input });
 
     /// <summary>
@@ -105,14 +112,14 @@ public sealed class Scene2d
     /// </summary>
     /// <param name="options">A `Scene2d.generate` request: a plain 2D scene.</param>
     /// <returns>The baked 2D storyboard</returns>
-    public Storyboard Generate(Scene2dGenerateOptions options) => api.Generate(new Scene2dGenerateRequest(options.Input));
+    public Model.Storyboard Generate(Scene2dGenerateOptions options) => api.Generate(new Model.Scene2dGenerateRequest(options.Input));
 
     /// <summary>
     /// A `Scene2d.timeRange` request: read a scene's keyframed span.
     /// </summary>
     /// <param name="Scene">The scene to inspect.</param>
     /// <returns>The scene's keyframed span</returns>
-    public Scene2dTimeRangeResult TimeRange(Scene2dInput Scene) =>
+    public Model.Scene2dTimeRangeResult TimeRange(Model.Scene2dInput Scene) =>
         TimeRange(new Scene2dTimeRangeOptions { Scene = Scene });
 
     /// <summary>
@@ -120,5 +127,5 @@ public sealed class Scene2d
     /// </summary>
     /// <param name="options">A `Scene2d.timeRange` request: read a scene's keyframed span.</param>
     /// <returns>The scene's keyframed span</returns>
-    public Scene2dTimeRangeResult TimeRange(Scene2dTimeRangeOptions options) => api.TimeRange(new Scene2dTimeRangeRequest(options.Scene));
+    public Model.Scene2dTimeRangeResult TimeRange(Scene2dTimeRangeOptions options) => api.TimeRange(new Model.Scene2dTimeRangeRequest(options.Scene));
 }

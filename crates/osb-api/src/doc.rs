@@ -288,6 +288,7 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
         crate::scene_ops::SceneNodeValue,
         crate::scene_ops::SceneCameraValue,
         crate::scene_ops::GeneratorNodeCreateRequest,
+        crate::scene_ops::GeneratorSegmentRequest,
         crate::scene_ops::GeneratorSpriteCreateRequest,
         crate::scene_ops::GeneratorCameraCreateRequest,
         crate::scene_ops::Node3dCreateRequest,
@@ -398,9 +399,12 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
         crate::object3d::PlacedGlyphOutput,
         crate::object3d::TextLayoutResult,
         crate::runtime_classes::BeatmapTimeRequest,
+        crate::runtime_classes::BeatmapValueRequest,
         crate::runtime_classes::OptionalControlPointResult,
         crate::runtime_classes::ControlPointValueRequest,
-        crate::runtime_classes::FrameIndexResult
+        crate::runtime_classes::FrameIndexResult,
+        crate::runtime_classes::DiagnoseStoryboardRequest,
+        crate::runtime_classes::DiagnoseBeatmapRequest
     ))
 )]
 pub struct OsbTKApi;

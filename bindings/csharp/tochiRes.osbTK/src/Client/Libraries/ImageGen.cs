@@ -2,6 +2,7 @@
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
 
 namespace tochiRes.osbTK.Client.Libraries;
 
@@ -26,7 +27,7 @@ public sealed class ImageGen
     /// <param name="Output">The atlas output path.</param>
     /// <param name="Paths">The frame image paths.</param>
     /// <returns>The packed atlas</returns>
-    public AtlasResult PackAtlas(int MaxWidth, string Output, List<string> Paths) =>
+    public Model.AtlasResult PackAtlas(int MaxWidth, string Output, List<string> Paths) =>
         PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths });
 
     /// <summary>
@@ -37,7 +38,7 @@ public sealed class ImageGen
     /// <param name="Paths">The frame image paths.</param>
     /// <param name="Padding">The padding between frames in pixels (default `0`).</param>
     /// <returns>The packed atlas</returns>
-    public AtlasResult PackAtlas(int MaxWidth, string Output, List<string> Paths, int? Padding) =>
+    public Model.AtlasResult PackAtlas(int MaxWidth, string Output, List<string> Paths, int? Padding) =>
         PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths, Padding = Padding });
 
     /// <summary>
@@ -45,7 +46,7 @@ public sealed class ImageGen
     /// </summary>
     /// <param name="options">A sprite-atlas packing request.</param>
     /// <returns>The packed atlas</returns>
-    public AtlasResult PackAtlas(AtlasOptions options) => api.PackAtlas(new AtlasRequest(options.MaxWidth, options.Output, options.Padding, options.Paths));
+    public Model.AtlasResult PackAtlas(AtlasOptions options) => api.PackAtlas(new Model.AtlasRequest(options.MaxWidth, options.Output, options.Padding, options.Paths));
 
     /// <summary>
     /// A shape-rendering request: a canvas, a background and a shape list.
@@ -55,7 +56,7 @@ public sealed class ImageGen
     /// <param name="Shapes">The shapes to draw, in order.</param>
     /// <param name="Output">The output file path (its extension selects the format).</param>
     /// <returns>The rendered image's metadata</returns>
-    public ImageInfo RenderShapes(int Width, int Height, List<Shape> Shapes, string Output) =>
+    public Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output) =>
         RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output });
 
     /// <summary>
@@ -67,7 +68,7 @@ public sealed class ImageGen
     /// <param name="Output">The output file path (its extension selects the format).</param>
     /// <param name="Background">The background colour (default transparent).</param>
     /// <returns>The rendered image's metadata</returns>
-    public ImageInfo RenderShapes(int Width, int Height, List<Shape> Shapes, string Output, RgbaColor Background) =>
+    public Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output, Model.RgbaColor Background) =>
         RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background });
 
     /// <summary>
@@ -80,7 +81,7 @@ public sealed class ImageGen
     /// <param name="Background">The background colour (default transparent).</param>
     /// <param name="Supersample">Render at `n`x and downsample for anti-aliasing (default `1`).</param>
     /// <returns>The rendered image's metadata</returns>
-    public ImageInfo RenderShapes(int Width, int Height, List<Shape> Shapes, string Output, RgbaColor Background, int? Supersample) =>
+    public Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output, Model.RgbaColor Background, int? Supersample) =>
         RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background, Supersample = Supersample });
 
     /// <summary>
@@ -88,5 +89,5 @@ public sealed class ImageGen
     /// </summary>
     /// <param name="options">A shape-rendering request: a canvas, a background and a shape list.</param>
     /// <returns>The rendered image's metadata</returns>
-    public ImageInfo RenderShapes(RenderShapesOptions options) => api.RenderShapes(new RenderShapesRequest(options.Background, options.Height, options.Output, options.Shapes, options.Supersample, options.Width));
+    public Model.ImageInfo RenderShapes(RenderShapesOptions options) => api.RenderShapes(new Model.RenderShapesRequest(options.Background, options.Height, options.Output, options.Shapes, options.Supersample, options.Width));
 }

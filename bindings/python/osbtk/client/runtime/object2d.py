@@ -1,0 +1,89 @@
+from __future__ import annotations
+
+from ...api.object2d_api import Object2dAPI
+from ...models.node2d_add_child_request import Node2dAddChildRequest
+from ...models.node2d_input import Node2dInput
+from ...models.object2d_state import Object2dState
+from ...models.object2d_state_request import Object2dStateRequest
+from ..options import Node2dAddChildOptions, Object2dStateOptions, to_kwargs
+from typing import Any, Dict, List, Optional
+from typing import overload
+
+
+class Object2d:
+    """The clean `Object2d` client."""
+
+    def __init__(self, api: Object2dAPI) -> None:
+        self._api = api
+
+    @staticmethod
+    def instance_of(value: object) -> bool:
+        return isinstance(value, Object2d)
+
+    @overload
+    def add_child(self, child: Node2dInput, node: Node2dInput) -> Node2dInput:
+        """A `Node2d.addChild` request.
+
+        Args:
+            child: The child to append.
+            node: The node to update.
+
+        Returns:
+            The updated 2D node
+        """
+        ...
+
+    @overload
+    def add_child(self, options: Node2dAddChildOptions) -> Node2dInput:
+        """A `Node2d.addChild` request.
+
+        Args:
+            options: A `Node2d.addChild` request.
+
+        Returns:
+            The updated 2D node
+        """
+        ...
+
+    def add_child(self, *args: object, **kwargs: object) -> Node2dInput:
+        """A `Node2d.addChild` request.
+
+        Returns:
+            The updated 2D node
+        """
+        options = args[0] if args and isinstance(args[0], Node2dAddChildOptions) else Node2dAddChildOptions(*args, **kwargs)
+        return self._api.add_child(Node2dAddChildRequest(**to_kwargs(options)))
+
+    @overload
+    def state_at(self, node: Node2dInput, time: float) -> Object2dState:
+        """A request to sample a 2D node.
+
+        Args:
+            node: The node to sample.
+            time: The sample time in milliseconds.
+
+        Returns:
+            The sampled 2D object state
+        """
+        ...
+
+    @overload
+    def state_at(self, options: Object2dStateOptions) -> Object2dState:
+        """A request to sample a 2D node.
+
+        Args:
+            options: A request to sample a 2D node.
+
+        Returns:
+            The sampled 2D object state
+        """
+        ...
+
+    def state_at(self, *args: object, **kwargs: object) -> Object2dState:
+        """A request to sample a 2D node.
+
+        Returns:
+            The sampled 2D object state
+        """
+        options = args[0] if args and isinstance(args[0], Object2dStateOptions) else Object2dStateOptions(*args, **kwargs)
+        return self._api.state_at(Object2dStateRequest(**to_kwargs(options)))

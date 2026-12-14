@@ -29,61 +29,97 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A node in a plain 3D scene tree.
+    /// An object node in a plain 3D scene tree.  A sprite-only node (&#x60;sprite&#x60; plus optional sprite fields) remains the compatibility shape. Set &#x60;kind&#x60; or the corresponding primitive fields to build a group, line, triangle or mesh.
     /// </summary>
     [DataContract(Name = "Node3dInput")]
     public partial class Node3dInput : IValidatableObject
     {
+
         /// <summary>
-        /// Initializes a new instance of the <see cref="Node3dInput" /> class.
+        /// The object kind; omitted inputs are inferred from their fields.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected Node3dInput() { }
+        /// <value>The object kind; omitted inputs are inferred from their fields.</value>
+        [DataMember(Name = "kind", EmitDefaultValue = true)]
+        public Node3dKind? Kind { get; set; }
+
+        /// <summary>
+        /// The osu! layer this object&#39;s sprites are written to.
+        /// </summary>
+        /// <value>The osu! layer this object&#39;s sprites are written to.</value>
+        [DataMember(Name = "layer", EmitDefaultValue = true)]
+        public OsbLayer? Layer { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Node3dInput" /> class.
         /// </summary>
         /// <param name="additive">Whether the sprite composites additively..</param>
+        /// <param name="bitmapSize">The sprite bitmap size used for primitive scale conversion..</param>
         /// <param name="children">Child nodes..</param>
+        /// <param name="color">Tint colour keyframes..</param>
+        /// <param name="end">The line end point..</param>
+        /// <param name="faces">Mesh faces..</param>
         /// <param name="frameDelay">Delay between animation frames, in milliseconds..</param>
         /// <param name="frames">Animation frame paths (empty &#x3D; a still sprite)..</param>
+        /// <param name="inheritsColor">Whether the node inherits its parent&#39;s tint..</param>
+        /// <param name="inheritsOpacity">Whether the node inherits its parent&#39;s opacity..</param>
         /// <param name="inheritsRotation">Whether the node inherits its parent&#39;s rotation..</param>
         /// <param name="inheritsZDepth">Whether the node inherits its parent&#39;s depth..</param>
+        /// <param name="kind">The object kind; omitted inputs are inferred from their fields..</param>
+        /// <param name="layer">The osu! layer this object&#39;s sprites are written to..</param>
+        /// <param name="materials">Material name -&gt; sprite path..</param>
+        /// <param name="name">A label for debugging..</param>
+        /// <param name="opacity">Opacity keyframes..</param>
         /// <param name="origin">The sprite anchor origin id (&#x60;0..8&#x60;)..</param>
         /// <param name="pivot">The local pivot rotation/scale act about..</param>
+        /// <param name="points">The triangle points &#x60;[p0, p1, p2]&#x60;..</param>
         /// <param name="position">World position keyframes..</param>
         /// <param name="rotation">Euler rotation keyframes in radians..</param>
         /// <param name="rotationMode">The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;)..</param>
         /// <param name="scale">World scale keyframes..</param>
         /// <param name="scene2d">A 2D scene drawn in this node&#39;s local space..</param>
-        /// <param name="sprite">The sprite texture path. (required).</param>
+        /// <param name="sprite">The sprite texture path (required for a sprite, optional otherwise)..</param>
         /// <param name="spriteRotation">Per-sprite rotation keyframes (radians)..</param>
         /// <param name="spriteScale">Per-sprite scale keyframes..</param>
+        /// <param name="start">The line start point..</param>
+        /// <param name="thickness">The line thickness..</param>
         /// <param name="timeline">The node&#39;s per-field transform timeline..</param>
+        /// <param name="useDistanceFade">Whether distance fade applies to the node&#39;s sprite leaves..</param>
+        /// <param name="vertices">Mesh vertices..</param>
         /// <param name="zDepth">Painter&#39;s-algorithm depth keyframes..</param>
-        public Node3dInput(bool? additive = default, List<Node3dInput> children = default, double? frameDelay = default, List<string> frames = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, int? origin = default, List<Keyframe3> pivot = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, string rotationMode = default, List<Keyframe3> scale = default, Scene2dInput scene2d = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, TransformTimeline3dInput timeline = default, List<Keyframe1> zDepth = default)
+        public Node3dInput(bool? additive = default, List<double> bitmapSize = default, List<Node3dInput> children = default, List<Keyframe4> color = default, List<Keyframe3> end = default, List<MeshFaceInput> faces = default, double? frameDelay = default, List<string> frames = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, Node3dKind? kind = default, OsbLayer? layer = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, string rotationMode = default, List<Keyframe3> scale = default, Scene2dInput scene2d = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> thickness = default, TransformTimeline3dInput timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, List<Keyframe1> zDepth = default)
         {
-            // to ensure "sprite" is required (not null)
-            if (sprite == null)
-            {
-                throw new ArgumentNullException("sprite is a required property for Node3dInput and cannot be null");
-            }
-            this.Sprite = sprite;
             this.Additive = additive;
+            this.BitmapSize = bitmapSize;
             this.Children = children;
+            this.Color = color;
+            this.End = end;
+            this.Faces = faces;
             this.FrameDelay = frameDelay;
             this.Frames = frames;
+            this.InheritsColor = inheritsColor;
+            this.InheritsOpacity = inheritsOpacity;
             this.InheritsRotation = inheritsRotation;
             this.InheritsZDepth = inheritsZDepth;
+            this.Kind = kind;
+            this.Layer = layer;
+            this.Materials = materials;
+            this.Name = name;
+            this.Opacity = opacity;
             this.Origin = origin;
             this.Pivot = pivot;
+            this.Points = points;
             this.Position = position;
             this.Rotation = rotation;
             this.RotationMode = rotationMode;
             this.Scale = scale;
             this.Scene2d = scene2d;
+            this.Sprite = sprite;
             this.SpriteRotation = spriteRotation;
             this.SpriteScale = spriteScale;
+            this.Start = start;
+            this.Thickness = thickness;
             this.Timeline = timeline;
+            this.UseDistanceFade = useDistanceFade;
+            this.Vertices = vertices;
             this.ZDepth = zDepth;
         }
 
@@ -95,11 +131,39 @@ namespace tochiRes.osbTK.Model
         public bool? Additive { get; set; }
 
         /// <summary>
+        /// The sprite bitmap size used for primitive scale conversion.
+        /// </summary>
+        /// <value>The sprite bitmap size used for primitive scale conversion.</value>
+        [DataMember(Name = "bitmapSize", EmitDefaultValue = true)]
+        public List<double> BitmapSize { get; set; }
+
+        /// <summary>
         /// Child nodes.
         /// </summary>
         /// <value>Child nodes.</value>
         [DataMember(Name = "children", EmitDefaultValue = false)]
         public List<Node3dInput> Children { get; set; }
+
+        /// <summary>
+        /// Tint colour keyframes.
+        /// </summary>
+        /// <value>Tint colour keyframes.</value>
+        [DataMember(Name = "color", EmitDefaultValue = false)]
+        public List<Keyframe4> Color { get; set; }
+
+        /// <summary>
+        /// The line end point.
+        /// </summary>
+        /// <value>The line end point.</value>
+        [DataMember(Name = "end", EmitDefaultValue = false)]
+        public List<Keyframe3> End { get; set; }
+
+        /// <summary>
+        /// Mesh faces.
+        /// </summary>
+        /// <value>Mesh faces.</value>
+        [DataMember(Name = "faces", EmitDefaultValue = false)]
+        public List<MeshFaceInput> Faces { get; set; }
 
         /// <summary>
         /// Delay between animation frames, in milliseconds.
@@ -116,6 +180,20 @@ namespace tochiRes.osbTK.Model
         public List<string> Frames { get; set; }
 
         /// <summary>
+        /// Whether the node inherits its parent&#39;s tint.
+        /// </summary>
+        /// <value>Whether the node inherits its parent&#39;s tint.</value>
+        [DataMember(Name = "inheritsColor", EmitDefaultValue = true)]
+        public bool? InheritsColor { get; set; }
+
+        /// <summary>
+        /// Whether the node inherits its parent&#39;s opacity.
+        /// </summary>
+        /// <value>Whether the node inherits its parent&#39;s opacity.</value>
+        [DataMember(Name = "inheritsOpacity", EmitDefaultValue = true)]
+        public bool? InheritsOpacity { get; set; }
+
+        /// <summary>
         /// Whether the node inherits its parent&#39;s rotation.
         /// </summary>
         /// <value>Whether the node inherits its parent&#39;s rotation.</value>
@@ -130,6 +208,27 @@ namespace tochiRes.osbTK.Model
         public bool? InheritsZDepth { get; set; }
 
         /// <summary>
+        /// Material name -&gt; sprite path.
+        /// </summary>
+        /// <value>Material name -&gt; sprite path.</value>
+        [DataMember(Name = "materials", EmitDefaultValue = false)]
+        public Dictionary<string, string> Materials { get; set; }
+
+        /// <summary>
+        /// A label for debugging.
+        /// </summary>
+        /// <value>A label for debugging.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Opacity keyframes.
+        /// </summary>
+        /// <value>Opacity keyframes.</value>
+        [DataMember(Name = "opacity", EmitDefaultValue = false)]
+        public List<Keyframe1> Opacity { get; set; }
+
+        /// <summary>
         /// The sprite anchor origin id (&#x60;0..8&#x60;).
         /// </summary>
         /// <value>The sprite anchor origin id (&#x60;0..8&#x60;).</value>
@@ -142,6 +241,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The local pivot rotation/scale act about.</value>
         [DataMember(Name = "pivot", EmitDefaultValue = false)]
         public List<Keyframe3> Pivot { get; set; }
+
+        /// <summary>
+        /// The triangle points &#x60;[p0, p1, p2]&#x60;.
+        /// </summary>
+        /// <value>The triangle points &#x60;[p0, p1, p2]&#x60;.</value>
+        [DataMember(Name = "points", EmitDefaultValue = false)]
+        public List<List<Keyframe3>> Points { get; set; }
 
         /// <summary>
         /// World position keyframes.
@@ -179,10 +285,10 @@ namespace tochiRes.osbTK.Model
         public Scene2dInput Scene2d { get; set; }
 
         /// <summary>
-        /// The sprite texture path.
+        /// The sprite texture path (required for a sprite, optional otherwise).
         /// </summary>
-        /// <value>The sprite texture path.</value>
-        [DataMember(Name = "sprite", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The sprite texture path (required for a sprite, optional otherwise).</value>
+        [DataMember(Name = "sprite", EmitDefaultValue = false)]
         public string Sprite { get; set; }
 
         /// <summary>
@@ -200,11 +306,39 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe2> SpriteScale { get; set; }
 
         /// <summary>
+        /// The line start point.
+        /// </summary>
+        /// <value>The line start point.</value>
+        [DataMember(Name = "start", EmitDefaultValue = false)]
+        public List<Keyframe3> Start { get; set; }
+
+        /// <summary>
+        /// The line thickness.
+        /// </summary>
+        /// <value>The line thickness.</value>
+        [DataMember(Name = "thickness", EmitDefaultValue = false)]
+        public List<Keyframe1> Thickness { get; set; }
+
+        /// <summary>
         /// The node&#39;s per-field transform timeline.
         /// </summary>
         /// <value>The node&#39;s per-field transform timeline.</value>
         [DataMember(Name = "timeline", EmitDefaultValue = true)]
         public TransformTimeline3dInput Timeline { get; set; }
+
+        /// <summary>
+        /// Whether distance fade applies to the node&#39;s sprite leaves.
+        /// </summary>
+        /// <value>Whether distance fade applies to the node&#39;s sprite leaves.</value>
+        [DataMember(Name = "useDistanceFade", EmitDefaultValue = true)]
+        public bool? UseDistanceFade { get; set; }
+
+        /// <summary>
+        /// Mesh vertices.
+        /// </summary>
+        /// <value>Mesh vertices.</value>
+        [DataMember(Name = "vertices", EmitDefaultValue = false)]
+        public List<Vector3> Vertices { get; set; }
 
         /// <summary>
         /// Painter&#39;s-algorithm depth keyframes.
@@ -222,13 +356,25 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class Node3dInput {\n");
             sb.Append("  Additive: ").Append(Additive).Append("\n");
+            sb.Append("  BitmapSize: ").Append(BitmapSize).Append("\n");
             sb.Append("  Children: ").Append(Children).Append("\n");
+            sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  End: ").Append(End).Append("\n");
+            sb.Append("  Faces: ").Append(Faces).Append("\n");
             sb.Append("  FrameDelay: ").Append(FrameDelay).Append("\n");
             sb.Append("  Frames: ").Append(Frames).Append("\n");
+            sb.Append("  InheritsColor: ").Append(InheritsColor).Append("\n");
+            sb.Append("  InheritsOpacity: ").Append(InheritsOpacity).Append("\n");
             sb.Append("  InheritsRotation: ").Append(InheritsRotation).Append("\n");
             sb.Append("  InheritsZDepth: ").Append(InheritsZDepth).Append("\n");
+            sb.Append("  Kind: ").Append(Kind).Append("\n");
+            sb.Append("  Layer: ").Append(Layer).Append("\n");
+            sb.Append("  Materials: ").Append(Materials).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Opacity: ").Append(Opacity).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  Pivot: ").Append(Pivot).Append("\n");
+            sb.Append("  Points: ").Append(Points).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");
             sb.Append("  RotationMode: ").Append(RotationMode).Append("\n");
@@ -237,7 +383,11 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Sprite: ").Append(Sprite).Append("\n");
             sb.Append("  SpriteRotation: ").Append(SpriteRotation).Append("\n");
             sb.Append("  SpriteScale: ").Append(SpriteScale).Append("\n");
+            sb.Append("  Start: ").Append(Start).Append("\n");
+            sb.Append("  Thickness: ").Append(Thickness).Append("\n");
             sb.Append("  Timeline: ").Append(Timeline).Append("\n");
+            sb.Append("  UseDistanceFade: ").Append(UseDistanceFade).Append("\n");
+            sb.Append("  Vertices: ").Append(Vertices).Append("\n");
             sb.Append("  ZDepth: ").Append(ZDepth).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

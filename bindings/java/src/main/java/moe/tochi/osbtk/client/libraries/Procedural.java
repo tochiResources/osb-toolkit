@@ -1,0 +1,59 @@
+package moe.tochi.osbtk.client.libraries;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.api.ProceduralAPI;
+import moe.tochi.osbtk.model.ProjectionContextInput;
+import moe.tochi.osbtk.model.SpriteGenerateRequest;
+import moe.tochi.osbtk.model.SpriteManifestResult;
+import moe.tochi.osbtk.model.SpriteProjectionInput;
+import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.client.SpriteGenerateOptions;
+import java.util.List;
+
+/**
+ * The clean `Procedural` client.
+ */
+public final class Procedural {
+    private final ProceduralAPI api;
+
+    public Procedural(ProceduralAPI api) {
+        this.api = api;
+    }
+
+    public static boolean instanceOf(Object value) {
+        return value instanceof Procedural;
+    }
+
+    /**
+     * A `Procedural.generate` request.
+     *
+     * @param anchor The sprite anchor in local `0..1` space.
+     * @param bitmapSize The source bitmap size.
+     * @param context The projected sprite context.
+     * @param outDir The output directory.
+     * @param projection The subdivision strategy.
+     * @param sourcePath The source sprite path.
+     *
+     * @return The generated sprite manifest
+     */
+    public SpriteManifestResult generate(List<Double> anchor, Vector2 bitmapSize, ProjectionContextInput context, String outDir, SpriteProjectionInput projection, String sourcePath) throws ApiException {
+        return generate(SpriteGenerateOptions.builder().anchor(anchor).bitmapSize(bitmapSize).context(context).outDir(outDir).projection(projection).sourcePath(sourcePath).build());
+    }
+
+    /**
+     * A `Procedural.generate` request.
+     *
+     * @param options A `Procedural.generate` request.
+     *
+     * @return The generated sprite manifest
+     */
+    public SpriteManifestResult generate(SpriteGenerateOptions options) throws ApiException {
+        return api.generate(new SpriteGenerateRequest()
+            .anchor(options.anchor)
+            .bitmapSize(options.bitmapSize)
+            .context(options.context)
+            .outDir(options.outDir)
+            .projection(options.projection)
+            .sourcePath(options.sourcePath));
+    }
+}

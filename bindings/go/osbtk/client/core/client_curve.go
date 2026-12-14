@@ -116,6 +116,17 @@ func (c *Curve) Fit(ctx context.Context, options clean.FitOptions) (*osbtk.FitRe
 	return c.api.Fit(ctx).FitRequest(*body).Execute()
 }
 
+// Flatten: A curve query.
+//
+// ctx: The request context.
+// options: A curve query.
+//
+// returns: The flattened polyline
+func (c *Curve) Flatten(ctx context.Context, options clean.CurveOptions) (*osbtk.PointListResult, *http.Response, error) {
+	body := osbtk.NewCurveRequest(options.Curve)
+	return c.api.Flatten(ctx).CurveRequest(*body).Execute()
+}
+
 // Length: A curve query.
 //
 // ctx: The request context.

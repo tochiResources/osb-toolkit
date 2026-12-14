@@ -1,4 +1,4 @@
-> Clean SDK type: `Scene2dCreateSpriteOptions` ([`Scene2d`](../runtime/Scene2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> Clean SDK type: `Scene2dCreateSpriteOptions` ([`Scene2d`](../runtime/Scene2d.md), [`Sprite2d`](../runtime/Sprite2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Scene2dCreateSpriteRequest
 ## Properties

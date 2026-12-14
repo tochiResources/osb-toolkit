@@ -5,21 +5,33 @@ from typing import Any, Dict, List, Optional
 
 from ..models.beatmap import Beatmap
 from ..models.boolean_operation import BooleanOperation
+from ..models.camera2d_input import Camera2dInput
+from ..models.camera3d_input import Camera3dInput
+from ..models.camera3d_kind import Camera3dKind
+from ..models.control_point import ControlPoint
 from ..models.curve_spec import CurveSpec
 from ..models.easing import Easing
+from ..models.glyph_atlas_input import GlyphAtlasInput
 from ..models.image_options import ImageOptions
+from ..models.layer_handle import LayerHandle
 from ..models.node2d_input import Node2dInput
 from ..models.node3d_input import Node3dInput
+from ..models.obj_parse_options_input import ObjParseOptionsInput
 from ..models.optimize_options_input import OptimizeOptionsInput
 from ..models.osb_layer import OsbLayer
 from ..models.osb_loop_type import OsbLoopType
 from ..models.osb_origin import OsbOrigin
 from ..models.parameter_type import ParameterType
+from ..models.projection_context_input import ProjectionContextInput
 from ..models.rgba_color import RgbaColor
 from ..models.scene2d_input import Scene2dInput
 from ..models.scene3d_input import Scene3dInput
+from ..models.scene_input import SceneInput
+from ..models.scene_kind import SceneKind
 from ..models.shape import Shape
+from ..models.sprite_projection_input import SpriteProjectionInput
 from ..models.storyboard import Storyboard
+from ..models.text_options_input import TextOptionsInput
 from ..models.vector2 import Vector2
 
 @dataclass
@@ -57,6 +69,20 @@ class AtlasOptions:
     padding: Optional[int] = None
 
 @dataclass
+class BeatmapTimeOptions:
+    """A `Beatmap.*` value query."""
+    # The beatmap value.
+    beatmap: Beatmap
+    # The query time in milliseconds.
+    time: float
+
+@dataclass
+class BeatmapValueOptions:
+    """A value request carrying a beatmap."""
+    # The beatmap model.
+    beatmap: Beatmap
+
+@dataclass
 class BooleanOptions:
     """A polygon boolean request."""
     # The clip polygon.
@@ -65,6 +91,28 @@ class BooleanOptions:
     operation: BooleanOperation
     # The subject polygon.
     subject: List[Vector2]
+
+@dataclass
+class Camera2dStateOptions:
+    """A request to sample a 2D camera."""
+    # The camera to sample.
+    camera: Camera2dInput
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class Camera3dCreateOptions:
+    """A `Camera3d.create` request."""
+    # The camera projection (default perspective).
+    kind: Optional[Camera3dKind] = None
+
+@dataclass
+class Camera3dStateOptions:
+    """A request to sample a 3D camera."""
+    # The camera to sample.
+    camera: Camera3dInput
+    # The sample time in milliseconds.
+    time: float
 
 @dataclass
 class CommandOptions:
@@ -86,6 +134,12 @@ depending on `kind`."""
     end: Optional[Any] = None
     # The parameter kind for a `parameter` command.
     parameter: Optional[ParameterType] = None
+
+@dataclass
+class ControlPointValueOptions:
+    """A `ControlPoint.*` value query."""
+    # The control point value.
+    controlPoint: ControlPoint
 
 @dataclass
 class CreateAnimationOptions:
@@ -170,6 +224,18 @@ class CurveSampleOptions:
     curve: CurveSpec
     # Sample by arc length instead of the raw parameter (default `false`).
     byArcLength: Optional[bool] = None
+
+@dataclass
+class DiagnoseBeatmapOptions:
+    """A diagnostics request for the beatmap model."""
+    # The beatmap model.
+    beatmap: Beatmap
+
+@dataclass
+class DiagnoseStoryboardOptions:
+    """A diagnostics request for the storyboard model."""
+    # The storyboard model.
+    storyboard: Storyboard
 
 @dataclass
 class EasingValueOptions:
@@ -264,6 +330,44 @@ class FitOptions:
     tolerance: float
 
 @dataclass
+class GeneratorCameraCreateOptions:
+    """A `Generator.createCamera` request."""
+    # The scene dimension.
+    dimension: SceneKind
+    # The 3D projection kind (ignored for 2D cameras).
+    kind: Optional[Camera3dKind] = None
+
+@dataclass
+class GeneratorNodeCreateOptions:
+    """A `Generator.createNode` request."""
+    # The scene dimension.
+    dimension: SceneKind
+    # The osu! layer.
+    layer: Optional[OsbLayer] = None
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
+class GeneratorSegmentOptions:
+    """A `Generator.createSegment` request."""
+    # The parent layer handle.
+    parent: LayerHandle
+
+@dataclass
+class GeneratorSpriteCreateOptions:
+    """A `Generator.createSprite` request."""
+    # The scene dimension.
+    dimension: SceneKind
+    # The sprite texture path.
+    texturePath: str
+    # Whether the sprite composites additively.
+    additive: Optional[bool] = None
+    # The 2D anchor origin (used for `scene2d`).
+    origin: Optional[OsbOrigin] = None
+    # The 3D anchor origin id (used for `scene3d`).
+    origin3d: Optional[int] = None
+
+@dataclass
 class GetFftOptions:
     """An FFT request against the runtime's loaded audio."""
     # Sample time in milliseconds.
@@ -323,6 +427,16 @@ class LayerHandleOptions:
     name: str
 
 @dataclass
+class Line3dCreateOptions:
+    """A `Line3d.create` request."""
+    # The line texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The line anchor origin id (`0..8`).
+    origin: Optional[int] = None
+
+@dataclass
 class LineIntersectOptions:
     """A line-segment intersection request."""
     # The first segment's start.
@@ -333,6 +447,80 @@ class LineIntersectOptions:
     b1: Vector2
     # The second segment's end.
     b2: Vector2
+
+@dataclass
+class MathOptions:
+    """A stateless math operation: a function name plus its positional arguments."""
+    # The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+    name: str
+    # The positional arguments (numbers, vectors, matrices, quaternions, ...).
+    args: Optional[List[Any]] = None
+
+@dataclass
+class Mesh3dCreateOptions:
+    """A `Mesh3d.create` request."""
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
+class Node2dAddChildOptions:
+    """A `Node2d.addChild` request."""
+    # The child to append.
+    child: Node2dInput
+    # The node to update.
+    node: Node2dInput
+
+@dataclass
+class Node2dCreateOptions:
+    """A `Node2d.create` request."""
+    # The osu! layer this node writes to.
+    layer: Optional[OsbLayer] = None
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
+class Node2dTimeRangeOptions:
+    """A `Node2d.timeRange` request."""
+    # The node to inspect.
+    node: Node2dInput
+
+@dataclass
+class Node3dAddChildOptions:
+    """A `Node3d.addChild` request."""
+    # The child to append.
+    child: Node3dInput
+    # The node to update.
+    node: Node3dInput
+
+@dataclass
+class Node3dCreateOptions:
+    """A `Node3d.create` request: an empty group node."""
+    # The osu! layer this node writes to.
+    layer: Optional[OsbLayer] = None
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
+class Node3dTimeRangeOptions:
+    """A `Node3d.timeRange` request."""
+    # The node to inspect.
+    node: Node3dInput
+
+@dataclass
+class Object2dStateOptions:
+    """A request to sample a 2D node."""
+    # The node to sample.
+    node: Node2dInput
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class Object3dStateOptions:
+    """A request to sample a 3D node."""
+    # The node to sample.
+    node: Node3dInput
+    # The sample time in milliseconds.
+    time: float
 
 @dataclass
 class OptimizeOsuOptions:
@@ -371,6 +559,22 @@ class OszImportOptions:
     outputDir: str
     # The `.osz` path.
     path: str
+
+@dataclass
+class ParseBytesOptions:
+    """A binary STL/GLB parsing request."""
+    # The file bytes.
+    bytes: List[int]
+    # Parsing/material options.
+    parseOptions: Optional[ObjParseOptionsInput] = None
+
+@dataclass
+class ParseObjOptions:
+    """A text-based OBJ parsing request."""
+    # The OBJ text.
+    text: str
+    # Parsing/material options.
+    parseOptions: Optional[ObjParseOptionsInput] = None
 
 @dataclass
 class PathOptions:
@@ -471,6 +675,18 @@ class Scene3dTimeRangeOptions:
     scene: Scene3dInput
 
 @dataclass
+class SceneCreateOptions:
+    """A `Generator.createScene` request: the scene dimension."""
+    # The dimension of the empty scene.
+    kind: SceneKind
+
+@dataclass
+class SceneGenerateOptions:
+    """A `Generator.generateScene` request: the scene to bake."""
+    # The 2D or 3D scene.
+    scene: SceneInput
+
+@dataclass
 class SegmentAddIndexOptions:
     """Record a depth index on a segment."""
     # The index to record.
@@ -495,6 +711,32 @@ class SimplifyOptions:
     points: List[Vector2]
     # The maximum deviation to allow.
     tolerance: float
+
+@dataclass
+class Sprite3dCreateOptions:
+    """A `Sprite3d.create` request."""
+    # The sprite texture path.
+    texturePath: str
+    # Whether the sprite composites additively.
+    additive: Optional[bool] = None
+    # The sprite anchor origin id (`0..8`).
+    origin: Optional[int] = None
+
+@dataclass
+class SpriteGenerateOptions:
+    """A `Procedural.generate` request."""
+    # The sprite anchor in local `0..1` space.
+    anchor: List[float]
+    # The source bitmap size.
+    bitmapSize: Vector2
+    # The projected sprite context.
+    context: ProjectionContextInput
+    # The output directory.
+    outDir: str
+    # The subdivision strategy.
+    projection: SpriteProjectionInput
+    # The source sprite path.
+    sourcePath: str
 
 @dataclass
 class SpriteTimeOptions:
@@ -563,6 +805,28 @@ class StrokeOptions:
     closed: Optional[bool] = None
 
 @dataclass
+class SubdivisionOptions:
+    """A `Subdivision.sprite` request."""
+    # The sprite anchor in local `0..1` space.
+    anchor: List[float]
+    # The source bitmap size.
+    bitmapSize: Vector2
+    # The projected sprite context.
+    context: ProjectionContextInput
+    # The subdivision strategy.
+    projection: SpriteProjectionInput
+
+@dataclass
+class TextLayoutOptions:
+    """A text layout/plane request."""
+    # The glyph atlas.
+    atlas: GlyphAtlasInput
+    # The text.
+    text: str
+    # The layout options.
+    layoutOptions: Optional[TextOptionsInput] = None
+
+@dataclass
 class TextOptions:
     """A request carrying a block of text (an effect script, `.osu` or `.osb`)."""
     # The text payload.
@@ -573,6 +837,16 @@ class TimeOptions:
     """A time query."""
     # The time in milliseconds.
     time: float
+
+@dataclass
+class Triangle3dCreateOptions:
+    """A `Triangle3d.create` request."""
+    # The triangle texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The triangle anchor origin id (`0..8`).
+    origin: Optional[int] = None
 
 
 def to_kwargs(options: object) -> Dict[str, Any]:

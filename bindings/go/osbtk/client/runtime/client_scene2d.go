@@ -33,6 +33,15 @@ func (c *Scene2d) AddChild(ctx context.Context, options clean.Scene2dAddChildOpt
 	return c.api.AddChild(ctx).Scene2dAddChildRequest(*body).Execute()
 }
 
+// CreateCamera: Calls the Scene2d.createCamera bridge operation.
+//
+// ctx: The request context.
+//
+// returns: A new 2D camera value
+func (c *Scene2d) CreateCamera(ctx context.Context) (*osbtk.Camera2dInput, *http.Response, error) {
+	return c.api.CreateCamera(ctx).Execute()
+}
+
 // CreateNode: A `Scene2d.createNode` request: an empty group node.
 //
 // ctx: The request context.

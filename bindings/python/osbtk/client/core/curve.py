@@ -321,6 +321,39 @@ class Curve:
         return self._api.fit(FitRequest(**to_kwargs(options)))
 
     @overload
+    def flatten(self, curve: CurveSpec) -> PointListResult:
+        """A curve query.
+
+        Args:
+            curve: The curve.
+
+        Returns:
+            The flattened polyline
+        """
+        ...
+
+    @overload
+    def flatten(self, options: CurveOptions) -> PointListResult:
+        """A curve query.
+
+        Args:
+            options: A curve query.
+
+        Returns:
+            The flattened polyline
+        """
+        ...
+
+    def flatten(self, *args: object, **kwargs: object) -> PointListResult:
+        """A curve query.
+
+        Returns:
+            The flattened polyline
+        """
+        options = args[0] if args and isinstance(args[0], CurveOptions) else CurveOptions(*args, **kwargs)
+        return self._api.flatten(CurveRequest(**to_kwargs(options)))
+
+    @overload
     def length(self, curve: CurveSpec) -> float:
         """A curve query.
 

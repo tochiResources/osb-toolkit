@@ -1,0 +1,57 @@
+package moe.tochi.osbtk.client;
+
+import java.util.List;
+
+/**
+ * A `Triangle3d.create` request.
+ */
+public final class Triangle3dCreateOptions {
+    /**
+     * The texture size used for scale conversion.
+     */
+    public final List<Double> bitmapSize;
+    /**
+     * The triangle anchor origin id (`0..8`).
+     */
+    public final Integer origin;
+    /**
+     * The triangle texture path.
+     */
+    public final String texturePath;
+
+    private Triangle3dCreateOptions(Builder builder) {
+        this.bitmapSize = builder.bitmapSize;
+        this.origin = builder.origin;
+        this.texturePath = builder.texturePath;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private List<Double> bitmapSize;
+        private Integer origin;
+        private String texturePath;
+
+        public Builder bitmapSize(List<Double> value) {
+            this.bitmapSize = value;
+            return this;
+        }
+
+        public Builder origin(Integer value) {
+            this.origin = value;
+            return this;
+        }
+
+        public Builder texturePath(String value) {
+            this.texturePath = value;
+            return this;
+        }
+
+        public Triangle3dCreateOptions build() {
+            java.util.Objects.requireNonNull(texturePath, "texturePath");
+            return new Triangle3dCreateOptions(this);
+        }
+    }
+}

@@ -4,8 +4,37 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
+use crate::diagnostics::DiagnosticReport;
 use crate::mapset::{Beatmap, ControlPoint};
 use crate::response::{BoolResult, ScalarResult};
+use crate::storyboard::Storyboard;
+
+/// A diagnostics request for the storyboard model.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct DiagnoseStoryboardRequest {
+    /// The storyboard model.
+    pub storyboard: Storyboard,
+}
+
+/// A diagnostics request for the beatmap model.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct DiagnoseBeatmapRequest {
+    /// The beatmap model.
+    pub beatmap: Beatmap,
+}
+
+/// A value request carrying a beatmap.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct BeatmapValueRequest {
+    /// The beatmap model.
+    pub beatmap: Beatmap,
+}
+
+/// A beatmap count result.
+pub type BeatmapHitObjectCountResult = ScalarResult;
+/// A diagnostics result.
+pub type DiagnosticsReportResult = DiagnosticReport;
 
 /// A `Beatmap.*` value query.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]

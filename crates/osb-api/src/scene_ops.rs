@@ -8,6 +8,7 @@ use utoipa::ToSchema;
 
 use crate::enums::{OsbLayer, OsbOrigin};
 use crate::math::{Color4, Matrix4, Vector2, Vector3};
+use crate::model::LayerHandle;
 use crate::storyboarding2d::{Camera2dInput, Node2dInput, Scene2dInput};
 use crate::storyboarding3d::{Camera3dInput, Node3dInput, Scene3dInput};
 
@@ -31,6 +32,13 @@ pub struct SceneInput {
     /// A 3D scene.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scene3d: Option<Scene3dInput>,
+}
+
+/// A `Generator.createSegment` request.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct GeneratorSegmentRequest {
+    /// The parent layer handle.
+    pub parent: LayerHandle,
 }
 
 /// A `Generator.createScene` request: the scene dimension.

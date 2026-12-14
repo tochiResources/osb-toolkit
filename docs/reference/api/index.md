@@ -13,19 +13,40 @@ options form only. Single-field results are unwrapped: `OkResult` is
 
 ## Runtime
 
+- [Animation](./runtime/Animation.md)
 - [Audio](./runtime/Audio.md)
+- [Beatmap](./runtime/Beatmap.md)
+- [Camera2d](./runtime/Camera2d.md)
+- [Camera3d](./runtime/Camera3d.md)
+- [ControlPoint](./runtime/ControlPoint.md)
 - [Generator](./runtime/Generator.md)
 - [Helpers](./runtime/Helpers.md)
 - [Layer](./runtime/Layer.md)
+- [Line3d](./runtime/Line3d.md)
+- [Mesh3d](./runtime/Mesh3d.md)
+- [Node2d](./runtime/Node2d.md)
+- [Node3d](./runtime/Node3d.md)
+- [Object2d](./runtime/Object2d.md)
+- [Object3d](./runtime/Object3d.md)
+- [Sample](./runtime/Sample.md)
 - [Scene2d](./runtime/Scene2d.md)
 - [Scene3d](./runtime/Scene3d.md)
 - [Sprite](./runtime/Sprite.md)
+- [Sprite2d](./runtime/Sprite2d.md)
+- [Sprite3d](./runtime/Sprite3d.md)
+- [Triangle3d](./runtime/Triangle3d.md)
 
 ## Core
 
+- [Color](./core/Color.md)
+- [Command](./core/Command.md)
 - [Core](./core/Core.md)
 - [Curve](./core/Curve.md)
+- [Easing](./core/Easing.md)
+- [Keyframe](./core/Keyframe.md)
+- [Origin](./core/Origin.md)
 - [Parsing](./core/Parsing.md)
+- [Timeline](./core/Timeline.md)
 
 ## Libraries
 
@@ -34,6 +55,9 @@ options form only. Single-field results are unwrapped: `OkResult` is
 - [ImageGen](./libraries/ImageGen.md)
 - [Media](./libraries/Media.md)
 - [Optimize](./libraries/Optimize.md)
+- [Procedural](./libraries/Procedural.md)
+- [Subdivision](./libraries/Subdivision.md)
+- [Text](./libraries/Text.md)
 
 ## Clean mapping
 

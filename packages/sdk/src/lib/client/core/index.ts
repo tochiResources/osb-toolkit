@@ -1,3 +1,9 @@
+export { Color } from './Color';
+export { Command } from './Command';
 export { Core } from './Core';
 export { Curve } from './Curve';
+export { Easing } from './Easing';
+export { Keyframe } from './Keyframe';
+export { Origin } from './Origin';
 export { Parsing } from './Parsing';
+export { Timeline } from './Timeline';

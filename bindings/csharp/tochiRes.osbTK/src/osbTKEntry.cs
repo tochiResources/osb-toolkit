@@ -71,4 +71,100 @@ public static partial class osb
     /// <summary>The 2D scene library: bake a scene into a storyboard.</summary>
     public static Client.Runtime.Scene2d Scene2d { get; } =
         new(new Scene2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The generated clean Generator client.</summary>
+    public static Client.Runtime.Generator GeneratorClient { get; } =
+        new(new GeneratorAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 2D object-value client.</summary>
+    public static Client.Runtime.Object2d Object2d { get; } =
+        new(new Object2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 3D object-value client (including the parser).</summary>
+    public static Client.Runtime.Object3d Object3d { get; } =
+        new(new Object3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 3D node value client.</summary>
+    public static Client.Runtime.Node3d Node3d { get; } =
+        new(new Node3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 2D node value client.</summary>
+    public static Client.Runtime.Node2d Node2d { get; } =
+        new(new Node2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 3D sprite value client.</summary>
+    public static Client.Runtime.Sprite3d Sprite3d { get; } =
+        new(new Sprite3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 2D sprite value client.</summary>
+    public static Client.Runtime.Sprite2d Sprite2d { get; } =
+        new(new Sprite2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 3D line value client.</summary>
+    public static Client.Runtime.Line3d Line3d { get; } =
+        new(new Line3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 3D triangle value client.</summary>
+    public static Client.Runtime.Triangle3d Triangle3d { get; } =
+        new(new Triangle3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 3D mesh value client.</summary>
+    public static Client.Runtime.Mesh3d Mesh3d { get; } =
+        new(new Mesh3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 2D camera value client.</summary>
+    public static Client.Runtime.Camera2d Camera2d { get; } =
+        new(new Camera2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The 3D camera value client.</summary>
+    public static Client.Runtime.Camera3d Camera3d { get; } =
+        new(new Camera3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The sample value client.</summary>
+    public static Client.Runtime.Sample Sample { get; } =
+        new(new SampleAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The beatmap value client.</summary>
+    public static Client.Runtime.Beatmap BeatmapClient { get; } =
+        new(new BeatmapAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The control-point value client.</summary>
+    public static Client.Runtime.ControlPoint ControlPointClient { get; } =
+        new(new ControlPointAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The sprite subdivision service.</summary>
+    public static Client.Libraries.Subdivision Subdivision { get; } =
+        new(new SubdivisionAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The procedural sprite service.</summary>
+    public static Client.Libraries.Procedural Procedural { get; } =
+        new(new ProceduralAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The glyph-atlas text layout service.</summary>
+    public static Client.Libraries.Text Text { get; } =
+        new(new TextAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The keyframe helper class.</summary>
+    public static Client.Core.Keyframe Keyframe { get; } =
+        new(new KeyframeAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The timeline helper class.</summary>
+    public static Client.Core.Timeline Timeline { get; } =
+        new(new TimelineAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The color helper class.</summary>
+    public static Client.Core.Color Color { get; } =
+        new(new ColorAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The command helper class.</summary>
+    public static Client.Core.Command Command { get; } =
+        new(new CommandAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The origin helper class.</summary>
+    public static Client.Core.Origin Origin { get; } =
+        new(new OriginAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The easing helper class.</summary>
+    public static Client.Core.Easing EasingHelpers { get; } =
+        new(new EasingAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 }

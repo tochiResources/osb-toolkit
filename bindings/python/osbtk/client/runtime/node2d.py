@@ -1,0 +1,145 @@
+from __future__ import annotations
+
+from ...api.node2d_api import Node2dAPI
+from ...models.node2d_add_child_request import Node2dAddChildRequest
+from ...models.node2d_create_request import Node2dCreateRequest
+from ...models.node2d_input import Node2dInput
+from ...models.node2d_time_range_request import Node2dTimeRangeRequest
+from ...models.osb_layer import OsbLayer
+from ...models.time_range_result import TimeRangeResult
+from ..options import Node2dAddChildOptions, Node2dCreateOptions, Node2dTimeRangeOptions, to_kwargs
+from typing import Any, Dict, List, Optional
+from typing import overload
+
+
+class Node2d:
+    """The clean `Node2d` client."""
+
+    def __init__(self, api: Node2dAPI) -> None:
+        self._api = api
+
+    @staticmethod
+    def instance_of(value: object) -> bool:
+        return isinstance(value, Node2d)
+
+    @overload
+    def add_child(self, child: Node2dInput, node: Node2dInput) -> Node2dInput:
+        """A `Node2d.addChild` request.
+
+        Args:
+            child: The child to append.
+            node: The node to update.
+
+        Returns:
+            The updated 2D node
+        """
+        ...
+
+    @overload
+    def add_child(self, options: Node2dAddChildOptions) -> Node2dInput:
+        """A `Node2d.addChild` request.
+
+        Args:
+            options: A `Node2d.addChild` request.
+
+        Returns:
+            The updated 2D node
+        """
+        ...
+
+    def add_child(self, *args: object, **kwargs: object) -> Node2dInput:
+        """A `Node2d.addChild` request.
+
+        Returns:
+            The updated 2D node
+        """
+        options = args[0] if args and isinstance(args[0], Node2dAddChildOptions) else Node2dAddChildOptions(*args, **kwargs)
+        return self._api.add_child(Node2dAddChildRequest(**to_kwargs(options)))
+
+    @overload
+    def create(self) -> Node2dInput:
+        """A `Node2d.create` request.
+
+        Returns:
+            An empty 2D group node
+        """
+        ...
+
+    @overload
+    def create(self, layer: Optional[OsbLayer]) -> Node2dInput:
+        """A `Node2d.create` request.
+
+        Args:
+            layer: The osu! layer this node writes to.
+
+        Returns:
+            An empty 2D group node
+        """
+        ...
+
+    @overload
+    def create(self, layer: Optional[OsbLayer], name: Optional[str]) -> Node2dInput:
+        """A `Node2d.create` request.
+
+        Args:
+            layer: The osu! layer this node writes to.
+            name: A label for debugging.
+
+        Returns:
+            An empty 2D group node
+        """
+        ...
+
+    @overload
+    def create(self, options: Node2dCreateOptions) -> Node2dInput:
+        """A `Node2d.create` request.
+
+        Args:
+            options: A `Node2d.create` request.
+
+        Returns:
+            An empty 2D group node
+        """
+        ...
+
+    def create(self, *args: object, **kwargs: object) -> Node2dInput:
+        """A `Node2d.create` request.
+
+        Returns:
+            An empty 2D group node
+        """
+        options = args[0] if args and isinstance(args[0], Node2dCreateOptions) else Node2dCreateOptions(*args, **kwargs)
+        return self._api.create(Node2dCreateRequest(**to_kwargs(options)))
+
+    @overload
+    def time_range(self, node: Node2dInput) -> TimeRangeResult:
+        """A `Node2d.timeRange` request.
+
+        Args:
+            node: The node to inspect.
+
+        Returns:
+            The node's keyframed span
+        """
+        ...
+
+    @overload
+    def time_range(self, options: Node2dTimeRangeOptions) -> TimeRangeResult:
+        """A `Node2d.timeRange` request.
+
+        Args:
+            options: A `Node2d.timeRange` request.
+
+        Returns:
+            The node's keyframed span
+        """
+        ...
+
+    def time_range(self, *args: object, **kwargs: object) -> TimeRangeResult:
+        """A `Node2d.timeRange` request.
+
+        Returns:
+            The node's keyframed span
+        """
+        options = args[0] if args and isinstance(args[0], Node2dTimeRangeOptions) else Node2dTimeRangeOptions(*args, **kwargs)
+        return self._api.time_range(Node2dTimeRangeRequest(**to_kwargs(options)))

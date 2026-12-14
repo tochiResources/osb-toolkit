@@ -28,17 +28,32 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.BoolResult;
 import moe.tochi.osbtk.model.ControlPoint;
+import moe.tochi.osbtk.model.GeneratorCameraCreateRequest;
+import moe.tochi.osbtk.model.GeneratorNodeCreateRequest;
+import moe.tochi.osbtk.model.GeneratorSegmentRequest;
+import moe.tochi.osbtk.model.GeneratorSpriteCreateRequest;
 import moe.tochi.osbtk.model.ImportOsbResult;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
+import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
+import moe.tochi.osbtk.model.Mesh3dCreateRequest;
+import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.OkResult;
 import moe.tochi.osbtk.model.RandomRequest;
 import moe.tochi.osbtk.model.RandomResult;
+import moe.tochi.osbtk.model.SceneCameraValue;
+import moe.tochi.osbtk.model.SceneCreateRequest;
+import moe.tochi.osbtk.model.SceneGenerateRequest;
+import moe.tochi.osbtk.model.SceneInput;
+import moe.tochi.osbtk.model.SceneNodeValue;
 import moe.tochi.osbtk.model.SpriteCountResult;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
+import moe.tochi.osbtk.model.Triangle3dCreateRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -201,6 +216,240 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for beginTransaction
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call beginTransactionCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.beginTransaction";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call beginTransactionValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return beginTransactionCall(_callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult beginTransaction() throws ApiException {
+        ApiResponse<OkResult> localVarResp = _beginTransactionWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _beginTransactionWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = beginTransactionValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call beginTransactionAsync(final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = beginTransactionValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for commitTransaction
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a transaction was committed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call commitTransactionCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.commitTransaction";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call commitTransactionValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return commitTransactionCall(_callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a transaction was committed </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult commitTransaction() throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _commitTransactionWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a transaction was committed </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _commitTransactionWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = commitTransactionValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a transaction was committed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call commitTransactionAsync(final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = commitTransactionValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for controlPointAt
      * @param timeRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -324,6 +573,1647 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = controlPointAtValidateBeforeCall(timeRequest, _callback);
         Type localVarReturnType = new TypeToken<ControlPoint>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createCamera
+     * @param generatorCameraCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D camera value </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createCameraCall(@javax.annotation.Nonnull GeneratorCameraCreateRequest generatorCameraCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorCameraCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createCamera";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createCameraValidateBeforeCall(@javax.annotation.Nonnull GeneratorCameraCreateRequest generatorCameraCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorCameraCreateRequest' is set
+        if (generatorCameraCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorCameraCreateRequest' when calling createCamera(Async)");
+        }
+
+        return createCameraCall(generatorCameraCreateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param generatorCameraCreateRequest  (required)
+     * @return SceneCameraValue
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D camera value </td><td>  -  </td></tr>
+     </table>
+     */
+    public SceneCameraValue createCamera(@javax.annotation.Nonnull GeneratorCameraCreateRequest generatorCameraCreateRequest) throws ApiException {
+        ApiResponse<SceneCameraValue> localVarResp = _createCameraWithHttpInfo(generatorCameraCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param generatorCameraCreateRequest  (required)
+     * @return ApiResponse&lt;SceneCameraValue&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D camera value </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SceneCameraValue> _createCameraWithHttpInfo(@javax.annotation.Nonnull GeneratorCameraCreateRequest generatorCameraCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCameraValidateBeforeCall(generatorCameraCreateRequest, null);
+        Type localVarReturnType = new TypeToken<SceneCameraValue>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param generatorCameraCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D camera value </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createCameraAsync(@javax.annotation.Nonnull GeneratorCameraCreateRequest generatorCameraCreateRequest, final ApiCallback<SceneCameraValue> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createCameraValidateBeforeCall(generatorCameraCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<SceneCameraValue>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createLayer
+     * @param layerHandleRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createLayerCall(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = layerHandleRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createLayer";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createLayerValidateBeforeCall(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'layerHandleRequest' is set
+        if (layerHandleRequest == null) {
+            throw new ApiException("Missing the required parameter 'layerHandleRequest' when calling createLayer(Async)");
+        }
+
+        return createLayerCall(layerHandleRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param layerHandleRequest  (required)
+     * @return LayerHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public LayerHandle createLayer(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest) throws ApiException {
+        ApiResponse<LayerHandle> localVarResp = _createLayerWithHttpInfo(layerHandleRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param layerHandleRequest  (required)
+     * @return ApiResponse&lt;LayerHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<LayerHandle> _createLayerWithHttpInfo(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest) throws ApiException {
+        okhttp3.Call localVarCall = createLayerValidateBeforeCall(layerHandleRequest, null);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param layerHandleRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createLayerAsync(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createLayerValidateBeforeCall(layerHandleRequest, _callback);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createLine
+     * @param line3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createLineCall(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = line3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createLine";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createLineValidateBeforeCall(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'line3dCreateRequest' is set
+        if (line3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'line3dCreateRequest' when calling createLine(Async)");
+        }
+
+        return createLineCall(line3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param line3dCreateRequest  (required)
+     * @return Node3dInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3dInput createLine(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
+        ApiResponse<Node3dInput> localVarResp = _createLineWithHttpInfo(line3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param line3dCreateRequest  (required)
+     * @return ApiResponse&lt;Node3dInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3dInput> _createLineWithHttpInfo(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createLineValidateBeforeCall(line3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param line3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createLineAsync(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createLineValidateBeforeCall(line3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createMesh
+     * @param mesh3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createMeshCall(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = mesh3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createMesh";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createMeshValidateBeforeCall(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'mesh3dCreateRequest' is set
+        if (mesh3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'mesh3dCreateRequest' when calling createMesh(Async)");
+        }
+
+        return createMeshCall(mesh3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param mesh3dCreateRequest  (required)
+     * @return Node3dInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3dInput createMesh(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
+        ApiResponse<Node3dInput> localVarResp = _createMeshWithHttpInfo(mesh3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param mesh3dCreateRequest  (required)
+     * @return ApiResponse&lt;Node3dInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3dInput> _createMeshWithHttpInfo(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMeshValidateBeforeCall(mesh3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param mesh3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createMeshAsync(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createMeshValidateBeforeCall(mesh3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createNode
+     * @param generatorNodeCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D node value </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createNodeCall(@javax.annotation.Nonnull GeneratorNodeCreateRequest generatorNodeCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorNodeCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createNode";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createNodeValidateBeforeCall(@javax.annotation.Nonnull GeneratorNodeCreateRequest generatorNodeCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorNodeCreateRequest' is set
+        if (generatorNodeCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorNodeCreateRequest' when calling createNode(Async)");
+        }
+
+        return createNodeCall(generatorNodeCreateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param generatorNodeCreateRequest  (required)
+     * @return SceneNodeValue
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D node value </td><td>  -  </td></tr>
+     </table>
+     */
+    public SceneNodeValue createNode(@javax.annotation.Nonnull GeneratorNodeCreateRequest generatorNodeCreateRequest) throws ApiException {
+        ApiResponse<SceneNodeValue> localVarResp = _createNodeWithHttpInfo(generatorNodeCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param generatorNodeCreateRequest  (required)
+     * @return ApiResponse&lt;SceneNodeValue&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D node value </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SceneNodeValue> _createNodeWithHttpInfo(@javax.annotation.Nonnull GeneratorNodeCreateRequest generatorNodeCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createNodeValidateBeforeCall(generatorNodeCreateRequest, null);
+        Type localVarReturnType = new TypeToken<SceneNodeValue>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param generatorNodeCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D node value </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createNodeAsync(@javax.annotation.Nonnull GeneratorNodeCreateRequest generatorNodeCreateRequest, final ApiCallback<SceneNodeValue> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createNodeValidateBeforeCall(generatorNodeCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<SceneNodeValue>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createScene
+     * @param sceneCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> An empty scene value </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSceneCall(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sceneCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createScene";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createSceneValidateBeforeCall(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sceneCreateRequest' is set
+        if (sceneCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sceneCreateRequest' when calling createScene(Async)");
+        }
+
+        return createSceneCall(sceneCreateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param sceneCreateRequest  (required)
+     * @return SceneInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> An empty scene value </td><td>  -  </td></tr>
+     </table>
+     */
+    public SceneInput createScene(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest) throws ApiException {
+        ApiResponse<SceneInput> localVarResp = _createSceneWithHttpInfo(sceneCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param sceneCreateRequest  (required)
+     * @return ApiResponse&lt;SceneInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> An empty scene value </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SceneInput> _createSceneWithHttpInfo(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSceneValidateBeforeCall(sceneCreateRequest, null);
+        Type localVarReturnType = new TypeToken<SceneInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param sceneCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> An empty scene value </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSceneAsync(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback<SceneInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createSceneValidateBeforeCall(sceneCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<SceneInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createSegment
+     * @param generatorSegmentRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new segment handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSegmentCall(@javax.annotation.Nonnull GeneratorSegmentRequest generatorSegmentRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorSegmentRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createSegment";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createSegmentValidateBeforeCall(@javax.annotation.Nonnull GeneratorSegmentRequest generatorSegmentRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorSegmentRequest' is set
+        if (generatorSegmentRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorSegmentRequest' when calling createSegment(Async)");
+        }
+
+        return createSegmentCall(generatorSegmentRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param generatorSegmentRequest  (required)
+     * @return LayerHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new segment handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public LayerHandle createSegment(@javax.annotation.Nonnull GeneratorSegmentRequest generatorSegmentRequest) throws ApiException {
+        ApiResponse<LayerHandle> localVarResp = _createSegmentWithHttpInfo(generatorSegmentRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param generatorSegmentRequest  (required)
+     * @return ApiResponse&lt;LayerHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new segment handle </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<LayerHandle> _createSegmentWithHttpInfo(@javax.annotation.Nonnull GeneratorSegmentRequest generatorSegmentRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSegmentValidateBeforeCall(generatorSegmentRequest, null);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param generatorSegmentRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new segment handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSegmentAsync(@javax.annotation.Nonnull GeneratorSegmentRequest generatorSegmentRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createSegmentValidateBeforeCall(generatorSegmentRequest, _callback);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createSprite
+     * @param generatorSpriteCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D sprite node value </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSpriteCall(@javax.annotation.Nonnull GeneratorSpriteCreateRequest generatorSpriteCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorSpriteCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createSprite";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createSpriteValidateBeforeCall(@javax.annotation.Nonnull GeneratorSpriteCreateRequest generatorSpriteCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorSpriteCreateRequest' is set
+        if (generatorSpriteCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorSpriteCreateRequest' when calling createSprite(Async)");
+        }
+
+        return createSpriteCall(generatorSpriteCreateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param generatorSpriteCreateRequest  (required)
+     * @return SceneNodeValue
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D sprite node value </td><td>  -  </td></tr>
+     </table>
+     */
+    public SceneNodeValue createSprite(@javax.annotation.Nonnull GeneratorSpriteCreateRequest generatorSpriteCreateRequest) throws ApiException {
+        ApiResponse<SceneNodeValue> localVarResp = _createSpriteWithHttpInfo(generatorSpriteCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param generatorSpriteCreateRequest  (required)
+     * @return ApiResponse&lt;SceneNodeValue&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D sprite node value </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SceneNodeValue> _createSpriteWithHttpInfo(@javax.annotation.Nonnull GeneratorSpriteCreateRequest generatorSpriteCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSpriteValidateBeforeCall(generatorSpriteCreateRequest, null);
+        Type localVarReturnType = new TypeToken<SceneNodeValue>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param generatorSpriteCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 2D or 3D sprite node value </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSpriteAsync(@javax.annotation.Nonnull GeneratorSpriteCreateRequest generatorSpriteCreateRequest, final ApiCallback<SceneNodeValue> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createSpriteValidateBeforeCall(generatorSpriteCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<SceneNodeValue>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createTriangle
+     * @param triangle3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D triangle node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTriangleCall(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = triangle3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createTriangle";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTriangleValidateBeforeCall(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'triangle3dCreateRequest' is set
+        if (triangle3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'triangle3dCreateRequest' when calling createTriangle(Async)");
+        }
+
+        return createTriangleCall(triangle3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param triangle3dCreateRequest  (required)
+     * @return Node3dInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D triangle node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3dInput createTriangle(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
+        ApiResponse<Node3dInput> localVarResp = _createTriangleWithHttpInfo(triangle3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param triangle3dCreateRequest  (required)
+     * @return ApiResponse&lt;Node3dInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D triangle node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3dInput> _createTriangleWithHttpInfo(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTriangleValidateBeforeCall(triangle3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param triangle3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D triangle node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTriangleAsync(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTriangleValidateBeforeCall(triangle3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createWorld
+     * @param sceneCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> An empty world value </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createWorldCall(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sceneCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createWorld";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createWorldValidateBeforeCall(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sceneCreateRequest' is set
+        if (sceneCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sceneCreateRequest' when calling createWorld(Async)");
+        }
+
+        return createWorldCall(sceneCreateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param sceneCreateRequest  (required)
+     * @return SceneInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> An empty world value </td><td>  -  </td></tr>
+     </table>
+     */
+    public SceneInput createWorld(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest) throws ApiException {
+        ApiResponse<SceneInput> localVarResp = _createWorldWithHttpInfo(sceneCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param sceneCreateRequest  (required)
+     * @return ApiResponse&lt;SceneInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> An empty world value </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SceneInput> _createWorldWithHttpInfo(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldValidateBeforeCall(sceneCreateRequest, null);
+        Type localVarReturnType = new TypeToken<SceneInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param sceneCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> An empty world value </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createWorldAsync(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback<SceneInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createWorldValidateBeforeCall(sceneCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<SceneInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for generate
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The built storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call generateCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.generate";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call generateValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return generateCall(_callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @return Storyboard
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The built storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    public Storyboard generate() throws ApiException {
+        ApiResponse<Storyboard> localVarResp = _generateWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @return ApiResponse&lt;Storyboard&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The built storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Storyboard> _generateWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = generateValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<Storyboard>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The built storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call generateAsync(final ApiCallback<Storyboard> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = generateValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<Storyboard>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for generateScene
+     * @param sceneGenerateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The baked storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call generateSceneCall(@javax.annotation.Nonnull SceneGenerateRequest sceneGenerateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sceneGenerateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.generateScene";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call generateSceneValidateBeforeCall(@javax.annotation.Nonnull SceneGenerateRequest sceneGenerateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sceneGenerateRequest' is set
+        if (sceneGenerateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sceneGenerateRequest' when calling generateScene(Async)");
+        }
+
+        return generateSceneCall(sceneGenerateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param sceneGenerateRequest  (required)
+     * @return Storyboard
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The baked storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    public Storyboard generateScene(@javax.annotation.Nonnull SceneGenerateRequest sceneGenerateRequest) throws ApiException {
+        ApiResponse<Storyboard> localVarResp = _generateSceneWithHttpInfo(sceneGenerateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param sceneGenerateRequest  (required)
+     * @return ApiResponse&lt;Storyboard&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The baked storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Storyboard> _generateSceneWithHttpInfo(@javax.annotation.Nonnull SceneGenerateRequest sceneGenerateRequest) throws ApiException {
+        okhttp3.Call localVarCall = generateSceneValidateBeforeCall(sceneGenerateRequest, null);
+        Type localVarReturnType = new TypeToken<Storyboard>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param sceneGenerateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The baked storyboard model </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call generateSceneAsync(@javax.annotation.Nonnull SceneGenerateRequest sceneGenerateRequest, final ApiCallback<Storyboard> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = generateSceneValidateBeforeCall(sceneGenerateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Storyboard>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getLayer
+     * @param layerHandleRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getLayerCall(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = layerHandleRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getLayer";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getLayerValidateBeforeCall(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'layerHandleRequest' is set
+        if (layerHandleRequest == null) {
+            throw new ApiException("Missing the required parameter 'layerHandleRequest' when calling getLayer(Async)");
+        }
+
+        return getLayerCall(layerHandleRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param layerHandleRequest  (required)
+     * @return LayerHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public LayerHandle getLayer(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest) throws ApiException {
+        ApiResponse<LayerHandle> localVarResp = _getLayerWithHttpInfo(layerHandleRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param layerHandleRequest  (required)
+     * @return ApiResponse&lt;LayerHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<LayerHandle> _getLayerWithHttpInfo(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest) throws ApiException {
+        okhttp3.Call localVarCall = getLayerValidateBeforeCall(layerHandleRequest, null);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param layerHandleRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getLayerAsync(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getLayerValidateBeforeCall(layerHandleRequest, _callback);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -832,6 +2722,123 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = randomValidateBeforeCall(randomRequest, _callback);
         Type localVarReturnType = new TypeToken<RandomResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rollbackTransaction
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a transaction was rolled back </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rollbackTransactionCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.rollbackTransaction";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rollbackTransactionValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return rollbackTransactionCall(_callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a transaction was rolled back </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult rollbackTransaction() throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _rollbackTransactionWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a transaction was rolled back </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _rollbackTransactionWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = rollbackTransactionValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a transaction was rolled back </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rollbackTransactionAsync(final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rollbackTransactionValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

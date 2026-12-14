@@ -4,7 +4,6 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
-  renameSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
@@ -48,9 +47,13 @@ export function generateTypeScript(): void {
       writeFileSync(path, text, 'utf8');
     }
     // `typescript-fetch` hardcodes the plural `apis/` folder (its
-    // `--api-package` option is ignored). Rename it to the singular `api/`
-    // to match the other SDKs, and point the barrel export at it.
-    renameSync(apisDir, join(targets.typescript, 'api'));
+    // `--api-package` option is ignored). Move it to the singular `api/` to
+    // match the other SDKs. Copy+remove is reliable on Windows where a rename
+    // can fail with EPERM while an editor or scanner holds the directory.
+    const apiDir = join(targets.typescript, 'api');
+    rmSync(apiDir, { recursive: true, force: true });
+    cpSync(apisDir, apiDir, { recursive: true });
+    rmSync(apisDir, { recursive: true, force: true });
     const barrelPath = join(targets.typescript, 'index.ts');
     writeFileSync(
       barrelPath,

@@ -1,0 +1,55 @@
+package moe.tochi.osbtk.client.runtime;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.api.Mesh3dAPI;
+import moe.tochi.osbtk.model.Mesh3dCreateRequest;
+import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.client.Mesh3dCreateOptions;
+import java.util.List;
+
+/**
+ * The clean `Mesh3d` client.
+ */
+public final class Mesh3d {
+    private final Mesh3dAPI api;
+
+    public Mesh3d(Mesh3dAPI api) {
+        this.api = api;
+    }
+
+    public static boolean instanceOf(Object value) {
+        return value instanceof Mesh3d;
+    }
+
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @return A new 3D mesh node
+     */
+    public Node3dInput create() throws ApiException {
+        return create(Mesh3dCreateOptions.builder().build());
+    }
+
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @param name A label for debugging.
+     *
+     * @return A new 3D mesh node
+     */
+    public Node3dInput create(String name) throws ApiException {
+        return create(Mesh3dCreateOptions.builder().name(name).build());
+    }
+
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @param options A `Mesh3d.create` request.
+     *
+     * @return A new 3D mesh node
+     */
+    public Node3dInput create(Mesh3dCreateOptions options) throws ApiException {
+        return api.create(new Mesh3dCreateRequest()
+            .name(options.name));
+    }
+}

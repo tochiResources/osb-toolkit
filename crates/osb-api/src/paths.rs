@@ -49,13 +49,15 @@ use crate::response::{
     SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, VersionResult,
 };
 use crate::runtime_classes::{
-    BeatmapBpmResult, BeatmapCountResult, BeatmapTimeRequest, ControlPointBpmResult,
-    ControlPointInheritedResult, ControlPointValueRequest, FrameIndexResult,
+    BeatmapBpmResult, BeatmapCountResult, BeatmapTimeRequest, BeatmapValueRequest,
+    ControlPointBpmResult, ControlPointInheritedResult, ControlPointValueRequest,
+    DiagnoseBeatmapRequest, DiagnoseStoryboardRequest, FrameIndexResult,
     OptionalControlPointResult,
 };
 use crate::scene_ops::{
     Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dStateRequest,
-    GeneratorCameraCreateRequest, GeneratorNodeCreateRequest, GeneratorSpriteCreateRequest,
+    GeneratorCameraCreateRequest, GeneratorNodeCreateRequest, GeneratorSegmentRequest,
+    GeneratorSpriteCreateRequest,
     Line3dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest,
     Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
     Object2dState, Object2dStateRequest, Object3dState, Object3dStateRequest, SceneCameraValue,
@@ -1020,7 +1022,7 @@ pub(crate) fn generator_get_layer() {}
     path = "/runtime/Generator.createSegment",
     tag = "Generator",
     operation_id = "Generator.createSegment",
-    request_body = SegmentRequest,
+    request_body = GeneratorSegmentRequest,
     responses((status = 200, description = "The new segment handle", body = LayerHandle))
 )]
 #[allow(dead_code)]
@@ -1454,7 +1456,7 @@ pub(crate) fn curve_flatten() {}
     path = "/bridge/Diagnostics.diagnoseStoryboard",
     tag = "Diagnostics",
     operation_id = "Diagnostics.diagnoseStoryboard",
-    request_body = Storyboard,
+    request_body = DiagnoseStoryboardRequest,
     responses((status = 200, description = "Diagnostics for the storyboard model", body = DiagnosticReport))
 )]
 #[allow(dead_code)]
@@ -1465,7 +1467,7 @@ pub(crate) fn diagnose_storyboard_model() {}
     path = "/bridge/Diagnostics.diagnoseBeatmap",
     tag = "Diagnostics",
     operation_id = "Diagnostics.diagnoseBeatmap",
-    request_body = Beatmap,
+    request_body = DiagnoseBeatmapRequest,
     responses((status = 200, description = "Diagnostics for the beatmap model", body = DiagnosticReport))
 )]
 #[allow(dead_code)]
@@ -1696,7 +1698,7 @@ pub(crate) fn beatmap_beat_duration_at() {}
     path = "/bridge/Beatmap.hitObjectCount",
     tag = "Beatmap",
     operation_id = "Beatmap.hitObjectCount",
-    request_body = Beatmap,
+    request_body = BeatmapValueRequest,
     responses((status = 200, description = "The number of hit objects", body = BeatmapCountResult))
 )]
 #[allow(dead_code)]

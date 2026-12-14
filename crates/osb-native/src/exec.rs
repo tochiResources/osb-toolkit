@@ -553,21 +553,21 @@ fn diagnose_osu_op(value: &Value) -> String {
 }
 
 fn diagnose_storyboard_model_op(value: &Value) -> String {
-    let request: osb_api::storyboard::Storyboard = match parse_request(value) {
+    let request: osb_api::runtime_classes::DiagnoseStoryboardRequest = match parse_request(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let storyboard = request.to_runtime();
+    let storyboard = request.storyboard.to_runtime();
     let diagnostics = osb_runtime::diagnostics::diagnose_storyboard(&storyboard);
     to_json(&osb_runtime::diagnostics::summarize(diagnostics))
 }
 
 fn diagnose_beatmap_model_op(value: &Value) -> String {
-    let request: Beatmap = match parse_request(value) {
+    let request: osb_api::runtime_classes::DiagnoseBeatmapRequest = match parse_request(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let beatmap = request.to_runtime();
+    let beatmap = request.beatmap.to_runtime();
     let diagnostics = osb_runtime::diagnostics::diagnose_beatmap(&beatmap);
     to_json(&osb_runtime::diagnostics::summarize(diagnostics))
 }
@@ -618,12 +618,12 @@ fn beatmap_beat_duration_at(value: &Value) -> String {
 }
 
 fn beatmap_hit_object_count(value: &Value) -> String {
-    let request: Beatmap = match parse_request(value) {
+    let request: osb_api::runtime_classes::BeatmapValueRequest = match parse_request(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
     to_json(&ScalarResult {
-        value: request.to_runtime().hit_objects.len() as f64,
+        value: request.beatmap.to_runtime().hit_objects.len() as f64,
     })
 }
 
@@ -1034,7 +1034,7 @@ mod tests {
         let request = serde_json::json!({
             "op": "Object3d.parseObj",
             "text": "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n",
-            "options": { "spritePath": "sb/tri.png", "bitmapSize": [64, 64] }
+            "parseOptions": { "spritePath": "sb/tri.png", "bitmapSize": [64, 64] }
         })
         .to_string();
         let attr: Value = serde_json::from_str(&exec(&request)).unwrap();

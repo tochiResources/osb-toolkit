@@ -2,14 +2,22 @@ from __future__ import annotations
 
 from ...api.scene3d_api import Scene3dAPI
 from ...models.baked_storyboard import BakedStoryboard
+from ...models.camera3d_create_request import Camera3dCreateRequest
+from ...models.camera3d_input import Camera3dInput
+from ...models.camera3d_kind import Camera3dKind
+from ...models.line3d_create_request import Line3dCreateRequest
+from ...models.mesh3d_create_request import Mesh3dCreateRequest
+from ...models.node3d_create_request import Node3dCreateRequest
 from ...models.node3d_input import Node3dInput
+from ...models.osb_layer import OsbLayer
 from ...models.scene3d_add_child_request import Scene3dAddChildRequest
 from ...models.scene3d_create_sprite_request import Scene3dCreateSpriteRequest
 from ...models.scene3d_generate_request import Scene3dGenerateRequest
 from ...models.scene3d_input import Scene3dInput
 from ...models.scene3d_time_range_request import Scene3dTimeRangeRequest
 from ...models.scene3d_time_range_result import Scene3dTimeRangeResult
-from ..options import Scene3dAddChildOptions, Scene3dCreateSpriteOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, to_kwargs
+from ...models.triangle3d_create_request import Triangle3dCreateRequest
+from ..options import Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dCreateSpriteOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -58,13 +66,204 @@ class Scene3d:
         options = args[0] if args and isinstance(args[0], Scene3dAddChildOptions) else Scene3dAddChildOptions(*args, **kwargs)
         return self._api.add_child(Scene3dAddChildRequest(**to_kwargs(options)))
 
+    @overload
+    def create_camera(self) -> Camera3dInput:
+        """A `Camera3d.create` request.
+
+        Returns:
+            A new 3D camera value
+        """
+        ...
+
+    @overload
+    def create_camera(self, kind: Optional[Camera3dKind]) -> Camera3dInput:
+        """A `Camera3d.create` request.
+
+        Args:
+            kind: The camera projection (default perspective).
+
+        Returns:
+            A new 3D camera value
+        """
+        ...
+
+    @overload
+    def create_camera(self, options: Camera3dCreateOptions) -> Camera3dInput:
+        """A `Camera3d.create` request.
+
+        Args:
+            options: A `Camera3d.create` request.
+
+        Returns:
+            A new 3D camera value
+        """
+        ...
+
+    def create_camera(self, *args: object, **kwargs: object) -> Camera3dInput:
+        """A `Camera3d.create` request.
+
+        Returns:
+            A new 3D camera value
+        """
+        options = args[0] if args and isinstance(args[0], Camera3dCreateOptions) else Camera3dCreateOptions(*args, **kwargs)
+        return self._api.create_camera(Camera3dCreateRequest(**to_kwargs(options)))
+
+    @overload
+    def create_line(self, texturePath: str) -> Node3dInput:
+        """A `Line3d.create` request.
+
+        Args:
+            texturePath: The line texture path.
+
+        Returns:
+            A new 3D line node
+        """
+        ...
+
+    @overload
+    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
+        """A `Line3d.create` request.
+
+        Args:
+            texturePath: The line texture path.
+            bitmapSize: The texture size used for scale conversion.
+
+        Returns:
+            A new 3D line node
+        """
+        ...
+
+    @overload
+    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[int]) -> Node3dInput:
+        """A `Line3d.create` request.
+
+        Args:
+            texturePath: The line texture path.
+            bitmapSize: The texture size used for scale conversion.
+            origin: The line anchor origin id (`0..8`).
+
+        Returns:
+            A new 3D line node
+        """
+        ...
+
+    @overload
+    def create_line(self, options: Line3dCreateOptions) -> Node3dInput:
+        """A `Line3d.create` request.
+
+        Args:
+            options: A `Line3d.create` request.
+
+        Returns:
+            A new 3D line node
+        """
+        ...
+
+    def create_line(self, *args: object, **kwargs: object) -> Node3dInput:
+        """A `Line3d.create` request.
+
+        Returns:
+            A new 3D line node
+        """
+        options = args[0] if args and isinstance(args[0], Line3dCreateOptions) else Line3dCreateOptions(*args, **kwargs)
+        return self._api.create_line(Line3dCreateRequest(**to_kwargs(options)))
+
+    @overload
+    def create_mesh(self) -> Node3dInput:
+        """A `Mesh3d.create` request.
+
+        Returns:
+            A new 3D mesh node
+        """
+        ...
+
+    @overload
+    def create_mesh(self, name: Optional[str]) -> Node3dInput:
+        """A `Mesh3d.create` request.
+
+        Args:
+            name: A label for debugging.
+
+        Returns:
+            A new 3D mesh node
+        """
+        ...
+
+    @overload
+    def create_mesh(self, options: Mesh3dCreateOptions) -> Node3dInput:
+        """A `Mesh3d.create` request.
+
+        Args:
+            options: A `Mesh3d.create` request.
+
+        Returns:
+            A new 3D mesh node
+        """
+        ...
+
+    def create_mesh(self, *args: object, **kwargs: object) -> Node3dInput:
+        """A `Mesh3d.create` request.
+
+        Returns:
+            A new 3D mesh node
+        """
+        options = args[0] if args and isinstance(args[0], Mesh3dCreateOptions) else Mesh3dCreateOptions(*args, **kwargs)
+        return self._api.create_mesh(Mesh3dCreateRequest(**to_kwargs(options)))
+
+    @overload
     def create_node(self) -> Node3dInput:
-        """Calls the Scene3d.createNode bridge operation.
+        """A `Node3d.create` request: an empty group node.
 
         Returns:
             A new 3D node
         """
-        return self._api.create_node()
+        ...
+
+    @overload
+    def create_node(self, layer: Optional[OsbLayer]) -> Node3dInput:
+        """A `Node3d.create` request: an empty group node.
+
+        Args:
+            layer: The osu! layer this node writes to.
+
+        Returns:
+            A new 3D node
+        """
+        ...
+
+    @overload
+    def create_node(self, layer: Optional[OsbLayer], name: Optional[str]) -> Node3dInput:
+        """A `Node3d.create` request: an empty group node.
+
+        Args:
+            layer: The osu! layer this node writes to.
+            name: A label for debugging.
+
+        Returns:
+            A new 3D node
+        """
+        ...
+
+    @overload
+    def create_node(self, options: Node3dCreateOptions) -> Node3dInput:
+        """A `Node3d.create` request: an empty group node.
+
+        Args:
+            options: A `Node3d.create` request: an empty group node.
+
+        Returns:
+            A new 3D node
+        """
+        ...
+
+    def create_node(self, *args: object, **kwargs: object) -> Node3dInput:
+        """A `Node3d.create` request: an empty group node.
+
+        Returns:
+            A new 3D node
+        """
+        options = args[0] if args and isinstance(args[0], Node3dCreateOptions) else Node3dCreateOptions(*args, **kwargs)
+        return self._api.create_node(Node3dCreateRequest(**to_kwargs(options)))
 
     @overload
     def create_sprite(self, texturePath: str) -> Node3dInput:
@@ -125,6 +324,66 @@ class Scene3d:
         """
         options = args[0] if args and isinstance(args[0], Scene3dCreateSpriteOptions) else Scene3dCreateSpriteOptions(*args, **kwargs)
         return self._api.create_sprite(Scene3dCreateSpriteRequest(**to_kwargs(options)))
+
+    @overload
+    def create_triangle(self, texturePath: str) -> Node3dInput:
+        """A `Triangle3d.create` request.
+
+        Args:
+            texturePath: The triangle texture path.
+
+        Returns:
+            A new 3D triangle node
+        """
+        ...
+
+    @overload
+    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
+        """A `Triangle3d.create` request.
+
+        Args:
+            texturePath: The triangle texture path.
+            bitmapSize: The texture size used for scale conversion.
+
+        Returns:
+            A new 3D triangle node
+        """
+        ...
+
+    @overload
+    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[int]) -> Node3dInput:
+        """A `Triangle3d.create` request.
+
+        Args:
+            texturePath: The triangle texture path.
+            bitmapSize: The texture size used for scale conversion.
+            origin: The triangle anchor origin id (`0..8`).
+
+        Returns:
+            A new 3D triangle node
+        """
+        ...
+
+    @overload
+    def create_triangle(self, options: Triangle3dCreateOptions) -> Node3dInput:
+        """A `Triangle3d.create` request.
+
+        Args:
+            options: A `Triangle3d.create` request.
+
+        Returns:
+            A new 3D triangle node
+        """
+        ...
+
+    def create_triangle(self, *args: object, **kwargs: object) -> Node3dInput:
+        """A `Triangle3d.create` request.
+
+        Returns:
+            A new 3D triangle node
+        """
+        options = args[0] if args and isinstance(args[0], Triangle3dCreateOptions) else Triangle3dCreateOptions(*args, **kwargs)
+        return self._api.create_triangle(Triangle3dCreateRequest(**to_kwargs(options)))
 
     @overload
     def generate(self, input: Scene3dInput) -> BakedStoryboard:

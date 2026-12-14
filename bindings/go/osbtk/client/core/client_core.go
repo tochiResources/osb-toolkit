@@ -84,6 +84,20 @@ func (c *Core) InScreenBounds(ctx context.Context, options clean.InScreenBoundsO
 	return value.Value, resp, nil
 }
 
+// Math: A stateless math operation: a function name plus its positional arguments.
+//
+// ctx: The request context.
+// options: A stateless math operation: a function name plus its positional arguments.
+//
+// returns: The stateless math result
+func (c *Core) Math(ctx context.Context, options clean.MathOptions) (*osbtk.MathResult, *http.Response, error) {
+	body := osbtk.NewMathRequest(options.Name)
+	if options.Args != nil {
+		body.SetArgs(options.Args)
+	}
+	return c.api.Math(ctx).MathRequest(*body).Execute()
+}
+
 // Version: Calls the Core.version bridge operation.
 //
 // ctx: The request context.

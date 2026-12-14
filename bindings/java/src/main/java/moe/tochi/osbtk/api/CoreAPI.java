@@ -33,6 +33,8 @@ import moe.tochi.osbtk.model.EasingResult;
 import moe.tochi.osbtk.model.EasingValueRequest;
 import moe.tochi.osbtk.model.GetOriginVectorRequest;
 import moe.tochi.osbtk.model.InScreenBoundsRequest;
+import moe.tochi.osbtk.model.MathRequest;
+import moe.tochi.osbtk.model.MathResult;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.model.VersionResult;
 
@@ -584,6 +586,133 @@ public class CoreAPI {
 
         okhttp3.Call localVarCall = inScreenBoundsValidateBeforeCall(inScreenBoundsRequest, _callback);
         Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for math
+     * @param mathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stateless math result </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call mathCall(@javax.annotation.Nonnull MathRequest mathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = mathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Core.math";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call mathValidateBeforeCall(@javax.annotation.Nonnull MathRequest mathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'mathRequest' is set
+        if (mathRequest == null) {
+            throw new ApiException("Missing the required parameter 'mathRequest' when calling math(Async)");
+        }
+
+        return mathCall(mathRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param mathRequest  (required)
+     * @return MathResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stateless math result </td><td>  -  </td></tr>
+     </table>
+     */
+    public MathResult math(@javax.annotation.Nonnull MathRequest mathRequest) throws ApiException {
+        ApiResponse<MathResult> localVarResp = _mathWithHttpInfo(mathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param mathRequest  (required)
+     * @return ApiResponse&lt;MathResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stateless math result </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<MathResult> _mathWithHttpInfo(@javax.annotation.Nonnull MathRequest mathRequest) throws ApiException {
+        okhttp3.Call localVarCall = mathValidateBeforeCall(mathRequest, null);
+        Type localVarReturnType = new TypeToken<MathResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param mathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stateless math result </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call mathAsync(@javax.annotation.Nonnull MathRequest mathRequest, final ApiCallback<MathResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = mathValidateBeforeCall(mathRequest, _callback);
+        Type localVarReturnType = new TypeToken<MathResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

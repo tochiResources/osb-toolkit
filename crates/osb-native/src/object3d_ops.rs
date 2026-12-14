@@ -67,7 +67,7 @@ pub fn parse_obj_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let options = parse_options(&request.options);
+    let options = parse_options(&request.parse_options);
     let mesh = parse_obj(&request.text, &options).into_mesh(&options);
     mesh_json(&mesh, &options.sprite_path)
 }
@@ -77,7 +77,7 @@ pub fn parse_stl_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let options = parse_options(&request.options);
+    let options = parse_options(&request.parse_options);
     let mesh = parse_stl(&request.bytes, &options).into_mesh(&options);
     mesh_json(&mesh, &options.sprite_path)
 }
@@ -87,7 +87,7 @@ pub fn parse_gltf_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let options = parse_options(&request.options);
+    let options = parse_options(&request.parse_options);
     let mesh = parse_gltf(&request.bytes, &options).into_mesh(&options);
     mesh_json(&mesh, &options.sprite_path)
 }
@@ -256,7 +256,7 @@ fn text_options(input: &TextOptionsInput) -> TextOptions {
 
 fn glyphs_json(request: &TextLayoutRequest) -> VectorGlyphs {
     let atlas = atlas(&request.atlas);
-    let options = text_options(&request.options);
+    let options = text_options(&request.layout_options);
     let glyphs = layout_text(&request.text, &atlas, &options)
         .into_iter()
         .map(|glyph| PlacedGlyphOutput {
@@ -285,7 +285,7 @@ pub fn text_plane(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let atlas = atlas(&request.atlas);
-    let options = text_options(&request.options);
+    let options = text_options(&request.layout_options);
     let origin = options.origin.unwrap_or(OsbOrigin::TopLeft);
     let children: Vec<Value> = layout_text(&request.text, &atlas, &options)
         .into_iter()

@@ -44,6 +44,16 @@ import {
     InScreenBoundsRequestToJSON,
 } from '../models/InScreenBoundsRequest';
 import {
+    type MathRequest,
+    MathRequestFromJSON,
+    MathRequestToJSON,
+} from '../models/MathRequest';
+import {
+    type MathResult,
+    MathResultFromJSON,
+    MathResultToJSON,
+} from '../models/MathResult';
+import {
     type Vector2,
     Vector2FromJSON,
     Vector2ToJSON,
@@ -80,6 +90,13 @@ export interface ApiCoreAPIInScreenBoundsOperationRequest {
      * 
      */
     inScreenBoundsRequest: InScreenBoundsRequest;
+}
+
+export interface ApiCoreAPIMathOperationRequest {
+    /**
+     * 
+     */
+    mathRequest: MathRequest;
 }
 
 /**
@@ -264,6 +281,51 @@ export class CoreAPI extends runtime.BaseAPI {
      */
     async inScreenBounds(inScreenBoundsRequest: InScreenBoundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._inScreenBoundsRaw({ inScreenBoundsRequest: inScreenBoundsRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for math without sending the request
+     */
+    protected async _mathRequestOpts(requestParameters: ApiCoreAPIMathOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['mathRequest'] == null) {
+            throw new runtime.RequiredError(
+                'mathRequest',
+                'Required parameter "mathRequest" was null or undefined when calling math().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Core.math`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: MathRequestToJSON(requestParameters['mathRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _mathRaw(requestParameters: ApiCoreAPIMathOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MathResult>> {
+        const requestOptions = await this._mathRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MathResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async math(mathRequest: MathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MathResult> {
+        const response = await this._mathRaw({ mathRequest: mathRequest }, initOverrides);
         return await response.value();
     }
 

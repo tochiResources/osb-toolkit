@@ -1,9 +1,10 @@
 import { CoreAPI } from '../../api/CoreAPI';
 import type { Easing } from '../../models/Easing';
+import type { MathResult } from '../../models/MathResult';
 import type { OsbOrigin } from '../../models/OsbOrigin';
 import type { Vector2 } from '../../models/Vector2';
-import type { ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions } from '../options';
-import { isApplyEasingOptions, isEasingValueOptions, isGetOriginVectorOptions, isInScreenBoundsOptions } from '../options';
+import type { ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions, MathOptions } from '../options';
+import { isApplyEasingOptions, isEasingValueOptions, isGetOriginVectorOptions, isInScreenBoundsOptions, isMathOptions } from '../options';
 
 /**
  * The clean `Core` client.
@@ -130,6 +131,38 @@ export class Core {
             ? optionsOrPosition
             : ({ position: optionsOrPosition, size: size, rotation: rotation, origin: origin } as InScreenBoundsOptions);
         return (await this.api.inScreenBounds(options)).value;
+    }
+
+    /**
+     * A stateless math operation: a function name plus its positional arguments.
+     *
+     * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+     *
+     * @returns The stateless math result
+     */
+    async math(name: string): Promise<MathResult>;
+    /**
+     * A stateless math operation: a function name plus its positional arguments.
+     *
+     * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+     * @param args The positional arguments (numbers, vectors, matrices, quaternions, ...).
+     *
+     * @returns The stateless math result
+     */
+    async math(name: string, args: unknown[]): Promise<MathResult>;
+    /**
+     * A stateless math operation: a function name plus its positional arguments.
+     *
+     * @param options A stateless math operation: a function name plus its positional arguments.
+     *
+     * @returns The stateless math result
+     */
+    async math(options: MathOptions): Promise<MathResult>;
+    async math(optionsOrName?: MathOptions | string, args?: unknown[]): Promise<MathResult> {
+        const options: MathOptions = isMathOptions(optionsOrName)
+            ? optionsOrName
+            : ({ name: optionsOrName, args: args } as MathOptions);
+        return this.api.math(options);
     }
 
     /**

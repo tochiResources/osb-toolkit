@@ -1,0 +1,102 @@
+import { Node3dAPI } from '../../api/Node3dAPI';
+import type { Node3dInput } from '../../models/Node3dInput';
+import type { OsbLayer } from '../../models/OsbLayer';
+import type { TimeRangeResult } from '../../models/TimeRangeResult';
+import type { Node3dAddChildOptions, Node3dCreateOptions, Node3dTimeRangeOptions } from '../options';
+import { isNode3dAddChildOptions, isNode3dCreateOptions, isNode3dTimeRangeOptions } from '../options';
+
+/**
+ * The clean `Node3d` client.
+ */
+export class Node3d {
+    constructor(private readonly api: Node3dAPI) {}
+
+    static instanceOf(value: unknown): value is Node3d {
+        return value instanceof Node3d;
+    }
+
+    /**
+     * A `Node3d.addChild` request.
+     *
+     * @param child The child to append.
+     * @param node The node to update.
+     *
+     * @returns The updated 3D node
+     */
+    async addChild(child: Node3dInput, node: Node3dInput): Promise<Node3dInput>;
+    /**
+     * A `Node3d.addChild` request.
+     *
+     * @param options A `Node3d.addChild` request.
+     *
+     * @returns The updated 3D node
+     */
+    async addChild(options: Node3dAddChildOptions): Promise<Node3dInput>;
+    async addChild(optionsOrChild?: Node3dAddChildOptions | Node3dInput, node?: Node3dInput): Promise<Node3dInput> {
+        const options: Node3dAddChildOptions = isNode3dAddChildOptions(optionsOrChild)
+            ? optionsOrChild
+            : ({ child: optionsOrChild, node: node } as Node3dAddChildOptions);
+        return this.api.addChild(options);
+    }
+
+    /**
+     * A `Node3d.create` request: an empty group node.
+     *
+     * @returns An empty 3D group node
+     */
+    async create(): Promise<Node3dInput>;
+    /**
+     * A `Node3d.create` request: an empty group node.
+     *
+     * @param layer The osu! layer this node writes to.
+     *
+     * @returns An empty 3D group node
+     */
+    async create(layer: OsbLayer | null): Promise<Node3dInput>;
+    /**
+     * A `Node3d.create` request: an empty group node.
+     *
+     * @param layer The osu! layer this node writes to.
+     * @param name A label for debugging.
+     *
+     * @returns An empty 3D group node
+     */
+    async create(layer: OsbLayer | null, name: string | null): Promise<Node3dInput>;
+    /**
+     * A `Node3d.create` request: an empty group node.
+     *
+     * @param options A `Node3d.create` request: an empty group node.
+     *
+     * @returns An empty 3D group node
+     */
+    async create(options: Node3dCreateOptions): Promise<Node3dInput>;
+    async create(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3dInput> {
+        const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
+            ? optionsOrLayer
+            : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
+        return this.api.create(options);
+    }
+
+    /**
+     * A `Node3d.timeRange` request.
+     *
+     * @param node The node to inspect.
+     *
+     * @returns The node's keyframed span
+     */
+    async timeRange(node: Node3dInput): Promise<TimeRangeResult>;
+    /**
+     * A `Node3d.timeRange` request.
+     *
+     * @param options A `Node3d.timeRange` request.
+     *
+     * @returns The node's keyframed span
+     */
+    async timeRange(options: Node3dTimeRangeOptions): Promise<TimeRangeResult>;
+    async timeRange(optionsOrNode?: Node3dTimeRangeOptions | Node3dInput): Promise<TimeRangeResult> {
+        const options: Node3dTimeRangeOptions = isNode3dTimeRangeOptions(optionsOrNode)
+            ? optionsOrNode
+            : ({ node: optionsOrNode } as Node3dTimeRangeOptions);
+        return this.api.timeRange(options);
+    }
+}

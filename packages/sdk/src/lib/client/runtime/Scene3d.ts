@@ -1,10 +1,13 @@
 import { Scene3dAPI } from '../../api/Scene3dAPI';
 import type { BakedStoryboard } from '../../models/BakedStoryboard';
+import type { Camera3dInput } from '../../models/Camera3dInput';
+import type { Camera3dKind } from '../../models/Camera3dKind';
 import type { Node3dInput } from '../../models/Node3dInput';
+import type { OsbLayer } from '../../models/OsbLayer';
 import type { Scene3dInput } from '../../models/Scene3dInput';
 import type { Scene3dTimeRangeResult } from '../../models/Scene3dTimeRangeResult';
-import type { Scene3dAddChildOptions, Scene3dCreateSpriteOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions } from '../options';
-import { isScene3dAddChildOptions, isScene3dCreateSpriteOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions } from '../options';
+import type { Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dCreateSpriteOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions } from '../options';
+import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dAddChildOptions, isScene3dCreateSpriteOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isTriangle3dCreateOptions } from '../options';
 
 /**
  * The clean `Scene3d` client.
@@ -41,12 +44,141 @@ export class Scene3d {
     }
 
     /**
-     * Calls the Scene3d.createNode bridge operation.
+     * A `Camera3d.create` request.
+     *
+     * @returns A new 3D camera value
+     */
+    async createCamera(): Promise<Camera3dInput>;
+    /**
+     * A `Camera3d.create` request.
+     *
+     * @param kind The camera projection (default perspective).
+     *
+     * @returns A new 3D camera value
+     */
+    async createCamera(kind: Camera3dKind | null): Promise<Camera3dInput>;
+    /**
+     * A `Camera3d.create` request.
+     *
+     * @param options A `Camera3d.create` request.
+     *
+     * @returns A new 3D camera value
+     */
+    async createCamera(options: Camera3dCreateOptions): Promise<Camera3dInput>;
+    async createCamera(optionsOrKind?: Camera3dCreateOptions | Camera3dKind | null): Promise<Camera3dInput> {
+        const options: Camera3dCreateOptions = isCamera3dCreateOptions(optionsOrKind)
+            ? optionsOrKind
+            : ({ kind: optionsOrKind } as Camera3dCreateOptions);
+        return this.api.createCamera(options);
+    }
+
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param texturePath The line texture path.
+     *
+     * @returns A new 3D line node
+     */
+    async createLine(texturePath: string): Promise<Node3dInput>;
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @returns A new 3D line node
+     */
+    async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin id (`0..8`).
+     *
+     * @returns A new 3D line node
+     */
+    async createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param options A `Line3d.create` request.
+     *
+     * @returns A new 3D line node
+     */
+    async createLine(options: Line3dCreateOptions): Promise<Node3dInput>;
+    async createLine(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, origin?: number | null): Promise<Node3dInput> {
+        const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
+            ? optionsOrTexturePath
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Line3dCreateOptions);
+        return this.api.createLine(options);
+    }
+
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @returns A new 3D mesh node
+     */
+    async createMesh(): Promise<Node3dInput>;
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @param name A label for debugging.
+     *
+     * @returns A new 3D mesh node
+     */
+    async createMesh(name: string | null): Promise<Node3dInput>;
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @param options A `Mesh3d.create` request.
+     *
+     * @returns A new 3D mesh node
+     */
+    async createMesh(options: Mesh3dCreateOptions): Promise<Node3dInput>;
+    async createMesh(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3dInput> {
+        const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
+            ? optionsOrName
+            : ({ name: optionsOrName } as Mesh3dCreateOptions);
+        return this.api.createMesh(options);
+    }
+
+    /**
+     * A `Node3d.create` request: an empty group node.
      *
      * @returns A new 3D node
      */
-    async createNode(): Promise<Node3dInput> {
-        return this.api.createNode();
+    async createNode(): Promise<Node3dInput>;
+    /**
+     * A `Node3d.create` request: an empty group node.
+     *
+     * @param layer The osu! layer this node writes to.
+     *
+     * @returns A new 3D node
+     */
+    async createNode(layer: OsbLayer | null): Promise<Node3dInput>;
+    /**
+     * A `Node3d.create` request: an empty group node.
+     *
+     * @param layer The osu! layer this node writes to.
+     * @param name A label for debugging.
+     *
+     * @returns A new 3D node
+     */
+    async createNode(layer: OsbLayer | null, name: string | null): Promise<Node3dInput>;
+    /**
+     * A `Node3d.create` request: an empty group node.
+     *
+     * @param options A `Node3d.create` request: an empty group node.
+     *
+     * @returns A new 3D node
+     */
+    async createNode(options: Node3dCreateOptions): Promise<Node3dInput>;
+    async createNode(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3dInput> {
+        const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
+            ? optionsOrLayer
+            : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
+        return this.api.createNode(options);
     }
 
     /**
@@ -89,6 +221,48 @@ export class Scene3d {
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, additive: additive, origin: origin } as Scene3dCreateSpriteOptions);
         return this.api.createSprite(options);
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     *
+     * @returns A new 3D triangle node
+     */
+    async createTriangle(texturePath: string): Promise<Node3dInput>;
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @returns A new 3D triangle node
+     */
+    async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin id (`0..8`).
+     *
+     * @returns A new 3D triangle node
+     */
+    async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param options A `Triangle3d.create` request.
+     *
+     * @returns A new 3D triangle node
+     */
+    async createTriangle(options: Triangle3dCreateOptions): Promise<Node3dInput>;
+    async createTriangle(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, origin?: number | null): Promise<Node3dInput> {
+        const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
+            ? optionsOrTexturePath
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Triangle3dCreateOptions);
+        return this.api.createTriangle(options);
     }
 
     /**

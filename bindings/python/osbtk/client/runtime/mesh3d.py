@@ -1,0 +1,61 @@
+from __future__ import annotations
+
+from ...api.mesh3d_api import Mesh3dAPI
+from ...models.mesh3d_create_request import Mesh3dCreateRequest
+from ...models.node3d_input import Node3dInput
+from ..options import Mesh3dCreateOptions, to_kwargs
+from typing import Any, Dict, List, Optional
+from typing import overload
+
+
+class Mesh3d:
+    """The clean `Mesh3d` client."""
+
+    def __init__(self, api: Mesh3dAPI) -> None:
+        self._api = api
+
+    @staticmethod
+    def instance_of(value: object) -> bool:
+        return isinstance(value, Mesh3d)
+
+    @overload
+    def create(self) -> Node3dInput:
+        """A `Mesh3d.create` request.
+
+        Returns:
+            A new 3D mesh node
+        """
+        ...
+
+    @overload
+    def create(self, name: Optional[str]) -> Node3dInput:
+        """A `Mesh3d.create` request.
+
+        Args:
+            name: A label for debugging.
+
+        Returns:
+            A new 3D mesh node
+        """
+        ...
+
+    @overload
+    def create(self, options: Mesh3dCreateOptions) -> Node3dInput:
+        """A `Mesh3d.create` request.
+
+        Args:
+            options: A `Mesh3d.create` request.
+
+        Returns:
+            A new 3D mesh node
+        """
+        ...
+
+    def create(self, *args: object, **kwargs: object) -> Node3dInput:
+        """A `Mesh3d.create` request.
+
+        Returns:
+            A new 3D mesh node
+        """
+        options = args[0] if args and isinstance(args[0], Mesh3dCreateOptions) else Mesh3dCreateOptions(*args, **kwargs)
+        return self._api.create(Mesh3dCreateRequest(**to_kwargs(options)))

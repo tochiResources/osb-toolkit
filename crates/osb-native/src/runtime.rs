@@ -74,7 +74,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
     match value.get("op").and_then(Value::as_str).unwrap_or("") {
         "Generator.importOsb" => import_osb(runtime, &value),
         "Generator.createLayer" | "Generator.getLayer" => layer_handle(runtime, &value),
-        "Generator.createSegment" => create_segment(runtime, &value),
+        "Generator.createSegment" => generator_create_segment(runtime, &value),
         "Generator.generate" => to_json(&ApiStoryboard::from(&runtime.storyboard)),
         "Animation.info" => animation_info(runtime, &value),
         "Animation.frameAt" => animation_frame_at(runtime, &value),
@@ -545,6 +545,20 @@ fn create_sample(runtime: &mut OsbTKRuntime, value: &Value) -> String {
         }
     };
     to_json(&OkResult { ok: true })
+}
+
+fn generator_create_segment(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(parent) = value
+        .get("parent")
+        .and_then(|parent| parent.get("layer"))
+        .and_then(Value::as_u64)
+    else {
+        return error_json("Generator.createSegment requires `parent`");
+    };
+    let handle = runtime
+        .storyboard
+        .create_segment(RuntimeLayerHandle(parent as usize));
+    to_json(&LayerHandle { layer: handle.0 })
 }
 
 fn create_segment(runtime: &mut OsbTKRuntime, value: &Value) -> String {

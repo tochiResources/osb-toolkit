@@ -1,9 +1,24 @@
+from .animation import Animation
 from .audio import Audio
+from .beatmap import Beatmap
+from .camera2d import Camera2d
+from .camera3d import Camera3d
+from .control_point import ControlPoint
 from .generator import Generator
 from .helpers import Helpers
 from .layer import Layer
+from .line3d import Line3d
+from .mesh3d import Mesh3d
+from .node2d import Node2d
+from .node3d import Node3d
+from .object2d import Object2d
+from .object3d import Object3d
+from .sample import Sample
 from .scene2d import Scene2d
 from .scene3d import Scene3d
 from .sprite import Sprite
+from .sprite2d import Sprite2d
+from .sprite3d import Sprite3d
+from .triangle3d import Triangle3d
 
-__all__ = ["Audio", "Generator", "Helpers", "Layer", "Scene2d", "Scene3d", "Sprite"]
+__all__ = ["Animation", "Audio", "Beatmap", "Camera2d", "Camera3d", "ControlPoint", "Generator", "Helpers", "Layer", "Line3d", "Mesh3d", "Node2d", "Node3d", "Object2d", "Object3d", "Sample", "Scene2d", "Scene3d", "Sprite", "Sprite2d", "Sprite3d", "Triangle3d"]

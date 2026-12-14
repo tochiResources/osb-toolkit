@@ -7,12 +7,15 @@ import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.EasingValueRequest;
 import moe.tochi.osbtk.model.GetOriginVectorRequest;
 import moe.tochi.osbtk.model.InScreenBoundsRequest;
+import moe.tochi.osbtk.model.MathRequest;
+import moe.tochi.osbtk.model.MathResult;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.ApplyEasingOptions;
 import moe.tochi.osbtk.client.EasingValueOptions;
 import moe.tochi.osbtk.client.GetOriginVectorOptions;
 import moe.tochi.osbtk.client.InScreenBoundsOptions;
+import moe.tochi.osbtk.client.MathOptions;
 import java.util.List;
 
 /**
@@ -158,6 +161,42 @@ public final class Core {
             .position(options.position)
             .rotation(options.rotation)
             .size(options.size)).getValue();
+    }
+
+    /**
+     * A stateless math operation: a function name plus its positional arguments.
+     *
+     * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+     *
+     * @return The stateless math result
+     */
+    public MathResult math(String name) throws ApiException {
+        return math(MathOptions.builder().name(name).build());
+    }
+
+    /**
+     * A stateless math operation: a function name plus its positional arguments.
+     *
+     * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+     * @param args The positional arguments (numbers, vectors, matrices, quaternions, ...).
+     *
+     * @return The stateless math result
+     */
+    public MathResult math(String name, List<Object> args) throws ApiException {
+        return math(MathOptions.builder().name(name).args(args).build());
+    }
+
+    /**
+     * A stateless math operation: a function name plus its positional arguments.
+     *
+     * @param options A stateless math operation: a function name plus its positional arguments.
+     *
+     * @return The stateless math result
+     */
+    public MathResult math(MathOptions options) throws ApiException {
+        return api.math(new MathRequest()
+            .args(options.args)
+            .name(options.name));
     }
 
     /**

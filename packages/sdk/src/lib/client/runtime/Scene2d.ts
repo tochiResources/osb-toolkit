@@ -1,4 +1,5 @@
 import { Scene2dAPI } from '../../api/Scene2dAPI';
+import type { Camera2dInput } from '../../models/Camera2dInput';
 import type { Node2dInput } from '../../models/Node2dInput';
 import type { OsbLayer } from '../../models/OsbLayer';
 import type { OsbOrigin } from '../../models/OsbOrigin';
@@ -40,6 +41,15 @@ export class Scene2d {
             ? optionsOrChild
             : ({ child: optionsOrChild, scene: scene } as Scene2dAddChildOptions);
         return this.api.addChild(options);
+    }
+
+    /**
+     * Calls the Scene2d.createCamera bridge operation.
+     *
+     * @returns A new 2D camera value
+     */
+    async createCamera(): Promise<Camera2dInput> {
+        return this.api.createCamera();
     }
 
     /**

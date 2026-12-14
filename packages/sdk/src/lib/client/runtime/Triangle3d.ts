@@ -1,0 +1,57 @@
+import { Triangle3dAPI } from '../../api/Triangle3dAPI';
+import type { Node3dInput } from '../../models/Node3dInput';
+import type { Triangle3dCreateOptions } from '../options';
+import { isTriangle3dCreateOptions } from '../options';
+
+/**
+ * The clean `Triangle3d` client.
+ */
+export class Triangle3d {
+    constructor(private readonly api: Triangle3dAPI) {}
+
+    static instanceOf(value: unknown): value is Triangle3d {
+        return value instanceof Triangle3d;
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     *
+     * @returns A new 3D triangle node
+     */
+    async create(texturePath: string): Promise<Node3dInput>;
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @returns A new 3D triangle node
+     */
+    async create(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin id (`0..8`).
+     *
+     * @returns A new 3D triangle node
+     */
+    async create(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param options A `Triangle3d.create` request.
+     *
+     * @returns A new 3D triangle node
+     */
+    async create(options: Triangle3dCreateOptions): Promise<Node3dInput>;
+    async create(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, origin?: number | null): Promise<Node3dInput> {
+        const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
+            ? optionsOrTexturePath
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Triangle3dCreateOptions);
+        return this.api.create(options);
+    }
+}

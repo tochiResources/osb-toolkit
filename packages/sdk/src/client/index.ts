@@ -5,23 +5,35 @@ import {
   AudioAPI,
   Configuration,
   DiagnosticsAPI,
+  GeneratorAPI,
   HelpersAPI,
   ImageAPI,
   ImageGenAPI,
   MediaAPI,
+  Object2dAPI,
+  Object3dAPI,
   OptimizeAPI,
+  ProceduralAPI,
   Scene2dAPI,
   Scene3dAPI,
+  SubdivisionAPI,
+  TextAPI,
 } from '../lib';
 import {
   Audio,
   Diagnostics,
+  Generator as GeneratorClient,
   Image,
   ImageGen,
   Media,
+  Object2d,
+  Object3d,
   Optimize,
+  Procedural,
   Scene2d,
   Scene3d,
+  Subdivision,
+  Text,
 } from '../lib/client';
 import { createHelpers, type Helpers } from './helpers';
 import { createIO, type IO } from './io';
@@ -41,7 +53,27 @@ export {
   Scene3d,
   Layer,
   Sprite,
+  Procedural,
+  Subdivision,
+  Text,
 } from '../lib/client';
+export {
+  Animation,
+  Beatmap as BeatmapClient,
+  Camera2d,
+  Camera3d,
+  ControlPoint as ControlPointClient,
+  Line3d,
+  Mesh3d,
+  Node2d,
+  Node3d,
+  Object2d,
+  Object3d,
+  Sample,
+  Sprite2d,
+  Sprite3d,
+  Triangle3d,
+} from '../lib/client/runtime';
 export { Generator as GeneratorClient, Helpers as HelpersClient } from '../lib/client';
 export * from '../lib/client/options';
 export * from '../lib/models';
@@ -60,6 +92,8 @@ export interface Client {
   version(): string;
   /** The shared motion-graphics helper namespaces. */
   helpers: Helpers;
+  /** The generated clean Generator value/factory client. */
+  generator: GeneratorClient;
   /** The audio library: FFT and the loaded audio. */
   audio: Audio;
   /** The diagnostics library: storyboard and mapset analysis. */
@@ -76,6 +110,16 @@ export interface Client {
   scene2d: Scene2d;
   /** The 3D scene library: generate 2D command spans from a `Scene3d`. */
   scene3d: Scene3d;
+  /** The 2D object-value library. */
+  object2d: Object2d;
+  /** The 3D object-value library (including the parser). */
+  object3d: Object3d;
+  /** The sprite subdivision service. */
+  subdivision: Subdivision;
+  /** The procedural sprite service. */
+  procedural: Procedural;
+  /** The glyph-atlas text layout service. */
+  text: Text;
   /** The file-operations library (`osb-core`): the toolkit's filesystem API. */
   io: IO;
 }
@@ -89,6 +133,7 @@ export function createClient(configuration: Configuration = nativeConfiguration(
   return {
     version: (): string => native.version(),
     helpers: createHelpers(new HelpersAPI(configuration)),
+    generator: new GeneratorClient(new GeneratorAPI(configuration)),
     audio: new Audio(new AudioAPI(configuration)),
     diagnostics: new Diagnostics(new DiagnosticsAPI(configuration)),
     optimize: new Optimize(new OptimizeAPI(configuration)),
@@ -97,6 +142,11 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     media: new Media(new MediaAPI(configuration)),
     scene2d: new Scene2d(new Scene2dAPI(configuration)),
     scene3d: new Scene3d(new Scene3dAPI(configuration)),
+    object2d: new Object2d(new Object2dAPI(configuration)),
+    object3d: new Object3d(new Object3dAPI(configuration)),
+    subdivision: new Subdivision(new SubdivisionAPI(configuration)),
+    procedural: new Procedural(new ProceduralAPI(configuration)),
+    text: new Text(new TextAPI(configuration)),
     io: createIO(),
   };
 }

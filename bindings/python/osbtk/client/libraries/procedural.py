@@ -1,0 +1,60 @@
+from __future__ import annotations
+
+from ...api.procedural_api import ProceduralAPI
+from ...models.projection_context_input import ProjectionContextInput
+from ...models.sprite_generate_request import SpriteGenerateRequest
+from ...models.sprite_manifest_result import SpriteManifestResult
+from ...models.sprite_projection_input import SpriteProjectionInput
+from ...models.vector2 import Vector2
+from ..options import SpriteGenerateOptions, to_kwargs
+from typing import Any, Dict, List, Optional
+from typing import overload
+
+
+class Procedural:
+    """The clean `Procedural` client."""
+
+    def __init__(self, api: ProceduralAPI) -> None:
+        self._api = api
+
+    @staticmethod
+    def instance_of(value: object) -> bool:
+        return isinstance(value, Procedural)
+
+    @overload
+    def generate(self, anchor: List[float], bitmapSize: Vector2, context: ProjectionContextInput, outDir: str, projection: SpriteProjectionInput, sourcePath: str) -> SpriteManifestResult:
+        """A `Procedural.generate` request.
+
+        Args:
+            anchor: The sprite anchor in local `0..1` space.
+            bitmapSize: The source bitmap size.
+            context: The projected sprite context.
+            outDir: The output directory.
+            projection: The subdivision strategy.
+            sourcePath: The source sprite path.
+
+        Returns:
+            The generated sprite manifest
+        """
+        ...
+
+    @overload
+    def generate(self, options: SpriteGenerateOptions) -> SpriteManifestResult:
+        """A `Procedural.generate` request.
+
+        Args:
+            options: A `Procedural.generate` request.
+
+        Returns:
+            The generated sprite manifest
+        """
+        ...
+
+    def generate(self, *args: object, **kwargs: object) -> SpriteManifestResult:
+        """A `Procedural.generate` request.
+
+        Returns:
+            The generated sprite manifest
+        """
+        options = args[0] if args and isinstance(args[0], SpriteGenerateOptions) else SpriteGenerateOptions(*args, **kwargs)
+        return self._api.generate(SpriteGenerateRequest(**to_kwargs(options)))

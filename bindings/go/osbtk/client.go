@@ -48,13 +48,29 @@ type ClientAPI struct {
 
 	// API Services
 
+	AnimationAPI *AnimationService
+
 	AudioAPI *AudioService
+
+	BeatmapAPI *BeatmapService
+
+	Camera2dAPI *Camera2dService
+
+	Camera3dAPI *Camera3dService
+
+	ColorAPI *ColorService
+
+	CommandAPI *CommandService
+
+	ControlPointAPI *ControlPointService
 
 	CoreAPI *CoreService
 
 	CurveAPI *CurveService
 
 	DiagnosticsAPI *DiagnosticsService
+
+	EasingAPI *EasingService
 
 	GeneratorAPI *GeneratorService
 
@@ -64,19 +80,51 @@ type ClientAPI struct {
 
 	ImageGenAPI *ImageGenService
 
+	KeyframeAPI *KeyframeService
+
 	LayerAPI *LayerService
+
+	Line3dAPI *Line3dService
 
 	MediaAPI *MediaService
 
+	Mesh3dAPI *Mesh3dService
+
+	Node2dAPI *Node2dService
+
+	Node3dAPI *Node3dService
+
+	Object2dAPI *Object2dService
+
+	Object3dAPI *Object3dService
+
 	OptimizeAPI *OptimizeService
 
+	OriginAPI *OriginService
+
 	ParsingAPI *ParsingService
+
+	ProceduralAPI *ProceduralService
+
+	SampleAPI *SampleService
 
 	Scene2dAPI *Scene2dService
 
 	Scene3dAPI *Scene3dService
 
 	SpriteAPI *SpriteService
+
+	Sprite2dAPI *Sprite2dService
+
+	Sprite3dAPI *Sprite3dService
+
+	SubdivisionAPI *SubdivisionService
+
+	TextAPI *TextService
+
+	TimelineAPI *TimelineService
+
+	Triangle3dAPI *Triangle3dService
 }
 
 type service struct {
@@ -95,21 +143,45 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.common.client = c
 
 	// API Services
+	c.AnimationAPI = (*AnimationService)(&c.common)
 	c.AudioAPI = (*AudioService)(&c.common)
+	c.BeatmapAPI = (*BeatmapService)(&c.common)
+	c.Camera2dAPI = (*Camera2dService)(&c.common)
+	c.Camera3dAPI = (*Camera3dService)(&c.common)
+	c.ColorAPI = (*ColorService)(&c.common)
+	c.CommandAPI = (*CommandService)(&c.common)
+	c.ControlPointAPI = (*ControlPointService)(&c.common)
 	c.CoreAPI = (*CoreService)(&c.common)
 	c.CurveAPI = (*CurveService)(&c.common)
 	c.DiagnosticsAPI = (*DiagnosticsService)(&c.common)
+	c.EasingAPI = (*EasingService)(&c.common)
 	c.GeneratorAPI = (*GeneratorService)(&c.common)
 	c.HelpersAPI = (*HelpersService)(&c.common)
 	c.ImageAPI = (*ImageService)(&c.common)
 	c.ImageGenAPI = (*ImageGenService)(&c.common)
+	c.KeyframeAPI = (*KeyframeService)(&c.common)
 	c.LayerAPI = (*LayerService)(&c.common)
+	c.Line3dAPI = (*Line3dService)(&c.common)
 	c.MediaAPI = (*MediaService)(&c.common)
+	c.Mesh3dAPI = (*Mesh3dService)(&c.common)
+	c.Node2dAPI = (*Node2dService)(&c.common)
+	c.Node3dAPI = (*Node3dService)(&c.common)
+	c.Object2dAPI = (*Object2dService)(&c.common)
+	c.Object3dAPI = (*Object3dService)(&c.common)
 	c.OptimizeAPI = (*OptimizeService)(&c.common)
+	c.OriginAPI = (*OriginService)(&c.common)
 	c.ParsingAPI = (*ParsingService)(&c.common)
+	c.ProceduralAPI = (*ProceduralService)(&c.common)
+	c.SampleAPI = (*SampleService)(&c.common)
 	c.Scene2dAPI = (*Scene2dService)(&c.common)
 	c.Scene3dAPI = (*Scene3dService)(&c.common)
 	c.SpriteAPI = (*SpriteService)(&c.common)
+	c.Sprite2dAPI = (*Sprite2dService)(&c.common)
+	c.Sprite3dAPI = (*Sprite3dService)(&c.common)
+	c.SubdivisionAPI = (*SubdivisionService)(&c.common)
+	c.TextAPI = (*TextService)(&c.common)
+	c.TimelineAPI = (*TimelineService)(&c.common)
+	c.Triangle3dAPI = (*Triangle3dService)(&c.common)
 
 	return c
 }

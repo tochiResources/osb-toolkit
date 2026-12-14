@@ -979,6 +979,133 @@ public class CurveAPI {
         return localVarCall;
     }
     /**
+     * Build call for flatten
+     * @param curveRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The flattened polyline </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flattenCall(@javax.annotation.Nonnull CurveRequest curveRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = curveRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Curve.flatten";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call flattenValidateBeforeCall(@javax.annotation.Nonnull CurveRequest curveRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'curveRequest' is set
+        if (curveRequest == null) {
+            throw new ApiException("Missing the required parameter 'curveRequest' when calling flatten(Async)");
+        }
+
+        return flattenCall(curveRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param curveRequest  (required)
+     * @return PointListResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The flattened polyline </td><td>  -  </td></tr>
+     </table>
+     */
+    public PointListResult flatten(@javax.annotation.Nonnull CurveRequest curveRequest) throws ApiException {
+        ApiResponse<PointListResult> localVarResp = _flattenWithHttpInfo(curveRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param curveRequest  (required)
+     * @return ApiResponse&lt;PointListResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The flattened polyline </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<PointListResult> _flattenWithHttpInfo(@javax.annotation.Nonnull CurveRequest curveRequest) throws ApiException {
+        okhttp3.Call localVarCall = flattenValidateBeforeCall(curveRequest, null);
+        Type localVarReturnType = new TypeToken<PointListResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param curveRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The flattened polyline </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flattenAsync(@javax.annotation.Nonnull CurveRequest curveRequest, final ApiCallback<PointListResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = flattenValidateBeforeCall(curveRequest, _callback);
+        Type localVarReturnType = new TypeToken<PointListResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for length
      * @param curveRequest  (required)
      * @param _callback Callback for upload/download progress

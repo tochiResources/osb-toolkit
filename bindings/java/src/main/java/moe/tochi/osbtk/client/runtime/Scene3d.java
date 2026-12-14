@@ -3,17 +3,30 @@ package moe.tochi.osbtk.client.runtime;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.Scene3dAPI;
 import moe.tochi.osbtk.model.BakedStoryboard;
+import moe.tochi.osbtk.model.Camera3dCreateRequest;
+import moe.tochi.osbtk.model.Camera3dInput;
+import moe.tochi.osbtk.model.Camera3dKind;
+import moe.tochi.osbtk.model.Line3dCreateRequest;
+import moe.tochi.osbtk.model.Mesh3dCreateRequest;
+import moe.tochi.osbtk.model.Node3dCreateRequest;
 import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Scene3dAddChildRequest;
 import moe.tochi.osbtk.model.Scene3dCreateSpriteRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
 import moe.tochi.osbtk.model.Scene3dInput;
 import moe.tochi.osbtk.model.Scene3dTimeRangeRequest;
 import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
+import moe.tochi.osbtk.model.Triangle3dCreateRequest;
+import moe.tochi.osbtk.client.Camera3dCreateOptions;
+import moe.tochi.osbtk.client.Line3dCreateOptions;
+import moe.tochi.osbtk.client.Mesh3dCreateOptions;
+import moe.tochi.osbtk.client.Node3dCreateOptions;
 import moe.tochi.osbtk.client.Scene3dAddChildOptions;
 import moe.tochi.osbtk.client.Scene3dCreateSpriteOptions;
 import moe.tochi.osbtk.client.Scene3dGenerateOptions;
 import moe.tochi.osbtk.client.Scene3dTimeRangeOptions;
+import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
 
 /**
@@ -56,12 +69,162 @@ public final class Scene3d {
     }
 
     /**
-     * Calls the Scene3d.createNode bridge operation.
+     * A `Camera3d.create` request.
+     *
+     * @return A new 3D camera value
+     */
+    public Camera3dInput createCamera() throws ApiException {
+        return createCamera(Camera3dCreateOptions.builder().build());
+    }
+
+    /**
+     * A `Camera3d.create` request.
+     *
+     * @param kind The camera projection (default perspective).
+     *
+     * @return A new 3D camera value
+     */
+    public Camera3dInput createCamera(Camera3dKind kind) throws ApiException {
+        return createCamera(Camera3dCreateOptions.builder().kind(kind).build());
+    }
+
+    /**
+     * A `Camera3d.create` request.
+     *
+     * @param options A `Camera3d.create` request.
+     *
+     * @return A new 3D camera value
+     */
+    public Camera3dInput createCamera(Camera3dCreateOptions options) throws ApiException {
+        return api.createCamera(new Camera3dCreateRequest()
+            .kind(options.kind));
+    }
+
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param texturePath The line texture path.
+     *
+     * @return A new 3D line node
+     */
+    public Node3dInput createLine(String texturePath) throws ApiException {
+        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return A new 3D line node
+     */
+    public Node3dInput createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin id (`0..8`).
+     *
+     * @return A new 3D line node
+     */
+    public Node3dInput createLine(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param options A `Line3d.create` request.
+     *
+     * @return A new 3D line node
+     */
+    public Node3dInput createLine(Line3dCreateOptions options) throws ApiException {
+        return api.createLine(new Line3dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .origin(options.origin)
+            .texturePath(options.texturePath));
+    }
+
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @return A new 3D mesh node
+     */
+    public Node3dInput createMesh() throws ApiException {
+        return createMesh(Mesh3dCreateOptions.builder().build());
+    }
+
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @param name A label for debugging.
+     *
+     * @return A new 3D mesh node
+     */
+    public Node3dInput createMesh(String name) throws ApiException {
+        return createMesh(Mesh3dCreateOptions.builder().name(name).build());
+    }
+
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @param options A `Mesh3d.create` request.
+     *
+     * @return A new 3D mesh node
+     */
+    public Node3dInput createMesh(Mesh3dCreateOptions options) throws ApiException {
+        return api.createMesh(new Mesh3dCreateRequest()
+            .name(options.name));
+    }
+
+    /**
+     * A `Node3d.create` request: an empty group node.
      *
      * @return A new 3D node
      */
     public Node3dInput createNode() throws ApiException {
-        return api.createNode();
+        return createNode(Node3dCreateOptions.builder().build());
+    }
+
+    /**
+     * A `Node3d.create` request: an empty group node.
+     *
+     * @param layer The osu! layer this node writes to.
+     *
+     * @return A new 3D node
+     */
+    public Node3dInput createNode(OsbLayer layer) throws ApiException {
+        return createNode(Node3dCreateOptions.builder().layer(layer).build());
+    }
+
+    /**
+     * A `Node3d.create` request: an empty group node.
+     *
+     * @param layer The osu! layer this node writes to.
+     * @param name A label for debugging.
+     *
+     * @return A new 3D node
+     */
+    public Node3dInput createNode(OsbLayer layer, String name) throws ApiException {
+        return createNode(Node3dCreateOptions.builder().layer(layer).name(name).build());
+    }
+
+    /**
+     * A `Node3d.create` request: an empty group node.
+     *
+     * @param options A `Node3d.create` request: an empty group node.
+     *
+     * @return A new 3D node
+     */
+    public Node3dInput createNode(Node3dCreateOptions options) throws ApiException {
+        return api.createNode(new Node3dCreateRequest()
+            .layer(options.layer)
+            .name(options.name));
     }
 
     /**
@@ -110,6 +273,56 @@ public final class Scene3d {
     public Node3dInput createSprite(Scene3dCreateSpriteOptions options) throws ApiException {
         return api.createSprite(new Scene3dCreateSpriteRequest()
             .additive(options.additive)
+            .origin(options.origin)
+            .texturePath(options.texturePath));
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput createTriangle(String texturePath) throws ApiException {
+        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin id (`0..8`).
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param options A `Triangle3d.create` request.
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput createTriangle(Triangle3dCreateOptions options) throws ApiException {
+        return api.createTriangle(new Triangle3dCreateRequest()
+            .bitmapSize(options.bitmapSize)
             .origin(options.origin)
             .texturePath(options.texturePath));
     }

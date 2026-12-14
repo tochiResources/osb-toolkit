@@ -346,6 +346,15 @@ pub struct LineIntersectOptions {
     pub b2: models::Vector2,
 }
 
+/// A `Node3d.create` request: an empty group node.
+#[derive(Clone, Debug)]
+pub struct Node3dCreateOptions {
+    /// The osu! layer this node writes to.
+    pub layer: Option<models::OsbLayer>,
+    /// A label for debugging.
+    pub name: Option<String>,
+}
+
 /// An `.osb` optimization request.
 #[derive(Clone, Debug)]
 pub struct OptimizeOptions {
@@ -983,7 +992,7 @@ impl Scene3d {
         })
     }
 
-    pub fn create_node(&self) -> Result<models::Node3dInput, Error> {
+    pub fn create_node(&self, options: Node3dCreateOptions) -> Result<models::Node3dInput, Error> {
         crate::Client::scene3d_create_node()
     }
 

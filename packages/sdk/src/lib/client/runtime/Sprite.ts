@@ -376,6 +376,10 @@ export class Sprite {
         return (await this.stateAt(time)).additive;
     }
 
+    async anchorAt(time: number): Promise<{ x: number; y: number }> {
+        return (await this.stateAt(time)).anchor;
+    }
+
     async setAnchor(anchor: { x: number; y: number }): Promise<void> {
         await this.anchor(0, anchor);
     }

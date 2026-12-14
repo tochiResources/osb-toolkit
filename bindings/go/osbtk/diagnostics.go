@@ -21,6 +21,115 @@ import (
 // DiagnosticsService DiagnosticsAPI service
 type DiagnosticsService service
 
+type DiagnosticsAPIDiagnoseBeatmapRequest struct {
+	ctx                    context.Context
+	ApiService             *DiagnosticsService
+	diagnoseBeatmapRequest *DiagnoseBeatmapRequest
+}
+
+func (r DiagnosticsAPIDiagnoseBeatmapRequest) DiagnoseBeatmapRequest(diagnoseBeatmapRequest DiagnoseBeatmapRequest) DiagnosticsAPIDiagnoseBeatmapRequest {
+	r.diagnoseBeatmapRequest = &diagnoseBeatmapRequest
+	return r
+}
+
+func (r DiagnosticsAPIDiagnoseBeatmapRequest) Execute() (*DiagnosticReport, *http.Response, error) {
+	return r.ApiService.diagnoseBeatmapExecute(r)
+}
+
+/*
+DiagnoseBeatmap Method for DiagnoseBeatmap
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return DiagnosticsAPIDiagnoseBeatmapRequest
+*/
+func (a *DiagnosticsService) DiagnoseBeatmap(ctx context.Context) DiagnosticsAPIDiagnoseBeatmapRequest {
+	return DiagnosticsAPIDiagnoseBeatmapRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return DiagnosticReport
+func (a *DiagnosticsService) diagnoseBeatmapExecute(r DiagnosticsAPIDiagnoseBeatmapRequest) (*DiagnosticReport, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DiagnosticReport
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DiagnosticsService.DiagnoseBeatmap")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Diagnostics.diagnoseBeatmap"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.diagnoseBeatmapRequest == nil {
+		return localVarReturnValue, nil, reportError("diagnoseBeatmapRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.diagnoseBeatmapRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DiagnosticsAPIDiagnoseOsbRequest struct {
 	ctx         context.Context
 	ApiService  *DiagnosticsService
@@ -202,6 +311,115 @@ func (a *DiagnosticsService) diagnoseOsuExecute(r DiagnosticsAPIDiagnoseOsuReque
 	}
 	// body params
 	localVarPostBody = r.textRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DiagnosticsAPIDiagnoseStoryboardRequest struct {
+	ctx                       context.Context
+	ApiService                *DiagnosticsService
+	diagnoseStoryboardRequest *DiagnoseStoryboardRequest
+}
+
+func (r DiagnosticsAPIDiagnoseStoryboardRequest) DiagnoseStoryboardRequest(diagnoseStoryboardRequest DiagnoseStoryboardRequest) DiagnosticsAPIDiagnoseStoryboardRequest {
+	r.diagnoseStoryboardRequest = &diagnoseStoryboardRequest
+	return r
+}
+
+func (r DiagnosticsAPIDiagnoseStoryboardRequest) Execute() (*DiagnosticReport, *http.Response, error) {
+	return r.ApiService.diagnoseStoryboardExecute(r)
+}
+
+/*
+DiagnoseStoryboard Method for DiagnoseStoryboard
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return DiagnosticsAPIDiagnoseStoryboardRequest
+*/
+func (a *DiagnosticsService) DiagnoseStoryboard(ctx context.Context) DiagnosticsAPIDiagnoseStoryboardRequest {
+	return DiagnosticsAPIDiagnoseStoryboardRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return DiagnosticReport
+func (a *DiagnosticsService) diagnoseStoryboardExecute(r DiagnosticsAPIDiagnoseStoryboardRequest) (*DiagnosticReport, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DiagnosticReport
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DiagnosticsService.DiagnoseStoryboard")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Diagnostics.diagnoseStoryboard"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.diagnoseStoryboardRequest == nil {
+		return localVarReturnValue, nil, reportError("diagnoseStoryboardRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.diagnoseStoryboardRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

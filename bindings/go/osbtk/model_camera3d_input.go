@@ -17,7 +17,7 @@ import (
 // checks if the Camera3dInput type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Camera3dInput{}
 
-// Camera3dInput A keyframed perspective camera.
+// Camera3dInput A keyframed 3D camera (perspective or orthographic).
 type Camera3dInput struct {
 	// Depth-of-field focus keyframes.
 	DofFocus []Keyframe1 `json:"dofFocus,omitempty"`
@@ -27,10 +27,16 @@ type Camera3dInput struct {
 	DofRange []Keyframe1 `json:"dofRange,omitempty"`
 	// Far-clip keyframes.
 	FarClip []Keyframe1 `json:"farClip,omitempty"`
+	// Far-fade keyframes.
+	FarFade []Keyframe1 `json:"farFade,omitempty"`
 	// Horizontal FOV keyframes (degrees).
 	HorizontalFov []Keyframe1 `json:"horizontalFov,omitempty"`
+	// The projection kind (default perspective).
+	Kind NullableCamera3dKind `json:"kind,omitempty"`
 	// Near-clip keyframes.
 	NearClip []Keyframe1 `json:"nearClip,omitempty"`
+	// Near-fade keyframes.
+	NearFade []Keyframe1 `json:"nearFade,omitempty"`
 	// Camera position keyframes.
 	Position []Keyframe3 `json:"position,omitempty"`
 	// The output resolution `[width, height]`.
@@ -43,6 +49,8 @@ type Camera3dInput struct {
 	Up []Keyframe3 `json:"up,omitempty"`
 	// Vertical FOV keyframes (degrees).
 	VerticalFov []Keyframe1 `json:"verticalFov,omitempty"`
+	// Orthographic view-height keyframes in world units.
+	ViewHeight []Keyframe1 `json:"viewHeight,omitempty"`
 }
 
 // NewCamera3dInput instantiates a new Camera3dInput object
@@ -190,6 +198,38 @@ func (o *Camera3dInput) SetFarClip(v []Keyframe1) {
 	o.FarClip = v
 }
 
+// GetFarFade returns the FarFade field value if set, zero value otherwise.
+func (o *Camera3dInput) GetFarFade() []Keyframe1 {
+	if o == nil || IsNil(o.FarFade) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.FarFade
+}
+
+// GetFarFadeOk returns a tuple with the FarFade field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Camera3dInput) GetFarFadeOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.FarFade) {
+		return nil, false
+	}
+	return o.FarFade, true
+}
+
+// HasFarFade returns a boolean if a field has been set.
+func (o *Camera3dInput) HasFarFade() bool {
+	if o != nil && !IsNil(o.FarFade) {
+		return true
+	}
+
+	return false
+}
+
+// SetFarFade gets a reference to the given []Keyframe1 and assigns it to the FarFade field.
+func (o *Camera3dInput) SetFarFade(v []Keyframe1) {
+	o.FarFade = v
+}
+
 // GetHorizontalFov returns the HorizontalFov field value if set, zero value otherwise.
 func (o *Camera3dInput) GetHorizontalFov() []Keyframe1 {
 	if o == nil || IsNil(o.HorizontalFov) {
@@ -222,6 +262,49 @@ func (o *Camera3dInput) SetHorizontalFov(v []Keyframe1) {
 	o.HorizontalFov = v
 }
 
+// GetKind returns the Kind field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera3dInput) GetKind() Camera3dKind {
+	if o == nil || IsNil(o.Kind.Get()) {
+		var ret Camera3dKind
+		return ret
+	}
+	return *o.Kind.Get()
+}
+
+// GetKindOk returns a tuple with the Kind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera3dInput) GetKindOk() (*Camera3dKind, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Kind.Get(), o.Kind.IsSet()
+}
+
+// HasKind returns a boolean if a field has been set.
+func (o *Camera3dInput) HasKind() bool {
+	if o != nil && o.Kind.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetKind gets a reference to the given NullableCamera3dKind and assigns it to the Kind field.
+func (o *Camera3dInput) SetKind(v Camera3dKind) {
+	o.Kind.Set(&v)
+}
+
+// SetKindNil sets the value for Kind to be an explicit nil
+func (o *Camera3dInput) SetKindNil() {
+	o.Kind.Set(nil)
+}
+
+// UnsetKind ensures that no value is present for Kind, not even an explicit nil
+func (o *Camera3dInput) UnsetKind() {
+	o.Kind.Unset()
+}
+
 // GetNearClip returns the NearClip field value if set, zero value otherwise.
 func (o *Camera3dInput) GetNearClip() []Keyframe1 {
 	if o == nil || IsNil(o.NearClip) {
@@ -252,6 +335,38 @@ func (o *Camera3dInput) HasNearClip() bool {
 // SetNearClip gets a reference to the given []Keyframe1 and assigns it to the NearClip field.
 func (o *Camera3dInput) SetNearClip(v []Keyframe1) {
 	o.NearClip = v
+}
+
+// GetNearFade returns the NearFade field value if set, zero value otherwise.
+func (o *Camera3dInput) GetNearFade() []Keyframe1 {
+	if o == nil || IsNil(o.NearFade) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.NearFade
+}
+
+// GetNearFadeOk returns a tuple with the NearFade field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Camera3dInput) GetNearFadeOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.NearFade) {
+		return nil, false
+	}
+	return o.NearFade, true
+}
+
+// HasNearFade returns a boolean if a field has been set.
+func (o *Camera3dInput) HasNearFade() bool {
+	if o != nil && !IsNil(o.NearFade) {
+		return true
+	}
+
+	return false
+}
+
+// SetNearFade gets a reference to the given []Keyframe1 and assigns it to the NearFade field.
+func (o *Camera3dInput) SetNearFade(v []Keyframe1) {
+	o.NearFade = v
 }
 
 // GetPosition returns the Position field value if set, zero value otherwise.
@@ -447,6 +562,38 @@ func (o *Camera3dInput) SetVerticalFov(v []Keyframe1) {
 	o.VerticalFov = v
 }
 
+// GetViewHeight returns the ViewHeight field value if set, zero value otherwise.
+func (o *Camera3dInput) GetViewHeight() []Keyframe1 {
+	if o == nil || IsNil(o.ViewHeight) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.ViewHeight
+}
+
+// GetViewHeightOk returns a tuple with the ViewHeight field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Camera3dInput) GetViewHeightOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.ViewHeight) {
+		return nil, false
+	}
+	return o.ViewHeight, true
+}
+
+// HasViewHeight returns a boolean if a field has been set.
+func (o *Camera3dInput) HasViewHeight() bool {
+	if o != nil && !IsNil(o.ViewHeight) {
+		return true
+	}
+
+	return false
+}
+
+// SetViewHeight gets a reference to the given []Keyframe1 and assigns it to the ViewHeight field.
+func (o *Camera3dInput) SetViewHeight(v []Keyframe1) {
+	o.ViewHeight = v
+}
+
 func (o Camera3dInput) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -469,11 +616,20 @@ func (o Camera3dInput) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FarClip) {
 		toSerialize["farClip"] = o.FarClip
 	}
+	if !IsNil(o.FarFade) {
+		toSerialize["farFade"] = o.FarFade
+	}
 	if !IsNil(o.HorizontalFov) {
 		toSerialize["horizontalFov"] = o.HorizontalFov
 	}
+	if o.Kind.IsSet() {
+		toSerialize["kind"] = o.Kind.Get()
+	}
 	if !IsNil(o.NearClip) {
 		toSerialize["nearClip"] = o.NearClip
+	}
+	if !IsNil(o.NearFade) {
+		toSerialize["nearFade"] = o.NearFade
 	}
 	if !IsNil(o.Position) {
 		toSerialize["position"] = o.Position
@@ -492,6 +648,9 @@ func (o Camera3dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.VerticalFov) {
 		toSerialize["verticalFov"] = o.VerticalFov
+	}
+	if !IsNil(o.ViewHeight) {
+		toSerialize["viewHeight"] = o.ViewHeight
 	}
 	return toSerialize, nil
 }

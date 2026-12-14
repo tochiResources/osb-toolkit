@@ -22,6 +22,17 @@ func IsDiagnostics(value any) bool {
 	return ok
 }
 
+// DiagnoseBeatmap: A diagnostics request for the beatmap model.
+//
+// ctx: The request context.
+// options: A diagnostics request for the beatmap model.
+//
+// returns: Diagnostics for the beatmap model
+func (c *Diagnostics) DiagnoseBeatmap(ctx context.Context, options clean.DiagnoseBeatmapOptions) (*osbtk.DiagnosticReport, *http.Response, error) {
+	body := osbtk.NewDiagnoseBeatmapRequest(options.Beatmap)
+	return c.api.DiagnoseBeatmap(ctx).DiagnoseBeatmapRequest(*body).Execute()
+}
+
 // DiagnoseOsb: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // ctx: The request context.
@@ -42,4 +53,15 @@ func (c *Diagnostics) DiagnoseOsb(ctx context.Context, options clean.TextOptions
 func (c *Diagnostics) DiagnoseOsu(ctx context.Context, options clean.TextOptions) (*osbtk.DiagnosticReport, *http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	return c.api.DiagnoseOsu(ctx).TextRequest(*body).Execute()
+}
+
+// DiagnoseStoryboard: A diagnostics request for the storyboard model.
+//
+// ctx: The request context.
+// options: A diagnostics request for the storyboard model.
+//
+// returns: Diagnostics for the storyboard model
+func (c *Diagnostics) DiagnoseStoryboard(ctx context.Context, options clean.DiagnoseStoryboardOptions) (*osbtk.DiagnosticReport, *http.Response, error) {
+	body := osbtk.NewDiagnoseStoryboardRequest(options.Storyboard)
+	return c.api.DiagnoseStoryboard(ctx).DiagnoseStoryboardRequest(*body).Execute()
 }

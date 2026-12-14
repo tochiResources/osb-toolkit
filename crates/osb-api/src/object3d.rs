@@ -50,7 +50,7 @@ pub struct ParseObjRequest {
     pub text: String,
     /// Parsing/material options.
     #[serde(default)]
-    pub options: ObjParseOptionsInput,
+    pub parse_options: ObjParseOptionsInput,
 }
 
 /// A binary STL/GLB parsing request.
@@ -61,7 +61,7 @@ pub struct ParseBytesRequest {
     pub bytes: Vec<u8>,
     /// Parsing/material options.
     #[serde(default)]
-    pub options: ObjParseOptionsInput,
+    pub parse_options: ObjParseOptionsInput,
 }
 
 /// The parsed mesh as a 3D mesh node ready to add to a scene.
@@ -318,7 +318,7 @@ pub struct TextLayoutRequest {
     pub atlas: GlyphAtlasInput,
     /// The layout options.
     #[serde(default)]
-    pub options: TextOptionsInput,
+    pub layout_options: TextOptionsInput,
 }
 
 /// One laid-out glyph.

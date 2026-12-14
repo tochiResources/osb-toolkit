@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client.runtime;
 
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.Scene2dAPI;
+import moe.tochi.osbtk.model.Camera2dInput;
 import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -57,6 +58,15 @@ public final class Scene2d {
         return api.addChild(new Scene2dAddChildRequest()
             .child(options.child)
             .scene(options.scene));
+    }
+
+    /**
+     * Calls the Scene2d.createCamera bridge operation.
+     *
+     * @return A new 2D camera value
+     */
+    public Camera2dInput createCamera() throws ApiException {
+        return api.createCamera();
     }
 
     /**

@@ -1,0 +1,102 @@
+import { Node2dAPI } from '../../api/Node2dAPI';
+import type { Node2dInput } from '../../models/Node2dInput';
+import type { OsbLayer } from '../../models/OsbLayer';
+import type { TimeRangeResult } from '../../models/TimeRangeResult';
+import type { Node2dAddChildOptions, Node2dCreateOptions, Node2dTimeRangeOptions } from '../options';
+import { isNode2dAddChildOptions, isNode2dCreateOptions, isNode2dTimeRangeOptions } from '../options';
+
+/**
+ * The clean `Node2d` client.
+ */
+export class Node2d {
+    constructor(private readonly api: Node2dAPI) {}
+
+    static instanceOf(value: unknown): value is Node2d {
+        return value instanceof Node2d;
+    }
+
+    /**
+     * A `Node2d.addChild` request.
+     *
+     * @param child The child to append.
+     * @param node The node to update.
+     *
+     * @returns The updated 2D node
+     */
+    async addChild(child: Node2dInput, node: Node2dInput): Promise<Node2dInput>;
+    /**
+     * A `Node2d.addChild` request.
+     *
+     * @param options A `Node2d.addChild` request.
+     *
+     * @returns The updated 2D node
+     */
+    async addChild(options: Node2dAddChildOptions): Promise<Node2dInput>;
+    async addChild(optionsOrChild?: Node2dAddChildOptions | Node2dInput, node?: Node2dInput): Promise<Node2dInput> {
+        const options: Node2dAddChildOptions = isNode2dAddChildOptions(optionsOrChild)
+            ? optionsOrChild
+            : ({ child: optionsOrChild, node: node } as Node2dAddChildOptions);
+        return this.api.addChild(options);
+    }
+
+    /**
+     * A `Node2d.create` request.
+     *
+     * @returns An empty 2D group node
+     */
+    async create(): Promise<Node2dInput>;
+    /**
+     * A `Node2d.create` request.
+     *
+     * @param layer The osu! layer this node writes to.
+     *
+     * @returns An empty 2D group node
+     */
+    async create(layer: OsbLayer | null): Promise<Node2dInput>;
+    /**
+     * A `Node2d.create` request.
+     *
+     * @param layer The osu! layer this node writes to.
+     * @param name A label for debugging.
+     *
+     * @returns An empty 2D group node
+     */
+    async create(layer: OsbLayer | null, name: string | null): Promise<Node2dInput>;
+    /**
+     * A `Node2d.create` request.
+     *
+     * @param options A `Node2d.create` request.
+     *
+     * @returns An empty 2D group node
+     */
+    async create(options: Node2dCreateOptions): Promise<Node2dInput>;
+    async create(optionsOrLayer?: Node2dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node2dInput> {
+        const options: Node2dCreateOptions = isNode2dCreateOptions(optionsOrLayer)
+            ? optionsOrLayer
+            : ({ layer: optionsOrLayer, name: name } as Node2dCreateOptions);
+        return this.api.create(options);
+    }
+
+    /**
+     * A `Node2d.timeRange` request.
+     *
+     * @param node The node to inspect.
+     *
+     * @returns The node's keyframed span
+     */
+    async timeRange(node: Node2dInput): Promise<TimeRangeResult>;
+    /**
+     * A `Node2d.timeRange` request.
+     *
+     * @param options A `Node2d.timeRange` request.
+     *
+     * @returns The node's keyframed span
+     */
+    async timeRange(options: Node2dTimeRangeOptions): Promise<TimeRangeResult>;
+    async timeRange(optionsOrNode?: Node2dTimeRangeOptions | Node2dInput): Promise<TimeRangeResult> {
+        const options: Node2dTimeRangeOptions = isNode2dTimeRangeOptions(optionsOrNode)
+            ? optionsOrNode
+            : ({ node: optionsOrNode } as Node2dTimeRangeOptions);
+        return this.api.timeRange(options);
+    }
+}

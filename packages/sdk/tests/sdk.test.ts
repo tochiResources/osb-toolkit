@@ -41,6 +41,32 @@ describe('@tochii/osb-sdk-js', () => {
     expect(beatmap.hitObjects[0]?.kind).toBe('Circle');
   });
 
+  it('exposes the generated scene, object and text surfaces', async () => {
+    const sprite = await osb.generator.createSprite('scene3d', 'sb/dot.png');
+    expect(sprite.node3d?.kind).toBe('sprite');
+    const storyboard = await osb.generator.generateScene({
+      scene3d: {
+        nodes: [sprite.node3d!],
+        camera: { position: [{ time: 0, value: [0, 0, 5] }] },
+        options: { endTime: 0 },
+      },
+    });
+    expect(storyboard.layers.length).toBeGreaterThan(0);
+
+    const mesh = await osb.object3d.parseObj('v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n');
+    expect(mesh.kind).toBe('mesh');
+    expect(mesh.vertices).toHaveLength(3);
+
+    const layout = await osb.text.layout({
+      text: 'a',
+      atlas: {
+        lineHeight: 10,
+        glyphs: { a: { sprite: 'sb/a.png', width: 10, height: 10 } },
+      },
+    });
+    expect(layout.glyphs).toHaveLength(1);
+  });
+
   it('exposes the non-runtime Core subpath', async () => {
     const beatmap = await Parsing.parseOsu({ text: OSU });
     expect(beatmap.audioFilename).toBe('song.mp3');

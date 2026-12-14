@@ -121,6 +121,7 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const isLayer = tag === 'Layer';
   const isSprite = tag === 'Sprite';
+  const isBound = isSprite || tag === 'Animation';
   let args = '';
   let call = '';
   let statement: string;
@@ -135,11 +136,13 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
       : `{ layerHandle: this.handle }`;
     const segment = hasOptions ? `{ layer: this.handle, ...options }` : `{ layer: this.handle }`;
     call = op.body?.startsWith('Create') ? body : segment;
-  } else if (isSprite && option) {
+  } else if (isBound && option) {
     args = hasOptions ? `options: ${option.name}` : '';
     call = hasOptions
       ? `{ layer: this.layer, sprite: this.sprite, ...options }`
       : `{ layer: this.layer, sprite: this.sprite }`;
+  } else if (isBound && op.body === 'HandleRequest') {
+    call = '{ layer: this.layer, sprite: this.sprite }';
   } else if (option) {
     args = hasOptions ? `options: ${option.name}` : '';
     call = hasOptions ? 'options' : '{}';
@@ -162,7 +165,12 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
     statement = `        return this.api.${apiMethod}(${call});`;
   }
 
-  const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
+  const overload =
+    option &&
+    option.properties.length > 0 &&
+    !option.properties.some(property => property.type === tag)
+      ? orderedProperties(option)
+      : [];
   if (overload.length === 0) {
     const params =
       isLayer && op.body === 'HandleRequest'
@@ -306,6 +314,9 @@ function tsSpriteExtras(): string {
     `    async additiveAt(time: number): Promise<boolean> {
         return (await this.stateAt(time)).additive;
     }`,
+    `    async anchorAt(time: number): Promise<${point}> {
+        return (await this.stateAt(time)).anchor;
+    }`,
     `    async setAnchor(anchor: ${point}): Promise<void> {
         await this.anchor(0, anchor);
     }`,
@@ -322,7 +333,7 @@ function emitTypeScript(contract: Contract): void {
     const outDir = join(dir, section);
     mkdirSync(outDir, { recursive: true });
     const isLayer = tag === 'Layer';
-    const bound = isLayer || tag === 'Sprite';
+    const bound = isLayer || tag === 'Sprite' || tag === 'Animation';
     const results = new Set<string>();
     for (const op of operations) {
       const info = cleanResultInfo(tag, op);
@@ -337,7 +348,10 @@ function emitTypeScript(contract: Contract): void {
     }
     const imports = [
       `import { ${tag}API } from '../../api/${tag}API';`,
-      ...[...results].sort().map(type => `import type { ${type} } from '../../models/${type}';`),
+      ...[...results]
+        .filter(type => type !== tag)
+        .sort()
+        .map(type => `import type { ${type} } from '../../models/${type}';`),
       ...(isLayer
         ? [
             `import type { SpriteAPI } from '../../api/SpriteAPI';`,

@@ -362,9 +362,22 @@ function rustRuntimeBody(tag: string, op: Operation): string {
   }
 }
 
-/** Whether an operation belongs on the stateless Rust clean surface. */
-function isRustCleanOp(_tag: string, _op: Operation): boolean {
-  return true;
+/**
+ * Whether the Rust clean emitter has a typed body for an operation. The Rust
+ * clean layer is completed in R5; until then unsupported new operations stay in
+ * the raw generated client/models rather than breaking the whole SDK pipeline.
+ */
+function isRustCleanOp(tag: string, op: Operation): boolean {
+  try {
+    if ((rustRuntimeTags as readonly string[]).includes(tag)) {
+      rustRuntimeBody(tag, op);
+    } else {
+      rustBody(tag, op);
+    }
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function rustFieldName(tag: string): string {
@@ -424,6 +437,7 @@ ${methods}
 
 function emitRuntimeClass(tag: string, operations: Operation[], contract: Contract): string {
   const methods = operations
+    .filter(op => isRustCleanOp(tag, op))
     .map(op => rustRuntimeMethod(tag, op, optionFor(contract, op)))
     .join('\n\n');
   if (tag === 'Generator') {

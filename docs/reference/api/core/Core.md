@@ -77,6 +77,23 @@ storyboard area.
 | `rotation` | `number` | yes | The rotation in radians. |
 | `origin` | `Vector2` | yes | The anchor offset (from `GetOriginVector`). |
 
+### `math`
+
+```ts
+math(name: string): MathResult
+math(name: string, args: unknown[]): MathResult
+math(options: MathOptions): MathResult
+```
+
+**Options — `MathOptions`**
+
+A stateless math operation: a function name plus its positional arguments.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | yes | The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`. |
+| `args` | `unknown[]` | no | The positional arguments (numbers, vectors, matrices, quaternions, ...). |
+
 ### `version`
 
 ```ts

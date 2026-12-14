@@ -1,0 +1,62 @@
+package runtime
+
+import (
+	"context"
+	"net/http"
+
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+)
+
+// Node2d is the clean high-level client.
+type Node2d struct {
+	api *osbtk.Node2dService
+}
+
+func NewNode2d(api *osbtk.Node2dService) *Node2d {
+	return &Node2d{api: api}
+}
+
+func IsNode2d(value any) bool {
+	_, ok := value.(*Node2d)
+	return ok
+}
+
+// AddChild: A `Node2d.addChild` request.
+//
+// ctx: The request context.
+// options: A `Node2d.addChild` request.
+//
+// returns: The updated 2D node
+func (c *Node2d) AddChild(ctx context.Context, options clean.Node2dAddChildOptions) (*osbtk.Node2dInput, *http.Response, error) {
+	body := osbtk.NewNode2dAddChildRequest(options.Child, options.Node)
+	return c.api.AddChild(ctx).Node2dAddChildRequest(*body).Execute()
+}
+
+// Create: A `Node2d.create` request.
+//
+// ctx: The request context.
+// options: A `Node2d.create` request.
+//
+// returns: An empty 2D group node
+func (c *Node2d) Create(ctx context.Context, options clean.Node2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
+	body := osbtk.NewNode2dCreateRequest()
+	if options.Layer != nil {
+		body.SetLayer(*options.Layer)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.Create(ctx).Node2dCreateRequest(*body).Execute()
+}
+
+// TimeRange: A `Node2d.timeRange` request.
+//
+// ctx: The request context.
+// options: A `Node2d.timeRange` request.
+//
+// returns: The node's keyframed span
+func (c *Node2d) TimeRange(ctx context.Context, options clean.Node2dTimeRangeOptions) (*osbtk.TimeRangeResult, *http.Response, error) {
+	body := osbtk.NewNode2dTimeRangeRequest(options.Node)
+	return c.api.TimeRange(ctx).Node2dTimeRangeRequest(*body).Execute()
+}

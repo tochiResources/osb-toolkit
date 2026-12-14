@@ -2,6 +2,7 @@
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
 
 namespace tochiRes.osbTK.Client.Libraries;
 
@@ -25,7 +26,7 @@ public sealed class Optimize
     /// <param name="Options">The optimization options.</param>
     /// <param name="Text">The `.osb` storyboard text.</param>
     /// <returns>The optimized `.osb` text and stats</returns>
-    public OptimizeResult OptimizeOsb(OptimizeOptionsInput Options, string Text) =>
+    public Model.OptimizeResult OptimizeOsb(Model.OptimizeOptionsInput Options, string Text) =>
         OptimizeOsb(new OptimizeOptions { Options = Options, Text = Text });
 
     /// <summary>
@@ -33,14 +34,14 @@ public sealed class Optimize
     /// </summary>
     /// <param name="options">An `.osb` optimization request.</param>
     /// <returns>The optimized `.osb` text and stats</returns>
-    public OptimizeResult OptimizeOsb(OptimizeOptions options) => api.OptimizeOsb(new OptimizeRequest(options.Options, options.Text));
+    public Model.OptimizeResult OptimizeOsb(OptimizeOptions options) => api.OptimizeOsb(new Model.OptimizeRequest(options.Options, options.Text));
 
     /// <summary>
     /// An `.osu` optimization request.
     /// </summary>
     /// <param name="Text">The `.osu` beatmap text.</param>
     /// <returns>The optimized `.osu` text and stats</returns>
-    public OptimizeOsuResult OptimizeOsu(string Text) =>
+    public Model.OptimizeOsuResult OptimizeOsu(string Text) =>
         OptimizeOsu(new OptimizeOsuOptions { Text = Text });
 
     /// <summary>
@@ -48,7 +49,7 @@ public sealed class Optimize
     /// </summary>
     /// <param name="options">An `.osu` optimization request.</param>
     /// <returns>The optimized `.osu` text and stats</returns>
-    public OptimizeOsuResult OptimizeOsu(OptimizeOsuOptions options) => api.OptimizeOsu(new OptimizeOsuRequest(options.Text));
+    public Model.OptimizeOsuResult OptimizeOsu(OptimizeOsuOptions options) => api.OptimizeOsu(new Model.OptimizeOsuRequest(options.Text));
 
     /// <summary>
     /// A live-model optimization/export request.
@@ -56,7 +57,7 @@ public sealed class Optimize
     /// <param name="Options">The optimization options.</param>
     /// <param name="Storyboard">The storyboard model (`Generator.storyboard` shape).</param>
     /// <returns>The optimized `.osb` text and stats</returns>
-    public OptimizeResult OptimizeStoryboard(OptimizeOptionsInput Options, Storyboard Storyboard) =>
+    public Model.OptimizeResult OptimizeStoryboard(Model.OptimizeOptionsInput Options, Model.Storyboard Storyboard) =>
         OptimizeStoryboard(new OptimizeStoryboardOptions { Options = Options, Storyboard = Storyboard });
 
     /// <summary>
@@ -64,5 +65,5 @@ public sealed class Optimize
     /// </summary>
     /// <param name="options">A live-model optimization/export request.</param>
     /// <returns>The optimized `.osb` text and stats</returns>
-    public OptimizeResult OptimizeStoryboard(OptimizeStoryboardOptions options) => api.OptimizeStoryboard(new OptimizeStoryboardRequest(options.Options, options.Storyboard));
+    public Model.OptimizeResult OptimizeStoryboard(OptimizeStoryboardOptions options) => api.OptimizeStoryboard(new Model.OptimizeStoryboardRequest(options.Options, options.Storyboard));
 }

@@ -2,8 +2,14 @@ package moe.tochi.osbtk.client.libraries;
 
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.DiagnosticsAPI;
+import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.DiagnoseBeatmapRequest;
+import moe.tochi.osbtk.model.DiagnoseStoryboardRequest;
 import moe.tochi.osbtk.model.DiagnosticReport;
+import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
+import moe.tochi.osbtk.client.DiagnoseBeatmapOptions;
+import moe.tochi.osbtk.client.DiagnoseStoryboardOptions;
 import moe.tochi.osbtk.client.TextOptions;
 import java.util.List;
 
@@ -19,6 +25,29 @@ public final class Diagnostics {
 
     public static boolean instanceOf(Object value) {
         return value instanceof Diagnostics;
+    }
+
+    /**
+     * A diagnostics request for the beatmap model.
+     *
+     * @param beatmap The beatmap model.
+     *
+     * @return Diagnostics for the beatmap model
+     */
+    public DiagnosticReport diagnoseBeatmap(Beatmap beatmap) throws ApiException {
+        return diagnoseBeatmap(DiagnoseBeatmapOptions.builder().beatmap(beatmap).build());
+    }
+
+    /**
+     * A diagnostics request for the beatmap model.
+     *
+     * @param options A diagnostics request for the beatmap model.
+     *
+     * @return Diagnostics for the beatmap model
+     */
+    public DiagnosticReport diagnoseBeatmap(DiagnoseBeatmapOptions options) throws ApiException {
+        return api.diagnoseBeatmap(new DiagnoseBeatmapRequest()
+            .beatmap(options.beatmap));
     }
 
     /**
@@ -65,5 +94,28 @@ public final class Diagnostics {
     public DiagnosticReport diagnoseOsu(TextOptions options) throws ApiException {
         return api.diagnoseOsu(new TextRequest()
             .text(options.text));
+    }
+
+    /**
+     * A diagnostics request for the storyboard model.
+     *
+     * @param storyboard The storyboard model.
+     *
+     * @return Diagnostics for the storyboard model
+     */
+    public DiagnosticReport diagnoseStoryboard(Storyboard storyboard) throws ApiException {
+        return diagnoseStoryboard(DiagnoseStoryboardOptions.builder().storyboard(storyboard).build());
+    }
+
+    /**
+     * A diagnostics request for the storyboard model.
+     *
+     * @param options A diagnostics request for the storyboard model.
+     *
+     * @return Diagnostics for the storyboard model
+     */
+    public DiagnosticReport diagnoseStoryboard(DiagnoseStoryboardOptions options) throws ApiException {
+        return api.diagnoseStoryboard(new DiagnoseStoryboardRequest()
+            .storyboard(options.storyboard));
     }
 }

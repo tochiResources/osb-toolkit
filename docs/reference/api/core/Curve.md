@@ -127,6 +127,21 @@ A curve-fitting request: approximate a polyline with cubic Béziers.
 | `points` | `Vector2[]` | yes | The points to fit. |
 | `tolerance` | `number` | yes | The maximum allowed deviation. |
 
+### `flatten`
+
+```ts
+flatten(curve: CurveSpec): PointListResult
+flatten(options: CurveOptions): PointListResult
+```
+
+**Options — `CurveOptions`**
+
+A curve query.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `curve` | `CurveSpec` | yes | The curve. |
+
 ### `length`
 
 ```ts

@@ -1,0 +1,37 @@
+package runtime
+
+import (
+	"context"
+	"net/http"
+
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+)
+
+// Sprite2d is the clean high-level client.
+type Sprite2d struct {
+	api *osbtk.Sprite2dService
+}
+
+func NewSprite2d(api *osbtk.Sprite2dService) *Sprite2d {
+	return &Sprite2d{api: api}
+}
+
+func IsSprite2d(value any) bool {
+	_, ok := value.(*Sprite2d)
+	return ok
+}
+
+// Create: A `Scene2d.createSprite` request: a sprite leaf.
+//
+// ctx: The request context.
+// options: A `Scene2d.createSprite` request: a sprite leaf.
+//
+// returns: A new 2D sprite node
+func (c *Sprite2d) Create(ctx context.Context, options clean.Scene2dCreateSpriteOptions) (*osbtk.Node2dInput, *http.Response, error) {
+	body := osbtk.NewScene2dCreateSpriteRequest(options.Origin, options.TexturePath)
+	if options.Additive != nil {
+		body.SetAdditive(*options.Additive)
+	}
+	return c.api.Create(ctx).Scene2dCreateSpriteRequest(*body).Execute()
+}

@@ -153,6 +153,13 @@ export interface ApiCurveAPIFitOperationRequest {
     fitRequest: FitRequest;
 }
 
+export interface ApiCurveAPIFlattenRequest {
+    /**
+     * 
+     */
+    curveRequest: CurveRequest;
+}
+
 export interface ApiCurveAPILengthRequest {
     /**
      * 
@@ -526,6 +533,51 @@ export class CurveAPI extends runtime.BaseAPI {
      */
     async fit(fitRequest: FitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FitResult> {
         const response = await this._fitRaw({ fitRequest: fitRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for flatten without sending the request
+     */
+    protected async _flattenRequestOpts(requestParameters: ApiCurveAPIFlattenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['curveRequest'] == null) {
+            throw new runtime.RequiredError(
+                'curveRequest',
+                'Required parameter "curveRequest" was null or undefined when calling flatten().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Curve.flatten`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CurveRequestToJSON(requestParameters['curveRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _flattenRaw(requestParameters: ApiCurveAPIFlattenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
+        const requestOptions = await this._flattenRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PointListResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async flatten(curveRequest: CurveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
+        const response = await this._flattenRaw({ curveRequest: curveRequest }, initOverrides);
         return await response.value();
     }
 

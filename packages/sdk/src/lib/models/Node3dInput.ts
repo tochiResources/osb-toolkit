@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { Keyframe4 } from './Keyframe4';
+import {
+    Keyframe4FromJSON,
+    Keyframe4FromJSONTyped,
+    Keyframe4ToJSON,
+    Keyframe4ToJSONTyped,
+} from './Keyframe4';
 import type { Keyframe3 } from './Keyframe3';
 import {
     Keyframe3FromJSON,
@@ -20,6 +27,13 @@ import {
     Keyframe3ToJSON,
     Keyframe3ToJSONTyped,
 } from './Keyframe3';
+import type { OsbLayer } from './OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from './OsbLayer';
 import type { Keyframe2 } from './Keyframe2';
 import {
     Keyframe2FromJSON,
@@ -34,6 +48,20 @@ import {
     Keyframe1ToJSON,
     Keyframe1ToJSONTyped,
 } from './Keyframe1';
+import type { MeshFaceInput } from './MeshFaceInput';
+import {
+    MeshFaceInputFromJSON,
+    MeshFaceInputFromJSONTyped,
+    MeshFaceInputToJSON,
+    MeshFaceInputToJSONTyped,
+} from './MeshFaceInput';
+import type { Node3dKind } from './Node3dKind';
+import {
+    Node3dKindFromJSON,
+    Node3dKindFromJSONTyped,
+    Node3dKindToJSON,
+    Node3dKindToJSONTyped,
+} from './Node3dKind';
 import type { Scene2dInput } from './Scene2dInput';
 import {
     Scene2dInputFromJSON,
@@ -41,6 +69,13 @@ import {
     Scene2dInputToJSON,
     Scene2dInputToJSONTyped,
 } from './Scene2dInput';
+import type { Vector3 } from './Vector3';
+import {
+    Vector3FromJSON,
+    Vector3FromJSONTyped,
+    Vector3ToJSON,
+    Vector3ToJSONTyped,
+} from './Vector3';
 import type { TransformTimeline3dInput } from './TransformTimeline3dInput';
 import {
     TransformTimeline3dInputFromJSON,
@@ -50,7 +85,11 @@ import {
 } from './TransformTimeline3dInput';
 
 /**
- * A node in a plain 3D scene tree.
+ * An object node in a plain 3D scene tree.
+ * 
+ * A sprite-only node (`sprite` plus optional sprite fields) remains the
+ * compatibility shape. Set `kind` or the corresponding primitive fields to
+ * build a group, line, triangle or mesh.
  * @export
  * @interface Node3dInput
  */
@@ -60,9 +99,25 @@ export interface Node3dInput {
      */
     additive?: boolean | null;
     /**
+     * The sprite bitmap size used for primitive scale conversion.
+     */
+    bitmapSize?: Array<number> | null;
+    /**
      * Child nodes.
      */
     children?: Array<Node3dInput>;
+    /**
+     * Tint colour keyframes.
+     */
+    color?: Array<Keyframe4>;
+    /**
+     * The line end point.
+     */
+    end?: Array<Keyframe3>;
+    /**
+     * Mesh faces.
+     */
+    faces?: Array<MeshFaceInput>;
     /**
      * Delay between animation frames, in milliseconds.
      */
@@ -72,6 +127,14 @@ export interface Node3dInput {
      */
     frames?: Array<string>;
     /**
+     * Whether the node inherits its parent's tint.
+     */
+    inheritsColor?: boolean | null;
+    /**
+     * Whether the node inherits its parent's opacity.
+     */
+    inheritsOpacity?: boolean | null;
+    /**
      * Whether the node inherits its parent's rotation.
      */
     inheritsRotation?: boolean | null;
@@ -80,6 +143,26 @@ export interface Node3dInput {
      */
     inheritsZDepth?: boolean | null;
     /**
+     * The object kind; omitted inputs are inferred from their fields.
+     */
+    kind?: Node3dKind | null;
+    /**
+     * The osu! layer this object's sprites are written to.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Material name -> sprite path.
+     */
+    materials?: { [key: string]: string; };
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * Opacity keyframes.
+     */
+    opacity?: Array<Keyframe1>;
+    /**
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
@@ -87,6 +170,10 @@ export interface Node3dInput {
      * The local pivot rotation/scale act about.
      */
     pivot?: Array<Keyframe3>;
+    /**
+     * The triangle points `[p0, p1, p2]`.
+     */
+    points?: Array<Array<Keyframe3>>;
     /**
      * World position keyframes.
      */
@@ -108,9 +195,9 @@ export interface Node3dInput {
      */
     scene2d?: Scene2dInput | null;
     /**
-     * The sprite texture path.
+     * The sprite texture path (required for a sprite, optional otherwise).
      */
-    sprite: string;
+    sprite?: string;
     /**
      * Per-sprite rotation keyframes (radians).
      */
@@ -120,20 +207,37 @@ export interface Node3dInput {
      */
     spriteScale?: Array<Keyframe2>;
     /**
+     * The line start point.
+     */
+    start?: Array<Keyframe3>;
+    /**
+     * The line thickness.
+     */
+    thickness?: Array<Keyframe1>;
+    /**
      * The node's per-field transform timeline.
      */
     timeline?: TransformTimeline3dInput | null;
+    /**
+     * Whether distance fade applies to the node's sprite leaves.
+     */
+    useDistanceFade?: boolean | null;
+    /**
+     * Mesh vertices.
+     */
+    vertices?: Array<Vector3>;
     /**
      * Painter's-algorithm depth keyframes.
      */
     zDepth?: Array<Keyframe1>;
 }
 
+
+
 /**
  * Check if a given object implements the Node3dInput interface.
  */
 export function instanceOfNode3dInput(value: object): value is Node3dInput {
-    if (!('sprite' in value) || value['sprite'] === undefined) return false;
     return true;
 }
 
@@ -148,22 +252,38 @@ export function Node3dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean
     return {
         
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
+        'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
         'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node3dInputFromJSON)),
+        'color': json['color'] == null ? undefined : ((json['color'] as Array<any>).map(Keyframe4FromJSON)),
+        'end': json['end'] == null ? undefined : ((json['end'] as Array<any>).map(Keyframe3FromJSON)),
+        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceInputFromJSON)),
         'frameDelay': json['frameDelay'] === undefined ? undefined : json['frameDelay'] === null ? null : json['frameDelay'],
         'frames': json['frames'] == null ? undefined : json['frames'],
+        'inheritsColor': json['inheritsColor'] === undefined ? undefined : json['inheritsColor'] === null ? null : json['inheritsColor'],
+        'inheritsOpacity': json['inheritsOpacity'] === undefined ? undefined : json['inheritsOpacity'] === null ? null : json['inheritsOpacity'],
         'inheritsRotation': json['inheritsRotation'] === undefined ? undefined : json['inheritsRotation'] === null ? null : json['inheritsRotation'],
         'inheritsZDepth': json['inheritsZDepth'] === undefined ? undefined : json['inheritsZDepth'] === null ? null : json['inheritsZDepth'],
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Node3dKindFromJSON(json['kind']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'materials': json['materials'] == null ? undefined : json['materials'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'opacity': json['opacity'] == null ? undefined : ((json['opacity'] as Array<any>).map(Keyframe1FromJSON)),
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
         'pivot': json['pivot'] == null ? undefined : ((json['pivot'] as Array<any>).map(Keyframe3FromJSON)),
+        'points': json['points'] == null ? undefined : json['points'],
         'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromJSON)),
         'rotation': json['rotation'] == null ? undefined : ((json['rotation'] as Array<any>).map(Keyframe3FromJSON)),
         'rotationMode': json['rotationMode'] === undefined ? undefined : json['rotationMode'] === null ? null : json['rotationMode'],
         'scale': json['scale'] == null ? undefined : ((json['scale'] as Array<any>).map(Keyframe3FromJSON)),
         'scene2d': json['scene2d'] === undefined ? undefined : json['scene2d'] === null ? null : Scene2dInputFromJSON(json['scene2d']),
-        'sprite': json['sprite'],
+        'sprite': json['sprite'] == null ? undefined : json['sprite'],
         'spriteRotation': json['spriteRotation'] == null ? undefined : ((json['spriteRotation'] as Array<any>).map(Keyframe1FromJSON)),
         'spriteScale': json['spriteScale'] == null ? undefined : ((json['spriteScale'] as Array<any>).map(Keyframe2FromJSON)),
+        'start': json['start'] == null ? undefined : ((json['start'] as Array<any>).map(Keyframe3FromJSON)),
+        'thickness': json['thickness'] == null ? undefined : ((json['thickness'] as Array<any>).map(Keyframe1FromJSON)),
         'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline3dInputFromJSON(json['timeline']),
+        'useDistanceFade': json['useDistanceFade'] === undefined ? undefined : json['useDistanceFade'] === null ? null : json['useDistanceFade'],
+        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector3FromJSON)),
         'zDepth': json['zDepth'] == null ? undefined : ((json['zDepth'] as Array<any>).map(Keyframe1FromJSON)),
     };
 }
@@ -180,13 +300,25 @@ export function Node3dInputToJSONTyped(value?: Node3dInput | null, ignoreDiscrim
     return {
         
         'additive': value['additive'],
+        'bitmapSize': value['bitmapSize'],
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node3dInputToJSON)),
+        'color': value['color'] == null ? undefined : ((value['color'] as Array<any>).map(Keyframe4ToJSON)),
+        'end': value['end'] == null ? undefined : ((value['end'] as Array<any>).map(Keyframe3ToJSON)),
+        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceInputToJSON)),
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
+        'inheritsColor': value['inheritsColor'],
+        'inheritsOpacity': value['inheritsOpacity'],
         'inheritsRotation': value['inheritsRotation'],
         'inheritsZDepth': value['inheritsZDepth'],
+        'kind': Node3dKindToJSON(value['kind']),
+        'layer': OsbLayerToJSON(value['layer']),
+        'materials': value['materials'],
+        'name': value['name'],
+        'opacity': value['opacity'] == null ? undefined : ((value['opacity'] as Array<any>).map(Keyframe1ToJSON)),
         'origin': value['origin'],
         'pivot': value['pivot'] == null ? undefined : ((value['pivot'] as Array<any>).map(Keyframe3ToJSON)),
+        'points': value['points'],
         'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToJSON)),
         'rotation': value['rotation'] == null ? undefined : ((value['rotation'] as Array<any>).map(Keyframe3ToJSON)),
         'rotationMode': value['rotationMode'],
@@ -195,7 +327,11 @@ export function Node3dInputToJSONTyped(value?: Node3dInput | null, ignoreDiscrim
         'sprite': value['sprite'],
         'spriteRotation': value['spriteRotation'] == null ? undefined : ((value['spriteRotation'] as Array<any>).map(Keyframe1ToJSON)),
         'spriteScale': value['spriteScale'] == null ? undefined : ((value['spriteScale'] as Array<any>).map(Keyframe2ToJSON)),
+        'start': value['start'] == null ? undefined : ((value['start'] as Array<any>).map(Keyframe3ToJSON)),
+        'thickness': value['thickness'] == null ? undefined : ((value['thickness'] as Array<any>).map(Keyframe1ToJSON)),
         'timeline': TransformTimeline3dInputToJSON(value['timeline']),
+        'useDistanceFade': value['useDistanceFade'],
+        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector3ToJSON)),
         'zDepth': value['zDepth'] == null ? undefined : ((value['zDepth'] as Array<any>).map(Keyframe1ToJSON)),
     };
 }

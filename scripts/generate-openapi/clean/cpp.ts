@@ -1110,8 +1110,27 @@ function emitClass(tag: string, operations: Operation[], contract: Contract): st
   return `${doc}class ${className} {\npublic:\n${cppConstructor(tag)}\n\n${methods}\n\nprivate:\n${cppPrivateMembers(tag)}\n};`;
 }
 
-function isCppCleanOp(_tag: string, _op: Operation): boolean {
-  return true;
+/**
+ * Whether the C++ clean emitter has a typed body for an operation. The C++
+ * clean layer is completed in R5; unsupported new operations remain available
+ * through the raw generated SDK while the pipeline stays green.
+ */
+function isCppCleanOp(tag: string, op: Operation): boolean {
+  try {
+    cppBody(tag, op);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isCppRuntimeOp(tag: string, op: Operation): boolean {
+  try {
+    cppRuntimeBody(tag, op);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function cppRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
@@ -1135,6 +1154,7 @@ function cppRuntimeMethod(tag: string, op: Operation, option: OptionModel | unde
 
 function emitRuntimeClass(tag: string, operations: Operation[], contract: Contract): string {
   const methods = operations
+    .filter(op => isCppRuntimeOp(tag, op))
     .map(op => cppRuntimeMethod(tag, op, optionFor(contract, op)))
     .join('\n\n');
   const doc = `/// The clean \`${tag}\` client bound to a live runtime.\n`;

@@ -36,8 +36,41 @@ export interface Contract {
   schemas: Record<string, any>;
 }
 
-const core = new Set(['Core', 'Curve', 'Parsing']);
-const runtime = new Set(['Audio', 'Generator', 'Helpers', 'Layer', 'Sprite', 'Scene2d', 'Scene3d']);
+const core = new Set([
+  'Core',
+  'Curve',
+  'Parsing',
+  'Keyframe',
+  'Timeline',
+  'Color',
+  'Command',
+  'Origin',
+  'Easing',
+]);
+const runtime = new Set([
+  'Audio',
+  'Generator',
+  'Helpers',
+  'Layer',
+  'Sprite',
+  'Scene2d',
+  'Scene3d',
+  'Animation',
+  'Sample',
+  'Beatmap',
+  'ControlPoint',
+  'Object2d',
+  'Object3d',
+  'Node2d',
+  'Node3d',
+  'Sprite2d',
+  'Sprite3d',
+  'Line3d',
+  'Triangle3d',
+  'Mesh3d',
+  'Camera2d',
+  'Camera3d',
+]);
 
 export function sectionOf(tag: string): 'runtime' | 'core' | 'libraries' {
   if (core.has(tag)) return 'core';

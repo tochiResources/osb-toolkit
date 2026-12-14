@@ -22,6 +22,12 @@ A `Scene2d.addChild` request: append a node to a scene's root.
 | `child` | `Node2dInput` | yes | The node to append. |
 | `scene` | `Scene2dInput` | yes | The scene to update. |
 
+### `createCamera`
+
+```ts
+createCamera(): Camera2dInput
+```
+
 ### `createNode`
 
 ```ts

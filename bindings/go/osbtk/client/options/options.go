@@ -38,6 +38,20 @@ type AtlasOptions struct {
 	Paths []string
 }
 
+// A `Beatmap.*` value query.
+type BeatmapTimeOptions struct {
+	// The beatmap value.
+	Beatmap osbtk.Beatmap
+	// The query time in milliseconds.
+	Time float64
+}
+
+// A value request carrying a beatmap.
+type BeatmapValueOptions struct {
+	// The beatmap model.
+	Beatmap osbtk.Beatmap
+}
+
 // A polygon boolean request.
 type BooleanOptions struct {
 	// The clip polygon.
@@ -46,6 +60,28 @@ type BooleanOptions struct {
 	Operation osbtk.BooleanOperation
 	// The subject polygon.
 	Subject []osbtk.Vector2
+}
+
+// A request to sample a 2D camera.
+type Camera2dStateOptions struct {
+	// The camera to sample.
+	Camera osbtk.Camera2dInput
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// A `Camera3d.create` request.
+type Camera3dCreateOptions struct {
+	// The camera projection (default perspective).
+	Kind *osbtk.Camera3dKind
+}
+
+// A request to sample a 3D camera.
+type Camera3dStateOptions struct {
+	// The camera to sample.
+	Camera osbtk.Camera3dInput
+	// The sample time in milliseconds.
+	Time float64
 }
 
 // A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
@@ -67,6 +103,12 @@ type CommandOptions struct {
 	Start map[string]interface{}
 	// The command start time in milliseconds.
 	StartTime float64
+}
+
+// A `ControlPoint.*` value query.
+type ControlPointValueOptions struct {
+	// The control point value.
+	ControlPoint osbtk.ControlPoint
 }
 
 // Create an animation sprite.
@@ -151,6 +193,18 @@ type CurveSampleOptions struct {
 	Count int32
 	// The curve.
 	Curve osbtk.CurveSpec
+}
+
+// A diagnostics request for the beatmap model.
+type DiagnoseBeatmapOptions struct {
+	// The beatmap model.
+	Beatmap osbtk.Beatmap
+}
+
+// A diagnostics request for the storyboard model.
+type DiagnoseStoryboardOptions struct {
+	// The storyboard model.
+	Storyboard osbtk.Storyboard
 }
 
 // A named-or-custom easing evaluation request.
@@ -245,6 +299,44 @@ type FitOptions struct {
 	Tolerance float64
 }
 
+// A `Generator.createCamera` request.
+type GeneratorCameraCreateOptions struct {
+	// The scene dimension.
+	Dimension osbtk.SceneKind
+	// The 3D projection kind (ignored for 2D cameras).
+	Kind *osbtk.Camera3dKind
+}
+
+// A `Generator.createNode` request.
+type GeneratorNodeCreateOptions struct {
+	// The scene dimension.
+	Dimension osbtk.SceneKind
+	// The osu! layer.
+	Layer *osbtk.OsbLayer
+	// A label for debugging.
+	Name *string
+}
+
+// A `Generator.createSegment` request.
+type GeneratorSegmentOptions struct {
+	// The parent layer handle.
+	Parent osbtk.LayerHandle
+}
+
+// A `Generator.createSprite` request.
+type GeneratorSpriteCreateOptions struct {
+	// Whether the sprite composites additively.
+	Additive *bool
+	// The scene dimension.
+	Dimension osbtk.SceneKind
+	// The 2D anchor origin (used for `scene2d`).
+	Origin *osbtk.OsbOrigin
+	// The 3D anchor origin id (used for `scene3d`).
+	Origin3d *int32
+	// The sprite texture path.
+	TexturePath string
+}
+
 // An FFT request against the runtime's loaded audio.
 type GetFftOptions struct {
 	// A frequency cut-off.
@@ -304,6 +396,16 @@ type LayerHandleOptions struct {
 	Name string
 }
 
+// A `Line3d.create` request.
+type Line3dCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The line anchor origin id (`0..8`).
+	Origin *int32
+	// The line texture path.
+	TexturePath string
+}
+
 // A line-segment intersection request.
 type LineIntersectOptions struct {
 	// The first segment's start.
@@ -314,6 +416,80 @@ type LineIntersectOptions struct {
 	B1 osbtk.Vector2
 	// The second segment's end.
 	B2 osbtk.Vector2
+}
+
+// A stateless math operation: a function name plus its positional arguments.
+type MathOptions struct {
+	// The positional arguments (numbers, vectors, matrices, quaternions, ...).
+	Args []interface{}
+	// The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+	Name string
+}
+
+// A `Mesh3d.create` request.
+type Mesh3dCreateOptions struct {
+	// A label for debugging.
+	Name *string
+}
+
+// A `Node2d.addChild` request.
+type Node2dAddChildOptions struct {
+	// The child to append.
+	Child osbtk.Node2dInput
+	// The node to update.
+	Node osbtk.Node2dInput
+}
+
+// A `Node2d.create` request.
+type Node2dCreateOptions struct {
+	// The osu! layer this node writes to.
+	Layer *osbtk.OsbLayer
+	// A label for debugging.
+	Name *string
+}
+
+// A `Node2d.timeRange` request.
+type Node2dTimeRangeOptions struct {
+	// The node to inspect.
+	Node osbtk.Node2dInput
+}
+
+// A `Node3d.addChild` request.
+type Node3dAddChildOptions struct {
+	// The child to append.
+	Child osbtk.Node3dInput
+	// The node to update.
+	Node osbtk.Node3dInput
+}
+
+// A `Node3d.create` request: an empty group node.
+type Node3dCreateOptions struct {
+	// The osu! layer this node writes to.
+	Layer *osbtk.OsbLayer
+	// A label for debugging.
+	Name *string
+}
+
+// A `Node3d.timeRange` request.
+type Node3dTimeRangeOptions struct {
+	// The node to inspect.
+	Node osbtk.Node3dInput
+}
+
+// A request to sample a 2D node.
+type Object2dStateOptions struct {
+	// The node to sample.
+	Node osbtk.Node2dInput
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// A request to sample a 3D node.
+type Object3dStateOptions struct {
+	// The node to sample.
+	Node osbtk.Node3dInput
+	// The sample time in milliseconds.
+	Time float64
 }
 
 // An `.osu` optimization request.
@@ -352,6 +528,22 @@ type OszImportOptions struct {
 	OutputDir string
 	// The `.osz` path.
 	Path string
+}
+
+// A binary STL/GLB parsing request.
+type ParseBytesOptions struct {
+	// The file bytes.
+	Bytes []int32
+	// Parsing/material options.
+	ParseOptions *osbtk.ObjParseOptionsInput
+}
+
+// A text-based OBJ parsing request.
+type ParseObjOptions struct {
+	// Parsing/material options.
+	ParseOptions *osbtk.ObjParseOptionsInput
+	// The OBJ text.
+	Text string
 }
 
 // A request carrying a single file path.
@@ -452,6 +644,18 @@ type Scene3dTimeRangeOptions struct {
 	Scene osbtk.Scene3dInput
 }
 
+// A `Generator.createScene` request: the scene dimension.
+type SceneCreateOptions struct {
+	// The dimension of the empty scene.
+	Kind osbtk.SceneKind
+}
+
+// A `Generator.generateScene` request: the scene to bake.
+type SceneGenerateOptions struct {
+	// The 2D or 3D scene.
+	Scene osbtk.SceneInput
+}
+
 // Record a depth index on a segment.
 type SegmentAddIndexOptions struct {
 	// The index to record.
@@ -476,6 +680,32 @@ type SimplifyOptions struct {
 	Points []osbtk.Vector2
 	// The maximum deviation to allow.
 	Tolerance float64
+}
+
+// A `Sprite3d.create` request.
+type Sprite3dCreateOptions struct {
+	// Whether the sprite composites additively.
+	Additive *bool
+	// The sprite anchor origin id (`0..8`).
+	Origin *int32
+	// The sprite texture path.
+	TexturePath string
+}
+
+// A `Procedural.generate` request.
+type SpriteGenerateOptions struct {
+	// The sprite anchor in local `0..1` space.
+	Anchor []float64
+	// The source bitmap size.
+	BitmapSize osbtk.Vector2
+	// The projected sprite context.
+	Context osbtk.ProjectionContextInput
+	// The output directory.
+	OutDir string
+	// The subdivision strategy.
+	Projection osbtk.SpriteProjectionInput
+	// The source sprite path.
+	SourcePath string
 }
 
 // A sprite handle pair plus a sample time.
@@ -544,6 +774,28 @@ type StrokeOptions struct {
 	Width float64
 }
 
+// A `Subdivision.sprite` request.
+type SubdivisionOptions struct {
+	// The sprite anchor in local `0..1` space.
+	Anchor []float64
+	// The source bitmap size.
+	BitmapSize osbtk.Vector2
+	// The projected sprite context.
+	Context osbtk.ProjectionContextInput
+	// The subdivision strategy.
+	Projection osbtk.SpriteProjectionInput
+}
+
+// A text layout/plane request.
+type TextLayoutOptions struct {
+	// The glyph atlas.
+	Atlas osbtk.GlyphAtlasInput
+	// The layout options.
+	LayoutOptions *osbtk.TextOptionsInput
+	// The text.
+	Text string
+}
+
 // A request carrying a block of text (an effect script, `.osu` or `.osb`).
 type TextOptions struct {
 	// The text payload.
@@ -554,4 +806,14 @@ type TextOptions struct {
 type TimeOptions struct {
 	// The time in milliseconds.
 	Time float64
+}
+
+// A `Triangle3d.create` request.
+type Triangle3dCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The triangle anchor origin id (`0..8`).
+	Origin *int32
+	// The triangle texture path.
+	TexturePath string
 }

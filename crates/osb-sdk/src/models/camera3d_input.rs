@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Camera3dInput : A keyframed perspective camera.
+/// Camera3dInput : A keyframed 3D camera (perspective or orthographic).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Camera3dInput {
     /// Depth-of-field focus keyframes.
@@ -26,12 +26,26 @@ pub struct Camera3dInput {
     /// Far-clip keyframes.
     #[serde(rename = "farClip", skip_serializing_if = "Option::is_none")]
     pub far_clip: Option<Vec<models::Keyframe1>>,
+    /// Far-fade keyframes.
+    #[serde(rename = "farFade", skip_serializing_if = "Option::is_none")]
+    pub far_fade: Option<Vec<models::Keyframe1>>,
     /// Horizontal FOV keyframes (degrees).
     #[serde(rename = "horizontalFov", skip_serializing_if = "Option::is_none")]
     pub horizontal_fov: Option<Vec<models::Keyframe1>>,
+    /// The projection kind (default perspective).
+    #[serde(
+        rename = "kind",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub kind: Option<Option<models::Camera3dKind>>,
     /// Near-clip keyframes.
     #[serde(rename = "nearClip", skip_serializing_if = "Option::is_none")]
     pub near_clip: Option<Vec<models::Keyframe1>>,
+    /// Near-fade keyframes.
+    #[serde(rename = "nearFade", skip_serializing_if = "Option::is_none")]
+    pub near_fade: Option<Vec<models::Keyframe1>>,
     /// Camera position keyframes.
     #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
     pub position: Option<Vec<models::Keyframe3>>,
@@ -55,24 +69,31 @@ pub struct Camera3dInput {
     /// Vertical FOV keyframes (degrees).
     #[serde(rename = "verticalFov", skip_serializing_if = "Option::is_none")]
     pub vertical_fov: Option<Vec<models::Keyframe1>>,
+    /// Orthographic view-height keyframes in world units.
+    #[serde(rename = "viewHeight", skip_serializing_if = "Option::is_none")]
+    pub view_height: Option<Vec<models::Keyframe1>>,
 }
 
 impl Camera3dInput {
-    /// A keyframed perspective camera.
+    /// A keyframed 3D camera (perspective or orthographic).
     pub fn new() -> Camera3dInput {
         Camera3dInput {
             dof_focus: None,
             dof_max_blur: None,
             dof_range: None,
             far_clip: None,
+            far_fade: None,
             horizontal_fov: None,
+            kind: None,
             near_clip: None,
+            near_fade: None,
             position: None,
             resolution: None,
             roll: None,
             target: None,
             up: None,
             vertical_fov: None,
+            view_height: None,
         }
     }
 }

@@ -1,0 +1,57 @@
+package moe.tochi.osbtk.client;
+
+import java.util.List;
+
+/**
+ * A `Line3d.create` request.
+ */
+public final class Line3dCreateOptions {
+    /**
+     * The texture size used for scale conversion.
+     */
+    public final List<Double> bitmapSize;
+    /**
+     * The line anchor origin id (`0..8`).
+     */
+    public final Integer origin;
+    /**
+     * The line texture path.
+     */
+    public final String texturePath;
+
+    private Line3dCreateOptions(Builder builder) {
+        this.bitmapSize = builder.bitmapSize;
+        this.origin = builder.origin;
+        this.texturePath = builder.texturePath;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private List<Double> bitmapSize;
+        private Integer origin;
+        private String texturePath;
+
+        public Builder bitmapSize(List<Double> value) {
+            this.bitmapSize = value;
+            return this;
+        }
+
+        public Builder origin(Integer value) {
+            this.origin = value;
+            return this;
+        }
+
+        public Builder texturePath(String value) {
+            this.texturePath = value;
+            return this;
+        }
+
+        public Line3dCreateOptions build() {
+            java.util.Objects.requireNonNull(texturePath, "texturePath");
+            return new Line3dCreateOptions(this);
+        }
+    }
+}

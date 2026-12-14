@@ -32,11 +32,35 @@ type Client struct {
 	Scene2d   *cleanruntime.Scene2d
 	Scene3d   *cleanruntime.Scene3d
 
-	Diagnostics *libraries.Diagnostics
-	Image       *libraries.Image
-	ImageGen    *libraries.ImageGen
-	Media       *libraries.Media
-	Optimize    *libraries.Optimize
+	Animation    *libraries.Animation
+	Beatmap      *libraries.Beatmap
+	Camera2d     *libraries.Camera2d
+	Camera3d     *libraries.Camera3d
+	Color        *libraries.Color
+	Command      *libraries.Command
+	ControlPoint *libraries.ControlPoint
+	Diagnostics  *libraries.Diagnostics
+	Easing       *libraries.Easing
+	Image        *libraries.Image
+	ImageGen     *libraries.ImageGen
+	Keyframe     *libraries.Keyframe
+	Line3d       *libraries.Line3d
+	Media        *libraries.Media
+	Mesh3d       *libraries.Mesh3d
+	Node2d       *libraries.Node2d
+	Node3d       *libraries.Node3d
+	Object2d     *libraries.Object2d
+	Object3d     *libraries.Object3d
+	Optimize     *libraries.Optimize
+	Origin       *libraries.Origin
+	Procedural   *libraries.Procedural
+	Sample       *libraries.Sample
+	Sprite2d     *libraries.Sprite2d
+	Sprite3d     *libraries.Sprite3d
+	Subdivision  *libraries.Subdivision
+	Text         *libraries.Text
+	Timeline     *libraries.Timeline
+	Triangle3d   *libraries.Triangle3d
 }
 
 // New builds the stateless client over the native bridge.
@@ -46,20 +70,44 @@ func New() (*Client, error) {
 		return nil, err
 	}
 	return &Client{
-		API:         api,
-		Core:        core.NewCore(api.CoreAPI),
-		Curve:       core.NewCurve(api.CurveAPI),
-		Parsing:     core.NewParsing(api.ParsingAPI),
-		Audio:       cleanruntime.NewAudio(api.AudioAPI),
-		Generator:   cleanruntime.NewGenerator(api.GeneratorAPI),
-		Helpers:     cleanruntime.NewHelpers(api.HelpersAPI),
-		Scene2d:     cleanruntime.NewScene2d(api.Scene2dAPI),
-		Scene3d:     cleanruntime.NewScene3d(api.Scene3dAPI),
-		Diagnostics: libraries.NewDiagnostics(api.DiagnosticsAPI),
-		Image:       libraries.NewImage(api.ImageAPI),
-		ImageGen:    libraries.NewImageGen(api.ImageGenAPI),
-		Media:       libraries.NewMedia(api.MediaAPI),
-		Optimize:    libraries.NewOptimize(api.OptimizeAPI),
+		API:          api,
+		Core:         core.NewCore(api.CoreAPI),
+		Curve:        core.NewCurve(api.CurveAPI),
+		Parsing:      core.NewParsing(api.ParsingAPI),
+		Audio:        cleanruntime.NewAudio(api.AudioAPI),
+		Generator:    cleanruntime.NewGenerator(api.GeneratorAPI),
+		Helpers:      cleanruntime.NewHelpers(api.HelpersAPI),
+		Scene2d:      cleanruntime.NewScene2d(api.Scene2dAPI),
+		Scene3d:      cleanruntime.NewScene3d(api.Scene3dAPI),
+		Animation:    libraries.NewAnimation(api.AnimationAPI),
+		Beatmap:      libraries.NewBeatmap(api.BeatmapAPI),
+		Camera2d:     libraries.NewCamera2d(api.Camera2dAPI),
+		Camera3d:     libraries.NewCamera3d(api.Camera3dAPI),
+		Color:        libraries.NewColor(api.ColorAPI),
+		Command:      libraries.NewCommand(api.CommandAPI),
+		ControlPoint: libraries.NewControlPoint(api.ControlPointAPI),
+		Diagnostics:  libraries.NewDiagnostics(api.DiagnosticsAPI),
+		Easing:       libraries.NewEasing(api.EasingAPI),
+		Image:        libraries.NewImage(api.ImageAPI),
+		ImageGen:     libraries.NewImageGen(api.ImageGenAPI),
+		Keyframe:     libraries.NewKeyframe(api.KeyframeAPI),
+		Line3d:       libraries.NewLine3d(api.Line3dAPI),
+		Media:        libraries.NewMedia(api.MediaAPI),
+		Mesh3d:       libraries.NewMesh3d(api.Mesh3dAPI),
+		Node2d:       libraries.NewNode2d(api.Node2dAPI),
+		Node3d:       libraries.NewNode3d(api.Node3dAPI),
+		Object2d:     libraries.NewObject2d(api.Object2dAPI),
+		Object3d:     libraries.NewObject3d(api.Object3dAPI),
+		Optimize:     libraries.NewOptimize(api.OptimizeAPI),
+		Origin:       libraries.NewOrigin(api.OriginAPI),
+		Procedural:   libraries.NewProcedural(api.ProceduralAPI),
+		Sample:       libraries.NewSample(api.SampleAPI),
+		Sprite2d:     libraries.NewSprite2d(api.Sprite2dAPI),
+		Sprite3d:     libraries.NewSprite3d(api.Sprite3dAPI),
+		Subdivision:  libraries.NewSubdivision(api.SubdivisionAPI),
+		Text:         libraries.NewText(api.TextAPI),
+		Timeline:     libraries.NewTimeline(api.TimelineAPI),
+		Triangle3d:   libraries.NewTriangle3d(api.Triangle3dAPI),
 	}, nil
 }
 

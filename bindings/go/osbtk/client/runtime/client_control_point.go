@@ -1,0 +1,53 @@
+package runtime
+
+import (
+	"context"
+	"net/http"
+
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+)
+
+// ControlPoint is the clean high-level client.
+type ControlPoint struct {
+	api *osbtk.ControlPointService
+}
+
+func NewControlPoint(api *osbtk.ControlPointService) *ControlPoint {
+	return &ControlPoint{api: api}
+}
+
+func IsControlPoint(value any) bool {
+	_, ok := value.(*ControlPoint)
+	return ok
+}
+
+// Bpm: A `ControlPoint.*` value query.
+//
+// ctx: The request context.
+// options: A `ControlPoint.*` value query.
+//
+// returns: The BPM for the control point
+func (c *ControlPoint) Bpm(ctx context.Context, options clean.ControlPointValueOptions) (float64, *http.Response, error) {
+	body := osbtk.NewControlPointValueRequest(options.ControlPoint)
+	value, resp, err := c.api.Bpm(ctx).ControlPointValueRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// IsInherited: A `ControlPoint.*` value query.
+//
+// ctx: The request context.
+// options: A `ControlPoint.*` value query.
+//
+// returns: Whether the control point is inherited
+func (c *ControlPoint) IsInherited(ctx context.Context, options clean.ControlPointValueOptions) (bool, *http.Response, error) {
+	body := osbtk.NewControlPointValueRequest(options.ControlPoint)
+	value, resp, err := c.api.IsInherited(ctx).ControlPointValueRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}

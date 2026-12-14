@@ -29,11 +29,18 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A keyframed perspective camera.
+    /// A keyframed 3D camera (perspective or orthographic).
     /// </summary>
     [DataContract(Name = "Camera3dInput")]
     public partial class Camera3dInput : IValidatableObject
     {
+
+        /// <summary>
+        /// The projection kind (default perspective).
+        /// </summary>
+        /// <value>The projection kind (default perspective).</value>
+        [DataMember(Name = "kind", EmitDefaultValue = true)]
+        public Camera3dKind? Kind { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Camera3dInput" /> class.
         /// </summary>
@@ -41,28 +48,36 @@ namespace tochiRes.osbTK.Model
         /// <param name="dofMaxBlur">Depth-of-field max-blur keyframes..</param>
         /// <param name="dofRange">Depth-of-field range keyframes..</param>
         /// <param name="farClip">Far-clip keyframes..</param>
+        /// <param name="farFade">Far-fade keyframes..</param>
         /// <param name="horizontalFov">Horizontal FOV keyframes (degrees)..</param>
+        /// <param name="kind">The projection kind (default perspective)..</param>
         /// <param name="nearClip">Near-clip keyframes..</param>
+        /// <param name="nearFade">Near-fade keyframes..</param>
         /// <param name="position">Camera position keyframes..</param>
         /// <param name="resolution">The output resolution &#x60;[width, height]&#x60;..</param>
         /// <param name="roll">Camera roll keyframes (radians)..</param>
         /// <param name="target">Camera target keyframes..</param>
         /// <param name="up">Camera up-vector keyframes..</param>
         /// <param name="verticalFov">Vertical FOV keyframes (degrees)..</param>
-        public Camera3dInput(List<Keyframe1> dofFocus = default, List<Keyframe1> dofMaxBlur = default, List<Keyframe1> dofRange = default, List<Keyframe1> farClip = default, List<Keyframe1> horizontalFov = default, List<Keyframe1> nearClip = default, List<Keyframe3> position = default, List<double> resolution = default, List<Keyframe1> roll = default, List<Keyframe3> target = default, List<Keyframe3> up = default, List<Keyframe1> verticalFov = default)
+        /// <param name="viewHeight">Orthographic view-height keyframes in world units..</param>
+        public Camera3dInput(List<Keyframe1> dofFocus = default, List<Keyframe1> dofMaxBlur = default, List<Keyframe1> dofRange = default, List<Keyframe1> farClip = default, List<Keyframe1> farFade = default, List<Keyframe1> horizontalFov = default, Camera3dKind? kind = default, List<Keyframe1> nearClip = default, List<Keyframe1> nearFade = default, List<Keyframe3> position = default, List<double> resolution = default, List<Keyframe1> roll = default, List<Keyframe3> target = default, List<Keyframe3> up = default, List<Keyframe1> verticalFov = default, List<Keyframe1> viewHeight = default)
         {
             this.DofFocus = dofFocus;
             this.DofMaxBlur = dofMaxBlur;
             this.DofRange = dofRange;
             this.FarClip = farClip;
+            this.FarFade = farFade;
             this.HorizontalFov = horizontalFov;
+            this.Kind = kind;
             this.NearClip = nearClip;
+            this.NearFade = nearFade;
             this.Position = position;
             this.Resolution = resolution;
             this.Roll = roll;
             this.Target = target;
             this.Up = up;
             this.VerticalFov = verticalFov;
+            this.ViewHeight = viewHeight;
         }
 
         /// <summary>
@@ -94,6 +109,13 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe1> FarClip { get; set; }
 
         /// <summary>
+        /// Far-fade keyframes.
+        /// </summary>
+        /// <value>Far-fade keyframes.</value>
+        [DataMember(Name = "farFade", EmitDefaultValue = false)]
+        public List<Keyframe1> FarFade { get; set; }
+
+        /// <summary>
         /// Horizontal FOV keyframes (degrees).
         /// </summary>
         /// <value>Horizontal FOV keyframes (degrees).</value>
@@ -106,6 +128,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Near-clip keyframes.</value>
         [DataMember(Name = "nearClip", EmitDefaultValue = false)]
         public List<Keyframe1> NearClip { get; set; }
+
+        /// <summary>
+        /// Near-fade keyframes.
+        /// </summary>
+        /// <value>Near-fade keyframes.</value>
+        [DataMember(Name = "nearFade", EmitDefaultValue = false)]
+        public List<Keyframe1> NearFade { get; set; }
 
         /// <summary>
         /// Camera position keyframes.
@@ -150,6 +179,13 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe1> VerticalFov { get; set; }
 
         /// <summary>
+        /// Orthographic view-height keyframes in world units.
+        /// </summary>
+        /// <value>Orthographic view-height keyframes in world units.</value>
+        [DataMember(Name = "viewHeight", EmitDefaultValue = false)]
+        public List<Keyframe1> ViewHeight { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -161,14 +197,18 @@ namespace tochiRes.osbTK.Model
             sb.Append("  DofMaxBlur: ").Append(DofMaxBlur).Append("\n");
             sb.Append("  DofRange: ").Append(DofRange).Append("\n");
             sb.Append("  FarClip: ").Append(FarClip).Append("\n");
+            sb.Append("  FarFade: ").Append(FarFade).Append("\n");
             sb.Append("  HorizontalFov: ").Append(HorizontalFov).Append("\n");
+            sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  NearClip: ").Append(NearClip).Append("\n");
+            sb.Append("  NearFade: ").Append(NearFade).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Resolution: ").Append(Resolution).Append("\n");
             sb.Append("  Roll: ").Append(Roll).Append("\n");
             sb.Append("  Target: ").Append(Target).Append("\n");
             sb.Append("  Up: ").Append(Up).Append("\n");
             sb.Append("  VerticalFov: ").Append(VerticalFov).Append("\n");
+            sb.Append("  ViewHeight: ").Append(ViewHeight).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

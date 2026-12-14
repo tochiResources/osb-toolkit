@@ -33,13 +33,66 @@ func (c *Scene3d) AddChild(ctx context.Context, options clean.Scene3dAddChildOpt
 	return c.api.AddChild(ctx).Scene3dAddChildRequest(*body).Execute()
 }
 
-// CreateNode: Calls the Scene3d.createNode bridge operation.
+// CreateCamera: A `Camera3d.create` request.
 //
 // ctx: The request context.
+// options: A `Camera3d.create` request.
+//
+// returns: A new 3D camera value
+func (c *Scene3d) CreateCamera(ctx context.Context, options clean.Camera3dCreateOptions) (*osbtk.Camera3dInput, *http.Response, error) {
+	body := osbtk.NewCamera3dCreateRequest()
+	if options.Kind != nil {
+		body.SetKind(*options.Kind)
+	}
+	return c.api.CreateCamera(ctx).Camera3dCreateRequest(*body).Execute()
+}
+
+// CreateLine: A `Line3d.create` request.
+//
+// ctx: The request context.
+// options: A `Line3d.create` request.
+//
+// returns: A new 3D line node
+func (c *Scene3d) CreateLine(ctx context.Context, options clean.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+	body := osbtk.NewLine3dCreateRequest(options.TexturePath)
+	if options.BitmapSize != nil {
+		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	return c.api.CreateLine(ctx).Line3dCreateRequest(*body).Execute()
+}
+
+// CreateMesh: A `Mesh3d.create` request.
+//
+// ctx: The request context.
+// options: A `Mesh3d.create` request.
+//
+// returns: A new 3D mesh node
+func (c *Scene3d) CreateMesh(ctx context.Context, options clean.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+	body := osbtk.NewMesh3dCreateRequest()
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.CreateMesh(ctx).Mesh3dCreateRequest(*body).Execute()
+}
+
+// CreateNode: A `Node3d.create` request: an empty group node.
+//
+// ctx: The request context.
+// options: A `Node3d.create` request: an empty group node.
 //
 // returns: A new 3D node
-func (c *Scene3d) CreateNode(ctx context.Context) (*osbtk.Node3dInput, *http.Response, error) {
-	return c.api.CreateNode(ctx).Execute()
+func (c *Scene3d) CreateNode(ctx context.Context, options clean.Node3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+	body := osbtk.NewNode3dCreateRequest()
+	if options.Layer != nil {
+		body.SetLayer(*options.Layer)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.CreateNode(ctx).Node3dCreateRequest(*body).Execute()
 }
 
 // CreateSprite: A `Scene3d.createSprite` request: a sprite node.
@@ -57,6 +110,23 @@ func (c *Scene3d) CreateSprite(ctx context.Context, options clean.Scene3dCreateS
 		body.SetOrigin(*options.Origin)
 	}
 	return c.api.CreateSprite(ctx).Scene3dCreateSpriteRequest(*body).Execute()
+}
+
+// CreateTriangle: A `Triangle3d.create` request.
+//
+// ctx: The request context.
+// options: A `Triangle3d.create` request.
+//
+// returns: A new 3D triangle node
+func (c *Scene3d) CreateTriangle(ctx context.Context, options clean.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+	body := osbtk.NewTriangle3dCreateRequest(options.TexturePath)
+	if options.BitmapSize != nil {
+		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	return c.api.CreateTriangle(ctx).Triangle3dCreateRequest(*body).Execute()
 }
 
 // Generate: A `Scene3d.generate` request: a plain 3D scene.

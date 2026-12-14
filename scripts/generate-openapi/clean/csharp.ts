@@ -21,7 +21,8 @@ import type { Contract, Operation, OptionModel } from './shared';
 
 function csharpType(
   property: { name: string; property: any; required: boolean },
-  contract: Contract
+  contract: Contract,
+  qualified = false
 ): string {
   const inner =
     property.property.oneOf?.find((part: any) => part.type !== 'null') ?? property.property;
@@ -30,13 +31,15 @@ function csharpType(
     : [inner.type];
   if (inner.$ref) {
     const name = refName(inner)!;
+    const type = qualified ? `Model.${name}` : name;
     const isEnum = Array.isArray(contract.schemas[name]?.enum);
-    return isEnum && !property.required ? `${name}?` : name;
+    return isEnum && !property.required ? `${type}?` : type;
   }
   if (types.includes('array')) {
     const item = csharpType(
       { name: property.name, property: inner.items ?? {}, required: true },
-      contract
+      contract,
+      qualified
     );
     return `List<${item}>`;
   }
@@ -122,15 +125,16 @@ function emitCSharpOptions(dir: string, contract: Contract): void {
 }
 
 function csharpRequest(tag: string, source: string, contract: Contract): string {
+  const spriteBound = tag === 'Sprite' || tag === 'Animation';
   const properties = allRequestProperties(source, contract).map(property => {
     if (isBindingProperty(property.name, property.property)) {
-      if (property.name === 'layerHandle') return 'this.handle';
-      if (property.name === 'sprite') return tag === 'Sprite' ? 'this.sprite' : 'sprite';
-      return tag === 'Sprite' ? 'this.layer' : 'this.handle';
+      if (property.name === 'layerHandle') return tag === 'Layer' ? 'this.handle' : 'null';
+      if (property.name === 'sprite') return spriteBound ? 'this.sprite' : 'sprite';
+      return spriteBound ? 'this.layer' : 'this.handle';
     }
     return `options.${pascal(property.name)}`;
   });
-  return `new ${source}(${properties.join(', ')})`;
+  return `new Model.${source}(${properties.join(', ')})`;
 }
 
 /** The typed command helpers on the clean `Sprite` client (the three shapes). */
@@ -192,6 +196,19 @@ function csharpSpriteExtras(): string {
     parameter('FlipV', 'FlipVertical'),
     `    public void Parameter(Easing easing, double startTime, double endTime, ParameterType parameter) =>
         Command("parameter", startTime, endTime, easing, 1, 1, parameter);`,
+    `    public Model.Vector2 PositionAt(double time) => StateAt(time).Position;
+
+    public Model.Vector2 ScaleAt(double time) => StateAt(time).Scale;
+
+    public double RotationAt(double time) => StateAt(time).Rotation;
+
+    public double OpacityAt(double time) => StateAt(time).Opacity;
+
+    public Model.Color4 ColorAt(double time) => StateAt(time).Color;
+
+    public Model.Vector2 AnchorAt(double time) => StateAt(time).Anchor;
+
+    public bool AdditiveAt(double time) => StateAt(time).Additive;`,
   ].join('\n\n');
 }
 
@@ -202,7 +219,7 @@ function emitCSharp(contract: Contract): void {
   for (const [tag, operations] of [...contract.operations].sort()) {
     const isLayer = tag === 'Layer';
     const isSprite = tag === 'Sprite';
-    const bound = isLayer || isSprite;
+    const bound = isLayer || isSprite || tag === 'Animation';
     const section = sectionOf(tag);
     const outDir = join(dir, pascal(section));
     mkdirSync(outDir, { recursive: true });
@@ -218,6 +235,8 @@ function emitCSharp(contract: Contract): void {
         } else if (option) {
           args = hasOptions ? `${option.name} options` : '';
           call = csharpRequest(tag, option.source, contract);
+        } else if (bound && op.body === 'HandleRequest') {
+          call = csharpRequest(tag, 'HandleRequest', contract);
         }
         const result = csharpResult(tag, op.name, op);
         const method = pascal(op.name);
@@ -252,7 +271,8 @@ function emitCSharp(contract: Contract): void {
                     property: property.schema,
                     required: property.required,
                   },
-                  contract
+                  contract,
+                  true
                 );
                 return `${type} ${pascal(property.name)}`;
               })
@@ -288,9 +308,9 @@ function emitCSharp(contract: Contract): void {
     const member = isLayer
       ? `    private readonly LayerAPI api;\n    private readonly SpriteAPI sprites;\n    private readonly int handle;\n\n    public Layer(LayerAPI api, SpriteAPI sprites, int handle)\n    {\n        this.api = api;\n        this.sprites = sprites;\n        this.handle = handle;\n    }`
       : bound
-        ? `    private readonly ${tag}API api;\n    private readonly int layer;\n    private readonly int sprite;\n\n    public Sprite(SpriteAPI api, int layer, int sprite)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
+        ? `    private readonly ${tag}API api;\n    private readonly int layer;\n    private readonly int sprite;\n\n    public ${tag}(${tag}API api, int layer, int sprite)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
         : `    private readonly ${tag}API api;\n\n    public ${tag}(${tag}API api)\n    {\n        this.api = api;\n    }`;
-    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The clean \`${tag}\` client.`, '')}public sealed class ${tag}\n{\n${member}\n\n    public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : ''}\n}\n`;
+    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The clean \`${tag}\` client.`, '')}public sealed class ${tag}\n{\n${member}\n\n    public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.cs`), text, 'utf8');
   }
 }
@@ -313,13 +333,13 @@ function csharpResult(tag: string, name: string, op: Operation): string {
     case 'string':
       return 'string';
     case 'point':
-      return 'Vector2';
+      return 'Model.Vector2';
     case 'unknown':
       return 'object';
     case 'layer':
       return 'int';
     default:
-      return info.array ? `List<${info.raw}>` : (info.raw ?? 'void');
+      return info.array ? `List<Model.${info.raw}>` : (info.raw ? `Model.${info.raw}` : 'void');
   }
 }
 

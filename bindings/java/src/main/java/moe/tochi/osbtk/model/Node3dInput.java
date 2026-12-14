@@ -22,12 +22,19 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe2;
 import moe.tochi.osbtk.model.Keyframe3;
+import moe.tochi.osbtk.model.Keyframe4;
+import moe.tochi.osbtk.model.MeshFaceInput;
+import moe.tochi.osbtk.model.Node3dKind;
+import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Scene2dInput;
 import moe.tochi.osbtk.model.TransformTimeline3dInput;
+import moe.tochi.osbtk.model.Vector3;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -55,7 +62,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A node in a plain 3D scene tree.
+ * An object node in a plain 3D scene tree.  A sprite-only node (&#x60;sprite&#x60; plus optional sprite fields) remains the compatibility shape. Set &#x60;kind&#x60; or the corresponding primitive fields to build a group, line, triangle or mesh.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Node3dInput {
@@ -64,10 +71,30 @@ public class Node3dInput {
   @javax.annotation.Nullable
   private Boolean additive;
 
+  public static final String SERIALIZED_NAME_BITMAP_SIZE = "bitmapSize";
+  @SerializedName(SERIALIZED_NAME_BITMAP_SIZE)
+  @javax.annotation.Nullable
+  private List<Double> bitmapSize;
+
   public static final String SERIALIZED_NAME_CHILDREN = "children";
   @SerializedName(SERIALIZED_NAME_CHILDREN)
   @javax.annotation.Nullable
   private List<Node3dInput> children = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_COLOR = "color";
+  @SerializedName(SERIALIZED_NAME_COLOR)
+  @javax.annotation.Nullable
+  private List<Keyframe4> color = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_END = "end";
+  @SerializedName(SERIALIZED_NAME_END)
+  @javax.annotation.Nullable
+  private List<Keyframe3> end = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_FACES = "faces";
+  @SerializedName(SERIALIZED_NAME_FACES)
+  @javax.annotation.Nullable
+  private List<MeshFaceInput> faces = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_FRAME_DELAY = "frameDelay";
   @SerializedName(SERIALIZED_NAME_FRAME_DELAY)
@@ -79,6 +106,16 @@ public class Node3dInput {
   @javax.annotation.Nullable
   private List<String> frames = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_INHERITS_COLOR = "inheritsColor";
+  @SerializedName(SERIALIZED_NAME_INHERITS_COLOR)
+  @javax.annotation.Nullable
+  private Boolean inheritsColor;
+
+  public static final String SERIALIZED_NAME_INHERITS_OPACITY = "inheritsOpacity";
+  @SerializedName(SERIALIZED_NAME_INHERITS_OPACITY)
+  @javax.annotation.Nullable
+  private Boolean inheritsOpacity;
+
   public static final String SERIALIZED_NAME_INHERITS_ROTATION = "inheritsRotation";
   @SerializedName(SERIALIZED_NAME_INHERITS_ROTATION)
   @javax.annotation.Nullable
@@ -89,6 +126,31 @@ public class Node3dInput {
   @javax.annotation.Nullable
   private Boolean inheritsZDepth;
 
+  public static final String SERIALIZED_NAME_KIND = "kind";
+  @SerializedName(SERIALIZED_NAME_KIND)
+  @javax.annotation.Nullable
+  private Node3dKind kind;
+
+  public static final String SERIALIZED_NAME_LAYER = "layer";
+  @SerializedName(SERIALIZED_NAME_LAYER)
+  @javax.annotation.Nullable
+  private OsbLayer layer;
+
+  public static final String SERIALIZED_NAME_MATERIALS = "materials";
+  @SerializedName(SERIALIZED_NAME_MATERIALS)
+  @javax.annotation.Nullable
+  private Map<String, String> materials = new HashMap<>();
+
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  @javax.annotation.Nullable
+  private String name;
+
+  public static final String SERIALIZED_NAME_OPACITY = "opacity";
+  @SerializedName(SERIALIZED_NAME_OPACITY)
+  @javax.annotation.Nullable
+  private List<Keyframe1> opacity = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ORIGIN = "origin";
   @SerializedName(SERIALIZED_NAME_ORIGIN)
   @javax.annotation.Nullable
@@ -98,6 +160,11 @@ public class Node3dInput {
   @SerializedName(SERIALIZED_NAME_PIVOT)
   @javax.annotation.Nullable
   private List<Keyframe3> pivot = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_POINTS = "points";
+  @SerializedName(SERIALIZED_NAME_POINTS)
+  @javax.annotation.Nullable
+  private List<List<Keyframe3>> points = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_POSITION = "position";
   @SerializedName(SERIALIZED_NAME_POSITION)
@@ -126,7 +193,7 @@ public class Node3dInput {
 
   public static final String SERIALIZED_NAME_SPRITE = "sprite";
   @SerializedName(SERIALIZED_NAME_SPRITE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String sprite;
 
   public static final String SERIALIZED_NAME_SPRITE_ROTATION = "spriteRotation";
@@ -139,10 +206,30 @@ public class Node3dInput {
   @javax.annotation.Nullable
   private List<Keyframe2> spriteScale = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_START = "start";
+  @SerializedName(SERIALIZED_NAME_START)
+  @javax.annotation.Nullable
+  private List<Keyframe3> start = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_THICKNESS = "thickness";
+  @SerializedName(SERIALIZED_NAME_THICKNESS)
+  @javax.annotation.Nullable
+  private List<Keyframe1> thickness = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TIMELINE = "timeline";
   @SerializedName(SERIALIZED_NAME_TIMELINE)
   @javax.annotation.Nullable
   private TransformTimeline3dInput timeline;
+
+  public static final String SERIALIZED_NAME_USE_DISTANCE_FADE = "useDistanceFade";
+  @SerializedName(SERIALIZED_NAME_USE_DISTANCE_FADE)
+  @javax.annotation.Nullable
+  private Boolean useDistanceFade;
+
+  public static final String SERIALIZED_NAME_VERTICES = "vertices";
+  @SerializedName(SERIALIZED_NAME_VERTICES)
+  @javax.annotation.Nullable
+  private List<Vector3> vertices = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_Z_DEPTH = "zDepth";
   @SerializedName(SERIALIZED_NAME_Z_DEPTH)
@@ -171,6 +258,33 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput bitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
+    this.bitmapSize = bitmapSize;
+    return this;
+  }
+
+  public Node3dInput addBitmapSizeItem(Double bitmapSizeItem) {
+    if (this.bitmapSize == null) {
+      this.bitmapSize = new ArrayList<>();
+    }
+    this.bitmapSize.add(bitmapSizeItem);
+    return this;
+  }
+
+  /**
+   * The sprite bitmap size used for primitive scale conversion.
+   * @return bitmapSize
+   */
+  @javax.annotation.Nullable
+  public List<Double> getBitmapSize() {
+    return bitmapSize;
+  }
+
+  public void setBitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
+    this.bitmapSize = bitmapSize;
+  }
+
+
   public Node3dInput children(@javax.annotation.Nullable List<Node3dInput> children) {
     this.children = children;
     return this;
@@ -195,6 +309,87 @@ public class Node3dInput {
 
   public void setChildren(@javax.annotation.Nullable List<Node3dInput> children) {
     this.children = children;
+  }
+
+
+  public Node3dInput color(@javax.annotation.Nullable List<Keyframe4> color) {
+    this.color = color;
+    return this;
+  }
+
+  public Node3dInput addColorItem(Keyframe4 colorItem) {
+    if (this.color == null) {
+      this.color = new ArrayList<>();
+    }
+    this.color.add(colorItem);
+    return this;
+  }
+
+  /**
+   * Tint colour keyframes.
+   * @return color
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe4> getColor() {
+    return color;
+  }
+
+  public void setColor(@javax.annotation.Nullable List<Keyframe4> color) {
+    this.color = color;
+  }
+
+
+  public Node3dInput end(@javax.annotation.Nullable List<Keyframe3> end) {
+    this.end = end;
+    return this;
+  }
+
+  public Node3dInput addEndItem(Keyframe3 endItem) {
+    if (this.end == null) {
+      this.end = new ArrayList<>();
+    }
+    this.end.add(endItem);
+    return this;
+  }
+
+  /**
+   * The line end point.
+   * @return end
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe3> getEnd() {
+    return end;
+  }
+
+  public void setEnd(@javax.annotation.Nullable List<Keyframe3> end) {
+    this.end = end;
+  }
+
+
+  public Node3dInput faces(@javax.annotation.Nullable List<MeshFaceInput> faces) {
+    this.faces = faces;
+    return this;
+  }
+
+  public Node3dInput addFacesItem(MeshFaceInput facesItem) {
+    if (this.faces == null) {
+      this.faces = new ArrayList<>();
+    }
+    this.faces.add(facesItem);
+    return this;
+  }
+
+  /**
+   * Mesh faces.
+   * @return faces
+   */
+  @javax.annotation.Nullable
+  public List<MeshFaceInput> getFaces() {
+    return faces;
+  }
+
+  public void setFaces(@javax.annotation.Nullable List<MeshFaceInput> faces) {
+    this.faces = faces;
   }
 
 
@@ -244,6 +439,44 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput inheritsColor(@javax.annotation.Nullable Boolean inheritsColor) {
+    this.inheritsColor = inheritsColor;
+    return this;
+  }
+
+  /**
+   * Whether the node inherits its parent&#39;s tint.
+   * @return inheritsColor
+   */
+  @javax.annotation.Nullable
+  public Boolean getInheritsColor() {
+    return inheritsColor;
+  }
+
+  public void setInheritsColor(@javax.annotation.Nullable Boolean inheritsColor) {
+    this.inheritsColor = inheritsColor;
+  }
+
+
+  public Node3dInput inheritsOpacity(@javax.annotation.Nullable Boolean inheritsOpacity) {
+    this.inheritsOpacity = inheritsOpacity;
+    return this;
+  }
+
+  /**
+   * Whether the node inherits its parent&#39;s opacity.
+   * @return inheritsOpacity
+   */
+  @javax.annotation.Nullable
+  public Boolean getInheritsOpacity() {
+    return inheritsOpacity;
+  }
+
+  public void setInheritsOpacity(@javax.annotation.Nullable Boolean inheritsOpacity) {
+    this.inheritsOpacity = inheritsOpacity;
+  }
+
+
   public Node3dInput inheritsRotation(@javax.annotation.Nullable Boolean inheritsRotation) {
     this.inheritsRotation = inheritsRotation;
     return this;
@@ -279,6 +512,117 @@ public class Node3dInput {
 
   public void setInheritsZDepth(@javax.annotation.Nullable Boolean inheritsZDepth) {
     this.inheritsZDepth = inheritsZDepth;
+  }
+
+
+  public Node3dInput kind(@javax.annotation.Nullable Node3dKind kind) {
+    this.kind = kind;
+    return this;
+  }
+
+  /**
+   * The object kind; omitted inputs are inferred from their fields.
+   * @return kind
+   */
+  @javax.annotation.Nullable
+  public Node3dKind getKind() {
+    return kind;
+  }
+
+  public void setKind(@javax.annotation.Nullable Node3dKind kind) {
+    this.kind = kind;
+  }
+
+
+  public Node3dInput layer(@javax.annotation.Nullable OsbLayer layer) {
+    this.layer = layer;
+    return this;
+  }
+
+  /**
+   * The osu! layer this object&#39;s sprites are written to.
+   * @return layer
+   */
+  @javax.annotation.Nullable
+  public OsbLayer getLayer() {
+    return layer;
+  }
+
+  public void setLayer(@javax.annotation.Nullable OsbLayer layer) {
+    this.layer = layer;
+  }
+
+
+  public Node3dInput materials(@javax.annotation.Nullable Map<String, String> materials) {
+    this.materials = materials;
+    return this;
+  }
+
+  public Node3dInput putMaterialsItem(String key, String materialsItem) {
+    if (this.materials == null) {
+      this.materials = new HashMap<>();
+    }
+    this.materials.put(key, materialsItem);
+    return this;
+  }
+
+  /**
+   * Material name -&gt; sprite path.
+   * @return materials
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getMaterials() {
+    return materials;
+  }
+
+  public void setMaterials(@javax.annotation.Nullable Map<String, String> materials) {
+    this.materials = materials;
+  }
+
+
+  public Node3dInput name(@javax.annotation.Nullable String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * A label for debugging.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+  public void setName(@javax.annotation.Nullable String name) {
+    this.name = name;
+  }
+
+
+  public Node3dInput opacity(@javax.annotation.Nullable List<Keyframe1> opacity) {
+    this.opacity = opacity;
+    return this;
+  }
+
+  public Node3dInput addOpacityItem(Keyframe1 opacityItem) {
+    if (this.opacity == null) {
+      this.opacity = new ArrayList<>();
+    }
+    this.opacity.add(opacityItem);
+    return this;
+  }
+
+  /**
+   * Opacity keyframes.
+   * @return opacity
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getOpacity() {
+    return opacity;
+  }
+
+  public void setOpacity(@javax.annotation.Nullable List<Keyframe1> opacity) {
+    this.opacity = opacity;
   }
 
 
@@ -326,6 +670,33 @@ public class Node3dInput {
 
   public void setPivot(@javax.annotation.Nullable List<Keyframe3> pivot) {
     this.pivot = pivot;
+  }
+
+
+  public Node3dInput points(@javax.annotation.Nullable List<List<Keyframe3>> points) {
+    this.points = points;
+    return this;
+  }
+
+  public Node3dInput addPointsItem(List<Keyframe3> pointsItem) {
+    if (this.points == null) {
+      this.points = new ArrayList<>();
+    }
+    this.points.add(pointsItem);
+    return this;
+  }
+
+  /**
+   * The triangle points &#x60;[p0, p1, p2]&#x60;.
+   * @return points
+   */
+  @javax.annotation.Nullable
+  public List<List<Keyframe3>> getPoints() {
+    return points;
+  }
+
+  public void setPoints(@javax.annotation.Nullable List<List<Keyframe3>> points) {
+    this.points = points;
   }
 
 
@@ -448,21 +819,21 @@ public class Node3dInput {
   }
 
 
-  public Node3dInput sprite(@javax.annotation.Nonnull String sprite) {
+  public Node3dInput sprite(@javax.annotation.Nullable String sprite) {
     this.sprite = sprite;
     return this;
   }
 
   /**
-   * The sprite texture path.
+   * The sprite texture path (required for a sprite, optional otherwise).
    * @return sprite
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getSprite() {
     return sprite;
   }
 
-  public void setSprite(@javax.annotation.Nonnull String sprite) {
+  public void setSprite(@javax.annotation.Nullable String sprite) {
     this.sprite = sprite;
   }
 
@@ -521,6 +892,60 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput start(@javax.annotation.Nullable List<Keyframe3> start) {
+    this.start = start;
+    return this;
+  }
+
+  public Node3dInput addStartItem(Keyframe3 startItem) {
+    if (this.start == null) {
+      this.start = new ArrayList<>();
+    }
+    this.start.add(startItem);
+    return this;
+  }
+
+  /**
+   * The line start point.
+   * @return start
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe3> getStart() {
+    return start;
+  }
+
+  public void setStart(@javax.annotation.Nullable List<Keyframe3> start) {
+    this.start = start;
+  }
+
+
+  public Node3dInput thickness(@javax.annotation.Nullable List<Keyframe1> thickness) {
+    this.thickness = thickness;
+    return this;
+  }
+
+  public Node3dInput addThicknessItem(Keyframe1 thicknessItem) {
+    if (this.thickness == null) {
+      this.thickness = new ArrayList<>();
+    }
+    this.thickness.add(thicknessItem);
+    return this;
+  }
+
+  /**
+   * The line thickness.
+   * @return thickness
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getThickness() {
+    return thickness;
+  }
+
+  public void setThickness(@javax.annotation.Nullable List<Keyframe1> thickness) {
+    this.thickness = thickness;
+  }
+
+
   public Node3dInput timeline(@javax.annotation.Nullable TransformTimeline3dInput timeline) {
     this.timeline = timeline;
     return this;
@@ -537,6 +962,52 @@ public class Node3dInput {
 
   public void setTimeline(@javax.annotation.Nullable TransformTimeline3dInput timeline) {
     this.timeline = timeline;
+  }
+
+
+  public Node3dInput useDistanceFade(@javax.annotation.Nullable Boolean useDistanceFade) {
+    this.useDistanceFade = useDistanceFade;
+    return this;
+  }
+
+  /**
+   * Whether distance fade applies to the node&#39;s sprite leaves.
+   * @return useDistanceFade
+   */
+  @javax.annotation.Nullable
+  public Boolean getUseDistanceFade() {
+    return useDistanceFade;
+  }
+
+  public void setUseDistanceFade(@javax.annotation.Nullable Boolean useDistanceFade) {
+    this.useDistanceFade = useDistanceFade;
+  }
+
+
+  public Node3dInput vertices(@javax.annotation.Nullable List<Vector3> vertices) {
+    this.vertices = vertices;
+    return this;
+  }
+
+  public Node3dInput addVerticesItem(Vector3 verticesItem) {
+    if (this.vertices == null) {
+      this.vertices = new ArrayList<>();
+    }
+    this.vertices.add(verticesItem);
+    return this;
+  }
+
+  /**
+   * Mesh vertices.
+   * @return vertices
+   */
+  @javax.annotation.Nullable
+  public List<Vector3> getVertices() {
+    return vertices;
+  }
+
+  public void setVertices(@javax.annotation.Nullable List<Vector3> vertices) {
+    this.vertices = vertices;
   }
 
 
@@ -578,13 +1049,25 @@ public class Node3dInput {
     }
     Node3dInput node3dInput = (Node3dInput) o;
     return Objects.equals(this.additive, node3dInput.additive) &&
+        Objects.equals(this.bitmapSize, node3dInput.bitmapSize) &&
         Objects.equals(this.children, node3dInput.children) &&
+        Objects.equals(this.color, node3dInput.color) &&
+        Objects.equals(this.end, node3dInput.end) &&
+        Objects.equals(this.faces, node3dInput.faces) &&
         Objects.equals(this.frameDelay, node3dInput.frameDelay) &&
         Objects.equals(this.frames, node3dInput.frames) &&
+        Objects.equals(this.inheritsColor, node3dInput.inheritsColor) &&
+        Objects.equals(this.inheritsOpacity, node3dInput.inheritsOpacity) &&
         Objects.equals(this.inheritsRotation, node3dInput.inheritsRotation) &&
         Objects.equals(this.inheritsZDepth, node3dInput.inheritsZDepth) &&
+        Objects.equals(this.kind, node3dInput.kind) &&
+        Objects.equals(this.layer, node3dInput.layer) &&
+        Objects.equals(this.materials, node3dInput.materials) &&
+        Objects.equals(this.name, node3dInput.name) &&
+        Objects.equals(this.opacity, node3dInput.opacity) &&
         Objects.equals(this.origin, node3dInput.origin) &&
         Objects.equals(this.pivot, node3dInput.pivot) &&
+        Objects.equals(this.points, node3dInput.points) &&
         Objects.equals(this.position, node3dInput.position) &&
         Objects.equals(this.rotation, node3dInput.rotation) &&
         Objects.equals(this.rotationMode, node3dInput.rotationMode) &&
@@ -593,7 +1076,11 @@ public class Node3dInput {
         Objects.equals(this.sprite, node3dInput.sprite) &&
         Objects.equals(this.spriteRotation, node3dInput.spriteRotation) &&
         Objects.equals(this.spriteScale, node3dInput.spriteScale) &&
+        Objects.equals(this.start, node3dInput.start) &&
+        Objects.equals(this.thickness, node3dInput.thickness) &&
         Objects.equals(this.timeline, node3dInput.timeline) &&
+        Objects.equals(this.useDistanceFade, node3dInput.useDistanceFade) &&
+        Objects.equals(this.vertices, node3dInput.vertices) &&
         Objects.equals(this.zDepth, node3dInput.zDepth);
   }
 
@@ -603,7 +1090,7 @@ public class Node3dInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, children, frameDelay, frames, inheritsRotation, inheritsZDepth, origin, pivot, position, rotation, rotationMode, scale, scene2d, sprite, spriteRotation, spriteScale, timeline, zDepth);
+    return Objects.hash(additive, bitmapSize, children, color, end, faces, frameDelay, frames, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, kind, layer, materials, name, opacity, origin, pivot, points, position, rotation, rotationMode, scale, scene2d, sprite, spriteRotation, spriteScale, start, thickness, timeline, useDistanceFade, vertices, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -618,13 +1105,25 @@ public class Node3dInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class Node3dInput {\n");
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
+    sb.append("    bitmapSize: ").append(toIndentedString(bitmapSize)).append("\n");
     sb.append("    children: ").append(toIndentedString(children)).append("\n");
+    sb.append("    color: ").append(toIndentedString(color)).append("\n");
+    sb.append("    end: ").append(toIndentedString(end)).append("\n");
+    sb.append("    faces: ").append(toIndentedString(faces)).append("\n");
     sb.append("    frameDelay: ").append(toIndentedString(frameDelay)).append("\n");
     sb.append("    frames: ").append(toIndentedString(frames)).append("\n");
+    sb.append("    inheritsColor: ").append(toIndentedString(inheritsColor)).append("\n");
+    sb.append("    inheritsOpacity: ").append(toIndentedString(inheritsOpacity)).append("\n");
     sb.append("    inheritsRotation: ").append(toIndentedString(inheritsRotation)).append("\n");
     sb.append("    inheritsZDepth: ").append(toIndentedString(inheritsZDepth)).append("\n");
+    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
+    sb.append("    materials: ").append(toIndentedString(materials)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    pivot: ").append(toIndentedString(pivot)).append("\n");
+    sb.append("    points: ").append(toIndentedString(points)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
     sb.append("    rotationMode: ").append(toIndentedString(rotationMode)).append("\n");
@@ -633,7 +1132,11 @@ public class Node3dInput {
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    spriteRotation: ").append(toIndentedString(spriteRotation)).append("\n");
     sb.append("    spriteScale: ").append(toIndentedString(spriteScale)).append("\n");
+    sb.append("    start: ").append(toIndentedString(start)).append("\n");
+    sb.append("    thickness: ").append(toIndentedString(thickness)).append("\n");
     sb.append("    timeline: ").append(toIndentedString(timeline)).append("\n");
+    sb.append("    useDistanceFade: ").append(toIndentedString(useDistanceFade)).append("\n");
+    sb.append("    vertices: ").append(toIndentedString(vertices)).append("\n");
     sb.append("    zDepth: ").append(toIndentedString(zDepth)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -653,10 +1156,10 @@ public class Node3dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "children", "frameDelay", "frames", "inheritsRotation", "inheritsZDepth", "origin", "pivot", "position", "rotation", "rotationMode", "scale", "scene2d", "sprite", "spriteRotation", "spriteScale", "timeline", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "bitmapSize", "children", "color", "end", "faces", "frameDelay", "frames", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "kind", "layer", "materials", "name", "opacity", "origin", "pivot", "points", "position", "rotation", "rotationMode", "scale", "scene2d", "sprite", "spriteRotation", "spriteScale", "start", "thickness", "timeline", "useDistanceFade", "vertices", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("sprite"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -679,14 +1182,11 @@ public class Node3dInput {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Node3dInput` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : Node3dInput.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("bitmapSize") != null && !jsonObj.get("bitmapSize").isJsonNull() && !jsonObj.get("bitmapSize").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bitmapSize` to be an array in the JSON string but got `%s`", jsonObj.get("bitmapSize").toString()));
+      }
       if (jsonObj.get("children") != null && !jsonObj.get("children").isJsonNull()) {
         JsonArray jsonArraychildren = jsonObj.getAsJsonArray("children");
         if (jsonArraychildren != null) {
@@ -701,9 +1201,76 @@ public class Node3dInput {
           };
         }
       }
+      if (jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) {
+        JsonArray jsonArraycolor = jsonObj.getAsJsonArray("color");
+        if (jsonArraycolor != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("color").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `color` to be an array in the JSON string but got `%s`", jsonObj.get("color").toString()));
+          }
+
+          // validate the optional field `color` (array)
+          for (int i = 0; i < jsonArraycolor.size(); i++) {
+            Keyframe4.validateJsonElement(jsonArraycolor.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("end") != null && !jsonObj.get("end").isJsonNull()) {
+        JsonArray jsonArrayend = jsonObj.getAsJsonArray("end");
+        if (jsonArrayend != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("end").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `end` to be an array in the JSON string but got `%s`", jsonObj.get("end").toString()));
+          }
+
+          // validate the optional field `end` (array)
+          for (int i = 0; i < jsonArrayend.size(); i++) {
+            Keyframe3.validateJsonElement(jsonArrayend.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("faces") != null && !jsonObj.get("faces").isJsonNull()) {
+        JsonArray jsonArrayfaces = jsonObj.getAsJsonArray("faces");
+        if (jsonArrayfaces != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("faces").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `faces` to be an array in the JSON string but got `%s`", jsonObj.get("faces").toString()));
+          }
+
+          // validate the optional field `faces` (array)
+          for (int i = 0; i < jsonArrayfaces.size(); i++) {
+            MeshFaceInput.validateJsonElement(jsonArrayfaces.get(i));
+          };
+        }
+      }
       // ensure the optional json data is an array if present
       if (jsonObj.get("frames") != null && !jsonObj.get("frames").isJsonNull() && !jsonObj.get("frames").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `frames` to be an array in the JSON string but got `%s`", jsonObj.get("frames").toString()));
+      }
+      // validate the optional field `kind`
+      if (jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) {
+        Node3dKind.validateJsonElement(jsonObj.get("kind"));
+      }
+      // validate the optional field `layer`
+      if (jsonObj.get("layer") != null && !jsonObj.get("layer").isJsonNull()) {
+        OsbLayer.validateJsonElement(jsonObj.get("layer"));
+      }
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if (jsonObj.get("opacity") != null && !jsonObj.get("opacity").isJsonNull()) {
+        JsonArray jsonArrayopacity = jsonObj.getAsJsonArray("opacity");
+        if (jsonArrayopacity != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("opacity").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `opacity` to be an array in the JSON string but got `%s`", jsonObj.get("opacity").toString()));
+          }
+
+          // validate the optional field `opacity` (array)
+          for (int i = 0; i < jsonArrayopacity.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayopacity.get(i));
+          };
+        }
       }
       if (jsonObj.get("pivot") != null && !jsonObj.get("pivot").isJsonNull()) {
         JsonArray jsonArraypivot = jsonObj.getAsJsonArray("pivot");
@@ -718,6 +1285,10 @@ public class Node3dInput {
             Keyframe3.validateJsonElement(jsonArraypivot.get(i));
           };
         }
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("points") != null && !jsonObj.get("points").isJsonNull() && !jsonObj.get("points").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `points` to be an array in the JSON string but got `%s`", jsonObj.get("points").toString()));
       }
       if (jsonObj.get("position") != null && !jsonObj.get("position").isJsonNull()) {
         JsonArray jsonArrayposition = jsonObj.getAsJsonArray("position");
@@ -768,7 +1339,7 @@ public class Node3dInput {
       if (jsonObj.get("scene2d") != null && !jsonObj.get("scene2d").isJsonNull()) {
         Scene2dInput.validateJsonElement(jsonObj.get("scene2d"));
       }
-      if (!jsonObj.get("sprite").isJsonPrimitive()) {
+      if ((jsonObj.get("sprite") != null && !jsonObj.get("sprite").isJsonNull()) && !jsonObj.get("sprite").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sprite` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sprite").toString()));
       }
       if (jsonObj.get("spriteRotation") != null && !jsonObj.get("spriteRotation").isJsonNull()) {
@@ -799,9 +1370,51 @@ public class Node3dInput {
           };
         }
       }
+      if (jsonObj.get("start") != null && !jsonObj.get("start").isJsonNull()) {
+        JsonArray jsonArraystart = jsonObj.getAsJsonArray("start");
+        if (jsonArraystart != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("start").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `start` to be an array in the JSON string but got `%s`", jsonObj.get("start").toString()));
+          }
+
+          // validate the optional field `start` (array)
+          for (int i = 0; i < jsonArraystart.size(); i++) {
+            Keyframe3.validateJsonElement(jsonArraystart.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("thickness") != null && !jsonObj.get("thickness").isJsonNull()) {
+        JsonArray jsonArraythickness = jsonObj.getAsJsonArray("thickness");
+        if (jsonArraythickness != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("thickness").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `thickness` to be an array in the JSON string but got `%s`", jsonObj.get("thickness").toString()));
+          }
+
+          // validate the optional field `thickness` (array)
+          for (int i = 0; i < jsonArraythickness.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArraythickness.get(i));
+          };
+        }
+      }
       // validate the optional field `timeline`
       if (jsonObj.get("timeline") != null && !jsonObj.get("timeline").isJsonNull()) {
         TransformTimeline3dInput.validateJsonElement(jsonObj.get("timeline"));
+      }
+      if (jsonObj.get("vertices") != null && !jsonObj.get("vertices").isJsonNull()) {
+        JsonArray jsonArrayvertices = jsonObj.getAsJsonArray("vertices");
+        if (jsonArrayvertices != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("vertices").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `vertices` to be an array in the JSON string but got `%s`", jsonObj.get("vertices").toString()));
+          }
+
+          // validate the optional field `vertices` (array)
+          for (int i = 0; i < jsonArrayvertices.size(); i++) {
+            Vector3.validateJsonElement(jsonArrayvertices.get(i));
+          };
+        }
       }
       if (jsonObj.get("zDepth") != null && !jsonObj.get("zDepth").isJsonNull()) {
         JsonArray jsonArrayzDepth = jsonObj.getAsJsonArray("zDepth");

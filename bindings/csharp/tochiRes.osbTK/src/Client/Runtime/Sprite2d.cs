@@ -1,0 +1,48 @@
+#nullable disable
+using tochiRes.osbTK.Api;
+using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
+
+namespace tochiRes.osbTK.Client.Runtime;
+
+/// <summary>
+/// The clean `Sprite2d` client.
+/// </summary>
+public sealed class Sprite2d
+{
+    private readonly Sprite2dAPI api;
+
+    public Sprite2d(Sprite2dAPI api)
+    {
+        this.api = api;
+    }
+
+    public static bool InstanceOf(object value) => value is Sprite2d;
+
+    /// <summary>
+    /// A `Scene2d.createSprite` request: a sprite leaf.
+    /// </summary>
+    /// <param name="Origin">The sprite anchor origin.</param>
+    /// <param name="TexturePath">The texture path (relative to the mapset).</param>
+    /// <returns>A new 2D sprite node</returns>
+    public Model.Node2dInput Create(Model.OsbOrigin Origin, string TexturePath) =>
+        Create(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath });
+
+    /// <summary>
+    /// A `Scene2d.createSprite` request: a sprite leaf.
+    /// </summary>
+    /// <param name="Origin">The sprite anchor origin.</param>
+    /// <param name="TexturePath">The texture path (relative to the mapset).</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <returns>A new 2D sprite node</returns>
+    public Model.Node2dInput Create(Model.OsbOrigin Origin, string TexturePath, bool? Additive) =>
+        Create(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath, Additive = Additive });
+
+    /// <summary>
+    /// A `Scene2d.createSprite` request: a sprite leaf.
+    /// </summary>
+    /// <param name="options">A `Scene2d.createSprite` request: a sprite leaf.</param>
+    /// <returns>A new 2D sprite node</returns>
+    public Model.Node2dInput Create(Scene2dCreateSpriteOptions options) => api.Create(new Model.Scene2dCreateSpriteRequest(options.Additive, options.Origin, options.TexturePath));
+}

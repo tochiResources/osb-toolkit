@@ -1,5 +1,6 @@
 using Newtonsoft.Json.Linq;
 
+using System.Collections.Generic;
 using System.Linq;
 
 using TochiRes.Errors;
@@ -22,6 +23,37 @@ public class SdkTests
 {
     [Fact]
     public void ExposesTheNativeVersion() => Assert.False(string.IsNullOrEmpty(Entry.Version));
+
+    [Fact]
+    public void ExposesTheGeneratedSceneObjectAndTextSurfaces()
+    {
+        SceneNodeValue sprite = Entry.GeneratorClient.CreateSprite(SceneKind.Scene3d, "sb/dot.png");
+        Assert.Equal(Node3dKind.Sprite, sprite.Node3d.Kind);
+        var scene = new SceneInput
+        {
+            Scene3d = new Scene3dInput(
+                nodes: new List<Node3dInput> { sprite.Node3d }
+            ),
+        };
+        Storyboard storyboard = Entry.GeneratorClient.GenerateScene(scene);
+        Assert.NotEmpty(storyboard.Layers);
+
+        Node3dInput mesh = Entry.Object3d.ParseObj(
+            "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n"
+        );
+        Assert.Equal(Node3dKind.Mesh, mesh.Kind);
+        Assert.Equal(3, mesh.Vertices.Count);
+
+        var atlas = new GlyphAtlasInput(
+            glyphs: new Dictionary<string, GlyphInput>
+            {
+                ["a"] = new GlyphInput(sprite: "sb/a.png", width: 10, height: 10),
+            },
+            lineHeight: 10
+        );
+        TextLayoutResult layout = Entry.Text.Layout(atlas, "a");
+        Assert.Single(layout.Glyphs);
+    }
 
     [Fact]
     public void ParsesABeatmapIntoTheTypedModel()

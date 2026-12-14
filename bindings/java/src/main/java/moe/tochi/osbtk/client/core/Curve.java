@@ -278,6 +278,29 @@ public final class Curve {
      *
      * @param curve The curve.
      *
+     * @return The flattened polyline
+     */
+    public PointListResult flatten(CurveSpec curve) throws ApiException {
+        return flatten(CurveOptions.builder().curve(curve).build());
+    }
+
+    /**
+     * A curve query.
+     *
+     * @param options A curve query.
+     *
+     * @return The flattened polyline
+     */
+    public PointListResult flatten(CurveOptions options) throws ApiException {
+        return api.flatten(new CurveRequest()
+            .curve(options.curve));
+    }
+
+    /**
+     * A curve query.
+     *
+     * @param curve The curve.
+     *
      * @return The curve's arc length
      */
     public double length(CurveSpec curve) throws ApiException {

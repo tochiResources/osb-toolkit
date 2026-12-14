@@ -1,20 +1,32 @@
 import type { Beatmap } from '../models/Beatmap';
 import type { BooleanOperation } from '../models/BooleanOperation';
+import type { Camera2dInput } from '../models/Camera2dInput';
+import type { Camera3dInput } from '../models/Camera3dInput';
+import type { Camera3dKind } from '../models/Camera3dKind';
+import type { ControlPoint } from '../models/ControlPoint';
 import type { CurveSpec } from '../models/CurveSpec';
 import type { Easing } from '../models/Easing';
+import type { GlyphAtlasInput } from '../models/GlyphAtlasInput';
 import type { ImageOptions } from '../models/ImageOptions';
+import type { LayerHandle } from '../models/LayerHandle';
 import type { Node2dInput } from '../models/Node2dInput';
 import type { Node3dInput } from '../models/Node3dInput';
+import type { ObjParseOptionsInput } from '../models/ObjParseOptionsInput';
 import type { OptimizeOptionsInput } from '../models/OptimizeOptionsInput';
 import type { OsbLayer } from '../models/OsbLayer';
 import type { OsbLoopType } from '../models/OsbLoopType';
 import type { OsbOrigin } from '../models/OsbOrigin';
 import type { ParameterType } from '../models/ParameterType';
+import type { ProjectionContextInput } from '../models/ProjectionContextInput';
 import type { RgbaColor } from '../models/RgbaColor';
 import type { Scene2dInput } from '../models/Scene2dInput';
 import type { Scene3dInput } from '../models/Scene3dInput';
+import type { SceneInput } from '../models/SceneInput';
+import type { SceneKind } from '../models/SceneKind';
 import type { Shape } from '../models/Shape';
+import type { SpriteProjectionInput } from '../models/SpriteProjectionInput';
 import type { Storyboard } from '../models/Storyboard';
+import type { TextOptionsInput } from '../models/TextOptionsInput';
 import type { Vector2 } from '../models/Vector2';
 
 /**
@@ -92,6 +104,38 @@ export function isAtlasOptions(value: unknown): value is AtlasOptions {
 }
 
 /**
+ * A `Beatmap.*` value query.
+ */
+export interface BeatmapTimeOptions {
+    /**
+     * The beatmap value.
+     */
+    beatmap: Beatmap;
+    /**
+     * The query time in milliseconds.
+     */
+    time: number;
+}
+
+export function isBeatmapTimeOptions(value: unknown): value is BeatmapTimeOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value && 'time' in value);
+}
+
+/**
+ * A value request carrying a beatmap.
+ */
+export interface BeatmapValueOptions {
+    /**
+     * The beatmap model.
+     */
+    beatmap: Beatmap;
+}
+
+export function isBeatmapValueOptions(value: unknown): value is BeatmapValueOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value);
+}
+
+/**
  * A polygon boolean request.
  */
 export interface BooleanOptions {
@@ -111,6 +155,56 @@ export interface BooleanOptions {
 
 export function isBooleanOptions(value: unknown): value is BooleanOptions {
     return typeof value === 'object' && value !== null && ('clip' in value && 'operation' in value && 'subject' in value);
+}
+
+/**
+ * A request to sample a 2D camera.
+ */
+export interface Camera2dStateOptions {
+    /**
+     * The camera to sample.
+     */
+    camera: Camera2dInput;
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+export function isCamera2dStateOptions(value: unknown): value is Camera2dStateOptions {
+    return typeof value === 'object' && value !== null && ('camera' in value && 'time' in value);
+}
+
+/**
+ * A `Camera3d.create` request.
+ */
+export interface Camera3dCreateOptions {
+    /**
+     * The camera projection (default perspective).
+     */
+    kind?: Camera3dKind | null;
+}
+
+export function isCamera3dCreateOptions(value: unknown): value is Camera3dCreateOptions {
+    return typeof value === 'object' && value !== null && ('kind' in value);
+}
+
+/**
+ * A request to sample a 3D camera.
+ */
+export interface Camera3dStateOptions {
+    /**
+     * The camera to sample.
+     */
+    camera: Camera3dInput;
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+export function isCamera3dStateOptions(value: unknown): value is Camera3dStateOptions {
+    return typeof value === 'object' && value !== null && ('camera' in value && 'time' in value);
 }
 
 /**
@@ -152,6 +246,20 @@ export interface CommandOptions {
 
 export function isCommandOptions(value: unknown): value is CommandOptions {
     return typeof value === 'object' && value !== null && ('easing' in value && 'endTime' in value && 'kind' in value && 'startTime' in value);
+}
+
+/**
+ * A `ControlPoint.*` value query.
+ */
+export interface ControlPointValueOptions {
+    /**
+     * The control point value.
+     */
+    controlPoint: ControlPoint;
+}
+
+export function isControlPointValueOptions(value: unknown): value is ControlPointValueOptions {
+    return typeof value === 'object' && value !== null && ('controlPoint' in value);
 }
 
 /**
@@ -336,6 +444,34 @@ export interface CurveSampleOptions {
 
 export function isCurveSampleOptions(value: unknown): value is CurveSampleOptions {
     return typeof value === 'object' && value !== null && ('count' in value && 'curve' in value);
+}
+
+/**
+ * A diagnostics request for the beatmap model.
+ */
+export interface DiagnoseBeatmapOptions {
+    /**
+     * The beatmap model.
+     */
+    beatmap: Beatmap;
+}
+
+export function isDiagnoseBeatmapOptions(value: unknown): value is DiagnoseBeatmapOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value);
+}
+
+/**
+ * A diagnostics request for the storyboard model.
+ */
+export interface DiagnoseStoryboardOptions {
+    /**
+     * The storyboard model.
+     */
+    storyboard: Storyboard;
+}
+
+export function isDiagnoseStoryboardOptions(value: unknown): value is DiagnoseStoryboardOptions {
+    return typeof value === 'object' && value !== null && ('storyboard' in value);
 }
 
 /**
@@ -539,6 +675,90 @@ export function isFitOptions(value: unknown): value is FitOptions {
 }
 
 /**
+ * A `Generator.createCamera` request.
+ */
+export interface GeneratorCameraCreateOptions {
+    /**
+     * The scene dimension.
+     */
+    dimension: SceneKind;
+    /**
+     * The 3D projection kind (ignored for 2D cameras).
+     */
+    kind?: Camera3dKind | null;
+}
+
+export function isGeneratorCameraCreateOptions(value: unknown): value is GeneratorCameraCreateOptions {
+    return typeof value === 'object' && value !== null && ('dimension' in value);
+}
+
+/**
+ * A `Generator.createNode` request.
+ */
+export interface GeneratorNodeCreateOptions {
+    /**
+     * The scene dimension.
+     */
+    dimension: SceneKind;
+    /**
+     * The osu! layer.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+}
+
+export function isGeneratorNodeCreateOptions(value: unknown): value is GeneratorNodeCreateOptions {
+    return typeof value === 'object' && value !== null && ('dimension' in value);
+}
+
+/**
+ * A `Generator.createSegment` request.
+ */
+export interface GeneratorSegmentOptions {
+    /**
+     * The parent layer handle.
+     */
+    parent: LayerHandle;
+}
+
+export function isGeneratorSegmentOptions(value: unknown): value is GeneratorSegmentOptions {
+    return typeof value === 'object' && value !== null && ('parent' in value);
+}
+
+/**
+ * A `Generator.createSprite` request.
+ */
+export interface GeneratorSpriteCreateOptions {
+    /**
+     * Whether the sprite composites additively.
+     */
+    additive?: boolean | null;
+    /**
+     * The scene dimension.
+     */
+    dimension: SceneKind;
+    /**
+     * The 2D anchor origin (used for `scene2d`).
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The 3D anchor origin id (used for `scene3d`).
+     */
+    origin3d?: number | null;
+    /**
+     * The sprite texture path.
+     */
+    texturePath: string;
+}
+
+export function isGeneratorSpriteCreateOptions(value: unknown): value is GeneratorSpriteCreateOptions {
+    return typeof value === 'object' && value !== null && ('dimension' in value && 'texturePath' in value);
+}
+
+/**
  * An FFT request against the runtime's loaded audio.
  */
 export interface GetFftOptions {
@@ -668,6 +888,28 @@ export function isLayerHandleOptions(value: unknown): value is LayerHandleOption
 }
 
 /**
+ * A `Line3d.create` request.
+ */
+export interface Line3dCreateOptions {
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The line anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The line texture path.
+     */
+    texturePath: string;
+}
+
+export function isLine3dCreateOptions(value: unknown): value is Line3dCreateOptions {
+    return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
  * A line-segment intersection request.
  */
 export interface LineIntersectOptions {
@@ -691,6 +933,174 @@ export interface LineIntersectOptions {
 
 export function isLineIntersectOptions(value: unknown): value is LineIntersectOptions {
     return typeof value === 'object' && value !== null && ('a1' in value && 'a2' in value && 'b1' in value && 'b2' in value);
+}
+
+/**
+ * A stateless math operation: a function name plus its positional arguments.
+ */
+export interface MathOptions {
+    /**
+     * The positional arguments (numbers, vectors, matrices, quaternions, ...).
+     */
+    args?: unknown[];
+    /**
+     * The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+     */
+    name: string;
+}
+
+export function isMathOptions(value: unknown): value is MathOptions {
+    return typeof value === 'object' && value !== null && ('name' in value);
+}
+
+/**
+ * A `Mesh3d.create` request.
+ */
+export interface Mesh3dCreateOptions {
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+}
+
+export function isMesh3dCreateOptions(value: unknown): value is Mesh3dCreateOptions {
+    return typeof value === 'object' && value !== null && ('name' in value);
+}
+
+/**
+ * A `Node2d.addChild` request.
+ */
+export interface Node2dAddChildOptions {
+    /**
+     * The child to append.
+     */
+    child: Node2dInput;
+    /**
+     * The node to update.
+     */
+    node: Node2dInput;
+}
+
+export function isNode2dAddChildOptions(value: unknown): value is Node2dAddChildOptions {
+    return typeof value === 'object' && value !== null && ('child' in value && 'node' in value);
+}
+
+/**
+ * A `Node2d.create` request.
+ */
+export interface Node2dCreateOptions {
+    /**
+     * The osu! layer this node writes to.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+}
+
+export function isNode2dCreateOptions(value: unknown): value is Node2dCreateOptions {
+    return typeof value === 'object' && value !== null && ('layer' in value || 'name' in value);
+}
+
+/**
+ * A `Node2d.timeRange` request.
+ */
+export interface Node2dTimeRangeOptions {
+    /**
+     * The node to inspect.
+     */
+    node: Node2dInput;
+}
+
+export function isNode2dTimeRangeOptions(value: unknown): value is Node2dTimeRangeOptions {
+    return typeof value === 'object' && value !== null && ('node' in value);
+}
+
+/**
+ * A `Node3d.addChild` request.
+ */
+export interface Node3dAddChildOptions {
+    /**
+     * The child to append.
+     */
+    child: Node3dInput;
+    /**
+     * The node to update.
+     */
+    node: Node3dInput;
+}
+
+export function isNode3dAddChildOptions(value: unknown): value is Node3dAddChildOptions {
+    return typeof value === 'object' && value !== null && ('child' in value && 'node' in value);
+}
+
+/**
+ * A `Node3d.create` request: an empty group node.
+ */
+export interface Node3dCreateOptions {
+    /**
+     * The osu! layer this node writes to.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+}
+
+export function isNode3dCreateOptions(value: unknown): value is Node3dCreateOptions {
+    return typeof value === 'object' && value !== null && ('layer' in value || 'name' in value);
+}
+
+/**
+ * A `Node3d.timeRange` request.
+ */
+export interface Node3dTimeRangeOptions {
+    /**
+     * The node to inspect.
+     */
+    node: Node3dInput;
+}
+
+export function isNode3dTimeRangeOptions(value: unknown): value is Node3dTimeRangeOptions {
+    return typeof value === 'object' && value !== null && ('node' in value);
+}
+
+/**
+ * A request to sample a 2D node.
+ */
+export interface Object2dStateOptions {
+    /**
+     * The node to sample.
+     */
+    node: Node2dInput;
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+export function isObject2dStateOptions(value: unknown): value is Object2dStateOptions {
+    return typeof value === 'object' && value !== null && ('node' in value && 'time' in value);
+}
+
+/**
+ * A request to sample a 3D node.
+ */
+export interface Object3dStateOptions {
+    /**
+     * The node to sample.
+     */
+    node: Node3dInput;
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+export function isObject3dStateOptions(value: unknown): value is Object3dStateOptions {
+    return typeof value === 'object' && value !== null && ('node' in value && 'time' in value);
 }
 
 /**
@@ -777,6 +1187,42 @@ export interface OszImportOptions {
 
 export function isOszImportOptions(value: unknown): value is OszImportOptions {
     return typeof value === 'object' && value !== null && ('outputDir' in value && 'path' in value);
+}
+
+/**
+ * A binary STL/GLB parsing request.
+ */
+export interface ParseBytesOptions {
+    /**
+     * The file bytes.
+     */
+    bytes: number[];
+    /**
+     * Parsing/material options.
+     */
+    parseOptions?: ObjParseOptionsInput;
+}
+
+export function isParseBytesOptions(value: unknown): value is ParseBytesOptions {
+    return typeof value === 'object' && value !== null && ('bytes' in value);
+}
+
+/**
+ * A text-based OBJ parsing request.
+ */
+export interface ParseObjOptions {
+    /**
+     * Parsing/material options.
+     */
+    parseOptions?: ObjParseOptionsInput;
+    /**
+     * The OBJ text.
+     */
+    text: string;
+}
+
+export function isParseObjOptions(value: unknown): value is ParseObjOptions {
+    return typeof value === 'object' && value !== null && ('text' in value);
 }
 
 /**
@@ -1000,6 +1446,34 @@ export function isScene3dTimeRangeOptions(value: unknown): value is Scene3dTimeR
 }
 
 /**
+ * A `Generator.createScene` request: the scene dimension.
+ */
+export interface SceneCreateOptions {
+    /**
+     * The dimension of the empty scene.
+     */
+    kind: SceneKind;
+}
+
+export function isSceneCreateOptions(value: unknown): value is SceneCreateOptions {
+    return typeof value === 'object' && value !== null && ('kind' in value);
+}
+
+/**
+ * A `Generator.generateScene` request: the scene to bake.
+ */
+export interface SceneGenerateOptions {
+    /**
+     * The 2D or 3D scene.
+     */
+    scene: SceneInput;
+}
+
+export function isSceneGenerateOptions(value: unknown): value is SceneGenerateOptions {
+    return typeof value === 'object' && value !== null && ('scene' in value);
+}
+
+/**
  * Record a depth index on a segment.
  */
 export interface SegmentAddIndexOptions {
@@ -1057,6 +1531,62 @@ export interface SimplifyOptions {
 
 export function isSimplifyOptions(value: unknown): value is SimplifyOptions {
     return typeof value === 'object' && value !== null && ('points' in value && 'tolerance' in value);
+}
+
+/**
+ * A `Sprite3d.create` request.
+ */
+export interface Sprite3dCreateOptions {
+    /**
+     * Whether the sprite composites additively.
+     */
+    additive?: boolean | null;
+    /**
+     * The sprite anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The sprite texture path.
+     */
+    texturePath: string;
+}
+
+export function isSprite3dCreateOptions(value: unknown): value is Sprite3dCreateOptions {
+    return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
+ * A `Procedural.generate` request.
+ */
+export interface SpriteGenerateOptions {
+    /**
+     * The sprite anchor in local `0..1` space.
+     */
+    anchor: number[];
+    /**
+     * The source bitmap size.
+     */
+    bitmapSize: Vector2;
+    /**
+     * The projected sprite context.
+     */
+    context: ProjectionContextInput;
+    /**
+     * The output directory.
+     */
+    outDir: string;
+    /**
+     * The subdivision strategy.
+     */
+    projection: SpriteProjectionInput;
+    /**
+     * The source sprite path.
+     */
+    sourcePath: string;
+}
+
+export function isSpriteGenerateOptions(value: unknown): value is SpriteGenerateOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value && 'bitmapSize' in value && 'context' in value && 'outDir' in value && 'projection' in value && 'sourcePath' in value);
 }
 
 /**
@@ -1202,6 +1732,54 @@ export function isStrokeOptions(value: unknown): value is StrokeOptions {
 }
 
 /**
+ * A `Subdivision.sprite` request.
+ */
+export interface SubdivisionOptions {
+    /**
+     * The sprite anchor in local `0..1` space.
+     */
+    anchor: number[];
+    /**
+     * The source bitmap size.
+     */
+    bitmapSize: Vector2;
+    /**
+     * The projected sprite context.
+     */
+    context: ProjectionContextInput;
+    /**
+     * The subdivision strategy.
+     */
+    projection: SpriteProjectionInput;
+}
+
+export function isSubdivisionOptions(value: unknown): value is SubdivisionOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value && 'bitmapSize' in value && 'context' in value && 'projection' in value);
+}
+
+/**
+ * A text layout/plane request.
+ */
+export interface TextLayoutOptions {
+    /**
+     * The glyph atlas.
+     */
+    atlas: GlyphAtlasInput;
+    /**
+     * The layout options.
+     */
+    layoutOptions?: TextOptionsInput;
+    /**
+     * The text.
+     */
+    text: string;
+}
+
+export function isTextLayoutOptions(value: unknown): value is TextLayoutOptions {
+    return typeof value === 'object' && value !== null && ('atlas' in value && 'text' in value);
+}
+
+/**
  * A request carrying a block of text (an effect script, `.osu` or `.osb`).
  */
 export interface TextOptions {
@@ -1227,4 +1805,26 @@ export interface TimeOptions {
 
 export function isTimeOptions(value: unknown): value is TimeOptions {
     return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * A `Triangle3d.create` request.
+ */
+export interface Triangle3dCreateOptions {
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The triangle anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The triangle texture path.
+     */
+    texturePath: string;
+}
+
+export function isTriangle3dCreateOptions(value: unknown): value is Triangle3dCreateOptions {
+    return typeof value === 'object' && value !== null && ('texturePath' in value);
 }

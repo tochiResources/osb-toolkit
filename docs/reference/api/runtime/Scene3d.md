@@ -22,11 +22,74 @@ A `Scene3d.addChild` request: append a node to a scene's root list.
 | `child` | `Node3dInput` | yes | The node to append. |
 | `scene` | `Scene3dInput` | yes | The scene to update. |
 
+### `createCamera`
+
+```ts
+createCamera(): Camera3dInput
+createCamera(kind: Camera3dKind | null): Camera3dInput
+createCamera(options: Camera3dCreateOptions): Camera3dInput
+```
+
+**Options — `Camera3dCreateOptions`**
+
+A `Camera3d.create` request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `kind` | `Camera3dKind | null` | no | The camera projection (default perspective). |
+
+### `createLine`
+
+```ts
+createLine(texturePath: string): Node3dInput
+createLine(texturePath: string, bitmapSize: number[] | null): Node3dInput
+createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null): Node3dInput
+createLine(options: Line3dCreateOptions): Node3dInput
+```
+
+**Options — `Line3dCreateOptions`**
+
+A `Line3d.create` request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The line texture path. |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `origin` | `number | null` | no | The line anchor origin id (`0..8`). |
+
+### `createMesh`
+
+```ts
+createMesh(): Node3dInput
+createMesh(name: string | null): Node3dInput
+createMesh(options: Mesh3dCreateOptions): Node3dInput
+```
+
+**Options — `Mesh3dCreateOptions`**
+
+A `Mesh3d.create` request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string | null` | no | A label for debugging. |
+
 ### `createNode`
 
 ```ts
 createNode(): Node3dInput
+createNode(layer: OsbLayer | null): Node3dInput
+createNode(layer: OsbLayer | null, name: string | null): Node3dInput
+createNode(options: Node3dCreateOptions): Node3dInput
 ```
+
+**Options — `Node3dCreateOptions`**
+
+A `Node3d.create` request: an empty group node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
+| `name` | `string | null` | no | A label for debugging. |
 
 ### `createSprite`
 
@@ -46,6 +109,25 @@ A `Scene3d.createSprite` request: a sprite node.
 | `texturePath` | `string` | yes | The sprite texture path. |
 | `additive` | `boolean | null` | no | Whether the sprite composites additively. |
 | `origin` | `number | null` | no | The sprite anchor origin id (`0..8`). |
+
+### `createTriangle`
+
+```ts
+createTriangle(texturePath: string): Node3dInput
+createTriangle(texturePath: string, bitmapSize: number[] | null): Node3dInput
+createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null): Node3dInput
+createTriangle(options: Triangle3dCreateOptions): Node3dInput
+```
+
+**Options — `Triangle3dCreateOptions`**
+
+A `Triangle3d.create` request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The triangle texture path. |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `origin` | `number | null` | no | The triangle anchor origin id (`0..8`). |
 
 ### `generate`
 

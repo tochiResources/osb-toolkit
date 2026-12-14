@@ -3,17 +3,44 @@ package moe.tochi.osbtk.client.runtime;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.GeneratorAPI;
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.ControlPoint;
+import moe.tochi.osbtk.model.GeneratorCameraCreateRequest;
+import moe.tochi.osbtk.model.GeneratorNodeCreateRequest;
+import moe.tochi.osbtk.model.GeneratorSegmentRequest;
+import moe.tochi.osbtk.model.GeneratorSpriteCreateRequest;
+import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
+import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
+import moe.tochi.osbtk.model.Mesh3dCreateRequest;
+import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.RandomRequest;
+import moe.tochi.osbtk.model.SceneCameraValue;
+import moe.tochi.osbtk.model.SceneCreateRequest;
+import moe.tochi.osbtk.model.SceneGenerateRequest;
+import moe.tochi.osbtk.model.SceneInput;
+import moe.tochi.osbtk.model.SceneKind;
+import moe.tochi.osbtk.model.SceneNodeValue;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
+import moe.tochi.osbtk.model.Triangle3dCreateRequest;
+import moe.tochi.osbtk.client.GeneratorCameraCreateOptions;
+import moe.tochi.osbtk.client.GeneratorNodeCreateOptions;
+import moe.tochi.osbtk.client.GeneratorSegmentOptions;
+import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
 import moe.tochi.osbtk.client.LayerHandleOptions;
+import moe.tochi.osbtk.client.Line3dCreateOptions;
+import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import moe.tochi.osbtk.client.RandomOptions;
+import moe.tochi.osbtk.client.SceneCreateOptions;
+import moe.tochi.osbtk.client.SceneGenerateOptions;
 import moe.tochi.osbtk.client.TextOptions;
 import moe.tochi.osbtk.client.TimeOptions;
+import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
 
 /**
@@ -40,6 +67,22 @@ public final class Generator {
     }
 
     /**
+     * Calls the Generator.beginTransaction bridge operation.
+     */
+    public void beginTransaction() throws ApiException {
+        api.beginTransaction();
+    }
+
+    /**
+     * Calls the Generator.commitTransaction bridge operation.
+     *
+     * @return Whether a transaction was committed
+     */
+    public boolean commitTransaction() throws ApiException {
+        return api.commitTransaction().getValue();
+    }
+
+    /**
      * A time query.
      *
      * @param time The time in milliseconds.
@@ -60,6 +103,441 @@ public final class Generator {
     public ControlPoint controlPointAt(TimeOptions options) throws ApiException {
         return api.controlPointAt(new TimeRequest()
             .time(options.time));
+    }
+
+    /**
+     * A `Generator.createCamera` request.
+     *
+     * @param dimension The scene dimension.
+     *
+     * @return A new 2D or 3D camera value
+     */
+    public SceneCameraValue createCamera(SceneKind dimension) throws ApiException {
+        return createCamera(GeneratorCameraCreateOptions.builder().dimension(dimension).build());
+    }
+
+    /**
+     * A `Generator.createCamera` request.
+     *
+     * @param dimension The scene dimension.
+     * @param kind The 3D projection kind (ignored for 2D cameras).
+     *
+     * @return A new 2D or 3D camera value
+     */
+    public SceneCameraValue createCamera(SceneKind dimension, Camera3dKind kind) throws ApiException {
+        return createCamera(GeneratorCameraCreateOptions.builder().dimension(dimension).kind(kind).build());
+    }
+
+    /**
+     * A `Generator.createCamera` request.
+     *
+     * @param options A `Generator.createCamera` request.
+     *
+     * @return A new 2D or 3D camera value
+     */
+    public SceneCameraValue createCamera(GeneratorCameraCreateOptions options) throws ApiException {
+        return api.createCamera(new GeneratorCameraCreateRequest()
+            .dimension(options.dimension)
+            .kind(options.kind));
+    }
+
+    /**
+     * Resolve (or create) a layer by name.
+     *
+     * @param name The layer name.
+     *
+     * @return The layer handle
+     */
+    public int createLayer(String name) throws ApiException {
+        return createLayer(LayerHandleOptions.builder().name(name).build());
+    }
+
+    /**
+     * Resolve (or create) a layer by name.
+     *
+     * @param options Resolve (or create) a layer by name.
+     *
+     * @return The layer handle
+     */
+    public int createLayer(LayerHandleOptions options) throws ApiException {
+        return api.createLayer(new LayerHandleRequest()
+            .name(options.name)).getLayer();
+    }
+
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param texturePath The line texture path.
+     *
+     * @return A new 3D line node
+     */
+    public Node3dInput createLine(String texturePath) throws ApiException {
+        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return A new 3D line node
+     */
+    public Node3dInput createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin id (`0..8`).
+     *
+     * @return A new 3D line node
+     */
+    public Node3dInput createLine(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * A `Line3d.create` request.
+     *
+     * @param options A `Line3d.create` request.
+     *
+     * @return A new 3D line node
+     */
+    public Node3dInput createLine(Line3dCreateOptions options) throws ApiException {
+        return api.createLine(new Line3dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .origin(options.origin)
+            .texturePath(options.texturePath));
+    }
+
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @return A new 3D mesh node
+     */
+    public Node3dInput createMesh() throws ApiException {
+        return createMesh(Mesh3dCreateOptions.builder().build());
+    }
+
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @param name A label for debugging.
+     *
+     * @return A new 3D mesh node
+     */
+    public Node3dInput createMesh(String name) throws ApiException {
+        return createMesh(Mesh3dCreateOptions.builder().name(name).build());
+    }
+
+    /**
+     * A `Mesh3d.create` request.
+     *
+     * @param options A `Mesh3d.create` request.
+     *
+     * @return A new 3D mesh node
+     */
+    public Node3dInput createMesh(Mesh3dCreateOptions options) throws ApiException {
+        return api.createMesh(new Mesh3dCreateRequest()
+            .name(options.name));
+    }
+
+    /**
+     * A `Generator.createNode` request.
+     *
+     * @param dimension The scene dimension.
+     *
+     * @return A new 2D or 3D node value
+     */
+    public SceneNodeValue createNode(SceneKind dimension) throws ApiException {
+        return createNode(GeneratorNodeCreateOptions.builder().dimension(dimension).build());
+    }
+
+    /**
+     * A `Generator.createNode` request.
+     *
+     * @param dimension The scene dimension.
+     * @param layer The osu! layer.
+     *
+     * @return A new 2D or 3D node value
+     */
+    public SceneNodeValue createNode(SceneKind dimension, OsbLayer layer) throws ApiException {
+        return createNode(GeneratorNodeCreateOptions.builder().dimension(dimension).layer(layer).build());
+    }
+
+    /**
+     * A `Generator.createNode` request.
+     *
+     * @param dimension The scene dimension.
+     * @param layer The osu! layer.
+     * @param name A label for debugging.
+     *
+     * @return A new 2D or 3D node value
+     */
+    public SceneNodeValue createNode(SceneKind dimension, OsbLayer layer, String name) throws ApiException {
+        return createNode(GeneratorNodeCreateOptions.builder().dimension(dimension).layer(layer).name(name).build());
+    }
+
+    /**
+     * A `Generator.createNode` request.
+     *
+     * @param options A `Generator.createNode` request.
+     *
+     * @return A new 2D or 3D node value
+     */
+    public SceneNodeValue createNode(GeneratorNodeCreateOptions options) throws ApiException {
+        return api.createNode(new GeneratorNodeCreateRequest()
+            .dimension(options.dimension)
+            .layer(options.layer)
+            .name(options.name));
+    }
+
+    /**
+     * A `Generator.createScene` request: the scene dimension.
+     *
+     * @param kind The dimension of the empty scene.
+     *
+     * @return An empty scene value
+     */
+    public SceneInput createScene(SceneKind kind) throws ApiException {
+        return createScene(SceneCreateOptions.builder().kind(kind).build());
+    }
+
+    /**
+     * A `Generator.createScene` request: the scene dimension.
+     *
+     * @param options A `Generator.createScene` request: the scene dimension.
+     *
+     * @return An empty scene value
+     */
+    public SceneInput createScene(SceneCreateOptions options) throws ApiException {
+        return api.createScene(new SceneCreateRequest()
+            .kind(options.kind));
+    }
+
+    /**
+     * A `Generator.createSegment` request.
+     *
+     * @param parent The parent layer handle.
+     *
+     * @return The new segment handle
+     */
+    public int createSegment(LayerHandle parent) throws ApiException {
+        return createSegment(GeneratorSegmentOptions.builder().parent(parent).build());
+    }
+
+    /**
+     * A `Generator.createSegment` request.
+     *
+     * @param options A `Generator.createSegment` request.
+     *
+     * @return The new segment handle
+     */
+    public int createSegment(GeneratorSegmentOptions options) throws ApiException {
+        return api.createSegment(new GeneratorSegmentRequest()
+            .parent(options.parent)).getLayer();
+    }
+
+    /**
+     * A `Generator.createSprite` request.
+     *
+     * @param dimension The scene dimension.
+     * @param texturePath The sprite texture path.
+     *
+     * @return A new 2D or 3D sprite node value
+     */
+    public SceneNodeValue createSprite(SceneKind dimension, String texturePath) throws ApiException {
+        return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).build());
+    }
+
+    /**
+     * A `Generator.createSprite` request.
+     *
+     * @param dimension The scene dimension.
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     *
+     * @return A new 2D or 3D sprite node value
+     */
+    public SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive) throws ApiException {
+        return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).build());
+    }
+
+    /**
+     * A `Generator.createSprite` request.
+     *
+     * @param dimension The scene dimension.
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param origin The 2D anchor origin (used for `scene2d`).
+     *
+     * @return A new 2D or 3D sprite node value
+     */
+    public SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, OsbOrigin origin) throws ApiException {
+        return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).origin(origin).build());
+    }
+
+    /**
+     * A `Generator.createSprite` request.
+     *
+     * @param dimension The scene dimension.
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param origin The 2D anchor origin (used for `scene2d`).
+     * @param origin3d The 3D anchor origin id (used for `scene3d`).
+     *
+     * @return A new 2D or 3D sprite node value
+     */
+    public SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, OsbOrigin origin, Integer origin3d) throws ApiException {
+        return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).origin(origin).origin3d(origin3d).build());
+    }
+
+    /**
+     * A `Generator.createSprite` request.
+     *
+     * @param options A `Generator.createSprite` request.
+     *
+     * @return A new 2D or 3D sprite node value
+     */
+    public SceneNodeValue createSprite(GeneratorSpriteCreateOptions options) throws ApiException {
+        return api.createSprite(new GeneratorSpriteCreateRequest()
+            .additive(options.additive)
+            .dimension(options.dimension)
+            .origin(options.origin)
+            .origin3d(options.origin3d)
+            .texturePath(options.texturePath));
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput createTriangle(String texturePath) throws ApiException {
+        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin id (`0..8`).
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * A `Triangle3d.create` request.
+     *
+     * @param options A `Triangle3d.create` request.
+     *
+     * @return A new 3D triangle node
+     */
+    public Node3dInput createTriangle(Triangle3dCreateOptions options) throws ApiException {
+        return api.createTriangle(new Triangle3dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .origin(options.origin)
+            .texturePath(options.texturePath));
+    }
+
+    /**
+     * A `Generator.createScene` request: the scene dimension.
+     *
+     * @param kind The dimension of the empty scene.
+     *
+     * @return An empty world value
+     */
+    public SceneInput createWorld(SceneKind kind) throws ApiException {
+        return createWorld(SceneCreateOptions.builder().kind(kind).build());
+    }
+
+    /**
+     * A `Generator.createScene` request: the scene dimension.
+     *
+     * @param options A `Generator.createScene` request: the scene dimension.
+     *
+     * @return An empty world value
+     */
+    public SceneInput createWorld(SceneCreateOptions options) throws ApiException {
+        return api.createWorld(new SceneCreateRequest()
+            .kind(options.kind));
+    }
+
+    /**
+     * Calls the Generator.generate bridge operation.
+     *
+     * @return The built storyboard model
+     */
+    public Storyboard generate() throws ApiException {
+        return api.generate();
+    }
+
+    /**
+     * A `Generator.generateScene` request: the scene to bake.
+     *
+     * @param scene The 2D or 3D scene.
+     *
+     * @return The baked storyboard model
+     */
+    public Storyboard generateScene(SceneInput scene) throws ApiException {
+        return generateScene(SceneGenerateOptions.builder().scene(scene).build());
+    }
+
+    /**
+     * A `Generator.generateScene` request: the scene to bake.
+     *
+     * @param options A `Generator.generateScene` request: the scene to bake.
+     *
+     * @return The baked storyboard model
+     */
+    public Storyboard generateScene(SceneGenerateOptions options) throws ApiException {
+        return api.generateScene(new SceneGenerateRequest()
+            .scene(options.scene));
+    }
+
+    /**
+     * Resolve (or create) a layer by name.
+     *
+     * @param name The layer name.
+     *
+     * @return The layer handle
+     */
+    public int getLayer(String name) throws ApiException {
+        return getLayer(LayerHandleOptions.builder().name(name).build());
+    }
+
+    /**
+     * Resolve (or create) a layer by name.
+     *
+     * @param options Resolve (or create) a layer by name.
+     *
+     * @return The layer handle
+     */
+    public int getLayer(LayerHandleOptions options) throws ApiException {
+        return api.getLayer(new LayerHandleRequest()
+            .name(options.name)).getLayer();
     }
 
     /**
@@ -154,6 +632,15 @@ public final class Generator {
         return api.random(new RandomRequest()
             .max(options.max)
             .min(options.min)).getValue();
+    }
+
+    /**
+     * Calls the Generator.rollbackTransaction bridge operation.
+     *
+     * @return Whether a transaction was rolled back
+     */
+    public boolean rollbackTransaction() throws ApiException {
+        return api.rollbackTransaction().getValue();
     }
 
     /**

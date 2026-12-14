@@ -78,6 +78,33 @@ public sealed class AtlasOptions
 }
 
 /// <summary>
+/// A `Beatmap.*` value query.
+/// </summary>
+public sealed class BeatmapTimeOptions
+{
+    /// <summary>
+    /// The beatmap value.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The query time in milliseconds.
+    /// </summary>
+    public double Time { get; set; }
+}
+
+/// <summary>
+/// A value request carrying a beatmap.
+/// </summary>
+public sealed class BeatmapValueOptions
+{
+    /// <summary>
+    /// The beatmap model.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+}
+
+/// <summary>
 /// A polygon boolean request.
 /// </summary>
 public sealed class BooleanOptions
@@ -96,6 +123,49 @@ public sealed class BooleanOptions
     /// The subject polygon.
     /// </summary>
     public List<Vector2> Subject { get; set; }
+}
+
+/// <summary>
+/// A request to sample a 2D camera.
+/// </summary>
+public sealed class Camera2dStateOptions
+{
+    /// <summary>
+    /// The camera to sample.
+    /// </summary>
+    public Camera2dInput Camera { get; set; }
+
+    /// <summary>
+    /// The sample time in milliseconds.
+    /// </summary>
+    public double Time { get; set; }
+}
+
+/// <summary>
+/// A `Camera3d.create` request.
+/// </summary>
+public sealed class Camera3dCreateOptions
+{
+    /// <summary>
+    /// The camera projection (default perspective).
+    /// </summary>
+    public Camera3dKind? Kind { get; set; }
+}
+
+/// <summary>
+/// A request to sample a 3D camera.
+/// </summary>
+public sealed class Camera3dStateOptions
+{
+    /// <summary>
+    /// The camera to sample.
+    /// </summary>
+    public Camera3dInput Camera { get; set; }
+
+    /// <summary>
+    /// The sample time in milliseconds.
+    /// </summary>
+    public double Time { get; set; }
 }
 
 /// <summary>
@@ -140,6 +210,17 @@ public sealed class CommandOptions
     /// The command start time in milliseconds.
     /// </summary>
     public double StartTime { get; set; }
+}
+
+/// <summary>
+/// A `ControlPoint.*` value query.
+/// </summary>
+public sealed class ControlPointValueOptions
+{
+    /// <summary>
+    /// The control point value.
+    /// </summary>
+    public ControlPoint ControlPoint { get; set; }
 }
 
 /// <summary>
@@ -318,6 +399,28 @@ public sealed class CurveSampleOptions
     /// The curve.
     /// </summary>
     public CurveSpec Curve { get; set; }
+}
+
+/// <summary>
+/// A diagnostics request for the beatmap model.
+/// </summary>
+public sealed class DiagnoseBeatmapOptions
+{
+    /// <summary>
+    /// The beatmap model.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+}
+
+/// <summary>
+/// A diagnostics request for the storyboard model.
+/// </summary>
+public sealed class DiagnoseStoryboardOptions
+{
+    /// <summary>
+    /// The storyboard model.
+    /// </summary>
+    public Storyboard Storyboard { get; set; }
 }
 
 /// <summary>
@@ -519,6 +622,85 @@ public sealed class FitOptions
 }
 
 /// <summary>
+/// A `Generator.createCamera` request.
+/// </summary>
+public sealed class GeneratorCameraCreateOptions
+{
+    /// <summary>
+    /// The scene dimension.
+    /// </summary>
+    public SceneKind Dimension { get; set; }
+
+    /// <summary>
+    /// The 3D projection kind (ignored for 2D cameras).
+    /// </summary>
+    public Camera3dKind? Kind { get; set; }
+}
+
+/// <summary>
+/// A `Generator.createNode` request.
+/// </summary>
+public sealed class GeneratorNodeCreateOptions
+{
+    /// <summary>
+    /// The scene dimension.
+    /// </summary>
+    public SceneKind Dimension { get; set; }
+
+    /// <summary>
+    /// The osu! layer.
+    /// </summary>
+    public OsbLayer? Layer { get; set; }
+
+    /// <summary>
+    /// A label for debugging.
+    /// </summary>
+    public string Name { get; set; }
+}
+
+/// <summary>
+/// A `Generator.createSegment` request.
+/// </summary>
+public sealed class GeneratorSegmentOptions
+{
+    /// <summary>
+    /// The parent layer handle.
+    /// </summary>
+    public LayerHandle Parent { get; set; }
+}
+
+/// <summary>
+/// A `Generator.createSprite` request.
+/// </summary>
+public sealed class GeneratorSpriteCreateOptions
+{
+    /// <summary>
+    /// Whether the sprite composites additively.
+    /// </summary>
+    public bool? Additive { get; set; }
+
+    /// <summary>
+    /// The scene dimension.
+    /// </summary>
+    public SceneKind Dimension { get; set; }
+
+    /// <summary>
+    /// The 2D anchor origin (used for `scene2d`).
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The 3D anchor origin id (used for `scene3d`).
+    /// </summary>
+    public int? Origin3d { get; set; }
+
+    /// <summary>
+    /// The sprite texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
 /// An FFT request against the runtime's loaded audio.
 /// </summary>
 public sealed class GetFftOptions
@@ -641,6 +823,27 @@ public sealed class LayerHandleOptions
 }
 
 /// <summary>
+/// A `Line3d.create` request.
+/// </summary>
+public sealed class Line3dCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// The line anchor origin id (`0..8`).
+    /// </summary>
+    public int? Origin { get; set; }
+
+    /// <summary>
+    /// The line texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
 /// A line-segment intersection request.
 /// </summary>
 public sealed class LineIntersectOptions
@@ -664,6 +867,151 @@ public sealed class LineIntersectOptions
     /// The second segment's end.
     /// </summary>
     public Vector2 B2 { get; set; }
+}
+
+/// <summary>
+/// A stateless math operation: a function name plus its positional arguments.
+/// </summary>
+public sealed class MathOptions
+{
+    /// <summary>
+    /// The positional arguments (numbers, vectors, matrices, quaternions, ...).
+    /// </summary>
+    public List<object> Args { get; set; }
+
+    /// <summary>
+    /// The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+    /// </summary>
+    public string Name { get; set; }
+}
+
+/// <summary>
+/// A `Mesh3d.create` request.
+/// </summary>
+public sealed class Mesh3dCreateOptions
+{
+    /// <summary>
+    /// A label for debugging.
+    /// </summary>
+    public string Name { get; set; }
+}
+
+/// <summary>
+/// A `Node2d.addChild` request.
+/// </summary>
+public sealed class Node2dAddChildOptions
+{
+    /// <summary>
+    /// The child to append.
+    /// </summary>
+    public Node2dInput Child { get; set; }
+
+    /// <summary>
+    /// The node to update.
+    /// </summary>
+    public Node2dInput Node { get; set; }
+}
+
+/// <summary>
+/// A `Node2d.create` request.
+/// </summary>
+public sealed class Node2dCreateOptions
+{
+    /// <summary>
+    /// The osu! layer this node writes to.
+    /// </summary>
+    public OsbLayer? Layer { get; set; }
+
+    /// <summary>
+    /// A label for debugging.
+    /// </summary>
+    public string Name { get; set; }
+}
+
+/// <summary>
+/// A `Node2d.timeRange` request.
+/// </summary>
+public sealed class Node2dTimeRangeOptions
+{
+    /// <summary>
+    /// The node to inspect.
+    /// </summary>
+    public Node2dInput Node { get; set; }
+}
+
+/// <summary>
+/// A `Node3d.addChild` request.
+/// </summary>
+public sealed class Node3dAddChildOptions
+{
+    /// <summary>
+    /// The child to append.
+    /// </summary>
+    public Node3dInput Child { get; set; }
+
+    /// <summary>
+    /// The node to update.
+    /// </summary>
+    public Node3dInput Node { get; set; }
+}
+
+/// <summary>
+/// A `Node3d.create` request: an empty group node.
+/// </summary>
+public sealed class Node3dCreateOptions
+{
+    /// <summary>
+    /// The osu! layer this node writes to.
+    /// </summary>
+    public OsbLayer? Layer { get; set; }
+
+    /// <summary>
+    /// A label for debugging.
+    /// </summary>
+    public string Name { get; set; }
+}
+
+/// <summary>
+/// A `Node3d.timeRange` request.
+/// </summary>
+public sealed class Node3dTimeRangeOptions
+{
+    /// <summary>
+    /// The node to inspect.
+    /// </summary>
+    public Node3dInput Node { get; set; }
+}
+
+/// <summary>
+/// A request to sample a 2D node.
+/// </summary>
+public sealed class Object2dStateOptions
+{
+    /// <summary>
+    /// The node to sample.
+    /// </summary>
+    public Node2dInput Node { get; set; }
+
+    /// <summary>
+    /// The sample time in milliseconds.
+    /// </summary>
+    public double Time { get; set; }
+}
+
+/// <summary>
+/// A request to sample a 3D node.
+/// </summary>
+public sealed class Object3dStateOptions
+{
+    /// <summary>
+    /// The node to sample.
+    /// </summary>
+    public Node3dInput Node { get; set; }
+
+    /// <summary>
+    /// The sample time in milliseconds.
+    /// </summary>
+    public double Time { get; set; }
 }
 
 /// <summary>
@@ -739,6 +1087,38 @@ public sealed class OszImportOptions
     /// The `.osz` path.
     /// </summary>
     public string Path { get; set; }
+}
+
+/// <summary>
+/// A binary STL/GLB parsing request.
+/// </summary>
+public sealed class ParseBytesOptions
+{
+    /// <summary>
+    /// The file bytes.
+    /// </summary>
+    public List<int> Bytes { get; set; }
+
+    /// <summary>
+    /// Parsing/material options.
+    /// </summary>
+    public ObjParseOptionsInput ParseOptions { get; set; }
+}
+
+/// <summary>
+/// A text-based OBJ parsing request.
+/// </summary>
+public sealed class ParseObjOptions
+{
+    /// <summary>
+    /// Parsing/material options.
+    /// </summary>
+    public ObjParseOptionsInput ParseOptions { get; set; }
+
+    /// <summary>
+    /// The OBJ text.
+    /// </summary>
+    public string Text { get; set; }
 }
 
 /// <summary>
@@ -939,6 +1319,28 @@ public sealed class Scene3dTimeRangeOptions
 }
 
 /// <summary>
+/// A `Generator.createScene` request: the scene dimension.
+/// </summary>
+public sealed class SceneCreateOptions
+{
+    /// <summary>
+    /// The dimension of the empty scene.
+    /// </summary>
+    public SceneKind Kind { get; set; }
+}
+
+/// <summary>
+/// A `Generator.generateScene` request: the scene to bake.
+/// </summary>
+public sealed class SceneGenerateOptions
+{
+    /// <summary>
+    /// The 2D or 3D scene.
+    /// </summary>
+    public SceneInput Scene { get; set; }
+}
+
+/// <summary>
 /// Record a depth index on a segment.
 /// </summary>
 public sealed class SegmentAddIndexOptions
@@ -985,6 +1387,63 @@ public sealed class SimplifyOptions
     /// The maximum deviation to allow.
     /// </summary>
     public double Tolerance { get; set; }
+}
+
+/// <summary>
+/// A `Sprite3d.create` request.
+/// </summary>
+public sealed class Sprite3dCreateOptions
+{
+    /// <summary>
+    /// Whether the sprite composites additively.
+    /// </summary>
+    public bool? Additive { get; set; }
+
+    /// <summary>
+    /// The sprite anchor origin id (`0..8`).
+    /// </summary>
+    public int? Origin { get; set; }
+
+    /// <summary>
+    /// The sprite texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
+/// A `Procedural.generate` request.
+/// </summary>
+public sealed class SpriteGenerateOptions
+{
+    /// <summary>
+    /// The sprite anchor in local `0..1` space.
+    /// </summary>
+    public List<double> Anchor { get; set; }
+
+    /// <summary>
+    /// The source bitmap size.
+    /// </summary>
+    public Vector2 BitmapSize { get; set; }
+
+    /// <summary>
+    /// The projected sprite context.
+    /// </summary>
+    public ProjectionContextInput Context { get; set; }
+
+    /// <summary>
+    /// The output directory.
+    /// </summary>
+    public string OutDir { get; set; }
+
+    /// <summary>
+    /// The subdivision strategy.
+    /// </summary>
+    public SpriteProjectionInput Projection { get; set; }
+
+    /// <summary>
+    /// The source sprite path.
+    /// </summary>
+    public string SourcePath { get; set; }
 }
 
 /// <summary>
@@ -1133,6 +1592,53 @@ public sealed class StrokeOptions
 }
 
 /// <summary>
+/// A `Subdivision.sprite` request.
+/// </summary>
+public sealed class SubdivisionOptions
+{
+    /// <summary>
+    /// The sprite anchor in local `0..1` space.
+    /// </summary>
+    public List<double> Anchor { get; set; }
+
+    /// <summary>
+    /// The source bitmap size.
+    /// </summary>
+    public Vector2 BitmapSize { get; set; }
+
+    /// <summary>
+    /// The projected sprite context.
+    /// </summary>
+    public ProjectionContextInput Context { get; set; }
+
+    /// <summary>
+    /// The subdivision strategy.
+    /// </summary>
+    public SpriteProjectionInput Projection { get; set; }
+}
+
+/// <summary>
+/// A text layout/plane request.
+/// </summary>
+public sealed class TextLayoutOptions
+{
+    /// <summary>
+    /// The glyph atlas.
+    /// </summary>
+    public GlyphAtlasInput Atlas { get; set; }
+
+    /// <summary>
+    /// The layout options.
+    /// </summary>
+    public TextOptionsInput LayoutOptions { get; set; }
+
+    /// <summary>
+    /// The text.
+    /// </summary>
+    public string Text { get; set; }
+}
+
+/// <summary>
 /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
 /// </summary>
 public sealed class TextOptions
@@ -1152,4 +1658,25 @@ public sealed class TimeOptions
     /// The time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+}
+
+/// <summary>
+/// A `Triangle3d.create` request.
+/// </summary>
+public sealed class Triangle3dCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// The triangle anchor origin id (`0..8`).
+    /// </summary>
+    public int? Origin { get; set; }
+
+    /// <summary>
+    /// The triangle texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
 }

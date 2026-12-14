@@ -1,0 +1,76 @@
+package moe.tochi.osbtk.client.runtime;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.api.Object2dAPI;
+import moe.tochi.osbtk.model.Node2dAddChildRequest;
+import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Object2dState;
+import moe.tochi.osbtk.model.Object2dStateRequest;
+import moe.tochi.osbtk.client.Node2dAddChildOptions;
+import moe.tochi.osbtk.client.Object2dStateOptions;
+import java.util.List;
+
+/**
+ * The clean `Object2d` client.
+ */
+public final class Object2d {
+    private final Object2dAPI api;
+
+    public Object2d(Object2dAPI api) {
+        this.api = api;
+    }
+
+    public static boolean instanceOf(Object value) {
+        return value instanceof Object2d;
+    }
+
+    /**
+     * A `Node2d.addChild` request.
+     *
+     * @param child The child to append.
+     * @param node The node to update.
+     *
+     * @return The updated 2D node
+     */
+    public Node2dInput addChild(Node2dInput child, Node2dInput node) throws ApiException {
+        return addChild(Node2dAddChildOptions.builder().child(child).node(node).build());
+    }
+
+    /**
+     * A `Node2d.addChild` request.
+     *
+     * @param options A `Node2d.addChild` request.
+     *
+     * @return The updated 2D node
+     */
+    public Node2dInput addChild(Node2dAddChildOptions options) throws ApiException {
+        return api.addChild(new Node2dAddChildRequest()
+            .child(options.child)
+            .node(options.node));
+    }
+
+    /**
+     * A request to sample a 2D node.
+     *
+     * @param node The node to sample.
+     * @param time The sample time in milliseconds.
+     *
+     * @return The sampled 2D object state
+     */
+    public Object2dState stateAt(Node2dInput node, Double time) throws ApiException {
+        return stateAt(Object2dStateOptions.builder().node(node).time(time).build());
+    }
+
+    /**
+     * A request to sample a 2D node.
+     *
+     * @param options A request to sample a 2D node.
+     *
+     * @return The sampled 2D object state
+     */
+    public Object2dState stateAt(Object2dStateOptions options) throws ApiException {
+        return api.stateAt(new Object2dStateRequest()
+            .node(options.node)
+            .time(options.time));
+    }
+}

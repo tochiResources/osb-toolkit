@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type Camera2dInput,
+    Camera2dInputFromJSON,
+    Camera2dInputToJSON,
+} from '../models/Camera2dInput';
+import {
     type Node2dInput,
     Node2dInputFromJSON,
     Node2dInputToJSON,
@@ -141,6 +146,41 @@ export class Scene2dAPI extends runtime.BaseAPI {
      */
     async addChild(scene2dAddChildRequest: Scene2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dInput> {
         const response = await this._addChildRaw({ scene2dAddChildRequest: scene2dAddChildRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createCamera without sending the request
+     */
+    protected async _createCameraRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/bridge/Scene2d.createCamera`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    protected async _createCameraRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2dInput>> {
+        const requestOptions = await this._createCameraRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dInputFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async createCamera(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dInput> {
+        const response = await this._createCameraRaw(initOverrides);
         return await response.value();
     }
 

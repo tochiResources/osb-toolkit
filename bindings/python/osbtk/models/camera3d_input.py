@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from osbtk.models.camera3d_kind import Camera3dKind
 from osbtk.models.keyframe1 import Keyframe1
 from osbtk.models.keyframe3 import Keyframe3
 from typing import Optional, Set
@@ -27,21 +28,25 @@ from pydantic_core import to_jsonable_python
 
 class Camera3dInput(BaseModel):
     """
-    A keyframed perspective camera.
+    A keyframed 3D camera (perspective or orthographic).
     """ # noqa: E501
     dof_focus: Optional[List[Keyframe1]] = Field(default=None, description="Depth-of-field focus keyframes.", alias="dofFocus")
     dof_max_blur: Optional[List[Keyframe1]] = Field(default=None, description="Depth-of-field max-blur keyframes.", alias="dofMaxBlur")
     dof_range: Optional[List[Keyframe1]] = Field(default=None, description="Depth-of-field range keyframes.", alias="dofRange")
     far_clip: Optional[List[Keyframe1]] = Field(default=None, description="Far-clip keyframes.", alias="farClip")
+    far_fade: Optional[List[Keyframe1]] = Field(default=None, description="Far-fade keyframes.", alias="farFade")
     horizontal_fov: Optional[List[Keyframe1]] = Field(default=None, description="Horizontal FOV keyframes (degrees).", alias="horizontalFov")
+    kind: Optional[Camera3dKind] = Field(default=None, description="The projection kind (default perspective).")
     near_clip: Optional[List[Keyframe1]] = Field(default=None, description="Near-clip keyframes.", alias="nearClip")
+    near_fade: Optional[List[Keyframe1]] = Field(default=None, description="Near-fade keyframes.", alias="nearFade")
     position: Optional[List[Keyframe3]] = Field(default=None, description="Camera position keyframes.")
     resolution: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The output resolution `[width, height]`.")
     roll: Optional[List[Keyframe1]] = Field(default=None, description="Camera roll keyframes (radians).")
     target: Optional[List[Keyframe3]] = Field(default=None, description="Camera target keyframes.")
     up: Optional[List[Keyframe3]] = Field(default=None, description="Camera up-vector keyframes.")
     vertical_fov: Optional[List[Keyframe1]] = Field(default=None, description="Vertical FOV keyframes (degrees).", alias="verticalFov")
-    __properties: ClassVar[List[str]] = ["dofFocus", "dofMaxBlur", "dofRange", "farClip", "horizontalFov", "nearClip", "position", "resolution", "roll", "target", "up", "verticalFov"]
+    view_height: Optional[List[Keyframe1]] = Field(default=None, description="Orthographic view-height keyframes in world units.", alias="viewHeight")
+    __properties: ClassVar[List[str]] = ["dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "kind", "nearClip", "nearFade", "position", "resolution", "roll", "target", "up", "verticalFov", "viewHeight"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -106,6 +111,12 @@ class Camera3dInput(BaseModel):
             for _item_far_clip in self.far_clip:
                 _items.append(_item_far_clip.to_dict() if _item_far_clip is not None else None)
             _dict['farClip'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in far_fade (list)
+        _items = []
+        if self.far_fade:
+            for _item_far_fade in self.far_fade:
+                _items.append(_item_far_fade.to_dict() if _item_far_fade is not None else None)
+            _dict['farFade'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in horizontal_fov (list)
         _items = []
         if self.horizontal_fov:
@@ -118,6 +129,12 @@ class Camera3dInput(BaseModel):
             for _item_near_clip in self.near_clip:
                 _items.append(_item_near_clip.to_dict() if _item_near_clip is not None else None)
             _dict['nearClip'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in near_fade (list)
+        _items = []
+        if self.near_fade:
+            for _item_near_fade in self.near_fade:
+                _items.append(_item_near_fade.to_dict() if _item_near_fade is not None else None)
+            _dict['nearFade'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in position (list)
         _items = []
         if self.position:
@@ -148,6 +165,17 @@ class Camera3dInput(BaseModel):
             for _item_vertical_fov in self.vertical_fov:
                 _items.append(_item_vertical_fov.to_dict() if _item_vertical_fov is not None else None)
             _dict['verticalFov'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in view_height (list)
+        _items = []
+        if self.view_height:
+            for _item_view_height in self.view_height:
+                _items.append(_item_view_height.to_dict() if _item_view_height is not None else None)
+            _dict['viewHeight'] = _items
+        # set to None if kind (nullable) is None
+        # and model_fields_set contains the field
+        if self.kind is None and "kind" in self.model_fields_set:
+            _dict['kind'] = None
+
         # set to None if resolution (nullable) is None
         # and model_fields_set contains the field
         if self.resolution is None and "resolution" in self.model_fields_set:
@@ -169,14 +197,18 @@ class Camera3dInput(BaseModel):
             "dofMaxBlur": [Keyframe1.from_dict(_item) for _item in obj["dofMaxBlur"]] if obj.get("dofMaxBlur") is not None else None,
             "dofRange": [Keyframe1.from_dict(_item) for _item in obj["dofRange"]] if obj.get("dofRange") is not None else None,
             "farClip": [Keyframe1.from_dict(_item) for _item in obj["farClip"]] if obj.get("farClip") is not None else None,
+            "farFade": [Keyframe1.from_dict(_item) for _item in obj["farFade"]] if obj.get("farFade") is not None else None,
             "horizontalFov": [Keyframe1.from_dict(_item) for _item in obj["horizontalFov"]] if obj.get("horizontalFov") is not None else None,
+            "kind": obj.get("kind"),
             "nearClip": [Keyframe1.from_dict(_item) for _item in obj["nearClip"]] if obj.get("nearClip") is not None else None,
+            "nearFade": [Keyframe1.from_dict(_item) for _item in obj["nearFade"]] if obj.get("nearFade") is not None else None,
             "position": [Keyframe3.from_dict(_item) for _item in obj["position"]] if obj.get("position") is not None else None,
             "resolution": obj.get("resolution"),
             "roll": [Keyframe1.from_dict(_item) for _item in obj["roll"]] if obj.get("roll") is not None else None,
             "target": [Keyframe3.from_dict(_item) for _item in obj["target"]] if obj.get("target") is not None else None,
             "up": [Keyframe3.from_dict(_item) for _item in obj["up"]] if obj.get("up") is not None else None,
-            "verticalFov": [Keyframe1.from_dict(_item) for _item in obj["verticalFov"]] if obj.get("verticalFov") is not None else None
+            "verticalFov": [Keyframe1.from_dict(_item) for _item in obj["verticalFov"]] if obj.get("verticalFov") is not None else None,
+            "viewHeight": [Keyframe1.from_dict(_item) for _item in obj["viewHeight"]] if obj.get("viewHeight") is not None else None
         })
         return _obj
 
