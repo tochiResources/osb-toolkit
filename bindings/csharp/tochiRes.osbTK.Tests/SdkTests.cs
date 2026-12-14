@@ -411,6 +411,24 @@ public class SdkTests
         );
         var bezier = Entry.Storyboarding3d.Helpers.ApplyBezier(scene, samples: 4);
         Assert.True(((JArray)bezier.SelectToken("camera.position")!).Count > 2);
+
+        var look = Entry.Storyboarding3d.Helpers.LookAt([0, 0, 0], [0, 0, 10]);
+        Assert.All(look, component => Assert.True(Math.Abs(component) < 1e-6));
+        var positions = new Entry.Storyboarding3d.Helpers.Channel
+        {
+            Keys =
+            {
+                new() { Time = 0, Value = [0, 0, 0] },
+                new() { Time = 100, Value = [10, 0, 0] },
+            },
+        };
+        var facing = Entry.Storyboarding3d.Helpers.LookAtChannel(positions, [0, 0, 10]);
+        Assert.Equal(2, facing.Keys.Count);
+        var trails = Entry.Storyboarding3d.Helpers.Trail(positions, 3, 100);
+        Assert.Equal(3, trails.Count);
+        Assert.Equal(200.0, trails[2].Keys[0].Time, 6);
+        var billboard = Entry.Storyboarding3d.Helpers.Billboard([0, 0, 0], [0, 0, 5]);
+        Assert.All(billboard, component => Assert.True(Math.Abs(component) < 1e-6));
     }
 
     [Fact]

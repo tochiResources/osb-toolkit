@@ -423,6 +423,22 @@ class SdkTests(unittest.TestCase):
         bezier = osb.helpers.apply_bezier(scene, samples=4)
         self.assertGreater(len(bezier["nodes"][0]["position"]), 2)
 
+        look = osb.helpers.look_at([0.0, 0.0, 0.0], [0.0, 0.0, 10.0], [0.0, 1.0, 0.0])
+        self.assertTrue(all(abs(component) < 1e-6 for component in look))
+        positions = {
+            "keys": [
+                {"time": 0.0, "value": [0.0, 0.0, 0.0]},
+                {"time": 100.0, "value": [10.0, 0.0, 0.0]},
+            ]
+        }
+        facing = osb.helpers.look_at_channel(positions, [0.0, 0.0, 10.0])
+        self.assertEqual(len(facing["keys"]), 2)
+        trails = osb.helpers.trail(positions, count=3, spacing=100.0)
+        self.assertEqual(len(trails), 3)
+        self.assertEqual(trails[2]["keys"][0]["time"], 200.0)
+        billboard = osb.helpers.billboard([0.0, 0.0, 0.0], [0.0, 0.0, 5.0])
+        self.assertTrue(all(abs(component) < 1e-6 for component in billboard))
+
     def test_shares_the_motion_graphics_helpers(self) -> None:
         scaled = osb.helpers.call(            "keyframe.scaleKeyframes",
             {

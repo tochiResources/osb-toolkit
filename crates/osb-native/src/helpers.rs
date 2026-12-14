@@ -174,6 +174,10 @@ fn vec3_field(input: &Value, key: &str, default: Vec3) -> Vec3 {
     )
 }
 
+fn vec3_json(value: Vec3) -> Value {
+    json!([value.x, value.y, value.z])
+}
+
 // -- channel <-> JSON -------------------------------------------------------
 
 fn parse_channel(value: &Value) -> Result<Channel, String> {
@@ -495,6 +499,50 @@ fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, String> {
                 usize_field(input, "count", 16),
                 bool_field(input, "byArcLength", false),
             ))
+        }
+        "lookAt" => vec3_json(h3::look_at(
+            vec3_field(input, "eye", Vec3::ZERO),
+            vec3_field(input, "target", Vec3::ZERO),
+            vec3_field(input, "up", Vec3::new(0.0, 1.0, 0.0)),
+        )),
+        "lookAtChannel" => {
+            let positions = input
+                .get("positions")
+                .ok_or_else(|| "scene3d.lookAtChannel requires `positions`".to_string())?;
+            channel_json(&h3::look_at_channel(
+                &parse_channel(positions)?,
+                vec3_field(input, "target", Vec3::ZERO),
+                vec3_field(input, "up", Vec3::new(0.0, 1.0, 0.0)),
+            ))
+        }
+        "billboard" => vec3_json(h3::billboard(
+            vec3_field(input, "position", Vec3::ZERO),
+            vec3_field(input, "camera", Vec3::ZERO),
+            vec3_field(input, "up", Vec3::new(0.0, 1.0, 0.0)),
+        )),
+        "billboardChannel" => {
+            let positions = input
+                .get("positions")
+                .ok_or_else(|| "scene3d.billboardChannel requires `positions`".to_string())?;
+            let camera = input
+                .get("camera")
+                .ok_or_else(|| "scene3d.billboardChannel requires `camera`".to_string())?;
+            channel_json(&h3::billboard_channel(
+                &parse_channel(positions)?,
+                &parse_channel(camera)?,
+                vec3_field(input, "up", Vec3::new(0.0, 1.0, 0.0)),
+            ))
+        }
+        "trail" => {
+            let channel = input
+                .get("channel")
+                .ok_or_else(|| "scene3d.trail requires `channel`".to_string())?;
+            let trails = h3::trail(
+                &parse_channel(channel)?,
+                usize_field(input, "count", 3),
+                number(input, "spacing", 50.0),
+            );
+            json!(trails.iter().map(channel_json).collect::<Vec<Value>>())
         }
         "applyEasing" | "applyEasingToScene" => {
             let mut scene = bake3d_from_input(input)?;
@@ -2070,6 +2118,54 @@ mod tests {
             .map(|layer| layer["sprites"].as_array().map(Vec::len).unwrap_or(0))
             .sum();
         assert_eq!(total, 2);
+    }
+
+    #[test]
+    fn look_at_billboard_and_trail_helpers() {
+        let look = run(
+            "scene3d.lookAt",
+            json!({ "eye": [0, 0, 0], "target": [0, 0, 10], "up": [0, 1, 0] }),
+        );
+        assert_eq!(look["value"], json!([0.0, 0.0, 0.0]));
+
+        let positions = channel(json!([
+            { "time": 0.0, "value": [0.0, 0.0, 0.0] },
+            { "time": 100.0, "value": [10.0, 0.0, 0.0] }
+        ]));
+        let look_channel = run(
+            "scene3d.lookAtChannel",
+            json!({ "positions": positions.clone(), "target": [0, 0, 10] }),
+        );
+        assert_eq!(look_channel["value"]["keys"].as_array().unwrap().len(), 2);
+
+        let billboard = run(
+            "scene3d.billboard",
+            json!({ "position": [0, 0, 0], "camera": [0, 0, 5] }),
+        );
+        assert_eq!(billboard["value"], json!([0.0, 0.0, 0.0]));
+
+        let billboard_channel = run(
+            "scene3d.billboardChannel",
+            json!({
+                "positions": positions.clone(),
+                "camera": channel(json!([
+                    { "time": 0.0, "value": [0.0, 0.0, 5.0] },
+                    { "time": 100.0, "value": [10.0, 0.0, 5.0] }
+                ]))
+            }),
+        );
+        assert_eq!(
+            billboard_channel["value"]["keys"].as_array().unwrap().len(),
+            2
+        );
+
+        let trail = run(
+            "scene3d.trail",
+            json!({ "channel": positions, "count": 3, "spacing": 100 }),
+        );
+        let trails = trail["value"].as_array().unwrap();
+        assert_eq!(trails.len(), 3);
+        assert_eq!(trails[2]["keys"][0]["time"], 200.0);
     }
 
     #[test]

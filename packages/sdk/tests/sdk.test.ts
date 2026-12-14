@@ -399,6 +399,26 @@ describe('@tochii/osb-sdk-js', () => {
       samples: 4,
     })) as typeof scene;
     expect(bezier.nodes[0]!.position.length).toBeGreaterThan(2);
+
+    const look = await osb.helpers.scene3d.lookAt([0, 0, 0], [0, 0, 10], {
+      up: [0, 1, 0],
+    });
+    expect(look[0]).toBeCloseTo(0, 6);
+    expect(look[1]).toBeCloseTo(0, 6);
+    expect(look[2]).toBeCloseTo(0, 6);
+    const positions = {
+      keys: [
+        { time: 0, value: [0, 0, 0] },
+        { time: 100, value: [10, 0, 0] },
+      ],
+    };
+    const facing = await osb.helpers.scene3d.lookAtChannel(positions, [0, 0, 10]);
+    expect(facing.keys).toHaveLength(2);
+    const trails = await osb.helpers.scene3d.trail(positions, { count: 3, spacing: 100 });
+    expect(trails).toHaveLength(3);
+    expect(trails[2]!.keys[0]!.time).toBe(200);
+    const billboard = await osb.helpers.scene3d.billboard([0, 0, 0], [0, 0, 5], { up: [0, 1, 0] });
+    expect(billboard.every(value => Math.abs(value) < 1e-6)).toBe(true);
   });
 
   it('runs the 2D command helpers', async () => {

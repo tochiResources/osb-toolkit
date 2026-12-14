@@ -307,6 +307,59 @@ public static partial class osb
                     ["anchor"] = anchor,
                 }).ToObject<JObject>()!;
 
+            /// <summary>The Euler rotation pointing local +Z at `target`.</summary>
+            public static double[] LookAt(double[] eye, double[] target, double[]? up = null) =>
+                Call("scene3d.lookAt", new JObject
+                {
+                    ["eye"] = new JArray(eye),
+                    ["target"] = new JArray(target),
+                    ["up"] = up is null ? null : new JArray(up),
+                }).ToObject<double[]>()!;
+
+            /// <summary>A `lookAt` rotation channel (one key per position key).</summary>
+            public static Channel LookAtChannel(Channel positions, double[] target, double[]? up = null) =>
+                ChannelCall("scene3d.lookAtChannel", new JObject
+                {
+                    ["positions"] = JToken.FromObject(positions),
+                    ["target"] = new JArray(target),
+                    ["up"] = up is null ? null : new JArray(up),
+                });
+
+            /// <summary>The Euler rotation turning `position` towards `camera`.</summary>
+            public static double[] Billboard(
+                double[] position,
+                double[] camera,
+                double[]? up = null
+            ) =>
+                Call("scene3d.billboard", new JObject
+                {
+                    ["position"] = new JArray(position),
+                    ["camera"] = new JArray(camera),
+                    ["up"] = up is null ? null : new JArray(up),
+                }).ToObject<double[]>()!;
+
+            /// <summary>A `billboard` rotation channel sampled at `positions`.</summary>
+            public static Channel BillboardChannel(
+                Channel positions,
+                Channel camera,
+                double[]? up = null
+            ) =>
+                ChannelCall("scene3d.billboardChannel", new JObject
+                {
+                    ["positions"] = JToken.FromObject(positions),
+                    ["camera"] = JToken.FromObject(camera),
+                    ["up"] = up is null ? null : new JArray(up),
+                });
+
+            /// <summary>`count` copies of `channel`, each lagging by `spacing` ms.</summary>
+            public static List<Channel> Trail(Channel channel, int count = 3, double spacing = 50) =>
+                Call("scene3d.trail", new JObject
+                {
+                    ["channel"] = JToken.FromObject(channel),
+                    ["count"] = count,
+                    ["spacing"] = spacing,
+                }).ToObject<List<Channel>>()!;
+
             private static JObject Add(JObject input, params (string Key, object? Value)[] fields)
             {
                 foreach ((string key, object? value) in fields)

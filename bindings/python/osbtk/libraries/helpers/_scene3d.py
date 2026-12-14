@@ -44,3 +44,35 @@ class _Scene3d:
     def retime(scene: Any, factor: float = 1.0, anchor: float = 0.0) -> Any:
         """Scales a whole 3D scene in time about `anchor`."""
         return call("scene3d.retime", {"scene": scene, "factor": factor, "anchor": anchor})
+
+    @staticmethod
+    def look_at(eye: Any, target: Any, up: Optional[Any] = None) -> Any:
+        """The Euler rotation pointing local +Z at `target`."""
+        return call("scene3d.lookAt", {"eye": eye, "target": target, "up": up})
+
+    @staticmethod
+    def look_at_channel(positions: Any, target: Any, up: Optional[Any] = None) -> Any:
+        """A `lookAt` rotation channel (one key per position key)."""
+        return call(
+            "scene3d.lookAtChannel", {"positions": positions, "target": target, "up": up}
+        )
+
+    @staticmethod
+    def billboard(position: Any, camera: Any, up: Optional[Any] = None) -> Any:
+        """The Euler rotation turning `position` towards `camera`."""
+        return call(
+            "scene3d.billboard", {"position": position, "camera": camera, "up": up}
+        )
+
+    @staticmethod
+    def billboard_channel(positions: Any, camera: Any, up: Optional[Any] = None) -> Any:
+        """A `billboard` rotation channel sampled at `positions`."""
+        return call(
+            "scene3d.billboardChannel",
+            {"positions": positions, "camera": camera, "up": up},
+        )
+
+    @staticmethod
+    def trail(channel: Any, count: int = 3, spacing: float = 50.0) -> Any:
+        """`count` copies of `channel`, each lagging by `spacing` ms."""
+        return call("scene3d.trail", {"channel": channel, "count": count, "spacing": spacing})

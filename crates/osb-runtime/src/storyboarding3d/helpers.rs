@@ -120,6 +120,63 @@ pub fn path_follow(points: &[Vec3], count: usize, by_arc_length: bool) -> Channe
     Channel::Vector3(out)
 }
 
+/// The intrinsic X/Y/Z Euler rotation that points an object's local `+Z` at
+/// `target` from `eye`.
+pub fn look_at(eye: Vec3, target: Vec3, up: Vec3) -> Vec3 {
+    let forward = (target - eye).normalized();
+    if forward.length() <= f64::EPSILON {
+        return Vec3::ZERO;
+    }
+    let mut right = up.cross(forward);
+    if right.length() <= f64::EPSILON {
+        right = Vec3::new(0.0, 1.0, 0.0).cross(forward);
+    }
+    let right = right.normalized();
+    let true_up = forward.cross(right).normalized();
+    // Rotation columns: right, true_up, forward (R = Rz * Ry * Rx).
+    let x = true_up.z.atan2(forward.z);
+    let y = (-right.z).clamp(-1.0, 1.0).asin();
+    let z = right.y.atan2(right.x);
+    Vec3::new(x, y, z)
+}
+
+/// A `lookAt` rotation channel: one Euler key per `positions` key.
+pub fn look_at_channel(positions: &Channel, target: Vec3, up: Vec3) -> Channel {
+    let mut out = KeyframedValue::new();
+    if let Channel::Vector3(kv) = positions {
+        for key in kv.keyframes() {
+            out.add(key.time, look_at(key.value, target, up));
+        }
+    }
+    Channel::Vector3(out)
+}
+
+/// The orientation that turns `position` towards `camera`.
+pub fn billboard(position: Vec3, camera: Vec3, up: Vec3) -> Vec3 {
+    look_at(position, camera, up)
+}
+
+/// A `billboard` rotation channel sampled at `positions`, facing the camera
+/// channel at the same times.
+pub fn billboard_channel(positions: &Channel, camera: &Channel, up: Vec3) -> Channel {
+    let mut out = KeyframedValue::new();
+    if let Channel::Vector3(kv) = positions {
+        for key in kv.keyframes() {
+            let eye = camera.vec3_at(key.time).unwrap_or(Vec3::ZERO);
+            out.add(key.time, billboard(key.value, eye, up));
+        }
+    }
+    Channel::Vector3(out)
+}
+
+/// Copies of `channel` lagging by `spacing * i` for `i in 0..count`, so the
+/// first is the source and the rest form a delay trail.
+pub fn trail(channel: &Channel, count: usize, spacing: f64) -> Vec<Channel> {
+    (0..count.max(1))
+        .map(|index| channel.shift(spacing * index as f64))
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -130,5 +187,46 @@ mod tests {
         assert_eq!(orbit.len(), 5);
         let spin = spin(Axis::Z, 1.0, 1000.0, 5);
         assert_eq!(spin.len(), 5);
+    }
+
+    #[test]
+    fn look_at_points_local_z_at_the_target() {
+        use crate::math::{Quaternion, Vec4};
+        for target in [
+            Vec3::new(0.0, 0.0, 10.0),
+            Vec3::new(5.0, 2.0, 5.0),
+            Vec3::new(-3.0, -4.0, 2.0),
+        ] {
+            let euler = look_at(Vec3::ZERO, target, Vec3::new(0.0, 1.0, 0.0));
+            let matrix = Quaternion::from_euler_angles(euler.x, euler.y, euler.z).to_matrix();
+            let forward = matrix.transform_vec4(Vec4::new(0.0, 0.0, 1.0, 0.0));
+            let forward = Vec3::new(forward.x, forward.y, forward.z);
+            let expected = target.normalized();
+            assert!(
+                (forward - expected).length() < 1e-6,
+                "{forward:?} vs {expected:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn billboard_and_trail_build_channels() {
+        let mut positions = KeyframedValue::new();
+        positions.add(0.0, Vec3::ZERO);
+        positions.add(100.0, Vec3::new(10.0, 0.0, 0.0));
+        let mut camera = KeyframedValue::new();
+        camera.add(0.0, Vec3::new(0.0, 0.0, 5.0));
+        camera.add(100.0, Vec3::new(10.0, 0.0, 5.0));
+        let channel = Channel::Vector3(positions);
+        let billboard = billboard_channel(
+            &channel,
+            &Channel::Vector3(camera),
+            Vec3::new(0.0, 1.0, 0.0),
+        );
+        assert_eq!(billboard.len(), 2);
+        let trail = trail(&channel, 3, 50.0);
+        assert_eq!(trail.len(), 3);
+        assert_eq!(trail[0].time_range(), channel.time_range());
+        assert_eq!(trail[2].time_range().unwrap().0, 100.0);
     }
 }

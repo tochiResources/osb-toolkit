@@ -59,6 +59,24 @@ export interface Scene3dHelpers {
   ): Promise<unknown>;
   /** Scales a whole 3D scene in time about `anchor`. */
   retime(scene: unknown, options?: { factor?: number; anchor?: number }): Promise<unknown>;
+  /** The Euler rotation that points an object's local `+Z` at `target`. */
+  lookAt(eye: number[], target: number[], options?: { up?: number[] }): Promise<number[]>;
+  /** A `lookAt` rotation channel (one Euler key per position key). */
+  lookAtChannel(
+    positions: Channel,
+    target: number[],
+    options?: { up?: number[] }
+  ): Promise<Channel>;
+  /** The Euler rotation that turns `position` towards `camera`. */
+  billboard(position: number[], camera: number[], options?: { up?: number[] }): Promise<number[]>;
+  /** A `billboard` rotation channel sampled at `positions`. */
+  billboardChannel(
+    positions: Channel,
+    camera: Channel,
+    options?: { up?: number[] }
+  ): Promise<Channel>;
+  /** `count` copies of `channel`, each lagging by `spacing` ms. */
+  trail(channel: Channel, options?: { count?: number; spacing?: number }): Promise<Channel[]>;
 }
 
 /** Builds the strictly 3D constructor + world-bake client. */
@@ -74,5 +92,13 @@ export function createScene3dHelpers(call: Call): Scene3dHelpers {
     applyEasing: (scene, options = {}) => call('scene3d.applyEasing', { scene, ...options }),
     applyBezier: (scene, options = {}) => call('scene3d.applyBezier', { scene, ...options }),
     retime: (scene, options = {}) => call('scene3d.retime', { scene, ...options }),
+    lookAt: (eye, target, options = {}) => call('scene3d.lookAt', { eye, target, ...options }),
+    lookAtChannel: (positions, target, options = {}) =>
+      call('scene3d.lookAtChannel', { positions, target, ...options }),
+    billboard: (position, camera, options = {}) =>
+      call('scene3d.billboard', { position, camera, ...options }),
+    billboardChannel: (positions, camera, options = {}) =>
+      call('scene3d.billboardChannel', { positions, camera, ...options }),
+    trail: (channel, options = {}) => call('scene3d.trail', { channel, ...options }),
   };
 }

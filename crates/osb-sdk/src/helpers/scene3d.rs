@@ -85,6 +85,54 @@ pub fn retime(scene: Value, factor: f64, anchor: f64) -> Result<Value, Error> {
     )
 }
 
+/// The Euler rotation that points an object's local `+Z` at `target`.
+pub fn look_at(eye: [f64; 3], target: [f64; 3], up: [f64; 3]) -> Result<Vec<f64>, Error> {
+    Ok(serde_json::from_value(call(
+        "scene3d.lookAt",
+        json!({ "eye": eye, "target": target, "up": up }),
+    )?)?)
+}
+
+/// A `lookAt` rotation channel (one Euler key per position key).
+pub fn look_at_channel(
+    positions: Channel,
+    target: [f64; 3],
+    up: [f64; 3],
+) -> Result<Channel, Error> {
+    channel_call(
+        "scene3d.lookAtChannel",
+        json!({ "positions": positions, "target": target, "up": up }),
+    )
+}
+
+/// The Euler rotation that turns `position` towards `camera`.
+pub fn billboard(position: [f64; 3], camera: [f64; 3], up: [f64; 3]) -> Result<Vec<f64>, Error> {
+    Ok(serde_json::from_value(call(
+        "scene3d.billboard",
+        json!({ "position": position, "camera": camera, "up": up }),
+    )?)?)
+}
+
+/// A `billboard` rotation channel sampled at `positions`, facing `camera`.
+pub fn billboard_channel(
+    positions: Channel,
+    camera: Channel,
+    up: [f64; 3],
+) -> Result<Channel, Error> {
+    channel_call(
+        "scene3d.billboardChannel",
+        json!({ "positions": positions, "camera": camera, "up": up }),
+    )
+}
+
+/// `count` copies of `channel`, each lagging the previous by `spacing` ms.
+pub fn trail(channel: Channel, count: usize, spacing: f64) -> Result<Vec<Channel>, Error> {
+    Ok(serde_json::from_value(call(
+        "scene3d.trail",
+        json!({ "channel": channel, "count": count, "spacing": spacing }),
+    )?)?)
+}
+
 /// A position channel sampled along a polyline.
 pub fn path_follow(
     points: Vec<[f64; 3]>,
