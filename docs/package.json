@@ -6,10 +6,7 @@
     "description": "osbTK documentation (VitePress).",
     "scripts": {
         "dev": "vitepress dev",
-        "build": "vitepress build --outDir dist",
-        "preview": "vitepress preview --outDir dist",
-        "test": "vp test run --passWithNoTests",
-        "typecheck": "tsc -p tsconfig.json --noEmit"
+        "preview": "vitepress preview --outDir dist"
     },
     "devDependencies": {
         "@types/node": "catalog:",

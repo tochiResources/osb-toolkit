@@ -11,11 +11,6 @@
         "url": "git+https://github.com/tochiResources/osb-toolkit.git",
         "directory": "packages/sdk"
     },
-    "scripts": {
-        "build": "vp pack",
-        "test": "yarn workspace @tochii/osb-toolkit-native build:wasm && vp test run",
-        "typecheck": "tsc -p tsconfig.build.json --noEmit"
-    },
     "dependencies": {
         "@tochii/errors": "^0.1.11",
         "@tochii/osb-toolkit-native": "workspace:*"
