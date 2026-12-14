@@ -27,6 +27,7 @@ pub struct TextRequest {
 
 /// An FFT request against a `.wav` file.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct FftRequest {
     /// Path to the audio file.
     pub path: String,
@@ -36,6 +37,27 @@ pub struct FftRequest {
     /// Number of frequency bins.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub magnitudes: Option<usize>,
+    /// The easing applied across the bins.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<Easing>,
+    /// A normalization cut-off fraction in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cutoff: Option<f64>,
+    /// A frequency cut-off in hertz.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frequency_cutoff: Option<f64>,
+    /// Whether to duplicate each bin into separate channel values.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub split_channels: Option<bool>,
+    /// Spectrum stretch factor (1.0 by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretch: Option<f64>,
+    /// Number of raw FFT floating-point values (default 1024).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub floating_point_values: Option<usize>,
+    /// Output length multiplier (source default 10 for advanced sampling).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub length_multiplier: Option<usize>,
 }
 
 /// Resolve (or create) a layer by name.
@@ -314,6 +336,61 @@ pub struct SpriteTimeRequest {
     pub time: f64,
 }
 
+/// An integer random request (`min..max` with an exclusive upper bound).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct RandomIntRequest {
+    /// The inclusive lower bound.
+    pub min: i64,
+    /// The exclusive upper bound.
+    pub max: i64,
+}
+
+/// Set the deterministic RNG seed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct RandomSeedRequest {
+    /// The new RNG seed.
+    pub seed: i64,
+}
+
+/// Query the FFT frequency for an audio path or custom override.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct FftFrequencyRequest {
+    /// Optional audio path (relative to the mapset root) to inspect.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    /// A positive custom frequency override in hertz.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub custom_frequency: Option<f64>,
+}
+
+/// Configure generator context paths and metadata.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorContextRequest {
+    /// The script name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The script base identifier.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub base_name: Option<String>,
+    /// The project root directory.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project_path: Option<String>,
+    /// The mapset root directory.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mapset_path: Option<String>,
+    /// The storyboard folder name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub storyboard_folder: Option<String>,
+    /// Whether the effect is marked multithreaded.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub multithreaded: Option<bool>,
+    /// Optionally reseed the deterministic RNG.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<i64>,
+}
+
 /// A time query.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 pub struct TimeRequest {
@@ -489,7 +566,7 @@ pub struct CurveDistanceRequest {
 }
 
 /// An FFT request against the runtime's loaded audio.
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct GetFftRequest {
     /// Sample time in milliseconds.
@@ -499,9 +576,28 @@ pub struct GetFftRequest {
     /// The easing applied across the bins.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub easing: Option<Easing>,
-    /// A frequency cut-off.
+    /// A normalization cut-off fraction in `0..=1`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cutoff: Option<f64>,
+    /// Optional audio path (relative to the mapset root) to sample instead of
+    /// the loaded audio.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    /// Whether to duplicate each bin into separate channel values.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub split_channels: Option<bool>,
+    /// Spectrum stretch factor (1.0 by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stretch: Option<f64>,
+    /// Number of raw FFT floating-point values (default 1024).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub floating_point_values: Option<usize>,
+    /// Output length multiplier (source default 10 for advanced sampling).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub length_multiplier: Option<usize>,
+    /// A frequency cut-off in hertz (enables advanced spectrum sampling).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frequency_cutoff: Option<f64>,
 }
 
 /// The anchor offset for an origin.

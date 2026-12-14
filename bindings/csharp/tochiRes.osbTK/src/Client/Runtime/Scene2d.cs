@@ -27,7 +27,7 @@ public sealed class Scene2d
     /// <param name="Scene">The scene to update.</param>
     /// <returns>The updated scene</returns>
     public Model.Scene2dInput AddChild(Model.Node2dInput Child, Model.Scene2dInput Scene) =>
-        AddChild(new Scene2dAddChildOptions { Child = Child, Scene = Scene });
+        this.AddChild(new Scene2dAddChildOptions { Child = Child, Scene = Scene });
 
     /// <summary>
     /// A `Scene2d.addChild` request: append a node to a scene's root.
@@ -47,7 +47,7 @@ public sealed class Scene2d
     /// </summary>
     /// <returns>A new group node</returns>
     public Model.Node2dInput CreateNode() =>
-        CreateNode(new Scene2dCreateNodeOptions {  });
+        this.CreateNode(new Scene2dCreateNodeOptions {  });
 
     /// <summary>
     /// A `Scene2d.createNode` request: an empty group node.
@@ -55,7 +55,7 @@ public sealed class Scene2d
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <returns>A new group node</returns>
     public Model.Node2dInput CreateNode(Model.OsbLayer? Layer) =>
-        CreateNode(new Scene2dCreateNodeOptions { Layer = Layer });
+        this.CreateNode(new Scene2dCreateNodeOptions { Layer = Layer });
 
     /// <summary>
     /// A `Scene2d.createNode` request: an empty group node.
@@ -64,7 +64,7 @@ public sealed class Scene2d
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new group node</returns>
     public Model.Node2dInput CreateNode(Model.OsbLayer? Layer, string Name) =>
-        CreateNode(new Scene2dCreateNodeOptions { Layer = Layer, Name = Name });
+        this.CreateNode(new Scene2dCreateNodeOptions { Layer = Layer, Name = Name });
 
     /// <summary>
     /// A `Scene2d.createNode` request: an empty group node.
@@ -80,7 +80,7 @@ public sealed class Scene2d
     /// <param name="TexturePath">The texture path (relative to the mapset).</param>
     /// <returns>A new sprite node</returns>
     public Model.Node2dInput CreateSprite(Model.OsbOrigin Origin, string TexturePath) =>
-        CreateSprite(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath });
+        this.CreateSprite(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath });
 
     /// <summary>
     /// A `Scene2d.createSprite` request: a sprite leaf.
@@ -90,7 +90,7 @@ public sealed class Scene2d
     /// <param name="Additive">Whether the sprite composites additively.</param>
     /// <returns>A new sprite node</returns>
     public Model.Node2dInput CreateSprite(Model.OsbOrigin Origin, string TexturePath, bool? Additive) =>
-        CreateSprite(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath, Additive = Additive });
+        this.CreateSprite(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath, Additive = Additive });
 
     /// <summary>
     /// A `Scene2d.createSprite` request: a sprite leaf.
@@ -105,7 +105,7 @@ public sealed class Scene2d
     /// <param name="Input">The 2D scene.</param>
     /// <returns>The baked 2D storyboard</returns>
     public Model.Storyboard Generate(Model.Scene2dInput Input) =>
-        Generate(new Scene2dGenerateOptions { Input = Input });
+        this.Generate(new Scene2dGenerateOptions { Input = Input });
 
     /// <summary>
     /// A `Scene2d.generate` request: a plain 2D scene.
@@ -120,7 +120,7 @@ public sealed class Scene2d
     /// <param name="Scene">The scene to inspect.</param>
     /// <returns>The scene's keyframed span</returns>
     public Model.Scene2dTimeRangeResult TimeRange(Model.Scene2dInput Scene) =>
-        TimeRange(new Scene2dTimeRangeOptions { Scene = Scene });
+        this.TimeRange(new Scene2dTimeRangeOptions { Scene = Scene });
 
     /// <summary>
     /// A `Scene2d.timeRange` request: read a scene's keyframed span.

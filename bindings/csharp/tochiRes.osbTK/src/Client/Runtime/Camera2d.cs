@@ -33,7 +33,7 @@ public sealed class Camera2d
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The sampled 2D camera</returns>
     public Model.Camera2dState StateAt(Model.Camera2dInput Camera, double Time) =>
-        StateAt(new Camera2dStateOptions { Camera = Camera, Time = Time });
+        this.StateAt(new Camera2dStateOptions { Camera = Camera, Time = Time });
 
     /// <summary>
     /// A request to sample a 2D camera.

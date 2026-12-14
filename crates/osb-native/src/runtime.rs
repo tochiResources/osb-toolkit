@@ -5,14 +5,15 @@
 //! OpenAPI contract and, for compatibility, their legacy numeric ids.
 
 use osb_api::{
-    AnimationMeta, AudioDurationResult, Beatmap, BeatmapsResult, BoolResult, CommandKindStats,
-    ControlPoint, ControlPointsResult, FftResult, FrameIndexResult, Handle, HitObject,
-    HitObjectsResult, ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult, RandomResult,
-    SampleHandle, SampleInfo, SamplesResult, ScalarResult, SegmentCleanResult,
-    SegmentDiscardResult, SegmentIndexesResult, SpriteCommandStats, SpriteCommandsResult,
-    SpriteCountResult, SpriteInfo, SpriteState, SpritesResult, Storyboard as ApiStoryboard,
-    StoryboardCommandKind, StoryboardLoop, StoryboardTrigger, StringResult, TimeRangeResult,
-    TimingPointsResult, TimingTick, TimingTicksResult,
+    AnimationMeta, AudioDurationResult, Beatmap, BeatmapsResult, BitmapInfo, BoolResult,
+    CommandKindStats, ControlPoint, ControlPointsResult, FftResult, FrameIndexResult,
+    GeneratorContextInfo, Handle, HitObject, HitObjectsResult, ImportOsbResult, IntResult,
+    LayerHandle, LoadBeatmapResult, OkResult, RandomResult, SampleHandle, SampleInfo,
+    SamplesResult, ScalarResult, SeedResult, SegmentCleanResult, SegmentDiscardResult,
+    SegmentIndexesResult, SpriteCommandStats, SpriteCommandsResult, SpriteCountResult, SpriteInfo,
+    SpriteState, SpritesResult, Storyboard as ApiStoryboard, StoryboardCommandKind, StoryboardLoop,
+    StoryboardTrigger, StringResult, TimeRangeResult, TimingPointsResult, TimingTick,
+    TimingTicksResult,
 };
 use osb_api::{
     OsbLayer as ApiLayer, OsbLoopType as ApiLoopType, OsbOrigin as ApiOrigin,
@@ -134,7 +135,27 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Layer.clean" => segment_clean(runtime, &value),
         "Layer.discard" => segment_discard(runtime, &value),
         "Layer.discardSprite" => segment_discard_sprite(runtime, &value),
-        "Audio.getFft" => get_fft(runtime, &value),
+        "Audio.getFft" | "Generator.getFft" => get_fft(runtime, &value),
+        "Audio.getFftFrequency" | "Generator.getFftFrequency" => get_fft_frequency(runtime, &value),
+        "Generator.audioDuration" => to_json(&AudioDurationResult {
+            audio_duration: runtime.context.audio_duration(),
+        }),
+        "Generator.loadAudio" => generator_load_audio(runtime, &value),
+        "Generator.randomInt" => generator_random_int(runtime, &value),
+        "Generator.seed" => generator_seed(runtime, &value),
+        "Generator.randomSeed" => generator_random_seed(runtime),
+        "Generator.contextInfo" => generator_context_info(runtime),
+        "Generator.configureContext" => generator_configure_context(runtime, &value),
+        "Generator.addDependency" => generator_add_dependency(runtime, &value),
+        "Generator.isWatched" => generator_is_watched(runtime, &value),
+        "Generator.log" => generator_log(runtime, &value),
+        "Generator.setLog" => generator_set_log(runtime, &value),
+        "Generator.logText" => generator_log_text(runtime),
+        "Generator.getMapsetBitmap" => generator_bitmap(runtime, &value, "mapset"),
+        "Generator.getProjectBitmap" => generator_bitmap(runtime, &value, "project"),
+        "Generator.getBitmap" => generator_bitmap(runtime, &value, "any"),
+        "Generator.readProjectFile" => generator_read_file(runtime, &value, "project"),
+        "Generator.readMapsetFile" => generator_read_file(runtime, &value, "mapset"),
         "Sprite.stateAt" => sprite_state_at(runtime, &value),
         "Sprite.info" => sprite_info(runtime, &value),
         "Sprite.commands" => sprite_commands(runtime, &value),
@@ -970,17 +991,218 @@ fn get_fft(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let magnitudes = value
         .get("magnitudes")
         .and_then(Value::as_u64)
-        .unwrap_or(64);
+        .unwrap_or(64) as usize;
+    let timing = scalar(value, "time");
+    let easing = easing(value);
     let cutoff = value.get("cutoff").and_then(Value::as_f64).unwrap_or(0.0);
-    to_json(&FftResult {
-        magnitudes: runtime.context.get_fft(
-            scalar(value, "time"),
+    let path = value.get("path").and_then(Value::as_str);
+    let frequency_cutoff = value.get("frequencyCutoff").and_then(Value::as_f64);
+    let split_channels = value.get("splitChannels").and_then(Value::as_bool);
+    let stretch = value.get("stretch").and_then(Value::as_f64);
+    let floating_point_values = value
+        .get("floatingPointValues")
+        .and_then(Value::as_u64)
+        .map(|count| count as usize);
+    let length_multiplier = value
+        .get("lengthMultiplier")
+        .and_then(Value::as_u64)
+        .map(|count| count as usize);
+    let advanced = path.is_some()
+        || frequency_cutoff.is_some()
+        || split_channels.is_some()
+        || stretch.is_some()
+        || floating_point_values.is_some()
+        || length_multiplier.is_some();
+    let magnitudes = if advanced {
+        runtime.context.get_fft_advanced(
+            timing,
             magnitudes as f64,
-            None,
-            easing(value),
-            cutoff,
-        ),
+            path,
+            easing,
+            frequency_cutoff.unwrap_or(0.0),
+            split_channels.unwrap_or(false),
+            stretch.unwrap_or(1.0),
+            floating_point_values.unwrap_or(1024),
+            length_multiplier.unwrap_or(10),
+        )
+    } else {
+        runtime
+            .context
+            .get_fft(timing, magnitudes as f64, path, easing, cutoff)
+    };
+    to_json(&FftResult { magnitudes })
+}
+
+fn get_fft_frequency(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let path = value.get("path").and_then(Value::as_str);
+    let custom = value
+        .get("customFrequency")
+        .and_then(Value::as_f64)
+        .unwrap_or(0.0);
+    to_json(&ScalarResult {
+        value: runtime.context.fft_frequency(path, custom),
     })
+}
+
+fn generator_load_audio(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(path) = value.get("path").and_then(Value::as_str) else {
+        return error_json("Generator.loadAudio requires `path`");
+    };
+    match osb_runtime::audio::AudioBuffer::from_wav_file(path) {
+        Ok(audio) => {
+            let duration = audio.duration() * 1000.0;
+            runtime.context.set_audio(audio);
+            to_json(&AudioDurationResult {
+                audio_duration: duration,
+            })
+        }
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn generator_random_int(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let min = value.get("min").and_then(Value::as_i64).unwrap_or(0);
+    let max = value.get("max").and_then(Value::as_i64).unwrap_or(0);
+    to_json(&IntResult {
+        value: runtime.context.random_int(min, max),
+    })
+}
+
+fn generator_seed(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(seed) = value.get("seed").and_then(Value::as_i64) else {
+        return error_json("Generator.seed requires `seed`");
+    };
+    runtime.context.seed(seed as u64);
+    to_json(&SeedResult { seed })
+}
+
+fn generator_random_seed(runtime: &OsbTKRuntime) -> String {
+    to_json(&SeedResult {
+        seed: runtime.context.current_seed() as i64,
+    })
+}
+
+fn context_info(runtime: &OsbTKRuntime) -> GeneratorContextInfo {
+    let mapset_path = runtime.context.mapset_path();
+    GeneratorContextInfo {
+        name: runtime.context.script_name().to_string(),
+        base_name: runtime.context.base_name().to_string(),
+        project_path: runtime.context.project_path(),
+        asset_path: mapset_path.clone(),
+        mapset_path,
+        storyboard_folder: runtime.context.storyboard_folder().to_string(),
+        multithreaded: runtime.context.is_multithreaded(),
+        random_seed: runtime.context.current_seed() as i64,
+        audio_duration: runtime.context.audio_duration(),
+        audio_sample_rate: runtime.context.audio_sample_rate(),
+        dependencies: runtime.context.dependencies().to_vec(),
+        log: runtime.context.log().to_string(),
+    }
+}
+
+fn generator_context_info(runtime: &OsbTKRuntime) -> String {
+    to_json(&context_info(runtime))
+}
+
+fn generator_configure_context(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::GeneratorContextRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    if let Some(project_path) = request.project_path {
+        runtime.context.set_project_root(project_path);
+    }
+    if let Some(mapset_path) = request.mapset_path {
+        runtime.context.set_asset_root(mapset_path);
+    }
+    if let Some(folder) = request.storyboard_folder {
+        runtime.context.set_storyboard_folder(folder);
+    }
+    if let Some(name) = request.name {
+        runtime
+            .context
+            .set_script_info(name, request.base_name.clone().unwrap_or_default());
+    } else if let Some(base_name) = request.base_name {
+        let name = runtime.context.script_name().to_string();
+        runtime.context.set_script_info(name, base_name);
+    }
+    if let Some(multithreaded) = request.multithreaded {
+        runtime.context.set_multithreaded(multithreaded);
+    }
+    if let Some(seed) = request.random_seed {
+        runtime.context.seed(seed as u64);
+    }
+    to_json(&context_info(runtime))
+}
+
+fn generator_add_dependency(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(path) = value.get("path").and_then(Value::as_str) else {
+        return error_json("Generator.addDependency requires `path`");
+    };
+    runtime.context.add_dependency(path);
+    to_json(&OkResult { ok: true })
+}
+
+fn generator_is_watched(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(path) = value.get("path").and_then(Value::as_str) else {
+        return error_json("Generator.isWatched requires `path`");
+    };
+    to_json(&BoolResult {
+        value: runtime.context.is_watched(path),
+    })
+}
+
+fn generator_log(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(message) = value.get("text").and_then(Value::as_str) else {
+        return error_json("Generator.log requires `text`");
+    };
+    runtime.context.append_log(message);
+    to_json(&OkResult { ok: true })
+}
+
+fn generator_set_log(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(message) = value.get("text").and_then(Value::as_str) else {
+        return error_json("Generator.setLog requires `text`");
+    };
+    runtime.context.set_log(message);
+    to_json(&OkResult { ok: true })
+}
+
+fn generator_log_text(runtime: &OsbTKRuntime) -> String {
+    to_json(&StringResult {
+        value: runtime.context.log().to_string(),
+    })
+}
+
+fn generator_bitmap(runtime: &OsbTKRuntime, value: &Value, source: &str) -> String {
+    let Some(path) = value.get("path").and_then(Value::as_str) else {
+        return error_json("Generator bitmap lookup requires `path`");
+    };
+    let bitmap = match source {
+        "mapset" => runtime.context.get_mapset_bitmap(path),
+        "project" => runtime.context.get_project_bitmap(path),
+        _ => runtime.context.get_bitmap(path),
+    };
+    to_json(&BitmapInfo {
+        width: bitmap.width,
+        height: bitmap.height,
+        found: bitmap.width > 0.0 && bitmap.height > 0.0,
+    })
+}
+
+fn generator_read_file(runtime: &OsbTKRuntime, value: &Value, source: &str) -> String {
+    let Some(path) = value.get("path").and_then(Value::as_str) else {
+        return error_json("Generator file read requires `path`");
+    };
+    let text = if source == "project" {
+        runtime.context.read_project_file(path)
+    } else {
+        runtime.context.read_mapset_file(path)
+    };
+    match text {
+        Some(value) => to_json(&StringResult { value }),
+        None => error_json(&format!("cannot read file `{path}`")),
+    }
 }
 
 fn sprite_state_at(runtime: &OsbTKRuntime, value: &Value) -> String {
@@ -2071,5 +2293,222 @@ mod transaction_tests {
             serde_json::json!({ "op": "Sprite.commands", "layer": layer, "sprite": sprite }),
         );
         assert!(empty["commands"].as_array().unwrap().is_empty());
+    }
+    fn write_test_wav(path: &std::path::Path, sample_rate: u32) {
+        let samples = sample_rate;
+        let data_len = samples * 2;
+        let mut bytes = Vec::with_capacity(44 + data_len as usize);
+        bytes.extend_from_slice(b"RIFF");
+        bytes.extend_from_slice(&(36 + data_len).to_le_bytes());
+        bytes.extend_from_slice(b"WAVEfmt ");
+        bytes.extend_from_slice(&16u32.to_le_bytes());
+        bytes.extend_from_slice(&1u16.to_le_bytes());
+        bytes.extend_from_slice(&1u16.to_le_bytes());
+        bytes.extend_from_slice(&sample_rate.to_le_bytes());
+        bytes.extend_from_slice(&(sample_rate * 2).to_le_bytes());
+        bytes.extend_from_slice(&2u16.to_le_bytes());
+        bytes.extend_from_slice(&16u16.to_le_bytes());
+        bytes.extend_from_slice(b"data");
+        bytes.extend_from_slice(&data_len.to_le_bytes());
+        for index in 0..samples {
+            let phase = 2.0 * std::f32::consts::PI * 440.0 * index as f32 / sample_rate as f32;
+            let sample = (phase.sin() * 16000.0) as i16;
+            bytes.extend_from_slice(&sample.to_le_bytes());
+        }
+        std::fs::write(path, bytes).unwrap();
+    }
+
+    #[test]
+    fn configures_generator_context_random_fft_and_paths() {
+        let dir = std::env::temp_dir().join("osbtk_g6_context_test");
+        let _ = std::fs::remove_dir_all(&dir);
+        let project = dir.join("project");
+        let mapset = dir.join("mapset");
+        std::fs::create_dir_all(&project).unwrap();
+        std::fs::create_dir_all(&mapset).unwrap();
+        std::fs::write(project.join("notes.txt"), "project text").unwrap();
+        std::fs::write(mapset.join("map.txt"), "mapset text").unwrap();
+        write_test_wav(&mapset.join("song.wav"), 8000);
+        let png: [u8; 69] = [
+            137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1,
+            8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0, 0, 13, 73, 68, 65, 84, 120, 156, 99, 248, 255,
+            255, 63, 0, 5, 254, 2, 254, 168, 103, 53, 223, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96,
+            130,
+        ];
+        std::fs::write(mapset.join("dot.png"), png).unwrap();
+
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let info = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Generator.configureContext",
+                "name": "Effect",
+                "baseName": "effect",
+                "projectPath": project.to_string_lossy(),
+                "mapsetPath": mapset.to_string_lossy(),
+                "storyboardFolder": "sb",
+                "multithreaded": true,
+                "randomSeed": 42
+            }),
+        );
+        assert_eq!(info["name"], "Effect");
+        assert_eq!(info["baseName"], "effect");
+        assert_eq!(info["storyboardFolder"], "sb");
+        assert_eq!(info["multithreaded"], true);
+        assert_eq!(info["randomSeed"], 42);
+        assert_eq!(info["mapsetPath"], mapset.to_string_lossy().as_ref());
+        assert_eq!(info["projectPath"], project.to_string_lossy().as_ref());
+
+        let seeded = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.seed", "seed": 1234 }),
+        );
+        assert_eq!(seeded["seed"], 1234);
+        let seed = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.randomSeed" }),
+        );
+        assert_eq!(seed["seed"], 1234);
+        let first = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.random", "min": 0, "max": 1 }),
+        )["value"]
+            .as_f64()
+            .unwrap();
+        let first_int = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.randomInt", "min": 5, "max": 10 }),
+        )["value"]
+            .as_i64()
+            .unwrap();
+        assert!((5..10).contains(&first_int));
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.seed", "seed": 1234 }),
+        );
+        let repeated = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.random", "min": 0, "max": 1 }),
+        )["value"]
+            .as_f64()
+            .unwrap();
+        assert_eq!(first, repeated);
+        let repeated_int = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.randomInt", "min": 5, "max": 10 }),
+        )["value"]
+            .as_i64()
+            .unwrap();
+        assert_eq!(first_int, repeated_int);
+
+        let duration = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.loadAudio", "path": mapset.join("song.wav").to_string_lossy() }),
+        );
+        assert!((duration["audioDuration"].as_f64().unwrap() - 1000.0).abs() < 1.0);
+        let frequency = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getFftFrequency" }),
+        );
+        assert_eq!(frequency["value"], 8000.0);
+        let custom = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Audio.getFftFrequency", "customFrequency": 1000 }),
+        );
+        assert_eq!(custom["value"], 1000.0);
+        let legacy_fft = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getFft", "time": 0, "magnitudes": 8 }),
+        );
+        assert_eq!(legacy_fft["magnitudes"].as_array().unwrap().len(), 8);
+        let advanced_fft = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Generator.getFft", "time": 0, "magnitudes": 8,
+                "floatingPointValues": 64, "lengthMultiplier": 2,
+                "frequencyCutoff": 2000, "easing": "None"
+            }),
+        );
+        assert_eq!(advanced_fft["magnitudes"].as_array().unwrap().len(), 16);
+        assert!(advanced_fft["magnitudes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|value| value.as_f64().unwrap() > 0.0));
+
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.addDependency", "path": "notes.txt" }),
+        );
+        let watched = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.isWatched", "path": "notes.txt" }),
+        );
+        assert_eq!(watched["value"], true);
+        let not_watched = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.isWatched", "path": "missing.txt" }),
+        );
+        assert_eq!(not_watched["value"], false);
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.log", "text": "one" }),
+        );
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.log", "text": "two" }),
+        );
+        let log = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.logText" }),
+        );
+        assert_eq!(log["value"], "one\ntwo\n");
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.setLog", "text": "reset" }),
+        );
+        let log = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.logText" }),
+        );
+        assert_eq!(log["value"], "reset\n");
+
+        let project_text = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.readProjectFile", "path": "notes.txt" }),
+        );
+        assert_eq!(project_text["value"], "project text");
+        let mapset_text = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.readMapsetFile", "path": "map.txt" }),
+        );
+        assert_eq!(mapset_text["value"], "mapset text");
+        let bitmap = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getMapsetBitmap", "path": "dot.png" }),
+        );
+        assert_eq!(bitmap["found"], true);
+        assert_eq!(bitmap["width"], 1.0);
+        assert_eq!(bitmap["height"], 1.0);
+        let project_bitmap = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getProjectBitmap", "path": "notes.txt" }),
+        );
+        assert_eq!(project_bitmap["found"], false);
+        let any_bitmap = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getBitmap", "path": mapset.join("dot.png").to_string_lossy() }),
+        );
+        assert_eq!(any_bitmap["found"], true);
+
+        let context = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.contextInfo" }),
+        );
+        assert_eq!(context["log"], "reset\n");
+        assert_eq!(context["dependencies"][0], "notes.txt");
+        assert_eq!(context["audioSampleRate"], 8000.0);
+        assert_eq!(context["randomSeed"], 1234);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

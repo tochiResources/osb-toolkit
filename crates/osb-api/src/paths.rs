@@ -42,26 +42,28 @@ use crate::optimize::{
 use crate::request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
-    CurveSampleRequest, EasingValueRequest, FftRequest, GetFftRequest, GetOriginVectorRequest,
-    HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomRequest, SampleExcludeRequest,
-    SampleHandleRequest, Scene3dGenerateRequest, SegmentAddIndexRequest,
+    CurveSampleRequest, EasingValueRequest, FftFrequencyRequest, FftRequest,
+    GeneratorContextRequest, GetFftRequest, GetOriginVectorRequest, HandleRequest,
+    InScreenBoundsRequest, LayerHandleRequest, RandomIntRequest, RandomRequest, RandomSeedRequest,
+    SampleExcludeRequest, SampleHandleRequest, Scene3dGenerateRequest, SegmentAddIndexRequest,
     SegmentChangePositionRequest, SegmentRequest, SegmentReverseDepthRequest, SimplifyRequest,
     SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
     SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, StartLoopGroupRequest,
     StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 use crate::response::{
-    AudioDurationResult, BoolResult, EasingResult, FftResult, ImportOsbResult, LoadBeatmapResult,
-    OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult, SegmentCleanResult,
-    SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, StringResult, VersionResult,
+    AudioDurationResult, BitmapInfo, BoolResult, EasingResult, FftResult, ImportOsbResult,
+    IntResult, LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult, RandomResult,
+    ScalarResult, SeedResult, SegmentCleanResult, SegmentDiscardResult, SegmentIndexesResult,
+    SpriteCountResult, StringResult, VersionResult,
 };
 use crate::runtime_classes::{
     BeatmapBpmResult, BeatmapCountResult, BeatmapNameRequest, BeatmapTimeRequest,
     BeatmapValueRequest, BeatmapsResult, ControlPointBpmResult, ControlPointInheritedResult,
     ControlPointValueRequest, ControlPointsResult, DiagnoseBeatmapRequest,
-    DiagnoseStoryboardRequest, DifficultyRangeRequest, FrameIndexResult, HitObjectsResult,
-    OptionalControlPointResult, TimingPointsResult, TimingTickRequest, TimingTickSpanRequest,
-    TimingTicksResult,
+    DiagnoseStoryboardRequest, DifficultyRangeRequest, FrameIndexResult, GeneratorContextInfo,
+    HitObjectsResult, OptionalControlPointResult, TimingPointsResult, TimingTickRequest,
+    TimingTickSpanRequest, TimingTicksResult,
 };
 use crate::scene_ops::{
     Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dStateRequest,
@@ -701,6 +703,17 @@ pub(crate) fn get_fft() {}
 
 #[utoipa::path(
     post,
+    path = "/runtime/Audio.getFftFrequency",
+    tag = "Audio",
+    operation_id = "Audio.getFftFrequency",
+    request_body = FftFrequencyRequest,
+    responses((status = 200, description = "The FFT frequency in hertz", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn audio_get_fft_frequency() {}
+
+#[utoipa::path(
+    post,
     path = "/runtime/Generator.random",
     tag = "Generator",
     operation_id = "Generator.random",
@@ -709,6 +722,211 @@ pub(crate) fn get_fft() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn random() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.randomInt",
+    tag = "Generator",
+    operation_id = "Generator.randomInt",
+    request_body = RandomIntRequest,
+    responses((status = 200, description = "A deterministic random integer in min..max", body = IntResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_random_int() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.seed",
+    tag = "Generator",
+    operation_id = "Generator.seed",
+    request_body = RandomSeedRequest,
+    responses((status = 200, description = "The applied RNG seed", body = SeedResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_seed() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.randomSeed",
+    tag = "Generator",
+    operation_id = "Generator.randomSeed",
+    responses((status = 200, description = "The current RNG seed", body = SeedResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_random_seed() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getFftFrequency",
+    tag = "Generator",
+    operation_id = "Generator.getFftFrequency",
+    request_body = FftFrequencyRequest,
+    responses((status = 200, description = "The FFT frequency in hertz", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_fft_frequency() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getFft",
+    tag = "Generator",
+    operation_id = "Generator.getFft",
+    request_body = GetFftRequest,
+    responses((status = 200, description = "The FFT magnitudes", body = FftResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_fft() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.audioDuration",
+    tag = "Generator",
+    operation_id = "Generator.audioDuration",
+    responses((status = 200, description = "The loaded audio duration in milliseconds", body = AudioDurationResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_audio_duration() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.loadAudio",
+    tag = "Generator",
+    operation_id = "Generator.loadAudio",
+    request_body = PathRequest,
+    responses((status = 200, description = "The loaded audio duration in milliseconds", body = AudioDurationResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_load_audio() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.contextInfo",
+    tag = "Generator",
+    operation_id = "Generator.contextInfo",
+    responses((status = 200, description = "The generator context metadata", body = GeneratorContextInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_context_info() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.configureContext",
+    tag = "Generator",
+    operation_id = "Generator.configureContext",
+    request_body = GeneratorContextRequest,
+    responses((status = 200, description = "The updated generator context metadata", body = GeneratorContextInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_configure_context() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.addDependency",
+    tag = "Generator",
+    operation_id = "Generator.addDependency",
+    request_body = PathRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_add_dependency() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.isWatched",
+    tag = "Generator",
+    operation_id = "Generator.isWatched",
+    request_body = PathRequest,
+    responses((status = 200, description = "Whether the path is a registered dependency", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_is_watched() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.log",
+    tag = "Generator",
+    operation_id = "Generator.log",
+    request_body = TextRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_log() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.setLog",
+    tag = "Generator",
+    operation_id = "Generator.setLog",
+    request_body = TextRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_set_log() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.logText",
+    tag = "Generator",
+    operation_id = "Generator.logText",
+    responses((status = 200, description = "The generator log text", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_log_text() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getMapsetBitmap",
+    tag = "Generator",
+    operation_id = "Generator.getMapsetBitmap",
+    request_body = PathRequest,
+    responses((status = 200, description = "The mapset image dimensions", body = BitmapInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_mapset_bitmap() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getProjectBitmap",
+    tag = "Generator",
+    operation_id = "Generator.getProjectBitmap",
+    request_body = PathRequest,
+    responses((status = 200, description = "The project image dimensions", body = BitmapInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_project_bitmap() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getBitmap",
+    tag = "Generator",
+    operation_id = "Generator.getBitmap",
+    request_body = PathRequest,
+    responses((status = 200, description = "The image dimensions at an arbitrary path", body = BitmapInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_bitmap() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.readProjectFile",
+    tag = "Generator",
+    operation_id = "Generator.readProjectFile",
+    request_body = PathRequest,
+    responses((status = 200, description = "The project file's text contents", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_read_project_file() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.readMapsetFile",
+    tag = "Generator",
+    operation_id = "Generator.readMapsetFile",
+    request_body = PathRequest,
+    responses((status = 200, description = "The mapset file's text contents", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_read_mapset_file() {}
 
 #[utoipa::path(
     post,

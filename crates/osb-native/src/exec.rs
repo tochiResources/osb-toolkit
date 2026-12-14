@@ -19,7 +19,6 @@ use osb_api::{
     TimingTickRequest, TimingTicksResult, VersionResult,
 };
 use osb_core::curve::{Curve, Vec2};
-use osb_runtime::animations::Easing;
 use osb_runtime::audio::AudioBuffer;
 use osb_runtime::mapset::parse_osu;
 use osb_runtime::storyboarding::Storyboard;
@@ -255,10 +254,42 @@ fn fft_op(value: &Value) -> String {
         .get("magnitudes")
         .and_then(Value::as_u64)
         .unwrap_or(64) as usize;
+    let easing = crate::json::easing(value);
+    let cutoff = value.get("cutoff").and_then(Value::as_f64).unwrap_or(0.0);
+    let frequency_cutoff = value.get("frequencyCutoff").and_then(Value::as_f64);
+    let split_channels = value.get("splitChannels").and_then(Value::as_bool);
+    let stretch = value.get("stretch").and_then(Value::as_f64);
+    let floating_point_values = value
+        .get("floatingPointValues")
+        .and_then(Value::as_u64)
+        .map(|count| count as usize);
+    let length_multiplier = value
+        .get("lengthMultiplier")
+        .and_then(Value::as_u64)
+        .map(|count| count as usize);
+    let advanced = frequency_cutoff.is_some()
+        || split_channels.is_some()
+        || stretch.is_some()
+        || floating_point_values.is_some()
+        || length_multiplier.is_some();
     match AudioBuffer::from_wav_file(path) {
-        Ok(audio) => to_json(&FftResult {
-            magnitudes: audio.get_fft(time, magnitudes, Easing::None, 0.0),
-        }),
+        Ok(audio) => {
+            let magnitudes = if advanced {
+                audio.get_fft_advanced(
+                    time,
+                    magnitudes,
+                    easing,
+                    frequency_cutoff.unwrap_or(0.0),
+                    split_channels.unwrap_or(false),
+                    stretch.unwrap_or(1.0),
+                    floating_point_values.unwrap_or(1024),
+                    length_multiplier.unwrap_or(10),
+                )
+            } else {
+                audio.get_fft(time, magnitudes, easing, cutoff)
+            };
+            to_json(&FftResult { magnitudes })
+        }
         Err(error) => error_json(&error.to_string()),
     }
 }

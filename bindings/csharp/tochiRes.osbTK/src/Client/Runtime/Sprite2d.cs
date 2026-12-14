@@ -27,7 +27,7 @@ public sealed class Sprite2d
     /// <param name="TexturePath">The texture path (relative to the mapset).</param>
     /// <returns>A new 2D sprite node</returns>
     public Model.Node2dInput Create(Model.OsbOrigin Origin, string TexturePath) =>
-        Create(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath });
+        this.Create(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath });
 
     /// <summary>
     /// A `Scene2d.createSprite` request: a sprite leaf.
@@ -37,7 +37,7 @@ public sealed class Sprite2d
     /// <param name="Additive">Whether the sprite composites additively.</param>
     /// <returns>A new 2D sprite node</returns>
     public Model.Node2dInput Create(Model.OsbOrigin Origin, string TexturePath, bool? Additive) =>
-        Create(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath, Additive = Additive });
+        this.Create(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath, Additive = Additive });
 
     /// <summary>
     /// A `Scene2d.createSprite` request: a sprite leaf.

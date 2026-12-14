@@ -29,7 +29,7 @@ public sealed class Curve
     /// <param name="SweepAngle">The sweep angle in degrees.</param>
     /// <returns>Points along a circular arc</returns>
     public Model.PointListResult Arc(Model.Vector2 Center, double Radius, double StartAngle, double SweepAngle) =>
-        Arc(new ArcOptions { Center = Center, Radius = Radius, StartAngle = StartAngle, SweepAngle = SweepAngle });
+        this.Arc(new ArcOptions { Center = Center, Radius = Radius, StartAngle = StartAngle, SweepAngle = SweepAngle });
 
     /// <summary>
     /// A circular-arc sampling request.
@@ -41,7 +41,7 @@ public sealed class Curve
     /// <param name="Count">The number of points (default `64`).</param>
     /// <returns>Points along a circular arc</returns>
     public Model.PointListResult Arc(Model.Vector2 Center, double Radius, double StartAngle, double SweepAngle, int? Count) =>
-        Arc(new ArcOptions { Center = Center, Radius = Radius, StartAngle = StartAngle, SweepAngle = SweepAngle, Count = Count });
+        this.Arc(new ArcOptions { Center = Center, Radius = Radius, StartAngle = StartAngle, SweepAngle = SweepAngle, Count = Count });
 
     /// <summary>
     /// A circular-arc sampling request.
@@ -58,7 +58,7 @@ public sealed class Curve
     /// <param name="Subject">The subject polygon.</param>
     /// <returns>The resulting contours</returns>
     public Model.ContourListResult Boolean(List<Model.Vector2> Clip, Model.BooleanOperation Operation, List<Model.Vector2> Subject) =>
-        Boolean(new BooleanOptions { Clip = Clip, Operation = Operation, Subject = Subject });
+        this.Boolean(new BooleanOptions { Clip = Clip, Operation = Operation, Subject = Subject });
 
     /// <summary>
     /// A polygon boolean request.
@@ -73,7 +73,7 @@ public sealed class Curve
     /// <param name="Curve">The curve.</param>
     /// <returns>The curve's axis-aligned bounding box</returns>
     public Model.Box2 BoundingBox(Model.CurveSpec Curve) =>
-        BoundingBox(new CurveOptions { Curve = Curve });
+        this.BoundingBox(new CurveOptions { Curve = Curve });
 
     /// <summary>
     /// A curve query.
@@ -89,7 +89,7 @@ public sealed class Curve
     /// <param name="T">The position in `0.0..=1.0`.</param>
     /// <returns>The curvature at `t`</returns>
     public double Curvature(Model.CurveSpec Curve, double T) =>
-        Curvature(new CurvePointOptions { Curve = Curve, T = T });
+        this.Curvature(new CurvePointOptions { Curve = Curve, T = T });
 
     /// <summary>
     /// A curve query at a parametric or arc-length position.
@@ -99,7 +99,7 @@ public sealed class Curve
     /// <param name="ByArcLength">Sample by arc length instead of the raw parameter (default `false`).</param>
     /// <returns>The curvature at `t`</returns>
     public double Curvature(Model.CurveSpec Curve, double T, bool? ByArcLength) =>
-        Curvature(new CurvePointOptions { Curve = Curve, T = T, ByArcLength = ByArcLength });
+        this.Curvature(new CurvePointOptions { Curve = Curve, T = T, ByArcLength = ByArcLength });
 
     /// <summary>
     /// A curve query at a parametric or arc-length position.
@@ -115,7 +115,7 @@ public sealed class Curve
     /// <param name="Point">The query point.</param>
     /// <returns>The distance from a point to the curve</returns>
     public double DistanceTo(Model.CurveSpec Curve, Model.Vector2 Point) =>
-        DistanceTo(new CurveDistanceOptions { Curve = Curve, Point = Point });
+        this.DistanceTo(new CurveDistanceOptions { Curve = Curve, Point = Point });
 
     /// <summary>
     /// A curve hit-test request.
@@ -132,7 +132,7 @@ public sealed class Curve
     /// <param name="RadiusY">The vertical radius.</param>
     /// <returns>Points around an ellipse</returns>
     public Model.PointListResult Ellipse(Model.Vector2 Center, double RadiusX, double RadiusY) =>
-        Ellipse(new EllipseOptions { Center = Center, RadiusX = RadiusX, RadiusY = RadiusY });
+        this.Ellipse(new EllipseOptions { Center = Center, RadiusX = RadiusX, RadiusY = RadiusY });
 
     /// <summary>
     /// An ellipse sampling request.
@@ -143,7 +143,7 @@ public sealed class Curve
     /// <param name="Count">The number of points (default `64`).</param>
     /// <returns>Points around an ellipse</returns>
     public Model.PointListResult Ellipse(Model.Vector2 Center, double RadiusX, double RadiusY, int? Count) =>
-        Ellipse(new EllipseOptions { Center = Center, RadiusX = RadiusX, RadiusY = RadiusY, Count = Count });
+        this.Ellipse(new EllipseOptions { Center = Center, RadiusX = RadiusX, RadiusY = RadiusY, Count = Count });
 
     /// <summary>
     /// An ellipse sampling request.
@@ -159,7 +159,7 @@ public sealed class Curve
     /// <param name="Tolerance">The maximum allowed deviation.</param>
     /// <returns>The fitted cubic Bézier segments</returns>
     public Model.FitResult Fit(List<Model.Vector2> Points, double Tolerance) =>
-        Fit(new FitOptions { Points = Points, Tolerance = Tolerance });
+        this.Fit(new FitOptions { Points = Points, Tolerance = Tolerance });
 
     /// <summary>
     /// A curve-fitting request: approximate a polyline with cubic Béziers.
@@ -174,7 +174,7 @@ public sealed class Curve
     /// <param name="Curve">The curve.</param>
     /// <returns>The flattened polyline</returns>
     public Model.PointListResult Flatten(Model.CurveSpec Curve) =>
-        Flatten(new CurveOptions { Curve = Curve });
+        this.Flatten(new CurveOptions { Curve = Curve });
 
     /// <summary>
     /// A curve query.
@@ -189,7 +189,7 @@ public sealed class Curve
     /// <param name="Curve">The curve.</param>
     /// <returns>The curve's arc length</returns>
     public double Length(Model.CurveSpec Curve) =>
-        Length(new CurveOptions { Curve = Curve });
+        this.Length(new CurveOptions { Curve = Curve });
 
     /// <summary>
     /// A curve query.
@@ -207,7 +207,7 @@ public sealed class Curve
     /// <param name="B2">The second segment's end.</param>
     /// <returns>The intersection point, or null</returns>
     public Model.Vector2 LineIntersect(Model.Vector2 A1, Model.Vector2 A2, Model.Vector2 B1, Model.Vector2 B2) =>
-        LineIntersect(new LineIntersectOptions { A1 = A1, A2 = A2, B1 = B1, B2 = B2 });
+        this.LineIntersect(new LineIntersectOptions { A1 = A1, A2 = A2, B1 = B1, B2 = B2 });
 
     /// <summary>
     /// A line-segment intersection request.
@@ -223,7 +223,7 @@ public sealed class Curve
     /// <param name="T">The position in `0.0..=1.0`.</param>
     /// <returns>The unit normal at `t`</returns>
     public Model.Vector2 Normal(Model.CurveSpec Curve, double T) =>
-        Normal(new CurvePointOptions { Curve = Curve, T = T });
+        this.Normal(new CurvePointOptions { Curve = Curve, T = T });
 
     /// <summary>
     /// A curve query at a parametric or arc-length position.
@@ -233,7 +233,7 @@ public sealed class Curve
     /// <param name="ByArcLength">Sample by arc length instead of the raw parameter (default `false`).</param>
     /// <returns>The unit normal at `t`</returns>
     public Model.Vector2 Normal(Model.CurveSpec Curve, double T, bool? ByArcLength) =>
-        Normal(new CurvePointOptions { Curve = Curve, T = T, ByArcLength = ByArcLength });
+        this.Normal(new CurvePointOptions { Curve = Curve, T = T, ByArcLength = ByArcLength });
 
     /// <summary>
     /// A curve query at a parametric or arc-length position.
@@ -249,7 +249,7 @@ public sealed class Curve
     /// <param name="Distance">The signed offset along the curve's local normal.</param>
     /// <returns>The polyline offset along the curve's normal</returns>
     public Model.PointListResult Offset(Model.CurveSpec Curve, double Distance) =>
-        Offset(new CurveOffsetOptions { Curve = Curve, Distance = Distance });
+        this.Offset(new CurveOffsetOptions { Curve = Curve, Distance = Distance });
 
     /// <summary>
     /// A curve offset request.
@@ -265,7 +265,7 @@ public sealed class Curve
     /// <param name="T">The position in `0.0..=1.0`.</param>
     /// <returns>The point at `t`, parametrically or by arc length</returns>
     public Model.Vector2 Point(Model.CurveSpec Curve, double T) =>
-        Point(new CurvePointOptions { Curve = Curve, T = T });
+        this.Point(new CurvePointOptions { Curve = Curve, T = T });
 
     /// <summary>
     /// A curve query at a parametric or arc-length position.
@@ -275,7 +275,7 @@ public sealed class Curve
     /// <param name="ByArcLength">Sample by arc length instead of the raw parameter (default `false`).</param>
     /// <returns>The point at `t`, parametrically or by arc length</returns>
     public Model.Vector2 Point(Model.CurveSpec Curve, double T, bool? ByArcLength) =>
-        Point(new CurvePointOptions { Curve = Curve, T = T, ByArcLength = ByArcLength });
+        this.Point(new CurvePointOptions { Curve = Curve, T = T, ByArcLength = ByArcLength });
 
     /// <summary>
     /// A curve query at a parametric or arc-length position.
@@ -291,7 +291,7 @@ public sealed class Curve
     /// <param name="Curve">The curve.</param>
     /// <returns>`count` points along the curve</returns>
     public Model.PointListResult Sample(int Count, Model.CurveSpec Curve) =>
-        Sample(new CurveSampleOptions { Count = Count, Curve = Curve });
+        this.Sample(new CurveSampleOptions { Count = Count, Curve = Curve });
 
     /// <summary>
     /// A curve sampling request.
@@ -301,7 +301,7 @@ public sealed class Curve
     /// <param name="ByArcLength">Sample by arc length instead of the raw parameter (default `false`).</param>
     /// <returns>`count` points along the curve</returns>
     public Model.PointListResult Sample(int Count, Model.CurveSpec Curve, bool? ByArcLength) =>
-        Sample(new CurveSampleOptions { Count = Count, Curve = Curve, ByArcLength = ByArcLength });
+        this.Sample(new CurveSampleOptions { Count = Count, Curve = Curve, ByArcLength = ByArcLength });
 
     /// <summary>
     /// A curve sampling request.
@@ -317,7 +317,7 @@ public sealed class Curve
     /// <param name="Width">The total stroke width.</param>
     /// <returns>The closed stroke outline</returns>
     public Model.PointListResult Stroke(List<Model.Vector2> Points, double Width) =>
-        Stroke(new StrokeOptions { Points = Points, Width = Width });
+        this.Stroke(new StrokeOptions { Points = Points, Width = Width });
 
     /// <summary>
     /// A polyline stroking request.
@@ -327,7 +327,7 @@ public sealed class Curve
     /// <param name="Closed">Whether the centreline is closed (default `false`).</param>
     /// <returns>The closed stroke outline</returns>
     public Model.PointListResult Stroke(List<Model.Vector2> Points, double Width, bool? Closed) =>
-        Stroke(new StrokeOptions { Points = Points, Width = Width, Closed = Closed });
+        this.Stroke(new StrokeOptions { Points = Points, Width = Width, Closed = Closed });
 
     /// <summary>
     /// A polyline stroking request.
@@ -343,7 +343,7 @@ public sealed class Curve
     /// <param name="T">The position in `0.0..=1.0`.</param>
     /// <returns>The unit tangent at `t`</returns>
     public Model.Vector2 Tangent(Model.CurveSpec Curve, double T) =>
-        Tangent(new CurvePointOptions { Curve = Curve, T = T });
+        this.Tangent(new CurvePointOptions { Curve = Curve, T = T });
 
     /// <summary>
     /// A curve query at a parametric or arc-length position.
@@ -353,7 +353,7 @@ public sealed class Curve
     /// <param name="ByArcLength">Sample by arc length instead of the raw parameter (default `false`).</param>
     /// <returns>The unit tangent at `t`</returns>
     public Model.Vector2 Tangent(Model.CurveSpec Curve, double T, bool? ByArcLength) =>
-        Tangent(new CurvePointOptions { Curve = Curve, T = T, ByArcLength = ByArcLength });
+        this.Tangent(new CurvePointOptions { Curve = Curve, T = T, ByArcLength = ByArcLength });
 
     /// <summary>
     /// A curve query at a parametric or arc-length position.

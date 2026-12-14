@@ -27,7 +27,7 @@ public sealed class Text
     /// <param name="Text">The text.</param>
     /// <returns>The laid-out glyphs</returns>
     public Model.TextLayoutResult Layout(Model.GlyphAtlasInput Atlas, string Text) =>
-        Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text });
+        this.Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text });
 
     /// <summary>
     /// A text layout/plane request.
@@ -37,7 +37,7 @@ public sealed class Text
     /// <param name="LayoutOptions">The layout options.</param>
     /// <returns>The laid-out glyphs</returns>
     public Model.TextLayoutResult Layout(Model.GlyphAtlasInput Atlas, string Text, Model.TextOptionsInput LayoutOptions) =>
-        Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
+        this.Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
 
     /// <summary>
     /// A text layout/plane request.
@@ -53,7 +53,7 @@ public sealed class Text
     /// <param name="Text">The text.</param>
     /// <returns>A text node ready for a scene</returns>
     public Model.Node3dInput Plane(Model.GlyphAtlasInput Atlas, string Text) =>
-        Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text });
+        this.Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text });
 
     /// <summary>
     /// A text layout/plane request.
@@ -63,7 +63,7 @@ public sealed class Text
     /// <param name="LayoutOptions">The layout options.</param>
     /// <returns>A text node ready for a scene</returns>
     public Model.Node3dInput Plane(Model.GlyphAtlasInput Atlas, string Text, Model.TextOptionsInput LayoutOptions) =>
-        Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
+        this.Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
 
     /// <summary>
     /// A text layout/plane request.

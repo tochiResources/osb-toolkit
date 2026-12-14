@@ -27,7 +27,7 @@ public sealed class Node3d
     /// <param name="Node">The node to update.</param>
     /// <returns>The updated 3D node</returns>
     public Model.Node3dInput AddChild(Model.Node3dInput Child, Model.Node3dInput Node) =>
-        AddChild(new Node3dAddChildOptions { Child = Child, Node = Node });
+        this.AddChild(new Node3dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
     /// A `Node3d.addChild` request.
@@ -41,7 +41,7 @@ public sealed class Node3d
     /// </summary>
     /// <returns>An empty 3D group node</returns>
     public Model.Node3dInput Create() =>
-        Create(new Node3dCreateOptions {  });
+        this.Create(new Node3dCreateOptions {  });
 
     /// <summary>
     /// A `Node3d.create` request: an empty group node.
@@ -49,7 +49,7 @@ public sealed class Node3d
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <returns>An empty 3D group node</returns>
     public Model.Node3dInput Create(Model.OsbLayer? Layer) =>
-        Create(new Node3dCreateOptions { Layer = Layer });
+        this.Create(new Node3dCreateOptions { Layer = Layer });
 
     /// <summary>
     /// A `Node3d.create` request: an empty group node.
@@ -58,7 +58,7 @@ public sealed class Node3d
     /// <param name="Name">A label for debugging.</param>
     /// <returns>An empty 3D group node</returns>
     public Model.Node3dInput Create(Model.OsbLayer? Layer, string Name) =>
-        Create(new Node3dCreateOptions { Layer = Layer, Name = Name });
+        this.Create(new Node3dCreateOptions { Layer = Layer, Name = Name });
 
     /// <summary>
     /// A `Node3d.create` request: an empty group node.
@@ -73,7 +73,7 @@ public sealed class Node3d
     /// <param name="Node">The node to inspect.</param>
     /// <returns>The node's keyframed span</returns>
     public Model.TimeRangeResult TimeRange(Model.Node3dInput Node) =>
-        TimeRange(new Node3dTimeRangeOptions { Node = Node });
+        this.TimeRange(new Node3dTimeRangeOptions { Node = Node });
 
     /// <summary>
     /// A `Node3d.timeRange` request.

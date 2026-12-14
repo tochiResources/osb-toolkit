@@ -637,10 +637,51 @@ public sealed class ExtractFramesOptions
 }
 
 /// <summary>
+/// Query the FFT frequency for an audio path or custom override.
+/// </summary>
+public sealed class FftFrequencyOptions
+{
+    /// <summary>
+    /// A positive custom frequency override in hertz.
+    /// </summary>
+    public double? CustomFrequency { get; set; }
+
+    /// <summary>
+    /// Optional audio path (relative to the mapset root) to inspect.
+    /// </summary>
+    public string Path { get; set; }
+}
+
+/// <summary>
 /// An FFT request against a `.wav` file.
 /// </summary>
 public sealed class FftOptions
 {
+    /// <summary>
+    /// A normalization cut-off fraction in `0..=1`.
+    /// </summary>
+    public double? Cutoff { get; set; }
+
+    /// <summary>
+    /// The easing applied across the bins.
+    /// </summary>
+    public Easing? Easing { get; set; }
+
+    /// <summary>
+    /// Number of raw FFT floating-point values (default 1024).
+    /// </summary>
+    public int? FloatingPointValues { get; set; }
+
+    /// <summary>
+    /// A frequency cut-off in hertz.
+    /// </summary>
+    public double? FrequencyCutoff { get; set; }
+
+    /// <summary>
+    /// Output length multiplier (source default 10 for advanced sampling).
+    /// </summary>
+    public int? LengthMultiplier { get; set; }
+
     /// <summary>
     /// Number of frequency bins.
     /// </summary>
@@ -650,6 +691,16 @@ public sealed class FftOptions
     /// Path to the audio file.
     /// </summary>
     public string Path { get; set; }
+
+    /// <summary>
+    /// Whether to duplicate each bin into separate channel values.
+    /// </summary>
+    public bool? SplitChannels { get; set; }
+
+    /// <summary>
+    /// Spectrum stretch factor (1.0 by default).
+    /// </summary>
+    public double? Stretch { get; set; }
 
     /// <summary>
     /// Sample time in milliseconds.
@@ -687,6 +738,47 @@ public sealed class GeneratorCameraCreateOptions
     /// The 3D projection kind (ignored for 2D cameras).
     /// </summary>
     public Camera3dKind? Kind { get; set; }
+}
+
+/// <summary>
+/// Configure generator context paths and metadata.
+/// </summary>
+public sealed class GeneratorContextOptions
+{
+    /// <summary>
+    /// The script base identifier.
+    /// </summary>
+    public string BaseName { get; set; }
+
+    /// <summary>
+    /// The mapset root directory.
+    /// </summary>
+    public string MapsetPath { get; set; }
+
+    /// <summary>
+    /// Whether the effect is marked multithreaded.
+    /// </summary>
+    public bool? Multithreaded { get; set; }
+
+    /// <summary>
+    /// The script name.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The project root directory.
+    /// </summary>
+    public string ProjectPath { get; set; }
+
+    /// <summary>
+    /// Optionally reseed the deterministic RNG.
+    /// </summary>
+    public int? RandomSeed { get; set; }
+
+    /// <summary>
+    /// The storyboard folder name.
+    /// </summary>
+    public string StoryboardFolder { get; set; }
 }
 
 /// <summary>
@@ -758,7 +850,7 @@ public sealed class GeneratorSpriteCreateOptions
 public sealed class GetFftOptions
 {
     /// <summary>
-    /// A frequency cut-off.
+    /// A normalization cut-off fraction in `0..=1`.
     /// </summary>
     public double? Cutoff { get; set; }
 
@@ -768,9 +860,40 @@ public sealed class GetFftOptions
     public Easing? Easing { get; set; }
 
     /// <summary>
+    /// Number of raw FFT floating-point values (default 1024).
+    /// </summary>
+    public int? FloatingPointValues { get; set; }
+
+    /// <summary>
+    /// A frequency cut-off in hertz (enables advanced spectrum sampling).
+    /// </summary>
+    public double? FrequencyCutoff { get; set; }
+
+    /// <summary>
+    /// Output length multiplier (source default 10 for advanced sampling).
+    /// </summary>
+    public int? LengthMultiplier { get; set; }
+
+    /// <summary>
     /// Number of frequency bins.
     /// </summary>
     public int Magnitudes { get; set; }
+
+    /// <summary>
+    /// Optional audio path (relative to the mapset root) to sample instead of
+    /// the loaded audio.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Whether to duplicate each bin into separate channel values.
+    /// </summary>
+    public bool? SplitChannels { get; set; }
+
+    /// <summary>
+    /// Spectrum stretch factor (1.0 by default).
+    /// </summary>
+    public double? Stretch { get; set; }
 
     /// <summary>
     /// Sample time in milliseconds.
@@ -1274,6 +1397,22 @@ public sealed class PathOptions
 }
 
 /// <summary>
+/// An integer random request (`min..max` with an exclusive upper bound).
+/// </summary>
+public sealed class RandomIntOptions
+{
+    /// <summary>
+    /// The exclusive upper bound.
+    /// </summary>
+    public int Max { get; set; }
+
+    /// <summary>
+    /// The inclusive lower bound.
+    /// </summary>
+    public int Min { get; set; }
+}
+
+/// <summary>
 /// A deterministic random request.
 /// </summary>
 public sealed class RandomOptions
@@ -1287,6 +1426,17 @@ public sealed class RandomOptions
     /// The inclusive lower bound.
     /// </summary>
     public double Min { get; set; }
+}
+
+/// <summary>
+/// Set the deterministic RNG seed.
+/// </summary>
+public sealed class RandomSeedOptions
+{
+    /// <summary>
+    /// The new RNG seed.
+    /// </summary>
+    public int Seed { get; set; }
 }
 
 /// <summary>

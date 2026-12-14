@@ -98,6 +98,32 @@ pub struct ScalarResult {
     pub value: f64,
 }
 
+/// A single 64-bit integer value.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IntResult {
+    /// The value.
+    pub value: i64,
+}
+
+/// A deterministic RNG seed value.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct SeedResult {
+    /// The RNG seed.
+    pub seed: i64,
+}
+
+/// Image dimensions looked up from disk.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct BitmapInfo {
+    /// The image width in pixels (`0` when not found).
+    pub width: f64,
+    /// The image height in pixels (`0` when not found).
+    pub height: f64,
+    /// Whether the image file was found and decoded.
+    pub found: bool,
+}
+
 /// A single boolean value.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 pub struct BoolResult {

@@ -181,6 +181,17 @@ function rustBody(tag: string, op: Operation): string {
         '        }))?;',
         '        Ok(result.audio_duration)',
       ].join('\n');
+    case 'Audio.getFftFrequency':
+      return [
+        'let runtime = self.runtime.as_mut().ok_or_else(|| {',
+        '            Error::Bridge("Audio.getFftFrequency needs a runtime".to_string())',
+        '        })?;',
+        '        let mut request = json!({ "op": "Audio.getFftFrequency" });',
+        '        if let Some(path) = options.path { request["path"] = json!(path); }',
+        '        if let Some(custom) = options.custom_frequency { request["customFrequency"] = json!(custom); }',
+        '        let result: models::ScalarResult = runtime.exec(request)?;',
+        '        Ok(result.value)',
+      ].join('\n');
     case 'Diagnostics.diagnoseOsb':
       return 'crate::Client::diagnose_osb(&options.text)';
     case 'Diagnostics.diagnoseOsu':
@@ -427,7 +438,10 @@ function emitAudioClass(operations: Operation[], contract: Contract): string {
       const hasOptions = (option?.properties.length ?? 0) > 0;
       const args = hasOptions ? `, options: ${option!.name}` : '';
       const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
-      const mutable = op.name === 'getFft' || op.name === 'audioDuration' ? '&mut self' : '&self';
+      const mutable =
+        op.name === 'getFft' || op.name === 'getFftFrequency' || op.name === 'audioDuration'
+          ? '&mut self'
+          : '&self';
       return `${doc}    pub fn ${snake(op.name)}(${mutable}${args}) -> Result<${rustResultType(
         'Audio',
         op

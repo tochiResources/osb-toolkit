@@ -25,7 +25,7 @@ public sealed class Mesh3d
     /// </summary>
     /// <returns>A new 3D mesh node</returns>
     public Model.Node3dInput Create() =>
-        Create(new Mesh3dCreateOptions {  });
+        this.Create(new Mesh3dCreateOptions {  });
 
     /// <summary>
     /// A `Mesh3d.create` request.
@@ -33,7 +33,7 @@ public sealed class Mesh3d
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 3D mesh node</returns>
     public Model.Node3dInput Create(string Name) =>
-        Create(new Mesh3dCreateOptions { Name = Name });
+        this.Create(new Mesh3dCreateOptions { Name = Name });
 
     /// <summary>
     /// A `Mesh3d.create` request.

@@ -68,6 +68,9 @@ public static partial class osb
             /// <summary>The clean audio client bound to this runtime.</summary>
             public Client.Runtime.Audio Audio => _audio;
 
+            /// <summary>The clean generator/client context bound to this runtime.</summary>
+            public Client.Runtime.Generator Generator => _generator;
+
             /// <summary>The number of sprites on the storyboard.</summary>
             public int SpriteCount => _generator.SpriteCount();
 

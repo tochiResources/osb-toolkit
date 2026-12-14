@@ -276,6 +276,54 @@ describe('@tochii/osb-sdk-js', () => {
     }
   });
 
+  it('exposes generator context random, fft and authoring helpers', async () => {
+    const runtime = new Runtime();
+    try {
+      const configured = await runtime.generator.configureContext({
+        name: 'Effect',
+        baseName: 'base',
+        storyboardFolder: 'sb',
+        multithreaded: true,
+        randomSeed: 42,
+      });
+      expect(configured.name).toBe('Effect');
+      expect(configured.baseName).toBe('base');
+      expect(configured.storyboardFolder).toBe('sb');
+      expect(configured.multithreaded).toBe(true);
+      expect(configured.randomSeed).toBe(42);
+
+      expect((await runtime.generator.seed(99)).seed).toBe(99);
+      expect((await runtime.generator.randomSeed()).seed).toBe(99);
+      const firstInt = (await runtime.generator.randomInt({ min: 0, max: 1000 })).value;
+      await runtime.generator.seed(99);
+      const secondInt = (await runtime.generator.randomInt({ min: 0, max: 1000 })).value;
+      expect(secondInt).toBe(firstInt);
+
+      expect(await runtime.generator.getFftFrequency({ customFrequency: 1000 })).toBe(1000);
+      expect(await runtime.audio.getFftFrequency({ customFrequency: 2000 })).toBe(2000);
+      const fft = await runtime.generator.getFft({
+        time: 0,
+        magnitudes: 4,
+        floatingPointValues: 16,
+        lengthMultiplier: 2,
+      });
+      expect(fft.magnitudes).toHaveLength(8);
+
+      await runtime.generator.addDependency('dep.txt');
+      expect(await runtime.generator.isWatched('dep.txt')).toBe(true);
+      await runtime.generator.log('one');
+      await runtime.generator.log({ text: 'two' });
+      expect(await runtime.generator.logText()).toBe('one\ntwo\n');
+      await runtime.generator.setLog({ text: 'reset' });
+      expect(await runtime.generator.logText()).toBe('reset\n');
+      const info = await runtime.generator.contextInfo();
+      expect(info.dependencies).toContain('dep.txt');
+      expect(info.log).toBe('reset\n');
+    } finally {
+      runtime.free();
+    }
+  });
+
   it('accepts options objects for the handle-bound clean client', async () => {
     const runtime = new Runtime();
     try {

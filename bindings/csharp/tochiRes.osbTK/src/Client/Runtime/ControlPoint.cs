@@ -26,7 +26,7 @@ public sealed class ControlPoint
     /// <param name="ControlPoint">The control point value.</param>
     /// <returns>The BPM for the control point</returns>
     public double Bpm(Model.ControlPoint ControlPoint) =>
-        Bpm(new ControlPointValueOptions { ControlPoint = ControlPoint });
+        this.Bpm(new ControlPointValueOptions { ControlPoint = ControlPoint });
 
     /// <summary>
     /// A `ControlPoint.*` value query.
@@ -41,7 +41,7 @@ public sealed class ControlPoint
     /// <param name="ControlPoint">The control point value.</param>
     /// <returns>Whether the control point is inherited</returns>
     public bool IsInherited(Model.ControlPoint ControlPoint) =>
-        IsInherited(new ControlPointValueOptions { ControlPoint = ControlPoint });
+        this.IsInherited(new ControlPointValueOptions { ControlPoint = ControlPoint });
 
     /// <summary>
     /// A `ControlPoint.*` value query.

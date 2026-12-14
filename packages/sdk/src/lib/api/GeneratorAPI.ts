@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type AudioDurationResult,
+    AudioDurationResultFromJSON,
+    AudioDurationResultToJSON,
+} from '../models/AudioDurationResult';
+import {
     type Beatmap,
     BeatmapFromJSON,
     BeatmapToJSON,
@@ -28,6 +33,11 @@ import {
     BeatmapsResultFromJSON,
     BeatmapsResultToJSON,
 } from '../models/BeatmapsResult';
+import {
+    type BitmapInfo,
+    BitmapInfoFromJSON,
+    BitmapInfoToJSON,
+} from '../models/BitmapInfo';
 import {
     type BoolResult,
     BoolResultFromJSON,
@@ -44,10 +54,30 @@ import {
     ControlPointsResultToJSON,
 } from '../models/ControlPointsResult';
 import {
+    type FftFrequencyRequest,
+    FftFrequencyRequestFromJSON,
+    FftFrequencyRequestToJSON,
+} from '../models/FftFrequencyRequest';
+import {
+    type FftResult,
+    FftResultFromJSON,
+    FftResultToJSON,
+} from '../models/FftResult';
+import {
     type GeneratorCameraCreateRequest,
     GeneratorCameraCreateRequestFromJSON,
     GeneratorCameraCreateRequestToJSON,
 } from '../models/GeneratorCameraCreateRequest';
+import {
+    type GeneratorContextInfo,
+    GeneratorContextInfoFromJSON,
+    GeneratorContextInfoToJSON,
+} from '../models/GeneratorContextInfo';
+import {
+    type GeneratorContextRequest,
+    GeneratorContextRequestFromJSON,
+    GeneratorContextRequestToJSON,
+} from '../models/GeneratorContextRequest';
 import {
     type GeneratorNodeCreateRequest,
     GeneratorNodeCreateRequestFromJSON,
@@ -64,6 +94,11 @@ import {
     GeneratorSpriteCreateRequestToJSON,
 } from '../models/GeneratorSpriteCreateRequest';
 import {
+    type GetFftRequest,
+    GetFftRequestFromJSON,
+    GetFftRequestToJSON,
+} from '../models/GetFftRequest';
+import {
     type HitObjectsResult,
     HitObjectsResultFromJSON,
     HitObjectsResultToJSON,
@@ -73,6 +108,11 @@ import {
     ImportOsbResultFromJSON,
     ImportOsbResultToJSON,
 } from '../models/ImportOsbResult';
+import {
+    type IntResult,
+    IntResultFromJSON,
+    IntResultToJSON,
+} from '../models/IntResult';
 import {
     type LayerHandle,
     LayerHandleFromJSON,
@@ -114,6 +154,11 @@ import {
     PathRequestToJSON,
 } from '../models/PathRequest';
 import {
+    type RandomIntRequest,
+    RandomIntRequestFromJSON,
+    RandomIntRequestToJSON,
+} from '../models/RandomIntRequest';
+import {
     type RandomRequest,
     RandomRequestFromJSON,
     RandomRequestToJSON,
@@ -123,6 +168,11 @@ import {
     RandomResultFromJSON,
     RandomResultToJSON,
 } from '../models/RandomResult';
+import {
+    type RandomSeedRequest,
+    RandomSeedRequestFromJSON,
+    RandomSeedRequestToJSON,
+} from '../models/RandomSeedRequest';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
@@ -154,6 +204,11 @@ import {
     SceneNodeValueToJSON,
 } from '../models/SceneNodeValue';
 import {
+    type SeedResult,
+    SeedResultFromJSON,
+    SeedResultToJSON,
+} from '../models/SeedResult';
+import {
     type SpriteCountResult,
     SpriteCountResultFromJSON,
     SpriteCountResultToJSON,
@@ -163,6 +218,11 @@ import {
     StoryboardFromJSON,
     StoryboardToJSON,
 } from '../models/Storyboard';
+import {
+    type StringResult,
+    StringResultFromJSON,
+    StringResultToJSON,
+} from '../models/StringResult';
 import {
     type TextRequest,
     TextRequestFromJSON,
@@ -193,6 +253,20 @@ import {
     Triangle3dCreateRequestFromJSON,
     Triangle3dCreateRequestToJSON,
 } from '../models/Triangle3dCreateRequest';
+
+export interface ApiGeneratorAPIAddDependencyRequest {
+    /**
+     * 
+     */
+    pathRequest: PathRequest;
+}
+
+export interface ApiGeneratorAPIConfigureContextRequest {
+    /**
+     * 
+     */
+    generatorContextRequest: GeneratorContextRequest;
+}
 
 export interface ApiGeneratorAPIControlPointAtRequest {
     /**
@@ -285,11 +359,46 @@ export interface ApiGeneratorAPIGetBeatmapRequest {
     beatmapNameRequest: BeatmapNameRequest;
 }
 
+export interface ApiGeneratorAPIGetBitmapRequest {
+    /**
+     * 
+     */
+    pathRequest: PathRequest;
+}
+
+export interface ApiGeneratorAPIGetFftOperationRequest {
+    /**
+     * 
+     */
+    getFftRequest: GetFftRequest;
+}
+
+export interface ApiGeneratorAPIGetFftFrequencyRequest {
+    /**
+     * 
+     */
+    fftFrequencyRequest: FftFrequencyRequest;
+}
+
 export interface ApiGeneratorAPIGetLayerRequest {
     /**
      * 
      */
     layerHandleRequest: LayerHandleRequest;
+}
+
+export interface ApiGeneratorAPIGetMapsetBitmapRequest {
+    /**
+     * 
+     */
+    pathRequest: PathRequest;
+}
+
+export interface ApiGeneratorAPIGetProjectBitmapRequest {
+    /**
+     * 
+     */
+    pathRequest: PathRequest;
 }
 
 export interface ApiGeneratorAPIImportOsbRequest {
@@ -299,11 +408,25 @@ export interface ApiGeneratorAPIImportOsbRequest {
     textRequest: TextRequest;
 }
 
+export interface ApiGeneratorAPIIsWatchedRequest {
+    /**
+     * 
+     */
+    pathRequest: PathRequest;
+}
+
 export interface ApiGeneratorAPILayerHandleOperationRequest {
     /**
      * 
      */
     layerHandleRequest: LayerHandleRequest;
+}
+
+export interface ApiGeneratorAPILoadAudioRequest {
+    /**
+     * 
+     */
+    pathRequest: PathRequest;
 }
 
 export interface ApiGeneratorAPILoadBeatmapRequest {
@@ -327,6 +450,13 @@ export interface ApiGeneratorAPILoadMapsetRequest {
     pathRequest: PathRequest;
 }
 
+export interface ApiGeneratorAPILogRequest {
+    /**
+     * 
+     */
+    textRequest: TextRequest;
+}
+
 export interface ApiGeneratorAPIRandomOperationRequest {
     /**
      * 
@@ -334,11 +464,46 @@ export interface ApiGeneratorAPIRandomOperationRequest {
     randomRequest: RandomRequest;
 }
 
+export interface ApiGeneratorAPIRandomIntOperationRequest {
+    /**
+     * 
+     */
+    randomIntRequest: RandomIntRequest;
+}
+
+export interface ApiGeneratorAPIReadMapsetFileRequest {
+    /**
+     * 
+     */
+    pathRequest: PathRequest;
+}
+
+export interface ApiGeneratorAPIReadProjectFileRequest {
+    /**
+     * 
+     */
+    pathRequest: PathRequest;
+}
+
+export interface ApiGeneratorAPISeedRequest {
+    /**
+     * 
+     */
+    randomSeedRequest: RandomSeedRequest;
+}
+
 export interface ApiGeneratorAPISelectBeatmapRequest {
     /**
      * 
      */
     beatmapNameRequest: BeatmapNameRequest;
+}
+
+export interface ApiGeneratorAPISetLogRequest {
+    /**
+     * 
+     */
+    textRequest: TextRequest;
 }
 
 export interface ApiGeneratorAPITimingPointAtRequest {
@@ -359,6 +524,86 @@ export interface ApiGeneratorAPITimingTicksRequest {
  * 
  */
 export class GeneratorAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for addDependency without sending the request
+     */
+    protected async _addDependencyRequestOpts(requestParameters: ApiGeneratorAPIAddDependencyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['pathRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pathRequest',
+                'Required parameter "pathRequest" was null or undefined when calling addDependency().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.addDependency`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PathRequestToJSON(requestParameters['pathRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _addDependencyRaw(requestParameters: ApiGeneratorAPIAddDependencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._addDependencyRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async addDependency(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._addDependencyRaw({ pathRequest: pathRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for audioDuration without sending the request
+     */
+    protected async _audioDurationRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/runtime/Generator.audioDuration`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    protected async _audioDurationRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AudioDurationResult>> {
+        const requestOptions = await this._audioDurationRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AudioDurationResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async audioDuration(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AudioDurationResult> {
+        const response = await this._audioDurationRaw(initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for beatmap without sending the request
@@ -532,6 +777,86 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async commitTransaction(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._commitTransactionRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for configureContext without sending the request
+     */
+    protected async _configureContextRequestOpts(requestParameters: ApiGeneratorAPIConfigureContextRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorContextRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorContextRequest',
+                'Required parameter "generatorContextRequest" was null or undefined when calling configureContext().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.configureContext`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorContextRequestToJSON(requestParameters['generatorContextRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _configureContextRaw(requestParameters: ApiGeneratorAPIConfigureContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GeneratorContextInfo>> {
+        const requestOptions = await this._configureContextRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GeneratorContextInfoFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async configureContext(generatorContextRequest: GeneratorContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GeneratorContextInfo> {
+        const response = await this._configureContextRaw({ generatorContextRequest: generatorContextRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for contextInfo without sending the request
+     */
+    protected async _contextInfoRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/runtime/Generator.contextInfo`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    protected async _contextInfoRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GeneratorContextInfo>> {
+        const requestOptions = await this._contextInfoRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GeneratorContextInfoFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async contextInfo(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GeneratorContextInfo> {
+        const response = await this._contextInfoRaw(initOverrides);
         return await response.value();
     }
 
@@ -1191,6 +1516,141 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getBitmap without sending the request
+     */
+    protected async _getBitmapRequestOpts(requestParameters: ApiGeneratorAPIGetBitmapRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['pathRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pathRequest',
+                'Required parameter "pathRequest" was null or undefined when calling getBitmap().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getBitmap`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PathRequestToJSON(requestParameters['pathRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _getBitmapRaw(requestParameters: ApiGeneratorAPIGetBitmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BitmapInfo>> {
+        const requestOptions = await this._getBitmapRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BitmapInfoFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
+        const response = await this._getBitmapRaw({ pathRequest: pathRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getFft without sending the request
+     */
+    protected async _getFftRequestOpts(requestParameters: ApiGeneratorAPIGetFftOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['getFftRequest'] == null) {
+            throw new runtime.RequiredError(
+                'getFftRequest',
+                'Required parameter "getFftRequest" was null or undefined when calling getFft().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getFft`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GetFftRequestToJSON(requestParameters['getFftRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _getFftRaw(requestParameters: ApiGeneratorAPIGetFftOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FftResult>> {
+        const requestOptions = await this._getFftRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => FftResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getFft(getFftRequest: GetFftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FftResult> {
+        const response = await this._getFftRaw({ getFftRequest: getFftRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getFftFrequency without sending the request
+     */
+    protected async _getFftFrequencyRequestOpts(requestParameters: ApiGeneratorAPIGetFftFrequencyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['fftFrequencyRequest'] == null) {
+            throw new runtime.RequiredError(
+                'fftFrequencyRequest',
+                'Required parameter "fftFrequencyRequest" was null or undefined when calling getFftFrequency().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getFftFrequency`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: FftFrequencyRequestToJSON(requestParameters['fftFrequencyRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _getFftFrequencyRaw(requestParameters: ApiGeneratorAPIGetFftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._getFftFrequencyRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getFftFrequency(fftFrequencyRequest: FftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._getFftFrequencyRaw({ fftFrequencyRequest: fftFrequencyRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getLayer without sending the request
      */
     protected async _getLayerRequestOpts(requestParameters: ApiGeneratorAPIGetLayerRequest): Promise<runtime.RequestOpts> {
@@ -1232,6 +1692,96 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async getLayer(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
         const response = await this._getLayerRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getMapsetBitmap without sending the request
+     */
+    protected async _getMapsetBitmapRequestOpts(requestParameters: ApiGeneratorAPIGetMapsetBitmapRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['pathRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pathRequest',
+                'Required parameter "pathRequest" was null or undefined when calling getMapsetBitmap().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getMapsetBitmap`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PathRequestToJSON(requestParameters['pathRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _getMapsetBitmapRaw(requestParameters: ApiGeneratorAPIGetMapsetBitmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BitmapInfo>> {
+        const requestOptions = await this._getMapsetBitmapRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BitmapInfoFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getMapsetBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
+        const response = await this._getMapsetBitmapRaw({ pathRequest: pathRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getProjectBitmap without sending the request
+     */
+    protected async _getProjectBitmapRequestOpts(requestParameters: ApiGeneratorAPIGetProjectBitmapRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['pathRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pathRequest',
+                'Required parameter "pathRequest" was null or undefined when calling getProjectBitmap().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getProjectBitmap`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PathRequestToJSON(requestParameters['pathRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _getProjectBitmapRaw(requestParameters: ApiGeneratorAPIGetProjectBitmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BitmapInfo>> {
+        const requestOptions = await this._getProjectBitmapRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BitmapInfoFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getProjectBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
+        const response = await this._getProjectBitmapRaw({ pathRequest: pathRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1316,6 +1866,51 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for isWatched without sending the request
+     */
+    protected async _isWatchedRequestOpts(requestParameters: ApiGeneratorAPIIsWatchedRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['pathRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pathRequest',
+                'Required parameter "pathRequest" was null or undefined when calling isWatched().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.isWatched`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PathRequestToJSON(requestParameters['pathRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _isWatchedRaw(requestParameters: ApiGeneratorAPIIsWatchedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
+        const requestOptions = await this._isWatchedRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async isWatched(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
+        const response = await this._isWatchedRaw({ pathRequest: pathRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for layerHandle without sending the request
      */
     protected async _layerHandleRequestOpts(requestParameters: ApiGeneratorAPILayerHandleOperationRequest): Promise<runtime.RequestOpts> {
@@ -1357,6 +1952,51 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async layerHandle(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
         const response = await this._layerHandleRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for loadAudio without sending the request
+     */
+    protected async _loadAudioRequestOpts(requestParameters: ApiGeneratorAPILoadAudioRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['pathRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pathRequest',
+                'Required parameter "pathRequest" was null or undefined when calling loadAudio().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.loadAudio`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PathRequestToJSON(requestParameters['pathRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _loadAudioRaw(requestParameters: ApiGeneratorAPILoadAudioRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AudioDurationResult>> {
+        const requestOptions = await this._loadAudioRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AudioDurationResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async loadAudio(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AudioDurationResult> {
+        const response = await this._loadAudioRaw({ pathRequest: pathRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1496,6 +2136,86 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for log without sending the request
+     */
+    protected async _logRequestOpts(requestParameters: ApiGeneratorAPILogRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['textRequest'] == null) {
+            throw new runtime.RequiredError(
+                'textRequest',
+                'Required parameter "textRequest" was null or undefined when calling log().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.log`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TextRequestToJSON(requestParameters['textRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _logRaw(requestParameters: ApiGeneratorAPILogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._logRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async log(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._logRaw({ textRequest: textRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for logText without sending the request
+     */
+    protected async _logTextRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/runtime/Generator.logText`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    protected async _logTextRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
+        const requestOptions = await this._logTextRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async logText(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
+        const response = await this._logTextRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for random without sending the request
      */
     protected async _randomRequestOpts(requestParameters: ApiGeneratorAPIRandomOperationRequest): Promise<runtime.RequestOpts> {
@@ -1541,6 +2261,176 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for randomInt without sending the request
+     */
+    protected async _randomIntRequestOpts(requestParameters: ApiGeneratorAPIRandomIntOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['randomIntRequest'] == null) {
+            throw new runtime.RequiredError(
+                'randomIntRequest',
+                'Required parameter "randomIntRequest" was null or undefined when calling randomInt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.randomInt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RandomIntRequestToJSON(requestParameters['randomIntRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _randomIntRaw(requestParameters: ApiGeneratorAPIRandomIntOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IntResult>> {
+        const requestOptions = await this._randomIntRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => IntResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async randomInt(randomIntRequest: RandomIntRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IntResult> {
+        const response = await this._randomIntRaw({ randomIntRequest: randomIntRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for randomSeed without sending the request
+     */
+    protected async _randomSeedRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/runtime/Generator.randomSeed`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    protected async _randomSeedRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SeedResult>> {
+        const requestOptions = await this._randomSeedRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SeedResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async randomSeed(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SeedResult> {
+        const response = await this._randomSeedRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for readMapsetFile without sending the request
+     */
+    protected async _readMapsetFileRequestOpts(requestParameters: ApiGeneratorAPIReadMapsetFileRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['pathRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pathRequest',
+                'Required parameter "pathRequest" was null or undefined when calling readMapsetFile().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.readMapsetFile`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PathRequestToJSON(requestParameters['pathRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _readMapsetFileRaw(requestParameters: ApiGeneratorAPIReadMapsetFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
+        const requestOptions = await this._readMapsetFileRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async readMapsetFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
+        const response = await this._readMapsetFileRaw({ pathRequest: pathRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for readProjectFile without sending the request
+     */
+    protected async _readProjectFileRequestOpts(requestParameters: ApiGeneratorAPIReadProjectFileRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['pathRequest'] == null) {
+            throw new runtime.RequiredError(
+                'pathRequest',
+                'Required parameter "pathRequest" was null or undefined when calling readProjectFile().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.readProjectFile`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PathRequestToJSON(requestParameters['pathRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _readProjectFileRaw(requestParameters: ApiGeneratorAPIReadProjectFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
+        const requestOptions = await this._readProjectFileRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async readProjectFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
+        const response = await this._readProjectFileRaw({ pathRequest: pathRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for rollbackTransaction without sending the request
      */
     protected async _rollbackTransactionRequestOpts(): Promise<runtime.RequestOpts> {
@@ -1572,6 +2462,51 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async rollbackTransaction(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._rollbackTransactionRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for seed without sending the request
+     */
+    protected async _seedRequestOpts(requestParameters: ApiGeneratorAPISeedRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['randomSeedRequest'] == null) {
+            throw new runtime.RequiredError(
+                'randomSeedRequest',
+                'Required parameter "randomSeedRequest" was null or undefined when calling seed().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.seed`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RandomSeedRequestToJSON(requestParameters['randomSeedRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _seedRaw(requestParameters: ApiGeneratorAPISeedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SeedResult>> {
+        const requestOptions = await this._seedRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SeedResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async seed(randomSeedRequest: RandomSeedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SeedResult> {
+        const response = await this._seedRaw({ randomSeedRequest: randomSeedRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1617,6 +2552,51 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async selectBeatmap(beatmapNameRequest: BeatmapNameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._selectBeatmapRaw({ beatmapNameRequest: beatmapNameRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for setLog without sending the request
+     */
+    protected async _setLogRequestOpts(requestParameters: ApiGeneratorAPISetLogRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['textRequest'] == null) {
+            throw new runtime.RequiredError(
+                'textRequest',
+                'Required parameter "textRequest" was null or undefined when calling setLog().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.setLog`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TextRequestToJSON(requestParameters['textRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _setLogRaw(requestParameters: ApiGeneratorAPISetLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._setLogRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async setLog(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._setLogRaw({ textRequest: textRequest }, initOverrides);
         return await response.value();
     }
 

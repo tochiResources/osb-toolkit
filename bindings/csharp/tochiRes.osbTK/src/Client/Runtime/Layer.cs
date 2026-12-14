@@ -33,7 +33,7 @@ public sealed class Layer
     /// </summary>
     /// <param name="Index">The index to record.</param>
     public Layer AddIndex(double Index) =>
-        AddIndex(new SegmentAddIndexOptions { Index = Index });
+        this.AddIndex(new SegmentAddIndexOptions { Index = Index });
 
     /// <summary>
     /// Record a depth index on a segment.
@@ -50,7 +50,7 @@ public sealed class Layer
     /// </summary>
     /// <param name="OsbLayer">The destination osu! layer.</param>
     public Layer ChangePosition(Model.OsbLayer OsbLayer) =>
-        ChangePosition(new SegmentChangePositionOptions { OsbLayer = OsbLayer });
+        this.ChangePosition(new SegmentChangePositionOptions { OsbLayer = OsbLayer });
 
     /// <summary>
     /// Move a segment to another osu! layer (`ChangePosition`).
@@ -79,7 +79,7 @@ public sealed class Layer
     /// <param name="Position">The initial position.</param>
     /// <returns>The new animation handle</returns>
     public Animation CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position) =>
-        CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position });
+        this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position });
 
     /// <summary>
     /// Create an animation sprite.
@@ -93,7 +93,7 @@ public sealed class Layer
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
     /// <returns>The new animation handle</returns>
     public Animation CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
-        CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position, Layer = Layer });
+        this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
     /// Create an animation sprite.
@@ -113,7 +113,7 @@ public sealed class Layer
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The new sample handle</returns>
     public Sample CreateSample(string Path, double Time) =>
-        CreateSample(new CreateSampleOptions { Path = Path, Time = Time });
+        this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
     /// Create a sound sample on a layer.
@@ -123,7 +123,7 @@ public sealed class Layer
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <returns>The new sample handle</returns>
     public Sample CreateSample(string Path, double Time, double? Volume) =>
-        CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
+        this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
     /// Create a sound sample on a layer.
@@ -134,7 +134,7 @@ public sealed class Layer
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
     /// <returns>The new sample handle</returns>
     public Sample CreateSample(string Path, double Time, double? Volume, string Layer) =>
-        CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
+        this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
     /// Create a sound sample on a layer.
@@ -164,7 +164,7 @@ public sealed class Layer
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <returns>The new sprite handle</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin) =>
-        CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin });
+        this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin });
 
     /// <summary>
     /// Create a sprite.
@@ -174,7 +174,7 @@ public sealed class Layer
     /// <param name="Position">The initial position; omitted means the sprite's default.</param>
     /// <returns>The new sprite handle</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position) =>
-        CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position });
+        this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position });
 
     /// <summary>
     /// Create a sprite.
@@ -185,7 +185,7 @@ public sealed class Layer
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
     /// <returns>The new sprite handle</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
-        CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position, Layer = Layer });
+        this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
     /// Create a sprite.
@@ -240,7 +240,7 @@ public sealed class Layer
     /// </summary>
     /// <param name="Value">Whether children are emitted in reverse order.</param>
     public Layer ReverseDepth(bool Value) =>
-        ReverseDepth(new SegmentReverseDepthOptions { Value = Value });
+        this.ReverseDepth(new SegmentReverseDepthOptions { Value = Value });
 
     /// <summary>
     /// Set a segment's reverse-depth flag.

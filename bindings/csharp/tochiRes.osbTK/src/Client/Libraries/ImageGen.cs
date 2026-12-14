@@ -28,7 +28,7 @@ public sealed class ImageGen
     /// <param name="Paths">The frame image paths.</param>
     /// <returns>The packed atlas</returns>
     public Model.AtlasResult PackAtlas(int MaxWidth, string Output, List<string> Paths) =>
-        PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths });
+        this.PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths });
 
     /// <summary>
     /// A sprite-atlas packing request.
@@ -39,7 +39,7 @@ public sealed class ImageGen
     /// <param name="Padding">The padding between frames in pixels (default `0`).</param>
     /// <returns>The packed atlas</returns>
     public Model.AtlasResult PackAtlas(int MaxWidth, string Output, List<string> Paths, int? Padding) =>
-        PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths, Padding = Padding });
+        this.PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths, Padding = Padding });
 
     /// <summary>
     /// A sprite-atlas packing request.
@@ -57,7 +57,7 @@ public sealed class ImageGen
     /// <param name="Output">The output file path (its extension selects the format).</param>
     /// <returns>The rendered image's metadata</returns>
     public Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output) =>
-        RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output });
+        this.RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output });
 
     /// <summary>
     /// A shape-rendering request: a canvas, a background and a shape list.
@@ -69,7 +69,7 @@ public sealed class ImageGen
     /// <param name="Background">The background colour (default transparent).</param>
     /// <returns>The rendered image's metadata</returns>
     public Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output, Model.RgbaColor Background) =>
-        RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background });
+        this.RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background });
 
     /// <summary>
     /// A shape-rendering request: a canvas, a background and a shape list.
@@ -82,7 +82,7 @@ public sealed class ImageGen
     /// <param name="Supersample">Render at `n`x and downsample for anti-aliasing (default `1`).</param>
     /// <returns>The rendered image's metadata</returns>
     public Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output, Model.RgbaColor Background, int? Supersample) =>
-        RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background, Supersample = Supersample });
+        this.RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background, Supersample = Supersample });
 
     /// <summary>
     /// A shape-rendering request: a canvas, a background and a shape list.

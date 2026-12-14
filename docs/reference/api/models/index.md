@@ -24,6 +24,7 @@
 - [Beatmap](./Beatmap.md)
 - [BeatmapsResult](./BeatmapsResult.md)
 - [BillboardKindInput](./BillboardKindInput.md)
+- [BitmapInfo](./BitmapInfo.md)
 - [BoolResult](./BoolResult.md)
 - [BooleanOperation](./BooleanOperation.md)
 - [BooleanRequest](./BooleanRequest.md)
@@ -76,6 +77,7 @@
 - [ExportOsuResult](./ExportOsuResult.md)
 - [ExtractAudioRequest](./ExtractAudioRequest.md)
 - [ExtractFramesRequest](./ExtractFramesRequest.md)
+- [FftFrequencyRequest](./FftFrequencyRequest.md)
 - [FftRequest](./FftRequest.md)
 - [FftResult](./FftResult.md)
 - [FitRequest](./FitRequest.md)
@@ -84,6 +86,8 @@
 - [FrameResult](./FrameResult.md)
 - [GeneratedSpriteOutput](./GeneratedSpriteOutput.md)
 - [GeneratorCameraCreateRequest](./GeneratorCameraCreateRequest.md)
+- [GeneratorContextInfo](./GeneratorContextInfo.md)
+- [GeneratorContextRequest](./GeneratorContextRequest.md)
 - [GeneratorNodeCreateRequest](./GeneratorNodeCreateRequest.md)
 - [GeneratorSegmentRequest](./GeneratorSegmentRequest.md)
 - [GeneratorSpriteCreateRequest](./GeneratorSpriteCreateRequest.md)
@@ -112,6 +116,7 @@
 - [ImageProcessRequest](./ImageProcessRequest.md)
 - [ImportOsbResult](./ImportOsbResult.md)
 - [InScreenBoundsRequest](./InScreenBoundsRequest.md)
+- [IntResult](./IntResult.md)
 - [Keyframe1](./Keyframe1.md)
 - [Keyframe2](./Keyframe2.md)
 - [Keyframe2d](./Keyframe2d.md)
@@ -185,8 +190,10 @@
 - [PlacedGlyphOutput](./PlacedGlyphOutput.md)
 - [PointListResult](./PointListResult.md)
 - [ProjectionContextInput](./ProjectionContextInput.md)
+- [RandomIntRequest](./RandomIntRequest.md)
 - [RandomRequest](./RandomRequest.md)
 - [RandomResult](./RandomResult.md)
+- [RandomSeedRequest](./RandomSeedRequest.md)
 - [RenderShapesRequest](./RenderShapesRequest.md)
 - [ResolvedSpriteOutput](./ResolvedSpriteOutput.md)
 - [RgbaColor](./RgbaColor.md)
@@ -216,6 +223,7 @@
 - [SceneInput](./SceneInput.md)
 - [SceneKind](./SceneKind.md)
 - [SceneNodeValue](./SceneNodeValue.md)
+- [SeedResult](./SeedResult.md)
 - [SegmentAddIndexRequest](./SegmentAddIndexRequest.md)
 - [SegmentChangePositionRequest](./SegmentChangePositionRequest.md)
 - [SegmentCleanResult](./SegmentCleanResult.md)
@@ -338,13 +346,15 @@ directly (shown as `—`).
 | [`ExportOsuRequest`](./ExportOsuRequest.md) | `ExportOsuOptions` | [`Parsing`](../core/Parsing.md) |
 | [`ExtractAudioRequest`](./ExtractAudioRequest.md) | `ExtractAudioOptions` | [`Media`](../libraries/Media.md) |
 | [`ExtractFramesRequest`](./ExtractFramesRequest.md) | `ExtractFramesOptions` | [`Media`](../libraries/Media.md) |
+| [`FftFrequencyRequest`](./FftFrequencyRequest.md) | `FftFrequencyOptions` | [`Audio`](../runtime/Audio.md), [`Generator`](../runtime/Generator.md) |
 | [`FftRequest`](./FftRequest.md) | `FftOptions` | [`Audio`](../runtime/Audio.md) |
 | [`FitRequest`](./FitRequest.md) | `FitOptions` | [`Curve`](../core/Curve.md) |
 | [`GeneratorCameraCreateRequest`](./GeneratorCameraCreateRequest.md) | `GeneratorCameraCreateOptions` | [`Generator`](../runtime/Generator.md) |
+| [`GeneratorContextRequest`](./GeneratorContextRequest.md) | `GeneratorContextOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorNodeCreateRequest`](./GeneratorNodeCreateRequest.md) | `GeneratorNodeCreateOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorSegmentRequest`](./GeneratorSegmentRequest.md) | `GeneratorSegmentOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorSpriteCreateRequest`](./GeneratorSpriteCreateRequest.md) | `GeneratorSpriteCreateOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GetFftRequest`](./GetFftRequest.md) | `GetFftOptions` | [`Audio`](../runtime/Audio.md) |
+| [`GetFftRequest`](./GetFftRequest.md) | `GetFftOptions` | [`Audio`](../runtime/Audio.md), [`Generator`](../runtime/Generator.md) |
 | [`GetOriginVectorRequest`](./GetOriginVectorRequest.md) | `GetOriginVectorOptions` | [`Core`](../core/Core.md) |
 | [`HandleRequest`](./HandleRequest.md) | — | [`Animation`](../runtime/Animation.md), [`Layer`](../runtime/Layer.md), [`Sprite`](../runtime/Sprite.md) |
 | [`HelperRequest`](./HelperRequest.md) | `HelperOptions` | [`Color`](../core/Color.md), [`Command`](../core/Command.md), [`Easing`](../core/Easing.md), [`Helpers`](../runtime/Helpers.md), [`Keyframe`](../core/Keyframe.md), [`Origin`](../core/Origin.md), [`Timeline`](../core/Timeline.md) |
@@ -375,7 +385,9 @@ directly (shown as `—`).
 | [`ParseBytesRequest`](./ParseBytesRequest.md) | `ParseBytesOptions` | [`Object3d`](../runtime/Object3d.md) |
 | [`ParseObjRequest`](./ParseObjRequest.md) | `ParseObjOptions` | [`Object3d`](../runtime/Object3d.md) |
 | [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
+| [`RandomIntRequest`](./RandomIntRequest.md) | `RandomIntOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
+| [`RandomSeedRequest`](./RandomSeedRequest.md) | `RandomSeedOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
 | [`SampleExcludeRequest`](./SampleExcludeRequest.md) | `SampleExcludeOptions` | [`Sample`](../runtime/Sample.md) |
 | [`SampleHandleRequest`](./SampleHandleRequest.md) | — | [`Sample`](../runtime/Sample.md) |

@@ -194,3 +194,33 @@ pub type BeatmapBpmResult = ScalarResult;
 pub type ControlPointBpmResult = ScalarResult;
 /// A control-point inherited result.
 pub type ControlPointInheritedResult = BoolResult;
+
+/// The generator context's paths, metadata, RNG seed, dependencies and log.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorContextInfo {
+    /// The script name.
+    pub name: String,
+    /// The script base identifier.
+    pub base_name: String,
+    /// The project root directory.
+    pub project_path: String,
+    /// The project asset directory.
+    pub asset_path: String,
+    /// The mapset root directory.
+    pub mapset_path: String,
+    /// The storyboard folder name.
+    pub storyboard_folder: String,
+    /// Whether the effect is marked multithreaded.
+    pub multithreaded: bool,
+    /// The current deterministic RNG seed.
+    pub random_seed: i64,
+    /// The loaded audio duration in milliseconds.
+    pub audio_duration: f64,
+    /// The loaded audio sample rate in hertz (`0` when no audio is loaded).
+    pub audio_sample_rate: f64,
+    /// Registered dependency paths.
+    pub dependencies: Vec<String>,
+    /// The generator log text.
+    pub log: String,
+}

@@ -31,7 +31,7 @@ public sealed class Procedural
     /// <param name="SourcePath">The source sprite path.</param>
     /// <returns>The generated sprite manifest</returns>
     public Model.SpriteManifestResult Generate(List<double> Anchor, Model.Vector2 BitmapSize, Model.ProjectionContextInput Context, string OutDir, Model.SpriteProjectionInput Projection, string SourcePath) =>
-        Generate(new SpriteGenerateOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, OutDir = OutDir, Projection = Projection, SourcePath = SourcePath });
+        this.Generate(new SpriteGenerateOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, OutDir = OutDir, Projection = Projection, SourcePath = SourcePath });
 
     /// <summary>
     /// A `Procedural.generate` request.

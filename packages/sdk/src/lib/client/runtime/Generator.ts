@@ -1,10 +1,15 @@
 import { GeneratorAPI } from '../../api/GeneratorAPI';
 import type { Beatmap } from '../../models/Beatmap';
 import type { BeatmapsResult } from '../../models/BeatmapsResult';
+import type { BitmapInfo } from '../../models/BitmapInfo';
 import type { Camera3dKind } from '../../models/Camera3dKind';
 import type { ControlPoint } from '../../models/ControlPoint';
 import type { ControlPointsResult } from '../../models/ControlPointsResult';
+import type { Easing } from '../../models/Easing';
+import type { FftResult } from '../../models/FftResult';
+import type { GeneratorContextInfo } from '../../models/GeneratorContextInfo';
 import type { HitObjectsResult } from '../../models/HitObjectsResult';
+import type { IntResult } from '../../models/IntResult';
 import type { LayerHandle } from '../../models/LayerHandle';
 import type { LoadBeatmapResult } from '../../models/LoadBeatmapResult';
 import type { Node3dInput } from '../../models/Node3dInput';
@@ -14,11 +19,12 @@ import type { SceneCameraValue } from '../../models/SceneCameraValue';
 import type { SceneInput } from '../../models/SceneInput';
 import type { SceneKind } from '../../models/SceneKind';
 import type { SceneNodeValue } from '../../models/SceneNodeValue';
+import type { SeedResult } from '../../models/SeedResult';
 import type { Storyboard } from '../../models/Storyboard';
 import type { TimingPointsResult } from '../../models/TimingPointsResult';
 import type { TimingTicksResult } from '../../models/TimingTicksResult';
-import type { BeatmapNameOptions, GeneratorCameraCreateOptions, GeneratorNodeCreateOptions, GeneratorSegmentOptions, GeneratorSpriteCreateOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions } from '../options';
-import { isBeatmapNameOptions, isGeneratorCameraCreateOptions, isGeneratorNodeCreateOptions, isGeneratorSegmentOptions, isGeneratorSpriteCreateOptions, isLayerHandleOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions } from '../options';
+import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorNodeCreateOptions, GeneratorSegmentOptions, GeneratorSpriteCreateOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions } from '../options';
+import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorNodeCreateOptions, isGeneratorSegmentOptions, isGeneratorSpriteCreateOptions, isGetFftOptions, isLayerHandleOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions } from '../options';
 
 /**
  * The clean `Generator` client.
@@ -28,6 +34,38 @@ export class Generator {
 
     static instanceOf(value: unknown): value is Generator {
         return value instanceof Generator;
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns Acknowledged
+     */
+    async addDependency(path: string): Promise<void>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns Acknowledged
+     */
+    async addDependency(options: PathOptions): Promise<void>;
+    async addDependency(optionsOrPath?: PathOptions | string): Promise<void> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        await this.api.addDependency(options);
+    }
+
+    /**
+     * Calls the Generator.audioDuration bridge operation.
+     *
+     * @returns The loaded audio duration in milliseconds
+     */
+    async audioDuration(): Promise<number> {
+        return (await this.api.audioDuration()).audioDuration;
     }
 
     /**
@@ -73,6 +111,113 @@ export class Generator {
      */
     async commitTransaction(): Promise<boolean> {
         return (await this.api.commitTransaction()).value;
+    }
+
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(): Promise<GeneratorContextInfo>;
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(baseName: string | null): Promise<GeneratorContextInfo>;
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(baseName: string | null, mapsetPath: string | null): Promise<GeneratorContextInfo>;
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null): Promise<GeneratorContextInfo>;
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     * @param name The script name.
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): Promise<GeneratorContextInfo>;
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     * @param name The script name.
+     * @param projectPath The project root directory.
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): Promise<GeneratorContextInfo>;
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     * @param name The script name.
+     * @param projectPath The project root directory.
+     * @param randomSeed Optionally reseed the deterministic RNG.
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): Promise<GeneratorContextInfo>;
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     * @param name The script name.
+     * @param projectPath The project root directory.
+     * @param randomSeed Optionally reseed the deterministic RNG.
+     * @param storyboardFolder The storyboard folder name.
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): Promise<GeneratorContextInfo>;
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param options Configure generator context paths and metadata.
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(options: GeneratorContextOptions): Promise<GeneratorContextInfo>;
+    async configureContext(optionsOrBaseName?: GeneratorContextOptions | string | null, mapsetPath?: string | null, multithreaded?: boolean | null, name?: string | null, projectPath?: string | null, randomSeed?: number | null, storyboardFolder?: string | null): Promise<GeneratorContextInfo> {
+        const options: GeneratorContextOptions = isGeneratorContextOptions(optionsOrBaseName)
+            ? optionsOrBaseName
+            : ({ baseName: optionsOrBaseName, mapsetPath: mapsetPath, multithreaded: multithreaded, name: name, projectPath: projectPath, randomSeed: randomSeed, storyboardFolder: storyboardFolder } as GeneratorContextOptions);
+        return this.api.configureContext(options);
+    }
+
+    /**
+     * Calls the Generator.contextInfo bridge operation.
+     *
+     * @returns The generator context metadata
+     */
+    async contextInfo(): Promise<GeneratorContextInfo> {
+        return this.api.contextInfo();
     }
 
     /**
@@ -499,6 +644,199 @@ export class Generator {
     }
 
     /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns The image dimensions at an arbitrary path
+     */
+    async getBitmap(path: string): Promise<BitmapInfo>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The image dimensions at an arbitrary path
+     */
+    async getBitmap(options: PathOptions): Promise<BitmapInfo>;
+    async getBitmap(optionsOrPath?: PathOptions | string): Promise<BitmapInfo> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        return this.api.getBitmap(options);
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     *
+     * @returns The FFT magnitudes
+     */
+    async getFft(time: number, magnitudes: number): Promise<FftResult>;
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     *
+     * @returns The FFT magnitudes
+     */
+    async getFft(time: number, magnitudes: number, cutoff: number | null): Promise<FftResult>;
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     *
+     * @returns The FFT magnitudes
+     */
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null): Promise<FftResult>;
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     *
+     * @returns The FFT magnitudes
+     */
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null): Promise<FftResult>;
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
+     *
+     * @returns The FFT magnitudes
+     */
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
+     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
+     *
+     * @returns The FFT magnitudes
+     */
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
+     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
+     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
+     *
+     * @returns The FFT magnitudes
+     */
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null): Promise<FftResult>;
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
+     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
+     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
+     * @param splitChannels Whether to duplicate each bin into separate channel values.
+     *
+     * @returns The FFT magnitudes
+     */
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null): Promise<FftResult>;
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
+     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
+     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
+     * @param splitChannels Whether to duplicate each bin into separate channel values.
+     * @param stretch Spectrum stretch factor (1.0 by default).
+     *
+     * @returns The FFT magnitudes
+     */
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param options An FFT request against the runtime's loaded audio.
+     *
+     * @returns The FFT magnitudes
+     */
+    async getFft(options: GetFftOptions): Promise<FftResult>;
+    async getFft(optionsOrTime?: GetFftOptions | number, magnitudes?: number, cutoff?: number | null, easing?: Easing | null, floatingPointValues?: number | null, frequencyCutoff?: number | null, lengthMultiplier?: number | null, path?: string | null, splitChannels?: boolean | null, stretch?: number | null): Promise<FftResult> {
+        const options: GetFftOptions = isGetFftOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime, magnitudes: magnitudes, cutoff: cutoff, easing: easing, floatingPointValues: floatingPointValues, frequencyCutoff: frequencyCutoff, lengthMultiplier: lengthMultiplier, path: path, splitChannels: splitChannels, stretch: stretch } as GetFftOptions);
+        return this.api.getFft(options);
+    }
+
+    /**
+     * Query the FFT frequency for an audio path or custom override.
+     *
+     * @returns The FFT frequency in hertz
+     */
+    async getFftFrequency(): Promise<number>;
+    /**
+     * Query the FFT frequency for an audio path or custom override.
+     *
+     * @param customFrequency A positive custom frequency override in hertz.
+     *
+     * @returns The FFT frequency in hertz
+     */
+    async getFftFrequency(customFrequency: number | null): Promise<number>;
+    /**
+     * Query the FFT frequency for an audio path or custom override.
+     *
+     * @param customFrequency A positive custom frequency override in hertz.
+     * @param path Optional audio path (relative to the mapset root) to inspect.
+     *
+     * @returns The FFT frequency in hertz
+     */
+    async getFftFrequency(customFrequency: number | null, path: string | null): Promise<number>;
+    /**
+     * Query the FFT frequency for an audio path or custom override.
+     *
+     * @param options Query the FFT frequency for an audio path or custom override.
+     *
+     * @returns The FFT frequency in hertz
+     */
+    async getFftFrequency(options: FftFrequencyOptions): Promise<number>;
+    async getFftFrequency(optionsOrCustomFrequency?: FftFrequencyOptions | number | null, path?: string | null): Promise<number> {
+        const options: FftFrequencyOptions = isFftFrequencyOptions(optionsOrCustomFrequency)
+            ? optionsOrCustomFrequency
+            : ({ customFrequency: optionsOrCustomFrequency, path: path } as FftFrequencyOptions);
+        return (await this.api.getFftFrequency(options)).value;
+    }
+
+    /**
      * Resolve (or create) a layer by name.
      *
      * @param name The layer name.
@@ -519,6 +857,52 @@ export class Generator {
             ? optionsOrName
             : ({ name: optionsOrName } as LayerHandleOptions);
         return (await this.api.getLayer(options)).layer;
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns The mapset image dimensions
+     */
+    async getMapsetBitmap(path: string): Promise<BitmapInfo>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The mapset image dimensions
+     */
+    async getMapsetBitmap(options: PathOptions): Promise<BitmapInfo>;
+    async getMapsetBitmap(optionsOrPath?: PathOptions | string): Promise<BitmapInfo> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        return this.api.getMapsetBitmap(options);
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns The project image dimensions
+     */
+    async getProjectBitmap(path: string): Promise<BitmapInfo>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The project image dimensions
+     */
+    async getProjectBitmap(options: PathOptions): Promise<BitmapInfo>;
+    async getProjectBitmap(optionsOrPath?: PathOptions | string): Promise<BitmapInfo> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        return this.api.getProjectBitmap(options);
     }
 
     /**
@@ -554,6 +938,29 @@ export class Generator {
     }
 
     /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns Whether the path is a registered dependency
+     */
+    async isWatched(path: string): Promise<boolean>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns Whether the path is a registered dependency
+     */
+    async isWatched(options: PathOptions): Promise<boolean>;
+    async isWatched(optionsOrPath?: PathOptions | string): Promise<boolean> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        return (await this.api.isWatched(options)).value;
+    }
+
+    /**
      * Resolve (or create) a layer by name.
      *
      * @param name The layer name.
@@ -574,6 +981,29 @@ export class Generator {
             ? optionsOrName
             : ({ name: optionsOrName } as LayerHandleOptions);
         return (await this.api.layerHandle(options)).layer;
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns The loaded audio duration in milliseconds
+     */
+    async loadAudio(path: string): Promise<number>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The loaded audio duration in milliseconds
+     */
+    async loadAudio(options: PathOptions): Promise<number>;
+    async loadAudio(optionsOrPath?: PathOptions | string): Promise<number> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        return (await this.api.loadAudio(options)).audioDuration;
     }
 
     /**
@@ -646,6 +1076,38 @@ export class Generator {
     }
 
     /**
+     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @param text The text payload.
+     *
+     * @returns Acknowledged
+     */
+    async log(text: string): Promise<void>;
+    /**
+     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @returns Acknowledged
+     */
+    async log(options: TextOptions): Promise<void>;
+    async log(optionsOrText?: TextOptions | string): Promise<void> {
+        const options: TextOptions = isTextOptions(optionsOrText)
+            ? optionsOrText
+            : ({ text: optionsOrText } as TextOptions);
+        await this.api.log(options);
+    }
+
+    /**
+     * Calls the Generator.logText bridge operation.
+     *
+     * @returns The generator log text
+     */
+    async logText(): Promise<string> {
+        return (await this.api.logText()).value;
+    }
+
+    /**
      * A deterministic random request.
      *
      * @param max The exclusive upper bound.
@@ -670,12 +1132,114 @@ export class Generator {
     }
 
     /**
+     * An integer random request (`min..max` with an exclusive upper bound).
+     *
+     * @param max The exclusive upper bound.
+     * @param min The inclusive lower bound.
+     *
+     * @returns A deterministic random integer in min..max
+     */
+    async randomInt(max: number, min: number): Promise<IntResult>;
+    /**
+     * An integer random request (`min..max` with an exclusive upper bound).
+     *
+     * @param options An integer random request (`min..max` with an exclusive upper bound).
+     *
+     * @returns A deterministic random integer in min..max
+     */
+    async randomInt(options: RandomIntOptions): Promise<IntResult>;
+    async randomInt(optionsOrMax?: RandomIntOptions | number, min?: number): Promise<IntResult> {
+        const options: RandomIntOptions = isRandomIntOptions(optionsOrMax)
+            ? optionsOrMax
+            : ({ max: optionsOrMax, min: min } as RandomIntOptions);
+        return this.api.randomInt(options);
+    }
+
+    /**
+     * Calls the Generator.randomSeed bridge operation.
+     *
+     * @returns The current RNG seed
+     */
+    async randomSeed(): Promise<SeedResult> {
+        return this.api.randomSeed();
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns The mapset file's text contents
+     */
+    async readMapsetFile(path: string): Promise<string>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The mapset file's text contents
+     */
+    async readMapsetFile(options: PathOptions): Promise<string>;
+    async readMapsetFile(optionsOrPath?: PathOptions | string): Promise<string> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        return (await this.api.readMapsetFile(options)).value;
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @returns The project file's text contents
+     */
+    async readProjectFile(path: string): Promise<string>;
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The project file's text contents
+     */
+    async readProjectFile(options: PathOptions): Promise<string>;
+    async readProjectFile(optionsOrPath?: PathOptions | string): Promise<string> {
+        const options: PathOptions = isPathOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath } as PathOptions);
+        return (await this.api.readProjectFile(options)).value;
+    }
+
+    /**
      * Calls the Generator.rollbackTransaction bridge operation.
      *
      * @returns Whether a transaction was rolled back
      */
     async rollbackTransaction(): Promise<boolean> {
         return (await this.api.rollbackTransaction()).value;
+    }
+
+    /**
+     * Set the deterministic RNG seed.
+     *
+     * @param seed The new RNG seed.
+     *
+     * @returns The applied RNG seed
+     */
+    async seed(seed: number): Promise<SeedResult>;
+    /**
+     * Set the deterministic RNG seed.
+     *
+     * @param options Set the deterministic RNG seed.
+     *
+     * @returns The applied RNG seed
+     */
+    async seed(options: RandomSeedOptions): Promise<SeedResult>;
+    async seed(optionsOrSeed?: RandomSeedOptions | number): Promise<SeedResult> {
+        const options: RandomSeedOptions = isRandomSeedOptions(optionsOrSeed)
+            ? optionsOrSeed
+            : ({ seed: optionsOrSeed } as RandomSeedOptions);
+        return this.api.seed(options);
     }
 
     /**
@@ -699,6 +1263,29 @@ export class Generator {
             ? optionsOrName
             : ({ name: optionsOrName } as BeatmapNameOptions);
         return (await this.api.selectBeatmap(options)).value;
+    }
+
+    /**
+     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @param text The text payload.
+     *
+     * @returns Acknowledged
+     */
+    async setLog(text: string): Promise<void>;
+    /**
+     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @returns Acknowledged
+     */
+    async setLog(options: TextOptions): Promise<void>;
+    async setLog(optionsOrText?: TextOptions | string): Promise<void> {
+        const options: TextOptions = isTextOptions(optionsOrText)
+            ? optionsOrText
+            : ({ text: optionsOrText } as TextOptions);
+        await this.api.setLog(options);
     }
 
     /**

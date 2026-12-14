@@ -26,7 +26,7 @@ public sealed class Line3d
     /// <param name="TexturePath">The line texture path.</param>
     /// <returns>A new 3D line node</returns>
     public Model.Node3dInput Create(string TexturePath) =>
-        Create(new Line3dCreateOptions { TexturePath = TexturePath });
+        this.Create(new Line3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
     /// A `Line3d.create` request.
@@ -35,7 +35,7 @@ public sealed class Line3d
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new 3D line node</returns>
     public Model.Node3dInput Create(string TexturePath, List<double> BitmapSize) =>
-        Create(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
+        this.Create(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
     /// A `Line3d.create` request.
@@ -45,7 +45,7 @@ public sealed class Line3d
     /// <param name="Origin">The line anchor origin id (`0..8`).</param>
     /// <returns>A new 3D line node</returns>
     public Model.Node3dInput Create(string TexturePath, List<double> BitmapSize, int? Origin) =>
-        Create(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
+        this.Create(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
     /// A `Line3d.create` request.

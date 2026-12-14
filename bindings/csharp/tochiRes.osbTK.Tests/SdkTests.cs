@@ -130,6 +130,58 @@ public class SdkTests
     }
 
     [Fact]
+    public void ConfiguresGeneratorContextRandomFftAndAuthoringHelpers()
+    {
+        using Entry.Storyboarding.Runtime runtime = new();
+        GeneratorContextInfo configured = runtime.Generator.ConfigureContext(
+            new GeneratorContextOptions
+            {
+                Name = "Effect",
+                BaseName = "base",
+                StoryboardFolder = "sb",
+                Multithreaded = true,
+                RandomSeed = 42,
+            }
+        );
+        Assert.Equal("Effect", configured.Name);
+        Assert.Equal("base", configured.BaseName);
+        Assert.Equal("sb", configured.StoryboardFolder);
+        Assert.True(configured.Multithreaded);
+        Assert.Equal(42, configured.RandomSeed);
+
+        Assert.Equal(99, runtime.Generator.Seed(99).Seed);
+        Assert.Equal(99, runtime.Generator.RandomSeed().Seed);
+        long first = runtime.Generator.RandomInt(new RandomIntOptions { Min = 0, Max = 1000 }).Value;
+        runtime.Generator.Seed(99);
+        long second = runtime.Generator.RandomInt(new RandomIntOptions { Min = 0, Max = 1000 }).Value;
+        Assert.Equal(first, second);
+
+        Assert.Equal(1000.0, runtime.Generator.GetFftFrequency(new FftFrequencyOptions { CustomFrequency = 1000 }));
+        Assert.Equal(2000.0, runtime.Audio.GetFftFrequency(new FftFrequencyOptions { CustomFrequency = 2000 }));
+        FftResult fft = runtime.Generator.GetFft(
+            new GetFftOptions
+            {
+                Time = 0,
+                Magnitudes = 4,
+                FloatingPointValues = 16,
+                LengthMultiplier = 2,
+            }
+        );
+        Assert.Equal(8, fft.Magnitudes.Count);
+
+        runtime.Generator.AddDependency("dep.txt");
+        Assert.True(runtime.Generator.IsWatched("dep.txt"));
+        runtime.Generator.Log("one");
+        runtime.Generator.Log(new TextOptions { Text = "two" });
+        Assert.Equal("one\ntwo\n", runtime.Generator.LogText());
+        runtime.Generator.SetLog(new TextOptions { Text = "reset" });
+        Assert.Equal("reset\n", runtime.Generator.LogText());
+        GeneratorContextInfo info = runtime.Generator.ContextInfo();
+        Assert.Contains("dep.txt", info.Dependencies);
+        Assert.Equal("reset\n", info.Log);
+    }
+
+    [Fact]
     public void EditsSpriteCommandsStatsBoundsAndState()
     {
         using Entry.Storyboarding.Runtime runtime = new();

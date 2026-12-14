@@ -26,7 +26,7 @@ public sealed class Triangle3d
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <returns>A new 3D triangle node</returns>
     public Model.Node3dInput Create(string TexturePath) =>
-        Create(new Triangle3dCreateOptions { TexturePath = TexturePath });
+        this.Create(new Triangle3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
     /// A `Triangle3d.create` request.
@@ -35,7 +35,7 @@ public sealed class Triangle3d
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new 3D triangle node</returns>
     public Model.Node3dInput Create(string TexturePath, List<double> BitmapSize) =>
-        Create(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
+        this.Create(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
     /// A `Triangle3d.create` request.
@@ -45,7 +45,7 @@ public sealed class Triangle3d
     /// <param name="Origin">The triangle anchor origin id (`0..8`).</param>
     /// <returns>A new 3D triangle node</returns>
     public Model.Node3dInput Create(string TexturePath, List<double> BitmapSize, int? Origin) =>
-        Create(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
+        this.Create(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
     /// A `Triangle3d.create` request.

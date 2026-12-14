@@ -22,6 +22,31 @@ func IsGenerator(value any) bool {
 	return ok
 }
 
+// AddDependency: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: Acknowledged
+func (c *Generator) AddDependency(ctx context.Context, options clean.PathOptions) (*http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	_, resp, err := c.api.AddDependency(ctx).PathRequest(*body).Execute()
+	return resp, err
+}
+
+// AudioDuration: Calls the Generator.audioDuration bridge operation.
+//
+// ctx: The request context.
+//
+// returns: The loaded audio duration in milliseconds
+func (c *Generator) AudioDuration(ctx context.Context) (float64, *http.Response, error) {
+	value, resp, err := c.api.AudioDuration(ctx).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.AudioDuration, resp, nil
+}
+
 // Beatmap: Calls the Generator.beatmap bridge operation.
 //
 // ctx: The request context.
@@ -74,6 +99,47 @@ func (c *Generator) CommitTransaction(ctx context.Context) (bool, *http.Response
 		return false, resp, err
 	}
 	return value.Value, resp, nil
+}
+
+// ConfigureContext: Configure generator context paths and metadata.
+//
+// ctx: The request context.
+// options: Configure generator context paths and metadata.
+//
+// returns: The updated generator context metadata
+func (c *Generator) ConfigureContext(ctx context.Context, options clean.GeneratorContextOptions) (*osbtk.GeneratorContextInfo, *http.Response, error) {
+	body := osbtk.NewGeneratorContextRequest()
+	if options.BaseName != nil {
+		body.SetBaseName(*options.BaseName)
+	}
+	if options.MapsetPath != nil {
+		body.SetMapsetPath(*options.MapsetPath)
+	}
+	if options.Multithreaded != nil {
+		body.SetMultithreaded(*options.Multithreaded)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.ProjectPath != nil {
+		body.SetProjectPath(*options.ProjectPath)
+	}
+	if options.RandomSeed != nil {
+		body.SetRandomSeed(*options.RandomSeed)
+	}
+	if options.StoryboardFolder != nil {
+		body.SetStoryboardFolder(*options.StoryboardFolder)
+	}
+	return c.api.ConfigureContext(ctx).GeneratorContextRequest(*body).Execute()
+}
+
+// ContextInfo: Calls the Generator.contextInfo bridge operation.
+//
+// ctx: The request context.
+//
+// returns: The generator context metadata
+func (c *Generator) ContextInfo(ctx context.Context) (*osbtk.GeneratorContextInfo, *http.Response, error) {
+	return c.api.ContextInfo(ctx).Execute()
 }
 
 // ControlPointAt: A time query.
@@ -278,6 +344,73 @@ func (c *Generator) GetBeatmap(ctx context.Context, options clean.BeatmapNameOpt
 	return c.api.GetBeatmap(ctx).BeatmapNameRequest(*body).Execute()
 }
 
+// GetBitmap: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The image dimensions at an arbitrary path
+func (c *Generator) GetBitmap(ctx context.Context, options clean.PathOptions) (*osbtk.BitmapInfo, *http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	return c.api.GetBitmap(ctx).PathRequest(*body).Execute()
+}
+
+// GetFft: An FFT request against the runtime's loaded audio.
+//
+// ctx: The request context.
+// options: An FFT request against the runtime's loaded audio.
+//
+// returns: The FFT magnitudes
+func (c *Generator) GetFft(ctx context.Context, options clean.GetFftOptions) (*osbtk.FftResult, *http.Response, error) {
+	body := osbtk.NewGetFftRequest(options.Magnitudes, options.Time)
+	if options.Cutoff != nil {
+		body.SetCutoff(*options.Cutoff)
+	}
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.FloatingPointValues != nil {
+		body.SetFloatingPointValues(*options.FloatingPointValues)
+	}
+	if options.FrequencyCutoff != nil {
+		body.SetFrequencyCutoff(*options.FrequencyCutoff)
+	}
+	if options.LengthMultiplier != nil {
+		body.SetLengthMultiplier(*options.LengthMultiplier)
+	}
+	if options.Path != nil {
+		body.SetPath(*options.Path)
+	}
+	if options.SplitChannels != nil {
+		body.SetSplitChannels(*options.SplitChannels)
+	}
+	if options.Stretch != nil {
+		body.SetStretch(*options.Stretch)
+	}
+	return c.api.GetFft(ctx).GetFftRequest(*body).Execute()
+}
+
+// GetFftFrequency: Query the FFT frequency for an audio path or custom override.
+//
+// ctx: The request context.
+// options: Query the FFT frequency for an audio path or custom override.
+//
+// returns: The FFT frequency in hertz
+func (c *Generator) GetFftFrequency(ctx context.Context, options clean.FftFrequencyOptions) (float64, *http.Response, error) {
+	body := osbtk.NewFftFrequencyRequest()
+	if options.CustomFrequency != nil {
+		body.SetCustomFrequency(*options.CustomFrequency)
+	}
+	if options.Path != nil {
+		body.SetPath(*options.Path)
+	}
+	value, resp, err := c.api.GetFftFrequency(ctx).FftFrequencyRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // GetLayer: Resolve (or create) a layer by name.
 //
 // ctx: The request context.
@@ -291,6 +424,28 @@ func (c *Generator) GetLayer(ctx context.Context, options clean.LayerHandleOptio
 		return 0, resp, err
 	}
 	return value.Layer, resp, nil
+}
+
+// GetMapsetBitmap: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The mapset image dimensions
+func (c *Generator) GetMapsetBitmap(ctx context.Context, options clean.PathOptions) (*osbtk.BitmapInfo, *http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	return c.api.GetMapsetBitmap(ctx).PathRequest(*body).Execute()
+}
+
+// GetProjectBitmap: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The project image dimensions
+func (c *Generator) GetProjectBitmap(ctx context.Context, options clean.PathOptions) (*osbtk.BitmapInfo, *http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	return c.api.GetProjectBitmap(ctx).PathRequest(*body).Execute()
 }
 
 // HitObjects: Calls the Generator.hitObjects bridge operation.
@@ -317,6 +472,21 @@ func (c *Generator) ImportOsb(ctx context.Context, options clean.TextOptions) (i
 	return value.SpriteCount, resp, nil
 }
 
+// IsWatched: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: Whether the path is a registered dependency
+func (c *Generator) IsWatched(ctx context.Context, options clean.PathOptions) (bool, *http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	value, resp, err := c.api.IsWatched(ctx).PathRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // LayerHandle: Resolve (or create) a layer by name.
 //
 // ctx: The request context.
@@ -330,6 +500,21 @@ func (c *Generator) LayerHandle(ctx context.Context, options clean.LayerHandleOp
 		return 0, resp, err
 	}
 	return value.Layer, resp, nil
+}
+
+// LoadAudio: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The loaded audio duration in milliseconds
+func (c *Generator) LoadAudio(ctx context.Context, options clean.PathOptions) (float64, *http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	value, resp, err := c.api.LoadAudio(ctx).PathRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.AudioDuration, resp, nil
 }
 
 // LoadBeatmap: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -365,6 +550,31 @@ func (c *Generator) LoadMapset(ctx context.Context, options clean.PathOptions) (
 	return c.api.LoadMapset(ctx).PathRequest(*body).Execute()
 }
 
+// Log: A request carrying a block of text (an effect script, `.osu` or `.osb`).
+//
+// ctx: The request context.
+// options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
+//
+// returns: Acknowledged
+func (c *Generator) Log(ctx context.Context, options clean.TextOptions) (*http.Response, error) {
+	body := osbtk.NewTextRequest(options.Text)
+	_, resp, err := c.api.Log(ctx).TextRequest(*body).Execute()
+	return resp, err
+}
+
+// LogText: Calls the Generator.logText bridge operation.
+//
+// ctx: The request context.
+//
+// returns: The generator log text
+func (c *Generator) LogText(ctx context.Context) (string, *http.Response, error) {
+	value, resp, err := c.api.LogText(ctx).Execute()
+	if err != nil {
+		return "", resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // Random: A deterministic random request.
 //
 // ctx: The request context.
@@ -376,6 +586,56 @@ func (c *Generator) Random(ctx context.Context, options clean.RandomOptions) (fl
 	value, resp, err := c.api.Random(ctx).RandomRequest(*body).Execute()
 	if err != nil {
 		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// RandomInt: An integer random request (`min..max` with an exclusive upper bound).
+//
+// ctx: The request context.
+// options: An integer random request (`min..max` with an exclusive upper bound).
+//
+// returns: A deterministic random integer in min..max
+func (c *Generator) RandomInt(ctx context.Context, options clean.RandomIntOptions) (*osbtk.IntResult, *http.Response, error) {
+	body := osbtk.NewRandomIntRequest(options.Max, options.Min)
+	return c.api.RandomInt(ctx).RandomIntRequest(*body).Execute()
+}
+
+// RandomSeed: Calls the Generator.randomSeed bridge operation.
+//
+// ctx: The request context.
+//
+// returns: The current RNG seed
+func (c *Generator) RandomSeed(ctx context.Context) (*osbtk.SeedResult, *http.Response, error) {
+	return c.api.RandomSeed(ctx).Execute()
+}
+
+// ReadMapsetFile: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The mapset file's text contents
+func (c *Generator) ReadMapsetFile(ctx context.Context, options clean.PathOptions) (string, *http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	value, resp, err := c.api.ReadMapsetFile(ctx).PathRequest(*body).Execute()
+	if err != nil {
+		return "", resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ReadProjectFile: A request carrying a single file path.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The project file's text contents
+func (c *Generator) ReadProjectFile(ctx context.Context, options clean.PathOptions) (string, *http.Response, error) {
+	body := osbtk.NewPathRequest(options.Path)
+	value, resp, err := c.api.ReadProjectFile(ctx).PathRequest(*body).Execute()
+	if err != nil {
+		return "", resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -393,6 +653,17 @@ func (c *Generator) RollbackTransaction(ctx context.Context) (bool, *http.Respon
 	return value.Value, resp, nil
 }
 
+// Seed: Set the deterministic RNG seed.
+//
+// ctx: The request context.
+// options: Set the deterministic RNG seed.
+//
+// returns: The applied RNG seed
+func (c *Generator) Seed(ctx context.Context, options clean.RandomSeedOptions) (*osbtk.SeedResult, *http.Response, error) {
+	body := osbtk.NewRandomSeedRequest(options.Seed)
+	return c.api.Seed(ctx).RandomSeedRequest(*body).Execute()
+}
+
 // SelectBeatmap: A request naming a beatmap difficulty.
 //
 // ctx: The request context.
@@ -406,6 +677,18 @@ func (c *Generator) SelectBeatmap(ctx context.Context, options clean.BeatmapName
 		return false, resp, err
 	}
 	return value.Value, resp, nil
+}
+
+// SetLog: A request carrying a block of text (an effect script, `.osu` or `.osb`).
+//
+// ctx: The request context.
+// options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
+//
+// returns: Acknowledged
+func (c *Generator) SetLog(ctx context.Context, options clean.TextOptions) (*http.Response, error) {
+	body := osbtk.NewTextRequest(options.Text)
+	_, resp, err := c.api.SetLog(ctx).TextRequest(*body).Execute()
+	return resp, err
 }
 
 // SpriteCount: Calls the Generator.spriteCount bridge operation.

@@ -19,6 +19,11 @@ import {
     AudioDurationResultToJSON,
 } from '../models/AudioDurationResult';
 import {
+    type FftFrequencyRequest,
+    FftFrequencyRequestFromJSON,
+    FftFrequencyRequestToJSON,
+} from '../models/FftFrequencyRequest';
+import {
     type FftRequest,
     FftRequestFromJSON,
     FftRequestToJSON,
@@ -33,6 +38,11 @@ import {
     GetFftRequestFromJSON,
     GetFftRequestToJSON,
 } from '../models/GetFftRequest';
+import {
+    type ScalarResult,
+    ScalarResultFromJSON,
+    ScalarResultToJSON,
+} from '../models/ScalarResult';
 
 export interface ApiAudioAPIFftOperationRequest {
     /**
@@ -46,6 +56,13 @@ export interface ApiAudioAPIGetFftOperationRequest {
      * 
      */
     getFftRequest: GetFftRequest;
+}
+
+export interface ApiAudioAPIGetFftFrequencyRequest {
+    /**
+     * 
+     */
+    fftFrequencyRequest: FftFrequencyRequest;
 }
 
 /**
@@ -175,6 +192,51 @@ export class AudioAPI extends runtime.BaseAPI {
      */
     async getFft(getFftRequest: GetFftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FftResult> {
         const response = await this._getFftRaw({ getFftRequest: getFftRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getFftFrequency without sending the request
+     */
+    protected async _getFftFrequencyRequestOpts(requestParameters: ApiAudioAPIGetFftFrequencyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['fftFrequencyRequest'] == null) {
+            throw new runtime.RequiredError(
+                'fftFrequencyRequest',
+                'Required parameter "fftFrequencyRequest" was null or undefined when calling getFftFrequency().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Audio.getFftFrequency`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: FftFrequencyRequestToJSON(requestParameters['fftFrequencyRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _getFftFrequencyRaw(requestParameters: ApiAudioAPIGetFftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._getFftFrequencyRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getFftFrequency(fftFrequencyRequest: FftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._getFftFrequencyRaw({ fftFrequencyRequest: fftFrequencyRequest }, initOverrides);
         return await response.value();
     }
 

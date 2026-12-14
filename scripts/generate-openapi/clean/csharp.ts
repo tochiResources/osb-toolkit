@@ -332,7 +332,7 @@ function emitCSharp(contract: Contract): void {
               result !== 'void'
             );
             overloads.push(
-              `${doc}    public ${overloadResult} ${method}(${parameters}) =>\n        ${method}(new ${option.name} { ${initializer} });`
+              `${doc}    public ${overloadResult} ${method}(${parameters}) =>\n        this.${method}(new ${option.name} { ${initializer} });`
             );
           }
         }

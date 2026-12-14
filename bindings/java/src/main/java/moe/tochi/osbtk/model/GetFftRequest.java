@@ -63,10 +63,40 @@ public class GetFftRequest {
   @javax.annotation.Nullable
   private Easing easing;
 
+  public static final String SERIALIZED_NAME_FLOATING_POINT_VALUES = "floatingPointValues";
+  @SerializedName(SERIALIZED_NAME_FLOATING_POINT_VALUES)
+  @javax.annotation.Nullable
+  private Integer floatingPointValues;
+
+  public static final String SERIALIZED_NAME_FREQUENCY_CUTOFF = "frequencyCutoff";
+  @SerializedName(SERIALIZED_NAME_FREQUENCY_CUTOFF)
+  @javax.annotation.Nullable
+  private Double frequencyCutoff;
+
+  public static final String SERIALIZED_NAME_LENGTH_MULTIPLIER = "lengthMultiplier";
+  @SerializedName(SERIALIZED_NAME_LENGTH_MULTIPLIER)
+  @javax.annotation.Nullable
+  private Integer lengthMultiplier;
+
   public static final String SERIALIZED_NAME_MAGNITUDES = "magnitudes";
   @SerializedName(SERIALIZED_NAME_MAGNITUDES)
   @javax.annotation.Nonnull
   private Integer magnitudes;
+
+  public static final String SERIALIZED_NAME_PATH = "path";
+  @SerializedName(SERIALIZED_NAME_PATH)
+  @javax.annotation.Nullable
+  private String path;
+
+  public static final String SERIALIZED_NAME_SPLIT_CHANNELS = "splitChannels";
+  @SerializedName(SERIALIZED_NAME_SPLIT_CHANNELS)
+  @javax.annotation.Nullable
+  private Boolean splitChannels;
+
+  public static final String SERIALIZED_NAME_STRETCH = "stretch";
+  @SerializedName(SERIALIZED_NAME_STRETCH)
+  @javax.annotation.Nullable
+  private Double stretch;
 
   public static final String SERIALIZED_NAME_TIME = "time";
   @SerializedName(SERIALIZED_NAME_TIME)
@@ -82,7 +112,7 @@ public class GetFftRequest {
   }
 
   /**
-   * A frequency cut-off.
+   * A normalization cut-off fraction in &#x60;0..&#x3D;1&#x60;.
    * @return cutoff
    */
   @javax.annotation.Nullable
@@ -114,6 +144,65 @@ public class GetFftRequest {
   }
 
 
+  public GetFftRequest floatingPointValues(@javax.annotation.Nullable Integer floatingPointValues) {
+    this.floatingPointValues = floatingPointValues;
+    return this;
+  }
+
+  /**
+   * Number of raw FFT floating-point values (default 1024).
+   * minimum: 0
+   * @return floatingPointValues
+   */
+  @javax.annotation.Nullable
+  public Integer getFloatingPointValues() {
+    return floatingPointValues;
+  }
+
+  public void setFloatingPointValues(@javax.annotation.Nullable Integer floatingPointValues) {
+    this.floatingPointValues = floatingPointValues;
+  }
+
+
+  public GetFftRequest frequencyCutoff(@javax.annotation.Nullable Double frequencyCutoff) {
+    this.frequencyCutoff = frequencyCutoff;
+    return this;
+  }
+
+  /**
+   * A frequency cut-off in hertz (enables advanced spectrum sampling).
+   * @return frequencyCutoff
+   */
+  @javax.annotation.Nullable
+  public Double getFrequencyCutoff() {
+    return frequencyCutoff;
+  }
+
+  public void setFrequencyCutoff(@javax.annotation.Nullable Double frequencyCutoff) {
+    this.frequencyCutoff = frequencyCutoff;
+  }
+
+
+  public GetFftRequest lengthMultiplier(@javax.annotation.Nullable Integer lengthMultiplier) {
+    this.lengthMultiplier = lengthMultiplier;
+    return this;
+  }
+
+  /**
+   * Output length multiplier (source default 10 for advanced sampling).
+   * minimum: 0
+   * @return lengthMultiplier
+   */
+  @javax.annotation.Nullable
+  public Integer getLengthMultiplier() {
+    return lengthMultiplier;
+  }
+
+  public void setLengthMultiplier(@javax.annotation.Nullable Integer lengthMultiplier) {
+    this.lengthMultiplier = lengthMultiplier;
+  }
+
+
   public GetFftRequest magnitudes(@javax.annotation.Nonnull Integer magnitudes) {
     this.magnitudes = magnitudes;
     return this;
@@ -131,6 +220,63 @@ public class GetFftRequest {
 
   public void setMagnitudes(@javax.annotation.Nonnull Integer magnitudes) {
     this.magnitudes = magnitudes;
+  }
+
+
+  public GetFftRequest path(@javax.annotation.Nullable String path) {
+    this.path = path;
+    return this;
+  }
+
+  /**
+   * Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
+   * @return path
+   */
+  @javax.annotation.Nullable
+  public String getPath() {
+    return path;
+  }
+
+  public void setPath(@javax.annotation.Nullable String path) {
+    this.path = path;
+  }
+
+
+  public GetFftRequest splitChannels(@javax.annotation.Nullable Boolean splitChannels) {
+    this.splitChannels = splitChannels;
+    return this;
+  }
+
+  /**
+   * Whether to duplicate each bin into separate channel values.
+   * @return splitChannels
+   */
+  @javax.annotation.Nullable
+  public Boolean getSplitChannels() {
+    return splitChannels;
+  }
+
+  public void setSplitChannels(@javax.annotation.Nullable Boolean splitChannels) {
+    this.splitChannels = splitChannels;
+  }
+
+
+  public GetFftRequest stretch(@javax.annotation.Nullable Double stretch) {
+    this.stretch = stretch;
+    return this;
+  }
+
+  /**
+   * Spectrum stretch factor (1.0 by default).
+   * @return stretch
+   */
+  @javax.annotation.Nullable
+  public Double getStretch() {
+    return stretch;
+  }
+
+  public void setStretch(@javax.annotation.Nullable Double stretch) {
+    this.stretch = stretch;
   }
 
 
@@ -165,7 +311,13 @@ public class GetFftRequest {
     GetFftRequest getFftRequest = (GetFftRequest) o;
     return Objects.equals(this.cutoff, getFftRequest.cutoff) &&
         Objects.equals(this.easing, getFftRequest.easing) &&
+        Objects.equals(this.floatingPointValues, getFftRequest.floatingPointValues) &&
+        Objects.equals(this.frequencyCutoff, getFftRequest.frequencyCutoff) &&
+        Objects.equals(this.lengthMultiplier, getFftRequest.lengthMultiplier) &&
         Objects.equals(this.magnitudes, getFftRequest.magnitudes) &&
+        Objects.equals(this.path, getFftRequest.path) &&
+        Objects.equals(this.splitChannels, getFftRequest.splitChannels) &&
+        Objects.equals(this.stretch, getFftRequest.stretch) &&
         Objects.equals(this.time, getFftRequest.time);
   }
 
@@ -175,7 +327,7 @@ public class GetFftRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cutoff, easing, magnitudes, time);
+    return Objects.hash(cutoff, easing, floatingPointValues, frequencyCutoff, lengthMultiplier, magnitudes, path, splitChannels, stretch, time);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -191,7 +343,13 @@ public class GetFftRequest {
     sb.append("class GetFftRequest {\n");
     sb.append("    cutoff: ").append(toIndentedString(cutoff)).append("\n");
     sb.append("    easing: ").append(toIndentedString(easing)).append("\n");
+    sb.append("    floatingPointValues: ").append(toIndentedString(floatingPointValues)).append("\n");
+    sb.append("    frequencyCutoff: ").append(toIndentedString(frequencyCutoff)).append("\n");
+    sb.append("    lengthMultiplier: ").append(toIndentedString(lengthMultiplier)).append("\n");
     sb.append("    magnitudes: ").append(toIndentedString(magnitudes)).append("\n");
+    sb.append("    path: ").append(toIndentedString(path)).append("\n");
+    sb.append("    splitChannels: ").append(toIndentedString(splitChannels)).append("\n");
+    sb.append("    stretch: ").append(toIndentedString(stretch)).append("\n");
     sb.append("    time: ").append(toIndentedString(time)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -211,7 +369,7 @@ public class GetFftRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cutoff", "easing", "magnitudes", "time"));
+    openapiFields = new HashSet<String>(Arrays.asList("cutoff", "easing", "floatingPointValues", "frequencyCutoff", "lengthMultiplier", "magnitudes", "path", "splitChannels", "stretch", "time"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("magnitudes", "time"));
@@ -248,6 +406,9 @@ public class GetFftRequest {
       // validate the optional field `easing`
       if (jsonObj.get("easing") != null && !jsonObj.get("easing").isJsonNull()) {
         Easing.validateJsonElement(jsonObj.get("easing"));
+      }
+      if ((jsonObj.get("path") != null && !jsonObj.get("path").isJsonNull()) && !jsonObj.get("path").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("path").toString()));
       }
   }
 

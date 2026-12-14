@@ -78,27 +78,29 @@ pub use osb_runtime::mapset::OszManifest;
 pub use request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
-    CurveSampleRequest, EasingValueRequest, FftRequest, GetFftRequest, GetOriginVectorRequest,
-    HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomRequest, SampleExcludeRequest,
-    SampleHandleRequest, Scene3dGenerateRequest, SegmentAddIndexRequest,
+    CurveSampleRequest, EasingValueRequest, FftFrequencyRequest, FftRequest,
+    GeneratorContextRequest, GetFftRequest, GetOriginVectorRequest, HandleRequest,
+    InScreenBoundsRequest, LayerHandleRequest, RandomIntRequest, RandomRequest, RandomSeedRequest,
+    SampleExcludeRequest, SampleHandleRequest, Scene3dGenerateRequest, SegmentAddIndexRequest,
     SegmentChangePositionRequest, SegmentRequest, SegmentReverseDepthRequest, SimplifyRequest,
     SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
     SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, StartLoopGroupRequest,
     StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 pub use response::{
-    AudioDurationResult, BoolResult, EasingResult, ErrorResult, FftResult, ImportOsbResult,
-    LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult,
-    SegmentCleanResult, SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult,
-    StringResult, VersionResult,
+    AudioDurationResult, BitmapInfo, BoolResult, EasingResult, ErrorResult, FftResult,
+    ImportOsbResult, IntResult, LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult,
+    RandomResult, ScalarResult, SeedResult, SegmentCleanResult, SegmentDiscardResult,
+    SegmentIndexesResult, SpriteCountResult, StringResult, VersionResult,
 };
 pub use runtime_classes::{
     BeatmapBpmResult, BeatmapCountResult, BeatmapHitObjectCountResult, BeatmapNameRequest,
     BeatmapTimeRequest, BeatmapValueRequest, BeatmapsResult, ControlPointBpmResult,
     ControlPointInheritedResult, ControlPointValueRequest, ControlPointsResult,
     DiagnoseBeatmapRequest, DiagnoseStoryboardRequest, DiagnosticsReportResult,
-    DifficultyRangeRequest, FrameIndexResult, HitObjectsResult, OptionalControlPointResult,
-    TimingPointsResult, TimingTick, TimingTickRequest, TimingTickSpanRequest, TimingTicksResult,
+    DifficultyRangeRequest, FrameIndexResult, GeneratorContextInfo, HitObjectsResult,
+    OptionalControlPointResult, TimingPointsResult, TimingTick, TimingTickRequest,
+    TimingTickSpanRequest, TimingTicksResult,
 };
 pub use scene_ops::{
     Camera3dCreateRequest, GeneratorSegmentRequest, Line2dCreateRequest, Line3dCreateRequest,

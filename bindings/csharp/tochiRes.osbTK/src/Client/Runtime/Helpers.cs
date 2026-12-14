@@ -26,7 +26,7 @@ public sealed class Helpers
     /// <param name="Name">The helper name, e.g. `flatten`, `orbit`, `selectCommands`.</param>
     /// <returns>The shared motion-graphics helper's result</returns>
     public object Call(string Name) =>
-        Call(new HelperOptions { Name = Name });
+        this.Call(new HelperOptions { Name = Name });
 
     /// <summary>
     /// A motion-graphics helper call: a helper `name` plus its input.
@@ -35,7 +35,7 @@ public sealed class Helpers
     /// <param name="Input">The helper's input (a keyframe channel, a command list, or its parameters).</param>
     /// <returns>The shared motion-graphics helper's result</returns>
     public object Call(string Name, object Input) =>
-        Call(new HelperOptions { Name = Name, Input = Input });
+        this.Call(new HelperOptions { Name = Name, Input = Input });
 
     /// <summary>
     /// A motion-graphics helper call: a helper `name` plus its input.
@@ -50,7 +50,7 @@ public sealed class Helpers
     /// <param name="Name">The helper name, e.g. `flatten`, `orbit`, `selectCommands`.</param>
     /// <returns>The helper's result (a command list or scalar)</returns>
     public object Commands(string Name) =>
-        Commands(new HelperOptions { Name = Name });
+        this.Commands(new HelperOptions { Name = Name });
 
     /// <summary>
     /// A motion-graphics helper call: a helper `name` plus its input.
@@ -59,7 +59,7 @@ public sealed class Helpers
     /// <param name="Input">The helper's input (a keyframe channel, a command list, or its parameters).</param>
     /// <returns>The helper's result (a command list or scalar)</returns>
     public object Commands(string Name, object Input) =>
-        Commands(new HelperOptions { Name = Name, Input = Input });
+        this.Commands(new HelperOptions { Name = Name, Input = Input });
 
     /// <summary>
     /// A motion-graphics helper call: a helper `name` plus its input.
@@ -74,7 +74,7 @@ public sealed class Helpers
     /// <param name="Name">The helper name, e.g. `flatten`, `orbit`, `selectCommands`.</param>
     /// <returns>The helper's result (a keyframe channel or vectors)</returns>
     public object Keyframes(string Name) =>
-        Keyframes(new HelperOptions { Name = Name });
+        this.Keyframes(new HelperOptions { Name = Name });
 
     /// <summary>
     /// A motion-graphics helper call: a helper `name` plus its input.
@@ -83,7 +83,7 @@ public sealed class Helpers
     /// <param name="Input">The helper's input (a keyframe channel, a command list, or its parameters).</param>
     /// <returns>The helper's result (a keyframe channel or vectors)</returns>
     public object Keyframes(string Name, object Input) =>
-        Keyframes(new HelperOptions { Name = Name, Input = Input });
+        this.Keyframes(new HelperOptions { Name = Name, Input = Input });
 
     /// <summary>
     /// A motion-graphics helper call: a helper `name` plus its input.

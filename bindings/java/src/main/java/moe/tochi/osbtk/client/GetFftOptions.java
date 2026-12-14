@@ -8,7 +8,7 @@ import java.util.List;
  */
 public final class GetFftOptions {
     /**
-     * A frequency cut-off.
+     * A normalization cut-off fraction in `0..=1`.
      */
     public final Double cutoff;
     /**
@@ -16,9 +16,34 @@ public final class GetFftOptions {
      */
     public final Easing easing;
     /**
+     * Number of raw FFT floating-point values (default 1024).
+     */
+    public final Integer floatingPointValues;
+    /**
+     * A frequency cut-off in hertz (enables advanced spectrum sampling).
+     */
+    public final Double frequencyCutoff;
+    /**
+     * Output length multiplier (source default 10 for advanced sampling).
+     */
+    public final Integer lengthMultiplier;
+    /**
      * Number of frequency bins.
      */
     public final Integer magnitudes;
+    /**
+     * Optional audio path (relative to the mapset root) to sample instead of
+     * the loaded audio.
+     */
+    public final String path;
+    /**
+     * Whether to duplicate each bin into separate channel values.
+     */
+    public final Boolean splitChannels;
+    /**
+     * Spectrum stretch factor (1.0 by default).
+     */
+    public final Double stretch;
     /**
      * Sample time in milliseconds.
      */
@@ -27,7 +52,13 @@ public final class GetFftOptions {
     private GetFftOptions(Builder builder) {
         this.cutoff = builder.cutoff;
         this.easing = builder.easing;
+        this.floatingPointValues = builder.floatingPointValues;
+        this.frequencyCutoff = builder.frequencyCutoff;
+        this.lengthMultiplier = builder.lengthMultiplier;
         this.magnitudes = builder.magnitudes;
+        this.path = builder.path;
+        this.splitChannels = builder.splitChannels;
+        this.stretch = builder.stretch;
         this.time = builder.time;
     }
 
@@ -38,7 +69,13 @@ public final class GetFftOptions {
     public static final class Builder {
         private Double cutoff;
         private Easing easing;
+        private Integer floatingPointValues;
+        private Double frequencyCutoff;
+        private Integer lengthMultiplier;
         private Integer magnitudes;
+        private String path;
+        private Boolean splitChannels;
+        private Double stretch;
         private Double time;
 
         public Builder cutoff(Double value) {
@@ -51,8 +88,38 @@ public final class GetFftOptions {
             return this;
         }
 
+        public Builder floatingPointValues(Integer value) {
+            this.floatingPointValues = value;
+            return this;
+        }
+
+        public Builder frequencyCutoff(Double value) {
+            this.frequencyCutoff = value;
+            return this;
+        }
+
+        public Builder lengthMultiplier(Integer value) {
+            this.lengthMultiplier = value;
+            return this;
+        }
+
         public Builder magnitudes(Integer value) {
             this.magnitudes = value;
+            return this;
+        }
+
+        public Builder path(String value) {
+            this.path = value;
+            return this;
+        }
+
+        public Builder splitChannels(Boolean value) {
+            this.splitChannels = value;
+            return this;
+        }
+
+        public Builder stretch(Double value) {
+            this.stretch = value;
             return this;
         }
 

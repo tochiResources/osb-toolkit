@@ -27,7 +27,7 @@ public sealed class Orientation
     /// <param name="Orientation">The orientation algorithm.</param>
     /// <returns>The resolved screen rotation and scale</returns>
     public Model.ResolvedSpriteOutput Resolve(Model.ProjectionContextInput Context, Model.SpriteOrientationInput Orientation) =>
-        Resolve(new OrientationResolveOptions { Context = Context, Orientation = Orientation });
+        this.Resolve(new OrientationResolveOptions { Context = Context, Orientation = Orientation });
 
     /// <summary>
     /// An `Orientation.resolve` request.

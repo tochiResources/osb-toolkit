@@ -27,7 +27,7 @@ public sealed class Core
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
     /// <returns>The eased value</returns>
     public double ApplyEasing(Model.Easing Easing, double T) =>
-        ApplyEasing(new ApplyEasingOptions { Easing = Easing, T = T });
+        this.ApplyEasing(new ApplyEasingOptions { Easing = Easing, T = T });
 
     /// <summary>
     /// An easing evaluation request.
@@ -42,7 +42,7 @@ public sealed class Core
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
     /// <returns>The eased value (named easing or cubic-bezier)</returns>
     public double EasingValue(double T) =>
-        EasingValue(new EasingValueOptions { T = T });
+        this.EasingValue(new EasingValueOptions { T = T });
 
     /// <summary>
     /// A named-or-custom easing evaluation request.
@@ -51,7 +51,7 @@ public sealed class Core
     /// <param name="Easing">A named easing (used when `cubicBezier` is absent).</param>
     /// <returns>The eased value (named easing or cubic-bezier)</returns>
     public double EasingValue(double T, Model.Easing? Easing) =>
-        EasingValue(new EasingValueOptions { T = T, Easing = Easing });
+        this.EasingValue(new EasingValueOptions { T = T, Easing = Easing });
 
     /// <summary>
     /// A named-or-custom easing evaluation request.
@@ -61,7 +61,7 @@ public sealed class Core
     /// <param name="CubicBezier">A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.</param>
     /// <returns>The eased value (named easing or cubic-bezier)</returns>
     public double EasingValue(double T, Model.Easing? Easing, List<double> CubicBezier) =>
-        EasingValue(new EasingValueOptions { T = T, Easing = Easing, CubicBezier = CubicBezier });
+        this.EasingValue(new EasingValueOptions { T = T, Easing = Easing, CubicBezier = CubicBezier });
 
     /// <summary>
     /// A named-or-custom easing evaluation request.
@@ -78,7 +78,7 @@ public sealed class Core
     /// <param name="Height">The sprite height.</param>
     /// <returns>The anchor offset for the origin</returns>
     public Model.Vector2 GetOriginVector(Model.OsbOrigin Origin, double Width, double Height) =>
-        GetOriginVector(new GetOriginVectorOptions { Origin = Origin, Width = Width, Height = Height });
+        this.GetOriginVector(new GetOriginVectorOptions { Origin = Origin, Width = Width, Height = Height });
 
     /// <summary>
     /// The anchor offset for an origin.
@@ -96,7 +96,7 @@ public sealed class Core
     /// <param name="Origin">The anchor offset (from `GetOriginVector`).</param>
     /// <returns>Whether the sprite's bounds intersect the screen</returns>
     public bool InScreenBounds(Model.Vector2 Position, Model.Vector2 Size, double Rotation, Model.Vector2 Origin) =>
-        InScreenBounds(new InScreenBoundsOptions { Position = Position, Size = Size, Rotation = Rotation, Origin = Origin });
+        this.InScreenBounds(new InScreenBoundsOptions { Position = Position, Size = Size, Rotation = Rotation, Origin = Origin });
 
     /// <summary>
     /// Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
@@ -111,7 +111,7 @@ public sealed class Core
     /// <param name="Name">The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.</param>
     /// <returns>The stateless math result</returns>
     public Model.MathResult Math(string Name) =>
-        Math(new MathOptions { Name = Name });
+        this.Math(new MathOptions { Name = Name });
 
     /// <summary>
     /// A stateless math operation: a function name plus its positional arguments.
@@ -120,7 +120,7 @@ public sealed class Core
     /// <param name="Args">The positional arguments (numbers, vectors, matrices, quaternions, ...).</param>
     /// <returns>The stateless math result</returns>
     public Model.MathResult Math(string Name, List<object> Args) =>
-        Math(new MathOptions { Name = Name, Args = Args });
+        this.Math(new MathOptions { Name = Name, Args = Args });
 
     /// <summary>
     /// A stateless math operation: a function name plus its positional arguments.

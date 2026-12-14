@@ -17,18 +17,35 @@ pub struct Context {
     beatmap_index: Option<usize>,
     audio: Option<AudioBuffer>,
     asset_root: Option<PathBuf>,
+    project_root: Option<PathBuf>,
+    storyboard_folder: String,
+    script_name: String,
+    base_name: String,
+    multithreaded: bool,
+    dependencies: Vec<String>,
+    log: String,
     rng: Rng,
+    seed_value: u64,
 }
 
 impl Context {
     pub fn new(width: f32, height: f32) -> Self {
+        let seed_value = 0x9E37_79B9_7F4A_7C15;
         Context {
             resolution: Vec2::new(width as f64, height as f64),
             beatmaps: Vec::new(),
             beatmap_index: None,
             audio: None,
             asset_root: None,
-            rng: Rng::new(0x9E37_79B9_7F4A_7C15),
+            project_root: None,
+            storyboard_folder: "sb".to_string(),
+            script_name: String::new(),
+            base_name: String::new(),
+            multithreaded: false,
+            dependencies: Vec::new(),
+            log: String::new(),
+            rng: Rng::new(seed_value),
+            seed_value,
         }
     }
 
@@ -75,6 +92,91 @@ impl Context {
         self.asset_root = Some(root.into());
     }
 
+    /// Sets the project root directory.
+    pub fn set_project_root(&mut self, root: impl Into<PathBuf>) {
+        self.project_root = Some(root.into());
+    }
+
+    /// Sets the storyboard folder name (default `sb`).
+    pub fn set_storyboard_folder(&mut self, folder: impl Into<String>) {
+        self.storyboard_folder = folder.into();
+    }
+
+    /// Sets the script display name and base identifier.
+    pub fn set_script_info(&mut self, name: impl Into<String>, base_name: impl Into<String>) {
+        self.script_name = name.into();
+        self.base_name = base_name.into();
+    }
+
+    /// Sets the multithreaded flag.
+    pub fn set_multithreaded(&mut self, value: bool) {
+        self.multithreaded = value;
+    }
+
+    pub fn is_multithreaded(&self) -> bool {
+        self.multithreaded
+    }
+
+    pub fn script_name(&self) -> &str {
+        &self.script_name
+    }
+
+    pub fn base_name(&self) -> &str {
+        &self.base_name
+    }
+
+    pub fn storyboard_folder(&self) -> &str {
+        &self.storyboard_folder
+    }
+
+    pub fn project_path(&self) -> String {
+        self.project_root
+            .as_ref()
+            .map(|path| path.to_string_lossy().into_owned())
+            .unwrap_or_default()
+    }
+
+    pub fn mapset_path(&self) -> String {
+        self.asset_root
+            .as_ref()
+            .map(|path| path.to_string_lossy().into_owned())
+            .unwrap_or_default()
+    }
+
+    /// Registers a dependency path for watcher-style invalidation queries.
+    pub fn add_dependency(&mut self, path: impl Into<String>) {
+        let path = path.into();
+        if !path.is_empty() && !self.dependencies.contains(&path) {
+            self.dependencies.push(path);
+        }
+    }
+
+    /// Whether `path` has been registered as a dependency.
+    pub fn is_watched(&self, path: &str) -> bool {
+        self.dependencies.iter().any(|entry| entry == path)
+    }
+
+    pub fn dependencies(&self) -> &[String] {
+        &self.dependencies
+    }
+
+    /// Appends a line to the generator log.
+    pub fn append_log(&mut self, message: impl AsRef<str>) {
+        self.log.push_str(message.as_ref());
+        self.log.push('\n');
+    }
+
+    /// Replaces the generator log with a single line.
+    pub fn set_log(&mut self, message: impl AsRef<str>) {
+        self.log.clear();
+        self.log.push_str(message.as_ref());
+        self.log.push('\n');
+    }
+
+    pub fn log(&self) -> &str {
+        &self.log
+    }
+
     pub fn beatmap(&self) -> Option<&Beatmap> {
         self.beatmap_index
             .and_then(|index| self.beatmaps.get(index))
@@ -111,6 +213,28 @@ impl Context {
             .unwrap_or(0.0)
     }
 
+    fn resolve_asset(&self, path: &str) -> PathBuf {
+        match &self.asset_root {
+            Some(root) => root.join(path),
+            None => PathBuf::from(path),
+        }
+    }
+
+    fn resolve_project(&self, path: &str) -> PathBuf {
+        match &self.project_root {
+            Some(root) => root.join(path),
+            None => PathBuf::from(path),
+        }
+    }
+
+    fn load_audio(&self, path: Option<&str>) -> Option<AudioBuffer> {
+        if let Some(path) = path.filter(|path| !path.is_empty()) {
+            let resolved = self.resolve_asset(path);
+            return AudioBuffer::from_wav_file(resolved).ok();
+        }
+        self.audio.clone()
+    }
+
     /// FFT magnitudes at `time`; the optional path is
     /// accepted for signature compatibility and ignored for the single buffer.
     /// `magnitudes` is `f64` so generated code can pass a configurable directly.
@@ -118,40 +242,105 @@ impl Context {
         &self,
         time_ms: f64,
         magnitudes: f64,
-        _path: Option<&str>,
+        path: Option<&str>,
         easing: Easing,
         cutoff: f64,
     ) -> Vec<f64> {
         let count = magnitudes.max(0.0) as usize;
-        self.audio
-            .as_ref()
+        self.load_audio(path)
             .map(|audio| audio.get_fft(time_ms, count, easing, cutoff))
             .unwrap_or_else(|| vec![0.0; count])
+    }
+
+    /// Advanced FFT sampling with source-compatible options.
+    #[allow(clippy::too_many_arguments)]
+    pub fn get_fft_advanced(
+        &self,
+        time_ms: f64,
+        magnitudes: f64,
+        path: Option<&str>,
+        easing: Easing,
+        frequency_cutoff_hz: f64,
+        split_channels: bool,
+        stretch: f64,
+        floating_point_values: usize,
+        length_multiplier: usize,
+    ) -> Vec<f64> {
+        let count = magnitudes.max(0.0) as usize;
+        let result_len = count * length_multiplier.max(1);
+        self.load_audio(path)
+            .map(|audio| {
+                audio.get_fft_advanced(
+                    time_ms,
+                    count,
+                    easing,
+                    frequency_cutoff_hz,
+                    split_channels,
+                    stretch,
+                    floating_point_values,
+                    length_multiplier,
+                )
+            })
+            .unwrap_or_else(|| vec![0.0; result_len])
+    }
+
+    /// The FFT frequency: `custom_frequency` when positive, otherwise the
+    /// sample rate of the loaded audio (or the WAV at `path`).
+    pub fn fft_frequency(&self, path: Option<&str>, custom_frequency: f64) -> f64 {
+        if custom_frequency > 0.0 {
+            return custom_frequency;
+        }
+        self.load_audio(path)
+            .map(|audio| audio.frequency())
+            .unwrap_or(44_100.0)
+    }
+
+    pub fn audio_sample_rate(&self) -> f64 {
+        self.audio
+            .as_ref()
+            .map(AudioBuffer::frequency)
+            .unwrap_or(0.0)
     }
 
     /// The mapset image dimensions. Returns a
     /// zero-sized bitmap when the file cannot be read, matching "no asset".
     pub fn get_mapset_bitmap<P: AsRef<str>>(&self, path: P) -> Bitmap {
-        let path = path.as_ref();
-        let resolved = match &self.asset_root {
-            Some(root) => root.join(path),
-            None => PathBuf::from(path),
-        };
-        Bitmap::from_file(resolved).unwrap_or_default()
+        Bitmap::from_file(self.resolve_asset(path.as_ref())).unwrap_or_default()
+    }
+
+    /// The project image dimensions.
+    pub fn get_project_bitmap<P: AsRef<str>>(&self, path: P) -> Bitmap {
+        Bitmap::from_file(self.resolve_project(path.as_ref())).unwrap_or_default()
+    }
+
+    /// The image dimensions for an arbitrary path.
+    pub fn get_bitmap<P: AsRef<str>>(&self, path: P) -> Bitmap {
+        Bitmap::from_file(path.as_ref()).unwrap_or_default()
     }
 
     /// Reads a text asset, resolving relative paths against the asset root
     /// (used by the `.osb` importer's `OpenProjectFile` equivalent).
     pub fn read_text(&self, path: &str) -> Option<String> {
-        let resolved = match &self.asset_root {
-            Some(root) => root.join(path),
-            None => PathBuf::from(path),
-        };
-        osb_core::io::read_string(resolved).ok()
+        osb_core::io::read_string(self.resolve_asset(path)).ok()
+    }
+
+    /// Reads a project text file.
+    pub fn read_project_file(&self, path: &str) -> Option<String> {
+        osb_core::io::read_string(self.resolve_project(path)).ok()
+    }
+
+    /// Reads a mapset text file.
+    pub fn read_mapset_file(&self, path: &str) -> Option<String> {
+        self.read_text(path)
     }
 
     pub fn seed(&mut self, seed: u64) {
+        self.seed_value = seed;
         self.rng = Rng::new(seed);
+    }
+
+    pub fn current_seed(&self) -> u64 {
+        self.seed_value
     }
 
     /// Deterministic float in `min..max`.

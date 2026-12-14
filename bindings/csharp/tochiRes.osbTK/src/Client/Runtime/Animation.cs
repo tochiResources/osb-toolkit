@@ -32,7 +32,7 @@ public class Animation : Sprite
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The active animation frame</returns>
     public Model.FrameIndexResult FrameAt(double Time) =>
-        FrameAt(new SpriteTimeOptions { Time = Time });
+        this.FrameAt(new SpriteTimeOptions { Time = Time });
 
     /// <summary>
     /// A sprite handle pair plus a sample time.
@@ -59,7 +59,7 @@ public class Animation : Sprite
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The frame-numbered texture path at the time</returns>
     public string TexturePathAt(double Time) =>
-        TexturePathAt(new SpriteTimeOptions { Time = Time });
+        this.TexturePathAt(new SpriteTimeOptions { Time = Time });
 
     /// <summary>
     /// A sprite handle pair plus a sample time.

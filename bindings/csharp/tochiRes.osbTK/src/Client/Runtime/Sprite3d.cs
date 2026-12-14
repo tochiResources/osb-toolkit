@@ -26,7 +26,7 @@ public sealed class Sprite3d
     /// <param name="TexturePath">The sprite texture path.</param>
     /// <returns>A new 3D sprite node</returns>
     public Model.Node3dInput Create(string TexturePath) =>
-        Create(new Sprite3dCreateOptions { TexturePath = TexturePath });
+        this.Create(new Sprite3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
     /// A `Sprite3d.create` request.
@@ -35,7 +35,7 @@ public sealed class Sprite3d
     /// <param name="Additive">Whether the sprite composites additively.</param>
     /// <returns>A new 3D sprite node</returns>
     public Model.Node3dInput Create(string TexturePath, bool? Additive) =>
-        Create(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive });
+        this.Create(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive });
 
     /// <summary>
     /// A `Sprite3d.create` request.
@@ -45,7 +45,7 @@ public sealed class Sprite3d
     /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
     /// <returns>A new 3D sprite node</returns>
     public Model.Node3dInput Create(string TexturePath, bool? Additive, int? Origin) =>
-        Create(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, Origin = Origin });
+        this.Create(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, Origin = Origin });
 
     /// <summary>
     /// A `Sprite3d.create` request.

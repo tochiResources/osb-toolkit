@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.easing import Easing
@@ -29,11 +29,17 @@ class GetFftRequest(BaseModel):
     """
     An FFT request against the runtime's loaded audio.
     """ # noqa: E501
-    cutoff: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="A frequency cut-off.")
+    cutoff: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="A normalization cut-off fraction in `0..=1`.")
     easing: Optional[Easing] = Field(default=None, description="The easing applied across the bins.")
+    floating_point_values: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Number of raw FFT floating-point values (default 1024).", alias="floatingPointValues")
+    frequency_cutoff: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="A frequency cut-off in hertz (enables advanced spectrum sampling).", alias="frequencyCutoff")
+    length_multiplier: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Output length multiplier (source default 10 for advanced sampling).", alias="lengthMultiplier")
     magnitudes: Annotated[int, Field(strict=True, ge=0)] = Field(description="Number of frequency bins.")
+    path: Optional[StrictStr] = Field(default=None, description="Optional audio path (relative to the mapset root) to sample instead of the loaded audio.")
+    split_channels: Optional[StrictBool] = Field(default=None, description="Whether to duplicate each bin into separate channel values.", alias="splitChannels")
+    stretch: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Spectrum stretch factor (1.0 by default).")
     time: Union[StrictFloat, StrictInt] = Field(description="Sample time in milliseconds.")
-    __properties: ClassVar[List[str]] = ["cutoff", "easing", "magnitudes", "time"]
+    __properties: ClassVar[List[str]] = ["cutoff", "easing", "floatingPointValues", "frequencyCutoff", "lengthMultiplier", "magnitudes", "path", "splitChannels", "stretch", "time"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +90,36 @@ class GetFftRequest(BaseModel):
         if self.easing is None and "easing" in self.model_fields_set:
             _dict['easing'] = None
 
+        # set to None if floating_point_values (nullable) is None
+        # and model_fields_set contains the field
+        if self.floating_point_values is None and "floating_point_values" in self.model_fields_set:
+            _dict['floatingPointValues'] = None
+
+        # set to None if frequency_cutoff (nullable) is None
+        # and model_fields_set contains the field
+        if self.frequency_cutoff is None and "frequency_cutoff" in self.model_fields_set:
+            _dict['frequencyCutoff'] = None
+
+        # set to None if length_multiplier (nullable) is None
+        # and model_fields_set contains the field
+        if self.length_multiplier is None and "length_multiplier" in self.model_fields_set:
+            _dict['lengthMultiplier'] = None
+
+        # set to None if path (nullable) is None
+        # and model_fields_set contains the field
+        if self.path is None and "path" in self.model_fields_set:
+            _dict['path'] = None
+
+        # set to None if split_channels (nullable) is None
+        # and model_fields_set contains the field
+        if self.split_channels is None and "split_channels" in self.model_fields_set:
+            _dict['splitChannels'] = None
+
+        # set to None if stretch (nullable) is None
+        # and model_fields_set contains the field
+        if self.stretch is None and "stretch" in self.model_fields_set:
+            _dict['stretch'] = None
+
         return _dict
 
     @classmethod
@@ -98,7 +134,13 @@ class GetFftRequest(BaseModel):
         _obj = cls.model_validate({
             "cutoff": obj.get("cutoff"),
             "easing": obj.get("easing"),
+            "floatingPointValues": obj.get("floatingPointValues"),
+            "frequencyCutoff": obj.get("frequencyCutoff"),
+            "lengthMultiplier": obj.get("lengthMultiplier"),
             "magnitudes": obj.get("magnitudes"),
+            "path": obj.get("path"),
+            "splitChannels": obj.get("splitChannels"),
+            "stretch": obj.get("stretch"),
             "time": obj.get("time")
         })
         return _obj

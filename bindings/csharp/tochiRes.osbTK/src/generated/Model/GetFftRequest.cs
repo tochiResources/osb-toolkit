@@ -49,24 +49,57 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GetFftRequest" /> class.
         /// </summary>
-        /// <param name="cutoff">A frequency cut-off..</param>
+        /// <param name="cutoff">A normalization cut-off fraction in &#x60;0..&#x3D;1&#x60;..</param>
         /// <param name="easing">The easing applied across the bins..</param>
+        /// <param name="floatingPointValues">Number of raw FFT floating-point values (default 1024)..</param>
+        /// <param name="frequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling)..</param>
+        /// <param name="lengthMultiplier">Output length multiplier (source default 10 for advanced sampling)..</param>
         /// <param name="magnitudes">Number of frequency bins. (required).</param>
+        /// <param name="path">Optional audio path (relative to the mapset root) to sample instead of the loaded audio..</param>
+        /// <param name="splitChannels">Whether to duplicate each bin into separate channel values..</param>
+        /// <param name="stretch">Spectrum stretch factor (1.0 by default)..</param>
         /// <param name="time">Sample time in milliseconds. (required).</param>
-        public GetFftRequest(double? cutoff = default, Easing? easing = default, int magnitudes = default, double time = default)
+        public GetFftRequest(double? cutoff = default, Easing? easing = default, int? floatingPointValues = default, double? frequencyCutoff = default, int? lengthMultiplier = default, int magnitudes = default, string path = default, bool? splitChannels = default, double? stretch = default, double time = default)
         {
             this.Magnitudes = magnitudes;
             this.Time = time;
             this.Cutoff = cutoff;
             this.Easing = easing;
+            this.FloatingPointValues = floatingPointValues;
+            this.FrequencyCutoff = frequencyCutoff;
+            this.LengthMultiplier = lengthMultiplier;
+            this.Path = path;
+            this.SplitChannels = splitChannels;
+            this.Stretch = stretch;
         }
 
         /// <summary>
-        /// A frequency cut-off.
+        /// A normalization cut-off fraction in &#x60;0..&#x3D;1&#x60;.
         /// </summary>
-        /// <value>A frequency cut-off.</value>
+        /// <value>A normalization cut-off fraction in &#x60;0..&#x3D;1&#x60;.</value>
         [DataMember(Name = "cutoff", EmitDefaultValue = true)]
         public double? Cutoff { get; set; }
+
+        /// <summary>
+        /// Number of raw FFT floating-point values (default 1024).
+        /// </summary>
+        /// <value>Number of raw FFT floating-point values (default 1024).</value>
+        [DataMember(Name = "floatingPointValues", EmitDefaultValue = true)]
+        public int? FloatingPointValues { get; set; }
+
+        /// <summary>
+        /// A frequency cut-off in hertz (enables advanced spectrum sampling).
+        /// </summary>
+        /// <value>A frequency cut-off in hertz (enables advanced spectrum sampling).</value>
+        [DataMember(Name = "frequencyCutoff", EmitDefaultValue = true)]
+        public double? FrequencyCutoff { get; set; }
+
+        /// <summary>
+        /// Output length multiplier (source default 10 for advanced sampling).
+        /// </summary>
+        /// <value>Output length multiplier (source default 10 for advanced sampling).</value>
+        [DataMember(Name = "lengthMultiplier", EmitDefaultValue = true)]
+        public int? LengthMultiplier { get; set; }
 
         /// <summary>
         /// Number of frequency bins.
@@ -74,6 +107,27 @@ namespace tochiRes.osbTK.Model
         /// <value>Number of frequency bins.</value>
         [DataMember(Name = "magnitudes", IsRequired = true, EmitDefaultValue = true)]
         public int Magnitudes { get; set; }
+
+        /// <summary>
+        /// Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
+        /// </summary>
+        /// <value>Optional audio path (relative to the mapset root) to sample instead of the loaded audio.</value>
+        [DataMember(Name = "path", EmitDefaultValue = true)]
+        public string Path { get; set; }
+
+        /// <summary>
+        /// Whether to duplicate each bin into separate channel values.
+        /// </summary>
+        /// <value>Whether to duplicate each bin into separate channel values.</value>
+        [DataMember(Name = "splitChannels", EmitDefaultValue = true)]
+        public bool? SplitChannels { get; set; }
+
+        /// <summary>
+        /// Spectrum stretch factor (1.0 by default).
+        /// </summary>
+        /// <value>Spectrum stretch factor (1.0 by default).</value>
+        [DataMember(Name = "stretch", EmitDefaultValue = true)]
+        public double? Stretch { get; set; }
 
         /// <summary>
         /// Sample time in milliseconds.
@@ -92,7 +146,13 @@ namespace tochiRes.osbTK.Model
             sb.Append("class GetFftRequest {\n");
             sb.Append("  Cutoff: ").Append(Cutoff).Append("\n");
             sb.Append("  Easing: ").Append(Easing).Append("\n");
+            sb.Append("  FloatingPointValues: ").Append(FloatingPointValues).Append("\n");
+            sb.Append("  FrequencyCutoff: ").Append(FrequencyCutoff).Append("\n");
+            sb.Append("  LengthMultiplier: ").Append(LengthMultiplier).Append("\n");
             sb.Append("  Magnitudes: ").Append(Magnitudes).Append("\n");
+            sb.Append("  Path: ").Append(Path).Append("\n");
+            sb.Append("  SplitChannels: ").Append(SplitChannels).Append("\n");
+            sb.Append("  Stretch: ").Append(Stretch).Append("\n");
             sb.Append("  Time: ").Append(Time).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -114,6 +174,18 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // FloatingPointValues (int?) minimum
+            if (this.FloatingPointValues < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for FloatingPointValues, must be a value greater than or equal to 0.", new [] { "FloatingPointValues" });
+            }
+
+            // LengthMultiplier (int?) minimum
+            if (this.LengthMultiplier < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for LengthMultiplier, must be a value greater than or equal to 0.", new [] { "LengthMultiplier" });
+            }
+
             // Magnitudes (int) minimum
             if (this.Magnitudes < (int)0)
             {

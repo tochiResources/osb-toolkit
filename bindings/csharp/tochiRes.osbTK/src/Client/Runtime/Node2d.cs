@@ -27,7 +27,7 @@ public sealed class Node2d
     /// <param name="Node">The node to update.</param>
     /// <returns>The updated 2D node</returns>
     public Model.Node2dInput AddChild(Model.Node2dInput Child, Model.Node2dInput Node) =>
-        AddChild(new Node2dAddChildOptions { Child = Child, Node = Node });
+        this.AddChild(new Node2dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
     /// A `Node2d.addChild` request.
@@ -41,7 +41,7 @@ public sealed class Node2d
     /// </summary>
     /// <returns>An empty 2D group node</returns>
     public Model.Node2dInput Create() =>
-        Create(new Node2dCreateOptions {  });
+        this.Create(new Node2dCreateOptions {  });
 
     /// <summary>
     /// A `Node2d.create` request.
@@ -49,7 +49,7 @@ public sealed class Node2d
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <returns>An empty 2D group node</returns>
     public Model.Node2dInput Create(Model.OsbLayer? Layer) =>
-        Create(new Node2dCreateOptions { Layer = Layer });
+        this.Create(new Node2dCreateOptions { Layer = Layer });
 
     /// <summary>
     /// A `Node2d.create` request.
@@ -58,7 +58,7 @@ public sealed class Node2d
     /// <param name="Name">A label for debugging.</param>
     /// <returns>An empty 2D group node</returns>
     public Model.Node2dInput Create(Model.OsbLayer? Layer, string Name) =>
-        Create(new Node2dCreateOptions { Layer = Layer, Name = Name });
+        this.Create(new Node2dCreateOptions { Layer = Layer, Name = Name });
 
     /// <summary>
     /// A `Node2d.create` request.
@@ -73,7 +73,7 @@ public sealed class Node2d
     /// <param name="Node">The node to inspect.</param>
     /// <returns>The node's keyframed span</returns>
     public Model.TimeRangeResult TimeRange(Model.Node2dInput Node) =>
-        TimeRange(new Node2dTimeRangeOptions { Node = Node });
+        this.TimeRange(new Node2dTimeRangeOptions { Node = Node });
 
     /// <summary>
     /// A `Node2d.timeRange` request.

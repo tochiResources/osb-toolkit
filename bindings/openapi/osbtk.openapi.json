@@ -3603,6 +3603,86 @@
         }
       }
     },
+    "/runtime/Audio.getFftFrequency": {
+      "post": {
+        "tags": [
+          "Audio"
+        ],
+        "operationId": "Audio.getFftFrequency",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FftFrequencyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The FFT frequency in hertz",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.addDependency": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.addDependency",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.audioDuration": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.audioDuration",
+        "responses": {
+          "200": {
+            "description": "The loaded audio duration in milliseconds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioDurationResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Generator.beatmap": {
       "post": {
         "tags": [
@@ -3696,6 +3776,56 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.configureContext": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.configureContext",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorContextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated generator context metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratorContextInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.contextInfo": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.contextInfo",
+        "responses": {
+          "200": {
+            "description": "The generator context metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratorContextInfo"
                 }
               }
             }
@@ -4133,6 +4263,96 @@
         }
       }
     },
+    "/runtime/Generator.getBitmap": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.getBitmap",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The image dimensions at an arbitrary path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BitmapInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.getFft": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.getFft",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetFftRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The FFT magnitudes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FftResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.getFftFrequency": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.getFftFrequency",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FftFrequencyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The FFT frequency in hertz",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Generator.getLayer": {
       "post": {
         "tags": [
@@ -4156,6 +4376,66 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LayerHandle"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.getMapsetBitmap": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.getMapsetBitmap",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The mapset image dimensions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BitmapInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.getProjectBitmap": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.getProjectBitmap",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The project image dimensions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BitmapInfo"
                 }
               }
             }
@@ -4213,6 +4493,36 @@
         }
       }
     },
+    "/runtime/Generator.isWatched": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.isWatched",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether the path is a registered dependency",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Generator.layerHandle": {
       "post": {
         "tags": [
@@ -4236,6 +4546,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LayerHandle"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.loadAudio": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.loadAudio",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The loaded audio duration in milliseconds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioDurationResult"
                 }
               }
             }
@@ -4333,6 +4673,56 @@
         }
       }
     },
+    "/runtime/Generator.log": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.log",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.logText": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.logText",
+        "responses": {
+          "200": {
+            "description": "The generator log text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Generator.random": {
       "post": {
         "tags": [
@@ -4363,6 +4753,116 @@
         }
       }
     },
+    "/runtime/Generator.randomInt": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.randomInt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RandomIntRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A deterministic random integer in min..max",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.randomSeed": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.randomSeed",
+        "responses": {
+          "200": {
+            "description": "The current RNG seed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeedResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.readMapsetFile": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.readMapsetFile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The mapset file's text contents",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.readProjectFile": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.readProjectFile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The project file's text contents",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Generator.rollbackTransaction": {
       "post": {
         "tags": [
@@ -4376,6 +4876,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.seed": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.seed",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RandomSeedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The applied RNG seed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeedResult"
                 }
               }
             }
@@ -4406,6 +4936,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Generator.setLog": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.setLog",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
                 }
               }
             }
@@ -6289,6 +6849,31 @@
           "fixed"
         ]
       },
+      "BitmapInfo": {
+        "type": "object",
+        "description": "Image dimensions looked up from disk.",
+        "required": [
+          "width",
+          "height",
+          "found"
+        ],
+        "properties": {
+          "found": {
+            "type": "boolean",
+            "description": "Whether the image file was found and decoded."
+          },
+          "height": {
+            "type": "number",
+            "format": "double",
+            "description": "The image height in pixels (`0` when not found)."
+          },
+          "width": {
+            "type": "number",
+            "format": "double",
+            "description": "The image width in pixels (`0` when not found)."
+          }
+        }
+      },
       "BoolResult": {
         "type": "object",
         "description": "A single boolean value.",
@@ -7880,6 +8465,27 @@
           }
         }
       },
+      "FftFrequencyRequest": {
+        "type": "object",
+        "description": "Query the FFT frequency for an audio path or custom override.",
+        "properties": {
+          "customFrequency": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "A positive custom frequency override in hertz."
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional audio path (relative to the mapset root) to inspect."
+          }
+        }
+      },
       "FftRequest": {
         "type": "object",
         "description": "An FFT request against a `.wav` file.",
@@ -7887,6 +8493,49 @@
           "path"
         ],
         "properties": {
+          "cutoff": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "A normalization cut-off fraction in `0..=1`."
+          },
+          "easing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The easing applied across the bins."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "floatingPointValues": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Number of raw FFT floating-point values (default 1024).",
+            "minimum": 0
+          },
+          "frequencyCutoff": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "A frequency cut-off in hertz."
+          },
+          "lengthMultiplier": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Output length multiplier (source default 10 for advanced sampling).",
+            "minimum": 0
+          },
           "magnitudes": {
             "type": [
               "integer",
@@ -7898,6 +8547,21 @@
           "path": {
             "type": "string",
             "description": "Path to the audio file."
+          },
+          "splitChannels": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether to duplicate each bin into separate channel values."
+          },
+          "stretch": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Spectrum stretch factor (1.0 by default)."
           },
           "time": {
             "type": [
@@ -8086,6 +8750,136 @@
           }
         }
       },
+      "GeneratorContextInfo": {
+        "type": "object",
+        "description": "The generator context's paths, metadata, RNG seed, dependencies and log.",
+        "required": [
+          "name",
+          "baseName",
+          "projectPath",
+          "assetPath",
+          "mapsetPath",
+          "storyboardFolder",
+          "multithreaded",
+          "randomSeed",
+          "audioDuration",
+          "audioSampleRate",
+          "dependencies",
+          "log"
+        ],
+        "properties": {
+          "assetPath": {
+            "type": "string",
+            "description": "The project asset directory."
+          },
+          "audioDuration": {
+            "type": "number",
+            "format": "double",
+            "description": "The loaded audio duration in milliseconds."
+          },
+          "audioSampleRate": {
+            "type": "number",
+            "format": "double",
+            "description": "The loaded audio sample rate in hertz (`0` when no audio is loaded)."
+          },
+          "baseName": {
+            "type": "string",
+            "description": "The script base identifier."
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Registered dependency paths."
+          },
+          "log": {
+            "type": "string",
+            "description": "The generator log text."
+          },
+          "mapsetPath": {
+            "type": "string",
+            "description": "The mapset root directory."
+          },
+          "multithreaded": {
+            "type": "boolean",
+            "description": "Whether the effect is marked multithreaded."
+          },
+          "name": {
+            "type": "string",
+            "description": "The script name."
+          },
+          "projectPath": {
+            "type": "string",
+            "description": "The project root directory."
+          },
+          "randomSeed": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The current deterministic RNG seed."
+          },
+          "storyboardFolder": {
+            "type": "string",
+            "description": "The storyboard folder name."
+          }
+        }
+      },
+      "GeneratorContextRequest": {
+        "type": "object",
+        "description": "Configure generator context paths and metadata.",
+        "properties": {
+          "baseName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The script base identifier."
+          },
+          "mapsetPath": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The mapset root directory."
+          },
+          "multithreaded": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the effect is marked multithreaded."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The script name."
+          },
+          "projectPath": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The project root directory."
+          },
+          "randomSeed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Optionally reseed the deterministic RNG."
+          },
+          "storyboardFolder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The storyboard folder name."
+          }
+        }
+      },
       "GeneratorNodeCreateRequest": {
         "type": "object",
         "description": "A `Generator.createNode` request.",
@@ -8189,7 +8983,7 @@
               "null"
             ],
             "format": "double",
-            "description": "A frequency cut-off."
+            "description": "A normalization cut-off fraction in `0..=1`."
           },
           "easing": {
             "oneOf": [
@@ -8202,10 +8996,56 @@
               }
             ]
           },
+          "floatingPointValues": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Number of raw FFT floating-point values (default 1024).",
+            "minimum": 0
+          },
+          "frequencyCutoff": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "A frequency cut-off in hertz (enables advanced spectrum sampling)."
+          },
+          "lengthMultiplier": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Output length multiplier (source default 10 for advanced sampling).",
+            "minimum": 0
+          },
           "magnitudes": {
             "type": "integer",
             "description": "Number of frequency bins.",
             "minimum": 0
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional audio path (relative to the mapset root) to sample instead of\nthe loaded audio."
+          },
+          "splitChannels": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether to duplicate each bin into separate channel values."
+          },
+          "stretch": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Spectrum stretch factor (1.0 by default)."
           },
           "time": {
             "type": "number",
@@ -9105,6 +9945,20 @@
           "size": {
             "$ref": "#/components/schemas/Vector2",
             "description": "The sprite size."
+          }
+        }
+      },
+      "IntResult": {
+        "type": "object",
+        "description": "A single 64-bit integer value.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The value."
           }
         }
       },
@@ -11147,6 +12001,26 @@
           }
         }
       },
+      "RandomIntRequest": {
+        "type": "object",
+        "description": "An integer random request (`min..max` with an exclusive upper bound).",
+        "required": [
+          "min",
+          "max"
+        ],
+        "properties": {
+          "max": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The exclusive upper bound."
+          },
+          "min": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The inclusive lower bound."
+          }
+        }
+      },
       "RandomRequest": {
         "type": "object",
         "description": "A deterministic random request.",
@@ -11178,6 +12052,20 @@
             "type": "number",
             "format": "double",
             "description": "The sampled value in `[min, max)`."
+          }
+        }
+      },
+      "RandomSeedRequest": {
+        "type": "object",
+        "description": "Set the deterministic RNG seed.",
+        "required": [
+          "seed"
+        ],
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The new RNG seed."
           }
         }
       },
@@ -11831,6 +12719,20 @@
                 "type": "null"
               }
             ]
+          }
+        }
+      },
+      "SeedResult": {
+        "type": "object",
+        "description": "A deterministic RNG seed value.",
+        "required": [
+          "seed"
+        ],
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The RNG seed."
           }
         }
       },

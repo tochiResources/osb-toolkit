@@ -26,7 +26,7 @@ public sealed class Triangle2d
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <returns>A new 2D triangle node</returns>
     public Model.Node2dInput Create(string TexturePath) =>
-        Create(new Triangle2dCreateOptions { TexturePath = TexturePath });
+        this.Create(new Triangle2dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
     /// A `Triangle2d.create` request.
@@ -35,7 +35,7 @@ public sealed class Triangle2d
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new 2D triangle node</returns>
     public Model.Node2dInput Create(string TexturePath, List<double> BitmapSize) =>
-        Create(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
+        this.Create(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
     /// A `Triangle2d.create` request.
@@ -45,7 +45,7 @@ public sealed class Triangle2d
     /// <param name="Origin">The triangle anchor origin.</param>
     /// <returns>A new 2D triangle node</returns>
     public Model.Node2dInput Create(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin) =>
-        Create(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
+        this.Create(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
     /// A `Triangle2d.create` request.

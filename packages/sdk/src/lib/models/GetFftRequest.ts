@@ -28,7 +28,7 @@ import {
  */
 export interface GetFftRequest {
     /**
-     * A frequency cut-off.
+     * A normalization cut-off fraction in `0..=1`.
      */
     cutoff?: number | null;
     /**
@@ -36,9 +36,34 @@ export interface GetFftRequest {
      */
     easing?: Easing | null;
     /**
+     * Number of raw FFT floating-point values (default 1024).
+     */
+    floatingPointValues?: number | null;
+    /**
+     * A frequency cut-off in hertz (enables advanced spectrum sampling).
+     */
+    frequencyCutoff?: number | null;
+    /**
+     * Output length multiplier (source default 10 for advanced sampling).
+     */
+    lengthMultiplier?: number | null;
+    /**
      * Number of frequency bins.
      */
     magnitudes: number;
+    /**
+     * Optional audio path (relative to the mapset root) to sample instead of
+     * the loaded audio.
+     */
+    path?: string | null;
+    /**
+     * Whether to duplicate each bin into separate channel values.
+     */
+    splitChannels?: boolean | null;
+    /**
+     * Spectrum stretch factor (1.0 by default).
+     */
+    stretch?: number | null;
     /**
      * Sample time in milliseconds.
      */
@@ -68,7 +93,13 @@ export function GetFftRequestFromJSONTyped(json: any, ignoreDiscriminator: boole
         
         'cutoff': json['cutoff'] === undefined ? undefined : json['cutoff'] === null ? null : json['cutoff'],
         'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : EasingFromJSON(json['easing']),
+        'floatingPointValues': json['floatingPointValues'] === undefined ? undefined : json['floatingPointValues'] === null ? null : json['floatingPointValues'],
+        'frequencyCutoff': json['frequencyCutoff'] === undefined ? undefined : json['frequencyCutoff'] === null ? null : json['frequencyCutoff'],
+        'lengthMultiplier': json['lengthMultiplier'] === undefined ? undefined : json['lengthMultiplier'] === null ? null : json['lengthMultiplier'],
         'magnitudes': json['magnitudes'],
+        'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
+        'splitChannels': json['splitChannels'] === undefined ? undefined : json['splitChannels'] === null ? null : json['splitChannels'],
+        'stretch': json['stretch'] === undefined ? undefined : json['stretch'] === null ? null : json['stretch'],
         'time': json['time'],
     };
 }
@@ -86,7 +117,13 @@ export function GetFftRequestToJSONTyped(value?: GetFftRequest | null, ignoreDis
         
         'cutoff': value['cutoff'],
         'easing': EasingToJSON(value['easing']),
+        'floatingPointValues': value['floatingPointValues'],
+        'frequencyCutoff': value['frequencyCutoff'],
+        'lengthMultiplier': value['lengthMultiplier'],
         'magnitudes': value['magnitudes'],
+        'path': value['path'],
+        'splitChannels': value['splitChannels'],
+        'stretch': value['stretch'],
         'time': value['time'],
     };
 }

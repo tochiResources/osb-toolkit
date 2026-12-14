@@ -305,12 +305,34 @@ type ExtractFramesOptions struct {
 	Width *int32
 }
 
+// Query the FFT frequency for an audio path or custom override.
+type FftFrequencyOptions struct {
+	// A positive custom frequency override in hertz.
+	CustomFrequency *float64
+	// Optional audio path (relative to the mapset root) to inspect.
+	Path *string
+}
+
 // An FFT request against a `.wav` file.
 type FftOptions struct {
+	// A normalization cut-off fraction in `0..=1`.
+	Cutoff *float64
+	// The easing applied across the bins.
+	Easing *osbtk.Easing
+	// Number of raw FFT floating-point values (default 1024).
+	FloatingPointValues *int32
+	// A frequency cut-off in hertz.
+	FrequencyCutoff *float64
+	// Output length multiplier (source default 10 for advanced sampling).
+	LengthMultiplier *int32
 	// Number of frequency bins.
 	Magnitudes *int32
 	// Path to the audio file.
 	Path string
+	// Whether to duplicate each bin into separate channel values.
+	SplitChannels *bool
+	// Spectrum stretch factor (1.0 by default).
+	Stretch *float64
 	// Sample time in milliseconds.
 	Time *float64
 }
@@ -329,6 +351,24 @@ type GeneratorCameraCreateOptions struct {
 	Dimension osbtk.SceneKind
 	// The 3D projection kind (ignored for 2D cameras).
 	Kind *osbtk.Camera3dKind
+}
+
+// Configure generator context paths and metadata.
+type GeneratorContextOptions struct {
+	// The script base identifier.
+	BaseName *string
+	// The mapset root directory.
+	MapsetPath *string
+	// Whether the effect is marked multithreaded.
+	Multithreaded *bool
+	// The script name.
+	Name *string
+	// The project root directory.
+	ProjectPath *string
+	// Optionally reseed the deterministic RNG.
+	RandomSeed *int32
+	// The storyboard folder name.
+	StoryboardFolder *string
 }
 
 // A `Generator.createNode` request.
@@ -363,12 +403,25 @@ type GeneratorSpriteCreateOptions struct {
 
 // An FFT request against the runtime's loaded audio.
 type GetFftOptions struct {
-	// A frequency cut-off.
+	// A normalization cut-off fraction in `0..=1`.
 	Cutoff *float64
 	// The easing applied across the bins.
 	Easing *osbtk.Easing
+	// Number of raw FFT floating-point values (default 1024).
+	FloatingPointValues *int32
+	// A frequency cut-off in hertz (enables advanced spectrum sampling).
+	FrequencyCutoff *float64
+	// Output length multiplier (source default 10 for advanced sampling).
+	LengthMultiplier *int32
 	// Number of frequency bins.
 	Magnitudes int32
+	// Optional audio path (relative to the mapset root) to sample instead of
+	// the loaded audio.
+	Path *string
+	// Whether to duplicate each bin into separate channel values.
+	SplitChannels *bool
+	// Spectrum stretch factor (1.0 by default).
+	Stretch *float64
 	// Sample time in milliseconds.
 	Time float64
 }
@@ -618,12 +671,26 @@ type PathOptions struct {
 	Path string
 }
 
+// An integer random request (`min..max` with an exclusive upper bound).
+type RandomIntOptions struct {
+	// The exclusive upper bound.
+	Max int32
+	// The inclusive lower bound.
+	Min int32
+}
+
 // A deterministic random request.
 type RandomOptions struct {
 	// The exclusive upper bound.
 	Max float64
 	// The inclusive lower bound.
 	Min float64
+}
+
+// Set the deterministic RNG seed.
+type RandomSeedOptions struct {
+	// The new RNG seed.
+	Seed int32
 }
 
 // A shape-rendering request: a canvas, a background and a shape list.

@@ -14,6 +14,46 @@ use serde::{Deserialize, Serialize};
 /// FftRequest : An FFT request against a `.wav` file.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FftRequest {
+    /// A normalization cut-off fraction in `0..=1`.
+    #[serde(
+        rename = "cutoff",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cutoff: Option<Option<f64>>,
+    /// The easing applied across the bins.
+    #[serde(
+        rename = "easing",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub easing: Option<Option<models::Easing>>,
+    /// Number of raw FFT floating-point values (default 1024).
+    #[serde(
+        rename = "floatingPointValues",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub floating_point_values: Option<Option<i32>>,
+    /// A frequency cut-off in hertz.
+    #[serde(
+        rename = "frequencyCutoff",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub frequency_cutoff: Option<Option<f64>>,
+    /// Output length multiplier (source default 10 for advanced sampling).
+    #[serde(
+        rename = "lengthMultiplier",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub length_multiplier: Option<Option<i32>>,
     /// Number of frequency bins.
     #[serde(
         rename = "magnitudes",
@@ -25,6 +65,22 @@ pub struct FftRequest {
     /// Path to the audio file.
     #[serde(rename = "path")]
     pub path: String,
+    /// Whether to duplicate each bin into separate channel values.
+    #[serde(
+        rename = "splitChannels",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub split_channels: Option<Option<bool>>,
+    /// Spectrum stretch factor (1.0 by default).
+    #[serde(
+        rename = "stretch",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stretch: Option<Option<f64>>,
     /// Sample time in milliseconds.
     #[serde(
         rename = "time",
@@ -39,8 +95,15 @@ impl FftRequest {
     /// An FFT request against a `.wav` file.
     pub fn new(path: String) -> FftRequest {
         FftRequest {
+            cutoff: None,
+            easing: None,
+            floating_point_values: None,
+            frequency_cutoff: None,
+            length_multiplier: None,
             magnitudes: None,
             path,
+            split_channels: None,
+            stretch: None,
             time: None,
         }
     }

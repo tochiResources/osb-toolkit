@@ -29,7 +29,7 @@ public sealed class Loop
     /// <param name="Tolerance">Maximum allowed mismatch.</param>
     /// <returns>The detected loop period, if any</returns>
     public Model.LoopDetectResult Detect(double MaxPeriod, double MinPeriod, List<Model.LoopSampleInput> Samples, double Tolerance) =>
-        Detect(new LoopDetectOptions { MaxPeriod = MaxPeriod, MinPeriod = MinPeriod, Samples = Samples, Tolerance = Tolerance });
+        this.Detect(new LoopDetectOptions { MaxPeriod = MaxPeriod, MinPeriod = MinPeriod, Samples = Samples, Tolerance = Tolerance });
 
     /// <summary>
     /// A `Loop.detect` request.

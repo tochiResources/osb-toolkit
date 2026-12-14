@@ -26,7 +26,7 @@ public sealed class Diagnostics
     /// <param name="Beatmap">The beatmap model.</param>
     /// <returns>Diagnostics for the beatmap model</returns>
     public Model.DiagnosticReport DiagnoseBeatmap(Model.Beatmap Beatmap) =>
-        DiagnoseBeatmap(new DiagnoseBeatmapOptions { Beatmap = Beatmap });
+        this.DiagnoseBeatmap(new DiagnoseBeatmapOptions { Beatmap = Beatmap });
 
     /// <summary>
     /// A diagnostics request for the beatmap model.
@@ -41,7 +41,7 @@ public sealed class Diagnostics
     /// <param name="Text">The text payload.</param>
     /// <returns>Diagnostics for an `.osb` storyboard</returns>
     public Model.DiagnosticReport DiagnoseOsb(string Text) =>
-        DiagnoseOsb(new TextOptions { Text = Text });
+        this.DiagnoseOsb(new TextOptions { Text = Text });
 
     /// <summary>
     /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -56,7 +56,7 @@ public sealed class Diagnostics
     /// <param name="Text">The text payload.</param>
     /// <returns>Diagnostics for an `.osu` beatmap</returns>
     public Model.DiagnosticReport DiagnoseOsu(string Text) =>
-        DiagnoseOsu(new TextOptions { Text = Text });
+        this.DiagnoseOsu(new TextOptions { Text = Text });
 
     /// <summary>
     /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -71,7 +71,7 @@ public sealed class Diagnostics
     /// <param name="Storyboard">The storyboard model.</param>
     /// <returns>Diagnostics for the storyboard model</returns>
     public Model.DiagnosticReport DiagnoseStoryboard(Model.Storyboard Storyboard) =>
-        DiagnoseStoryboard(new DiagnoseStoryboardOptions { Storyboard = Storyboard });
+        this.DiagnoseStoryboard(new DiagnoseStoryboardOptions { Storyboard = Storyboard });
 
     /// <summary>
     /// A diagnostics request for the storyboard model.

@@ -26,7 +26,7 @@ public sealed class Image
     /// <param name="Path">The input file path.</param>
     /// <returns>The image's metadata</returns>
     public Model.ImageInfo Info(string Path) =>
-        Info(new PathOptions { Path = Path });
+        this.Info(new PathOptions { Path = Path });
 
     /// <summary>
     /// A request carrying a single file path.
@@ -43,7 +43,7 @@ public sealed class Image
     /// <param name="Path">The input file path.</param>
     /// <returns>The processed image's metadata</returns>
     public Model.ImageInfo Process(Model.ImageOptions Options, string Output, string Path) =>
-        Process(new ImageProcessOptions { Options = Options, Output = Output, Path = Path });
+        this.Process(new ImageProcessOptions { Options = Options, Output = Output, Path = Path });
 
     /// <summary>
     /// An image processing request: read `path`, apply `options`, write `output`.

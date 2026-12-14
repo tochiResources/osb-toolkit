@@ -25,7 +25,7 @@ public sealed class Camera3d
     /// </summary>
     /// <returns>A new 3D camera value</returns>
     public Model.Camera3dInput Create() =>
-        Create(new Camera3dCreateOptions {  });
+        this.Create(new Camera3dCreateOptions {  });
 
     /// <summary>
     /// A `Camera3d.create` request.
@@ -33,7 +33,7 @@ public sealed class Camera3d
     /// <param name="Kind">The camera projection (default perspective).</param>
     /// <returns>A new 3D camera value</returns>
     public Model.Camera3dInput Create(Model.Camera3dKind? Kind) =>
-        Create(new Camera3dCreateOptions { Kind = Kind });
+        this.Create(new Camera3dCreateOptions { Kind = Kind });
 
     /// <summary>
     /// A `Camera3d.create` request.
@@ -49,7 +49,7 @@ public sealed class Camera3d
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The sampled 3D camera</returns>
     public Model.Camera3dState StateAt(Model.Camera3dInput Camera, double Time) =>
-        StateAt(new Camera3dStateOptions { Camera = Camera, Time = Time });
+        this.StateAt(new Camera3dStateOptions { Camera = Camera, Time = Time });
 
     /// <summary>
     /// A request to sample a 3D camera.

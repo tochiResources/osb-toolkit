@@ -5,14 +5,22 @@ import moe.tochi.osbtk.api.GeneratorAPI;
 import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.BeatmapNameRequest;
 import moe.tochi.osbtk.model.BeatmapsResult;
+import moe.tochi.osbtk.model.BitmapInfo;
 import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.ControlPoint;
 import moe.tochi.osbtk.model.ControlPointsResult;
+import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.FftFrequencyRequest;
+import moe.tochi.osbtk.model.FftResult;
 import moe.tochi.osbtk.model.GeneratorCameraCreateRequest;
+import moe.tochi.osbtk.model.GeneratorContextInfo;
+import moe.tochi.osbtk.model.GeneratorContextRequest;
 import moe.tochi.osbtk.model.GeneratorNodeCreateRequest;
 import moe.tochi.osbtk.model.GeneratorSegmentRequest;
 import moe.tochi.osbtk.model.GeneratorSpriteCreateRequest;
+import moe.tochi.osbtk.model.GetFftRequest;
 import moe.tochi.osbtk.model.HitObjectsResult;
+import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
@@ -22,13 +30,16 @@ import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.PathRequest;
+import moe.tochi.osbtk.model.RandomIntRequest;
 import moe.tochi.osbtk.model.RandomRequest;
+import moe.tochi.osbtk.model.RandomSeedRequest;
 import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.SceneCreateRequest;
 import moe.tochi.osbtk.model.SceneGenerateRequest;
 import moe.tochi.osbtk.model.SceneInput;
 import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.SceneNodeValue;
+import moe.tochi.osbtk.model.SeedResult;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
@@ -37,15 +48,20 @@ import moe.tochi.osbtk.model.TimingTickSpanRequest;
 import moe.tochi.osbtk.model.TimingTicksResult;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
 import moe.tochi.osbtk.client.BeatmapNameOptions;
+import moe.tochi.osbtk.client.FftFrequencyOptions;
 import moe.tochi.osbtk.client.GeneratorCameraCreateOptions;
+import moe.tochi.osbtk.client.GeneratorContextOptions;
 import moe.tochi.osbtk.client.GeneratorNodeCreateOptions;
 import moe.tochi.osbtk.client.GeneratorSegmentOptions;
 import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
+import moe.tochi.osbtk.client.GetFftOptions;
 import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.client.Line3dCreateOptions;
 import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import moe.tochi.osbtk.client.PathOptions;
+import moe.tochi.osbtk.client.RandomIntOptions;
 import moe.tochi.osbtk.client.RandomOptions;
+import moe.tochi.osbtk.client.RandomSeedOptions;
 import moe.tochi.osbtk.client.SceneCreateOptions;
 import moe.tochi.osbtk.client.SceneGenerateOptions;
 import moe.tochi.osbtk.client.TextOptions;
@@ -66,6 +82,34 @@ public final class Generator {
 
     public static boolean instanceOf(Object value) {
         return value instanceof Generator;
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     */
+    public void addDependency(String path) throws ApiException {
+        addDependency(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     */
+    public void addDependency(PathOptions options) throws ApiException {
+        api.addDependency(new PathRequest()
+            .path(options.path));
+    }
+
+    /**
+     * Calls the Generator.audioDuration bridge operation.
+     *
+     * @return The loaded audio duration in milliseconds
+     */
+    public double audioDuration() throws ApiException {
+        return api.audioDuration().getAudioDuration();
     }
 
     /**
@@ -109,6 +153,140 @@ public final class Generator {
      */
     public boolean commitTransaction() throws ApiException {
         return api.commitTransaction().getValue();
+    }
+
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext() throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().build());
+    }
+
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).build());
+    }
+
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).build());
+    }
+
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).build());
+    }
+
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     * @param name The script name.
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).build());
+    }
+
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     * @param name The script name.
+     * @param projectPath The project root directory.
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name, String projectPath) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).build());
+    }
+
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     * @param name The script name.
+     * @param projectPath The project root directory.
+     * @param randomSeed Optionally reseed the deterministic RNG.
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name, String projectPath, Integer randomSeed) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).build());
+    }
+
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param baseName The script base identifier.
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     * @param name The script name.
+     * @param projectPath The project root directory.
+     * @param randomSeed Optionally reseed the deterministic RNG.
+     * @param storyboardFolder The storyboard folder name.
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name, String projectPath, Integer randomSeed, String storyboardFolder) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).storyboardFolder(storyboardFolder).build());
+    }
+
+    /**
+     * Configure generator context paths and metadata.
+     *
+     * @param options Configure generator context paths and metadata.
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(GeneratorContextOptions options) throws ApiException {
+        return api.configureContext(new GeneratorContextRequest()
+            .baseName(options.baseName)
+            .mapsetPath(options.mapsetPath)
+            .multithreaded(options.multithreaded)
+            .name(options.name)
+            .projectPath(options.projectPath)
+            .randomSeed(options.randomSeed)
+            .storyboardFolder(options.storyboardFolder));
+    }
+
+    /**
+     * Calls the Generator.contextInfo bridge operation.
+     *
+     * @return The generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo contextInfo() throws ApiException {
+        return api.contextInfo();
     }
 
     /**
@@ -579,6 +757,239 @@ public final class Generator {
     }
 
     /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @return The image dimensions at an arbitrary path
+     */
+    public moe.tochi.osbtk.model.BitmapInfo getBitmap(String path) throws ApiException {
+        return getBitmap(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The image dimensions at an arbitrary path
+     */
+    public moe.tochi.osbtk.model.BitmapInfo getBitmap(PathOptions options) throws ApiException {
+        return api.getBitmap(new PathRequest()
+            .path(options.path));
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     *
+     * @return The FFT magnitudes
+     */
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes) throws ApiException {
+        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).build());
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     *
+     * @return The FFT magnitudes
+     */
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff) throws ApiException {
+        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).build());
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     *
+     * @return The FFT magnitudes
+     */
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing) throws ApiException {
+        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).build());
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     *
+     * @return The FFT magnitudes
+     */
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues) throws ApiException {
+        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).build());
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
+     *
+     * @return The FFT magnitudes
+     */
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff) throws ApiException {
+        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).build());
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
+     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
+     *
+     * @return The FFT magnitudes
+     */
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier) throws ApiException {
+        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).build());
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
+     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
+     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
+     *
+     * @return The FFT magnitudes
+     */
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path) throws ApiException {
+        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).path(path).build());
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
+     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
+     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
+     * @param splitChannels Whether to duplicate each bin into separate channel values.
+     *
+     * @return The FFT magnitudes
+     */
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels) throws ApiException {
+        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).path(path).splitChannels(splitChannels).build());
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param time Sample time in milliseconds.
+     * @param magnitudes Number of frequency bins.
+     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param easing The easing applied across the bins.
+     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
+     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
+     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
+     * @param splitChannels Whether to duplicate each bin into separate channel values.
+     * @param stretch Spectrum stretch factor (1.0 by default).
+     *
+     * @return The FFT magnitudes
+     */
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels, Double stretch) throws ApiException {
+        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).path(path).splitChannels(splitChannels).stretch(stretch).build());
+    }
+
+    /**
+     * An FFT request against the runtime's loaded audio.
+     *
+     * @param options An FFT request against the runtime's loaded audio.
+     *
+     * @return The FFT magnitudes
+     */
+    public moe.tochi.osbtk.model.FftResult getFft(GetFftOptions options) throws ApiException {
+        return api.getFft(new GetFftRequest()
+            .cutoff(options.cutoff)
+            .easing(options.easing)
+            .floatingPointValues(options.floatingPointValues)
+            .frequencyCutoff(options.frequencyCutoff)
+            .lengthMultiplier(options.lengthMultiplier)
+            .magnitudes(options.magnitudes)
+            .path(options.path)
+            .splitChannels(options.splitChannels)
+            .stretch(options.stretch)
+            .time(options.time));
+    }
+
+    /**
+     * Query the FFT frequency for an audio path or custom override.
+     *
+     * @return The FFT frequency in hertz
+     */
+    public double getFftFrequency() throws ApiException {
+        return getFftFrequency(FftFrequencyOptions.builder().build());
+    }
+
+    /**
+     * Query the FFT frequency for an audio path or custom override.
+     *
+     * @param customFrequency A positive custom frequency override in hertz.
+     *
+     * @return The FFT frequency in hertz
+     */
+    public double getFftFrequency(Double customFrequency) throws ApiException {
+        return getFftFrequency(FftFrequencyOptions.builder().customFrequency(customFrequency).build());
+    }
+
+    /**
+     * Query the FFT frequency for an audio path or custom override.
+     *
+     * @param customFrequency A positive custom frequency override in hertz.
+     * @param path Optional audio path (relative to the mapset root) to inspect.
+     *
+     * @return The FFT frequency in hertz
+     */
+    public double getFftFrequency(Double customFrequency, String path) throws ApiException {
+        return getFftFrequency(FftFrequencyOptions.builder().customFrequency(customFrequency).path(path).build());
+    }
+
+    /**
+     * Query the FFT frequency for an audio path or custom override.
+     *
+     * @param options Query the FFT frequency for an audio path or custom override.
+     *
+     * @return The FFT frequency in hertz
+     */
+    public double getFftFrequency(FftFrequencyOptions options) throws ApiException {
+        return api.getFftFrequency(new FftFrequencyRequest()
+            .customFrequency(options.customFrequency)
+            .path(options.path)).getValue();
+    }
+
+    /**
      * Resolve (or create) a layer by name.
      *
      * @param name The layer name.
@@ -599,6 +1010,52 @@ public final class Generator {
     public int getLayer(LayerHandleOptions options) throws ApiException {
         return api.getLayer(new LayerHandleRequest()
             .name(options.name)).getLayer();
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @return The mapset image dimensions
+     */
+    public moe.tochi.osbtk.model.BitmapInfo getMapsetBitmap(String path) throws ApiException {
+        return getMapsetBitmap(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The mapset image dimensions
+     */
+    public moe.tochi.osbtk.model.BitmapInfo getMapsetBitmap(PathOptions options) throws ApiException {
+        return api.getMapsetBitmap(new PathRequest()
+            .path(options.path));
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @return The project image dimensions
+     */
+    public moe.tochi.osbtk.model.BitmapInfo getProjectBitmap(String path) throws ApiException {
+        return getProjectBitmap(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The project image dimensions
+     */
+    public moe.tochi.osbtk.model.BitmapInfo getProjectBitmap(PathOptions options) throws ApiException {
+        return api.getProjectBitmap(new PathRequest()
+            .path(options.path));
     }
 
     /**
@@ -634,6 +1091,29 @@ public final class Generator {
     }
 
     /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @return Whether the path is a registered dependency
+     */
+    public boolean isWatched(String path) throws ApiException {
+        return isWatched(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return Whether the path is a registered dependency
+     */
+    public boolean isWatched(PathOptions options) throws ApiException {
+        return api.isWatched(new PathRequest()
+            .path(options.path)).getValue();
+    }
+
+    /**
      * Resolve (or create) a layer by name.
      *
      * @param name The layer name.
@@ -654,6 +1134,29 @@ public final class Generator {
     public int layerHandle(LayerHandleOptions options) throws ApiException {
         return api.layerHandle(new LayerHandleRequest()
             .name(options.name)).getLayer();
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @return The loaded audio duration in milliseconds
+     */
+    public double loadAudio(String path) throws ApiException {
+        return loadAudio(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The loaded audio duration in milliseconds
+     */
+    public double loadAudio(PathOptions options) throws ApiException {
+        return api.loadAudio(new PathRequest()
+            .path(options.path)).getAudioDuration();
     }
 
     /**
@@ -726,6 +1229,34 @@ public final class Generator {
     }
 
     /**
+     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @param text The text payload.
+     */
+    public void log(String text) throws ApiException {
+        log(TextOptions.builder().text(text).build());
+    }
+
+    /**
+     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     */
+    public void log(TextOptions options) throws ApiException {
+        api.log(new TextRequest()
+            .text(options.text));
+    }
+
+    /**
+     * Calls the Generator.logText bridge operation.
+     *
+     * @return The generator log text
+     */
+    public String logText() throws ApiException {
+        return api.logText().getValue();
+    }
+
+    /**
      * A deterministic random request.
      *
      * @param max The exclusive upper bound.
@@ -751,12 +1282,115 @@ public final class Generator {
     }
 
     /**
+     * An integer random request (`min..max` with an exclusive upper bound).
+     *
+     * @param max The exclusive upper bound.
+     * @param min The inclusive lower bound.
+     *
+     * @return A deterministic random integer in min..max
+     */
+    public moe.tochi.osbtk.model.IntResult randomInt(Integer max, Integer min) throws ApiException {
+        return randomInt(RandomIntOptions.builder().max(max).min(min).build());
+    }
+
+    /**
+     * An integer random request (`min..max` with an exclusive upper bound).
+     *
+     * @param options An integer random request (`min..max` with an exclusive upper bound).
+     *
+     * @return A deterministic random integer in min..max
+     */
+    public moe.tochi.osbtk.model.IntResult randomInt(RandomIntOptions options) throws ApiException {
+        return api.randomInt(new RandomIntRequest()
+            .max(options.max)
+            .min(options.min));
+    }
+
+    /**
+     * Calls the Generator.randomSeed bridge operation.
+     *
+     * @return The current RNG seed
+     */
+    public moe.tochi.osbtk.model.SeedResult randomSeed() throws ApiException {
+        return api.randomSeed();
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @return The mapset file's text contents
+     */
+    public String readMapsetFile(String path) throws ApiException {
+        return readMapsetFile(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The mapset file's text contents
+     */
+    public String readMapsetFile(PathOptions options) throws ApiException {
+        return api.readMapsetFile(new PathRequest()
+            .path(options.path)).getValue();
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param path The input file path.
+     *
+     * @return The project file's text contents
+     */
+    public String readProjectFile(String path) throws ApiException {
+        return readProjectFile(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * A request carrying a single file path.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The project file's text contents
+     */
+    public String readProjectFile(PathOptions options) throws ApiException {
+        return api.readProjectFile(new PathRequest()
+            .path(options.path)).getValue();
+    }
+
+    /**
      * Calls the Generator.rollbackTransaction bridge operation.
      *
      * @return Whether a transaction was rolled back
      */
     public boolean rollbackTransaction() throws ApiException {
         return api.rollbackTransaction().getValue();
+    }
+
+    /**
+     * Set the deterministic RNG seed.
+     *
+     * @param seed The new RNG seed.
+     *
+     * @return The applied RNG seed
+     */
+    public moe.tochi.osbtk.model.SeedResult seed(Integer seed) throws ApiException {
+        return seed(RandomSeedOptions.builder().seed(seed).build());
+    }
+
+    /**
+     * Set the deterministic RNG seed.
+     *
+     * @param options Set the deterministic RNG seed.
+     *
+     * @return The applied RNG seed
+     */
+    public moe.tochi.osbtk.model.SeedResult seed(RandomSeedOptions options) throws ApiException {
+        return api.seed(new RandomSeedRequest()
+            .seed(options.seed));
     }
 
     /**
@@ -780,6 +1414,25 @@ public final class Generator {
     public boolean selectBeatmap(BeatmapNameOptions options) throws ApiException {
         return api.selectBeatmap(new BeatmapNameRequest()
             .name(options.name)).getValue();
+    }
+
+    /**
+     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @param text The text payload.
+     */
+    public void setLog(String text) throws ApiException {
+        setLog(TextOptions.builder().text(text).build());
+    }
+
+    /**
+     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     */
+    public void setLog(TextOptions options) throws ApiException {
+        api.setLog(new TextRequest()
+            .text(options.text));
     }
 
     /**

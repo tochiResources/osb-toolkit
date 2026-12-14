@@ -255,13 +255,36 @@ pub struct ExtractFramesOptions {
     pub width: Option<i32>,
 }
 
+/// Query the FFT frequency for an audio path or custom override.
+#[derive(Clone, Debug)]
+pub struct FftFrequencyOptions {
+    /// A positive custom frequency override in hertz.
+    pub custom_frequency: Option<f64>,
+    /// Optional audio path (relative to the mapset root) to inspect.
+    pub path: Option<String>,
+}
+
 /// An FFT request against a `.wav` file.
 #[derive(Clone, Debug)]
 pub struct FftOptions {
     /// Path to the audio file.
     pub path: String,
+    /// A normalization cut-off fraction in `0..=1`.
+    pub cutoff: Option<f64>,
+    /// The easing applied across the bins.
+    pub easing: Option<models::Easing>,
+    /// Number of raw FFT floating-point values (default 1024).
+    pub floating_point_values: Option<i32>,
+    /// A frequency cut-off in hertz.
+    pub frequency_cutoff: Option<f64>,
+    /// Output length multiplier (source default 10 for advanced sampling).
+    pub length_multiplier: Option<i32>,
     /// Number of frequency bins.
     pub magnitudes: Option<i32>,
+    /// Whether to duplicate each bin into separate channel values.
+    pub split_channels: Option<bool>,
+    /// Spectrum stretch factor (1.0 by default).
+    pub stretch: Option<f64>,
     /// Sample time in milliseconds.
     pub time: Option<f64>,
 }
@@ -282,10 +305,22 @@ pub struct GetFftOptions {
     pub time: f64,
     /// Number of frequency bins.
     pub magnitudes: i32,
-    /// A frequency cut-off.
+    /// A normalization cut-off fraction in `0..=1`.
     pub cutoff: Option<f64>,
     /// The easing applied across the bins.
     pub easing: Option<models::Easing>,
+    /// Number of raw FFT floating-point values (default 1024).
+    pub floating_point_values: Option<i32>,
+    /// A frequency cut-off in hertz (enables advanced spectrum sampling).
+    pub frequency_cutoff: Option<f64>,
+    /// Output length multiplier (source default 10 for advanced sampling).
+    pub length_multiplier: Option<i32>,
+    /// Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
+    pub path: Option<String>,
+    /// Whether to duplicate each bin into separate channel values.
+    pub split_channels: Option<bool>,
+    /// Spectrum stretch factor (1.0 by default).
+    pub stretch: Option<f64>,
 }
 
 /// The anchor offset for an origin.
@@ -1151,6 +1186,22 @@ impl<'a> Audio<'a> {
             request["easing"] = json!(easing);
         }
         runtime.exec(request)
+    }
+
+    pub fn get_fft_frequency(&mut self, options: FftFrequencyOptions) -> Result<f64, Error> {
+        let runtime = self
+            .runtime
+            .as_mut()
+            .ok_or_else(|| Error::Bridge("Audio.getFftFrequency needs a runtime".to_string()))?;
+        let mut request = json!({ "op": "Audio.getFftFrequency" });
+        if let Some(path) = options.path {
+            request["path"] = json!(path);
+        }
+        if let Some(custom) = options.custom_frequency {
+            request["customFrequency"] = json!(custom);
+        }
+        let result: models::ScalarResult = runtime.exec(request)?;
+        Ok(result.value)
     }
 }
 

@@ -342,12 +342,34 @@ class ExtractFramesOptions:
     width: Optional[int] = None
 
 @dataclass
+class FftFrequencyOptions:
+    """Query the FFT frequency for an audio path or custom override."""
+    # A positive custom frequency override in hertz.
+    customFrequency: Optional[float] = None
+    # Optional audio path (relative to the mapset root) to inspect.
+    path: Optional[str] = None
+
+@dataclass
 class FftOptions:
     """An FFT request against a `.wav` file."""
     # Path to the audio file.
     path: str
+    # A normalization cut-off fraction in `0..=1`.
+    cutoff: Optional[float] = None
+    # The easing applied across the bins.
+    easing: Optional[Easing] = None
+    # Number of raw FFT floating-point values (default 1024).
+    floatingPointValues: Optional[int] = None
+    # A frequency cut-off in hertz.
+    frequencyCutoff: Optional[float] = None
+    # Output length multiplier (source default 10 for advanced sampling).
+    lengthMultiplier: Optional[int] = None
     # Number of frequency bins.
     magnitudes: Optional[int] = None
+    # Whether to duplicate each bin into separate channel values.
+    splitChannels: Optional[bool] = None
+    # Spectrum stretch factor (1.0 by default).
+    stretch: Optional[float] = None
     # Sample time in milliseconds.
     time: Optional[float] = None
 
@@ -366,6 +388,24 @@ class GeneratorCameraCreateOptions:
     dimension: SceneKind
     # The 3D projection kind (ignored for 2D cameras).
     kind: Optional[Camera3dKind] = None
+
+@dataclass
+class GeneratorContextOptions:
+    """Configure generator context paths and metadata."""
+    # The script base identifier.
+    baseName: Optional[str] = None
+    # The mapset root directory.
+    mapsetPath: Optional[str] = None
+    # Whether the effect is marked multithreaded.
+    multithreaded: Optional[bool] = None
+    # The script name.
+    name: Optional[str] = None
+    # The project root directory.
+    projectPath: Optional[str] = None
+    # Optionally reseed the deterministic RNG.
+    randomSeed: Optional[int] = None
+    # The storyboard folder name.
+    storyboardFolder: Optional[str] = None
 
 @dataclass
 class GeneratorNodeCreateOptions:
@@ -404,10 +444,23 @@ class GetFftOptions:
     time: float
     # Number of frequency bins.
     magnitudes: int
-    # A frequency cut-off.
+    # A normalization cut-off fraction in `0..=1`.
     cutoff: Optional[float] = None
     # The easing applied across the bins.
     easing: Optional[Easing] = None
+    # Number of raw FFT floating-point values (default 1024).
+    floatingPointValues: Optional[int] = None
+    # A frequency cut-off in hertz (enables advanced spectrum sampling).
+    frequencyCutoff: Optional[float] = None
+    # Output length multiplier (source default 10 for advanced sampling).
+    lengthMultiplier: Optional[int] = None
+    # Optional audio path (relative to the mapset root) to sample instead of
+    # the loaded audio.
+    path: Optional[str] = None
+    # Whether to duplicate each bin into separate channel values.
+    splitChannels: Optional[bool] = None
+    # Spectrum stretch factor (1.0 by default).
+    stretch: Optional[float] = None
 
 @dataclass
 class GetOriginVectorOptions:
@@ -655,12 +708,26 @@ class PathOptions:
     path: str
 
 @dataclass
+class RandomIntOptions:
+    """An integer random request (`min..max` with an exclusive upper bound)."""
+    # The exclusive upper bound.
+    max: int
+    # The inclusive lower bound.
+    min: int
+
+@dataclass
 class RandomOptions:
     """A deterministic random request."""
     # The exclusive upper bound.
     max: float
     # The inclusive lower bound.
     min: float
+
+@dataclass
+class RandomSeedOptions:
+    """Set the deterministic RNG seed."""
+    # The new RNG seed.
+    seed: int
 
 @dataclass
 class RenderShapesOptions:

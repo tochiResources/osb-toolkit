@@ -26,7 +26,7 @@ public sealed class Easing
     /// <param name="Name">The helper name, e.g. `flatten`, `orbit`, `selectCommands`.</param>
     /// <returns>The easing helper result</returns>
     public object Call(string Name) =>
-        Call(new HelperOptions { Name = Name });
+        this.Call(new HelperOptions { Name = Name });
 
     /// <summary>
     /// A motion-graphics helper call: a helper `name` plus its input.
@@ -35,7 +35,7 @@ public sealed class Easing
     /// <param name="Input">The helper's input (a keyframe channel, a command list, or its parameters).</param>
     /// <returns>The easing helper result</returns>
     public object Call(string Name, object Input) =>
-        Call(new HelperOptions { Name = Name, Input = Input });
+        this.Call(new HelperOptions { Name = Name, Input = Input });
 
     /// <summary>
     /// A motion-graphics helper call: a helper `name` plus its input.

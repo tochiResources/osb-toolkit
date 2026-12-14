@@ -97,6 +97,72 @@ impl AudioBuffer {
 
         bins.into_iter().map(f64::from).collect()
     }
+
+    /// The audio sample rate in hertz (`GetFftFrequency` without a custom
+    /// frequency override).
+    pub fn frequency(&self) -> f64 {
+        if self.sample_rate == 0 {
+            44_100.0
+        } else {
+            self.sample_rate as f64
+        }
+    }
+
+    /// Advanced spectrum sampling matching the effect script's
+    /// `GetFft(time, magnitudes, path, easing, frequencyCutOff, splitChannels,
+    /// stretch, fftOptions, lengthMultiplier)` behavior.
+    #[allow(clippy::too_many_arguments)]
+    pub fn get_fft_advanced(
+        &self,
+        time_ms: f64,
+        magnitudes: usize,
+        easing: Easing,
+        frequency_cutoff_hz: f64,
+        split_channels: bool,
+        stretch: f64,
+        floating_point_values: usize,
+        length_multiplier: usize,
+    ) -> Vec<f64> {
+        let multiplier = length_multiplier.max(1);
+        let result_len = magnitudes * multiplier;
+        let bins = floating_point_values.max(2);
+        let mut raw = self.get_fft(time_ms, bins, Easing::None, 0.0);
+        if split_channels {
+            let mut split = Vec::with_capacity(raw.len() * 2);
+            for value in raw {
+                split.push(value);
+                split.push(value);
+            }
+            raw = split;
+        }
+        if raw.is_empty() || result_len == 0 {
+            return vec![0.0; result_len];
+        }
+        let stretch = if stretch > 0.0 { stretch } else { 1.0 };
+        let used_len = if frequency_cutoff_hz > 0.0 {
+            let frequency = self.frequency();
+            ((frequency_cutoff_hz / (frequency / 2.0)) * (raw.len() as f64) * stretch)
+                .floor()
+                .max(1.0) as usize
+        } else {
+            raw.len()
+        };
+        let used_len = used_len.min(raw.len()).max(1);
+        let mut result = Vec::with_capacity(result_len);
+        let mut base_index = 0usize;
+        for i in 0..result_len {
+            let progress = if result_len == 0 {
+                0.0
+            } else {
+                easing.apply((i as f64 / result_len as f64) as f32) as f64
+            };
+            let target = (progress * used_len as f64) as usize;
+            let index = (base_index + 1).max(target).min(used_len.saturating_sub(1));
+            result.push(raw.get(index).copied().unwrap_or(0.0));
+            base_index = index;
+        }
+        result
+    }
 }
 
 fn parse_wav(bytes: &[u8]) -> RuntimeResult<AudioBuffer> {
@@ -190,5 +256,19 @@ mod tests {
         let buffer = AudioBuffer::from_mono(44100, vec![0.5; 8192]);
         let bins = buffer.get_fft(0.0, 16, Easing::None, 0.5);
         assert!(bins[12..].iter().all(|&value| value == 0.0));
+    }
+    #[test]
+    fn advanced_fft_options_and_frequency() {
+        let sample_rate = 8000u32;
+        let samples: Vec<f32> = (0..sample_rate)
+            .map(|i| (2.0 * std::f32::consts::PI * 440.0 * i as f32 / sample_rate as f32).sin())
+            .collect();
+        let buffer = AudioBuffer::from_mono(sample_rate, samples);
+        assert_eq!(buffer.frequency(), 8000.0);
+        let advanced = buffer.get_fft_advanced(0.0, 8, Easing::None, 2000.0, false, 1.0, 64, 2);
+        assert_eq!(advanced.len(), 16);
+        assert!(advanced.iter().any(|value| *value > 0.0));
+        let split = buffer.get_fft_advanced(0.0, 4, Easing::None, 0.0, true, 1.0, 64, 1);
+        assert_eq!(split.len(), 4);
     }
 }

@@ -21,12 +21,24 @@ var _ MappedNullable = &GetFftRequest{}
 
 // GetFftRequest An FFT request against the runtime's loaded audio.
 type GetFftRequest struct {
-	// A frequency cut-off.
+	// A normalization cut-off fraction in `0..=1`.
 	Cutoff NullableFloat64 `json:"cutoff,omitempty"`
 	// The easing applied across the bins.
 	Easing NullableEasing `json:"easing,omitempty"`
+	// Number of raw FFT floating-point values (default 1024).
+	FloatingPointValues NullableInt32 `json:"floatingPointValues,omitempty"`
+	// A frequency cut-off in hertz (enables advanced spectrum sampling).
+	FrequencyCutoff NullableFloat64 `json:"frequencyCutoff,omitempty"`
+	// Output length multiplier (source default 10 for advanced sampling).
+	LengthMultiplier NullableInt32 `json:"lengthMultiplier,omitempty"`
 	// Number of frequency bins.
 	Magnitudes int32 `json:"magnitudes"`
+	// Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
+	Path NullableString `json:"path,omitempty"`
+	// Whether to duplicate each bin into separate channel values.
+	SplitChannels NullableBool `json:"splitChannels,omitempty"`
+	// Spectrum stretch factor (1.0 by default).
+	Stretch NullableFloat64 `json:"stretch,omitempty"`
 	// Sample time in milliseconds.
 	Time float64 `json:"time"`
 }
@@ -138,6 +150,135 @@ func (o *GetFftRequest) UnsetEasing() {
 	o.Easing.Unset()
 }
 
+// GetFloatingPointValues returns the FloatingPointValues field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetFftRequest) GetFloatingPointValues() int32 {
+	if o == nil || IsNil(o.FloatingPointValues.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.FloatingPointValues.Get()
+}
+
+// GetFloatingPointValuesOk returns a tuple with the FloatingPointValues field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetFftRequest) GetFloatingPointValuesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FloatingPointValues.Get(), o.FloatingPointValues.IsSet()
+}
+
+// HasFloatingPointValues returns a boolean if a field has been set.
+func (o *GetFftRequest) HasFloatingPointValues() bool {
+	if o != nil && o.FloatingPointValues.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFloatingPointValues gets a reference to the given NullableInt32 and assigns it to the FloatingPointValues field.
+func (o *GetFftRequest) SetFloatingPointValues(v int32) {
+	o.FloatingPointValues.Set(&v)
+}
+
+// SetFloatingPointValuesNil sets the value for FloatingPointValues to be an explicit nil
+func (o *GetFftRequest) SetFloatingPointValuesNil() {
+	o.FloatingPointValues.Set(nil)
+}
+
+// UnsetFloatingPointValues ensures that no value is present for FloatingPointValues, not even an explicit nil
+func (o *GetFftRequest) UnsetFloatingPointValues() {
+	o.FloatingPointValues.Unset()
+}
+
+// GetFrequencyCutoff returns the FrequencyCutoff field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetFftRequest) GetFrequencyCutoff() float64 {
+	if o == nil || IsNil(o.FrequencyCutoff.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.FrequencyCutoff.Get()
+}
+
+// GetFrequencyCutoffOk returns a tuple with the FrequencyCutoff field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetFftRequest) GetFrequencyCutoffOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FrequencyCutoff.Get(), o.FrequencyCutoff.IsSet()
+}
+
+// HasFrequencyCutoff returns a boolean if a field has been set.
+func (o *GetFftRequest) HasFrequencyCutoff() bool {
+	if o != nil && o.FrequencyCutoff.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFrequencyCutoff gets a reference to the given NullableFloat64 and assigns it to the FrequencyCutoff field.
+func (o *GetFftRequest) SetFrequencyCutoff(v float64) {
+	o.FrequencyCutoff.Set(&v)
+}
+
+// SetFrequencyCutoffNil sets the value for FrequencyCutoff to be an explicit nil
+func (o *GetFftRequest) SetFrequencyCutoffNil() {
+	o.FrequencyCutoff.Set(nil)
+}
+
+// UnsetFrequencyCutoff ensures that no value is present for FrequencyCutoff, not even an explicit nil
+func (o *GetFftRequest) UnsetFrequencyCutoff() {
+	o.FrequencyCutoff.Unset()
+}
+
+// GetLengthMultiplier returns the LengthMultiplier field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetFftRequest) GetLengthMultiplier() int32 {
+	if o == nil || IsNil(o.LengthMultiplier.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.LengthMultiplier.Get()
+}
+
+// GetLengthMultiplierOk returns a tuple with the LengthMultiplier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetFftRequest) GetLengthMultiplierOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LengthMultiplier.Get(), o.LengthMultiplier.IsSet()
+}
+
+// HasLengthMultiplier returns a boolean if a field has been set.
+func (o *GetFftRequest) HasLengthMultiplier() bool {
+	if o != nil && o.LengthMultiplier.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLengthMultiplier gets a reference to the given NullableInt32 and assigns it to the LengthMultiplier field.
+func (o *GetFftRequest) SetLengthMultiplier(v int32) {
+	o.LengthMultiplier.Set(&v)
+}
+
+// SetLengthMultiplierNil sets the value for LengthMultiplier to be an explicit nil
+func (o *GetFftRequest) SetLengthMultiplierNil() {
+	o.LengthMultiplier.Set(nil)
+}
+
+// UnsetLengthMultiplier ensures that no value is present for LengthMultiplier, not even an explicit nil
+func (o *GetFftRequest) UnsetLengthMultiplier() {
+	o.LengthMultiplier.Unset()
+}
+
 // GetMagnitudes returns the Magnitudes field value
 func (o *GetFftRequest) GetMagnitudes() int32 {
 	if o == nil {
@@ -160,6 +301,135 @@ func (o *GetFftRequest) GetMagnitudesOk() (*int32, bool) {
 // SetMagnitudes sets field value
 func (o *GetFftRequest) SetMagnitudes(v int32) {
 	o.Magnitudes = v
+}
+
+// GetPath returns the Path field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetFftRequest) GetPath() string {
+	if o == nil || IsNil(o.Path.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Path.Get()
+}
+
+// GetPathOk returns a tuple with the Path field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetFftRequest) GetPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Path.Get(), o.Path.IsSet()
+}
+
+// HasPath returns a boolean if a field has been set.
+func (o *GetFftRequest) HasPath() bool {
+	if o != nil && o.Path.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPath gets a reference to the given NullableString and assigns it to the Path field.
+func (o *GetFftRequest) SetPath(v string) {
+	o.Path.Set(&v)
+}
+
+// SetPathNil sets the value for Path to be an explicit nil
+func (o *GetFftRequest) SetPathNil() {
+	o.Path.Set(nil)
+}
+
+// UnsetPath ensures that no value is present for Path, not even an explicit nil
+func (o *GetFftRequest) UnsetPath() {
+	o.Path.Unset()
+}
+
+// GetSplitChannels returns the SplitChannels field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetFftRequest) GetSplitChannels() bool {
+	if o == nil || IsNil(o.SplitChannels.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.SplitChannels.Get()
+}
+
+// GetSplitChannelsOk returns a tuple with the SplitChannels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetFftRequest) GetSplitChannelsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SplitChannels.Get(), o.SplitChannels.IsSet()
+}
+
+// HasSplitChannels returns a boolean if a field has been set.
+func (o *GetFftRequest) HasSplitChannels() bool {
+	if o != nil && o.SplitChannels.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSplitChannels gets a reference to the given NullableBool and assigns it to the SplitChannels field.
+func (o *GetFftRequest) SetSplitChannels(v bool) {
+	o.SplitChannels.Set(&v)
+}
+
+// SetSplitChannelsNil sets the value for SplitChannels to be an explicit nil
+func (o *GetFftRequest) SetSplitChannelsNil() {
+	o.SplitChannels.Set(nil)
+}
+
+// UnsetSplitChannels ensures that no value is present for SplitChannels, not even an explicit nil
+func (o *GetFftRequest) UnsetSplitChannels() {
+	o.SplitChannels.Unset()
+}
+
+// GetStretch returns the Stretch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetFftRequest) GetStretch() float64 {
+	if o == nil || IsNil(o.Stretch.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Stretch.Get()
+}
+
+// GetStretchOk returns a tuple with the Stretch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetFftRequest) GetStretchOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Stretch.Get(), o.Stretch.IsSet()
+}
+
+// HasStretch returns a boolean if a field has been set.
+func (o *GetFftRequest) HasStretch() bool {
+	if o != nil && o.Stretch.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStretch gets a reference to the given NullableFloat64 and assigns it to the Stretch field.
+func (o *GetFftRequest) SetStretch(v float64) {
+	o.Stretch.Set(&v)
+}
+
+// SetStretchNil sets the value for Stretch to be an explicit nil
+func (o *GetFftRequest) SetStretchNil() {
+	o.Stretch.Set(nil)
+}
+
+// UnsetStretch ensures that no value is present for Stretch, not even an explicit nil
+func (o *GetFftRequest) UnsetStretch() {
+	o.Stretch.Unset()
 }
 
 // GetTime returns the Time field value
@@ -202,7 +472,25 @@ func (o GetFftRequest) ToMap() (map[string]interface{}, error) {
 	if o.Easing.IsSet() {
 		toSerialize["easing"] = o.Easing.Get()
 	}
+	if o.FloatingPointValues.IsSet() {
+		toSerialize["floatingPointValues"] = o.FloatingPointValues.Get()
+	}
+	if o.FrequencyCutoff.IsSet() {
+		toSerialize["frequencyCutoff"] = o.FrequencyCutoff.Get()
+	}
+	if o.LengthMultiplier.IsSet() {
+		toSerialize["lengthMultiplier"] = o.LengthMultiplier.Get()
+	}
 	toSerialize["magnitudes"] = o.Magnitudes
+	if o.Path.IsSet() {
+		toSerialize["path"] = o.Path.Get()
+	}
+	if o.SplitChannels.IsSet() {
+		toSerialize["splitChannels"] = o.SplitChannels.Get()
+	}
+	if o.Stretch.IsSet() {
+		toSerialize["stretch"] = o.Stretch.Get()
+	}
 	toSerialize["time"] = o.Time
 	return toSerialize, nil
 }

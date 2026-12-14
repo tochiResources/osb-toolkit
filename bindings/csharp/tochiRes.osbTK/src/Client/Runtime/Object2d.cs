@@ -27,7 +27,7 @@ public sealed class Object2d
     /// <param name="Node">The node to update.</param>
     /// <returns>The updated 2D node</returns>
     public Model.Node2dInput AddChild(Model.Node2dInput Child, Model.Node2dInput Node) =>
-        AddChild(new Node2dAddChildOptions { Child = Child, Node = Node });
+        this.AddChild(new Node2dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
     /// A `Node2d.addChild` request.
@@ -43,7 +43,7 @@ public sealed class Object2d
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The sampled 2D object state</returns>
     public Model.Object2dState StateAt(Model.Node2dInput Node, double Time) =>
-        StateAt(new Object2dStateOptions { Node = Node, Time = Time });
+        this.StateAt(new Object2dStateOptions { Node = Node, Time = Time });
 
     /// <summary>
     /// A request to sample a 2D node.

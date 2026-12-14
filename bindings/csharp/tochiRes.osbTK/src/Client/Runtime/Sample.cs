@@ -31,7 +31,7 @@ public sealed class Sample
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The new sample handle</returns>
     public Sample Create(string Path, double Time) =>
-        Create(new CreateSampleOptions { Path = Path, Time = Time });
+        this.Create(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
     /// Create a sound sample on a layer.
@@ -41,7 +41,7 @@ public sealed class Sample
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <returns>The new sample handle</returns>
     public Sample Create(string Path, double Time, double? Volume) =>
-        Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
+        this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
     /// Create a sound sample on a layer.
@@ -52,7 +52,7 @@ public sealed class Sample
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
     /// <returns>The new sample handle</returns>
     public Sample Create(string Path, double Time, double? Volume, string Layer) =>
-        Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
+        this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
     /// Create a sound sample on a layer.
@@ -76,7 +76,7 @@ public sealed class Sample
     /// </summary>
     /// <param name="Exclude">Whether the sample is excluded from output.</param>
     public void SetExclude(bool Exclude) =>
-        SetExclude(new SampleExcludeOptions { Exclude = Exclude });
+        this.SetExclude(new SampleExcludeOptions { Exclude = Exclude });
 
     /// <summary>
     /// Set a sample's excluded flag.

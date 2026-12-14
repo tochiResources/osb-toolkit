@@ -25,7 +25,7 @@ public sealed class Mesh2d
     /// </summary>
     /// <returns>A new 2D mesh node</returns>
     public Model.Node2dInput Create() =>
-        Create(new Mesh2dCreateOptions {  });
+        this.Create(new Mesh2dCreateOptions {  });
 
     /// <summary>
     /// A `Mesh2d.create` request.
@@ -33,7 +33,7 @@ public sealed class Mesh2d
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new 2D mesh node</returns>
     public Model.Node2dInput Create(List<double> BitmapSize) =>
-        Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize });
+        this.Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize });
 
     /// <summary>
     /// A `Mesh2d.create` request.
@@ -42,7 +42,7 @@ public sealed class Mesh2d
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 2D mesh node</returns>
     public Model.Node2dInput Create(List<double> BitmapSize, string Name) =>
-        Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name });
+        this.Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name });
 
     /// <summary>
     /// A `Mesh2d.create` request.
@@ -52,7 +52,7 @@ public sealed class Mesh2d
     /// <param name="Origin">The texture anchor origin.</param>
     /// <returns>A new 2D mesh node</returns>
     public Model.Node2dInput Create(List<double> BitmapSize, string Name, Model.OsbOrigin? Origin) =>
-        Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin });
+        this.Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin });
 
     /// <summary>
     /// A `Mesh2d.create` request.
@@ -63,7 +63,7 @@ public sealed class Mesh2d
     /// <param name="TexturePath">The default texture path.</param>
     /// <returns>A new 2D mesh node</returns>
     public Model.Node2dInput Create(List<double> BitmapSize, string Name, Model.OsbOrigin? Origin, string TexturePath) =>
-        Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin, TexturePath = TexturePath });
+        this.Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin, TexturePath = TexturePath });
 
     /// <summary>
     /// A `Mesh2d.create` request.

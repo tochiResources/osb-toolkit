@@ -29,7 +29,7 @@ public sealed class Subdivision
     /// <param name="Projection">The subdivision strategy.</param>
     /// <returns>The subdivision cells</returns>
     public Model.SubdivisionResult Sprite(List<double> Anchor, Model.Vector2 BitmapSize, Model.ProjectionContextInput Context, Model.SpriteProjectionInput Projection) =>
-        Sprite(new SubdivisionOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, Projection = Projection });
+        this.Sprite(new SubdivisionOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, Projection = Projection });
 
     /// <summary>
     /// A `Subdivision.sprite` request.

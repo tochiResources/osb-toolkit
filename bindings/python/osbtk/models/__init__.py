@@ -37,6 +37,7 @@ from osbtk.models.beatmap_time_request import BeatmapTimeRequest
 from osbtk.models.beatmap_value_request import BeatmapValueRequest
 from osbtk.models.beatmaps_result import BeatmapsResult
 from osbtk.models.billboard_kind_input import BillboardKindInput
+from osbtk.models.bitmap_info import BitmapInfo
 from osbtk.models.bool_result import BoolResult
 from osbtk.models.boolean_operation import BooleanOperation
 from osbtk.models.boolean_request import BooleanRequest
@@ -89,6 +90,7 @@ from osbtk.models.export_osu_request import ExportOsuRequest
 from osbtk.models.export_osu_result import ExportOsuResult
 from osbtk.models.extract_audio_request import ExtractAudioRequest
 from osbtk.models.extract_frames_request import ExtractFramesRequest
+from osbtk.models.fft_frequency_request import FftFrequencyRequest
 from osbtk.models.fft_request import FftRequest
 from osbtk.models.fft_result import FftResult
 from osbtk.models.fit_request import FitRequest
@@ -97,6 +99,8 @@ from osbtk.models.frame_index_result import FrameIndexResult
 from osbtk.models.frame_result import FrameResult
 from osbtk.models.generated_sprite_output import GeneratedSpriteOutput
 from osbtk.models.generator_camera_create_request import GeneratorCameraCreateRequest
+from osbtk.models.generator_context_info import GeneratorContextInfo
+from osbtk.models.generator_context_request import GeneratorContextRequest
 from osbtk.models.generator_node_create_request import GeneratorNodeCreateRequest
 from osbtk.models.generator_segment_request import GeneratorSegmentRequest
 from osbtk.models.generator_sprite_create_request import GeneratorSpriteCreateRequest
@@ -125,6 +129,7 @@ from osbtk.models.image_pattern_kind import ImagePatternKind
 from osbtk.models.image_process_request import ImageProcessRequest
 from osbtk.models.import_osb_result import ImportOsbResult
 from osbtk.models.in_screen_bounds_request import InScreenBoundsRequest
+from osbtk.models.int_result import IntResult
 from osbtk.models.keyframe1 import Keyframe1
 from osbtk.models.keyframe2 import Keyframe2
 from osbtk.models.keyframe2d import Keyframe2d
@@ -198,8 +203,10 @@ from osbtk.models.pattern_fill import PatternFill
 from osbtk.models.placed_glyph_output import PlacedGlyphOutput
 from osbtk.models.point_list_result import PointListResult
 from osbtk.models.projection_context_input import ProjectionContextInput
+from osbtk.models.random_int_request import RandomIntRequest
 from osbtk.models.random_request import RandomRequest
 from osbtk.models.random_result import RandomResult
+from osbtk.models.random_seed_request import RandomSeedRequest
 from osbtk.models.render_shapes_request import RenderShapesRequest
 from osbtk.models.resolved_sprite_output import ResolvedSpriteOutput
 from osbtk.models.rgba_color import RgbaColor
@@ -229,6 +236,7 @@ from osbtk.models.scene_generate_request import SceneGenerateRequest
 from osbtk.models.scene_input import SceneInput
 from osbtk.models.scene_kind import SceneKind
 from osbtk.models.scene_node_value import SceneNodeValue
+from osbtk.models.seed_result import SeedResult
 from osbtk.models.segment_add_index_request import SegmentAddIndexRequest
 from osbtk.models.segment_change_position_request import SegmentChangePositionRequest
 from osbtk.models.segment_clean_result import SegmentCleanResult

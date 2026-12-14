@@ -693,9 +693,47 @@ export function isExtractFramesOptions(value: unknown): value is ExtractFramesOp
 }
 
 /**
+ * Query the FFT frequency for an audio path or custom override.
+ */
+export interface FftFrequencyOptions {
+    /**
+     * A positive custom frequency override in hertz.
+     */
+    customFrequency?: number | null;
+    /**
+     * Optional audio path (relative to the mapset root) to inspect.
+     */
+    path?: string | null;
+}
+
+export function isFftFrequencyOptions(value: unknown): value is FftFrequencyOptions {
+    return typeof value === 'object' && value !== null && ('customFrequency' in value || 'path' in value);
+}
+
+/**
  * An FFT request against a `.wav` file.
  */
 export interface FftOptions {
+    /**
+     * A normalization cut-off fraction in `0..=1`.
+     */
+    cutoff?: number | null;
+    /**
+     * The easing applied across the bins.
+     */
+    easing?: Easing | null;
+    /**
+     * Number of raw FFT floating-point values (default 1024).
+     */
+    floatingPointValues?: number | null;
+    /**
+     * A frequency cut-off in hertz.
+     */
+    frequencyCutoff?: number | null;
+    /**
+     * Output length multiplier (source default 10 for advanced sampling).
+     */
+    lengthMultiplier?: number | null;
     /**
      * Number of frequency bins.
      */
@@ -704,6 +742,14 @@ export interface FftOptions {
      * Path to the audio file.
      */
     path: string;
+    /**
+     * Whether to duplicate each bin into separate channel values.
+     */
+    splitChannels?: boolean | null;
+    /**
+     * Spectrum stretch factor (1.0 by default).
+     */
+    stretch?: number | null;
     /**
      * Sample time in milliseconds.
      */
@@ -748,6 +794,44 @@ export interface GeneratorCameraCreateOptions {
 
 export function isGeneratorCameraCreateOptions(value: unknown): value is GeneratorCameraCreateOptions {
     return typeof value === 'object' && value !== null && ('dimension' in value);
+}
+
+/**
+ * Configure generator context paths and metadata.
+ */
+export interface GeneratorContextOptions {
+    /**
+     * The script base identifier.
+     */
+    baseName?: string | null;
+    /**
+     * The mapset root directory.
+     */
+    mapsetPath?: string | null;
+    /**
+     * Whether the effect is marked multithreaded.
+     */
+    multithreaded?: boolean | null;
+    /**
+     * The script name.
+     */
+    name?: string | null;
+    /**
+     * The project root directory.
+     */
+    projectPath?: string | null;
+    /**
+     * Optionally reseed the deterministic RNG.
+     */
+    randomSeed?: number | null;
+    /**
+     * The storyboard folder name.
+     */
+    storyboardFolder?: string | null;
+}
+
+export function isGeneratorContextOptions(value: unknown): value is GeneratorContextOptions {
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value);
 }
 
 /**
@@ -821,7 +905,7 @@ export function isGeneratorSpriteCreateOptions(value: unknown): value is Generat
  */
 export interface GetFftOptions {
     /**
-     * A frequency cut-off.
+     * A normalization cut-off fraction in `0..=1`.
      */
     cutoff?: number | null;
     /**
@@ -829,9 +913,34 @@ export interface GetFftOptions {
      */
     easing?: Easing | null;
     /**
+     * Number of raw FFT floating-point values (default 1024).
+     */
+    floatingPointValues?: number | null;
+    /**
+     * A frequency cut-off in hertz (enables advanced spectrum sampling).
+     */
+    frequencyCutoff?: number | null;
+    /**
+     * Output length multiplier (source default 10 for advanced sampling).
+     */
+    lengthMultiplier?: number | null;
+    /**
      * Number of frequency bins.
      */
     magnitudes: number;
+    /**
+     * Optional audio path (relative to the mapset root) to sample instead of
+     * the loaded audio.
+     */
+    path?: string | null;
+    /**
+     * Whether to duplicate each bin into separate channel values.
+     */
+    splitChannels?: boolean | null;
+    /**
+     * Spectrum stretch factor (1.0 by default).
+     */
+    stretch?: number | null;
     /**
      * Sample time in milliseconds.
      */
@@ -1390,6 +1499,24 @@ export function isPathOptions(value: unknown): value is PathOptions {
 }
 
 /**
+ * An integer random request (`min..max` with an exclusive upper bound).
+ */
+export interface RandomIntOptions {
+    /**
+     * The exclusive upper bound.
+     */
+    max: number;
+    /**
+     * The inclusive lower bound.
+     */
+    min: number;
+}
+
+export function isRandomIntOptions(value: unknown): value is RandomIntOptions {
+    return typeof value === 'object' && value !== null && ('max' in value && 'min' in value);
+}
+
+/**
  * A deterministic random request.
  */
 export interface RandomOptions {
@@ -1405,6 +1532,20 @@ export interface RandomOptions {
 
 export function isRandomOptions(value: unknown): value is RandomOptions {
     return typeof value === 'object' && value !== null && ('max' in value && 'min' in value);
+}
+
+/**
+ * Set the deterministic RNG seed.
+ */
+export interface RandomSeedOptions {
+    /**
+     * The new RNG seed.
+     */
+    seed: number;
+}
+
+export function isRandomSeedOptions(value: unknown): value is RandomSeedOptions {
+    return typeof value === 'object' && value !== null && ('seed' in value);
 }
 
 /**

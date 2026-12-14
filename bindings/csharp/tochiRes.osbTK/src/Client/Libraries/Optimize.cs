@@ -27,7 +27,7 @@ public sealed class Optimize
     /// <param name="Text">The `.osb` storyboard text.</param>
     /// <returns>The optimized `.osb` text and stats</returns>
     public Model.OptimizeResult OptimizeOsb(Model.OptimizeOptionsInput Options, string Text) =>
-        OptimizeOsb(new OptimizeOptions { Options = Options, Text = Text });
+        this.OptimizeOsb(new OptimizeOptions { Options = Options, Text = Text });
 
     /// <summary>
     /// An `.osb` optimization request.
@@ -42,7 +42,7 @@ public sealed class Optimize
     /// <param name="Text">The `.osu` beatmap text.</param>
     /// <returns>The optimized `.osu` text and stats</returns>
     public Model.OptimizeOsuResult OptimizeOsu(string Text) =>
-        OptimizeOsu(new OptimizeOsuOptions { Text = Text });
+        this.OptimizeOsu(new OptimizeOsuOptions { Text = Text });
 
     /// <summary>
     /// An `.osu` optimization request.
@@ -58,7 +58,7 @@ public sealed class Optimize
     /// <param name="Storyboard">The storyboard model (`Generator.storyboard` shape).</param>
     /// <returns>The optimized `.osb` text and stats</returns>
     public Model.OptimizeResult OptimizeStoryboard(Model.OptimizeOptionsInput Options, Model.Storyboard Storyboard) =>
-        OptimizeStoryboard(new OptimizeStoryboardOptions { Options = Options, Storyboard = Storyboard });
+        this.OptimizeStoryboard(new OptimizeStoryboardOptions { Options = Options, Storyboard = Storyboard });
 
     /// <summary>
     /// A live-model optimization/export request.
