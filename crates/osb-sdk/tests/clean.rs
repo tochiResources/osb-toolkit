@@ -60,6 +60,53 @@ fn drives_the_clean_core_and_library_clients() {
 }
 
 #[test]
+fn builds_a_3d_scene_with_value_ops() {
+    let client = Client::new();
+    let node = client.scene3d.create_node().unwrap();
+    assert_eq!(node.sprite, "");
+    let sprite = client
+        .scene3d
+        .create_sprite(Scene3dCreateSpriteOptions {
+            texture_path: "sb/dot.png".to_string(),
+            origin: Some(4),
+            additive: None,
+        })
+        .unwrap();
+    let scene = client
+        .scene3d
+        .add_child(Scene3dAddChildOptions {
+            child: sprite,
+            scene: models::Scene3dInput::default(),
+        })
+        .unwrap();
+    let scene = models::Scene3dInput {
+        camera: Some(Box::new(models::Camera3dInput {
+            position: Some(vec![models::Keyframe3 {
+                time: 0.0,
+                value: vec![0.0, 0.0, 5.0],
+            }]),
+            ..Default::default()
+        })),
+        options: Some(Box::new(models::BakeOptionsInput {
+            end_time: Some(Some(0.0)),
+            ..Default::default()
+        })),
+        ..scene
+    };
+    let _ = client
+        .scene3d
+        .time_range(Scene3dTimeRangeOptions {
+            scene: scene.clone(),
+        })
+        .unwrap();
+    let baked = client
+        .scene3d
+        .generate(Scene3dGenerateOptions { input: scene })
+        .unwrap();
+    assert_eq!(baked.sprites.len(), 1);
+}
+
+#[test]
 fn builds_a_2d_scene_with_value_ops() {
     let client = Client::new();
     let root = client

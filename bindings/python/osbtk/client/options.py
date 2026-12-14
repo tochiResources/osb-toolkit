@@ -7,6 +7,7 @@ from ..models.curve_spec import CurveSpec
 from ..models.easing import Easing
 from ..models.image_options import ImageOptions
 from ..models.node2d_input import Node2dInput
+from ..models.node3d_input import Node3dInput
 from ..models.optimize_options_input import OptimizeOptionsInput
 from ..models.osb_layer import OsbLayer
 from ..models.osb_loop_type import OsbLoopType
@@ -363,10 +364,34 @@ class Scene2dTimeRangeOptions:
     scene: Scene2dInput
 
 @dataclass
+class Scene3dAddChildOptions:
+    """A `Scene3d.addChild` request: append a node to a scene's root list."""
+    # The node to append.
+    child: Node3dInput
+    # The scene to update.
+    scene: Scene3dInput
+
+@dataclass
+class Scene3dCreateSpriteOptions:
+    """A `Scene3d.createSprite` request: a sprite node."""
+    # The sprite texture path.
+    texturePath: str
+    # Whether the sprite composites additively.
+    additive: Optional[bool] = None
+    # The sprite anchor origin id (`0..8`).
+    origin: Optional[int] = None
+
+@dataclass
 class Scene3dGenerateOptions:
     """A `Scene3d.generate` request: a plain 3D scene."""
     # The 3D scene.
     input: Scene3dInput
+
+@dataclass
+class Scene3dTimeRangeOptions:
+    """A `Scene3d.timeRange` request: read a scene's keyframed span."""
+    # The scene to inspect.
+    scene: Scene3dInput
 
 @dataclass
 class SegmentAddIndexOptions:

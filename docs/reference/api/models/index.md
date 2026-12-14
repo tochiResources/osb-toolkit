@@ -105,8 +105,12 @@
 - [Scene2dInput](./Scene2dInput.md)
 - [Scene2dTimeRangeRequest](./Scene2dTimeRangeRequest.md)
 - [Scene2dTimeRangeResult](./Scene2dTimeRangeResult.md)
+- [Scene3dAddChildRequest](./Scene3dAddChildRequest.md)
+- [Scene3dCreateSpriteRequest](./Scene3dCreateSpriteRequest.md)
 - [Scene3dGenerateRequest](./Scene3dGenerateRequest.md)
 - [Scene3dInput](./Scene3dInput.md)
+- [Scene3dTimeRangeRequest](./Scene3dTimeRangeRequest.md)
+- [Scene3dTimeRangeResult](./Scene3dTimeRangeResult.md)
 - [SegmentAddIndexRequest](./SegmentAddIndexRequest.md)
 - [SegmentChangePositionRequest](./SegmentChangePositionRequest.md)
 - [SegmentCleanResult](./SegmentCleanResult.md)
@@ -184,7 +188,10 @@ directly (shown as `—`).
 | [`Scene2dCreateSpriteRequest`](./Scene2dCreateSpriteRequest.md) | `Scene2dCreateSpriteOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dGenerateRequest`](./Scene2dGenerateRequest.md) | `Scene2dGenerateOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dTimeRangeRequest`](./Scene2dTimeRangeRequest.md) | `Scene2dTimeRangeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
+| [`Scene3dAddChildRequest`](./Scene3dAddChildRequest.md) | `Scene3dAddChildOptions` | [`Scene3d`](../runtime/Scene3d.md) |
+| [`Scene3dCreateSpriteRequest`](./Scene3dCreateSpriteRequest.md) | `Scene3dCreateSpriteOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dGenerateRequest`](./Scene3dGenerateRequest.md) | `Scene3dGenerateOptions` | [`Scene3d`](../runtime/Scene3d.md) |
+| [`Scene3dTimeRangeRequest`](./Scene3dTimeRangeRequest.md) | `Scene3dTimeRangeOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`SegmentAddIndexRequest`](./SegmentAddIndexRequest.md) | `SegmentAddIndexOptions` | [`Layer`](../runtime/Layer.md) |
 | [`SegmentChangePositionRequest`](./SegmentChangePositionRequest.md) | `SegmentChangePositionOptions` | [`Layer`](../runtime/Layer.md) |
 | [`SegmentRequest`](./SegmentRequest.md) | — | [`Layer`](../runtime/Layer.md) |

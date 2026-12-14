@@ -825,6 +825,29 @@ public final class osb {
         public static BakedStoryboard generate(Scene3dInput scene) throws ApiException {
             return CLIENT.generate(scene);
         }
+
+        /** Creates an empty 3D node. */
+        public static moe.tochi.osbtk.model.Node3dInput createNode() throws ApiException {
+            return CLIENT.createNode();
+        }
+
+        /** Creates a 3D sprite node. */
+        public static moe.tochi.osbtk.model.Node3dInput createSprite(
+                String texturePath, Integer origin) throws ApiException {
+            return CLIENT.createSprite(texturePath, null, origin);
+        }
+
+        /** Appends a child node to a scene's root list. */
+        public static Scene3dInput addChild(
+                moe.tochi.osbtk.model.Node3dInput child, Scene3dInput scene) throws ApiException {
+            return CLIENT.addChild(child, scene);
+        }
+
+        /** Reads a scene's keyframed span. */
+        public static moe.tochi.osbtk.model.Scene3dTimeRangeResult timeRange(
+                Scene3dInput scene) throws ApiException {
+            return CLIENT.timeRange(scene);
+        }
     }
 
     /**

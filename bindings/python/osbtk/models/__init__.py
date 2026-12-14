@@ -118,8 +118,12 @@ from osbtk.models.scene2d_generate_request import Scene2dGenerateRequest
 from osbtk.models.scene2d_input import Scene2dInput
 from osbtk.models.scene2d_time_range_request import Scene2dTimeRangeRequest
 from osbtk.models.scene2d_time_range_result import Scene2dTimeRangeResult
+from osbtk.models.scene3d_add_child_request import Scene3dAddChildRequest
+from osbtk.models.scene3d_create_sprite_request import Scene3dCreateSpriteRequest
 from osbtk.models.scene3d_generate_request import Scene3dGenerateRequest
 from osbtk.models.scene3d_input import Scene3dInput
+from osbtk.models.scene3d_time_range_request import Scene3dTimeRangeRequest
+from osbtk.models.scene3d_time_range_result import Scene3dTimeRangeResult
 from osbtk.models.segment_add_index_request import SegmentAddIndexRequest
 from osbtk.models.segment_change_position_request import SegmentChangePositionRequest
 from osbtk.models.segment_clean_result import SegmentCleanResult

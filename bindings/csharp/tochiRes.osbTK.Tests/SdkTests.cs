@@ -234,11 +234,18 @@ public class SdkTests
     [Fact]
     public void BakesATypedSceneAndEvaluatesCustomEasing()
     {
+        Node3dInput node = Entry.Scene3d.CreateNode();
+        Node3dInput sprite = Entry.Scene3d.CreateSprite(
+            new Scene3dCreateSpriteOptions { TexturePath = "sb/dot.png", Origin = 4 }
+        );
         Scene3dInput scene = new(
-            nodes: [new Node3dInput(sprite: "sb/dot.png")],
+            nodes: [sprite],
             camera: new Camera3dInput(position: [new Keyframe3(time: 0, value: [0, 0, 5])]),
             options: new BakeOptionsInput(endTime: 0)
         );
+        Assert.NotNull(node);
+        Assert.Single(Entry.Scene3d.AddChild(sprite, new Scene3dInput(nodes: [])).Nodes);
+        Assert.NotNull(Entry.Scene3d.TimeRange(scene));
         BakedStoryboard baked = Entry.Scene3d.Generate(scene);
         Assert.Single(baked.Sprites);
         Assert.Equal("sb/dot.png", baked.Sprites[0].SpritePath);

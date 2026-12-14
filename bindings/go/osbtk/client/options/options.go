@@ -348,10 +348,34 @@ type Scene2dTimeRangeOptions struct {
 	Scene osbtk.Scene2dInput
 }
 
+// A `Scene3d.addChild` request: append a node to a scene's root list.
+type Scene3dAddChildOptions struct {
+	// The node to append.
+	Child osbtk.Node3dInput
+	// The scene to update.
+	Scene osbtk.Scene3dInput
+}
+
+// A `Scene3d.createSprite` request: a sprite node.
+type Scene3dCreateSpriteOptions struct {
+	// Whether the sprite composites additively.
+	Additive *bool
+	// The sprite anchor origin id (`0..8`).
+	Origin *int32
+	// The sprite texture path.
+	TexturePath string
+}
+
 // A `Scene3d.generate` request: a plain 3D scene.
 type Scene3dGenerateOptions struct {
 	// The 3D scene.
 	Input osbtk.Scene3dInput
+}
+
+// A `Scene3d.timeRange` request: read a scene's keyframed span.
+type Scene3dTimeRangeOptions struct {
+	// The scene to inspect.
+	Scene osbtk.Scene3dInput
 }
 
 // Record a depth index on a segment.

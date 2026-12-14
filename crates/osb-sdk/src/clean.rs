@@ -383,11 +383,38 @@ pub struct Scene2dTimeRangeOptions {
     pub scene: models::Scene2dInput,
 }
 
+/// A `Scene3d.addChild` request: append a node to a scene's root list.
+#[derive(Clone, Debug)]
+pub struct Scene3dAddChildOptions {
+    /// The node to append.
+    pub child: models::Node3dInput,
+    /// The scene to update.
+    pub scene: models::Scene3dInput,
+}
+
+/// A `Scene3d.createSprite` request: a sprite node.
+#[derive(Clone, Debug)]
+pub struct Scene3dCreateSpriteOptions {
+    /// The sprite texture path.
+    pub texture_path: String,
+    /// Whether the sprite composites additively.
+    pub additive: Option<bool>,
+    /// The sprite anchor origin id (`0..8`).
+    pub origin: Option<i32>,
+}
+
 /// A `Scene3d.generate` request: a plain 3D scene.
 #[derive(Clone, Debug)]
 pub struct Scene3dGenerateOptions {
     /// The 3D scene.
     pub input: models::Scene3dInput,
+}
+
+/// A `Scene3d.timeRange` request: read a scene's keyframed span.
+#[derive(Clone, Debug)]
+pub struct Scene3dTimeRangeOptions {
+    /// The scene to inspect.
+    pub scene: models::Scene3dInput,
 }
 
 /// Record a depth index on a segment.
@@ -746,11 +773,45 @@ impl Scene2d {
 pub struct Scene3d;
 
 impl Scene3d {
+    pub fn add_child(
+        &self,
+        options: Scene3dAddChildOptions,
+    ) -> Result<models::Scene3dInput, Error> {
+        crate::Client::scene3d_add_child(models::Scene3dAddChildRequest {
+            child: Box::new(options.child),
+            scene: Box::new(options.scene),
+        })
+    }
+
+    pub fn create_node(&self) -> Result<models::Node3dInput, Error> {
+        crate::Client::scene3d_create_node()
+    }
+
+    pub fn create_sprite(
+        &self,
+        options: Scene3dCreateSpriteOptions,
+    ) -> Result<models::Node3dInput, Error> {
+        crate::Client::scene3d_create_sprite(models::Scene3dCreateSpriteRequest {
+            additive: Some(options.additive),
+            origin: Some(options.origin),
+            texture_path: options.texture_path,
+        })
+    }
+
     pub fn generate(
         &self,
         options: Scene3dGenerateOptions,
     ) -> Result<models::BakedStoryboard, Error> {
         crate::Client::generate_scene3d(options.input)
+    }
+
+    pub fn time_range(
+        &self,
+        options: Scene3dTimeRangeOptions,
+    ) -> Result<models::Scene3dTimeRangeResult, Error> {
+        crate::Client::scene3d_time_range(models::Scene3dTimeRangeRequest {
+            scene: Box::new(options.scene),
+        })
     }
 }
 

@@ -19,10 +19,54 @@ import {
     BakedStoryboardToJSON,
 } from '../models/BakedStoryboard';
 import {
+    type Node3dInput,
+    Node3dInputFromJSON,
+    Node3dInputToJSON,
+} from '../models/Node3dInput';
+import {
+    type Scene3dAddChildRequest,
+    Scene3dAddChildRequestFromJSON,
+    Scene3dAddChildRequestToJSON,
+} from '../models/Scene3dAddChildRequest';
+import {
+    type Scene3dCreateSpriteRequest,
+    Scene3dCreateSpriteRequestFromJSON,
+    Scene3dCreateSpriteRequestToJSON,
+} from '../models/Scene3dCreateSpriteRequest';
+import {
     type Scene3dGenerateRequest,
     Scene3dGenerateRequestFromJSON,
     Scene3dGenerateRequestToJSON,
 } from '../models/Scene3dGenerateRequest';
+import {
+    type Scene3dInput,
+    Scene3dInputFromJSON,
+    Scene3dInputToJSON,
+} from '../models/Scene3dInput';
+import {
+    type Scene3dTimeRangeRequest,
+    Scene3dTimeRangeRequestFromJSON,
+    Scene3dTimeRangeRequestToJSON,
+} from '../models/Scene3dTimeRangeRequest';
+import {
+    type Scene3dTimeRangeResult,
+    Scene3dTimeRangeResultFromJSON,
+    Scene3dTimeRangeResultToJSON,
+} from '../models/Scene3dTimeRangeResult';
+
+export interface ApiScene3dAPIAddChildRequest {
+    /**
+     * 
+     */
+    scene3dAddChildRequest: Scene3dAddChildRequest;
+}
+
+export interface ApiScene3dAPICreateSpriteRequest {
+    /**
+     * 
+     */
+    scene3dCreateSpriteRequest: Scene3dCreateSpriteRequest;
+}
 
 export interface ApiScene3dAPIGenerateRequest {
     /**
@@ -31,10 +75,142 @@ export interface ApiScene3dAPIGenerateRequest {
     scene3dGenerateRequest: Scene3dGenerateRequest;
 }
 
+export interface ApiScene3dAPITimeRangeRequest {
+    /**
+     * 
+     */
+    scene3dTimeRangeRequest: Scene3dTimeRangeRequest;
+}
+
 /**
  * 
  */
 export class Scene3dAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for addChild without sending the request
+     */
+    protected async _addChildRequestOpts(requestParameters: ApiScene3dAPIAddChildRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dAddChildRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dAddChildRequest',
+                'Required parameter "scene3dAddChildRequest" was null or undefined when calling addChild().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene3d.addChild`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dAddChildRequestToJSON(requestParameters['scene3dAddChildRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _addChildRaw(requestParameters: ApiScene3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dInput>> {
+        const requestOptions = await this._addChildRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dInputFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async addChild(scene3dAddChildRequest: Scene3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dInput> {
+        const response = await this._addChildRaw({ scene3dAddChildRequest: scene3dAddChildRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createNode without sending the request
+     */
+    protected async _createNodeRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/bridge/Scene3d.createNode`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     */
+    protected async _createNodeRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+        const requestOptions = await this._createNodeRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async createNode(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+        const response = await this._createNodeRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createSprite without sending the request
+     */
+    protected async _createSpriteRequestOpts(requestParameters: ApiScene3dAPICreateSpriteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dCreateSpriteRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dCreateSpriteRequest',
+                'Required parameter "scene3dCreateSpriteRequest" was null or undefined when calling createSprite().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene3d.createSprite`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dCreateSpriteRequestToJSON(requestParameters['scene3dCreateSpriteRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _createSpriteRaw(requestParameters: ApiScene3dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+        const requestOptions = await this._createSpriteRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async createSprite(scene3dCreateSpriteRequest: Scene3dCreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+        const response = await this._createSpriteRaw({ scene3dCreateSpriteRequest: scene3dCreateSpriteRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for generate without sending the request
@@ -78,6 +254,51 @@ export class Scene3dAPI extends runtime.BaseAPI {
      */
     async generate(scene3dGenerateRequest: Scene3dGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BakedStoryboard> {
         const response = await this._generateRaw({ scene3dGenerateRequest: scene3dGenerateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for timeRange without sending the request
+     */
+    protected async _timeRangeRequestOpts(requestParameters: ApiScene3dAPITimeRangeRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dTimeRangeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dTimeRangeRequest',
+                'Required parameter "scene3dTimeRangeRequest" was null or undefined when calling timeRange().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene3d.timeRange`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dTimeRangeRequestToJSON(requestParameters['scene3dTimeRangeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _timeRangeRaw(requestParameters: ApiScene3dAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dTimeRangeResult>> {
+        const requestOptions = await this._timeRangeRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dTimeRangeResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async timeRange(scene3dTimeRangeRequest: Scene3dTimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dTimeRangeResult> {
+        const response = await this._timeRangeRaw({ scene3dTimeRangeRequest: scene3dTimeRangeRequest }, initOverrides);
         return await response.value();
     }
 

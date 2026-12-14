@@ -16,6 +16,9 @@ import moe.tochi.osbtk.client.SpriteTimeOptions;
 import moe.tochi.osbtk.client.runtime.Layer;
 import moe.tochi.osbtk.client.runtime.Sprite;
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.BakeOptionsInput;
+import moe.tochi.osbtk.model.BakedStoryboard;
+import moe.tochi.osbtk.model.Camera3dInput;
 import moe.tochi.osbtk.model.CommandRequest;
 import moe.tochi.osbtk.model.CreateSpriteRequest;
 import moe.tochi.osbtk.model.CurveKind;
@@ -25,6 +28,8 @@ import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HitObjectKind;
 import moe.tochi.osbtk.model.ImageInfo;
+import moe.tochi.osbtk.model.Keyframe3;
+import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.OptimizeOptionsInput;
 import moe.tochi.osbtk.model.OptimizeResult;
@@ -33,6 +38,7 @@ import moe.tochi.osbtk.model.RenderShapesRequest;
 import moe.tochi.osbtk.model.RgbaColor;
 import moe.tochi.osbtk.model.Scene2dInput;
 import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
+import moe.tochi.osbtk.model.Scene3dInput;
 import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.ShapeKind;
@@ -150,6 +156,29 @@ class OsbTKSdkTest {
                         .mapToInt(layer -> layer.getSprites().size())
                         .sum();
         assertEquals(1, sprites);
+    }
+
+    @Test
+    void bakesA3dSceneThroughValueOps() throws Exception {
+        Node3dInput node = osb.Scene3d.createNode();
+        Node3dInput sprite = osb.Scene3d.createSprite("sb/dot.png", 4);
+        Scene3dInput scene =
+                osb.Scene3d.addChild(sprite, new Scene3dInput().nodes(List.of()));
+        assertNotNull(osb.Scene3d.timeRange(scene));
+        Scene3dInput bakedScene =
+                new Scene3dInput()
+                        .nodes(List.of(sprite))
+                        .camera(
+                                new Camera3dInput()
+                                        .position(
+                                                List.of(
+                                                        new Keyframe3()
+                                                                .time(0.0)
+                                                                .value(List.of(0.0, 0.0, 5.0)))))
+                        .options(new BakeOptionsInput().endTime(0.0));
+        BakedStoryboard baked = osb.Scene3d.generate(bakedScene);
+        assertEquals(1, baked.getSprites().size());
+        assertNotNull(node);
     }
 
     @Test

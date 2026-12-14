@@ -2,6 +2,7 @@ import type { CurveSpec } from '../models/CurveSpec';
 import type { Easing } from '../models/Easing';
 import type { ImageOptions } from '../models/ImageOptions';
 import type { Node2dInput } from '../models/Node2dInput';
+import type { Node3dInput } from '../models/Node3dInput';
 import type { OptimizeOptionsInput } from '../models/OptimizeOptionsInput';
 import type { OsbLayer } from '../models/OsbLayer';
 import type { OsbLoopType } from '../models/OsbLoopType';
@@ -764,6 +765,46 @@ export function isScene2dTimeRangeOptions(value: unknown): value is Scene2dTimeR
 }
 
 /**
+ * A `Scene3d.addChild` request: append a node to a scene's root list.
+ */
+export interface Scene3dAddChildOptions {
+    /**
+     * The node to append.
+     */
+    child: Node3dInput;
+    /**
+     * The scene to update.
+     */
+    scene: Scene3dInput;
+}
+
+export function isScene3dAddChildOptions(value: unknown): value is Scene3dAddChildOptions {
+    return typeof value === 'object' && value !== null && ('child' in value && 'scene' in value);
+}
+
+/**
+ * A `Scene3d.createSprite` request: a sprite node.
+ */
+export interface Scene3dCreateSpriteOptions {
+    /**
+     * Whether the sprite composites additively.
+     */
+    additive?: boolean | null;
+    /**
+     * The sprite anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The sprite texture path.
+     */
+    texturePath: string;
+}
+
+export function isScene3dCreateSpriteOptions(value: unknown): value is Scene3dCreateSpriteOptions {
+    return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
  * A `Scene3d.generate` request: a plain 3D scene.
  */
 export interface Scene3dGenerateOptions {
@@ -775,6 +816,20 @@ export interface Scene3dGenerateOptions {
 
 export function isScene3dGenerateOptions(value: unknown): value is Scene3dGenerateOptions {
     return typeof value === 'object' && value !== null && ('input' in value);
+}
+
+/**
+ * A `Scene3d.timeRange` request: read a scene's keyframed span.
+ */
+export interface Scene3dTimeRangeOptions {
+    /**
+     * The scene to inspect.
+     */
+    scene: Scene3dInput;
+}
+
+export function isScene3dTimeRangeOptions(value: unknown): value is Scene3dTimeRangeOptions {
+    return typeof value === 'object' && value !== null && ('scene' in value);
 }
 
 /**

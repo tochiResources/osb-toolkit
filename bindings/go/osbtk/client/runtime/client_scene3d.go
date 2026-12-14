@@ -22,6 +22,43 @@ func IsScene3d(value any) bool {
 	return ok
 }
 
+// AddChild: A `Scene3d.addChild` request: append a node to a scene's root list.
+//
+// ctx: The request context.
+// options: A `Scene3d.addChild` request: append a node to a scene's root list.
+//
+// returns: The updated scene
+func (c *Scene3d) AddChild(ctx context.Context, options clean.Scene3dAddChildOptions) (*osbtk.Scene3dInput, *http.Response, error) {
+	body := osbtk.NewScene3dAddChildRequest(options.Child, options.Scene)
+	return c.api.AddChild(ctx).Scene3dAddChildRequest(*body).Execute()
+}
+
+// CreateNode: Calls the Scene3d.createNode bridge operation.
+//
+// ctx: The request context.
+//
+// returns: A new 3D node
+func (c *Scene3d) CreateNode(ctx context.Context) (*osbtk.Node3dInput, *http.Response, error) {
+	return c.api.CreateNode(ctx).Execute()
+}
+
+// CreateSprite: A `Scene3d.createSprite` request: a sprite node.
+//
+// ctx: The request context.
+// options: A `Scene3d.createSprite` request: a sprite node.
+//
+// returns: A new 3D sprite node
+func (c *Scene3d) CreateSprite(ctx context.Context, options clean.Scene3dCreateSpriteOptions) (*osbtk.Node3dInput, *http.Response, error) {
+	body := osbtk.NewScene3dCreateSpriteRequest(options.TexturePath)
+	if options.Additive != nil {
+		body.SetAdditive(*options.Additive)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	return c.api.CreateSprite(ctx).Scene3dCreateSpriteRequest(*body).Execute()
+}
+
 // Generate: A `Scene3d.generate` request: a plain 3D scene.
 //
 // ctx: The request context.
@@ -31,4 +68,15 @@ func IsScene3d(value any) bool {
 func (c *Scene3d) Generate(ctx context.Context, options clean.Scene3dGenerateOptions) (*osbtk.BakedStoryboard, *http.Response, error) {
 	body := osbtk.NewScene3dGenerateRequest(options.Input)
 	return c.api.Generate(ctx).Scene3dGenerateRequest(*body).Execute()
+}
+
+// TimeRange: A `Scene3d.timeRange` request: read a scene's keyframed span.
+//
+// ctx: The request context.
+// options: A `Scene3d.timeRange` request: read a scene's keyframed span.
+//
+// returns: The scene's keyframed span
+func (c *Scene3d) TimeRange(ctx context.Context, options clean.Scene3dTimeRangeOptions) (*osbtk.Scene3dTimeRangeResult, *http.Response, error) {
+	body := osbtk.NewScene3dTimeRangeRequest(options.Scene)
+	return c.api.TimeRange(ctx).Scene3dTimeRangeRequest(*body).Execute()
 }

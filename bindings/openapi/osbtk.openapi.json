@@ -1223,6 +1223,86 @@
         }
       }
     },
+    "/bridge/Scene3d.addChild": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "operationId": "Scene3d.addChild",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene3dAddChildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated scene",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Scene3d.createNode": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "operationId": "Scene3d.createNode",
+        "responses": {
+          "200": {
+            "description": "A new 3D node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Scene3d.createSprite": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "operationId": "Scene3d.createSprite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene3dCreateSpriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new 3D sprite node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Scene3d.generate": {
       "post": {
         "tags": [
@@ -1246,6 +1326,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BakedStoryboard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Scene3d.timeRange": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "operationId": "Scene3d.timeRange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene3dTimeRangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The scene's keyframed span",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene3dTimeRangeResult"
                 }
               }
             }
@@ -5103,6 +5213,53 @@
           }
         }
       },
+      "Scene3dAddChildRequest": {
+        "type": "object",
+        "description": "A `Scene3d.addChild` request: append a node to a scene's root list.",
+        "required": [
+          "scene",
+          "child"
+        ],
+        "properties": {
+          "child": {
+            "$ref": "#/components/schemas/Node3dInput",
+            "description": "The node to append."
+          },
+          "scene": {
+            "$ref": "#/components/schemas/Scene3dInput",
+            "description": "The scene to update."
+          }
+        }
+      },
+      "Scene3dCreateSpriteRequest": {
+        "type": "object",
+        "description": "A `Scene3d.createSprite` request: a sprite node.",
+        "required": [
+          "texturePath"
+        ],
+        "properties": {
+          "additive": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the sprite composites additively."
+          },
+          "origin": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The sprite anchor origin id (`0..8`).",
+            "minimum": 0
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The sprite texture path."
+          }
+        }
+      },
       "Scene3dGenerateRequest": {
         "type": "object",
         "description": "A `Scene3d.generate` request: a plain 3D scene.",
@@ -5137,6 +5294,41 @@
           "options": {
             "$ref": "#/components/schemas/BakeOptionsInput",
             "description": "The bake options."
+          }
+        }
+      },
+      "Scene3dTimeRangeRequest": {
+        "type": "object",
+        "description": "A `Scene3d.timeRange` request: read a scene's keyframed span.",
+        "required": [
+          "scene"
+        ],
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/Scene3dInput",
+            "description": "The scene to inspect."
+          }
+        }
+      },
+      "Scene3dTimeRangeResult": {
+        "type": "object",
+        "description": "A scene's keyframed time span (`None` when the scene has no keys).",
+        "properties": {
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The latest keyframe time."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The earliest keyframe time."
           }
         }
       },

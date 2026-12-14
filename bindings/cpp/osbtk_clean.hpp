@@ -451,10 +451,34 @@ struct Scene2dTimeRangeOptions {
     std::string scene_json = "{}";
 };
 
+/// A `Scene3d.addChild` request: append a node to a scene's root list.
+struct Scene3dAddChildOptions {
+    /// The scene as JSON.
+    std::string scene_json = "{}";
+    /// The child node as JSON.
+    std::string child_json = "{}";
+};
+
+/// A `Scene3d.createSprite` request: a sprite node.
+struct Scene3dCreateSpriteOptions {
+    /// Whether the sprite composites additively.
+    bool additive = false;
+    /// The sprite anchor origin id (`0..8`).
+    int origin = 0;
+    /// The sprite texture path.
+    std::string texture_path = "";
+};
+
 /// A `Scene3d.generate` request: a plain 3D scene.
 struct Scene3dGenerateOptions {
     /// The 3D scene as JSON.
     std::string input_json = "{}";
+};
+
+/// A `Scene3d.timeRange` request: read a scene's keyframed span.
+struct Scene3dTimeRangeOptions {
+    /// The scene as JSON.
+    std::string scene_json = "{}";
 };
 
 /// Record a depth index on a segment.
@@ -995,15 +1019,35 @@ private:
 /// The clean `Scene3d` client.
 class Scene3d {
 public:
-    explicit Scene3d(const Library& library) : impl_(library) {}
+    explicit Scene3d(const Library& library) : library_(&library) {}
+
+    /// A `Scene3d.addChild` request: append a node to a scene's root list.
+    Json add_child(const Scene3dAddChildOptions& options) const {
+        return detail::call(*library_, "Scene3d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
+    }
+
+    /// Calls the Scene3d.createNode bridge operation.
+    Json create_node() const {
+        return detail::call(*library_, "Scene3d.createNode", "{}");
+    }
+
+    /// A `Scene3d.createSprite` request: a sprite node.
+    Json create_sprite(const Scene3dCreateSpriteOptions& options) const {
+        return detail::call(*library_, "Scene3d.createSprite", request_json(options));
+    }
 
     /// A `Scene3d.generate` request: a plain 3D scene.
     Json generate(const Scene3dGenerateOptions& options) const {
-        return impl_.generate(options.input_json);
+        return detail::call(*library_, "Scene3d.generate", "{\"input\":" + options.input_json + "}");
+    }
+
+    /// A `Scene3d.timeRange` request: read a scene's keyframed span.
+    Json time_range(const Scene3dTimeRangeOptions& options) const {
+        return detail::call(*library_, "Scene3d.timeRange", "{\"scene\":" + options.scene_json + "}");
     }
 
 private:
-    sdk::Scene3d impl_;
+    const Library* library_;
 };
 
 /// The clean `Helpers` client.

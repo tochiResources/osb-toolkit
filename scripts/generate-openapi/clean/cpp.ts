@@ -121,6 +121,28 @@ const fieldOverrides: Record<string, CppField[]> = {
       doc: 'The 3D scene as JSON.',
     },
   ],
+  Scene3dAddChildRequest: [
+    {
+      name: 'scene_json',
+      type: 'std::string',
+      default: '"{}"',
+      doc: 'The scene as JSON.',
+    },
+    {
+      name: 'child_json',
+      type: 'std::string',
+      default: '"{}"',
+      doc: 'The child node as JSON.',
+    },
+  ],
+  Scene3dTimeRangeRequest: [
+    {
+      name: 'scene_json',
+      type: 'std::string',
+      default: '"{}"',
+      doc: 'The scene as JSON.',
+    },
+  ],
   CreateSpriteRequest: [
     { name: 'path', type: 'std::string', default: '""', doc: 'The texture path.' },
     {
@@ -769,7 +791,15 @@ function cppBody(tag: string, op: Operation): string {
     case 'Scene2d.timeRange':
       return 'return detail::call(*library_, "Scene2d.timeRange", "{\\"scene\\":" + options.scene_json + "}");';
     case 'Scene3d.generate':
-      return 'return impl_.generate(options.input_json);';
+      return 'return detail::call(*library_, "Scene3d.generate", "{\\"input\\":" + options.input_json + "}");';
+    case 'Scene3d.createNode':
+      return 'return detail::call(*library_, "Scene3d.createNode", "{}");';
+    case 'Scene3d.createSprite':
+      return 'return detail::call(*library_, "Scene3d.createSprite", request_json(options));';
+    case 'Scene3d.addChild':
+      return 'return detail::call(*library_, "Scene3d.addChild", "{\\"scene\\":" + options.scene_json + ",\\"child\\":" + options.child_json + "}");';
+    case 'Scene3d.timeRange':
+      return 'return detail::call(*library_, "Scene3d.timeRange", "{\\"scene\\":" + options.scene_json + "}");';
     default:
       throw new Error(`clean (cpp): no body for ${key}`);
   }
@@ -901,6 +931,8 @@ function cppConstructor(tag: string): string {
       return '    explicit Helpers(const Library& library) : library_(&library), impl_(library) {}';
     case 'Scene2d':
       return '    explicit Scene2d(const Library& library) : library_(&library) {}';
+    case 'Scene3d':
+      return '    explicit Scene3d(const Library& library) : library_(&library) {}';
     default:
       return `    explicit ${cppClassName(tag)}(const Library& library) : impl_(library) {}`;
   }
@@ -919,6 +951,8 @@ function cppPrivateMembers(tag: string): string {
     case 'ImageGen':
       return '    sdk::ImageGen impl_;';
     case 'Scene2d':
+      return '    const Library* library_;';
+    case 'Scene3d':
       return '    const Library* library_;';
     default:
       return `    sdk::${tag} impl_;`;

@@ -77,6 +77,41 @@ impl Client {
         call(json!({ "op": "Scene2d.generate", "input": scene }))
     }
 
+    /// Creates an empty 3D node.
+    pub fn scene3d_create_node() -> Result<crate::models::Node3dInput, Error> {
+        call(json!({ "op": "Scene3d.createNode" }))
+    }
+
+    /// Creates a 3D sprite node.
+    pub fn scene3d_create_sprite(
+        request: crate::models::Scene3dCreateSpriteRequest,
+    ) -> Result<crate::models::Node3dInput, Error> {
+        call(json!({
+            "op": "Scene3d.createSprite",
+            "texturePath": request.texture_path,
+            "origin": request.origin,
+            "additive": request.additive,
+        }))
+    }
+
+    /// Appends a child node to a 3D scene's root list.
+    pub fn scene3d_add_child(
+        request: crate::models::Scene3dAddChildRequest,
+    ) -> Result<crate::models::Scene3dInput, Error> {
+        call(json!({
+            "op": "Scene3d.addChild",
+            "scene": request.scene,
+            "child": request.child,
+        }))
+    }
+
+    /// Reads a 3D scene's keyframed span.
+    pub fn scene3d_time_range(
+        request: crate::models::Scene3dTimeRangeRequest,
+    ) -> Result<crate::models::Scene3dTimeRangeResult, Error> {
+        call(json!({ "op": "Scene3d.timeRange", "scene": request.scene }))
+    }
+
     /// Creates an empty 2D group node.
     pub fn scene2d_create_node(
         request: crate::models::Scene2dCreateNodeRequest,

@@ -198,6 +198,14 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::scene2d_time_range(models::Scene2dTimeRangeRequest { scene: Box::new(options.scene) })';
     case 'Scene3d.generate':
       return 'crate::Client::generate_scene3d(options.input)';
+    case 'Scene3d.createNode':
+      return 'crate::Client::scene3d_create_node()';
+    case 'Scene3d.createSprite':
+      return 'crate::Client::scene3d_create_sprite(models::Scene3dCreateSpriteRequest {\n            additive: Some(options.additive),\n            origin: Some(options.origin),\n            texture_path: options.texture_path,\n        })';
+    case 'Scene3d.addChild':
+      return 'crate::Client::scene3d_add_child(models::Scene3dAddChildRequest {\n            child: Box::new(options.child),\n            scene: Box::new(options.scene),\n        })';
+    case 'Scene3d.timeRange':
+      return 'crate::Client::scene3d_time_range(models::Scene3dTimeRangeRequest { scene: Box::new(options.scene) })';
     case 'Helpers.call':
       return 'helper("Helpers.call", options)';
     case 'Helpers.commands':

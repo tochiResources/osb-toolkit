@@ -28,7 +28,13 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.BakedStoryboard;
+import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Scene3dAddChildRequest;
+import moe.tochi.osbtk.model.Scene3dCreateSpriteRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
+import moe.tochi.osbtk.model.Scene3dInput;
+import moe.tochi.osbtk.model.Scene3dTimeRangeRequest;
+import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -73,6 +79,377 @@ public class Scene3dAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for addChild
+     * @param scene3dAddChildRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call addChildCall(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene3dAddChildRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Scene3d.addChild";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call addChildValidateBeforeCall(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene3dAddChildRequest' is set
+        if (scene3dAddChildRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene3dAddChildRequest' when calling addChild(Async)");
+        }
+
+        return addChildCall(scene3dAddChildRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param scene3dAddChildRequest  (required)
+     * @return Scene3dInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
+     </table>
+     */
+    public Scene3dInput addChild(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest) throws ApiException {
+        ApiResponse<Scene3dInput> localVarResp = _addChildWithHttpInfo(scene3dAddChildRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param scene3dAddChildRequest  (required)
+     * @return ApiResponse&lt;Scene3dInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Scene3dInput> _addChildWithHttpInfo(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest) throws ApiException {
+        okhttp3.Call localVarCall = addChildValidateBeforeCall(scene3dAddChildRequest, null);
+        Type localVarReturnType = new TypeToken<Scene3dInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param scene3dAddChildRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest, final ApiCallback<Scene3dInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = addChildValidateBeforeCall(scene3dAddChildRequest, _callback);
+        Type localVarReturnType = new TypeToken<Scene3dInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createNode
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createNodeCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Scene3d.createNode";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createNodeValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return createNodeCall(_callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @return Node3dInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3dInput createNode() throws ApiException {
+        ApiResponse<Node3dInput> localVarResp = _createNodeWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @return ApiResponse&lt;Node3dInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3dInput> _createNodeWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = createNodeValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createNodeAsync(final ApiCallback<Node3dInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createNodeValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createSprite
+     * @param scene3dCreateSpriteRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSpriteCall(@javax.annotation.Nonnull Scene3dCreateSpriteRequest scene3dCreateSpriteRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene3dCreateSpriteRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Scene3d.createSprite";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createSpriteValidateBeforeCall(@javax.annotation.Nonnull Scene3dCreateSpriteRequest scene3dCreateSpriteRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene3dCreateSpriteRequest' is set
+        if (scene3dCreateSpriteRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene3dCreateSpriteRequest' when calling createSprite(Async)");
+        }
+
+        return createSpriteCall(scene3dCreateSpriteRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param scene3dCreateSpriteRequest  (required)
+     * @return Node3dInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3dInput createSprite(@javax.annotation.Nonnull Scene3dCreateSpriteRequest scene3dCreateSpriteRequest) throws ApiException {
+        ApiResponse<Node3dInput> localVarResp = _createSpriteWithHttpInfo(scene3dCreateSpriteRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param scene3dCreateSpriteRequest  (required)
+     * @return ApiResponse&lt;Node3dInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3dInput> _createSpriteWithHttpInfo(@javax.annotation.Nonnull Scene3dCreateSpriteRequest scene3dCreateSpriteRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSpriteValidateBeforeCall(scene3dCreateSpriteRequest, null);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param scene3dCreateSpriteRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSpriteAsync(@javax.annotation.Nonnull Scene3dCreateSpriteRequest scene3dCreateSpriteRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createSpriteValidateBeforeCall(scene3dCreateSpriteRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for generate
      * @param scene3dGenerateRequest  (required)
@@ -197,6 +574,133 @@ public class Scene3dAPI {
 
         okhttp3.Call localVarCall = generateValidateBeforeCall(scene3dGenerateRequest, _callback);
         Type localVarReturnType = new TypeToken<BakedStoryboard>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for timeRange
+     * @param scene3dTimeRangeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timeRangeCall(@javax.annotation.Nonnull Scene3dTimeRangeRequest scene3dTimeRangeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene3dTimeRangeRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Scene3d.timeRange";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call timeRangeValidateBeforeCall(@javax.annotation.Nonnull Scene3dTimeRangeRequest scene3dTimeRangeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene3dTimeRangeRequest' is set
+        if (scene3dTimeRangeRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene3dTimeRangeRequest' when calling timeRange(Async)");
+        }
+
+        return timeRangeCall(scene3dTimeRangeRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param scene3dTimeRangeRequest  (required)
+     * @return Scene3dTimeRangeResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+     </table>
+     */
+    public Scene3dTimeRangeResult timeRange(@javax.annotation.Nonnull Scene3dTimeRangeRequest scene3dTimeRangeRequest) throws ApiException {
+        ApiResponse<Scene3dTimeRangeResult> localVarResp = _timeRangeWithHttpInfo(scene3dTimeRangeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param scene3dTimeRangeRequest  (required)
+     * @return ApiResponse&lt;Scene3dTimeRangeResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Scene3dTimeRangeResult> _timeRangeWithHttpInfo(@javax.annotation.Nonnull Scene3dTimeRangeRequest scene3dTimeRangeRequest) throws ApiException {
+        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(scene3dTimeRangeRequest, null);
+        Type localVarReturnType = new TypeToken<Scene3dTimeRangeResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param scene3dTimeRangeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timeRangeAsync(@javax.annotation.Nonnull Scene3dTimeRangeRequest scene3dTimeRangeRequest, final ApiCallback<Scene3dTimeRangeResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(scene3dTimeRangeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Scene3dTimeRangeResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

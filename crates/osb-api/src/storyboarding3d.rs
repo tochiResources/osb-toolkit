@@ -181,6 +181,51 @@ pub struct Scene3dInput {
     pub options: BakeOptionsInput,
 }
 
+/// A `Scene3d.createSprite` request: a sprite node.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene3dCreateSpriteRequest {
+    /// The sprite texture path.
+    #[serde(rename = "texturePath")]
+    pub texture_path: String,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// Whether the sprite composites additively.
+    #[serde(default)]
+    pub additive: Option<bool>,
+}
+
+/// A `Scene3d.addChild` request: append a node to a scene's root list.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene3dAddChildRequest {
+    /// The scene to update.
+    pub scene: Scene3dInput,
+    /// The node to append.
+    pub child: Node3dInput,
+}
+
+/// A `Scene3d.timeRange` request: read a scene's keyframed span.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene3dTimeRangeRequest {
+    /// The scene to inspect.
+    pub scene: Scene3dInput,
+}
+
+/// A scene's keyframed time span (`None` when the scene has no keys).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene3dTimeRangeResult {
+    /// The earliest keyframe time.
+    #[serde(default)]
+    pub start: Option<f64>,
+    /// The latest keyframe time.
+    #[serde(default)]
+    pub end: Option<f64>,
+}
+
 /// The kind of a baked 2D command.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

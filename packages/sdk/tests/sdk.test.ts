@@ -570,6 +570,23 @@ describe('@tochii/osb-sdk-js', () => {
     expect(total).toBe(1);
   });
 
+  it('builds and bakes a 3D scene through Scene3d value ops', async () => {
+    await osb.scene3d.createNode();
+    const sprite = await osb.scene3d.createSprite({
+      texturePath: 'sb/3d.png',
+      origin: 4,
+    });
+    const scene = await osb.scene3d.addChild({ child: sprite, scene: { nodes: [] } });
+    const range = await osb.scene3d.timeRange(scene);
+    expect(range).toBeDefined();
+    const baked = await osb.scene3d.generate({
+      ...scene,
+      camera: { position: [{ time: 0, value: [0, 0, 5] }] },
+      options: { endTime: 0 },
+    });
+    expect(baked.sprites).toHaveLength(1);
+  });
+
   it('resolves a 2D scene and controls it from the top', async () => {
     const scene = {
       root: {

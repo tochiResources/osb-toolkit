@@ -727,6 +727,43 @@ public sealed class Scene2dTimeRangeOptions
 }
 
 /// <summary>
+/// A `Scene3d.addChild` request: append a node to a scene's root list.
+/// </summary>
+public sealed class Scene3dAddChildOptions
+{
+    /// <summary>
+    /// The node to append.
+    /// </summary>
+    public Node3dInput Child { get; set; }
+
+    /// <summary>
+    /// The scene to update.
+    /// </summary>
+    public Scene3dInput Scene { get; set; }
+}
+
+/// <summary>
+/// A `Scene3d.createSprite` request: a sprite node.
+/// </summary>
+public sealed class Scene3dCreateSpriteOptions
+{
+    /// <summary>
+    /// Whether the sprite composites additively.
+    /// </summary>
+    public bool? Additive { get; set; }
+
+    /// <summary>
+    /// The sprite anchor origin id (`0..8`).
+    /// </summary>
+    public int? Origin { get; set; }
+
+    /// <summary>
+    /// The sprite texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
 /// A `Scene3d.generate` request: a plain 3D scene.
 /// </summary>
 public sealed class Scene3dGenerateOptions
@@ -735,6 +772,17 @@ public sealed class Scene3dGenerateOptions
     /// The 3D scene.
     /// </summary>
     public Scene3dInput Input { get; set; }
+}
+
+/// <summary>
+/// A `Scene3d.timeRange` request: read a scene's keyframed span.
+/// </summary>
+public sealed class Scene3dTimeRangeOptions
+{
+    /// <summary>
+    /// The scene to inspect.
+    /// </summary>
+    public Scene3dInput Scene { get; set; }
 }
 
 /// <summary>
