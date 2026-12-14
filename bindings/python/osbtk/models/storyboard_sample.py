@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,10 +27,11 @@ class StoryboardSample(BaseModel):
     """
     A sound sample on a layer.
     """ # noqa: E501
+    exclude: StrictBool = Field(description="Whether the sample is excluded from output.")
     path: StrictStr = Field(description="The sample path (relative to the mapset).")
     time: Union[StrictFloat, StrictInt] = Field(description="The sample time in milliseconds.")
     volume: Union[StrictFloat, StrictInt] = Field(description="The sample volume (`0..=100`).")
-    __properties: ClassVar[List[str]] = ["path", "time", "volume"]
+    __properties: ClassVar[List[str]] = ["exclude", "path", "time", "volume"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +84,7 @@ class StoryboardSample(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "exclude": obj.get("exclude"),
             "path": obj.get("path"),
             "time": obj.get("time"),
             "volume": obj.get("volume")

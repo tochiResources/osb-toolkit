@@ -102,8 +102,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
-        /// <returns>OkResult</returns>
-        OkResult CreateSample(CreateSampleRequest createSampleRequest);
+        /// <returns>SampleHandle</returns>
+        SampleHandle CreateSample(CreateSampleRequest createSampleRequest);
 
         /// <summary>
         /// 
@@ -113,7 +113,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
-        /// <returns>ApiResponse of OkResult</returns>
+        /// <returns>ApiResponse of SampleHandle</returns>
         /// <summary>
         /// 
         /// </summary>
@@ -250,6 +250,40 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentReverseDepthRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <returns>SamplesResult</returns>
+        SamplesResult Samples(SegmentRequest segmentRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <returns>ApiResponse of SamplesResult</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <returns>SpritesResult</returns>
+        SpritesResult Sprites(SegmentRequest segmentRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <returns>ApiResponse of SpritesResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -356,8 +390,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of OkResult</returns>
-        System.Threading.Tasks.Task<OkResult> CreateSampleAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of SampleHandle</returns>
+        System.Threading.Tasks.Task<SampleHandle> CreateSampleAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -368,7 +402,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <returns>Task of ApiResponse (SampleHandle)</returns>
         /// <summary>
         /// 
         /// </summary>
@@ -545,6 +579,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentReverseDepthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SamplesResult</returns>
+        System.Threading.Tasks.Task<SamplesResult> SamplesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SamplesResult)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SpritesResult</returns>
+        System.Threading.Tasks.Task<SpritesResult> SpritesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SpritesResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -1231,10 +1309,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
-        /// <returns>OkResult</returns>
-        public OkResult CreateSample(CreateSampleRequest createSampleRequest)
+        /// <returns>SampleHandle</returns>
+        public SampleHandle CreateSample(CreateSampleRequest createSampleRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _CreateSampleWithHttpInfo(createSampleRequest);
+            tochiRes.osbTK.Client.ApiResponse<SampleHandle> localVarResponse = _CreateSampleWithHttpInfo(createSampleRequest);
             return localVarResponse.Data;
         }
 
@@ -1243,8 +1321,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
-        /// <returns>ApiResponse of OkResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _CreateSampleWithHttpInfo(CreateSampleRequest createSampleRequest)
+        /// <returns>ApiResponse of SampleHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<SampleHandle> _CreateSampleWithHttpInfo(CreateSampleRequest createSampleRequest)
         {
             // verify the required parameter 'createSampleRequest' is set
             if (createSampleRequest == null)
@@ -1271,7 +1349,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<OkResult>("/runtime/Layer.createSample", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<SampleHandle>("/runtime/Layer.createSample", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1288,10 +1366,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of OkResult</returns>
-        public async System.Threading.Tasks.Task<OkResult> CreateSampleAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of SampleHandle</returns>
+        public async System.Threading.Tasks.Task<SampleHandle> CreateSampleAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _CreateSampleWithHttpInfoAsync(createSampleRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<SampleHandle> localVarResponse = await _CreateSampleWithHttpInfoAsync(createSampleRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1301,8 +1379,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (OkResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _CreateSampleWithHttpInfoAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (SampleHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SampleHandle>> _CreateSampleWithHttpInfoAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'createSampleRequest' is set
             if (createSampleRequest == null)
@@ -1332,7 +1410,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Layer.createSample", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SampleHandle>("/runtime/Layer.createSample", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2273,6 +2351,240 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ReverseDepth", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <returns>SamplesResult</returns>
+        public SamplesResult Samples(SegmentRequest segmentRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SamplesResult> localVarResponse = _SamplesWithHttpInfo(segmentRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <returns>ApiResponse of SamplesResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<SamplesResult> _SamplesWithHttpInfo(SegmentRequest segmentRequest)
+        {
+            // verify the required parameter 'segmentRequest' is set
+            if (segmentRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Samples");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = segmentRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<SamplesResult>("/runtime/Layer.samples", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Samples", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SamplesResult</returns>
+        public async System.Threading.Tasks.Task<SamplesResult> SamplesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SamplesResult> localVarResponse = await _SamplesWithHttpInfoAsync(segmentRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SamplesResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SamplesResult>> _SamplesWithHttpInfoAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'segmentRequest' is set
+            if (segmentRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Samples");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = segmentRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SamplesResult>("/runtime/Layer.samples", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Samples", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <returns>SpritesResult</returns>
+        public SpritesResult Sprites(SegmentRequest segmentRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SpritesResult> localVarResponse = _SpritesWithHttpInfo(segmentRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <returns>ApiResponse of SpritesResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<SpritesResult> _SpritesWithHttpInfo(SegmentRequest segmentRequest)
+        {
+            // verify the required parameter 'segmentRequest' is set
+            if (segmentRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Sprites");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = segmentRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<SpritesResult>("/runtime/Layer.sprites", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Sprites", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SpritesResult</returns>
+        public async System.Threading.Tasks.Task<SpritesResult> SpritesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SpritesResult> localVarResponse = await _SpritesWithHttpInfoAsync(segmentRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="segmentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SpritesResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SpritesResult>> _SpritesWithHttpInfoAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'segmentRequest' is set
+            if (segmentRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Sprites");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = segmentRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SpritesResult>("/runtime/Layer.sprites", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Sprites", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

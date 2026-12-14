@@ -1426,6 +1426,20 @@ export function isRenderShapesOptions(value: unknown): value is RenderShapesOpti
 }
 
 /**
+ * Set a sample's excluded flag.
+ */
+export interface SampleExcludeOptions {
+    /**
+     * Whether the sample is excluded from output.
+     */
+    exclude: boolean;
+}
+
+export function isSampleExcludeOptions(value: unknown): value is SampleExcludeOptions {
+    return typeof value === 'object' && value !== null && ('exclude' in value);
+}
+
+/**
  * A `Scene2d.addChild` request: append a node to a scene's root.
  */
 export interface Scene2dAddChildOptions {

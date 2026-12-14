@@ -34,8 +34,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
-        /// <returns>OkResult</returns>
-        OkResult Create(CreateSampleRequest createSampleRequest);
+        /// <returns>SampleHandle</returns>
+        SampleHandle Create(CreateSampleRequest createSampleRequest);
 
         /// <summary>
         /// 
@@ -45,6 +45,40 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
+        /// <returns>ApiResponse of SampleHandle</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleHandleRequest"></param>
+        /// <returns>SampleInfo</returns>
+        SampleInfo Info(SampleHandleRequest sampleHandleRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleHandleRequest"></param>
+        /// <returns>ApiResponse of SampleInfo</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleExcludeRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult SetExclude(SampleExcludeRequest sampleExcludeRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleExcludeRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         #endregion Synchronous Operations
     }
@@ -64,8 +98,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of OkResult</returns>
-        System.Threading.Tasks.Task<OkResult> CreateAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of SampleHandle</returns>
+        System.Threading.Tasks.Task<SampleHandle> CreateAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -75,6 +109,50 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SampleHandle)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleHandleRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SampleInfo</returns>
+        System.Threading.Tasks.Task<SampleInfo> InfoAsync(SampleHandleRequest sampleHandleRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleHandleRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SampleInfo)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleExcludeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> SetExcludeAsync(SampleExcludeRequest sampleExcludeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleExcludeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         #endregion Asynchronous Operations
@@ -295,10 +373,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
-        /// <returns>OkResult</returns>
-        public OkResult Create(CreateSampleRequest createSampleRequest)
+        /// <returns>SampleHandle</returns>
+        public SampleHandle Create(CreateSampleRequest createSampleRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _CreateWithHttpInfo(createSampleRequest);
+            tochiRes.osbTK.Client.ApiResponse<SampleHandle> localVarResponse = _CreateWithHttpInfo(createSampleRequest);
             return localVarResponse.Data;
         }
 
@@ -307,8 +385,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
-        /// <returns>ApiResponse of OkResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _CreateWithHttpInfo(CreateSampleRequest createSampleRequest)
+        /// <returns>ApiResponse of SampleHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<SampleHandle> _CreateWithHttpInfo(CreateSampleRequest createSampleRequest)
         {
             // verify the required parameter 'createSampleRequest' is set
             if (createSampleRequest == null)
@@ -335,7 +413,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<OkResult>("/runtime/Sample.create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<SampleHandle>("/runtime/Sample.create", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -352,10 +430,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of OkResult</returns>
-        public async System.Threading.Tasks.Task<OkResult> CreateAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of SampleHandle</returns>
+        public async System.Threading.Tasks.Task<SampleHandle> CreateAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _CreateWithHttpInfoAsync(createSampleRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<SampleHandle> localVarResponse = await _CreateWithHttpInfoAsync(createSampleRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -365,8 +443,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (OkResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _CreateWithHttpInfoAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (SampleHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SampleHandle>> _CreateWithHttpInfoAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'createSampleRequest' is set
             if (createSampleRequest == null)
@@ -396,11 +474,245 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Sample.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SampleHandle>("/runtime/Sample.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Create", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleHandleRequest"></param>
+        /// <returns>SampleInfo</returns>
+        public SampleInfo Info(SampleHandleRequest sampleHandleRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SampleInfo> localVarResponse = _InfoWithHttpInfo(sampleHandleRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleHandleRequest"></param>
+        /// <returns>ApiResponse of SampleInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<SampleInfo> _InfoWithHttpInfo(SampleHandleRequest sampleHandleRequest)
+        {
+            // verify the required parameter 'sampleHandleRequest' is set
+            if (sampleHandleRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'sampleHandleRequest' when calling SampleAPI->Info");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = sampleHandleRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<SampleInfo>("/runtime/Sample.info", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Info", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleHandleRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SampleInfo</returns>
+        public async System.Threading.Tasks.Task<SampleInfo> InfoAsync(SampleHandleRequest sampleHandleRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SampleInfo> localVarResponse = await _InfoWithHttpInfoAsync(sampleHandleRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleHandleRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SampleInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SampleInfo>> _InfoWithHttpInfoAsync(SampleHandleRequest sampleHandleRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'sampleHandleRequest' is set
+            if (sampleHandleRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'sampleHandleRequest' when calling SampleAPI->Info");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = sampleHandleRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SampleInfo>("/runtime/Sample.info", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Info", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleExcludeRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult SetExclude(SampleExcludeRequest sampleExcludeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _SetExcludeWithHttpInfo(sampleExcludeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleExcludeRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _SetExcludeWithHttpInfo(SampleExcludeRequest sampleExcludeRequest)
+        {
+            // verify the required parameter 'sampleExcludeRequest' is set
+            if (sampleExcludeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'sampleExcludeRequest' when calling SampleAPI->SetExclude");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = sampleExcludeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Sample.setExclude", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetExclude", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleExcludeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> SetExcludeAsync(SampleExcludeRequest sampleExcludeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _SetExcludeWithHttpInfoAsync(sampleExcludeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sampleExcludeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _SetExcludeWithHttpInfoAsync(SampleExcludeRequest sampleExcludeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'sampleExcludeRequest' is set
+            if (sampleExcludeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'sampleExcludeRequest' when calling SampleAPI->SetExclude");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = sampleExcludeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Sample.setExclude", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetExclude", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

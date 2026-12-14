@@ -31,6 +31,8 @@ type SpriteInfo struct {
 	FlipH bool `json:"flipH"`
 	// Whether the sprite starts vertically flipped.
 	FlipV bool `json:"flipV"`
+	// The layer index the sprite lives on.
+	Layer int32 `json:"layer"`
 	// The number of loop groups on the sprite.
 	LoopCount int32 `json:"loopCount"`
 	// The sprite's initial opacity.
@@ -43,6 +45,8 @@ type SpriteInfo struct {
 	Rotation float64 `json:"rotation"`
 	// The sprite's initial scale.
 	Scale Vector2 `json:"scale"`
+	// The sprite index within its layer.
+	Sprite int32 `json:"sprite"`
 	// The sprite's texture path (relative to the mapset).
 	TexturePath string `json:"texturePath"`
 	// The number of trigger groups on the sprite.
@@ -55,18 +59,20 @@ type _SpriteInfo SpriteInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSpriteInfo(additive bool, color Color4, flipH bool, flipV bool, loopCount int32, opacity float64, origin OsbOrigin, position Vector2, rotation float64, scale Vector2, texturePath string, triggerCount int32) *SpriteInfo {
+func NewSpriteInfo(additive bool, color Color4, flipH bool, flipV bool, layer int32, loopCount int32, opacity float64, origin OsbOrigin, position Vector2, rotation float64, scale Vector2, sprite int32, texturePath string, triggerCount int32) *SpriteInfo {
 	this := SpriteInfo{}
 	this.Additive = additive
 	this.Color = color
 	this.FlipH = flipH
 	this.FlipV = flipV
+	this.Layer = layer
 	this.LoopCount = loopCount
 	this.Opacity = opacity
 	this.Origin = origin
 	this.Position = position
 	this.Rotation = rotation
 	this.Scale = scale
+	this.Sprite = sprite
 	this.TexturePath = texturePath
 	this.TriggerCount = triggerCount
 	return &this
@@ -219,6 +225,30 @@ func (o *SpriteInfo) SetFlipV(v bool) {
 	o.FlipV = v
 }
 
+// GetLayer returns the Layer field value
+func (o *SpriteInfo) GetLayer() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Layer
+}
+
+// GetLayerOk returns a tuple with the Layer field value
+// and a boolean to check if the value has been set.
+func (o *SpriteInfo) GetLayerOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Layer, true
+}
+
+// SetLayer sets field value
+func (o *SpriteInfo) SetLayer(v int32) {
+	o.Layer = v
+}
+
 // GetLoopCount returns the LoopCount field value
 func (o *SpriteInfo) GetLoopCount() int32 {
 	if o == nil {
@@ -363,6 +393,30 @@ func (o *SpriteInfo) SetScale(v Vector2) {
 	o.Scale = v
 }
 
+// GetSprite returns the Sprite field value
+func (o *SpriteInfo) GetSprite() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Sprite
+}
+
+// GetSpriteOk returns a tuple with the Sprite field value
+// and a boolean to check if the value has been set.
+func (o *SpriteInfo) GetSpriteOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Sprite, true
+}
+
+// SetSprite sets field value
+func (o *SpriteInfo) SetSprite(v int32) {
+	o.Sprite = v
+}
+
 // GetTexturePath returns the TexturePath field value
 func (o *SpriteInfo) GetTexturePath() string {
 	if o == nil {
@@ -428,12 +482,14 @@ func (o SpriteInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize["color"] = o.Color
 	toSerialize["flipH"] = o.FlipH
 	toSerialize["flipV"] = o.FlipV
+	toSerialize["layer"] = o.Layer
 	toSerialize["loopCount"] = o.LoopCount
 	toSerialize["opacity"] = o.Opacity
 	toSerialize["origin"] = o.Origin
 	toSerialize["position"] = o.Position
 	toSerialize["rotation"] = o.Rotation
 	toSerialize["scale"] = o.Scale
+	toSerialize["sprite"] = o.Sprite
 	toSerialize["texturePath"] = o.TexturePath
 	toSerialize["triggerCount"] = o.TriggerCount
 	return toSerialize, nil
@@ -448,12 +504,14 @@ func (o *SpriteInfo) UnmarshalJSON(data []byte) (err error) {
 		"color",
 		"flipH",
 		"flipV",
+		"layer",
 		"loopCount",
 		"opacity",
 		"origin",
 		"position",
 		"rotation",
 		"scale",
+		"sprite",
 		"texturePath",
 		"triggerCount",
 	}

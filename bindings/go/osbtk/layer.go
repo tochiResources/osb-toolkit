@@ -468,7 +468,7 @@ func (r LayerAPICreateSampleRequest) CreateSampleRequest(createSampleRequest Cre
 	return r
 }
 
-func (r LayerAPICreateSampleRequest) Execute() (*OkResult, *http.Response, error) {
+func (r LayerAPICreateSampleRequest) Execute() (*SampleHandle, *http.Response, error) {
 	return r.ApiService.createSampleExecute(r)
 }
 
@@ -487,13 +487,13 @@ func (a *LayerService) CreateSample(ctx context.Context) LayerAPICreateSampleReq
 
 // Execute executes the request
 //
-//	@return OkResult
-func (a *LayerService) createSampleExecute(r LayerAPICreateSampleRequest) (*OkResult, *http.Response, error) {
+//	@return SampleHandle
+func (a *LayerService) createSampleExecute(r LayerAPICreateSampleRequest) (*SampleHandle, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *OkResult
+		localVarReturnValue *SampleHandle
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.CreateSample")
@@ -1401,6 +1401,224 @@ func (a *LayerService) reverseDepthExecute(r LayerAPIReverseDepthRequest) (*OkRe
 	}
 	// body params
 	localVarPostBody = r.segmentReverseDepthRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type LayerAPISamplesRequest struct {
+	ctx            context.Context
+	ApiService     *LayerService
+	segmentRequest *SegmentRequest
+}
+
+func (r LayerAPISamplesRequest) SegmentRequest(segmentRequest SegmentRequest) LayerAPISamplesRequest {
+	r.segmentRequest = &segmentRequest
+	return r
+}
+
+func (r LayerAPISamplesRequest) Execute() (*SamplesResult, *http.Response, error) {
+	return r.ApiService.samplesExecute(r)
+}
+
+/*
+Samples Method for Samples
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPISamplesRequest
+*/
+func (a *LayerService) Samples(ctx context.Context) LayerAPISamplesRequest {
+	return LayerAPISamplesRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return SamplesResult
+func (a *LayerService) samplesExecute(r LayerAPISamplesRequest) (*SamplesResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SamplesResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.Samples")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Layer.samples"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.segmentRequest == nil {
+		return localVarReturnValue, nil, reportError("segmentRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.segmentRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type LayerAPISpritesRequest struct {
+	ctx            context.Context
+	ApiService     *LayerService
+	segmentRequest *SegmentRequest
+}
+
+func (r LayerAPISpritesRequest) SegmentRequest(segmentRequest SegmentRequest) LayerAPISpritesRequest {
+	r.segmentRequest = &segmentRequest
+	return r
+}
+
+func (r LayerAPISpritesRequest) Execute() (*SpritesResult, *http.Response, error) {
+	return r.ApiService.spritesExecute(r)
+}
+
+/*
+Sprites Method for Sprites
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPISpritesRequest
+*/
+func (a *LayerService) Sprites(ctx context.Context) LayerAPISpritesRequest {
+	return LayerAPISpritesRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return SpritesResult
+func (a *LayerService) spritesExecute(r LayerAPISpritesRequest) (*SpritesResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SpritesResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.Sprites")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Layer.sprites"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.segmentRequest == nil {
+		return localVarReturnValue, nil, reportError("segmentRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.segmentRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -21,6 +21,8 @@ var _ MappedNullable = &StoryboardSample{}
 
 // StoryboardSample A sound sample on a layer.
 type StoryboardSample struct {
+	// Whether the sample is excluded from output.
+	Exclude bool `json:"exclude"`
 	// The sample path (relative to the mapset).
 	Path string `json:"path"`
 	// The sample time in milliseconds.
@@ -35,8 +37,9 @@ type _StoryboardSample StoryboardSample
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStoryboardSample(path string, time float64, volume float64) *StoryboardSample {
+func NewStoryboardSample(exclude bool, path string, time float64, volume float64) *StoryboardSample {
 	this := StoryboardSample{}
+	this.Exclude = exclude
 	this.Path = path
 	this.Time = time
 	this.Volume = volume
@@ -49,6 +52,30 @@ func NewStoryboardSample(path string, time float64, volume float64) *StoryboardS
 func NewStoryboardSampleWithDefaults() *StoryboardSample {
 	this := StoryboardSample{}
 	return &this
+}
+
+// GetExclude returns the Exclude field value
+func (o *StoryboardSample) GetExclude() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Exclude
+}
+
+// GetExcludeOk returns a tuple with the Exclude field value
+// and a boolean to check if the value has been set.
+func (o *StoryboardSample) GetExcludeOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Exclude, true
+}
+
+// SetExclude sets field value
+func (o *StoryboardSample) SetExclude(v bool) {
+	o.Exclude = v
 }
 
 // GetPath returns the Path field value
@@ -133,6 +160,7 @@ func (o StoryboardSample) MarshalJSON() ([]byte, error) {
 
 func (o StoryboardSample) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["exclude"] = o.Exclude
 	toSerialize["path"] = o.Path
 	toSerialize["time"] = o.Time
 	toSerialize["volume"] = o.Volume
@@ -144,6 +172,7 @@ func (o *StoryboardSample) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"exclude",
 		"path",
 		"time",
 		"volume",

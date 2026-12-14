@@ -2,9 +2,9 @@ package moe.tochi.osbtk.client.runtime;
 
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.AnimationAPI;
-import moe.tochi.osbtk.model.AnimationMeta;
 import moe.tochi.osbtk.model.FrameIndexResult;
 import moe.tochi.osbtk.model.HandleRequest;
+import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.SpriteTimeRequest;
 import moe.tochi.osbtk.client.SpriteTimeOptions;
 import java.util.List;
@@ -25,6 +25,17 @@ public final class Animation {
 
     public static boolean instanceOf(Object value) {
         return value instanceof Animation;
+    }
+
+    /**
+     * A sprite handle pair.
+     *
+     * @return The animation's effective end time in milliseconds
+     */
+    public double endTime() throws ApiException {
+        return api.endTime(new HandleRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)).getValue();
     }
 
     /**
@@ -55,11 +66,47 @@ public final class Animation {
     /**
      * A sprite handle pair.
      *
-     * @return The sprite's animation metadata
+     * @return The animation sprite's initial state and animation metadata
      */
-    public moe.tochi.osbtk.model.AnimationMeta info() throws ApiException {
+    public moe.tochi.osbtk.model.SpriteInfo info() throws ApiException {
         return api.info(new HandleRequest()
             .layer(this.layer)
             .sprite(this.sprite));
+    }
+
+    /**
+     * A sprite handle pair.
+     *
+     * @return The duration of one animation loop in milliseconds
+     */
+    public double loopDuration() throws ApiException {
+        return api.loopDuration(new HandleRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)).getValue();
+    }
+
+    /**
+     * A sprite handle pair plus a sample time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The frame-numbered texture path at the time
+     */
+    public String texturePathAt(Double time) throws ApiException {
+        return texturePathAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * A sprite handle pair plus a sample time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The frame-numbered texture path at the time
+     */
+    public String texturePathAt(SpriteTimeOptions options) throws ApiException {
+        return api.texturePathAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
     }
 }

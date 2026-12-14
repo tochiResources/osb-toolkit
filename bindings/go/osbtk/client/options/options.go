@@ -636,6 +636,12 @@ type RenderShapesOptions struct {
 	Width int32
 }
 
+// Set a sample's excluded flag.
+type SampleExcludeOptions struct {
+	// Whether the sample is excluded from output.
+	Exclude bool
+}
+
 // A `Scene2d.addChild` request: append a node to a scene's root.
 type Scene2dAddChildOptions struct {
 	// The node to append.

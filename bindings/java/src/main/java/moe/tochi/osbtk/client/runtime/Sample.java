@@ -3,7 +3,11 @@ package moe.tochi.osbtk.client.runtime;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.SampleAPI;
 import moe.tochi.osbtk.model.CreateSampleRequest;
+import moe.tochi.osbtk.model.SampleExcludeRequest;
+import moe.tochi.osbtk.model.SampleHandleRequest;
+import moe.tochi.osbtk.model.SampleInfo;
 import moe.tochi.osbtk.client.CreateSampleOptions;
+import moe.tochi.osbtk.client.SampleExcludeOptions;
 import java.util.List;
 
 /**
@@ -59,11 +63,43 @@ public final class Sample {
      * @param options Create a sound sample on a layer.
      */
     public void create(CreateSampleOptions options) throws ApiException {
-        api.create(new CreateSampleRequest()
+        return api.create(new CreateSampleRequest()
             .layer(options.layer)
             .layerHandle(null)
             .path(options.path)
             .time(options.time)
             .volume(options.volume));
+    }
+
+    /**
+     * A sound-sample handle pair.
+     *
+     * @return The sample's state and identity
+     */
+    public moe.tochi.osbtk.model.SampleInfo info() throws ApiException {
+        return api.info(new SampleHandleRequest()
+            .layer(this.handle)
+            .sample(this.handle));
+    }
+
+    /**
+     * Set a sample's excluded flag.
+     *
+     * @param exclude Whether the sample is excluded from output.
+     */
+    public void setExclude(Boolean exclude) throws ApiException {
+        setExclude(SampleExcludeOptions.builder().exclude(exclude).build());
+    }
+
+    /**
+     * Set a sample's excluded flag.
+     *
+     * @param options Set a sample's excluded flag.
+     */
+    public void setExclude(SampleExcludeOptions options) throws ApiException {
+        api.setExclude(new SampleExcludeRequest()
+            .exclude(options.exclude)
+            .layer(this.handle)
+            .sample(this.handle));
     }
 }

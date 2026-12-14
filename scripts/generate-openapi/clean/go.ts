@@ -155,6 +155,10 @@ function goResult(tag: string, name: string, op: Operation): string {
   switch (info.kind) {
     case 'sprite':
       return '*Sprite';
+    case 'animation':
+      return '*osbtk.Handle';
+    case 'sample':
+      return '*osbtk.SampleHandle';
     case 'layerObject':
       return '*Layer';
     case 'void':
@@ -396,6 +400,8 @@ function emitGo(contract: Contract): void {
           statements.push(
             `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn NewLayer(c.api, c.sprites, handle.Layer), resp, nil`
           );
+        } else if (info.kind === 'animation' || info.kind === 'sample') {
+          statements.push(`value, resp, err := ${call}\n\treturn value, resp, err`);
         } else if (info.kind === 'void') {
           statements.push(`_, resp, err := ${call}\n\treturn resp, err`);
         } else if (info.kind === 'raw') {

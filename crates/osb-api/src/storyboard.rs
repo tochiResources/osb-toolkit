@@ -174,6 +174,8 @@ pub struct StoryboardSample {
     pub time: f64,
     /// The sample volume (`0..=100`).
     pub volume: f64,
+    /// Whether the sample is excluded from output.
+    pub exclude: bool,
 }
 
 /// A layer/segment with its sprites and samples.
@@ -349,6 +351,7 @@ impl From<&RuntimeLayer> for StoryboardLayer {
                     path: sample.path.clone(),
                     time: sample.time,
                     volume: sample.volume,
+                    exclude: sample.exclude,
                 })
                 .collect(),
         }
@@ -470,7 +473,8 @@ impl Storyboard {
                 target.add_sprite(converted);
             }
             for sample in &layer.samples {
-                target.create_sample(sample.path.clone(), sample.time, sample.volume);
+                let created = target.create_sample(sample.path.clone(), sample.time, sample.volume);
+                created.exclude = sample.exclude;
             }
         }
         storyboard

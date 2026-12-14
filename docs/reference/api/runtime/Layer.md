@@ -45,9 +45,9 @@ clean(): number
 ### `createAnimation`
 
 ```ts
-createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Sprite
-createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Sprite
-createAnimation(options: CreateAnimationOptions): Sprite
+createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Animation
+createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Animation
+createAnimation(options: CreateAnimationOptions): Animation
 ```
 
 **Options — `CreateAnimationOptions`**
@@ -67,10 +67,10 @@ Create an animation sprite.
 ### `createSample`
 
 ```ts
-createSample(path: string, time: number): void
-createSample(path: string, time: number, volume: number | null): void
-createSample(path: string, time: number, volume: number | null, layer: string | null): void
-createSample(options: CreateSampleOptions): void
+createSample(path: string, time: number): Sample
+createSample(path: string, time: number, volume: number | null): Sample
+createSample(path: string, time: number, volume: number | null, layer: string | null): Sample
+createSample(options: CreateSampleOptions): Sample
 ```
 
 **Options — `CreateSampleOptions`**
@@ -154,3 +154,15 @@ Set a segment's reverse-depth flag.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `value` | `boolean` | yes | Whether children are emitted in reverse order. |
+
+### `samples`
+
+```ts
+samples(): SamplesResult
+```
+
+### `sprites`
+
+```ts
+sprites(): SpritesResult
+```

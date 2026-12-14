@@ -11,11 +11,13 @@ import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.SamplesResult;
 import moe.tochi.osbtk.model.SegmentAddIndexRequest;
 import moe.tochi.osbtk.model.SegmentChangePositionRequest;
 import moe.tochi.osbtk.model.SegmentIndexesResult;
 import moe.tochi.osbtk.model.SegmentRequest;
 import moe.tochi.osbtk.model.SegmentReverseDepthRequest;
+import moe.tochi.osbtk.model.SpritesResult;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.CreateAnimationOptions;
 import moe.tochi.osbtk.client.CreateSampleOptions;
@@ -103,11 +105,9 @@ public final class Layer {
      * @param loopType How the animation loops.
      * @param origin The sprite anchor origin.
      * @param position The initial position.
-     *
-     * @return The new animation handle
      */
-    public Sprite createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position) throws ApiException {
-        return createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).build());
+    public void createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position) throws ApiException {
+        createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).build());
     }
 
     /**
@@ -120,21 +120,17 @@ public final class Layer {
      * @param origin The sprite anchor origin.
      * @param position The initial position.
      * @param layer The target layer name (omitted when `layerHandle` is set).
-     *
-     * @return The new animation handle
      */
-    public Sprite createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position, String layer) throws ApiException {
-        return createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).layer(layer).build());
+    public void createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position, String layer) throws ApiException {
+        createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).layer(layer).build());
     }
 
     /**
      * Create an animation sprite.
      *
      * @param options Create an animation sprite.
-     *
-     * @return The new animation handle
      */
-    public Sprite createAnimation(CreateAnimationOptions options) throws ApiException {
+    public void createAnimation(CreateAnimationOptions options) throws ApiException {
         Handle handle = api.createAnimation(new CreateAnimationRequest()
             .frameDelay(options.frameDelay)
             .frames(options.frames)
@@ -186,7 +182,7 @@ public final class Layer {
      * @param options Create a sound sample on a layer.
      */
     public void createSample(CreateSampleOptions options) throws ApiException {
-        api.createSample(new CreateSampleRequest()
+        return api.createSample(new CreateSampleRequest()
             .layer(options.layer)
             .layerHandle(this.handle)
             .path(options.path)
@@ -328,5 +324,25 @@ public final class Layer {
         api.reverseDepth(new SegmentReverseDepthRequest()
             .layer(this.handle)
             .value(options.value));
+    }
+
+    /**
+     * A segment handle request.
+     *
+     * @return The layer's sound samples
+     */
+    public moe.tochi.osbtk.model.SamplesResult samples() throws ApiException {
+        return api.samples(new SegmentRequest()
+            .layer(this.handle));
+    }
+
+    /**
+     * A segment handle request.
+     *
+     * @return The layer's sprites
+     */
+    public moe.tochi.osbtk.model.SpritesResult sprites() throws ApiException {
+        return api.sprites(new SegmentRequest()
+            .layer(this.handle));
     }
 }

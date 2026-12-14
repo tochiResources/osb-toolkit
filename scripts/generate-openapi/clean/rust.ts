@@ -254,6 +254,7 @@ function rustRuntimeResultType(tag: string, op: Operation): string {
   if (tag === 'Layer' && (op.name === 'createSprite' || op.name === 'createAnimation')) {
     return "Sprite<'_>";
   }
+  if (tag === 'Layer' && op.name === 'createSample') return '()';
   if (tag === 'Layer' && op.name === 'createSegment') return "Layer<'_>";
   return rustResultType(tag, op);
 }
@@ -309,7 +310,7 @@ function rustRuntimeBody(tag: string, op: Operation): string {
         '            "volume": options.volume.unwrap_or(100.0),',
         '        });',
         '        if let Some(layer) = options.layer { request["layer"] = json!(layer); }',
-        '        let _: models::OkResult = self.runtime.exec(request)?;',
+        '        let _handle: models::SampleHandle = self.runtime.exec(request)?;',
         '        Ok(())',
       ].join('\n');
     case 'Layer.createSegment':

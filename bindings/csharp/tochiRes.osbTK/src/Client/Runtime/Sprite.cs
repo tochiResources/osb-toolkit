@@ -9,11 +9,11 @@ namespace tochiRes.osbTK.Client.Runtime;
 /// <summary>
 /// The clean `Sprite` client.
 /// </summary>
-public sealed class Sprite
+public class Sprite
 {
     private readonly SpriteAPI api;
-    private readonly int layer;
-    private readonly int sprite;
+    protected readonly int layer;
+    protected readonly int sprite;
 
     public Sprite(SpriteAPI api, int layer, int sprite)
     {

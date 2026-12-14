@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 from ...api.animation_api import AnimationAPI
-from ...models.animation_meta import AnimationMeta
 from ...models.frame_index_result import FrameIndexResult
 from ...models.handle_request import HandleRequest
+from ...models.sprite_info import SpriteInfo
 from ...models.sprite_time_request import SpriteTimeRequest
 from ..options import SpriteTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
@@ -19,6 +19,14 @@ class Animation:
     @staticmethod
     def instance_of(value: object) -> bool:
         return isinstance(value, Animation)
+
+    def end_time(self) -> float:
+        """A sprite handle pair.
+
+        Returns:
+            The animation's effective end time in milliseconds
+        """
+        return self._api.end_time(HandleRequest()).value
 
     @overload
     def frame_at(self, time: float) -> FrameIndexResult:
@@ -53,10 +61,51 @@ class Animation:
         options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
         return self._api.frame_at(SpriteTimeRequest(**to_kwargs(options)))
 
-    def info(self) -> AnimationMeta:
+    def info(self) -> SpriteInfo:
         """A sprite handle pair.
 
         Returns:
-            The sprite's animation metadata
+            The animation sprite's initial state and animation metadata
         """
         return self._api.info(HandleRequest())
+
+    def loop_duration(self) -> float:
+        """A sprite handle pair.
+
+        Returns:
+            The duration of one animation loop in milliseconds
+        """
+        return self._api.loop_duration(HandleRequest()).value
+
+    @overload
+    def texture_path_at(self, time: float) -> str:
+        """A sprite handle pair plus a sample time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The frame-numbered texture path at the time
+        """
+        ...
+
+    @overload
+    def texture_path_at(self, options: SpriteTimeOptions) -> str:
+        """A sprite handle pair plus a sample time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The frame-numbered texture path at the time
+        """
+        ...
+
+    def texture_path_at(self, *args: object, **kwargs: object) -> str:
+        """A sprite handle pair plus a sample time.
+
+        Returns:
+            The frame-numbered texture path at the time
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._api.texture_path_at(SpriteTimeRequest(**to_kwargs(options))).value

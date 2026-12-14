@@ -1311,6 +1311,17 @@ public sealed class RenderShapesOptions
 }
 
 /// <summary>
+/// Set a sample's excluded flag.
+/// </summary>
+public sealed class SampleExcludeOptions
+{
+    /// <summary>
+    /// Whether the sample is excluded from output.
+    /// </summary>
+    public bool Exclude { get; set; }
+}
+
+/// <summary>
 /// A `Scene2d.addChild` request: append a node to a scene's root.
 /// </summary>
 public sealed class Scene2dAddChildOptions

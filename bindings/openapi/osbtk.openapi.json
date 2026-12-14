@@ -3453,6 +3453,36 @@
         }
       }
     },
+    "/runtime/Animation.endTime": {
+      "post": {
+        "tags": [
+          "Animation"
+        ],
+        "operationId": "Animation.endTime",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The animation's effective end time in milliseconds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Animation.frameAt": {
       "post": {
         "tags": [
@@ -3501,11 +3531,71 @@
         },
         "responses": {
           "200": {
-            "description": "The sprite's animation metadata",
+            "description": "The animation sprite's initial state and animation metadata",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AnimationMeta"
+                  "$ref": "#/components/schemas/SpriteInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Animation.loopDuration": {
+      "post": {
+        "tags": [
+          "Animation"
+        ],
+        "operationId": "Animation.loopDuration",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The duration of one animation loop in milliseconds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Animation.texturePathAt": {
+      "post": {
+        "tags": [
+          "Animation"
+        ],
+        "operationId": "Animation.texturePathAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The frame-numbered texture path at the time",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
                 }
               }
             }
@@ -4581,11 +4671,11 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The new sample handle",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OkResult"
+                  "$ref": "#/components/schemas/SampleHandle"
                 }
               }
             }
@@ -4833,6 +4923,66 @@
         }
       }
     },
+    "/runtime/Layer.samples": {
+      "post": {
+        "tags": [
+          "Layer"
+        ],
+        "operationId": "Layer.samples",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The layer's sound samples",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SamplesResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Layer.sprites": {
+      "post": {
+        "tags": [
+          "Layer"
+        ],
+        "operationId": "Layer.sprites",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The layer's sprites",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpritesResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Sample.create": {
       "post": {
         "tags": [
@@ -4844,6 +4994,66 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateSampleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new sample handle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SampleHandle"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sample.info": {
+      "post": {
+        "tags": [
+          "Sample"
+        ],
+        "operationId": "Sample.info",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SampleHandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sample's state and identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SampleInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sample.setExclude": {
+      "post": {
+        "tags": [
+          "Sample"
+        ],
+        "operationId": "Sample.setExclude",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SampleExcludeRequest"
               }
             }
           },
@@ -10723,6 +10933,113 @@
           }
         }
       },
+      "SampleExcludeRequest": {
+        "type": "object",
+        "description": "Set a sample's excluded flag.",
+        "required": [
+          "layer",
+          "sample",
+          "exclude"
+        ],
+        "properties": {
+          "exclude": {
+            "type": "boolean",
+            "description": "Whether the sample is excluded from output."
+          },
+          "layer": {
+            "type": "integer",
+            "description": "The layer handle.",
+            "minimum": 0
+          },
+          "sample": {
+            "type": "integer",
+            "description": "The sample handle.",
+            "minimum": 0
+          }
+        }
+      },
+      "SampleHandle": {
+        "type": "object",
+        "description": "A stable handle to a sound sample in a runtime's storyboard.",
+        "required": [
+          "layer",
+          "sample"
+        ],
+        "properties": {
+          "layer": {
+            "type": "integer",
+            "description": "The layer index the sample lives on.",
+            "minimum": 0
+          },
+          "sample": {
+            "type": "integer",
+            "description": "The sample index within its layer.",
+            "minimum": 0
+          }
+        }
+      },
+      "SampleHandleRequest": {
+        "type": "object",
+        "description": "A sound-sample handle pair.",
+        "required": [
+          "layer",
+          "sample"
+        ],
+        "properties": {
+          "layer": {
+            "type": "integer",
+            "description": "The layer handle.",
+            "minimum": 0
+          },
+          "sample": {
+            "type": "integer",
+            "description": "The sample handle.",
+            "minimum": 0
+          }
+        }
+      },
+      "SampleInfo": {
+        "type": "object",
+        "description": "A sound sample's state and identity.",
+        "required": [
+          "layer",
+          "sample",
+          "path",
+          "time",
+          "volume",
+          "exclude"
+        ],
+        "properties": {
+          "exclude": {
+            "type": "boolean",
+            "description": "Whether the sample is excluded from output."
+          },
+          "layer": {
+            "type": "integer",
+            "description": "The layer index the sample lives on.",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string",
+            "description": "The sample path (relative to the mapset)."
+          },
+          "sample": {
+            "type": "integer",
+            "description": "The sample index within its layer.",
+            "minimum": 0
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The sample time in milliseconds."
+          },
+          "volume": {
+            "type": "number",
+            "format": "double",
+            "description": "The sample volume (`0..=100`)."
+          }
+        }
+      },
       "SampleSet": {
         "type": "string",
         "description": "An osu! hit-sample set.",
@@ -10732,6 +11049,22 @@
           "Soft",
           "Drum"
         ]
+      },
+      "SamplesResult": {
+        "type": "object",
+        "description": "A list of sound samples on a layer.",
+        "required": [
+          "samples"
+        ],
+        "properties": {
+          "samples": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SampleInfo"
+            },
+            "description": "The samples, in creation order."
+          }
+        }
       },
       "ScalarResult": {
         "type": "object",
@@ -11663,6 +11996,8 @@
         "type": "object",
         "description": "A sprite's initial state and metadata.",
         "required": [
+          "layer",
+          "sprite",
           "texturePath",
           "origin",
           "position",
@@ -11704,6 +12039,11 @@
             "type": "boolean",
             "description": "Whether the sprite starts vertically flipped."
           },
+          "layer": {
+            "type": "integer",
+            "description": "The layer index the sprite lives on.",
+            "minimum": 0
+          },
           "loopCount": {
             "type": "integer",
             "description": "The number of loop groups on the sprite.",
@@ -11730,6 +12070,11 @@
           "scale": {
             "$ref": "#/components/schemas/Vector2",
             "description": "The sprite's initial scale."
+          },
+          "sprite": {
+            "type": "integer",
+            "description": "The sprite index within its layer.",
+            "minimum": 0
           },
           "texturePath": {
             "type": "string",
@@ -12080,6 +12425,22 @@
           }
         }
       },
+      "SpritesResult": {
+        "type": "object",
+        "description": "A list of sprites on a layer.",
+        "required": [
+          "sprites"
+        ],
+        "properties": {
+          "sprites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpriteInfo"
+            },
+            "description": "The sprites, in creation order."
+          }
+        }
+      },
       "StartLoopGroupRequest": {
         "type": "object",
         "description": "Start a loop group.",
@@ -12312,9 +12673,14 @@
         "required": [
           "path",
           "time",
-          "volume"
+          "volume",
+          "exclude"
         ],
         "properties": {
+          "exclude": {
+            "type": "boolean",
+            "description": "Whether the sample is excluded from output."
+          },
           "path": {
             "type": "string",
             "description": "The sample path (relative to the mapset)."
@@ -12572,6 +12938,19 @@
             "format": "int32",
             "description": "The output width in pixels.",
             "minimum": 0
+          }
+        }
+      },
+      "StringResult": {
+        "type": "object",
+        "description": "A single string value.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "The value."
           }
         }
       },

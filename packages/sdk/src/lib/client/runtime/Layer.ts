@@ -2,9 +2,15 @@ import { LayerAPI } from '../../api/LayerAPI';
 import type { OsbLayer } from '../../models/OsbLayer';
 import type { OsbLoopType } from '../../models/OsbLoopType';
 import type { OsbOrigin } from '../../models/OsbOrigin';
+import type { SamplesResult } from '../../models/SamplesResult';
 import type { SegmentIndexesResult } from '../../models/SegmentIndexesResult';
+import type { SpritesResult } from '../../models/SpritesResult';
 import type { Vector2 } from '../../models/Vector2';
+import type { AnimationAPI } from '../../api/AnimationAPI';
+import type { SampleAPI } from '../../api/SampleAPI';
 import type { SpriteAPI } from '../../api/SpriteAPI';
+import { Animation } from './Animation';
+import { Sample } from './Sample';
 import { Sprite } from './Sprite';
 import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, SegmentAddIndexOptions, SegmentChangePositionOptions, SegmentReverseDepthOptions } from '../options';
 import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isSegmentAddIndexOptions, isSegmentChangePositionOptions, isSegmentReverseDepthOptions } from '../options';
@@ -15,7 +21,9 @@ import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions,
 export class Layer {
     constructor(
         private readonly api: LayerAPI,
-        private readonly sprites: SpriteAPI,
+        private readonly spriteApi: SpriteAPI,
+        private readonly animationApi: AnimationAPI,
+        private readonly sampleApi: SampleAPI,
         private readonly handle: number
     ) {}
 
@@ -90,7 +98,7 @@ export class Layer {
      *
      * @returns The new animation handle
      */
-    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<Sprite>;
+    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<Animation>;
     /**
      * Create an animation sprite.
      *
@@ -104,7 +112,7 @@ export class Layer {
      *
      * @returns The new animation handle
      */
-    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Promise<Sprite>;
+    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Promise<Animation>;
     /**
      * Create an animation sprite.
      *
@@ -112,13 +120,13 @@ export class Layer {
      *
      * @returns The new animation handle
      */
-    async createAnimation(options: CreateAnimationOptions): Promise<Sprite>;
-    async createAnimation(optionsOrPath?: CreateAnimationOptions | string, frames?: number, frameDelay?: number, loopType?: OsbLoopType, origin?: OsbOrigin, position?: Vector2, layer?: string | null): Promise<Sprite> {
+    async createAnimation(options: CreateAnimationOptions): Promise<Animation>;
+    async createAnimation(optionsOrPath?: CreateAnimationOptions | string, frames?: number, frameDelay?: number, loopType?: OsbLoopType, origin?: OsbOrigin, position?: Vector2, layer?: string | null): Promise<Animation> {
         const options: CreateAnimationOptions = isCreateAnimationOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath, frames: frames, frameDelay: frameDelay, loopType: loopType, origin: origin, position: position, layer: layer } as CreateAnimationOptions);
         const handle = await this.api.createAnimation({ layerHandle: this.handle, ...options });
-        return new Sprite(this.sprites, handle.layer ?? this.handle, handle.sprite ?? 0);
+        return new Animation(this.animationApi, this.spriteApi, handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 
     /**
@@ -127,9 +135,9 @@ export class Layer {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      *
-     * @returns Acknowledged
+     * @returns The new sample handle
      */
-    async createSample(path: string, time: number): Promise<void>;
+    async createSample(path: string, time: number): Promise<Sample>;
     /**
      * Create a sound sample on a layer.
      *
@@ -137,9 +145,9 @@ export class Layer {
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
      *
-     * @returns Acknowledged
+     * @returns The new sample handle
      */
-    async createSample(path: string, time: number, volume: number | null): Promise<void>;
+    async createSample(path: string, time: number, volume: number | null): Promise<Sample>;
     /**
      * Create a sound sample on a layer.
      *
@@ -148,22 +156,23 @@ export class Layer {
      * @param volume The sample volume (`0..=100`).
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @returns Acknowledged
+     * @returns The new sample handle
      */
-    async createSample(path: string, time: number, volume: number | null, layer: string | null): Promise<void>;
+    async createSample(path: string, time: number, volume: number | null, layer: string | null): Promise<Sample>;
     /**
      * Create a sound sample on a layer.
      *
      * @param options Create a sound sample on a layer.
      *
-     * @returns Acknowledged
+     * @returns The new sample handle
      */
-    async createSample(options: CreateSampleOptions): Promise<void>;
-    async createSample(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<void> {
+    async createSample(options: CreateSampleOptions): Promise<Sample>;
+    async createSample(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<Sample> {
         const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath, time: time, volume: volume, layer: layer } as CreateSampleOptions);
-        await this.api.createSample({ layerHandle: this.handle, ...options });
+        const handle = await this.api.createSample({ layerHandle: this.handle, ...options });
+        return new Sample(this.sampleApi, handle.layer ?? this.handle, handle.sample ?? 0);
     }
 
     /**
@@ -173,7 +182,7 @@ export class Layer {
      */
     async createSegment(): Promise<Layer> {
         const handle = await this.api.createSegment({ layer: this.handle });
-        return new Layer(this.api, this.sprites, handle.layer ?? this.handle);
+        return new Layer(this.api, this.spriteApi, this.animationApi, this.sampleApi, handle.layer ?? this.handle);
     }
 
     /**
@@ -219,7 +228,7 @@ export class Layer {
             ? optionsOrPath
             : ({ path: optionsOrPath, origin: origin, position: position, layer: layer } as CreateSpriteOptions);
         const handle = await this.api.createSprite({ layerHandle: this.handle, ...options });
-        return new Sprite(this.sprites, handle.layer ?? this.handle, handle.sprite ?? 0);
+        return new Sprite(this.spriteApi, handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 
     /**
@@ -290,5 +299,23 @@ export class Layer {
             ? optionsOrValue
             : ({ value: optionsOrValue } as SegmentReverseDepthOptions);
         await this.api.reverseDepth({ layer: this.handle, ...options });
+    }
+
+    /**
+     * A segment handle request.
+     *
+     * @returns The layer's sound samples
+     */
+    async samples(): Promise<SamplesResult> {
+        return this.api.samples({ layer: this.handle });
+    }
+
+    /**
+     * A segment handle request.
+     *
+     * @returns The layer's sprites
+     */
+    async sprites(): Promise<SpritesResult> {
+        return this.api.sprites({ layer: this.handle });
     }
 }

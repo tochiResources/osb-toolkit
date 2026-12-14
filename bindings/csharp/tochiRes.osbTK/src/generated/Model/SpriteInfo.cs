@@ -54,15 +54,17 @@ namespace tochiRes.osbTK.Model
         /// <param name="color">The sprite&#39;s initial color. (required).</param>
         /// <param name="flipH">Whether the sprite starts horizontally flipped. (required).</param>
         /// <param name="flipV">Whether the sprite starts vertically flipped. (required).</param>
+        /// <param name="layer">The layer index the sprite lives on. (required).</param>
         /// <param name="loopCount">The number of loop groups on the sprite. (required).</param>
         /// <param name="opacity">The sprite&#39;s initial opacity. (required).</param>
         /// <param name="origin">The sprite anchor origin. (required).</param>
         /// <param name="position">The sprite&#39;s initial position. (required).</param>
         /// <param name="rotation">The sprite&#39;s initial rotation in radians. (required).</param>
         /// <param name="scale">The sprite&#39;s initial scale. (required).</param>
+        /// <param name="sprite">The sprite index within its layer. (required).</param>
         /// <param name="texturePath">The sprite&#39;s texture path (relative to the mapset). (required).</param>
         /// <param name="triggerCount">The number of trigger groups on the sprite. (required).</param>
-        public SpriteInfo(bool additive = default, AnimationMeta animation = default, Color4 color = default, bool flipH = default, bool flipV = default, int loopCount = default, double opacity = default, OsbOrigin origin = default, Vector2 position = default, double rotation = default, Vector2 scale = default, string texturePath = default, int triggerCount = default)
+        public SpriteInfo(bool additive = default, AnimationMeta animation = default, Color4 color = default, bool flipH = default, bool flipV = default, int layer = default, int loopCount = default, double opacity = default, OsbOrigin origin = default, Vector2 position = default, double rotation = default, Vector2 scale = default, int sprite = default, string texturePath = default, int triggerCount = default)
         {
             this.Additive = additive;
             // to ensure "color" is required (not null)
@@ -73,6 +75,7 @@ namespace tochiRes.osbTK.Model
             this.Color = color;
             this.FlipH = flipH;
             this.FlipV = flipV;
+            this.Layer = layer;
             this.LoopCount = loopCount;
             this.Opacity = opacity;
             this.Origin = origin;
@@ -89,6 +92,7 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("scale is a required property for SpriteInfo and cannot be null");
             }
             this.Scale = scale;
+            this.Sprite = sprite;
             // to ensure "texturePath" is required (not null)
             if (texturePath == null)
             {
@@ -135,6 +139,13 @@ namespace tochiRes.osbTK.Model
         public bool FlipV { get; set; }
 
         /// <summary>
+        /// The layer index the sprite lives on.
+        /// </summary>
+        /// <value>The layer index the sprite lives on.</value>
+        [DataMember(Name = "layer", IsRequired = true, EmitDefaultValue = true)]
+        public int Layer { get; set; }
+
+        /// <summary>
         /// The number of loop groups on the sprite.
         /// </summary>
         /// <value>The number of loop groups on the sprite.</value>
@@ -170,6 +181,13 @@ namespace tochiRes.osbTK.Model
         public Vector2 Scale { get; set; }
 
         /// <summary>
+        /// The sprite index within its layer.
+        /// </summary>
+        /// <value>The sprite index within its layer.</value>
+        [DataMember(Name = "sprite", IsRequired = true, EmitDefaultValue = true)]
+        public int Sprite { get; set; }
+
+        /// <summary>
         /// The sprite&#39;s texture path (relative to the mapset).
         /// </summary>
         /// <value>The sprite&#39;s texture path (relative to the mapset).</value>
@@ -196,12 +214,14 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Color: ").Append(Color).Append("\n");
             sb.Append("  FlipH: ").Append(FlipH).Append("\n");
             sb.Append("  FlipV: ").Append(FlipV).Append("\n");
+            sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  LoopCount: ").Append(LoopCount).Append("\n");
             sb.Append("  Opacity: ").Append(Opacity).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");
             sb.Append("  Scale: ").Append(Scale).Append("\n");
+            sb.Append("  Sprite: ").Append(Sprite).Append("\n");
             sb.Append("  TexturePath: ").Append(TexturePath).Append("\n");
             sb.Append("  TriggerCount: ").Append(TriggerCount).Append("\n");
             sb.Append("}\n");
@@ -224,10 +244,22 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Layer (int) minimum
+            if (this.Layer < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Layer, must be a value greater than or equal to 0.", new [] { "Layer" });
+            }
+
             // LoopCount (int) minimum
             if (this.LoopCount < (int)0)
             {
                 yield return new ValidationResult("Invalid value for LoopCount, must be a value greater than or equal to 0.", new [] { "LoopCount" });
+            }
+
+            // Sprite (int) minimum
+            if (this.Sprite < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Sprite, must be a value greater than or equal to 0.", new [] { "Sprite" });
             }
 
             // TriggerCount (int) minimum

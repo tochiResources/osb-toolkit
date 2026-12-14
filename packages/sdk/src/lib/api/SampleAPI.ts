@@ -23,12 +23,46 @@ import {
     OkResultFromJSON,
     OkResultToJSON,
 } from '../models/OkResult';
+import {
+    type SampleExcludeRequest,
+    SampleExcludeRequestFromJSON,
+    SampleExcludeRequestToJSON,
+} from '../models/SampleExcludeRequest';
+import {
+    type SampleHandle,
+    SampleHandleFromJSON,
+    SampleHandleToJSON,
+} from '../models/SampleHandle';
+import {
+    type SampleHandleRequest,
+    SampleHandleRequestFromJSON,
+    SampleHandleRequestToJSON,
+} from '../models/SampleHandleRequest';
+import {
+    type SampleInfo,
+    SampleInfoFromJSON,
+    SampleInfoToJSON,
+} from '../models/SampleInfo';
 
 export interface ApiSampleAPICreateRequest {
     /**
      * 
      */
     createSampleRequest: CreateSampleRequest;
+}
+
+export interface ApiSampleAPIInfoRequest {
+    /**
+     * 
+     */
+    sampleHandleRequest: SampleHandleRequest;
+}
+
+export interface ApiSampleAPISetExcludeRequest {
+    /**
+     * 
+     */
+    sampleExcludeRequest: SampleExcludeRequest;
 }
 
 /**
@@ -67,8 +101,98 @@ export class SampleAPI extends runtime.BaseAPI {
 
     /**
      */
-    protected async _createRaw(requestParameters: ApiSampleAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+    protected async _createRaw(requestParameters: ApiSampleAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleHandle>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SampleHandleFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async create(createSampleRequest: CreateSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleHandle> {
+        const response = await this._createRaw({ createSampleRequest: createSampleRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for info without sending the request
+     */
+    protected async _infoRequestOpts(requestParameters: ApiSampleAPIInfoRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sampleHandleRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sampleHandleRequest',
+                'Required parameter "sampleHandleRequest" was null or undefined when calling info().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sample.info`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SampleHandleRequestToJSON(requestParameters['sampleHandleRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _infoRaw(requestParameters: ApiSampleAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleInfo>> {
+        const requestOptions = await this._infoRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SampleInfoFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async info(sampleHandleRequest: SampleHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleInfo> {
+        const response = await this._infoRaw({ sampleHandleRequest: sampleHandleRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for setExclude without sending the request
+     */
+    protected async _setExcludeRequestOpts(requestParameters: ApiSampleAPISetExcludeRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sampleExcludeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sampleExcludeRequest',
+                'Required parameter "sampleExcludeRequest" was null or undefined when calling setExclude().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sample.setExclude`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SampleExcludeRequestToJSON(requestParameters['sampleExcludeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _setExcludeRaw(requestParameters: ApiSampleAPISetExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._setExcludeRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
@@ -76,8 +200,8 @@ export class SampleAPI extends runtime.BaseAPI {
 
     /**
      */
-    async create(createSampleRequest: CreateSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._createRaw({ createSampleRequest: createSampleRequest }, initOverrides);
+    async setExclude(sampleExcludeRequest: SampleExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._setExcludeRaw({ sampleExcludeRequest: sampleExcludeRequest }, initOverrides);
         return await response.value();
     }
 

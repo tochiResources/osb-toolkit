@@ -32,7 +32,7 @@ func (r SampleAPICreateRequest) CreateSampleRequest(createSampleRequest CreateSa
 	return r
 }
 
-func (r SampleAPICreateRequest) Execute() (*OkResult, *http.Response, error) {
+func (r SampleAPICreateRequest) Execute() (*SampleHandle, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -51,13 +51,13 @@ func (a *SampleService) Create(ctx context.Context) SampleAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return OkResult
-func (a *SampleService) createExecute(r SampleAPICreateRequest) (*OkResult, *http.Response, error) {
+//	@return SampleHandle
+func (a *SampleService) createExecute(r SampleAPICreateRequest) (*SampleHandle, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *OkResult
+		localVarReturnValue *SampleHandle
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SampleService.Create")
@@ -93,6 +93,224 @@ func (a *SampleService) createExecute(r SampleAPICreateRequest) (*OkResult, *htt
 	}
 	// body params
 	localVarPostBody = r.createSampleRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SampleAPIInfoRequest struct {
+	ctx                 context.Context
+	ApiService          *SampleService
+	sampleHandleRequest *SampleHandleRequest
+}
+
+func (r SampleAPIInfoRequest) SampleHandleRequest(sampleHandleRequest SampleHandleRequest) SampleAPIInfoRequest {
+	r.sampleHandleRequest = &sampleHandleRequest
+	return r
+}
+
+func (r SampleAPIInfoRequest) Execute() (*SampleInfo, *http.Response, error) {
+	return r.ApiService.infoExecute(r)
+}
+
+/*
+Info Method for Info
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return SampleAPIInfoRequest
+*/
+func (a *SampleService) Info(ctx context.Context) SampleAPIInfoRequest {
+	return SampleAPIInfoRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return SampleInfo
+func (a *SampleService) infoExecute(r SampleAPIInfoRequest) (*SampleInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SampleInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SampleService.Info")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Sample.info"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.sampleHandleRequest == nil {
+		return localVarReturnValue, nil, reportError("sampleHandleRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.sampleHandleRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SampleAPISetExcludeRequest struct {
+	ctx                  context.Context
+	ApiService           *SampleService
+	sampleExcludeRequest *SampleExcludeRequest
+}
+
+func (r SampleAPISetExcludeRequest) SampleExcludeRequest(sampleExcludeRequest SampleExcludeRequest) SampleAPISetExcludeRequest {
+	r.sampleExcludeRequest = &sampleExcludeRequest
+	return r
+}
+
+func (r SampleAPISetExcludeRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.setExcludeExecute(r)
+}
+
+/*
+SetExclude Method for SetExclude
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return SampleAPISetExcludeRequest
+*/
+func (a *SampleService) SetExclude(ctx context.Context) SampleAPISetExcludeRequest {
+	return SampleAPISetExcludeRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OkResult
+func (a *SampleService) setExcludeExecute(r SampleAPISetExcludeRequest) (*OkResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SampleService.SetExclude")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Sample.setExclude"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.sampleExcludeRequest == nil {
+		return localVarReturnValue, nil, reportError("sampleExcludeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.sampleExcludeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

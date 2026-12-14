@@ -5,10 +5,12 @@ using System.Collections.Generic;
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Model;
 
+using AnimationApi = tochiRes.osbTK.Api.AnimationAPI;
 using AudioApi = tochiRes.osbTK.Api.AudioAPI;
 using GeneratorApi = tochiRes.osbTK.Api.GeneratorAPI;
 using HelpersApi = tochiRes.osbTK.Api.HelpersAPI;
 using LayerApi = tochiRes.osbTK.Api.LayerAPI;
+using SampleApi = tochiRes.osbTK.Api.SampleAPI;
 using SpriteApi = tochiRes.osbTK.Api.SpriteAPI;
 
 using NativeRuntime = global::tochiRes.osbTK.Native.Runtime;
@@ -42,6 +44,8 @@ public static partial class osb
             private readonly Client.Runtime.Audio _audio;
             private readonly LayerApi _layer;
             private readonly SpriteApi _sprite;
+            private readonly AnimationApi _animation;
+            private readonly SampleApi _sample;
             private bool _disposed;
 
             /// <summary>Creates a runtime of the given storyboard resolution.</summary>
@@ -57,6 +61,8 @@ public static partial class osb
                 );
                 _layer = new LayerApi(transport, transport, DefaultConfiguration);
                 _sprite = new SpriteApi(transport, transport, DefaultConfiguration);
+                _animation = new AnimationApi(transport, transport, DefaultConfiguration);
+                _sample = new SampleApi(transport, transport, DefaultConfiguration);
             }
 
             /// <summary>The clean audio client bound to this runtime.</summary>
@@ -102,7 +108,7 @@ public static partial class osb
             {
                 ArgumentException.ThrowIfNullOrEmpty(name);
                 int handle = _generator.LayerHandle(name);
-                return new Client.Runtime.Layer(_layer, _sprite, handle);
+                return new Client.Runtime.Layer(_layer, _sprite, _animation, _sample, handle);
             }
 
             /// <summary>Returns a standard osu! layer.</summary>

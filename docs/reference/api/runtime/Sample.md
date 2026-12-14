@@ -9,10 +9,10 @@ unwrapped into ordinary values.
 ### `create`
 
 ```ts
-create(path: string, time: number): void
-create(path: string, time: number, volume: number | null): void
-create(path: string, time: number, volume: number | null, layer: string | null): void
-create(options: CreateSampleOptions): void
+create(path: string, time: number): Sample
+create(path: string, time: number, volume: number | null): Sample
+create(path: string, time: number, volume: number | null, layer: string | null): Sample
+create(options: CreateSampleOptions): Sample
 ```
 
 **Options — `CreateSampleOptions`**
@@ -25,3 +25,24 @@ Create a sound sample on a layer.
 | `time` | `number` | yes | The sample time in milliseconds. |
 | `volume` | `number | null` | no | The sample volume (`0..=100`). |
 | `layer` | `string | null` | no | The target layer name (omitted when `layerHandle` is set). |
+
+### `info`
+
+```ts
+info(): SampleInfo
+```
+
+### `setExclude`
+
+```ts
+setExclude(exclude: boolean): void
+setExclude(options: SampleExcludeOptions): void
+```
+
+**Options — `SampleExcludeOptions`**
+
+Set a sample's excluded flag.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `exclude` | `boolean` | yes | Whether the sample is excluded from output. |

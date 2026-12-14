@@ -53,6 +53,6 @@ pub mod prelude {
     pub use crate::storyboarding::{
         AnimationMeta, Command, CommandType, Effect, ExportItem, Layer, LayerHandle, LayerKey,
         Loop, OsbLayer, OsbLoopType, OsbOrigin, OsbSample, OsbSprite, ParameterType, Runtime,
-        SpriteHandle, SpriteTarget, Storyboard, Trigger,
+        SampleHandle, SpriteHandle, SpriteTarget, Storyboard, Trigger,
     };
 }

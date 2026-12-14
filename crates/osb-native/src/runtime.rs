@@ -7,9 +7,10 @@
 use osb_api::{
     AnimationMeta, AudioDurationResult, Beatmap, BeatmapsResult, BoolResult, ControlPoint,
     ControlPointsResult, FftResult, FrameIndexResult, Handle, HitObject, HitObjectsResult,
-    ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult, RandomResult, SegmentCleanResult,
-    SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, SpriteInfo, SpriteState,
-    Storyboard as ApiStoryboard, TimingPointsResult, TimingTick, TimingTicksResult,
+    ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult, RandomResult, SampleHandle,
+    SampleInfo, SamplesResult, ScalarResult, SegmentCleanResult, SegmentDiscardResult,
+    SegmentIndexesResult, SpriteCountResult, SpriteInfo, SpriteState, SpritesResult,
+    Storyboard as ApiStoryboard, StringResult, TimingPointsResult, TimingTick, TimingTicksResult,
 };
 use osb_api::{
     OsbLayer as ApiLayer, OsbLoopType as ApiLoopType, OsbOrigin as ApiOrigin,
@@ -79,7 +80,12 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.generate" => to_json(&ApiStoryboard::from(&runtime.storyboard)),
         "Animation.info" => animation_info(runtime, &value),
         "Animation.frameAt" => animation_frame_at(runtime, &value),
+        "Animation.loopDuration" => animation_loop_duration(runtime, &value),
+        "Animation.endTime" => animation_end_time(runtime, &value),
+        "Animation.texturePathAt" => animation_texture_path_at(runtime, &value),
         "Sample.create" => create_sample(runtime, &value),
+        "Sample.info" => sample_info(runtime, &value),
+        "Sample.setExclude" => sample_set_exclude(runtime, &value),
         "Generator.beginTransaction" => {
             runtime.begin_transaction();
             to_json(&OkResult { ok: true })
@@ -108,6 +114,8 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.controlPointAt" => control_point_at(runtime, &value),
         "Generator.layerHandle" => layer_handle(runtime, &value),
         "Layer.createSprite" => create_sprite(runtime, &value),
+        "Layer.sprites" => layer_sprites(runtime, &value),
+        "Layer.samples" => layer_samples(runtime, &value),
         "Layer.createAnimation" => create_animation(runtime, &value),
         "Sprite.command" => command(runtime, &value),
         "Sprite.startLoopGroup" => start_loop_group(runtime, &value),
@@ -688,18 +696,96 @@ fn create_sample(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     };
     let volume = value.get("volume").and_then(Value::as_f64).unwrap_or(100.0);
     let time = scalar(value, "time");
-    match target {
-        LayerTarget::Handle(id) => runtime
-            .storyboard
-            .segment_mut(RuntimeLayerHandle(id))
-            .create_sample(path.to_string(), time, volume),
+    let handle = match target {
+        LayerTarget::Handle(id) => {
+            runtime
+                .storyboard
+                .create_sample(RuntimeLayerHandle(id), path.to_string(), time, volume)
+        }
         LayerTarget::Name(name) => {
             runtime
                 .storyboard
-                .layer(name)
-                .create_sample(path.to_string(), time, volume)
+                .create_sample(name, path.to_string(), time, volume)
         }
     };
+    to_json(&SampleHandle {
+        layer: handle.layer,
+        sample: handle.sample,
+    })
+}
+
+fn layer_sprites(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = layer_of(value) else {
+        return error_json("Layer.sprites requires `layer`");
+    };
+    let sprites: Vec<SpriteInfo> = runtime
+        .storyboard
+        .segment(handle)
+        .sprites()
+        .iter()
+        .enumerate()
+        .map(|(index, sprite)| sprite_info_value(handle.0, index, sprite))
+        .collect();
+    to_json(&SpritesResult { sprites })
+}
+
+fn layer_samples(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = layer_of(value) else {
+        return error_json("Layer.samples requires `layer`");
+    };
+    let samples: Vec<SampleInfo> = runtime
+        .storyboard
+        .segment(handle)
+        .samples()
+        .iter()
+        .enumerate()
+        .map(|(index, sample)| SampleInfo {
+            layer: handle.0,
+            sample: index,
+            path: sample.path.clone(),
+            time: sample.time,
+            volume: sample.volume,
+            exclude: sample.exclude,
+        })
+        .collect();
+    to_json(&SamplesResult { samples })
+}
+
+fn sample_handle(value: &Value) -> Option<osb_runtime::storyboarding::SampleHandle> {
+    Some(osb_runtime::storyboarding::SampleHandle {
+        layer: value.get("layer")?.as_u64()? as usize,
+        sample: value.get("sample")?.as_u64()? as usize,
+    })
+}
+
+fn sample_info(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = sample_handle(value) else {
+        return error_json("Sample.info requires `layer`/`sample`");
+    };
+    let Some(sample) = runtime.storyboard.sample(handle) else {
+        return error_json("Sample.info: unknown sample handle");
+    };
+    to_json(&SampleInfo {
+        layer: handle.layer,
+        sample: handle.sample,
+        path: sample.path.clone(),
+        time: sample.time,
+        volume: sample.volume,
+        exclude: sample.exclude,
+    })
+}
+
+fn sample_set_exclude(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = sample_handle(value) else {
+        return error_json("Sample.setExclude requires `layer`/`sample`");
+    };
+    let Some(exclude) = value.get("exclude").and_then(Value::as_bool) else {
+        return error_json("Sample.setExclude requires `exclude`");
+    };
+    let Some(sample) = runtime.storyboard.sample_mut(handle) else {
+        return error_json("Sample.setExclude: unknown sample handle");
+    };
+    sample.exclude = exclude;
     to_json(&OkResult { ok: true })
 }
 
@@ -844,12 +930,14 @@ fn sprite_state_at(runtime: &OsbTKRuntime, value: &Value) -> String {
     })
 }
 
-fn sprite_info(runtime: &OsbTKRuntime, value: &Value) -> String {
-    let Some(handle) = handle(value) else {
-        return error_json("Sprite.info requires `layer`/`sprite`");
-    };
-    let sprite = runtime.storyboard.sprite(handle);
-    to_json(&SpriteInfo {
+fn sprite_info_value(
+    layer: usize,
+    sprite_index: usize,
+    sprite: &osb_runtime::storyboarding::OsbSprite,
+) -> SpriteInfo {
+    SpriteInfo {
+        layer,
+        sprite: sprite_index,
         texture_path: sprite.texture_path.clone(),
         origin: sprite.origin,
         position: sprite.initial_position,
@@ -863,17 +951,26 @@ fn sprite_info(runtime: &OsbTKRuntime, value: &Value) -> String {
         animation: sprite.animation.map(AnimationMeta::from),
         loop_count: sprite.loops().len(),
         trigger_count: sprite.triggers().len(),
-    })
+    }
+}
+
+fn sprite_info(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.info requires `layer`/`sprite`");
+    };
+    let sprite = runtime.storyboard.sprite(handle);
+    to_json(&sprite_info_value(handle.layer, handle.sprite, sprite))
 }
 
 fn animation_info(runtime: &OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = handle(value) else {
         return error_json("Animation.info requires `layer`/`sprite`");
     };
-    match runtime.storyboard.sprite(handle).animation {
-        Some(animation) => to_json(&AnimationMeta::from(animation)),
-        None => error_json("the sprite is not an animation"),
+    let sprite = runtime.storyboard.sprite(handle);
+    if sprite.animation.is_none() {
+        return error_json("the sprite is not an animation");
     }
+    to_json(&sprite_info_value(handle.layer, handle.sprite, sprite))
 }
 
 fn animation_frame_at(runtime: &OsbTKRuntime, value: &Value) -> String {
@@ -881,23 +978,47 @@ fn animation_frame_at(runtime: &OsbTKRuntime, value: &Value) -> String {
         return error_json("Animation.frameAt requires `layer`/`sprite`");
     };
     let sprite = runtime.storyboard.sprite(handle);
-    let Some(animation) = sprite.animation else {
+    if sprite.animation.is_none() {
         return error_json("the sprite is not an animation");
-    };
-    if animation.frame_count <= 0 || animation.frame_delay <= 0.0 {
-        return error_json("the animation has no frames");
     }
-    let start = sprite.time_span().0;
-    let elapsed = (scalar(value, "time") - start).max(0.0);
-    let frame = (elapsed / animation.frame_delay).floor() as i64 % animation.frame_count as i64;
-    let frame = if animation.loop_type == OsbLoopType::LoopOnce {
-        frame.min(animation.frame_count as i64 - 1)
-    } else {
-        frame
+    match sprite.animation_frame_at(scalar(value, "time")) {
+        Some(frame) => to_json(&FrameIndexResult { frame }),
+        None => error_json("the animation has no frames"),
+    }
+}
+
+fn animation_loop_duration(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Animation.loopDuration requires `layer`/`sprite`");
     };
-    to_json(&FrameIndexResult {
-        frame: frame.max(0) as usize,
-    })
+    match runtime.storyboard.sprite(handle).animation_loop_duration() {
+        Some(value) => to_json(&ScalarResult { value }),
+        None => error_json("the sprite is not an animation"),
+    }
+}
+
+fn animation_end_time(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Animation.endTime requires `layer`/`sprite`");
+    };
+    match runtime.storyboard.sprite(handle).animation_end_time() {
+        Some(value) => to_json(&ScalarResult { value }),
+        None => error_json("the sprite is not an animation"),
+    }
+}
+
+fn animation_texture_path_at(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Animation.texturePathAt requires `layer`/`sprite`");
+    };
+    match runtime
+        .storyboard
+        .sprite(handle)
+        .animation_texture_path_at(scalar(value, "time"))
+    {
+        Some(value) => to_json(&StringResult { value }),
+        None => error_json("the sprite is not an animation"),
+    }
 }
 
 fn random(runtime: &mut OsbTKRuntime, value: &Value) -> String {
@@ -1161,19 +1282,58 @@ mod tests {
             &mut runtime,
             serde_json::json!({ "op": "Animation.info", "layer": layer, "sprite": sprite }),
         );
-        assert_eq!(info["frames"], 4);
+        assert_eq!(info["animation"]["frames"], 4);
         let frame = run(
             &mut runtime,
             serde_json::json!({ "op": "Animation.frameAt", "layer": layer, "sprite": sprite, "time": 75 }),
         );
         assert_eq!(frame["frame"], 1);
 
+        let loop_duration = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Animation.loopDuration", "layer": layer, "sprite": sprite }),
+        );
+        assert_eq!(loop_duration["value"], 200.0);
+        let end_time = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Animation.endTime", "layer": layer, "sprite": sprite }),
+        );
+        assert_eq!(end_time["value"], 0.0);
+        let texture = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Animation.texturePathAt", "layer": layer, "sprite": sprite, "time": 100 }),
+        );
+        assert_eq!(texture["value"], "sb/frame2.png");
+        let sprites = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer.sprites", "layer": layer }),
+        );
+        assert_eq!(sprites["sprites"][0]["layer"], layer);
+        assert_eq!(sprites["sprites"][0]["sprite"], sprite);
+        assert_eq!(sprites["sprites"][0]["texturePath"], "sb/frame.png");
+
         let sample = run(
             &mut runtime,
             serde_json::json!({ "op": "Sample.create", "layer": "Pass", "path": "audio/hit.wav", "time": 100, "volume": 80 }),
         );
-        assert_eq!(sample["ok"], true);
+        assert_eq!(sample["sample"], 0);
         assert_eq!(runtime.storyboard.layer("Pass").samples().len(), 1);
+        let sample_info = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sample.info", "layer": sample["layer"], "sample": sample["sample"] }),
+        );
+        assert_eq!(sample_info["path"], "audio/hit.wav");
+        assert_eq!(sample_info["volume"], 80.0);
+        assert_eq!(sample_info["exclude"], false);
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sample.setExclude", "layer": sample["layer"], "sample": sample["sample"], "exclude": true }),
+        );
+        let samples = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer.samples", "layer": sample["layer"] }),
+        );
+        assert_eq!(samples["samples"][0]["exclude"], true);
     }
 
     #[test]

@@ -67,6 +67,10 @@ export function tsResultType(tag: string, op: Operation): string {
   switch (info.kind) {
     case 'sprite':
       return 'Sprite';
+    case 'animation':
+      return 'Animation';
+    case 'sample':
+      return 'Sample';
     case 'layerObject':
       return 'Layer';
     case 'void':
@@ -123,7 +127,13 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const isLayer = tag === 'Layer';
   const isSprite = tag === 'Sprite';
-  const isBound = isSprite || tag === 'Animation';
+  const isSample = tag === 'Sample';
+  const isAnimation = tag === 'Animation';
+  const isBound = isSprite || isAnimation || isSample;
+  const clientApi = isAnimation ? 'this.animationApi' : 'this.api';
+  const boundFields = isSample
+    ? '{ layer: this.layer, sample: this.sample }'
+    : '{ layer: this.layer, sprite: this.sprite }';
   let args = '';
   let call = '';
   let statement: string;
@@ -139,12 +149,19 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
     const segment = hasOptions ? `{ layer: this.handle, ...options }` : `{ layer: this.handle }`;
     call = op.body?.startsWith('Create') ? body : segment;
   } else if (isBound && option) {
-    args = hasOptions ? `options: ${option.name}` : '';
-    call = hasOptions
-      ? `{ layer: this.layer, sprite: this.sprite, ...options }`
-      : `{ layer: this.layer, sprite: this.sprite }`;
+    if (isSample && op.name === 'create') {
+      args = hasOptions ? `options: ${option.name}` : '';
+      call = hasOptions ? 'options' : '{}';
+    } else {
+      args = hasOptions ? `options: ${option.name}` : '';
+      call = hasOptions
+        ? isSample
+          ? `{ layer: this.layer, sample: this.sample, ...options }`
+          : `{ layer: this.layer, sprite: this.sprite, ...options }`
+        : boundFields;
+    }
   } else if (isBound && op.body === 'HandleRequest') {
-    call = '{ layer: this.layer, sprite: this.sprite }';
+    call = boundFields;
   } else if (option) {
     args = hasOptions ? `options: ${option.name}` : '';
     call = hasOptions ? 'options' : '{}';
@@ -155,16 +172,22 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
 
   const info = cleanResultInfo(tag, op);
   if (info.kind === 'sprite') {
-    statement = `        const handle = await this.api.${apiMethod}(${call});\n        return new Sprite(this.sprites, handle.layer ?? this.handle, handle.sprite ?? 0);`;
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Sprite(this.spriteApi, handle.layer ?? this.handle, handle.sprite ?? 0);`;
+  } else if (info.kind === 'animation') {
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Animation(this.animationApi, this.spriteApi, handle.layer ?? this.handle, handle.sprite ?? 0);`;
+  } else if (info.kind === 'sample') {
+    statement = isLayer
+      ? `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Sample(this.sampleApi, handle.layer ?? this.handle, handle.sample ?? 0);`
+      : `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Sample(this.api, handle.layer ?? this.layer, handle.sample ?? this.sample);`;
   } else if (info.kind === 'layerObject') {
-    statement = `        const handle = await this.api.createSegment(${call});\n        return new Layer(this.api, this.sprites, handle.layer ?? this.handle);`;
+    statement = `        const handle = await ${clientApi}.createSegment(${call});\n        return new Layer(this.api, this.spriteApi, this.animationApi, this.sampleApi, handle.layer ?? this.handle);`;
   } else if (info.kind === 'void') {
-    statement = `        await this.api.${apiMethod}(${call});`;
+    statement = `        await ${clientApi}.${apiMethod}(${call});`;
   } else if (info.property) {
-    const value = `(await this.api.${apiMethod}(${call})).${info.property}`;
+    const value = `(await ${clientApi}.${apiMethod}(${call})).${info.property}`;
     statement = `        return ${info.kind === 'point' ? `${value} ?? null` : value};`;
   } else {
-    statement = `        return this.api.${apiMethod}(${call});`;
+    statement = `        return ${clientApi}.${apiMethod}(${call});`;
   }
 
   const overload =
@@ -341,7 +364,7 @@ function emitTypeScript(contract: Contract): void {
     const outDir = join(dir, section);
     mkdirSync(outDir, { recursive: true });
     const isLayer = tag === 'Layer';
-    const bound = isLayer || tag === 'Sprite' || tag === 'Animation';
+    const bound = isLayer || tag === 'Sprite' || tag === 'Animation' || tag === 'Sample';
     const results = new Set<string>();
     for (const op of operations) {
       const info = cleanResultInfo(tag, op);
@@ -371,10 +394,19 @@ function emitTypeScript(contract: Contract): void {
         ),
       ...(isLayer
         ? [
+            `import type { AnimationAPI } from '../../api/AnimationAPI';`,
+            `import type { SampleAPI } from '../../api/SampleAPI';`,
             `import type { SpriteAPI } from '../../api/SpriteAPI';`,
+            `import { Animation } from './Animation';`,
+            `import { Sample } from './Sample';`,
             `import { Sprite } from './Sprite';`,
           ]
-        : []),
+        : tag === 'Animation'
+          ? [
+              `import type { SpriteAPI } from '../../api/SpriteAPI';`,
+              `import { Sprite } from './Sprite';`,
+            ]
+          : []),
     ];
     const options = new Set<string>();
     const guards = new Set<string>();
@@ -396,11 +428,16 @@ function emitTypeScript(contract: Contract): void {
     const methods = operations.map(op => tsMethod(tag, op, optionFor(contract, op))).join('\n\n');
     const extras = tag === 'Sprite' ? `\n\n${tsSpriteExtras()}` : '';
     const constructor = isLayer
-      ? `    constructor(\n        private readonly api: LayerAPI,\n        private readonly sprites: SpriteAPI,\n        private readonly handle: number\n    ) {}`
-      : bound
-        ? `    constructor(\n        private readonly api: ${tag}API,\n        private readonly layer: number,\n        private readonly sprite: number\n    ) {}`
-        : `    constructor(private readonly api: ${tag}API) {}`;
-    const text = `${imports.join('\n')}\n\n${jsdoc(`The clean \`${tag}\` client.`)}export class ${tag} {\n${constructor}\n\n    static instanceOf(value: unknown): value is ${tag} {\n        return value instanceof ${tag};\n    }\n\n${methods}${extras}\n}\n`;
+      ? `    constructor(\n        private readonly api: LayerAPI,\n        private readonly spriteApi: SpriteAPI,\n        private readonly animationApi: AnimationAPI,\n        private readonly sampleApi: SampleAPI,\n        private readonly handle: number\n    ) {}`
+      : tag === 'Animation'
+        ? `    constructor(\n        private readonly animationApi: AnimationAPI,\n        sprites: SpriteAPI,\n        layer: number,\n        sprite: number\n    ) {\n        super(sprites, layer, sprite);\n    }`
+        : tag === 'Sample'
+          ? `    constructor(\n        private readonly api: SampleAPI,\n        private readonly layer = 0,\n        private readonly sample = 0\n    ) {}`
+          : bound
+            ? `    constructor(\n        private readonly api: ${tag}API,\n        protected readonly layer: number,\n        protected readonly sprite: number\n    ) {}`
+            : `    constructor(private readonly api: ${tag}API) {}`;
+    const inheritance = tag === 'Animation' ? ' extends Sprite' : '';
+    const text = `${imports.join('\n')}\n\n${jsdoc(`The clean \`${tag}\` client.`)}export class ${tag}${inheritance} {\n${constructor}\n\n    static instanceOf(value: unknown): value is ${tag} {\n        return value instanceof ${tag};\n    }\n\n${methods}${extras}\n}\n`;
     writeFileSync(join(outDir, `${tag}.ts`), text, 'utf8');
     sections[section].push(tag);
   }

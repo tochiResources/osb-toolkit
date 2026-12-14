@@ -34,6 +34,9 @@ pub struct SpriteInfo {
     /// Whether the sprite starts vertically flipped.
     #[serde(rename = "flipV")]
     pub flip_v: bool,
+    /// The layer index the sprite lives on.
+    #[serde(rename = "layer")]
+    pub layer: i32,
     /// The number of loop groups on the sprite.
     #[serde(rename = "loopCount")]
     pub loop_count: i32,
@@ -52,6 +55,9 @@ pub struct SpriteInfo {
     /// The sprite's initial scale.
     #[serde(rename = "scale")]
     pub scale: Box<models::Vector2>,
+    /// The sprite index within its layer.
+    #[serde(rename = "sprite")]
+    pub sprite: i32,
     /// The sprite's texture path (relative to the mapset).
     #[serde(rename = "texturePath")]
     pub texture_path: String,
@@ -67,12 +73,14 @@ impl SpriteInfo {
         color: models::Color4,
         flip_h: bool,
         flip_v: bool,
+        layer: i32,
         loop_count: i32,
         opacity: f64,
         origin: models::OsbOrigin,
         position: models::Vector2,
         rotation: f64,
         scale: models::Vector2,
+        sprite: i32,
         texture_path: String,
         trigger_count: i32,
     ) -> SpriteInfo {
@@ -82,12 +90,14 @@ impl SpriteInfo {
             color: Box::new(color),
             flip_h,
             flip_v,
+            layer,
             loop_count,
             opacity,
             origin,
             position: Box::new(position),
             rotation,
             scale: Box::new(scale),
+            sprite,
             texture_path,
             trigger_count,
         }

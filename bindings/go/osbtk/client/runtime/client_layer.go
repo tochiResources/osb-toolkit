@@ -68,17 +68,14 @@ func (c *Layer) Clean(ctx context.Context) (int32, *http.Response, error) {
 // options: Create an animation sprite.
 //
 // returns: The new animation handle
-func (c *Layer) CreateAnimation(ctx context.Context, options clean.CreateAnimationOptions) (*Sprite, *http.Response, error) {
+func (c *Layer) CreateAnimation(ctx context.Context, options clean.CreateAnimationOptions) (*osbtk.Handle, *http.Response, error) {
 	body := osbtk.NewCreateAnimationRequest(options.FrameDelay, options.Frames, options.LoopType, options.Origin, options.Path, options.Position)
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
 	body.SetLayerHandle(c.handle)
-	handle, resp, err := c.api.CreateAnimation(ctx).CreateAnimationRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return NewSprite(c.sprites, handle.Layer, handle.Sprite), resp, nil
+	value, resp, err := c.api.CreateAnimation(ctx).CreateAnimationRequest(*body).Execute()
+	return value, resp, err
 }
 
 // CreateSample: Create a sound sample on a layer.
@@ -86,8 +83,8 @@ func (c *Layer) CreateAnimation(ctx context.Context, options clean.CreateAnimati
 // ctx: The request context.
 // options: Create a sound sample on a layer.
 //
-// returns: Acknowledged
-func (c *Layer) CreateSample(ctx context.Context, options clean.CreateSampleOptions) (*http.Response, error) {
+// returns: The new sample handle
+func (c *Layer) CreateSample(ctx context.Context, options clean.CreateSampleOptions) (*osbtk.SampleHandle, *http.Response, error) {
 	body := osbtk.NewCreateSampleRequest(options.Path, options.Time)
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -96,8 +93,8 @@ func (c *Layer) CreateSample(ctx context.Context, options clean.CreateSampleOpti
 	if options.Volume != nil {
 		body.SetVolume(*options.Volume)
 	}
-	_, resp, err := c.api.CreateSample(ctx).CreateSampleRequest(*body).Execute()
-	return resp, err
+	value, resp, err := c.api.CreateSample(ctx).CreateSampleRequest(*body).Execute()
+	return value, resp, err
 }
 
 // CreateSegment: A segment handle request.
@@ -207,4 +204,24 @@ func (c *Layer) ReverseDepth(ctx context.Context, options clean.SegmentReverseDe
 	body := osbtk.NewSegmentReverseDepthRequest(c.handle, options.Value)
 	_, resp, err := c.api.ReverseDepth(ctx).SegmentReverseDepthRequest(*body).Execute()
 	return resp, err
+}
+
+// Samples: A segment handle request.
+//
+// ctx: The request context.
+//
+// returns: The layer's sound samples
+func (c *Layer) Samples(ctx context.Context) (*osbtk.SamplesResult, *http.Response, error) {
+	body := osbtk.NewSegmentRequest(c.handle)
+	return c.api.Samples(ctx).SegmentRequest(*body).Execute()
+}
+
+// Sprites: A segment handle request.
+//
+// ctx: The request context.
+//
+// returns: The layer's sprites
+func (c *Layer) Sprites(ctx context.Context) (*osbtk.SpritesResult, *http.Response, error) {
+	body := osbtk.NewSegmentRequest(c.handle)
+	return c.api.Sprites(ctx).SegmentRequest(*body).Execute()
 }

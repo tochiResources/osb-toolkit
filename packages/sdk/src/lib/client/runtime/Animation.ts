@@ -1,21 +1,35 @@
 import { AnimationAPI } from '../../api/AnimationAPI';
-import type { AnimationMeta } from '../../models/AnimationMeta';
 import type { FrameIndexResult } from '../../models/FrameIndexResult';
+import type { SpriteInfo } from '../../models/SpriteInfo';
+import type { SpriteAPI } from '../../api/SpriteAPI';
+import { Sprite } from './Sprite';
 import type { SpriteTimeOptions } from '../options';
 import { isSpriteTimeOptions } from '../options';
 
 /**
  * The clean `Animation` client.
  */
-export class Animation {
+export class Animation extends Sprite {
     constructor(
-        private readonly api: AnimationAPI,
-        private readonly layer: number,
-        private readonly sprite: number
-    ) {}
+        private readonly animationApi: AnimationAPI,
+        sprites: SpriteAPI,
+        layer: number,
+        sprite: number
+    ) {
+        super(sprites, layer, sprite);
+    }
 
     static instanceOf(value: unknown): value is Animation {
         return value instanceof Animation;
+    }
+
+    /**
+     * A sprite handle pair.
+     *
+     * @returns The animation's effective end time in milliseconds
+     */
+    async endTime(): Promise<number> {
+        return (await this.animationApi.endTime({ layer: this.layer, sprite: this.sprite })).value;
     }
 
     /**
@@ -38,15 +52,47 @@ export class Animation {
         const options: SpriteTimeOptions = isSpriteTimeOptions(optionsOrTime)
             ? optionsOrTime
             : ({ time: optionsOrTime } as SpriteTimeOptions);
-        return this.api.frameAt({ layer: this.layer, sprite: this.sprite, ...options });
+        return this.animationApi.frameAt({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
      * A sprite handle pair.
      *
-     * @returns The sprite's animation metadata
+     * @returns The animation sprite's initial state and animation metadata
      */
-    async info(): Promise<AnimationMeta> {
-        return this.api.info({ layer: this.layer, sprite: this.sprite });
+    async info(): Promise<SpriteInfo> {
+        return this.animationApi.info({ layer: this.layer, sprite: this.sprite });
+    }
+
+    /**
+     * A sprite handle pair.
+     *
+     * @returns The duration of one animation loop in milliseconds
+     */
+    async loopDuration(): Promise<number> {
+        return (await this.animationApi.loopDuration({ layer: this.layer, sprite: this.sprite })).value;
+    }
+
+    /**
+     * A sprite handle pair plus a sample time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The frame-numbered texture path at the time
+     */
+    async texturePathAt(time: number): Promise<string>;
+    /**
+     * A sprite handle pair plus a sample time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The frame-numbered texture path at the time
+     */
+    async texturePathAt(options: SpriteTimeOptions): Promise<string>;
+    async texturePathAt(optionsOrTime?: SpriteTimeOptions | number): Promise<string> {
+        const options: SpriteTimeOptions = isSpriteTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as SpriteTimeOptions);
+        return (await this.animationApi.texturePathAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 }

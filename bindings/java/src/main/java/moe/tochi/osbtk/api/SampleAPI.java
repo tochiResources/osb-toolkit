@@ -29,6 +29,10 @@ import java.io.IOException;
 
 import moe.tochi.osbtk.model.CreateSampleRequest;
 import moe.tochi.osbtk.model.OkResult;
+import moe.tochi.osbtk.model.SampleExcludeRequest;
+import moe.tochi.osbtk.model.SampleHandle;
+import moe.tochi.osbtk.model.SampleHandleRequest;
+import moe.tochi.osbtk.model.SampleInfo;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -83,7 +87,7 @@ public class SampleAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createCall(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest, final ApiCallback _callback) throws ApiException {
@@ -146,17 +150,17 @@ public class SampleAPI {
      * 
      * 
      * @param createSampleRequest  (required)
-     * @return OkResult
+     * @return SampleHandle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
      </table>
      */
-    public OkResult create(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
-        ApiResponse<OkResult> localVarResp = _createWithHttpInfo(createSampleRequest);
+    public SampleHandle create(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
+        ApiResponse<SampleHandle> localVarResp = _createWithHttpInfo(createSampleRequest);
         return localVarResp.getData();
     }
 
@@ -164,18 +168,18 @@ public class SampleAPI {
      * 
      * 
      * @param createSampleRequest  (required)
-     * @return ApiResponse&lt;OkResult&gt;
+     * @return ApiResponse&lt;SampleHandle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<OkResult> _createWithHttpInfo(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
+    protected ApiResponse<SampleHandle> _createWithHttpInfo(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
         okhttp3.Call localVarCall = createValidateBeforeCall(createSampleRequest, null);
-        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        Type localVarReturnType = new TypeToken<SampleHandle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -190,12 +194,266 @@ public class SampleAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAsync(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest, final ApiCallback<SampleHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createValidateBeforeCall(createSampleRequest, _callback);
+        Type localVarReturnType = new TypeToken<SampleHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for info
+     * @param sampleHandleRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sample&#39;s state and identity </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call infoCall(@javax.annotation.Nonnull SampleHandleRequest sampleHandleRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sampleHandleRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sample.info";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call infoValidateBeforeCall(@javax.annotation.Nonnull SampleHandleRequest sampleHandleRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sampleHandleRequest' is set
+        if (sampleHandleRequest == null) {
+            throw new ApiException("Missing the required parameter 'sampleHandleRequest' when calling info(Async)");
+        }
+
+        return infoCall(sampleHandleRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param sampleHandleRequest  (required)
+     * @return SampleInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sample&#39;s state and identity </td><td>  -  </td></tr>
+     </table>
+     */
+    public SampleInfo info(@javax.annotation.Nonnull SampleHandleRequest sampleHandleRequest) throws ApiException {
+        ApiResponse<SampleInfo> localVarResp = _infoWithHttpInfo(sampleHandleRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param sampleHandleRequest  (required)
+     * @return ApiResponse&lt;SampleInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sample&#39;s state and identity </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SampleInfo> _infoWithHttpInfo(@javax.annotation.Nonnull SampleHandleRequest sampleHandleRequest) throws ApiException {
+        okhttp3.Call localVarCall = infoValidateBeforeCall(sampleHandleRequest, null);
+        Type localVarReturnType = new TypeToken<SampleInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param sampleHandleRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sample&#39;s state and identity </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call infoAsync(@javax.annotation.Nonnull SampleHandleRequest sampleHandleRequest, final ApiCallback<SampleInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = infoValidateBeforeCall(sampleHandleRequest, _callback);
+        Type localVarReturnType = new TypeToken<SampleInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setExclude
+     * @param sampleExcludeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+    public okhttp3.Call setExcludeCall(@javax.annotation.Nonnull SampleExcludeRequest sampleExcludeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
 
-        okhttp3.Call localVarCall = createValidateBeforeCall(createSampleRequest, _callback);
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sampleExcludeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sample.setExclude";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setExcludeValidateBeforeCall(@javax.annotation.Nonnull SampleExcludeRequest sampleExcludeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sampleExcludeRequest' is set
+        if (sampleExcludeRequest == null) {
+            throw new ApiException("Missing the required parameter 'sampleExcludeRequest' when calling setExclude(Async)");
+        }
+
+        return setExcludeCall(sampleExcludeRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param sampleExcludeRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult setExclude(@javax.annotation.Nonnull SampleExcludeRequest sampleExcludeRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _setExcludeWithHttpInfo(sampleExcludeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param sampleExcludeRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _setExcludeWithHttpInfo(@javax.annotation.Nonnull SampleExcludeRequest sampleExcludeRequest) throws ApiException {
+        okhttp3.Call localVarCall = setExcludeValidateBeforeCall(sampleExcludeRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param sampleExcludeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setExcludeAsync(@javax.annotation.Nonnull SampleExcludeRequest sampleExcludeRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setExcludeValidateBeforeCall(sampleExcludeRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

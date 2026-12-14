@@ -1274,7 +1274,7 @@ impl<'a> Layer<'a> {
         if let Some(layer) = options.layer {
             request["layer"] = json!(layer);
         }
-        let _: models::OkResult = self.runtime.exec(request)?;
+        let _handle: models::SampleHandle = self.runtime.exec(request)?;
         Ok(())
     }
 

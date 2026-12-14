@@ -24,6 +24,20 @@ func IsAnimation(value any) bool {
 	return ok
 }
 
+// EndTime: A sprite handle pair.
+//
+// ctx: The request context.
+//
+// returns: The animation's effective end time in milliseconds
+func (c *Animation) EndTime(ctx context.Context) (float64, *http.Response, error) {
+	body := osbtk.NewHandleRequest(c.layer, c.sprite)
+	value, resp, err := c.api.EndTime(ctx).HandleRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // FrameAt: A sprite handle pair plus a sample time.
 //
 // ctx: The request context.
@@ -39,8 +53,37 @@ func (c *Animation) FrameAt(ctx context.Context, options clean.SpriteTimeOptions
 //
 // ctx: The request context.
 //
-// returns: The sprite's animation metadata
-func (c *Animation) Info(ctx context.Context) (*osbtk.AnimationMeta, *http.Response, error) {
+// returns: The animation sprite's initial state and animation metadata
+func (c *Animation) Info(ctx context.Context) (*osbtk.SpriteInfo, *http.Response, error) {
 	body := osbtk.NewHandleRequest(c.layer, c.sprite)
 	return c.api.Info(ctx).HandleRequest(*body).Execute()
+}
+
+// LoopDuration: A sprite handle pair.
+//
+// ctx: The request context.
+//
+// returns: The duration of one animation loop in milliseconds
+func (c *Animation) LoopDuration(ctx context.Context) (float64, *http.Response, error) {
+	body := osbtk.NewHandleRequest(c.layer, c.sprite)
+	value, resp, err := c.api.LoopDuration(ctx).HandleRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// TexturePathAt: A sprite handle pair plus a sample time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The frame-numbered texture path at the time
+func (c *Animation) TexturePathAt(ctx context.Context, options clean.SpriteTimeOptions) (string, *http.Response, error) {
+	body := osbtk.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	value, resp, err := c.api.TexturePathAt(ctx).SpriteTimeRequest(*body).Execute()
+	if err != nil {
+		return "", resp, err
+	}
+	return value.Value, resp, nil
 }

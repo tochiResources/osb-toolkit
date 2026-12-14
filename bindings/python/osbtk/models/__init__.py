@@ -202,7 +202,12 @@ from osbtk.models.random_result import RandomResult
 from osbtk.models.render_shapes_request import RenderShapesRequest
 from osbtk.models.resolved_sprite_output import ResolvedSpriteOutput
 from osbtk.models.rgba_color import RgbaColor
+from osbtk.models.sample_exclude_request import SampleExcludeRequest
+from osbtk.models.sample_handle import SampleHandle
+from osbtk.models.sample_handle_request import SampleHandleRequest
+from osbtk.models.sample_info import SampleInfo
 from osbtk.models.sample_set import SampleSet
+from osbtk.models.samples_result import SamplesResult
 from osbtk.models.scalar_result import ScalarResult
 from osbtk.models.scene2d_add_child_request import Scene2dAddChildRequest
 from osbtk.models.scene2d_create_node_request import Scene2dCreateNodeRequest
@@ -255,6 +260,7 @@ from osbtk.models.sprite_projection_input_one_of2 import SpriteProjectionInputOn
 from osbtk.models.sprite_projection_input_one_of3 import SpriteProjectionInputOneOf3
 from osbtk.models.sprite_state import SpriteState
 from osbtk.models.sprite_time_request import SpriteTimeRequest
+from osbtk.models.sprites_result import SpritesResult
 from osbtk.models.start_loop_group_request import StartLoopGroupRequest
 from osbtk.models.start_trigger_group_request import StartTriggerGroupRequest
 from osbtk.models.storyboard import Storyboard
@@ -266,6 +272,7 @@ from osbtk.models.storyboard_sample import StoryboardSample
 from osbtk.models.storyboard_sprite import StoryboardSprite
 from osbtk.models.storyboard_trigger import StoryboardTrigger
 from osbtk.models.storyboard_video_request import StoryboardVideoRequest
+from osbtk.models.string_result import StringResult
 from osbtk.models.stroke_request import StrokeRequest
 from osbtk.models.sub_sprite_output import SubSpriteOutput
 from osbtk.models.subdivision_request import SubdivisionRequest

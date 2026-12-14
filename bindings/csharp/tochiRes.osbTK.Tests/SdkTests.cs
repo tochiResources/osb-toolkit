@@ -133,7 +133,7 @@ public class SdkTests
     public void SamplesAnimationsAndLoopGroups()
     {
         using Entry.Storyboarding.Runtime runtime = new();
-        Sprite sprite = runtime
+        Animation sprite = runtime
             .Layer(OsbLayer.Foreground)
             .CreateAnimation(
                 "sb/frame.png",
@@ -148,6 +148,20 @@ public class SdkTests
         Assert.Equal(4, sprite.Info().Animation!.Frames);
         Assert.Equal(OsbLoopType.LoopForever, sprite.Info().Animation.LoopType);
         Assert.Equal(1, sprite.Info().LoopCount);
+        Assert.Equal(200.0, sprite.LoopDuration());
+        Assert.Equal("sb/frame2.png", sprite.TexturePathAt(100));
+        Assert.Equal(300, sprite.EndTime());
+        Assert.Equal(4, runtime.Layer(OsbLayer.Foreground).Sprites().Sprites[0].Animation!.Frames);
+
+        Client.Runtime.Sample sample = runtime
+            .Layer(OsbLayer.Pass)
+            .CreateSample("audio/hit.wav", 100, 80);
+        sample.SetExclude(true);
+        SampleInfo sampleInfo = sample.Info();
+        Assert.Equal("audio/hit.wav", sampleInfo.Path);
+        Assert.Equal(80.0, sampleInfo.Volume);
+        Assert.True(sampleInfo.Exclude);
+        Assert.True(runtime.Layer(OsbLayer.Pass).Samples().Samples[0].Exclude);
     }
 
     [Fact]

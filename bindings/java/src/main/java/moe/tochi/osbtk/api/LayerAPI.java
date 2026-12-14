@@ -35,6 +35,8 @@ import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HandleRequest;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.OkResult;
+import moe.tochi.osbtk.model.SampleHandle;
+import moe.tochi.osbtk.model.SamplesResult;
 import moe.tochi.osbtk.model.SegmentAddIndexRequest;
 import moe.tochi.osbtk.model.SegmentChangePositionRequest;
 import moe.tochi.osbtk.model.SegmentCleanResult;
@@ -42,6 +44,7 @@ import moe.tochi.osbtk.model.SegmentDiscardResult;
 import moe.tochi.osbtk.model.SegmentIndexesResult;
 import moe.tochi.osbtk.model.SegmentRequest;
 import moe.tochi.osbtk.model.SegmentReverseDepthRequest;
+import moe.tochi.osbtk.model.SpritesResult;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -604,7 +607,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createSampleCall(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest, final ApiCallback _callback) throws ApiException {
@@ -667,17 +670,17 @@ public class LayerAPI {
      * 
      * 
      * @param createSampleRequest  (required)
-     * @return OkResult
+     * @return SampleHandle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
      </table>
      */
-    public OkResult createSample(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
-        ApiResponse<OkResult> localVarResp = _createSampleWithHttpInfo(createSampleRequest);
+    public SampleHandle createSample(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
+        ApiResponse<SampleHandle> localVarResp = _createSampleWithHttpInfo(createSampleRequest);
         return localVarResp.getData();
     }
 
@@ -685,18 +688,18 @@ public class LayerAPI {
      * 
      * 
      * @param createSampleRequest  (required)
-     * @return ApiResponse&lt;OkResult&gt;
+     * @return ApiResponse&lt;SampleHandle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<OkResult> _createSampleWithHttpInfo(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
+    protected ApiResponse<SampleHandle> _createSampleWithHttpInfo(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
         okhttp3.Call localVarCall = createSampleValidateBeforeCall(createSampleRequest, null);
-        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        Type localVarReturnType = new TypeToken<SampleHandle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -711,13 +714,13 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSampleAsync(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+    public okhttp3.Call createSampleAsync(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest, final ApiCallback<SampleHandle> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createSampleValidateBeforeCall(createSampleRequest, _callback);
-        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        Type localVarReturnType = new TypeToken<SampleHandle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1734,6 +1737,260 @@ public class LayerAPI {
 
         okhttp3.Call localVarCall = reverseDepthValidateBeforeCall(segmentReverseDepthRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for samples
+     * @param segmentRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer&#39;s sound samples </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call samplesCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = segmentRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer.samples";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call samplesValidateBeforeCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'segmentRequest' is set
+        if (segmentRequest == null) {
+            throw new ApiException("Missing the required parameter 'segmentRequest' when calling samples(Async)");
+        }
+
+        return samplesCall(segmentRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param segmentRequest  (required)
+     * @return SamplesResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer&#39;s sound samples </td><td>  -  </td></tr>
+     </table>
+     */
+    public SamplesResult samples(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
+        ApiResponse<SamplesResult> localVarResp = _samplesWithHttpInfo(segmentRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param segmentRequest  (required)
+     * @return ApiResponse&lt;SamplesResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer&#39;s sound samples </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SamplesResult> _samplesWithHttpInfo(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
+        okhttp3.Call localVarCall = samplesValidateBeforeCall(segmentRequest, null);
+        Type localVarReturnType = new TypeToken<SamplesResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param segmentRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer&#39;s sound samples </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call samplesAsync(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback<SamplesResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = samplesValidateBeforeCall(segmentRequest, _callback);
+        Type localVarReturnType = new TypeToken<SamplesResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for sprites
+     * @param segmentRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer&#39;s sprites </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call spritesCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = segmentRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer.sprites";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call spritesValidateBeforeCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'segmentRequest' is set
+        if (segmentRequest == null) {
+            throw new ApiException("Missing the required parameter 'segmentRequest' when calling sprites(Async)");
+        }
+
+        return spritesCall(segmentRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param segmentRequest  (required)
+     * @return SpritesResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer&#39;s sprites </td><td>  -  </td></tr>
+     </table>
+     */
+    public SpritesResult sprites(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
+        ApiResponse<SpritesResult> localVarResp = _spritesWithHttpInfo(segmentRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param segmentRequest  (required)
+     * @return ApiResponse&lt;SpritesResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer&#39;s sprites </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SpritesResult> _spritesWithHttpInfo(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
+        okhttp3.Call localVarCall = spritesValidateBeforeCall(segmentRequest, null);
+        Type localVarReturnType = new TypeToken<SpritesResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param segmentRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The layer&#39;s sprites </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call spritesAsync(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback<SpritesResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = spritesValidateBeforeCall(segmentRequest, _callback);
+        Type localVarReturnType = new TypeToken<SpritesResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

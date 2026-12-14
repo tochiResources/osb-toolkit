@@ -2,6 +2,7 @@ import * as native from '@tochii/osb-toolkit-native';
 
 import { bridgeFetch } from '../interceptor';
 import {
+  AnimationAPI,
   AudioAPI,
   type Beatmap,
   Configuration,
@@ -10,14 +11,17 @@ import {
   GeneratorAPI,
   LayerAPI,
   type OsbOrigin,
+  SampleAPI,
   SpriteAPI,
   type Storyboard,
 } from '../lib';
 import {
+  Animation,
   Audio,
   type CreateAnimationOptions,
   Generator as GeneratorClient,
   Layer,
+  Sample,
   Sprite,
 } from '../lib/client';
 
@@ -37,6 +41,8 @@ export class Runtime {
 
   private readonly layerApi: LayerAPI;
   private readonly spriteApi: SpriteAPI;
+  private readonly animationApi: AnimationAPI;
+  private readonly sampleApi: SampleAPI;
 
   constructor(width = 640, height = 480) {
     this.handle = new native.Runtime(width, height);
@@ -47,6 +53,8 @@ export class Runtime {
     this.audio = new Audio(new AudioAPI(configuration));
     this.layerApi = new LayerAPI(configuration);
     this.spriteApi = new SpriteAPI(configuration);
+    this.animationApi = new AnimationAPI(configuration);
+    this.sampleApi = new SampleAPI(configuration);
     runtimeFinalizer.register(this, this.handle, this);
   }
 
@@ -58,7 +66,7 @@ export class Runtime {
   /** Resolves (or creates) a layer by name and binds its handle. */
   async layer(name: string): Promise<Layer> {
     const handle = await this.generator.layerHandle(name);
-    return new Layer(this.layerApi, this.spriteApi, handle);
+    return new Layer(this.layerApi, this.spriteApi, this.animationApi, this.sampleApi, handle);
   }
 
   /** Binds an existing layer/sprite pair. */
@@ -125,13 +133,13 @@ export abstract class Generator {
   }
 
   /** Creates an animation sprite on a layer. */
-  async createAnimation(layer: string, options: CreateAnimationOptions): Promise<Sprite> {
+  async createAnimation(layer: string, options: CreateAnimationOptions): Promise<Animation> {
     return (await this.getLayer(layer)).createAnimation(options);
   }
 
   /** Adds a sound sample to a layer. */
-  async createSample(layer: string, path: string, time: number, volume: number): Promise<void> {
-    await (await this.getLayer(layer)).createSample(path, time, volume);
+  async createSample(layer: string, path: string, time: number, volume: number): Promise<Sample> {
+    return (await this.getLayer(layer)).createSample(path, time, volume);
   }
 
   /** The loaded beatmap. */

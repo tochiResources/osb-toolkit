@@ -8,11 +8,13 @@ from ...models.handle_request import HandleRequest
 from ...models.osb_layer import OsbLayer
 from ...models.osb_loop_type import OsbLoopType
 from ...models.osb_origin import OsbOrigin
+from ...models.samples_result import SamplesResult
 from ...models.segment_add_index_request import SegmentAddIndexRequest
 from ...models.segment_change_position_request import SegmentChangePositionRequest
 from ...models.segment_indexes_result import SegmentIndexesResult
 from ...models.segment_request import SegmentRequest
 from ...models.segment_reverse_depth_request import SegmentReverseDepthRequest
+from ...models.sprites_result import SpritesResult
 from ...models.vector2 import Vector2
 from ...api.sprite_api import SpriteAPI
 from .sprite import Sprite
@@ -108,7 +110,7 @@ class Layer:
         return self._api.clean(SegmentRequest(layer=self._handle)).removed
 
     @overload
-    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2) -> Sprite:
+    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2) -> None:
         """Create an animation sprite.
 
         Args:
@@ -125,7 +127,7 @@ class Layer:
         ...
 
     @overload
-    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: Optional[str]) -> Sprite:
+    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: Optional[str]) -> None:
         """Create an animation sprite.
 
         Args:
@@ -143,7 +145,7 @@ class Layer:
         ...
 
     @overload
-    def create_animation(self, options: CreateAnimationOptions) -> Sprite:
+    def create_animation(self, options: CreateAnimationOptions) -> None:
         """Create an animation sprite.
 
         Args:
@@ -154,7 +156,7 @@ class Layer:
         """
         ...
 
-    def create_animation(self, *args: object, **kwargs: object) -> Sprite:
+    def create_animation(self, *args: object, **kwargs: object) -> None:
         """Create an animation sprite.
 
         Returns:
@@ -173,7 +175,7 @@ class Layer:
             time: The sample time in milliseconds.
 
         Returns:
-            Acknowledged
+            The new sample handle
         """
         ...
 
@@ -187,7 +189,7 @@ class Layer:
             volume: The sample volume (`0..=100`).
 
         Returns:
-            Acknowledged
+            The new sample handle
         """
         ...
 
@@ -202,7 +204,7 @@ class Layer:
             layer: The target layer name (omitted when `layerHandle` is set).
 
         Returns:
-            Acknowledged
+            The new sample handle
         """
         ...
 
@@ -214,7 +216,7 @@ class Layer:
             options: Create a sound sample on a layer.
 
         Returns:
-            Acknowledged
+            The new sample handle
         """
         ...
 
@@ -222,10 +224,10 @@ class Layer:
         """Create a sound sample on a layer.
 
         Returns:
-            Acknowledged
+            The new sample handle
         """
         options = args[0] if args and isinstance(args[0], CreateSampleOptions) else CreateSampleOptions(*args, **kwargs)
-        self._api.create_sample(CreateSampleRequest(layer_handle=self._handle, **to_kwargs(options)))
+        return self._api.create_sample(CreateSampleRequest(layer_handle=self._handle, **to_kwargs(options)))
 
     def create_segment(self) -> Layer:
         """A segment handle request.
@@ -375,3 +377,19 @@ class Layer:
         """
         options = args[0] if args and isinstance(args[0], SegmentReverseDepthOptions) else SegmentReverseDepthOptions(*args, **kwargs)
         self._api.reverse_depth(SegmentReverseDepthRequest(layer=self._handle, **to_kwargs(options)))
+
+    def samples(self) -> SamplesResult:
+        """A segment handle request.
+
+        Returns:
+            The layer's sound samples
+        """
+        return self._api.samples(SegmentRequest(layer=self._handle))
+
+    def sprites(self) -> SpritesResult:
+        """A segment handle request.
+
+        Returns:
+            The layer's sprites
+        """
+        return self._api.sprites(SegmentRequest(layer=self._handle))

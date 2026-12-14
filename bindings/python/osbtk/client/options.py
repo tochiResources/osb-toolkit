@@ -669,6 +669,12 @@ class RenderShapesOptions:
     supersample: Optional[int] = None
 
 @dataclass
+class SampleExcludeOptions:
+    """Set a sample's excluded flag."""
+    # Whether the sample is excluded from output.
+    exclude: bool
+
+@dataclass
 class Scene2dAddChildOptions:
     """A `Scene2d.addChild` request: append a node to a scene's root."""
     # The node to append.

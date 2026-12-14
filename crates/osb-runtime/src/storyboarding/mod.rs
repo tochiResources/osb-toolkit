@@ -28,4 +28,6 @@ pub use scene::{
     ResolvedSprite2d, Scene2d, Scene2dOptions, Sprite2d, TransformTimeline2d, Triangle2d, World2d,
 };
 pub use sprite::{AnimationMeta, Loop, OsbSprite, Trigger};
-pub use types::{LayerHandle, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, SpriteHandle};
+pub use types::{
+    LayerHandle, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, SampleHandle, SpriteHandle,
+};

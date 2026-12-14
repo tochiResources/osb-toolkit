@@ -27,8 +27,8 @@ func IsSample(value any) bool {
 // ctx: The request context.
 // options: Create a sound sample on a layer.
 //
-// returns: Acknowledged
-func (c *Sample) Create(ctx context.Context, options clean.CreateSampleOptions) (*http.Response, error) {
+// returns: The new sample handle
+func (c *Sample) Create(ctx context.Context, options clean.CreateSampleOptions) (*osbtk.SampleHandle, *http.Response, error) {
 	body := osbtk.NewCreateSampleRequest(options.Path, options.Time)
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -36,6 +36,28 @@ func (c *Sample) Create(ctx context.Context, options clean.CreateSampleOptions) 
 	if options.Volume != nil {
 		body.SetVolume(*options.Volume)
 	}
-	_, resp, err := c.api.Create(ctx).CreateSampleRequest(*body).Execute()
+	value, resp, err := c.api.Create(ctx).CreateSampleRequest(*body).Execute()
+	return value, resp, err
+}
+
+// Info: A sound-sample handle pair.
+//
+// ctx: The request context.
+//
+// returns: The sample's state and identity
+func (c *Sample) Info(ctx context.Context) (*osbtk.SampleInfo, *http.Response, error) {
+	body := osbtk.NewSampleHandleRequest(c.handle, c.handle)
+	return c.api.Info(ctx).SampleHandleRequest(*body).Execute()
+}
+
+// SetExclude: Set a sample's excluded flag.
+//
+// ctx: The request context.
+// options: Set a sample's excluded flag.
+//
+// returns: Acknowledged
+func (c *Sample) SetExclude(ctx context.Context, options clean.SampleExcludeOptions) (*http.Response, error) {
+	body := osbtk.NewSampleExcludeRequest(options.Exclude, c.handle, c.handle)
+	_, resp, err := c.api.SetExclude(ctx).SampleExcludeRequest(*body).Execute()
 	return resp, err
 }

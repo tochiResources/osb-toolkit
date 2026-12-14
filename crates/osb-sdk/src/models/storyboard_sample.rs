@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// StoryboardSample : A sound sample on a layer.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StoryboardSample {
+    /// Whether the sample is excluded from output.
+    #[serde(rename = "exclude")]
+    pub exclude: bool,
     /// The sample path (relative to the mapset).
     #[serde(rename = "path")]
     pub path: String,
@@ -27,7 +30,12 @@ pub struct StoryboardSample {
 
 impl StoryboardSample {
     /// A sound sample on a layer.
-    pub fn new(path: String, time: f64, volume: f64) -> StoryboardSample {
-        StoryboardSample { path, time, volume }
+    pub fn new(exclude: bool, path: String, time: f64, volume: f64) -> StoryboardSample {
+        StoryboardSample {
+            exclude,
+            path,
+            time,
+            volume,
+        }
     }
 }

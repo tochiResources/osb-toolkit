@@ -2111,7 +2111,7 @@ public:
     }
 
     /// Create an animation sprite.
-    Sprite create_animation(const CreateAnimationOptions& options) {
+    Json create_animation(const CreateAnimationOptions& options) {
         std::string body = "{\"layerHandle\":" + std::to_string(handle_)
             + ",\"path\":" + sdk::detail::quote(options.path)
             + ",\"frames\":" + std::to_string(options.frames)
@@ -2127,7 +2127,7 @@ public:
     }
 
     /// Create a sound sample on a layer.
-    void create_sample(const CreateSampleOptions& options) {
+    Json create_sample(const CreateSampleOptions& options) {
         std::string body = "{\"layerHandle\":" + std::to_string(handle_)
             + ",\"path\":" + sdk::detail::quote(options.path)
             + ",\"time\":" + sdk::detail::number(options.time)

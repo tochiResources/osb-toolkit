@@ -69,6 +69,10 @@ export interface SpriteInfo {
      */
     flipV: boolean;
     /**
+     * The layer index the sprite lives on.
+     */
+    layer: number;
+    /**
      * The number of loop groups on the sprite.
      */
     loopCount: number;
@@ -93,6 +97,10 @@ export interface SpriteInfo {
      */
     scale: Vector2;
     /**
+     * The sprite index within its layer.
+     */
+    sprite: number;
+    /**
      * The sprite's texture path (relative to the mapset).
      */
     texturePath: string;
@@ -112,12 +120,14 @@ export function instanceOfSpriteInfo(value: object): value is SpriteInfo {
     if (!('color' in value) || value['color'] === undefined) return false;
     if (!('flipH' in value) || value['flipH'] === undefined) return false;
     if (!('flipV' in value) || value['flipV'] === undefined) return false;
+    if (!('layer' in value) || value['layer'] === undefined) return false;
     if (!('loopCount' in value) || value['loopCount'] === undefined) return false;
     if (!('opacity' in value) || value['opacity'] === undefined) return false;
     if (!('origin' in value) || value['origin'] === undefined) return false;
     if (!('position' in value) || value['position'] === undefined) return false;
     if (!('rotation' in value) || value['rotation'] === undefined) return false;
     if (!('scale' in value) || value['scale'] === undefined) return false;
+    if (!('sprite' in value) || value['sprite'] === undefined) return false;
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;
     if (!('triggerCount' in value) || value['triggerCount'] === undefined) return false;
     return true;
@@ -138,12 +148,14 @@ export function SpriteInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'color': Color4FromJSON(json['color']),
         'flipH': json['flipH'],
         'flipV': json['flipV'],
+        'layer': json['layer'],
         'loopCount': json['loopCount'],
         'opacity': json['opacity'],
         'origin': OsbOriginFromJSON(json['origin']),
         'position': Vector2FromJSON(json['position']),
         'rotation': json['rotation'],
         'scale': Vector2FromJSON(json['scale']),
+        'sprite': json['sprite'],
         'texturePath': json['texturePath'],
         'triggerCount': json['triggerCount'],
     };
@@ -165,12 +177,14 @@ export function SpriteInfoToJSONTyped(value?: SpriteInfo | null, ignoreDiscrimin
         'color': Color4ToJSON(value['color']),
         'flipH': value['flipH'],
         'flipV': value['flipV'],
+        'layer': value['layer'],
         'loopCount': value['loopCount'],
         'opacity': value['opacity'],
         'origin': OsbOriginToJSON(value['origin']),
         'position': Vector2ToJSON(value['position']),
         'rotation': value['rotation'],
         'scale': Vector2ToJSON(value['scale']),
+        'sprite': value['sprite'],
         'texturePath': value['texturePath'],
         'triggerCount': value['triggerCount'],
     };

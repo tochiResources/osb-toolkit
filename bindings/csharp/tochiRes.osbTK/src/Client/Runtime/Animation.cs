@@ -9,20 +9,22 @@ namespace tochiRes.osbTK.Client.Runtime;
 /// <summary>
 /// The clean `Animation` client.
 /// </summary>
-public sealed class Animation
+public class Animation : Sprite
 {
-    private readonly AnimationAPI api;
-    private readonly int layer;
-    private readonly int sprite;
+    private readonly AnimationAPI animationApi;
 
-    public Animation(AnimationAPI api, int layer, int sprite)
+    public Animation(AnimationAPI animationApi, SpriteAPI sprites, int layer, int sprite) : base(sprites, layer, sprite)
     {
-        this.api = api;
-        this.layer = layer;
-        this.sprite = sprite;
+        this.animationApi = animationApi;
     }
 
-    public static bool InstanceOf(object value) => value is Animation;
+    new public static bool InstanceOf(object value) => value is Animation;
+
+    /// <summary>
+    /// A sprite handle pair.
+    /// </summary>
+    /// <returns>The animation's effective end time in milliseconds</returns>
+    public double EndTime() => animationApi.EndTime(new Model.HandleRequest(this.layer, this.sprite)).Value;
 
     /// <summary>
     /// A sprite handle pair plus a sample time.
@@ -37,11 +39,32 @@ public sealed class Animation
     /// </summary>
     /// <param name="options">A sprite handle pair plus a sample time.</param>
     /// <returns>The active animation frame</returns>
-    public Model.FrameIndexResult FrameAt(SpriteTimeOptions options) => api.FrameAt(new Model.SpriteTimeRequest(this.layer, this.sprite, options.Time));
+    public Model.FrameIndexResult FrameAt(SpriteTimeOptions options) => animationApi.FrameAt(new Model.SpriteTimeRequest(this.layer, this.sprite, options.Time));
 
     /// <summary>
     /// A sprite handle pair.
     /// </summary>
-    /// <returns>The sprite's animation metadata</returns>
-    public Model.AnimationMeta Info() => api.Info(new Model.HandleRequest(this.layer, this.sprite));
+    /// <returns>The animation sprite's initial state and animation metadata</returns>
+    public new Model.SpriteInfo Info() => animationApi.Info(new Model.HandleRequest(this.layer, this.sprite));
+
+    /// <summary>
+    /// A sprite handle pair.
+    /// </summary>
+    /// <returns>The duration of one animation loop in milliseconds</returns>
+    public double LoopDuration() => animationApi.LoopDuration(new Model.HandleRequest(this.layer, this.sprite)).Value;
+
+    /// <summary>
+    /// A sprite handle pair plus a sample time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>The frame-numbered texture path at the time</returns>
+    public string TexturePathAt(double Time) =>
+        TexturePathAt(new SpriteTimeOptions { Time = Time });
+
+    /// <summary>
+    /// A sprite handle pair plus a sample time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The frame-numbered texture path at the time</returns>
+    public string TexturePathAt(SpriteTimeOptions options) => animationApi.TexturePathAt(new Model.SpriteTimeRequest(this.layer, this.sprite, options.Time)).Value;
 }

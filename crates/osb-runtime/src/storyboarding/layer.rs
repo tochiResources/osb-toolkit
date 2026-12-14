@@ -7,6 +7,8 @@ pub struct OsbSample {
     pub path: String,
     pub time: f64,
     pub volume: f64,
+    /// Whether the sample is excluded from output (`Discard`). */
+    pub exclude: bool,
 }
 
 /// One ordered child of a segment: a sprite, a sample or a nested segment.
@@ -135,6 +137,7 @@ impl Layer {
             path: path.into(),
             time,
             volume,
+            exclude: false,
         });
         let index = self.samples.len() - 1;
         self.entries.push(Entry::Sample(index));
@@ -184,6 +187,11 @@ impl Layer {
 
     pub fn samples(&self) -> &[OsbSample] {
         &self.samples
+    }
+
+    /// Mutable access to the layer's sound samples.
+    pub fn samples_mut(&mut self) -> &mut [OsbSample] {
+        &mut self.samples
     }
 
     pub fn len(&self) -> usize {

@@ -6,7 +6,9 @@ use crate::math::{Color4, Vec2};
 
 use super::layer::{Entry, Layer, OsbSample};
 use super::sprite::OsbSprite;
-use super::types::{LayerHandle, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, SpriteHandle};
+use super::types::{
+    LayerHandle, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, SampleHandle, SpriteHandle,
+};
 
 /// A layer identifier accepted by [`Storyboard::layer`]: an [`OsbLayer`] or a name.
 pub trait LayerKey {
@@ -239,6 +241,48 @@ impl Storyboard {
             position,
         );
         SpriteHandle { layer, sprite }
+    }
+
+    /// Creates a sound sample on `target` and returns a non-borrowing handle.
+    pub fn create_sample<T: SpriteTarget>(
+        &mut self,
+        target: T,
+        path: impl Into<String>,
+        time: f64,
+        volume: f64,
+    ) -> SampleHandle {
+        let layer = target.resolve(self);
+        let sample = self.segments[layer].samples().len();
+        self.segments[layer].create_sample(path, time, volume);
+        SampleHandle { layer, sample }
+    }
+
+    /// Borrows a sound sample by handle, or `None` when the handle is stale.
+    pub fn sample(&self, handle: SampleHandle) -> Option<&OsbSample> {
+        self.segments
+            .get(handle.layer)?
+            .samples()
+            .get(handle.sample)
+    }
+
+    /// Mutably borrows a sound sample by handle, or `None` when stale.
+    pub fn sample_mut(&mut self, handle: SampleHandle) -> Option<&mut OsbSample> {
+        self.segments
+            .get_mut(handle.layer)?
+            .samples_mut()
+            .get_mut(handle.sample)
+    }
+
+    /// Marks a sample as excluded from output (`Discard`), returning whether
+    /// the handle was valid.
+    pub fn discard_sample(&mut self, handle: SampleHandle) -> bool {
+        match self.sample_mut(handle) {
+            Some(sample) => {
+                sample.exclude = true;
+                true
+            }
+            None => false,
+        }
     }
 
     /// Borrows a sprite by handle.
@@ -477,10 +521,15 @@ impl Storyboard {
                         });
                     }
                 }
-                Entry::Sample(index) => out.push(ExportItem::Sample {
-                    layer: segment.osb_layer(),
-                    sample: &segment.samples()[index],
-                }),
+                Entry::Sample(index) => {
+                    let sample = &segment.samples()[index];
+                    if !sample.exclude {
+                        out.push(ExportItem::Sample {
+                            layer: segment.osb_layer(),
+                            sample,
+                        });
+                    }
+                }
                 Entry::Segment(child) => self.collect_export(child, out),
             }
         }

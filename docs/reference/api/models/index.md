@@ -189,7 +189,12 @@
 - [RenderShapesRequest](./RenderShapesRequest.md)
 - [ResolvedSpriteOutput](./ResolvedSpriteOutput.md)
 - [RgbaColor](./RgbaColor.md)
+- [SampleExcludeRequest](./SampleExcludeRequest.md)
+- [SampleHandleRequest](./SampleHandleRequest.md)
+- [SampleHandle](./SampleHandle.md)
+- [SampleInfo](./SampleInfo.md)
 - [SampleSet](./SampleSet.md)
+- [SamplesResult](./SamplesResult.md)
 - [ScalarResult](./ScalarResult.md)
 - [Scene2dAddChildRequest](./Scene2dAddChildRequest.md)
 - [Scene2dCreateNodeRequest](./Scene2dCreateNodeRequest.md)
@@ -242,6 +247,7 @@
 - [SpriteProjectionInput_oneOf_3](./SpriteProjectionInput_oneOf_3.md)
 - [SpriteState](./SpriteState.md)
 - [SpriteTimeRequest](./SpriteTimeRequest.md)
+- [SpritesResult](./SpritesResult.md)
 - [StartLoopGroupRequest](./StartLoopGroupRequest.md)
 - [StartTriggerGroupRequest](./StartTriggerGroupRequest.md)
 - [StoryboardCommandKind](./StoryboardCommandKind.md)
@@ -253,6 +259,7 @@
 - [StoryboardTrigger](./StoryboardTrigger.md)
 - [StoryboardVideoRequest](./StoryboardVideoRequest.md)
 - [Storyboard](./Storyboard.md)
+- [StringResult](./StringResult.md)
 - [StrokeRequest](./StrokeRequest.md)
 - [SubSpriteOutput](./SubSpriteOutput.md)
 - [SubdivisionRequest](./SubdivisionRequest.md)
@@ -361,6 +368,8 @@ directly (shown as `—`).
 | [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
+| [`SampleExcludeRequest`](./SampleExcludeRequest.md) | `SampleExcludeOptions` | [`Sample`](../runtime/Sample.md) |
+| [`SampleHandleRequest`](./SampleHandleRequest.md) | — | [`Sample`](../runtime/Sample.md) |
 | [`Scene2dAddChildRequest`](./Scene2dAddChildRequest.md) | `Scene2dAddChildOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dCreateNodeRequest`](./Scene2dCreateNodeRequest.md) | `Scene2dCreateNodeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dCreateSpriteRequest`](./Scene2dCreateSpriteRequest.md) | `Scene2dCreateSpriteOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Sprite2d`](../runtime/Sprite2d.md) |

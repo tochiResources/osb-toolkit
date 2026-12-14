@@ -84,6 +84,13 @@ pub struct FftResult {
     pub magnitudes: Vec<f64>,
 }
 
+/// A single string value.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct StringResult {
+    /// The value.
+    pub value: String,
+}
+
 /// A single scalar value.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 pub struct ScalarResult {

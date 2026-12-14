@@ -130,7 +130,8 @@ function csharpRequest(tag: string, source: string, contract: Contract): string 
     if (isBindingProperty(property.name, property.property)) {
       if (property.name === 'layerHandle') return tag === 'Layer' ? 'this.handle' : 'null';
       if (property.name === 'sprite') return spriteBound ? 'this.sprite' : 'sprite';
-      return spriteBound ? 'this.layer' : 'this.handle';
+      if (property.name === 'sample') return tag === 'Sample' ? 'this.sample' : 'sample';
+      return spriteBound || tag === 'Sample' ? 'this.layer' : 'this.handle';
     }
     return `options.${pascal(property.name)}`;
   });
@@ -240,7 +241,9 @@ function emitCSharp(contract: Contract): void {
   for (const [tag, operations] of [...contract.operations].sort()) {
     const isLayer = tag === 'Layer';
     const isSprite = tag === 'Sprite';
-    const bound = isLayer || isSprite || tag === 'Animation';
+    const isSample = tag === 'Sample';
+    const bound = isLayer || isSprite || tag === 'Animation' || isSample;
+    const apiField = tag === 'Animation' ? 'animationApi' : 'api';
     const section = sectionOf(tag);
     const outDir = join(dir, pascal(section));
     mkdirSync(outDir, { recursive: true });
@@ -262,23 +265,30 @@ function emitCSharp(contract: Contract): void {
         const result = csharpResult(tag, op.name, op);
         const method = pascal(op.name);
         let text: string;
-        if (isLayer && (op.name === 'createSprite' || op.name === 'createAnimation')) {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = api.${method}(${call});\n        return new Sprite(this.sprites, handle.Layer, handle.Sprite);\n    }`;
+        if (isLayer && op.name === 'createSprite') {
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${method}(${call});\n        return new Sprite(this.sprites, handle.Layer, handle.Sprite);\n    }`;
+        } else if (isLayer && op.name === 'createAnimation') {
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${method}(${call});\n        return new Animation(this.animations, this.sprites, handle.Layer, handle.Sprite);\n    }`;
+        } else if (isLayer && op.name === 'createSample') {
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${method}(${call});\n        return new Sample(this.samples, handle.Layer, handle.Sample);\n    }`;
+        } else if (isSample && op.name === 'create') {
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${method}(${call});\n        return new Sample(this.api, handle.Layer, handle.Sample);\n    }`;
         } else if (isLayer && op.name === 'createSegment') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = api.${method}(${call});\n        return new Layer(this.api, this.sprites, handle.Layer);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${method}(${call});\n        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.Layer);\n    }`;
         } else {
           const info = cleanResultInfo(tag, op);
+          const hide = tag === 'Animation' && op.name === 'info' ? 'new ' : '';
           if (info.kind === 'void' && isSprite) {
-            text = `    public Sprite ${method}(${args})\n    {\n        api.${method}(${call});\n        return this;\n    }`;
+            text = `    public Sprite ${method}(${args})\n    {\n        ${apiField}.${method}(${call});\n        return this;\n    }`;
           } else if (info.kind === 'void' && isLayer) {
-            text = `    public Layer ${method}(${args})\n    {\n        api.${method}(${call});\n        return this;\n    }`;
+            text = `    public Layer ${method}(${args})\n    {\n        ${apiField}.${method}(${call});\n        return this;\n    }`;
           } else if (info.kind === 'void') {
-            text = `    public void ${method}(${args})\n    {\n        api.${method}(${call});\n    }`;
+            text = `    public void ${method}(${args})\n    {\n        ${apiField}.${method}(${call});\n    }`;
           } else {
             const access = info.property
               ? `.${info.property === 'version' ? 'VarVersion' : pascal(info.property)}`
               : '';
-            text = `    public ${result} ${method}(${args}) => api.${method}(${call})${access};`;
+            text = `    public ${hide}${result} ${method}(${args}) => ${apiField}.${method}(${call})${access};`;
           }
         }
         const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
@@ -337,11 +347,17 @@ function emitCSharp(contract: Contract): void {
       })
       .join('\n\n');
     const member = isLayer
-      ? `    private readonly LayerAPI api;\n    private readonly SpriteAPI sprites;\n    private readonly int handle;\n\n    public Layer(LayerAPI api, SpriteAPI sprites, int handle)\n    {\n        this.api = api;\n        this.sprites = sprites;\n        this.handle = handle;\n    }`
-      : bound
-        ? `    private readonly ${tag}API api;\n    private readonly int layer;\n    private readonly int sprite;\n\n    public ${tag}(${tag}API api, int layer, int sprite)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
-        : `    private readonly ${tag}API api;\n\n    public ${tag}(${tag}API api)\n    {\n        this.api = api;\n    }`;
-    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The clean \`${tag}\` client.`, '')}public sealed class ${tag}\n{\n${member}\n\n    public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : ''}\n}\n`;
+      ? `    private readonly LayerAPI api;\n    private readonly SpriteAPI sprites;\n    private readonly AnimationAPI animations;\n    private readonly SampleAPI samples;\n    private readonly int handle;\n\n    public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle)\n    {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
+      : tag === 'Animation'
+        ? `    private readonly AnimationAPI animationApi;\n\n    public Animation(AnimationAPI animationApi, SpriteAPI sprites, int layer, int sprite) : base(sprites, layer, sprite)\n    {\n        this.animationApi = animationApi;\n    }`
+        : tag === 'Sample'
+          ? `    private readonly SampleAPI api;\n    private readonly int layer;\n    private readonly int sample;\n\n    public Sample(SampleAPI api, int layer = 0, int sample = 0)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
+          : bound
+            ? `    private readonly ${tag}API api;\n    protected readonly int layer;\n    protected readonly int sprite;\n\n    public ${tag}(${tag}API api, int layer, int sprite)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
+            : `    private readonly ${tag}API api;\n\n    public ${tag}(${tag}API api)\n    {\n        this.api = api;\n    }`;
+    const modifiers = tag === 'Sprite' || tag === 'Animation' ? '' : ' sealed';
+    const inheritance = tag === 'Animation' ? ' : Sprite' : '';
+    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The clean \`${tag}\` client.`, '')}public${modifiers} class ${tag}${inheritance}\n{\n${member}\n\n    ${tag === 'Animation' ? 'new ' : ''}public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.cs`), text, 'utf8');
   }
 }
@@ -351,6 +367,10 @@ function csharpResult(tag: string, name: string, op: Operation): string {
   switch (info.kind) {
     case 'sprite':
       return 'Sprite';
+    case 'animation':
+      return 'Animation';
+    case 'sample':
+      return 'Sample';
     case 'layerObject':
       return 'Layer';
     case 'void':

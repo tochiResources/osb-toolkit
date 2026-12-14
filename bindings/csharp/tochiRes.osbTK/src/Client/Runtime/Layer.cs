@@ -13,12 +13,16 @@ public sealed class Layer
 {
     private readonly LayerAPI api;
     private readonly SpriteAPI sprites;
+    private readonly AnimationAPI animations;
+    private readonly SampleAPI samples;
     private readonly int handle;
 
-    public Layer(LayerAPI api, SpriteAPI sprites, int handle)
+    public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle)
     {
         this.api = api;
         this.sprites = sprites;
+        this.animations = animations;
+        this.samples = samples;
         this.handle = handle;
     }
 
@@ -74,7 +78,7 @@ public sealed class Layer
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position.</param>
     /// <returns>The new animation handle</returns>
-    public Sprite CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position) =>
+    public Animation CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position) =>
         CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position });
 
     /// <summary>
@@ -88,7 +92,7 @@ public sealed class Layer
     /// <param name="Position">The initial position.</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
     /// <returns>The new animation handle</returns>
-    public Sprite CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
+    public Animation CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
@@ -96,10 +100,10 @@ public sealed class Layer
     /// </summary>
     /// <param name="options">Create an animation sprite.</param>
     /// <returns>The new animation handle</returns>
-    public Sprite CreateAnimation(CreateAnimationOptions options)
+    public Animation CreateAnimation(CreateAnimationOptions options)
     {
         var handle = api.CreateAnimation(new Model.CreateAnimationRequest(options.FrameDelay, options.Frames, options.Layer, this.handle, options.LoopType, options.Origin, options.Path, options.Position));
-        return new Sprite(this.sprites, handle.Layer, handle.Sprite);
+        return new Animation(this.animations, this.sprites, handle.Layer, handle.Sprite);
     }
 
     /// <summary>
@@ -107,7 +111,8 @@ public sealed class Layer
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
-    public Layer CreateSample(string Path, double Time) =>
+    /// <returns>The new sample handle</returns>
+    public Sample CreateSample(string Path, double Time) =>
         CreateSample(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
@@ -116,7 +121,8 @@ public sealed class Layer
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
-    public Layer CreateSample(string Path, double Time, double? Volume) =>
+    /// <returns>The new sample handle</returns>
+    public Sample CreateSample(string Path, double Time, double? Volume) =>
         CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
@@ -126,17 +132,19 @@ public sealed class Layer
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
-    public Layer CreateSample(string Path, double Time, double? Volume, string Layer) =>
+    /// <returns>The new sample handle</returns>
+    public Sample CreateSample(string Path, double Time, double? Volume, string Layer) =>
         CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
     /// Create a sound sample on a layer.
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
-    public Layer CreateSample(CreateSampleOptions options)
+    /// <returns>The new sample handle</returns>
+    public Sample CreateSample(CreateSampleOptions options)
     {
-        api.CreateSample(new Model.CreateSampleRequest(options.Layer, this.handle, options.Path, options.Time, options.Volume));
-        return this;
+        var handle = api.CreateSample(new Model.CreateSampleRequest(options.Layer, this.handle, options.Path, options.Time, options.Volume));
+        return new Sample(this.samples, handle.Layer, handle.Sample);
     }
 
     /// <summary>
@@ -146,7 +154,7 @@ public sealed class Layer
     public Layer CreateSegment()
     {
         var handle = api.CreateSegment(new Model.SegmentRequest(this.handle));
-        return new Layer(this.api, this.sprites, handle.Layer);
+        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.Layer);
     }
 
     /// <summary>
@@ -243,4 +251,16 @@ public sealed class Layer
         api.ReverseDepth(new Model.SegmentReverseDepthRequest(this.handle, options.Value));
         return this;
     }
+
+    /// <summary>
+    /// A segment handle request.
+    /// </summary>
+    /// <returns>The layer's sound samples</returns>
+    public Model.SamplesResult Samples() => api.Samples(new Model.SegmentRequest(this.handle));
+
+    /// <summary>
+    /// A segment handle request.
+    /// </summary>
+    /// <returns>The layer's sprites</returns>
+    public Model.SpritesResult Sprites() => api.Sprites(new Model.SegmentRequest(this.handle));
 }

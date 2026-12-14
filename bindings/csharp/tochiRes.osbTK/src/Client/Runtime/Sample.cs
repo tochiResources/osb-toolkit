@@ -12,10 +12,14 @@ namespace tochiRes.osbTK.Client.Runtime;
 public sealed class Sample
 {
     private readonly SampleAPI api;
+    private readonly int layer;
+    private readonly int sample;
 
-    public Sample(SampleAPI api)
+    public Sample(SampleAPI api, int layer = 0, int sample = 0)
     {
         this.api = api;
+        this.layer = layer;
+        this.sample = sample;
     }
 
     public static bool InstanceOf(object value) => value is Sample;
@@ -25,7 +29,8 @@ public sealed class Sample
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
-    public void Create(string Path, double Time) =>
+    /// <returns>The new sample handle</returns>
+    public Sample Create(string Path, double Time) =>
         Create(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
@@ -34,7 +39,8 @@ public sealed class Sample
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
-    public void Create(string Path, double Time, double? Volume) =>
+    /// <returns>The new sample handle</returns>
+    public Sample Create(string Path, double Time, double? Volume) =>
         Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
@@ -44,15 +50,40 @@ public sealed class Sample
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
-    public void Create(string Path, double Time, double? Volume, string Layer) =>
+    /// <returns>The new sample handle</returns>
+    public Sample Create(string Path, double Time, double? Volume, string Layer) =>
         Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
     /// Create a sound sample on a layer.
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
-    public void Create(CreateSampleOptions options)
+    /// <returns>The new sample handle</returns>
+    public Sample Create(CreateSampleOptions options)
     {
-        api.Create(new Model.CreateSampleRequest(options.Layer, null, options.Path, options.Time, options.Volume));
+        var handle = api.Create(new Model.CreateSampleRequest(options.Layer, null, options.Path, options.Time, options.Volume));
+        return new Sample(this.api, handle.Layer, handle.Sample);
+    }
+
+    /// <summary>
+    /// A sound-sample handle pair.
+    /// </summary>
+    /// <returns>The sample's state and identity</returns>
+    public Model.SampleInfo Info() => api.Info(new Model.SampleHandleRequest(this.layer, this.sample));
+
+    /// <summary>
+    /// Set a sample's excluded flag.
+    /// </summary>
+    /// <param name="Exclude">Whether the sample is excluded from output.</param>
+    public void SetExclude(bool Exclude) =>
+        SetExclude(new SampleExcludeOptions { Exclude = Exclude });
+
+    /// <summary>
+    /// Set a sample's excluded flag.
+    /// </summary>
+    /// <param name="options">Set a sample's excluded flag.</param>
+    public void SetExclude(SampleExcludeOptions options)
+    {
+        api.SetExclude(new Model.SampleExcludeRequest(options.Exclude, this.layer, this.sample));
     }
 }

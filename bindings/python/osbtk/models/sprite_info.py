@@ -37,15 +37,17 @@ class SpriteInfo(BaseModel):
     color: Color4 = Field(description="The sprite's initial color.")
     flip_h: StrictBool = Field(description="Whether the sprite starts horizontally flipped.", alias="flipH")
     flip_v: StrictBool = Field(description="Whether the sprite starts vertically flipped.", alias="flipV")
+    layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer index the sprite lives on.")
     loop_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of loop groups on the sprite.", alias="loopCount")
     opacity: Union[StrictFloat, StrictInt] = Field(description="The sprite's initial opacity.")
     origin: OsbOrigin = Field(description="The sprite anchor origin.")
     position: Vector2 = Field(description="The sprite's initial position.")
     rotation: Union[StrictFloat, StrictInt] = Field(description="The sprite's initial rotation in radians.")
     scale: Vector2 = Field(description="The sprite's initial scale.")
+    sprite: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sprite index within its layer.")
     texture_path: StrictStr = Field(description="The sprite's texture path (relative to the mapset).", alias="texturePath")
     trigger_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of trigger groups on the sprite.", alias="triggerCount")
-    __properties: ClassVar[List[str]] = ["additive", "animation", "color", "flipH", "flipV", "loopCount", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggerCount"]
+    __properties: ClassVar[List[str]] = ["additive", "animation", "color", "flipH", "flipV", "layer", "loopCount", "opacity", "origin", "position", "rotation", "scale", "sprite", "texturePath", "triggerCount"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -120,12 +122,14 @@ class SpriteInfo(BaseModel):
             "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
             "flipH": obj.get("flipH"),
             "flipV": obj.get("flipV"),
+            "layer": obj.get("layer"),
             "loopCount": obj.get("loopCount"),
             "opacity": obj.get("opacity"),
             "origin": obj.get("origin"),
             "position": Vector2.from_dict(obj["position"]) if obj.get("position") is not None else None,
             "rotation": obj.get("rotation"),
             "scale": Vector2.from_dict(obj["scale"]) if obj.get("scale") is not None else None,
+            "sprite": obj.get("sprite"),
             "texturePath": obj.get("texturePath"),
             "triggerCount": obj.get("triggerCount")
         })

@@ -6,6 +6,12 @@ unwrapped into ordinary values.
 
 ## Methods
 
+### `endTime`
+
+```ts
+endTime(): number
+```
+
 ### `frameAt`
 
 ```ts
@@ -24,5 +30,26 @@ A sprite handle pair plus a sample time.
 ### `info`
 
 ```ts
-info(): AnimationMeta
+info(): SpriteInfo
 ```
+
+### `loopDuration`
+
+```ts
+loopDuration(): number
+```
+
+### `texturePathAt`
+
+```ts
+texturePathAt(time: number): string
+texturePathAt(options: SpriteTimeOptions): string
+```
+
+**Options — `SpriteTimeOptions`**
+
+A sprite handle pair plus a sample time.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |

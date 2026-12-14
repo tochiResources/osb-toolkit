@@ -116,7 +116,7 @@ export function readOperations(spec: any): Map<string, Operation[]> {
  * *name* is a value prop and stays.
  */
 export function isBindingProperty(name: string, schema: any): boolean {
-  if (name === 'layerHandle' || name === 'sprite') return true;
+  if (name === 'layerHandle' || name === 'sprite' || name === 'sample') return true;
   return name === 'layer' && (schema?.type === 'integer' || schema?.type === 'number');
 }
 
@@ -246,6 +246,8 @@ export type ResultKind =
   | 'unknown'
   | 'layer'
   | 'sprite'
+  | 'animation'
+  | 'sample'
   | 'layerObject'
   | 'raw';
 
@@ -265,6 +267,7 @@ const resultAdapters: Record<string, { kind: ResultKind; property: string }> = {
   AudioDurationResult: { kind: 'float', property: 'audioDuration' },
   SpriteCountResult: { kind: 'int', property: 'spriteCount' },
   VersionResult: { kind: 'string', property: 'version' },
+  StringResult: { kind: 'string', property: 'value' },
   RandomResult: { kind: 'float', property: 'value' },
   OptionalPointResult: { kind: 'point', property: 'point' },
   HelperResult: { kind: 'unknown', property: 'value' },
@@ -275,9 +278,10 @@ const resultAdapters: Record<string, { kind: ResultKind; property: string }> = {
 };
 
 export function cleanResultInfo(tag: string, op: Operation): ResultInfo {
-  if (tag === 'Layer' && (op.name === 'createSprite' || op.name === 'createAnimation')) {
-    return { kind: 'sprite' };
-  }
+  if (tag === 'Layer' && op.name === 'createSprite') return { kind: 'sprite' };
+  if (tag === 'Layer' && op.name === 'createAnimation') return { kind: 'animation' };
+  if (tag === 'Layer' && op.name === 'createSample') return { kind: 'sample' };
+  if (tag === 'Sample' && op.name === 'create') return { kind: 'sample' };
   if (tag === 'Layer' && op.name === 'createSegment') return { kind: 'layerObject' };
   if (!op.result) return { kind: 'void' };
   if (op.resultArray) return { kind: 'raw', raw: op.result, array: true };

@@ -54,6 +54,16 @@ import {
     OkResultToJSON,
 } from '../models/OkResult';
 import {
+    type SampleHandle,
+    SampleHandleFromJSON,
+    SampleHandleToJSON,
+} from '../models/SampleHandle';
+import {
+    type SamplesResult,
+    SamplesResultFromJSON,
+    SamplesResultToJSON,
+} from '../models/SamplesResult';
+import {
     type SegmentAddIndexRequest,
     SegmentAddIndexRequestFromJSON,
     SegmentAddIndexRequestToJSON,
@@ -88,6 +98,11 @@ import {
     SegmentReverseDepthRequestFromJSON,
     SegmentReverseDepthRequestToJSON,
 } from '../models/SegmentReverseDepthRequest';
+import {
+    type SpritesResult,
+    SpritesResultFromJSON,
+    SpritesResultToJSON,
+} from '../models/SpritesResult';
 
 export interface ApiLayerAPIAddIndexRequest {
     /**
@@ -178,6 +193,20 @@ export interface ApiLayerAPIReverseDepthRequest {
      * 
      */
     segmentReverseDepthRequest: SegmentReverseDepthRequest;
+}
+
+export interface ApiLayerAPISamplesRequest {
+    /**
+     * 
+     */
+    segmentRequest: SegmentRequest;
+}
+
+export interface ApiLayerAPISpritesRequest {
+    /**
+     * 
+     */
+    segmentRequest: SegmentRequest;
 }
 
 /**
@@ -396,16 +425,16 @@ export class LayerAPI extends runtime.BaseAPI {
 
     /**
      */
-    protected async _createSampleRaw(requestParameters: ApiLayerAPICreateSampleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+    protected async _createSampleRaw(requestParameters: ApiLayerAPICreateSampleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleHandle>> {
         const requestOptions = await this._createSampleRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SampleHandleFromJSON(jsonValue));
     }
 
     /**
      */
-    async createSample(createSampleRequest: CreateSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+    async createSample(createSampleRequest: CreateSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleHandle> {
         const response = await this._createSampleRaw({ createSampleRequest: createSampleRequest }, initOverrides);
         return await response.value();
     }
@@ -767,6 +796,96 @@ export class LayerAPI extends runtime.BaseAPI {
      */
     async reverseDepth(segmentReverseDepthRequest: SegmentReverseDepthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._reverseDepthRaw({ segmentReverseDepthRequest: segmentReverseDepthRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for samples without sending the request
+     */
+    protected async _samplesRequestOpts(requestParameters: ApiLayerAPISamplesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['segmentRequest'] == null) {
+            throw new runtime.RequiredError(
+                'segmentRequest',
+                'Required parameter "segmentRequest" was null or undefined when calling samples().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer.samples`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SegmentRequestToJSON(requestParameters['segmentRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _samplesRaw(requestParameters: ApiLayerAPISamplesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SamplesResult>> {
+        const requestOptions = await this._samplesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SamplesResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async samples(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SamplesResult> {
+        const response = await this._samplesRaw({ segmentRequest: segmentRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for sprites without sending the request
+     */
+    protected async _spritesRequestOpts(requestParameters: ApiLayerAPISpritesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['segmentRequest'] == null) {
+            throw new runtime.RequiredError(
+                'segmentRequest',
+                'Required parameter "segmentRequest" was null or undefined when calling sprites().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer.sprites`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SegmentRequestToJSON(requestParameters['segmentRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _spritesRaw(requestParameters: ApiLayerAPISpritesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpritesResult>> {
+        const requestOptions = await this._spritesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SpritesResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async sprites(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpritesResult> {
+        const response = await this._spritesRaw({ segmentRequest: segmentRequest }, initOverrides);
         return await response.value();
     }
 

@@ -81,6 +81,11 @@ public class SpriteInfo {
   @javax.annotation.Nonnull
   private Boolean flipV;
 
+  public static final String SERIALIZED_NAME_LAYER = "layer";
+  @SerializedName(SERIALIZED_NAME_LAYER)
+  @javax.annotation.Nonnull
+  private Integer layer;
+
   public static final String SERIALIZED_NAME_LOOP_COUNT = "loopCount";
   @SerializedName(SERIALIZED_NAME_LOOP_COUNT)
   @javax.annotation.Nonnull
@@ -110,6 +115,11 @@ public class SpriteInfo {
   @SerializedName(SERIALIZED_NAME_SCALE)
   @javax.annotation.Nonnull
   private Vector2 scale;
+
+  public static final String SERIALIZED_NAME_SPRITE = "sprite";
+  @SerializedName(SERIALIZED_NAME_SPRITE)
+  @javax.annotation.Nonnull
+  private Integer sprite;
 
   public static final String SERIALIZED_NAME_TEXTURE_PATH = "texturePath";
   @SerializedName(SERIALIZED_NAME_TEXTURE_PATH)
@@ -216,6 +226,26 @@ public class SpriteInfo {
 
   public void setFlipV(@javax.annotation.Nonnull Boolean flipV) {
     this.flipV = flipV;
+  }
+
+
+  public SpriteInfo layer(@javax.annotation.Nonnull Integer layer) {
+    this.layer = layer;
+    return this;
+  }
+
+  /**
+   * The layer index the sprite lives on.
+   * minimum: 0
+   * @return layer
+   */
+  @javax.annotation.Nonnull
+  public Integer getLayer() {
+    return layer;
+  }
+
+  public void setLayer(@javax.annotation.Nonnull Integer layer) {
+    this.layer = layer;
   }
 
 
@@ -334,6 +364,26 @@ public class SpriteInfo {
   }
 
 
+  public SpriteInfo sprite(@javax.annotation.Nonnull Integer sprite) {
+    this.sprite = sprite;
+    return this;
+  }
+
+  /**
+   * The sprite index within its layer.
+   * minimum: 0
+   * @return sprite
+   */
+  @javax.annotation.Nonnull
+  public Integer getSprite() {
+    return sprite;
+  }
+
+  public void setSprite(@javax.annotation.Nonnull Integer sprite) {
+    this.sprite = sprite;
+  }
+
+
   public SpriteInfo texturePath(@javax.annotation.Nonnull String texturePath) {
     this.texturePath = texturePath;
     return this;
@@ -388,12 +438,14 @@ public class SpriteInfo {
         Objects.equals(this.color, spriteInfo.color) &&
         Objects.equals(this.flipH, spriteInfo.flipH) &&
         Objects.equals(this.flipV, spriteInfo.flipV) &&
+        Objects.equals(this.layer, spriteInfo.layer) &&
         Objects.equals(this.loopCount, spriteInfo.loopCount) &&
         Objects.equals(this.opacity, spriteInfo.opacity) &&
         Objects.equals(this.origin, spriteInfo.origin) &&
         Objects.equals(this.position, spriteInfo.position) &&
         Objects.equals(this.rotation, spriteInfo.rotation) &&
         Objects.equals(this.scale, spriteInfo.scale) &&
+        Objects.equals(this.sprite, spriteInfo.sprite) &&
         Objects.equals(this.texturePath, spriteInfo.texturePath) &&
         Objects.equals(this.triggerCount, spriteInfo.triggerCount);
   }
@@ -404,7 +456,7 @@ public class SpriteInfo {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, animation, color, flipH, flipV, loopCount, opacity, origin, position, rotation, scale, texturePath, triggerCount);
+    return Objects.hash(additive, animation, color, flipH, flipV, layer, loopCount, opacity, origin, position, rotation, scale, sprite, texturePath, triggerCount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -423,12 +475,14 @@ public class SpriteInfo {
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    flipH: ").append(toIndentedString(flipH)).append("\n");
     sb.append("    flipV: ").append(toIndentedString(flipV)).append("\n");
+    sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    loopCount: ").append(toIndentedString(loopCount)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
     sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
+    sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    texturePath: ").append(toIndentedString(texturePath)).append("\n");
     sb.append("    triggerCount: ").append(toIndentedString(triggerCount)).append("\n");
     sb.append("}");
@@ -449,10 +503,10 @@ public class SpriteInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "animation", "color", "flipH", "flipV", "loopCount", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggerCount"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "animation", "color", "flipH", "flipV", "layer", "loopCount", "opacity", "origin", "position", "rotation", "scale", "sprite", "texturePath", "triggerCount"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "color", "flipH", "flipV", "loopCount", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggerCount"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "color", "flipH", "flipV", "layer", "loopCount", "opacity", "origin", "position", "rotation", "scale", "sprite", "texturePath", "triggerCount"));
   }
 
   /**

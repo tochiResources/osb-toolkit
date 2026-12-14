@@ -25,7 +25,10 @@ use crate::media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
     StoryboardVideoRequest,
 };
-use crate::model::{AnimationMeta, Handle, LayerHandle, SpriteInfo, SpriteState};
+use crate::model::{
+    Handle, LayerHandle, SampleHandle, SampleInfo, SamplesResult, SpriteInfo, SpriteState,
+    SpritesResult,
+};
 use crate::object3d::{
     Camera3dState, LoopDetectRequest, LoopDetectResult, OrientationResolveRequest,
     ParseBytesRequest, ParseObjRequest, ResolvedSpriteOutput, SpriteGenerateRequest,
@@ -40,15 +43,15 @@ use crate::request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
     CurveSampleRequest, EasingValueRequest, FftRequest, GetFftRequest, GetOriginVectorRequest,
-    HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomRequest,
-    Scene3dGenerateRequest, SegmentAddIndexRequest, SegmentChangePositionRequest, SegmentRequest,
-    SegmentReverseDepthRequest, SimplifyRequest, SpriteTimeRequest, StartLoopGroupRequest,
-    StartTriggerGroupRequest, TextRequest, TimeRequest,
+    HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomRequest, SampleExcludeRequest,
+    SampleHandleRequest, Scene3dGenerateRequest, SegmentAddIndexRequest,
+    SegmentChangePositionRequest, SegmentRequest, SegmentReverseDepthRequest, SimplifyRequest,
+    SpriteTimeRequest, StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 use crate::response::{
     AudioDurationResult, BoolResult, EasingResult, FftResult, ImportOsbResult, LoadBeatmapResult,
     OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult, SegmentCleanResult,
-    SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, VersionResult,
+    SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult, StringResult, VersionResult,
 };
 use crate::runtime_classes::{
     BeatmapBpmResult, BeatmapCountResult, BeatmapNameRequest, BeatmapTimeRequest,
@@ -436,10 +439,32 @@ pub(crate) fn sprite_info() {}
     tag = "Layer",
     operation_id = "Layer.createSample",
     request_body = CreateSampleRequest,
-    responses((status = 200, description = "Acknowledged", body = OkResult))
+    responses((status = 200, description = "The new sample handle", body = SampleHandle))
 )]
 #[allow(dead_code)]
 pub(crate) fn create_sample() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Layer.sprites",
+    tag = "Layer",
+    operation_id = "Layer.sprites",
+    request_body = SegmentRequest,
+    responses((status = 200, description = "The layer's sprites", body = SpritesResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn layer_sprites() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Layer.samples",
+    tag = "Layer",
+    operation_id = "Layer.samples",
+    request_body = SegmentRequest,
+    responses((status = 200, description = "The layer's sound samples", body = SamplesResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn layer_samples() {}
 
 #[utoipa::path(
     post,
@@ -1797,7 +1822,7 @@ pub(crate) fn text_plane() {}
     tag = "Animation",
     operation_id = "Animation.info",
     request_body = HandleRequest,
-    responses((status = 200, description = "The sprite's animation metadata", body = AnimationMeta))
+    responses((status = 200, description = "The animation sprite's initial state and animation metadata", body = SpriteInfo))
 )]
 #[allow(dead_code)]
 pub(crate) fn animation_info() {}
@@ -1815,14 +1840,69 @@ pub(crate) fn animation_frame_at() {}
 
 #[utoipa::path(
     post,
+    path = "/runtime/Animation.loopDuration",
+    tag = "Animation",
+    operation_id = "Animation.loopDuration",
+    request_body = HandleRequest,
+    responses((status = 200, description = "The duration of one animation loop in milliseconds", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn animation_loop_duration() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Animation.endTime",
+    tag = "Animation",
+    operation_id = "Animation.endTime",
+    request_body = HandleRequest,
+    responses((status = 200, description = "The animation's effective end time in milliseconds", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn animation_end_time() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Animation.texturePathAt",
+    tag = "Animation",
+    operation_id = "Animation.texturePathAt",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The frame-numbered texture path at the time", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn animation_texture_path_at() {}
+
+#[utoipa::path(
+    post,
     path = "/runtime/Sample.create",
     tag = "Sample",
     operation_id = "Sample.create",
     request_body = CreateSampleRequest,
-    responses((status = 200, description = "Acknowledged", body = OkResult))
+    responses((status = 200, description = "The new sample handle", body = SampleHandle))
 )]
 #[allow(dead_code)]
 pub(crate) fn sample_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sample.info",
+    tag = "Sample",
+    operation_id = "Sample.info",
+    request_body = SampleHandleRequest,
+    responses((status = 200, description = "The sample's state and identity", body = SampleInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn sample_info() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sample.setExclude",
+    tag = "Sample",
+    operation_id = "Sample.setExclude",
+    request_body = SampleExcludeRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sample_set_exclude() {}
 
 #[utoipa::path(
     post,

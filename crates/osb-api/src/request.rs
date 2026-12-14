@@ -210,6 +210,28 @@ pub struct EasingValueRequest {
     pub t: f64,
 }
 
+/// A sound-sample handle pair.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SampleHandleRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sample handle.
+    pub sample: usize,
+}
+
+/// Set a sample's excluded flag.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SampleExcludeRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sample handle.
+    pub sample: usize,
+    /// Whether the sample is excluded from output.
+    pub exclude: bool,
+}
+
 /// Create a sound sample on a layer.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 pub struct CreateSampleRequest {

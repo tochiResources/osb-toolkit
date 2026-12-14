@@ -12,8 +12,8 @@ import { isCommandOptions, isSpriteTimeOptions, isStartLoopGroupOptions, isStart
 export class Sprite {
     constructor(
         private readonly api: SpriteAPI,
-        private readonly layer: number,
-        private readonly sprite: number
+        protected readonly layer: number,
+        protected readonly sprite: number
     ) {}
 
     static instanceOf(value: unknown): value is Sprite {

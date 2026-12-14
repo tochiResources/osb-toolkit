@@ -51,6 +51,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class StoryboardSample {
+  public static final String SERIALIZED_NAME_EXCLUDE = "exclude";
+  @SerializedName(SERIALIZED_NAME_EXCLUDE)
+  @javax.annotation.Nonnull
+  private Boolean exclude;
+
   public static final String SERIALIZED_NAME_PATH = "path";
   @SerializedName(SERIALIZED_NAME_PATH)
   @javax.annotation.Nonnull
@@ -68,6 +73,25 @@ public class StoryboardSample {
 
   public StoryboardSample() {
   }
+
+  public StoryboardSample exclude(@javax.annotation.Nonnull Boolean exclude) {
+    this.exclude = exclude;
+    return this;
+  }
+
+  /**
+   * Whether the sample is excluded from output.
+   * @return exclude
+   */
+  @javax.annotation.Nonnull
+  public Boolean getExclude() {
+    return exclude;
+  }
+
+  public void setExclude(@javax.annotation.Nonnull Boolean exclude) {
+    this.exclude = exclude;
+  }
+
 
   public StoryboardSample path(@javax.annotation.Nonnull String path) {
     this.path = path;
@@ -136,20 +160,22 @@ public class StoryboardSample {
       return false;
     }
     StoryboardSample storyboardSample = (StoryboardSample) o;
-    return Objects.equals(this.path, storyboardSample.path) &&
+    return Objects.equals(this.exclude, storyboardSample.exclude) &&
+        Objects.equals(this.path, storyboardSample.path) &&
         Objects.equals(this.time, storyboardSample.time) &&
         Objects.equals(this.volume, storyboardSample.volume);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(path, time, volume);
+    return Objects.hash(exclude, path, time, volume);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class StoryboardSample {\n");
+    sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
     sb.append("    time: ").append(toIndentedString(time)).append("\n");
     sb.append("    volume: ").append(toIndentedString(volume)).append("\n");
@@ -171,10 +197,10 @@ public class StoryboardSample {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("path", "time", "volume"));
+    openapiFields = new HashSet<String>(Arrays.asList("exclude", "path", "time", "volume"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("path", "time", "volume"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("exclude", "path", "time", "volume"));
   }
 
   /**

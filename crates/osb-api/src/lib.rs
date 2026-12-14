@@ -56,7 +56,10 @@ pub use media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
     StoryboardVideoRequest,
 };
-pub use model::{AnimationMeta, Handle, LayerHandle, SpriteInfo, SpriteState};
+pub use model::{
+    AnimationMeta, Handle, LayerHandle, SampleHandle, SampleInfo, SamplesResult, SpriteInfo,
+    SpriteState, SpritesResult,
+};
 pub use object3d::{
     AutoFlipSettingsInput, AxisAnchorInput, BillboardKindInput, Camera3dState,
     GeneratedSpriteOutput, GlyphAtlasInput, GlyphInput, LegacyAxisInput, LoopDetectRequest,
@@ -76,16 +79,16 @@ pub use request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
     CurveSampleRequest, EasingValueRequest, FftRequest, GetFftRequest, GetOriginVectorRequest,
-    HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomRequest,
-    Scene3dGenerateRequest, SegmentAddIndexRequest, SegmentChangePositionRequest, SegmentRequest,
-    SegmentReverseDepthRequest, SimplifyRequest, SpriteTimeRequest, StartLoopGroupRequest,
-    StartTriggerGroupRequest, TextRequest, TimeRequest,
+    HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomRequest, SampleExcludeRequest,
+    SampleHandleRequest, Scene3dGenerateRequest, SegmentAddIndexRequest,
+    SegmentChangePositionRequest, SegmentRequest, SegmentReverseDepthRequest, SimplifyRequest,
+    SpriteTimeRequest, StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 pub use response::{
     AudioDurationResult, BoolResult, EasingResult, ErrorResult, FftResult, ImportOsbResult,
     LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult,
     SegmentCleanResult, SegmentDiscardResult, SegmentIndexesResult, SpriteCountResult,
-    VersionResult,
+    StringResult, VersionResult,
 };
 pub use runtime_classes::{
     BeatmapBpmResult, BeatmapCountResult, BeatmapHitObjectCountResult, BeatmapNameRequest,

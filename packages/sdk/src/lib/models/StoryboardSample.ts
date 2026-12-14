@@ -20,6 +20,10 @@ import { mapValues } from '../runtime';
  */
 export interface StoryboardSample {
     /**
+     * Whether the sample is excluded from output.
+     */
+    exclude: boolean;
+    /**
      * The sample path (relative to the mapset).
      */
     path: string;
@@ -37,6 +41,7 @@ export interface StoryboardSample {
  * Check if a given object implements the StoryboardSample interface.
  */
 export function instanceOfStoryboardSample(value: object): value is StoryboardSample {
+    if (!('exclude' in value) || value['exclude'] === undefined) return false;
     if (!('path' in value) || value['path'] === undefined) return false;
     if (!('time' in value) || value['time'] === undefined) return false;
     if (!('volume' in value) || value['volume'] === undefined) return false;
@@ -53,6 +58,7 @@ export function StoryboardSampleFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
+        'exclude': json['exclude'],
         'path': json['path'],
         'time': json['time'],
         'volume': json['volume'],
@@ -70,6 +76,7 @@ export function StoryboardSampleToJSONTyped(value?: StoryboardSample | null, ign
 
     return {
         
+        'exclude': value['exclude'],
         'path': value['path'],
         'time': value['time'],
         'volume': value['volume'],

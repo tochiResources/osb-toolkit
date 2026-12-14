@@ -731,6 +731,58 @@ impl OsbSprite {
             .unwrap_or(self.flip_v)
     }
 
+    /// The active animation frame at `time`, or `None` when the sprite is not
+    /// an animation with valid frame metadata.
+    pub fn animation_frame_at(&self, time: f64) -> Option<usize> {
+        let animation = self.animation?;
+        if animation.frame_count <= 0 || animation.frame_delay <= 0.0 {
+            return None;
+        }
+        let start = self.time_span().0;
+        let elapsed = (time - start).max(0.0);
+        let frame = (elapsed / animation.frame_delay).floor() as i64 % animation.frame_count as i64;
+        let frame = if animation.loop_type == OsbLoopType::LoopOnce {
+            frame.min(animation.frame_count as i64 - 1)
+        } else {
+            frame
+        };
+        Some(frame.max(0) as usize)
+    }
+
+    /// The time for one full animation cycle (`frames * frame_delay`), or
+    /// `None` when the sprite is not an animation.
+    pub fn animation_loop_duration(&self) -> Option<f64> {
+        let animation = self.animation?;
+        Some((animation.frame_count.max(0) as f64) * animation.frame_delay.max(0.0))
+    }
+
+    /// The animation's effective end time: the first loop's end for
+    /// `LoopOnce`, otherwise the sprite's command end time.
+    pub fn animation_end_time(&self) -> Option<f64> {
+        let animation = self.animation?;
+        let (start, end) = self.time_span();
+        Some(if animation.loop_type == OsbLoopType::LoopOnce {
+            start + self.animation_loop_duration().unwrap_or(0.0)
+        } else {
+            end
+        })
+    }
+
+    /// The frame-numbered texture path at `time` (the frame index is inserted
+    /// before the final file extension, matching `.osb` animation paths).
+    pub fn animation_texture_path_at(&self, time: f64) -> Option<String> {
+        let frame = self.animation_frame_at(time)?;
+        match self.texture_path.rfind('.') {
+            Some(index) => Some(format!(
+                "{}{}{}",
+                &self.texture_path[..index],
+                frame,
+                &self.texture_path[index..]
+            )),
+            None => Some(format!("{}{frame}", self.texture_path)),
+        }
+    }
+
     /// The overall time span of the sprite's commands (`(start, end)`), or
     /// `(0.0, 0.0)` when it has no commands.
     pub fn time_span(&self) -> (f64, f64) {

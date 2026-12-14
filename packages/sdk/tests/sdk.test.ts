@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { ErrorCode, TochiResError } from '@tochii/errors';
 
 import {
+  Animation,
   BooleanOperation,
   Core,
   Curve,
@@ -21,6 +22,7 @@ import {
   Parsing,
   ResponseError,
   Runtime,
+  Sample,
   Sprite as CleanSprite,
   type StoryboardCommand,
   type Timeline,
@@ -164,6 +166,41 @@ describe('@tochii/osb-sdk-js', () => {
       const axisState = await axis.stateAt(0);
       expect(axisState.position.x).toBeCloseTo(50, 4);
       expect(axisState.position.y).toBeCloseTo(240, 4);
+    } finally {
+      runtime.free();
+    }
+  });
+
+  it('returns typed animation and sample handles with listings and helpers', async () => {
+    const runtime = new Runtime();
+    try {
+      const layer = await runtime.layer('Pass');
+      const animation = await layer.createAnimation({
+        path: 'sb/frame.png',
+        frames: 4,
+        frameDelay: 50,
+        loopType: OsbLoopType.LoopForever,
+        origin: OsbOrigin.Centre,
+        position: { x: 0, y: 0 },
+      });
+      expect(Animation.instanceOf(animation)).toBe(true);
+      expect(CleanSprite.instanceOf(animation)).toBe(true);
+      expect(await animation.loopDuration()).toBe(200);
+      expect(await animation.texturePathAt(100)).toBe('sb/frame2.png');
+      expect(await animation.endTime()).toBe(0);
+      await animation.fade(0, 100, 0, 1);
+      const listed = await layer.sprites();
+      expect(listed.sprites[0]?.sprite).toBe(0);
+      expect(listed.sprites[0]?.animation?.frames).toBe(4);
+
+      const sample = await layer.createSample('audio/hit.wav', 100, 80);
+      expect(Sample.instanceOf(sample)).toBe(true);
+      const info = await sample.info();
+      expect(info.path).toBe('audio/hit.wav');
+      expect(info.volume).toBe(80);
+      expect(info.exclude).toBe(false);
+      await sample.setExclude(true);
+      expect((await layer.samples()).samples[0]?.exclude).toBe(true);
     } finally {
       runtime.free();
     }

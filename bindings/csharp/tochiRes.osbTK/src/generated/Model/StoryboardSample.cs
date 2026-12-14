@@ -42,11 +42,13 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="StoryboardSample" /> class.
         /// </summary>
+        /// <param name="exclude">Whether the sample is excluded from output. (required).</param>
         /// <param name="path">The sample path (relative to the mapset). (required).</param>
         /// <param name="time">The sample time in milliseconds. (required).</param>
         /// <param name="volume">The sample volume (&#x60;0..&#x3D;100&#x60;). (required).</param>
-        public StoryboardSample(string path = default, double time = default, double volume = default)
+        public StoryboardSample(bool exclude = default, string path = default, double time = default, double volume = default)
         {
+            this.Exclude = exclude;
             // to ensure "path" is required (not null)
             if (path == null)
             {
@@ -56,6 +58,13 @@ namespace tochiRes.osbTK.Model
             this.Time = time;
             this.Volume = volume;
         }
+
+        /// <summary>
+        /// Whether the sample is excluded from output.
+        /// </summary>
+        /// <value>Whether the sample is excluded from output.</value>
+        [DataMember(Name = "exclude", IsRequired = true, EmitDefaultValue = true)]
+        public bool Exclude { get; set; }
 
         /// <summary>
         /// The sample path (relative to the mapset).
@@ -86,6 +95,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class StoryboardSample {\n");
+            sb.Append("  Exclude: ").Append(Exclude).Append("\n");
             sb.Append("  Path: ").Append(Path).Append("\n");
             sb.Append("  Time: ").Append(Time).Append("\n");
             sb.Append("  Volume: ").Append(Volume).Append("\n");

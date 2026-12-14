@@ -59,6 +59,10 @@ impl From<RuntimeAnimationMeta> for AnimationMeta {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SpriteInfo {
+    /// The layer index the sprite lives on.
+    pub layer: usize,
+    /// The sprite index within its layer.
+    pub sprite: usize,
     /// The sprite's texture path (relative to the mapset).
     pub texture_path: String,
     /// The sprite anchor origin.
@@ -101,4 +105,48 @@ pub struct Handle {
 pub struct LayerHandle {
     /// The layer index.
     pub layer: usize,
+}
+
+/// A stable handle to a sound sample in a runtime's storyboard.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SampleHandle {
+    /// The layer index the sample lives on.
+    pub layer: usize,
+    /// The sample index within its layer.
+    pub sample: usize,
+}
+
+/// A sound sample's state and identity.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SampleInfo {
+    /// The layer index the sample lives on.
+    pub layer: usize,
+    /// The sample index within its layer.
+    pub sample: usize,
+    /// The sample path (relative to the mapset).
+    pub path: String,
+    /// The sample time in milliseconds.
+    pub time: f64,
+    /// The sample volume (`0..=100`).
+    pub volume: f64,
+    /// Whether the sample is excluded from output.
+    pub exclude: bool,
+}
+
+/// A list of sprites on a layer.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpritesResult {
+    /// The sprites, in creation order.
+    pub sprites: Vec<SpriteInfo>,
+}
+
+/// A list of sound samples on a layer.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplesResult {
+    /// The samples, in creation order.
+    pub samples: Vec<SampleInfo>,
 }
