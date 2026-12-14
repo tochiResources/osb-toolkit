@@ -3427,10 +3427,20 @@
           "osb.command.noop",
           "osb.command.duplicate",
           "osb.command.overlap",
+          "osb.command.split_recommended",
+          "osb.layer.empty",
+          "osb.loop.invalid_count",
+          "osb.loop.empty",
+          "osb.trigger.invalid_range",
+          "osb.trigger.empty",
+          "osb.text.malformed_line",
           "osu.audio.missing",
           "osu.timing.none",
           "osu.hitobjects.none",
-          "osu.timing.invalid"
+          "osu.timing.invalid",
+          "osu.timing.overlap",
+          "osu.hitobject.offscreen",
+          "osu.stacking.overflow"
         ]
       },
       "DiagnosticReport": {
@@ -4675,6 +4685,13 @@
             ],
             "description": "Remove commands identical to an earlier command of the same type."
           },
+          "flattenLoops": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Expand loop groups into repeated top-level commands."
+          },
           "mergeAdjacent": {
             "type": [
               "boolean",
@@ -4744,7 +4761,8 @@
           "removed",
           "deduplicated",
           "merged",
-          "split"
+          "split",
+          "loopsFlattened"
         ],
         "properties": {
           "commandsAfter": {
@@ -4760,6 +4778,11 @@
           "deduplicated": {
             "type": "integer",
             "description": "Commands removed as duplicates.",
+            "minimum": 0
+          },
+          "loopsFlattened": {
+            "type": "integer",
+            "description": "Loop groups flattened into top-level commands.",
             "minimum": 0
           },
           "merged": {

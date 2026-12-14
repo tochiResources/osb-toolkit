@@ -32,10 +32,20 @@ class DiagnosticCode(str, Enum):
     OSB_DOT_COMMAND_DOT_NOOP = 'osb.command.noop'
     OSB_DOT_COMMAND_DOT_DUPLICATE = 'osb.command.duplicate'
     OSB_DOT_COMMAND_DOT_OVERLAP = 'osb.command.overlap'
+    OSB_DOT_COMMAND_DOT_SPLIT_RECOMMENDED = 'osb.command.split_recommended'
+    OSB_DOT_LAYER_DOT_EMPTY = 'osb.layer.empty'
+    OSB_DOT_LOOP_DOT_INVALID_COUNT = 'osb.loop.invalid_count'
+    OSB_DOT_LOOP_DOT_EMPTY = 'osb.loop.empty'
+    OSB_DOT_TRIGGER_DOT_INVALID_RANGE = 'osb.trigger.invalid_range'
+    OSB_DOT_TRIGGER_DOT_EMPTY = 'osb.trigger.empty'
+    OSB_DOT_TEXT_DOT_MALFORMED_LINE = 'osb.text.malformed_line'
     OSU_DOT_AUDIO_DOT_MISSING = 'osu.audio.missing'
     OSU_DOT_TIMING_DOT_NONE = 'osu.timing.none'
     OSU_DOT_HITOBJECTS_DOT_NONE = 'osu.hitobjects.none'
     OSU_DOT_TIMING_DOT_INVALID = 'osu.timing.invalid'
+    OSU_DOT_TIMING_DOT_OVERLAP = 'osu.timing.overlap'
+    OSU_DOT_HITOBJECT_DOT_OFFSCREEN = 'osu.hitobject.offscreen'
+    OSU_DOT_STACKING_DOT_OVERFLOW = 'osu.stacking.overflow'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

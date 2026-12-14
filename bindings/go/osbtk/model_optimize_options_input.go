@@ -21,6 +21,8 @@ var _ MappedNullable = &OptimizeOptionsInput{}
 type OptimizeOptionsInput struct {
 	// Remove commands identical to an earlier command of the same type.
 	Deduplicate NullableBool `json:"deduplicate,omitempty"`
+	// Expand loop groups into repeated top-level commands.
+	FlattenLoops NullableBool `json:"flattenLoops,omitempty"`
 	// Merge a command with the next when they are continuous.
 	MergeAdjacent NullableBool `json:"mergeAdjacent,omitempty"`
 	// Remove zero-duration commands whose value does not change.
@@ -87,6 +89,49 @@ func (o *OptimizeOptionsInput) SetDeduplicateNil() {
 // UnsetDeduplicate ensures that no value is present for Deduplicate, not even an explicit nil
 func (o *OptimizeOptionsInput) UnsetDeduplicate() {
 	o.Deduplicate.Unset()
+}
+
+// GetFlattenLoops returns the FlattenLoops field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeOptionsInput) GetFlattenLoops() bool {
+	if o == nil || IsNil(o.FlattenLoops.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.FlattenLoops.Get()
+}
+
+// GetFlattenLoopsOk returns a tuple with the FlattenLoops field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeOptionsInput) GetFlattenLoopsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FlattenLoops.Get(), o.FlattenLoops.IsSet()
+}
+
+// HasFlattenLoops returns a boolean if a field has been set.
+func (o *OptimizeOptionsInput) HasFlattenLoops() bool {
+	if o != nil && o.FlattenLoops.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFlattenLoops gets a reference to the given NullableBool and assigns it to the FlattenLoops field.
+func (o *OptimizeOptionsInput) SetFlattenLoops(v bool) {
+	o.FlattenLoops.Set(&v)
+}
+
+// SetFlattenLoopsNil sets the value for FlattenLoops to be an explicit nil
+func (o *OptimizeOptionsInput) SetFlattenLoopsNil() {
+	o.FlattenLoops.Set(nil)
+}
+
+// UnsetFlattenLoops ensures that no value is present for FlattenLoops, not even an explicit nil
+func (o *OptimizeOptionsInput) UnsetFlattenLoops() {
+	o.FlattenLoops.Unset()
 }
 
 // GetMergeAdjacent returns the MergeAdjacent field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -230,6 +275,9 @@ func (o OptimizeOptionsInput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Deduplicate.IsSet() {
 		toSerialize["deduplicate"] = o.Deduplicate.Get()
+	}
+	if o.FlattenLoops.IsSet() {
+		toSerialize["flattenLoops"] = o.FlattenLoops.Get()
 	}
 	if o.MergeAdjacent.IsSet() {
 		toSerialize["mergeAdjacent"] = o.MergeAdjacent.Get()

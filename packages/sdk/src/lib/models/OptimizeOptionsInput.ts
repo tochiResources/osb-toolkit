@@ -24,6 +24,10 @@ export interface OptimizeOptionsInput {
      */
     deduplicate?: boolean | null;
     /**
+     * Expand loop groups into repeated top-level commands.
+     */
+    flattenLoops?: boolean | null;
+    /**
      * Merge a command with the next when they are continuous.
      */
     mergeAdjacent?: boolean | null;
@@ -55,6 +59,7 @@ export function OptimizeOptionsInputFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
         'deduplicate': json['deduplicate'] === undefined ? undefined : json['deduplicate'] === null ? null : json['deduplicate'],
+        'flattenLoops': json['flattenLoops'] === undefined ? undefined : json['flattenLoops'] === null ? null : json['flattenLoops'],
         'mergeAdjacent': json['mergeAdjacent'] === undefined ? undefined : json['mergeAdjacent'] === null ? null : json['mergeAdjacent'],
         'removeRedundant': json['removeRedundant'] === undefined ? undefined : json['removeRedundant'] === null ? null : json['removeRedundant'],
         'splitThreshold': json['splitThreshold'] === undefined ? undefined : json['splitThreshold'] === null ? null : json['splitThreshold'],
@@ -73,6 +78,7 @@ export function OptimizeOptionsInputToJSONTyped(value?: OptimizeOptionsInput | n
     return {
         
         'deduplicate': value['deduplicate'],
+        'flattenLoops': value['flattenLoops'],
         'mergeAdjacent': value['mergeAdjacent'],
         'removeRedundant': value['removeRedundant'],
         'splitThreshold': value['splitThreshold'],

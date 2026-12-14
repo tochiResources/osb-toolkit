@@ -27,10 +27,20 @@ export const DiagnosticCode = {
     OsbCommandNoop: 'osb.command.noop',
     OsbCommandDuplicate: 'osb.command.duplicate',
     OsbCommandOverlap: 'osb.command.overlap',
+    OsbCommandSplitRecommended: 'osb.command.split_recommended',
+    OsbLayerEmpty: 'osb.layer.empty',
+    OsbLoopInvalidCount: 'osb.loop.invalid_count',
+    OsbLoopEmpty: 'osb.loop.empty',
+    OsbTriggerInvalidRange: 'osb.trigger.invalid_range',
+    OsbTriggerEmpty: 'osb.trigger.empty',
+    OsbTextMalformedLine: 'osb.text.malformed_line',
     OsuAudioMissing: 'osu.audio.missing',
     OsuTimingNone: 'osu.timing.none',
     OsuHitobjectsNone: 'osu.hitobjects.none',
     OsuTimingInvalid: 'osu.timing.invalid',
+    OsuTimingOverlap: 'osu.timing.overlap',
+    OsuHitobjectOffscreen: 'osu.hitobject.offscreen',
+    OsuStackingOverflow: 'osu.stacking.overflow',
 } as const;
 export type DiagnosticCode = typeof DiagnosticCode[keyof typeof DiagnosticCode];
 

@@ -28,10 +28,11 @@ class OptimizeOptionsInput(BaseModel):
     The knobs controlling an optimization pass (all default to `false`/none).
     """ # noqa: E501
     deduplicate: Optional[StrictBool] = Field(default=None, description="Remove commands identical to an earlier command of the same type.")
+    flatten_loops: Optional[StrictBool] = Field(default=None, description="Expand loop groups into repeated top-level commands.", alias="flattenLoops")
     merge_adjacent: Optional[StrictBool] = Field(default=None, description="Merge a command with the next when they are continuous.", alias="mergeAdjacent")
     remove_redundant: Optional[StrictBool] = Field(default=None, description="Remove zero-duration commands whose value does not change.", alias="removeRedundant")
     split_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Split commands longer than this many milliseconds (into linear pieces).", alias="splitThreshold")
-    __properties: ClassVar[List[str]] = ["deduplicate", "mergeAdjacent", "removeRedundant", "splitThreshold"]
+    __properties: ClassVar[List[str]] = ["deduplicate", "flattenLoops", "mergeAdjacent", "removeRedundant", "splitThreshold"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,6 +78,11 @@ class OptimizeOptionsInput(BaseModel):
         if self.deduplicate is None and "deduplicate" in self.model_fields_set:
             _dict['deduplicate'] = None
 
+        # set to None if flatten_loops (nullable) is None
+        # and model_fields_set contains the field
+        if self.flatten_loops is None and "flatten_loops" in self.model_fields_set:
+            _dict['flattenLoops'] = None
+
         # set to None if merge_adjacent (nullable) is None
         # and model_fields_set contains the field
         if self.merge_adjacent is None and "merge_adjacent" in self.model_fields_set:
@@ -105,6 +111,7 @@ class OptimizeOptionsInput(BaseModel):
 
         _obj = cls.model_validate({
             "deduplicate": obj.get("deduplicate"),
+            "flattenLoops": obj.get("flattenLoops"),
             "mergeAdjacent": obj.get("mergeAdjacent"),
             "removeRedundant": obj.get("removeRedundant"),
             "splitThreshold": obj.get("splitThreshold")

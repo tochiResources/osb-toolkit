@@ -32,6 +32,9 @@ pub struct OptimizeOptionsInput {
     /// Split commands longer than this many milliseconds (into linear pieces).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub split_threshold: Option<f64>,
+    /// Expand loop groups into repeated top-level commands.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flatten_loops: Option<bool>,
 }
 
 /// The optimized `.osb` text plus the stats.

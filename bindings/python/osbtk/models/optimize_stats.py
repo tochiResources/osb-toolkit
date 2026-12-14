@@ -31,10 +31,11 @@ class OptimizeStats(BaseModel):
     commands_after: Annotated[int, Field(strict=True, ge=0)] = Field(description="The command count after optimizing.", alias="commandsAfter")
     commands_before: Annotated[int, Field(strict=True, ge=0)] = Field(description="The command count before optimizing.", alias="commandsBefore")
     deduplicated: Annotated[int, Field(strict=True, ge=0)] = Field(description="Commands removed as duplicates.")
+    loops_flattened: Annotated[int, Field(strict=True, ge=0)] = Field(description="Loop groups flattened into top-level commands.", alias="loopsFlattened")
     merged: Annotated[int, Field(strict=True, ge=0)] = Field(description="Commands merged into a neighbour.")
     removed: Annotated[int, Field(strict=True, ge=0)] = Field(description="Commands removed as redundant.")
     split: Annotated[int, Field(strict=True, ge=0)] = Field(description="Extra commands introduced by splitting.")
-    __properties: ClassVar[List[str]] = ["commandsAfter", "commandsBefore", "deduplicated", "merged", "removed", "split"]
+    __properties: ClassVar[List[str]] = ["commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +91,7 @@ class OptimizeStats(BaseModel):
             "commandsAfter": obj.get("commandsAfter"),
             "commandsBefore": obj.get("commandsBefore"),
             "deduplicated": obj.get("deduplicated"),
+            "loopsFlattened": obj.get("loopsFlattened"),
             "merged": obj.get("merged"),
             "removed": obj.get("removed"),
             "split": obj.get("split")

@@ -41,13 +41,33 @@ public enum DiagnosticCode {
   
   OSB_COMMAND_OVERLAP("osb.command.overlap"),
   
+  OSB_COMMAND_SPLIT_RECOMMENDED("osb.command.split_recommended"),
+  
+  OSB_LAYER_EMPTY("osb.layer.empty"),
+  
+  OSB_LOOP_INVALID_COUNT("osb.loop.invalid_count"),
+  
+  OSB_LOOP_EMPTY("osb.loop.empty"),
+  
+  OSB_TRIGGER_INVALID_RANGE("osb.trigger.invalid_range"),
+  
+  OSB_TRIGGER_EMPTY("osb.trigger.empty"),
+  
+  OSB_TEXT_MALFORMED_LINE("osb.text.malformed_line"),
+  
   OSU_AUDIO_MISSING("osu.audio.missing"),
   
   OSU_TIMING_NONE("osu.timing.none"),
   
   OSU_HITOBJECTS_NONE("osu.hitobjects.none"),
   
-  OSU_TIMING_INVALID("osu.timing.invalid");
+  OSU_TIMING_INVALID("osu.timing.invalid"),
+  
+  OSU_TIMING_OVERLAP("osu.timing.overlap"),
+  
+  OSU_HITOBJECT_OFFSCREEN("osu.hitobject.offscreen"),
+  
+  OSU_STACKING_OVERFLOW("osu.stacking.overflow");
 
   private String value;
 

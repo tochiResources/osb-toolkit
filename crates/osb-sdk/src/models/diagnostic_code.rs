@@ -27,6 +27,20 @@ pub enum DiagnosticCode {
     OsbCommandDuplicate,
     #[serde(rename = "osb.command.overlap")]
     OsbCommandOverlap,
+    #[serde(rename = "osb.command.split_recommended")]
+    OsbCommandSplitRecommended,
+    #[serde(rename = "osb.layer.empty")]
+    OsbLayerEmpty,
+    #[serde(rename = "osb.loop.invalid_count")]
+    OsbLoopInvalidCount,
+    #[serde(rename = "osb.loop.empty")]
+    OsbLoopEmpty,
+    #[serde(rename = "osb.trigger.invalid_range")]
+    OsbTriggerInvalidRange,
+    #[serde(rename = "osb.trigger.empty")]
+    OsbTriggerEmpty,
+    #[serde(rename = "osb.text.malformed_line")]
+    OsbTextMalformedLine,
     #[serde(rename = "osu.audio.missing")]
     OsuAudioMissing,
     #[serde(rename = "osu.timing.none")]
@@ -35,6 +49,12 @@ pub enum DiagnosticCode {
     OsuHitobjectsNone,
     #[serde(rename = "osu.timing.invalid")]
     OsuTimingInvalid,
+    #[serde(rename = "osu.timing.overlap")]
+    OsuTimingOverlap,
+    #[serde(rename = "osu.hitobject.offscreen")]
+    OsuHitobjectOffscreen,
+    #[serde(rename = "osu.stacking.overflow")]
+    OsuStackingOverflow,
 }
 
 impl std::fmt::Display for DiagnosticCode {
@@ -46,10 +66,20 @@ impl std::fmt::Display for DiagnosticCode {
             Self::OsbCommandNoop => write!(f, "osb.command.noop"),
             Self::OsbCommandDuplicate => write!(f, "osb.command.duplicate"),
             Self::OsbCommandOverlap => write!(f, "osb.command.overlap"),
+            Self::OsbCommandSplitRecommended => write!(f, "osb.command.split_recommended"),
+            Self::OsbLayerEmpty => write!(f, "osb.layer.empty"),
+            Self::OsbLoopInvalidCount => write!(f, "osb.loop.invalid_count"),
+            Self::OsbLoopEmpty => write!(f, "osb.loop.empty"),
+            Self::OsbTriggerInvalidRange => write!(f, "osb.trigger.invalid_range"),
+            Self::OsbTriggerEmpty => write!(f, "osb.trigger.empty"),
+            Self::OsbTextMalformedLine => write!(f, "osb.text.malformed_line"),
             Self::OsuAudioMissing => write!(f, "osu.audio.missing"),
             Self::OsuTimingNone => write!(f, "osu.timing.none"),
             Self::OsuHitobjectsNone => write!(f, "osu.hitobjects.none"),
             Self::OsuTimingInvalid => write!(f, "osu.timing.invalid"),
+            Self::OsuTimingOverlap => write!(f, "osu.timing.overlap"),
+            Self::OsuHitobjectOffscreen => write!(f, "osu.hitobject.offscreen"),
+            Self::OsuStackingOverflow => write!(f, "osu.stacking.overflow"),
         }
     }
 }

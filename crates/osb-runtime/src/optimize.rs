@@ -30,6 +30,8 @@ pub struct OptimizeOptions {
     pub merge_adjacent: bool,
     /// Split commands longer than this many milliseconds (into linear pieces).
     pub split_threshold: Option<f64>,
+    /// Expand loop groups into repeated top-level commands and remove the loops.
+    pub flatten_loops: bool,
 }
 
 /// The effect of an optimization pass.
@@ -48,6 +50,8 @@ pub struct OptimizeStats {
     pub merged: usize,
     /// Extra commands introduced by splitting.
     pub split: usize,
+    /// Loop groups flattened into top-level commands.
+    pub loops_flattened: usize,
 }
 
 /// Optimizes every command timeline in `storyboard`, returning the stats.
@@ -65,9 +69,41 @@ pub fn optimize_storyboard(
             for trigger in sprite.triggers_mut() {
                 optimize_map(trigger.commands_mut(), options, &mut stats);
             }
+            if options.flatten_loops {
+                let loops = sprite.take_loops();
+                for group in loops {
+                    flatten_loop(sprite, &group, &mut stats);
+                }
+            }
         }
     });
     stats
+}
+
+/// Expands one loop group into repeated absolute-time commands.
+fn flatten_loop(sprite: &mut OsbSprite, group: &Loop, stats: &mut OptimizeStats) {
+    let span = group.iteration_span();
+    if group.count <= 0 || !span.is_finite() || span <= 0.0 {
+        return;
+    }
+    for iteration in 0..group.count {
+        let offset = group.start_time + span * iteration as f64;
+        for (kind, commands) in group.commands() {
+            for command in commands {
+                let mut shifted = *command;
+                shifted.start_time += offset;
+                shifted.end_time += offset;
+                sprite
+                    .commands_mut()
+                    .entry(*kind)
+                    .or_default()
+                    .push(shifted);
+                stats.commands_before += 1;
+                stats.commands_after += 1;
+            }
+        }
+    }
+    stats.loops_flattened += 1;
 }
 
 fn optimize_map(
@@ -369,6 +405,7 @@ mod tests {
                 deduplicate: true,
                 merge_adjacent: true,
                 split_threshold: None,
+                flatten_loops: false,
             },
         );
         assert_eq!(stats.removed, 1);
@@ -399,6 +436,32 @@ mod tests {
         );
         assert_eq!(stats.split, 3); // 1000ms -> 4 x 250ms
         assert_eq!(stats.commands_after, 4);
+    }
+
+    #[test]
+    fn flattens_loop_groups_into_absolute_commands() {
+        let mut storyboard = Storyboard::new();
+        let sprite = storyboard
+            .layer("Foreground")
+            .create_sprite("sb/dot.png", OsbOrigin::Centre);
+        sprite.start_loop_group(0.0, 2.0);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
+        sprite.end_group();
+        let stats = optimize_storyboard(
+            &mut storyboard,
+            &OptimizeOptions {
+                flatten_loops: true,
+                ..OptimizeOptions::default()
+            },
+        );
+        assert_eq!(stats.loops_flattened, 1);
+        let layer = storyboard.layer("Foreground");
+        let sprite = &layer.sprites()[0];
+        assert!(sprite.loops().is_empty());
+        let fades = sprite.commands().get(&CommandType::Fade).unwrap();
+        assert_eq!(fades.len(), 2);
+        assert_eq!(fades[1].start_time, 100.0);
+        assert_eq!(fades[1].end_time, 200.0);
     }
 
     #[test]

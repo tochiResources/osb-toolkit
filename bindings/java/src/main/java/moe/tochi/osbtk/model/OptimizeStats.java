@@ -66,6 +66,11 @@ public class OptimizeStats {
   @javax.annotation.Nonnull
   private Integer deduplicated;
 
+  public static final String SERIALIZED_NAME_LOOPS_FLATTENED = "loopsFlattened";
+  @SerializedName(SERIALIZED_NAME_LOOPS_FLATTENED)
+  @javax.annotation.Nonnull
+  private Integer loopsFlattened;
+
   public static final String SERIALIZED_NAME_MERGED = "merged";
   @SerializedName(SERIALIZED_NAME_MERGED)
   @javax.annotation.Nonnull
@@ -144,6 +149,26 @@ public class OptimizeStats {
   }
 
 
+  public OptimizeStats loopsFlattened(@javax.annotation.Nonnull Integer loopsFlattened) {
+    this.loopsFlattened = loopsFlattened;
+    return this;
+  }
+
+  /**
+   * Loop groups flattened into top-level commands.
+   * minimum: 0
+   * @return loopsFlattened
+   */
+  @javax.annotation.Nonnull
+  public Integer getLoopsFlattened() {
+    return loopsFlattened;
+  }
+
+  public void setLoopsFlattened(@javax.annotation.Nonnull Integer loopsFlattened) {
+    this.loopsFlattened = loopsFlattened;
+  }
+
+
   public OptimizeStats merged(@javax.annotation.Nonnull Integer merged) {
     this.merged = merged;
     return this;
@@ -217,6 +242,7 @@ public class OptimizeStats {
     return Objects.equals(this.commandsAfter, optimizeStats.commandsAfter) &&
         Objects.equals(this.commandsBefore, optimizeStats.commandsBefore) &&
         Objects.equals(this.deduplicated, optimizeStats.deduplicated) &&
+        Objects.equals(this.loopsFlattened, optimizeStats.loopsFlattened) &&
         Objects.equals(this.merged, optimizeStats.merged) &&
         Objects.equals(this.removed, optimizeStats.removed) &&
         Objects.equals(this.split, optimizeStats.split);
@@ -224,7 +250,7 @@ public class OptimizeStats {
 
   @Override
   public int hashCode() {
-    return Objects.hash(commandsAfter, commandsBefore, deduplicated, merged, removed, split);
+    return Objects.hash(commandsAfter, commandsBefore, deduplicated, loopsFlattened, merged, removed, split);
   }
 
   @Override
@@ -234,6 +260,7 @@ public class OptimizeStats {
     sb.append("    commandsAfter: ").append(toIndentedString(commandsAfter)).append("\n");
     sb.append("    commandsBefore: ").append(toIndentedString(commandsBefore)).append("\n");
     sb.append("    deduplicated: ").append(toIndentedString(deduplicated)).append("\n");
+    sb.append("    loopsFlattened: ").append(toIndentedString(loopsFlattened)).append("\n");
     sb.append("    merged: ").append(toIndentedString(merged)).append("\n");
     sb.append("    removed: ").append(toIndentedString(removed)).append("\n");
     sb.append("    split: ").append(toIndentedString(split)).append("\n");
@@ -255,10 +282,10 @@ public class OptimizeStats {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "merged", "removed", "split"));
+    openapiFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "merged", "removed", "split"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split"));
   }
 
   /**

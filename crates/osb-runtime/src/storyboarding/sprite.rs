@@ -120,6 +120,11 @@ impl OsbSprite {
         &mut self.loops
     }
 
+    /// Removes and returns the sprite's loop groups.
+    pub fn take_loops(&mut self) -> Vec<Loop> {
+        std::mem::take(&mut self.loops)
+    }
+
     /// Mutable access to the sprite's trigger groups.
     pub fn triggers_mut(&mut self) -> &mut [Trigger] {
         &mut self.triggers

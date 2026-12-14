@@ -27,6 +27,8 @@ type OptimizeStats struct {
 	CommandsBefore int32 `json:"commandsBefore"`
 	// Commands removed as duplicates.
 	Deduplicated int32 `json:"deduplicated"`
+	// Loop groups flattened into top-level commands.
+	LoopsFlattened int32 `json:"loopsFlattened"`
 	// Commands merged into a neighbour.
 	Merged int32 `json:"merged"`
 	// Commands removed as redundant.
@@ -41,11 +43,12 @@ type _OptimizeStats OptimizeStats
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOptimizeStats(commandsAfter int32, commandsBefore int32, deduplicated int32, merged int32, removed int32, split int32) *OptimizeStats {
+func NewOptimizeStats(commandsAfter int32, commandsBefore int32, deduplicated int32, loopsFlattened int32, merged int32, removed int32, split int32) *OptimizeStats {
 	this := OptimizeStats{}
 	this.CommandsAfter = commandsAfter
 	this.CommandsBefore = commandsBefore
 	this.Deduplicated = deduplicated
+	this.LoopsFlattened = loopsFlattened
 	this.Merged = merged
 	this.Removed = removed
 	this.Split = split
@@ -130,6 +133,30 @@ func (o *OptimizeStats) GetDeduplicatedOk() (*int32, bool) {
 // SetDeduplicated sets field value
 func (o *OptimizeStats) SetDeduplicated(v int32) {
 	o.Deduplicated = v
+}
+
+// GetLoopsFlattened returns the LoopsFlattened field value
+func (o *OptimizeStats) GetLoopsFlattened() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.LoopsFlattened
+}
+
+// GetLoopsFlattenedOk returns a tuple with the LoopsFlattened field value
+// and a boolean to check if the value has been set.
+func (o *OptimizeStats) GetLoopsFlattenedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.LoopsFlattened, true
+}
+
+// SetLoopsFlattened sets field value
+func (o *OptimizeStats) SetLoopsFlattened(v int32) {
+	o.LoopsFlattened = v
 }
 
 // GetMerged returns the Merged field value
@@ -217,6 +244,7 @@ func (o OptimizeStats) ToMap() (map[string]interface{}, error) {
 	toSerialize["commandsAfter"] = o.CommandsAfter
 	toSerialize["commandsBefore"] = o.CommandsBefore
 	toSerialize["deduplicated"] = o.Deduplicated
+	toSerialize["loopsFlattened"] = o.LoopsFlattened
 	toSerialize["merged"] = o.Merged
 	toSerialize["removed"] = o.Removed
 	toSerialize["split"] = o.Split
@@ -231,6 +259,7 @@ func (o *OptimizeStats) UnmarshalJSON(data []byte) (err error) {
 		"commandsAfter",
 		"commandsBefore",
 		"deduplicated",
+		"loopsFlattened",
 		"merged",
 		"removed",
 		"split",

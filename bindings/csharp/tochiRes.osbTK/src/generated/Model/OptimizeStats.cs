@@ -45,14 +45,16 @@ namespace tochiRes.osbTK.Model
         /// <param name="commandsAfter">The command count after optimizing. (required).</param>
         /// <param name="commandsBefore">The command count before optimizing. (required).</param>
         /// <param name="deduplicated">Commands removed as duplicates. (required).</param>
+        /// <param name="loopsFlattened">Loop groups flattened into top-level commands. (required).</param>
         /// <param name="merged">Commands merged into a neighbour. (required).</param>
         /// <param name="removed">Commands removed as redundant. (required).</param>
         /// <param name="split">Extra commands introduced by splitting. (required).</param>
-        public OptimizeStats(int commandsAfter = default, int commandsBefore = default, int deduplicated = default, int merged = default, int removed = default, int split = default)
+        public OptimizeStats(int commandsAfter = default, int commandsBefore = default, int deduplicated = default, int loopsFlattened = default, int merged = default, int removed = default, int split = default)
         {
             this.CommandsAfter = commandsAfter;
             this.CommandsBefore = commandsBefore;
             this.Deduplicated = deduplicated;
+            this.LoopsFlattened = loopsFlattened;
             this.Merged = merged;
             this.Removed = removed;
             this.Split = split;
@@ -78,6 +80,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Commands removed as duplicates.</value>
         [DataMember(Name = "deduplicated", IsRequired = true, EmitDefaultValue = true)]
         public int Deduplicated { get; set; }
+
+        /// <summary>
+        /// Loop groups flattened into top-level commands.
+        /// </summary>
+        /// <value>Loop groups flattened into top-level commands.</value>
+        [DataMember(Name = "loopsFlattened", IsRequired = true, EmitDefaultValue = true)]
+        public int LoopsFlattened { get; set; }
 
         /// <summary>
         /// Commands merged into a neighbour.
@@ -111,6 +120,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  CommandsAfter: ").Append(CommandsAfter).Append("\n");
             sb.Append("  CommandsBefore: ").Append(CommandsBefore).Append("\n");
             sb.Append("  Deduplicated: ").Append(Deduplicated).Append("\n");
+            sb.Append("  LoopsFlattened: ").Append(LoopsFlattened).Append("\n");
             sb.Append("  Merged: ").Append(Merged).Append("\n");
             sb.Append("  Removed: ").Append(Removed).Append("\n");
             sb.Append("  Split: ").Append(Split).Append("\n");
@@ -150,6 +160,12 @@ namespace tochiRes.osbTK.Model
             if (this.Deduplicated < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Deduplicated, must be a value greater than or equal to 0.", new [] { "Deduplicated" });
+            }
+
+            // LoopsFlattened (int) minimum
+            if (this.LoopsFlattened < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for LoopsFlattened, must be a value greater than or equal to 0.", new [] { "LoopsFlattened" });
             }
 
             // Merged (int) minimum

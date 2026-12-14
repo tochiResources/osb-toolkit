@@ -20,16 +20,26 @@ type DiagnosticCode string
 
 // List of DiagnosticCode
 const (
-	DIAGNOSTICCODE_OSB_SPRITE_EMPTY_TEXTURE     DiagnosticCode = "osb.sprite.empty_texture"
-	DIAGNOSTICCODE_OSB_SPRITE_HIGH_COMMAND_COST DiagnosticCode = "osb.sprite.high_command_cost"
-	DIAGNOSTICCODE_OSB_COMMAND_INVALID_RANGE    DiagnosticCode = "osb.command.invalid_range"
-	DIAGNOSTICCODE_OSB_COMMAND_NOOP             DiagnosticCode = "osb.command.noop"
-	DIAGNOSTICCODE_OSB_COMMAND_DUPLICATE        DiagnosticCode = "osb.command.duplicate"
-	DIAGNOSTICCODE_OSB_COMMAND_OVERLAP          DiagnosticCode = "osb.command.overlap"
-	DIAGNOSTICCODE_OSU_AUDIO_MISSING            DiagnosticCode = "osu.audio.missing"
-	DIAGNOSTICCODE_OSU_TIMING_NONE              DiagnosticCode = "osu.timing.none"
-	DIAGNOSTICCODE_OSU_HITOBJECTS_NONE          DiagnosticCode = "osu.hitobjects.none"
-	DIAGNOSTICCODE_OSU_TIMING_INVALID           DiagnosticCode = "osu.timing.invalid"
+	DIAGNOSTICCODE_OSB_SPRITE_EMPTY_TEXTURE      DiagnosticCode = "osb.sprite.empty_texture"
+	DIAGNOSTICCODE_OSB_SPRITE_HIGH_COMMAND_COST  DiagnosticCode = "osb.sprite.high_command_cost"
+	DIAGNOSTICCODE_OSB_COMMAND_INVALID_RANGE     DiagnosticCode = "osb.command.invalid_range"
+	DIAGNOSTICCODE_OSB_COMMAND_NOOP              DiagnosticCode = "osb.command.noop"
+	DIAGNOSTICCODE_OSB_COMMAND_DUPLICATE         DiagnosticCode = "osb.command.duplicate"
+	DIAGNOSTICCODE_OSB_COMMAND_OVERLAP           DiagnosticCode = "osb.command.overlap"
+	DIAGNOSTICCODE_OSB_COMMAND_SPLIT_RECOMMENDED DiagnosticCode = "osb.command.split_recommended"
+	DIAGNOSTICCODE_OSB_LAYER_EMPTY               DiagnosticCode = "osb.layer.empty"
+	DIAGNOSTICCODE_OSB_LOOP_INVALID_COUNT        DiagnosticCode = "osb.loop.invalid_count"
+	DIAGNOSTICCODE_OSB_LOOP_EMPTY                DiagnosticCode = "osb.loop.empty"
+	DIAGNOSTICCODE_OSB_TRIGGER_INVALID_RANGE     DiagnosticCode = "osb.trigger.invalid_range"
+	DIAGNOSTICCODE_OSB_TRIGGER_EMPTY             DiagnosticCode = "osb.trigger.empty"
+	DIAGNOSTICCODE_OSB_TEXT_MALFORMED_LINE       DiagnosticCode = "osb.text.malformed_line"
+	DIAGNOSTICCODE_OSU_AUDIO_MISSING             DiagnosticCode = "osu.audio.missing"
+	DIAGNOSTICCODE_OSU_TIMING_NONE               DiagnosticCode = "osu.timing.none"
+	DIAGNOSTICCODE_OSU_HITOBJECTS_NONE           DiagnosticCode = "osu.hitobjects.none"
+	DIAGNOSTICCODE_OSU_TIMING_INVALID            DiagnosticCode = "osu.timing.invalid"
+	DIAGNOSTICCODE_OSU_TIMING_OVERLAP            DiagnosticCode = "osu.timing.overlap"
+	DIAGNOSTICCODE_OSU_HITOBJECT_OFFSCREEN       DiagnosticCode = "osu.hitobject.offscreen"
+	DIAGNOSTICCODE_OSU_STACKING_OVERFLOW         DiagnosticCode = "osu.stacking.overflow"
 )
 
 // All allowed values of DiagnosticCode enum
@@ -40,10 +50,20 @@ var AllowedDiagnosticCodeEnumValues = []DiagnosticCode{
 	"osb.command.noop",
 	"osb.command.duplicate",
 	"osb.command.overlap",
+	"osb.command.split_recommended",
+	"osb.layer.empty",
+	"osb.loop.invalid_count",
+	"osb.loop.empty",
+	"osb.trigger.invalid_range",
+	"osb.trigger.empty",
+	"osb.text.malformed_line",
 	"osu.audio.missing",
 	"osu.timing.none",
 	"osu.hitobjects.none",
 	"osu.timing.invalid",
+	"osu.timing.overlap",
+	"osu.hitobject.offscreen",
+	"osu.stacking.overflow",
 }
 
 func (v *DiagnosticCode) UnmarshalJSON(src []byte) error {

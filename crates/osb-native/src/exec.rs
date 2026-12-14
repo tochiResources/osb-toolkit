@@ -371,6 +371,7 @@ fn optimize_osb_op(value: &Value) -> String {
         deduplicate: request.options.deduplicate.unwrap_or(false),
         merge_adjacent: request.options.merge_adjacent.unwrap_or(false),
         split_threshold: request.options.split_threshold,
+        flatten_loops: request.options.flatten_loops.unwrap_or(false),
     };
     let stats = osb_runtime::optimize::optimize_storyboard(&mut storyboard, &options);
     let osb = osb_runtime::optimize::export_osb(&storyboard);

@@ -38,12 +38,14 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="OptimizeOptionsInput" /> class.
         /// </summary>
         /// <param name="deduplicate">Remove commands identical to an earlier command of the same type..</param>
+        /// <param name="flattenLoops">Expand loop groups into repeated top-level commands..</param>
         /// <param name="mergeAdjacent">Merge a command with the next when they are continuous..</param>
         /// <param name="removeRedundant">Remove zero-duration commands whose value does not change..</param>
         /// <param name="splitThreshold">Split commands longer than this many milliseconds (into linear pieces)..</param>
-        public OptimizeOptionsInput(bool? deduplicate = default, bool? mergeAdjacent = default, bool? removeRedundant = default, double? splitThreshold = default)
+        public OptimizeOptionsInput(bool? deduplicate = default, bool? flattenLoops = default, bool? mergeAdjacent = default, bool? removeRedundant = default, double? splitThreshold = default)
         {
             this.Deduplicate = deduplicate;
+            this.FlattenLoops = flattenLoops;
             this.MergeAdjacent = mergeAdjacent;
             this.RemoveRedundant = removeRedundant;
             this.SplitThreshold = splitThreshold;
@@ -55,6 +57,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Remove commands identical to an earlier command of the same type.</value>
         [DataMember(Name = "deduplicate", EmitDefaultValue = true)]
         public bool? Deduplicate { get; set; }
+
+        /// <summary>
+        /// Expand loop groups into repeated top-level commands.
+        /// </summary>
+        /// <value>Expand loop groups into repeated top-level commands.</value>
+        [DataMember(Name = "flattenLoops", EmitDefaultValue = true)]
+        public bool? FlattenLoops { get; set; }
 
         /// <summary>
         /// Merge a command with the next when they are continuous.
@@ -86,6 +95,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptimizeOptionsInput {\n");
             sb.Append("  Deduplicate: ").Append(Deduplicate).Append("\n");
+            sb.Append("  FlattenLoops: ").Append(FlattenLoops).Append("\n");
             sb.Append("  MergeAdjacent: ").Append(MergeAdjacent).Append("\n");
             sb.Append("  RemoveRedundant: ").Append(RemoveRedundant).Append("\n");
             sb.Append("  SplitThreshold: ").Append(SplitThreshold).Append("\n");

@@ -57,6 +57,11 @@ public class OptimizeOptionsInput {
   @javax.annotation.Nullable
   private Boolean deduplicate;
 
+  public static final String SERIALIZED_NAME_FLATTEN_LOOPS = "flattenLoops";
+  @SerializedName(SERIALIZED_NAME_FLATTEN_LOOPS)
+  @javax.annotation.Nullable
+  private Boolean flattenLoops;
+
   public static final String SERIALIZED_NAME_MERGE_ADJACENT = "mergeAdjacent";
   @SerializedName(SERIALIZED_NAME_MERGE_ADJACENT)
   @javax.annotation.Nullable
@@ -91,6 +96,25 @@ public class OptimizeOptionsInput {
 
   public void setDeduplicate(@javax.annotation.Nullable Boolean deduplicate) {
     this.deduplicate = deduplicate;
+  }
+
+
+  public OptimizeOptionsInput flattenLoops(@javax.annotation.Nullable Boolean flattenLoops) {
+    this.flattenLoops = flattenLoops;
+    return this;
+  }
+
+  /**
+   * Expand loop groups into repeated top-level commands.
+   * @return flattenLoops
+   */
+  @javax.annotation.Nullable
+  public Boolean getFlattenLoops() {
+    return flattenLoops;
+  }
+
+  public void setFlattenLoops(@javax.annotation.Nullable Boolean flattenLoops) {
+    this.flattenLoops = flattenLoops;
   }
 
 
@@ -162,6 +186,7 @@ public class OptimizeOptionsInput {
     }
     OptimizeOptionsInput optimizeOptionsInput = (OptimizeOptionsInput) o;
     return Objects.equals(this.deduplicate, optimizeOptionsInput.deduplicate) &&
+        Objects.equals(this.flattenLoops, optimizeOptionsInput.flattenLoops) &&
         Objects.equals(this.mergeAdjacent, optimizeOptionsInput.mergeAdjacent) &&
         Objects.equals(this.removeRedundant, optimizeOptionsInput.removeRedundant) &&
         Objects.equals(this.splitThreshold, optimizeOptionsInput.splitThreshold);
@@ -173,7 +198,7 @@ public class OptimizeOptionsInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(deduplicate, mergeAdjacent, removeRedundant, splitThreshold);
+    return Objects.hash(deduplicate, flattenLoops, mergeAdjacent, removeRedundant, splitThreshold);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -188,6 +213,7 @@ public class OptimizeOptionsInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class OptimizeOptionsInput {\n");
     sb.append("    deduplicate: ").append(toIndentedString(deduplicate)).append("\n");
+    sb.append("    flattenLoops: ").append(toIndentedString(flattenLoops)).append("\n");
     sb.append("    mergeAdjacent: ").append(toIndentedString(mergeAdjacent)).append("\n");
     sb.append("    removeRedundant: ").append(toIndentedString(removeRedundant)).append("\n");
     sb.append("    splitThreshold: ").append(toIndentedString(splitThreshold)).append("\n");
@@ -209,7 +235,7 @@ public class OptimizeOptionsInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("deduplicate", "mergeAdjacent", "removeRedundant", "splitThreshold"));
+    openapiFields = new HashSet<String>(Arrays.asList("deduplicate", "flattenLoops", "mergeAdjacent", "removeRedundant", "splitThreshold"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

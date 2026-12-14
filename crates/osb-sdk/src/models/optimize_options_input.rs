@@ -22,6 +22,14 @@ pub struct OptimizeOptionsInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub deduplicate: Option<Option<bool>>,
+    /// Expand loop groups into repeated top-level commands.
+    #[serde(
+        rename = "flattenLoops",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub flatten_loops: Option<Option<bool>>,
     /// Merge a command with the next when they are continuous.
     #[serde(
         rename = "mergeAdjacent",
@@ -53,6 +61,7 @@ impl OptimizeOptionsInput {
     pub fn new() -> OptimizeOptionsInput {
         OptimizeOptionsInput {
             deduplicate: None,
+            flatten_loops: None,
             merge_adjacent: None,
             remove_redundant: None,
             split_threshold: None,

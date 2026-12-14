@@ -72,28 +72,88 @@ namespace tochiRes.osbTK.Model
         OsbCommandOverlap = 6,
 
         /// <summary>
+        /// Enum OsbCommandSplitRecommended for value: osb.command.split_recommended
+        /// </summary>
+        [EnumMember(Value = "osb.command.split_recommended")]
+        OsbCommandSplitRecommended = 7,
+
+        /// <summary>
+        /// Enum OsbLayerEmpty for value: osb.layer.empty
+        /// </summary>
+        [EnumMember(Value = "osb.layer.empty")]
+        OsbLayerEmpty = 8,
+
+        /// <summary>
+        /// Enum OsbLoopInvalidCount for value: osb.loop.invalid_count
+        /// </summary>
+        [EnumMember(Value = "osb.loop.invalid_count")]
+        OsbLoopInvalidCount = 9,
+
+        /// <summary>
+        /// Enum OsbLoopEmpty for value: osb.loop.empty
+        /// </summary>
+        [EnumMember(Value = "osb.loop.empty")]
+        OsbLoopEmpty = 10,
+
+        /// <summary>
+        /// Enum OsbTriggerInvalidRange for value: osb.trigger.invalid_range
+        /// </summary>
+        [EnumMember(Value = "osb.trigger.invalid_range")]
+        OsbTriggerInvalidRange = 11,
+
+        /// <summary>
+        /// Enum OsbTriggerEmpty for value: osb.trigger.empty
+        /// </summary>
+        [EnumMember(Value = "osb.trigger.empty")]
+        OsbTriggerEmpty = 12,
+
+        /// <summary>
+        /// Enum OsbTextMalformedLine for value: osb.text.malformed_line
+        /// </summary>
+        [EnumMember(Value = "osb.text.malformed_line")]
+        OsbTextMalformedLine = 13,
+
+        /// <summary>
         /// Enum OsuAudioMissing for value: osu.audio.missing
         /// </summary>
         [EnumMember(Value = "osu.audio.missing")]
-        OsuAudioMissing = 7,
+        OsuAudioMissing = 14,
 
         /// <summary>
         /// Enum OsuTimingNone for value: osu.timing.none
         /// </summary>
         [EnumMember(Value = "osu.timing.none")]
-        OsuTimingNone = 8,
+        OsuTimingNone = 15,
 
         /// <summary>
         /// Enum OsuHitobjectsNone for value: osu.hitobjects.none
         /// </summary>
         [EnumMember(Value = "osu.hitobjects.none")]
-        OsuHitobjectsNone = 9,
+        OsuHitobjectsNone = 16,
 
         /// <summary>
         /// Enum OsuTimingInvalid for value: osu.timing.invalid
         /// </summary>
         [EnumMember(Value = "osu.timing.invalid")]
-        OsuTimingInvalid = 10
+        OsuTimingInvalid = 17,
+
+        /// <summary>
+        /// Enum OsuTimingOverlap for value: osu.timing.overlap
+        /// </summary>
+        [EnumMember(Value = "osu.timing.overlap")]
+        OsuTimingOverlap = 18,
+
+        /// <summary>
+        /// Enum OsuHitobjectOffscreen for value: osu.hitobject.offscreen
+        /// </summary>
+        [EnumMember(Value = "osu.hitobject.offscreen")]
+        OsuHitobjectOffscreen = 19,
+
+        /// <summary>
+        /// Enum OsuStackingOverflow for value: osu.stacking.overflow
+        /// </summary>
+        [EnumMember(Value = "osu.stacking.overflow")]
+        OsuStackingOverflow = 20
     }
 
 }

@@ -32,6 +32,10 @@ export interface OptimizeStats {
      */
     deduplicated: number;
     /**
+     * Loop groups flattened into top-level commands.
+     */
+    loopsFlattened: number;
+    /**
      * Commands merged into a neighbour.
      */
     merged: number;
@@ -52,6 +56,7 @@ export function instanceOfOptimizeStats(value: object): value is OptimizeStats {
     if (!('commandsAfter' in value) || value['commandsAfter'] === undefined) return false;
     if (!('commandsBefore' in value) || value['commandsBefore'] === undefined) return false;
     if (!('deduplicated' in value) || value['deduplicated'] === undefined) return false;
+    if (!('loopsFlattened' in value) || value['loopsFlattened'] === undefined) return false;
     if (!('merged' in value) || value['merged'] === undefined) return false;
     if (!('removed' in value) || value['removed'] === undefined) return false;
     if (!('split' in value) || value['split'] === undefined) return false;
@@ -71,6 +76,7 @@ export function OptimizeStatsFromJSONTyped(json: any, ignoreDiscriminator: boole
         'commandsAfter': json['commandsAfter'],
         'commandsBefore': json['commandsBefore'],
         'deduplicated': json['deduplicated'],
+        'loopsFlattened': json['loopsFlattened'],
         'merged': json['merged'],
         'removed': json['removed'],
         'split': json['split'],
@@ -91,6 +97,7 @@ export function OptimizeStatsToJSONTyped(value?: OptimizeStats | null, ignoreDis
         'commandsAfter': value['commandsAfter'],
         'commandsBefore': value['commandsBefore'],
         'deduplicated': value['deduplicated'],
+        'loopsFlattened': value['loopsFlattened'],
         'merged': value['merged'],
         'removed': value['removed'],
         'split': value['split'],
