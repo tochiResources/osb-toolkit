@@ -15,7 +15,7 @@ use crate::curve::{
 use crate::diagnostics::DiagnosticReport;
 use crate::helper::{HelperRequest, HelperResult};
 use crate::image::{ImageInfo, ImageProcessRequest, PathRequest};
-use crate::image_gen::RenderShapesRequest;
+use crate::image_gen::{AtlasRequest, AtlasResult, RenderShapesRequest};
 use crate::mapset::{Beatmap, ControlPoint};
 use crate::math::{Box2, Vector2};
 use crate::media::{
@@ -786,6 +786,17 @@ pub(crate) fn image_process() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn render_shapes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/ImageGen.packAtlas",
+    tag = "ImageGen",
+    operation_id = "ImageGen.packAtlas",
+    request_body = AtlasRequest,
+    responses((status = 200, description = "The packed atlas", body = AtlasResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn pack_atlas() {}
 
 #[utoipa::path(
     post,

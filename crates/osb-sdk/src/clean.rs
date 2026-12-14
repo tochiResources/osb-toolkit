@@ -34,6 +34,19 @@ pub struct ArcOptions {
     pub count: Option<i32>,
 }
 
+/// A sprite-atlas packing request.
+#[derive(Clone, Debug)]
+pub struct AtlasOptions {
+    /// The maximum atlas width in pixels.
+    pub max_width: i32,
+    /// The atlas output path.
+    pub output: String,
+    /// The frame image paths.
+    pub paths: Vec<String>,
+    /// The padding between frames in pixels (default `0`).
+    pub padding: Option<i32>,
+}
+
 /// A polygon boolean request.
 #[derive(Clone, Debug)]
 pub struct BooleanOptions {
@@ -358,6 +371,8 @@ pub struct RenderShapesOptions {
     pub output: String,
     /// The background colour (default transparent).
     pub background: Option<models::RgbaColor>,
+    /// Render at `n`x and downsample for anti-aliasing (default `1`).
+    pub supersample: Option<i32>,
 }
 
 /// A `Scene2d.addChild` request: append a node to a scene's root.
@@ -709,12 +724,22 @@ impl Image {
 pub struct ImageGen;
 
 impl ImageGen {
+    pub fn pack_atlas(&self, options: AtlasOptions) -> Result<models::AtlasResult, Error> {
+        crate::Client::pack_atlas(models::AtlasRequest {
+            max_width: options.max_width,
+            output: options.output,
+            padding: options.padding.map(Some),
+            paths: options.paths,
+        })
+    }
+
     pub fn render_shapes(&self, options: RenderShapesOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::render_shapes(models::RenderShapesRequest {
             background: options.background.map(|value| Some(Box::new(value))),
             height: options.height,
             output: options.output,
             shapes: options.shapes,
+            supersample: options.supersample.map(Some),
             width: options.width,
         })
     }

@@ -32,6 +32,8 @@ class ShapeKind(str, Enum):
     CIRCLE = 'Circle'
     LINE = 'Line'
     POLYGON = 'Polygon'
+    PATH = 'Path'
+    TEXT = 'Text'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

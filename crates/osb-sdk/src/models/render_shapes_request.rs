@@ -31,6 +31,14 @@ pub struct RenderShapesRequest {
     /// The shapes to draw, in order.
     #[serde(rename = "shapes")]
     pub shapes: Vec<models::Shape>,
+    /// Render at `n`x and downsample for anti-aliasing (default `1`).
+    #[serde(
+        rename = "supersample",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supersample: Option<Option<i32>>,
     /// The canvas width in pixels.
     #[serde(rename = "width")]
     pub width: i32,
@@ -49,6 +57,7 @@ impl RenderShapesRequest {
             height,
             output,
             shapes,
+            supersample: None,
             width,
         }
     }

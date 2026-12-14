@@ -893,6 +893,36 @@
         }
       }
     },
+    "/bridge/ImageGen.packAtlas": {
+      "post": {
+        "tags": [
+          "ImageGen"
+        ],
+        "operationId": "ImageGen.packAtlas",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtlasRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The packed atlas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtlasResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/ImageGen.renderShapes": {
       "post": {
         "tags": [
@@ -2347,6 +2377,114 @@
             "type": "number",
             "format": "double",
             "description": "The sweep angle in degrees."
+          }
+        }
+      },
+      "AtlasFrame": {
+        "type": "object",
+        "description": "A packed atlas frame.",
+        "required": [
+          "path",
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "height": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The frame height.",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string",
+            "description": "The source frame path."
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The frame width.",
+            "minimum": 0
+          },
+          "x": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The frame's left edge in the atlas.",
+            "minimum": 0
+          },
+          "y": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The frame's top edge in the atlas.",
+            "minimum": 0
+          }
+        }
+      },
+      "AtlasRequest": {
+        "type": "object",
+        "description": "A sprite-atlas packing request.",
+        "required": [
+          "paths",
+          "output",
+          "maxWidth"
+        ],
+        "properties": {
+          "maxWidth": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The maximum atlas width in pixels.",
+            "minimum": 0
+          },
+          "output": {
+            "type": "string",
+            "description": "The atlas output path."
+          },
+          "padding": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The padding between frames in pixels (default `0`).",
+            "minimum": 0
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The frame image paths."
+          }
+        }
+      },
+      "AtlasResult": {
+        "type": "object",
+        "description": "The packed atlas.",
+        "required": [
+          "width",
+          "height",
+          "frames"
+        ],
+        "properties": {
+          "frames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AtlasFrame"
+            },
+            "description": "The packed frames."
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The atlas height.",
+            "minimum": 0
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The atlas width.",
+            "minimum": 0
           }
         }
       },
@@ -4926,6 +5064,15 @@
           }
         }
       },
+      "LineCap": {
+        "type": "string",
+        "description": "A line cap applied to stroke ends.",
+        "enum": [
+          "Butt",
+          "Round",
+          "Square"
+        ]
+      },
       "LineIntersectRequest": {
         "type": "object",
         "description": "A line-segment intersection request.",
@@ -4951,6 +5098,39 @@
           "b2": {
             "$ref": "#/components/schemas/Vector2",
             "description": "The second segment's end."
+          }
+        }
+      },
+      "LineJoin": {
+        "type": "string",
+        "description": "A line join applied to stroke corners.",
+        "enum": [
+          "Miter",
+          "Bevel",
+          "Round"
+        ]
+      },
+      "LinearGradient": {
+        "type": "object",
+        "description": "A two-colour linear gradient.",
+        "required": [
+          "from",
+          "to",
+          "angle"
+        ],
+        "properties": {
+          "angle": {
+            "type": "number",
+            "format": "double",
+            "description": "The gradient direction in degrees (0 = left-to-right)."
+          },
+          "from": {
+            "$ref": "#/components/schemas/RgbaColor",
+            "description": "The colour at the gradient's start."
+          },
+          "to": {
+            "$ref": "#/components/schemas/RgbaColor",
+            "description": "The colour at the gradient's end."
           }
         }
       },
@@ -5508,6 +5688,36 @@
           }
         }
       },
+      "PatternFill": {
+        "type": "object",
+        "description": "A pattern fill.",
+        "required": [
+          "kind",
+          "color",
+          "size",
+          "opacity"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/RgbaColor",
+            "description": "The pattern colour."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ShapePatternKind",
+            "description": "The pattern kind."
+          },
+          "opacity": {
+            "type": "number",
+            "format": "double",
+            "description": "The pattern opacity in `0.0..=1.0`."
+          },
+          "size": {
+            "type": "number",
+            "format": "double",
+            "description": "The cell size in pixels."
+          }
+        }
+      },
       "PointListResult": {
         "type": "object",
         "description": "A list of points.",
@@ -5595,6 +5805,15 @@
               "$ref": "#/components/schemas/Shape"
             },
             "description": "The shapes to draw, in order."
+          },
+          "supersample": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Render at `n`x and downsample for anti-aliasing (default `1`).",
+            "minimum": 0
           },
           "width": {
             "type": "integer",
@@ -6070,9 +6289,41 @@
           "size"
         ],
         "properties": {
+          "booleanOperation": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BooleanOperation",
+                "description": "The operation used to combine `points` with `clip`."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cap": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LineCap",
+                "description": "The stroke end cap (default `butt`)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "center": {
             "$ref": "#/components/schemas/Vector2",
-            "description": "The centre (rect/rounded-rect/ellipse/circle)."
+            "description": "The centre (rect/rounded-rect/ellipse/circle/text)."
+          },
+          "clip": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Vector2"
+            },
+            "description": "A polygon to combine with `points` before drawing."
           },
           "cornerRadius": {
             "type": [
@@ -6082,11 +6333,66 @@
             "format": "double",
             "description": "The corner radius for a rounded rectangle."
           },
+          "curveKind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CurveKind",
+                "description": "How a `Path`'s points are joined (default `catmullRom`)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dash": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "A dash pattern as `[dash, gap]` lengths."
+          },
           "fill": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/RgbaColor",
                 "description": "The fill colour."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fillGradient": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LinearGradient",
+                "description": "A linear-gradient fill; overrides `fill`."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fillPattern": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PatternFill",
+                "description": "A pattern fill; overrides `fill`."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "join": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LineJoin",
+                "description": "The stroke corner join (default `miter`)."
               },
               {
                 "type": "null"
@@ -6105,7 +6411,7 @@
             "items": {
               "$ref": "#/components/schemas/Vector2"
             },
-            "description": "Explicit points (line endpoints, polygon vertices)."
+            "description": "Explicit points (line endpoints, polygon/path vertices)."
           },
           "size": {
             "$ref": "#/components/schemas/Vector2",
@@ -6129,6 +6435,13 @@
             ],
             "format": "double",
             "description": "The stroke width in pixels (default `1`)."
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The text payload for a `Text` shape."
           }
         }
       },
@@ -6141,7 +6454,19 @@
           "Ellipse",
           "Circle",
           "Line",
-          "Polygon"
+          "Polygon",
+          "Path",
+          "Text"
+        ]
+      },
+      "ShapePatternKind": {
+        "type": "string",
+        "description": "The repeating pattern kinds that can fill a shape.",
+        "enum": [
+          "Checker",
+          "Grid",
+          "Dots",
+          "Stripes"
         ]
       },
       "SimplifyRequest": {

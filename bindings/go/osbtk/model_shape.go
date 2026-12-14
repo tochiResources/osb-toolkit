@@ -21,15 +21,31 @@ var _ MappedNullable = &Shape{}
 
 // Shape A shape to draw.
 type Shape struct {
-	// The centre (rect/rounded-rect/ellipse/circle).
+	// The operation used to combine `points` with `clip`.
+	BooleanOperation NullableBooleanOperation `json:"booleanOperation,omitempty"`
+	// The stroke end cap (default `butt`).
+	Cap NullableLineCap `json:"cap,omitempty"`
+	// The centre (rect/rounded-rect/ellipse/circle/text).
 	Center Vector2 `json:"center"`
+	// A polygon to combine with `points` before drawing.
+	Clip []Vector2 `json:"clip,omitempty"`
 	// The corner radius for a rounded rectangle.
 	CornerRadius NullableFloat64 `json:"cornerRadius,omitempty"`
+	// How a `Path`'s points are joined (default `catmullRom`).
+	CurveKind NullableCurveKind `json:"curveKind,omitempty"`
+	// A dash pattern as `[dash, gap]` lengths.
+	Dash []float64 `json:"dash,omitempty"`
 	// The fill colour.
 	Fill NullableRgbaColor `json:"fill,omitempty"`
+	// A linear-gradient fill; overrides `fill`.
+	FillGradient NullableLinearGradient `json:"fillGradient,omitempty"`
+	// A pattern fill; overrides `fill`.
+	FillPattern NullablePatternFill `json:"fillPattern,omitempty"`
+	// The stroke corner join (default `miter`).
+	Join NullableLineJoin `json:"join,omitempty"`
 	// The shape kind.
 	Kind ShapeKind `json:"kind"`
-	// Explicit points (line endpoints, polygon vertices).
+	// Explicit points (line endpoints, polygon/path vertices).
 	Points []Vector2 `json:"points,omitempty"`
 	// The size (width and height; a circle's diameter is `size.x`).
 	Size Vector2 `json:"size"`
@@ -37,6 +53,8 @@ type Shape struct {
 	Stroke NullableRgbaColor `json:"stroke,omitempty"`
 	// The stroke width in pixels (default `1`).
 	StrokeWidth NullableFloat64 `json:"strokeWidth,omitempty"`
+	// The text payload for a `Text` shape.
+	Text NullableString `json:"text,omitempty"`
 }
 
 type _Shape Shape
@@ -61,6 +79,92 @@ func NewShapeWithDefaults() *Shape {
 	return &this
 }
 
+// GetBooleanOperation returns the BooleanOperation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetBooleanOperation() BooleanOperation {
+	if o == nil || IsNil(o.BooleanOperation.Get()) {
+		var ret BooleanOperation
+		return ret
+	}
+	return *o.BooleanOperation.Get()
+}
+
+// GetBooleanOperationOk returns a tuple with the BooleanOperation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetBooleanOperationOk() (*BooleanOperation, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BooleanOperation.Get(), o.BooleanOperation.IsSet()
+}
+
+// HasBooleanOperation returns a boolean if a field has been set.
+func (o *Shape) HasBooleanOperation() bool {
+	if o != nil && o.BooleanOperation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBooleanOperation gets a reference to the given NullableBooleanOperation and assigns it to the BooleanOperation field.
+func (o *Shape) SetBooleanOperation(v BooleanOperation) {
+	o.BooleanOperation.Set(&v)
+}
+
+// SetBooleanOperationNil sets the value for BooleanOperation to be an explicit nil
+func (o *Shape) SetBooleanOperationNil() {
+	o.BooleanOperation.Set(nil)
+}
+
+// UnsetBooleanOperation ensures that no value is present for BooleanOperation, not even an explicit nil
+func (o *Shape) UnsetBooleanOperation() {
+	o.BooleanOperation.Unset()
+}
+
+// GetCap returns the Cap field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetCap() LineCap {
+	if o == nil || IsNil(o.Cap.Get()) {
+		var ret LineCap
+		return ret
+	}
+	return *o.Cap.Get()
+}
+
+// GetCapOk returns a tuple with the Cap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetCapOk() (*LineCap, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Cap.Get(), o.Cap.IsSet()
+}
+
+// HasCap returns a boolean if a field has been set.
+func (o *Shape) HasCap() bool {
+	if o != nil && o.Cap.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCap gets a reference to the given NullableLineCap and assigns it to the Cap field.
+func (o *Shape) SetCap(v LineCap) {
+	o.Cap.Set(&v)
+}
+
+// SetCapNil sets the value for Cap to be an explicit nil
+func (o *Shape) SetCapNil() {
+	o.Cap.Set(nil)
+}
+
+// UnsetCap ensures that no value is present for Cap, not even an explicit nil
+func (o *Shape) UnsetCap() {
+	o.Cap.Unset()
+}
+
 // GetCenter returns the Center field value
 func (o *Shape) GetCenter() Vector2 {
 	if o == nil {
@@ -83,6 +187,39 @@ func (o *Shape) GetCenterOk() (*Vector2, bool) {
 // SetCenter sets field value
 func (o *Shape) SetCenter(v Vector2) {
 	o.Center = v
+}
+
+// GetClip returns the Clip field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetClip() []Vector2 {
+	if o == nil {
+		var ret []Vector2
+		return ret
+	}
+	return o.Clip
+}
+
+// GetClipOk returns a tuple with the Clip field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetClipOk() ([]Vector2, bool) {
+	if o == nil || IsNil(o.Clip) {
+		return nil, false
+	}
+	return o.Clip, true
+}
+
+// HasClip returns a boolean if a field has been set.
+func (o *Shape) HasClip() bool {
+	if o != nil && !IsNil(o.Clip) {
+		return true
+	}
+
+	return false
+}
+
+// SetClip gets a reference to the given []Vector2 and assigns it to the Clip field.
+func (o *Shape) SetClip(v []Vector2) {
+	o.Clip = v
 }
 
 // GetCornerRadius returns the CornerRadius field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -128,6 +265,82 @@ func (o *Shape) UnsetCornerRadius() {
 	o.CornerRadius.Unset()
 }
 
+// GetCurveKind returns the CurveKind field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetCurveKind() CurveKind {
+	if o == nil || IsNil(o.CurveKind.Get()) {
+		var ret CurveKind
+		return ret
+	}
+	return *o.CurveKind.Get()
+}
+
+// GetCurveKindOk returns a tuple with the CurveKind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetCurveKindOk() (*CurveKind, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CurveKind.Get(), o.CurveKind.IsSet()
+}
+
+// HasCurveKind returns a boolean if a field has been set.
+func (o *Shape) HasCurveKind() bool {
+	if o != nil && o.CurveKind.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCurveKind gets a reference to the given NullableCurveKind and assigns it to the CurveKind field.
+func (o *Shape) SetCurveKind(v CurveKind) {
+	o.CurveKind.Set(&v)
+}
+
+// SetCurveKindNil sets the value for CurveKind to be an explicit nil
+func (o *Shape) SetCurveKindNil() {
+	o.CurveKind.Set(nil)
+}
+
+// UnsetCurveKind ensures that no value is present for CurveKind, not even an explicit nil
+func (o *Shape) UnsetCurveKind() {
+	o.CurveKind.Unset()
+}
+
+// GetDash returns the Dash field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetDash() []float64 {
+	if o == nil {
+		var ret []float64
+		return ret
+	}
+	return o.Dash
+}
+
+// GetDashOk returns a tuple with the Dash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetDashOk() ([]float64, bool) {
+	if o == nil || IsNil(o.Dash) {
+		return nil, false
+	}
+	return o.Dash, true
+}
+
+// HasDash returns a boolean if a field has been set.
+func (o *Shape) HasDash() bool {
+	if o != nil && !IsNil(o.Dash) {
+		return true
+	}
+
+	return false
+}
+
+// SetDash gets a reference to the given []float64 and assigns it to the Dash field.
+func (o *Shape) SetDash(v []float64) {
+	o.Dash = v
+}
+
 // GetFill returns the Fill field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Shape) GetFill() RgbaColor {
 	if o == nil || IsNil(o.Fill.Get()) {
@@ -169,6 +382,135 @@ func (o *Shape) SetFillNil() {
 // UnsetFill ensures that no value is present for Fill, not even an explicit nil
 func (o *Shape) UnsetFill() {
 	o.Fill.Unset()
+}
+
+// GetFillGradient returns the FillGradient field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetFillGradient() LinearGradient {
+	if o == nil || IsNil(o.FillGradient.Get()) {
+		var ret LinearGradient
+		return ret
+	}
+	return *o.FillGradient.Get()
+}
+
+// GetFillGradientOk returns a tuple with the FillGradient field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetFillGradientOk() (*LinearGradient, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FillGradient.Get(), o.FillGradient.IsSet()
+}
+
+// HasFillGradient returns a boolean if a field has been set.
+func (o *Shape) HasFillGradient() bool {
+	if o != nil && o.FillGradient.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFillGradient gets a reference to the given NullableLinearGradient and assigns it to the FillGradient field.
+func (o *Shape) SetFillGradient(v LinearGradient) {
+	o.FillGradient.Set(&v)
+}
+
+// SetFillGradientNil sets the value for FillGradient to be an explicit nil
+func (o *Shape) SetFillGradientNil() {
+	o.FillGradient.Set(nil)
+}
+
+// UnsetFillGradient ensures that no value is present for FillGradient, not even an explicit nil
+func (o *Shape) UnsetFillGradient() {
+	o.FillGradient.Unset()
+}
+
+// GetFillPattern returns the FillPattern field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetFillPattern() PatternFill {
+	if o == nil || IsNil(o.FillPattern.Get()) {
+		var ret PatternFill
+		return ret
+	}
+	return *o.FillPattern.Get()
+}
+
+// GetFillPatternOk returns a tuple with the FillPattern field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetFillPatternOk() (*PatternFill, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FillPattern.Get(), o.FillPattern.IsSet()
+}
+
+// HasFillPattern returns a boolean if a field has been set.
+func (o *Shape) HasFillPattern() bool {
+	if o != nil && o.FillPattern.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFillPattern gets a reference to the given NullablePatternFill and assigns it to the FillPattern field.
+func (o *Shape) SetFillPattern(v PatternFill) {
+	o.FillPattern.Set(&v)
+}
+
+// SetFillPatternNil sets the value for FillPattern to be an explicit nil
+func (o *Shape) SetFillPatternNil() {
+	o.FillPattern.Set(nil)
+}
+
+// UnsetFillPattern ensures that no value is present for FillPattern, not even an explicit nil
+func (o *Shape) UnsetFillPattern() {
+	o.FillPattern.Unset()
+}
+
+// GetJoin returns the Join field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetJoin() LineJoin {
+	if o == nil || IsNil(o.Join.Get()) {
+		var ret LineJoin
+		return ret
+	}
+	return *o.Join.Get()
+}
+
+// GetJoinOk returns a tuple with the Join field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetJoinOk() (*LineJoin, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Join.Get(), o.Join.IsSet()
+}
+
+// HasJoin returns a boolean if a field has been set.
+func (o *Shape) HasJoin() bool {
+	if o != nil && o.Join.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetJoin gets a reference to the given NullableLineJoin and assigns it to the Join field.
+func (o *Shape) SetJoin(v LineJoin) {
+	o.Join.Set(&v)
+}
+
+// SetJoinNil sets the value for Join to be an explicit nil
+func (o *Shape) SetJoinNil() {
+	o.Join.Set(nil)
+}
+
+// UnsetJoin ensures that no value is present for Join, not even an explicit nil
+func (o *Shape) UnsetJoin() {
+	o.Join.Unset()
 }
 
 // GetKind returns the Kind field value
@@ -338,6 +680,49 @@ func (o *Shape) UnsetStrokeWidth() {
 	o.StrokeWidth.Unset()
 }
 
+// GetText returns the Text field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Shape) GetText() string {
+	if o == nil || IsNil(o.Text.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Text.Get()
+}
+
+// GetTextOk returns a tuple with the Text field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Shape) GetTextOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Text.Get(), o.Text.IsSet()
+}
+
+// HasText returns a boolean if a field has been set.
+func (o *Shape) HasText() bool {
+	if o != nil && o.Text.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetText gets a reference to the given NullableString and assigns it to the Text field.
+func (o *Shape) SetText(v string) {
+	o.Text.Set(&v)
+}
+
+// SetTextNil sets the value for Text to be an explicit nil
+func (o *Shape) SetTextNil() {
+	o.Text.Set(nil)
+}
+
+// UnsetText ensures that no value is present for Text, not even an explicit nil
+func (o *Shape) UnsetText() {
+	o.Text.Unset()
+}
+
 func (o Shape) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -348,12 +733,36 @@ func (o Shape) MarshalJSON() ([]byte, error) {
 
 func (o Shape) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.BooleanOperation.IsSet() {
+		toSerialize["booleanOperation"] = o.BooleanOperation.Get()
+	}
+	if o.Cap.IsSet() {
+		toSerialize["cap"] = o.Cap.Get()
+	}
 	toSerialize["center"] = o.Center
+	if o.Clip != nil {
+		toSerialize["clip"] = o.Clip
+	}
 	if o.CornerRadius.IsSet() {
 		toSerialize["cornerRadius"] = o.CornerRadius.Get()
 	}
+	if o.CurveKind.IsSet() {
+		toSerialize["curveKind"] = o.CurveKind.Get()
+	}
+	if o.Dash != nil {
+		toSerialize["dash"] = o.Dash
+	}
 	if o.Fill.IsSet() {
 		toSerialize["fill"] = o.Fill.Get()
+	}
+	if o.FillGradient.IsSet() {
+		toSerialize["fillGradient"] = o.FillGradient.Get()
+	}
+	if o.FillPattern.IsSet() {
+		toSerialize["fillPattern"] = o.FillPattern.Get()
+	}
+	if o.Join.IsSet() {
+		toSerialize["join"] = o.Join.Get()
 	}
 	toSerialize["kind"] = o.Kind
 	if o.Points != nil {
@@ -365,6 +774,9 @@ func (o Shape) ToMap() (map[string]interface{}, error) {
 	}
 	if o.StrokeWidth.IsSet() {
 		toSerialize["strokeWidth"] = o.StrokeWidth.Get()
+	}
+	if o.Text.IsSet() {
+		toSerialize["text"] = o.Text.Get()
 	}
 	return toSerialize, nil
 }

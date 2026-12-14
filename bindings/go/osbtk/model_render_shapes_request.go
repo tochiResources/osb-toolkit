@@ -29,6 +29,8 @@ type RenderShapesRequest struct {
 	Output string `json:"output"`
 	// The shapes to draw, in order.
 	Shapes []Shape `json:"shapes"`
+	// Render at `n`x and downsample for anti-aliasing (default `1`).
+	Supersample NullableInt32 `json:"supersample,omitempty"`
 	// The canvas width in pixels.
 	Width int32 `json:"width"`
 }
@@ -171,6 +173,49 @@ func (o *RenderShapesRequest) SetShapes(v []Shape) {
 	o.Shapes = v
 }
 
+// GetSupersample returns the Supersample field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RenderShapesRequest) GetSupersample() int32 {
+	if o == nil || IsNil(o.Supersample.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Supersample.Get()
+}
+
+// GetSupersampleOk returns a tuple with the Supersample field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RenderShapesRequest) GetSupersampleOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Supersample.Get(), o.Supersample.IsSet()
+}
+
+// HasSupersample returns a boolean if a field has been set.
+func (o *RenderShapesRequest) HasSupersample() bool {
+	if o != nil && o.Supersample.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSupersample gets a reference to the given NullableInt32 and assigns it to the Supersample field.
+func (o *RenderShapesRequest) SetSupersample(v int32) {
+	o.Supersample.Set(&v)
+}
+
+// SetSupersampleNil sets the value for Supersample to be an explicit nil
+func (o *RenderShapesRequest) SetSupersampleNil() {
+	o.Supersample.Set(nil)
+}
+
+// UnsetSupersample ensures that no value is present for Supersample, not even an explicit nil
+func (o *RenderShapesRequest) UnsetSupersample() {
+	o.Supersample.Unset()
+}
+
 // GetWidth returns the Width field value
 func (o *RenderShapesRequest) GetWidth() int32 {
 	if o == nil {
@@ -211,6 +256,9 @@ func (o RenderShapesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["height"] = o.Height
 	toSerialize["output"] = o.Output
 	toSerialize["shapes"] = o.Shapes
+	if o.Supersample.IsSet() {
+		toSerialize["supersample"] = o.Supersample.Get()
+	}
 	toSerialize["width"] = o.Width
 	return toSerialize, nil
 }

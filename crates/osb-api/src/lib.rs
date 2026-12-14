@@ -39,7 +39,10 @@ pub use image::{
     ImageBevel, ImageColor, ImageCrop, ImageDropShadow, ImageGlow, ImageGradientMap, ImageInfo,
     ImageOptions, ImageOutline, ImagePattern, ImagePatternKind, ImageProcessRequest, PathRequest,
 };
-pub use image_gen::{RenderShapesRequest, RgbaColor, Shape, ShapeKind};
+pub use image_gen::{
+    AtlasFrame, AtlasRequest, AtlasResult, LineCap, LineJoin, LinearGradient, PatternFill,
+    RenderShapesRequest, RgbaColor, Shape, ShapeKind, ShapePatternKind,
+};
 pub use mapset::{Beatmap, ControlPoint, HitObject};
 pub use math::{Box2, Color4, Matrix4, Quaternion, Vector2, Vector3, Vector4};
 pub use math_ops::{MathRequest, MathResult};

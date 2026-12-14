@@ -46,8 +46,9 @@ namespace tochiRes.osbTK.Model
         /// <param name="height">The canvas height in pixels. (required).</param>
         /// <param name="output">The output file path (its extension selects the format). (required).</param>
         /// <param name="shapes">The shapes to draw, in order. (required).</param>
+        /// <param name="supersample">Render at &#x60;n&#x60;x and downsample for anti-aliasing (default &#x60;1&#x60;)..</param>
         /// <param name="width">The canvas width in pixels. (required).</param>
-        public RenderShapesRequest(RgbaColor background = default, int height = default, string output = default, List<Shape> shapes = default, int width = default)
+        public RenderShapesRequest(RgbaColor background = default, int height = default, string output = default, List<Shape> shapes = default, int? supersample = default, int width = default)
         {
             this.Height = height;
             // to ensure "output" is required (not null)
@@ -64,6 +65,7 @@ namespace tochiRes.osbTK.Model
             this.Shapes = shapes;
             this.Width = width;
             this.Background = background;
+            this.Supersample = supersample;
         }
 
         /// <summary>
@@ -95,6 +97,13 @@ namespace tochiRes.osbTK.Model
         public List<Shape> Shapes { get; set; }
 
         /// <summary>
+        /// Render at &#x60;n&#x60;x and downsample for anti-aliasing (default &#x60;1&#x60;).
+        /// </summary>
+        /// <value>Render at &#x60;n&#x60;x and downsample for anti-aliasing (default &#x60;1&#x60;).</value>
+        [DataMember(Name = "supersample", EmitDefaultValue = true)]
+        public int? Supersample { get; set; }
+
+        /// <summary>
         /// The canvas width in pixels.
         /// </summary>
         /// <value>The canvas width in pixels.</value>
@@ -113,6 +122,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Output: ").Append(Output).Append("\n");
             sb.Append("  Shapes: ").Append(Shapes).Append("\n");
+            sb.Append("  Supersample: ").Append(Supersample).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -138,6 +148,12 @@ namespace tochiRes.osbTK.Model
             if (this.Height < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Height, must be a value greater than or equal to 0.", new [] { "Height" });
+            }
+
+            // Supersample (int?) minimum
+            if (this.Supersample < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Supersample, must be a value greater than or equal to 0.", new [] { "Supersample" });
             }
 
             // Width (int) minimum

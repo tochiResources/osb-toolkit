@@ -33,6 +33,23 @@ namespace tochiRes.osbTK.Api
         /// 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="atlasRequest"></param>
+        /// <returns>AtlasResult</returns>
+        AtlasResult PackAtlas(AtlasRequest atlasRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="atlasRequest"></param>
+        /// <returns>ApiResponse of AtlasResult</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="renderShapesRequest"></param>
         /// <returns>ImageInfo</returns>
         ImageInfo RenderShapes(RenderShapesRequest renderShapesRequest);
@@ -55,6 +72,28 @@ namespace tochiRes.osbTK.Api
     public interface IImageGenAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="atlasRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AtlasResult</returns>
+        System.Threading.Tasks.Task<AtlasResult> PackAtlasAsync(AtlasRequest atlasRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="atlasRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AtlasResult)</returns>
         /// <summary>
         /// 
         /// </summary>
@@ -288,6 +327,123 @@ namespace tochiRes.osbTK.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="atlasRequest"></param>
+        /// <returns>AtlasResult</returns>
+        public AtlasResult PackAtlas(AtlasRequest atlasRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AtlasResult> localVarResponse = _PackAtlasWithHttpInfo(atlasRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="atlasRequest"></param>
+        /// <returns>ApiResponse of AtlasResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<AtlasResult> _PackAtlasWithHttpInfo(AtlasRequest atlasRequest)
+        {
+            // verify the required parameter 'atlasRequest' is set
+            if (atlasRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'atlasRequest' when calling ImageGenAPI->PackAtlas");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = atlasRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AtlasResult>("/bridge/ImageGen.packAtlas", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PackAtlas", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="atlasRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AtlasResult</returns>
+        public async System.Threading.Tasks.Task<AtlasResult> PackAtlasAsync(AtlasRequest atlasRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AtlasResult> localVarResponse = await _PackAtlasWithHttpInfoAsync(atlasRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="atlasRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AtlasResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<AtlasResult>> _PackAtlasWithHttpInfoAsync(AtlasRequest atlasRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'atlasRequest' is set
+            if (atlasRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'atlasRequest' when calling ImageGenAPI->PackAtlas");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = atlasRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AtlasResult>("/bridge/ImageGen.packAtlas", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PackAtlas", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

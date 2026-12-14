@@ -3,12 +3,12 @@ use serde_json::{json, Value};
 
 use crate::error::Error;
 use crate::models::{
-    BakedStoryboard, Beatmap, BoolResult, BooleanOperation, Box2, ContourListResult, CurveSpec,
-    DiagnosticReport, Easing, EasingResult, EncodeVideoRequest, ExtractFramesRequest, FftResult,
-    FitResult, FrameResult, ImageInfo, ImageOptions, MediaInfo, OptimizeOptionsInput,
-    OptimizeResult, OptionalPointResult, OsbOrigin, ParseOsbResult, PointListResult,
-    RenderShapesRequest, ScalarResult, Scene2dInput, Scene3dInput, Storyboard, Vector2,
-    VersionResult,
+    AtlasRequest, AtlasResult, BakedStoryboard, Beatmap, BoolResult, BooleanOperation, Box2,
+    ContourListResult, CurveSpec, DiagnosticReport, Easing, EasingResult, EncodeVideoRequest,
+    ExtractFramesRequest, FftResult, FitResult, FrameResult, ImageInfo, ImageOptions, MediaInfo,
+    OptimizeOptionsInput, OptimizeResult, OptionalPointResult, OsbOrigin, ParseOsbResult,
+    PointListResult, RenderShapesRequest, ScalarResult, Scene2dInput, Scene3dInput, Storyboard,
+    Vector2, VersionResult,
 };
 
 /// The stateless SDK entry point: version, parsing, easing, FFT and the 3D bake.
@@ -334,6 +334,13 @@ impl Client {
     pub fn render_shapes(request: RenderShapesRequest) -> Result<ImageInfo, Error> {
         let mut value = serde_json::to_value(request)?;
         value["op"] = json!("ImageGen.renderShapes");
+        call(value)
+    }
+
+    /// Packs frame images into an atlas.
+    pub fn pack_atlas(request: AtlasRequest) -> Result<AtlasResult, Error> {
+        let mut value = serde_json::to_value(request)?;
+        value["op"] = json!("ImageGen.packAtlas");
         call(value)
     }
 

@@ -276,6 +276,7 @@ const fieldOverrides: Record<string, CppField[]> = {
 const typedSources = new Set([
   'ImageProcessRequest',
   'RenderShapesRequest',
+  'AtlasRequest',
   'ExtractFramesRequest',
   'EncodeVideoRequest',
 ]);
@@ -283,7 +284,8 @@ const typedSources = new Set([
 /** The member order for the typed options, matching their call sites. */
 const typedOrder: Record<string, string[]> = {
   ImageProcessRequest: ['path', 'output', 'options'],
-  RenderShapesRequest: ['width', 'height', 'output', 'shapes', 'background'],
+  RenderShapesRequest: ['width', 'height', 'output', 'shapes', 'background', 'supersample'],
+  AtlasRequest: ['paths', 'output', 'maxWidth', 'padding'],
   ExtractFramesRequest: ['input', 'outputDir', 'start', 'fps', 'count', 'width', 'height'],
   EncodeVideoRequest: ['inputPattern', 'output', 'fps', 'codec', 'crf'],
 };
@@ -777,6 +779,8 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.process(options.path, options.output, json(options.options));';
     case 'ImageGen.renderShapes':
       return 'return impl_.render_shapes(request_json(options));';
+    case 'ImageGen.packAtlas':
+      return 'return impl_.pack_atlas(request_json(options));';
     case 'Media.info':
       return 'return impl_.info(options.path);';
     case 'Media.extractFrames':

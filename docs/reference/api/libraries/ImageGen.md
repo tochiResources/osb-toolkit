@@ -6,11 +6,31 @@ unwrapped into ordinary values.
 
 ## Methods
 
+### `packAtlas`
+
+```ts
+packAtlas(maxWidth: number, output: string, paths: string[]): AtlasResult
+packAtlas(maxWidth: number, output: string, paths: string[], padding: number | null): AtlasResult
+packAtlas(options: AtlasOptions): AtlasResult
+```
+
+**Options — `AtlasOptions`**
+
+A sprite-atlas packing request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `maxWidth` | `number` | yes | The maximum atlas width in pixels. |
+| `output` | `string` | yes | The atlas output path. |
+| `paths` | `string[]` | yes | The frame image paths. |
+| `padding` | `number | null` | no | The padding between frames in pixels (default `0`). |
+
 ### `renderShapes`
 
 ```ts
 renderShapes(width: number, height: number, shapes: Shape[], output: string): ImageInfo
 renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null): ImageInfo
+renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, supersample: number | null): ImageInfo
 renderShapes(options: RenderShapesOptions): ImageInfo
 ```
 
@@ -25,3 +45,4 @@ A shape-rendering request: a canvas, a background and a shape list.
 | `shapes` | `Shape[]` | yes | The shapes to draw, in order. |
 | `output` | `string` | yes | The output file path (its extension selects the format). |
 | `background` | `RgbaColor | null` | no | The background colour (default transparent). |
+| `supersample` | `number | null` | no | Render at `n`x and downsample for anti-aliasing (default `1`). |

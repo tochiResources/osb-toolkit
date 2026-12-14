@@ -36,6 +36,34 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
+        /// The operation used to combine &#x60;points&#x60; with &#x60;clip&#x60;.
+        /// </summary>
+        /// <value>The operation used to combine &#x60;points&#x60; with &#x60;clip&#x60;.</value>
+        [DataMember(Name = "booleanOperation", EmitDefaultValue = true)]
+        public BooleanOperation? BooleanOperation { get; set; }
+
+        /// <summary>
+        /// The stroke end cap (default &#x60;butt&#x60;).
+        /// </summary>
+        /// <value>The stroke end cap (default &#x60;butt&#x60;).</value>
+        [DataMember(Name = "cap", EmitDefaultValue = true)]
+        public LineCap? Cap { get; set; }
+
+        /// <summary>
+        /// How a &#x60;Path&#x60;&#39;s points are joined (default &#x60;catmullRom&#x60;).
+        /// </summary>
+        /// <value>How a &#x60;Path&#x60;&#39;s points are joined (default &#x60;catmullRom&#x60;).</value>
+        [DataMember(Name = "curveKind", EmitDefaultValue = true)]
+        public CurveKind? CurveKind { get; set; }
+
+        /// <summary>
+        /// The stroke corner join (default &#x60;miter&#x60;).
+        /// </summary>
+        /// <value>The stroke corner join (default &#x60;miter&#x60;).</value>
+        [DataMember(Name = "join", EmitDefaultValue = true)]
+        public LineJoin? Join { get; set; }
+
+        /// <summary>
         /// The shape kind.
         /// </summary>
         /// <value>The shape kind.</value>
@@ -49,15 +77,24 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Shape" /> class.
         /// </summary>
-        /// <param name="center">The centre (rect/rounded-rect/ellipse/circle). (required).</param>
+        /// <param name="booleanOperation">The operation used to combine &#x60;points&#x60; with &#x60;clip&#x60;..</param>
+        /// <param name="cap">The stroke end cap (default &#x60;butt&#x60;)..</param>
+        /// <param name="center">The centre (rect/rounded-rect/ellipse/circle/text). (required).</param>
+        /// <param name="clip">A polygon to combine with &#x60;points&#x60; before drawing..</param>
         /// <param name="cornerRadius">The corner radius for a rounded rectangle..</param>
+        /// <param name="curveKind">How a &#x60;Path&#x60;&#39;s points are joined (default &#x60;catmullRom&#x60;)..</param>
+        /// <param name="dash">A dash pattern as &#x60;[dash, gap]&#x60; lengths..</param>
         /// <param name="fill">The fill colour..</param>
+        /// <param name="fillGradient">A linear-gradient fill; overrides &#x60;fill&#x60;..</param>
+        /// <param name="fillPattern">A pattern fill; overrides &#x60;fill&#x60;..</param>
+        /// <param name="join">The stroke corner join (default &#x60;miter&#x60;)..</param>
         /// <param name="kind">The shape kind. (required).</param>
-        /// <param name="points">Explicit points (line endpoints, polygon vertices)..</param>
+        /// <param name="points">Explicit points (line endpoints, polygon/path vertices)..</param>
         /// <param name="size">The size (width and height; a circle&#39;s diameter is &#x60;size.x&#x60;). (required).</param>
         /// <param name="stroke">The stroke colour..</param>
         /// <param name="strokeWidth">The stroke width in pixels (default &#x60;1&#x60;)..</param>
-        public Shape(Vector2 center = default, double? cornerRadius = default, RgbaColor fill = default, ShapeKind kind = default, List<Vector2> points = default, Vector2 size = default, RgbaColor stroke = default, double? strokeWidth = default)
+        /// <param name="text">The text payload for a &#x60;Text&#x60; shape..</param>
+        public Shape(BooleanOperation? booleanOperation = default, LineCap? cap = default, Vector2 center = default, List<Vector2> clip = default, double? cornerRadius = default, CurveKind? curveKind = default, List<double> dash = default, RgbaColor fill = default, LinearGradient fillGradient = default, PatternFill fillPattern = default, LineJoin? join = default, ShapeKind kind = default, List<Vector2> points = default, Vector2 size = default, RgbaColor stroke = default, double? strokeWidth = default, string text = default)
         {
             // to ensure "center" is required (not null)
             if (center == null)
@@ -72,19 +109,35 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("size is a required property for Shape and cannot be null");
             }
             this.Size = size;
+            this.BooleanOperation = booleanOperation;
+            this.Cap = cap;
+            this.Clip = clip;
             this.CornerRadius = cornerRadius;
+            this.CurveKind = curveKind;
+            this.Dash = dash;
             this.Fill = fill;
+            this.FillGradient = fillGradient;
+            this.FillPattern = fillPattern;
+            this.Join = join;
             this.Points = points;
             this.Stroke = stroke;
             this.StrokeWidth = strokeWidth;
+            this.Text = text;
         }
 
         /// <summary>
-        /// The centre (rect/rounded-rect/ellipse/circle).
+        /// The centre (rect/rounded-rect/ellipse/circle/text).
         /// </summary>
-        /// <value>The centre (rect/rounded-rect/ellipse/circle).</value>
+        /// <value>The centre (rect/rounded-rect/ellipse/circle/text).</value>
         [DataMember(Name = "center", IsRequired = true, EmitDefaultValue = true)]
         public Vector2 Center { get; set; }
+
+        /// <summary>
+        /// A polygon to combine with &#x60;points&#x60; before drawing.
+        /// </summary>
+        /// <value>A polygon to combine with &#x60;points&#x60; before drawing.</value>
+        [DataMember(Name = "clip", EmitDefaultValue = true)]
+        public List<Vector2> Clip { get; set; }
 
         /// <summary>
         /// The corner radius for a rounded rectangle.
@@ -94,6 +147,13 @@ namespace tochiRes.osbTK.Model
         public double? CornerRadius { get; set; }
 
         /// <summary>
+        /// A dash pattern as &#x60;[dash, gap]&#x60; lengths.
+        /// </summary>
+        /// <value>A dash pattern as &#x60;[dash, gap]&#x60; lengths.</value>
+        [DataMember(Name = "dash", EmitDefaultValue = true)]
+        public List<double> Dash { get; set; }
+
+        /// <summary>
         /// The fill colour.
         /// </summary>
         /// <value>The fill colour.</value>
@@ -101,9 +161,23 @@ namespace tochiRes.osbTK.Model
         public RgbaColor Fill { get; set; }
 
         /// <summary>
-        /// Explicit points (line endpoints, polygon vertices).
+        /// A linear-gradient fill; overrides &#x60;fill&#x60;.
         /// </summary>
-        /// <value>Explicit points (line endpoints, polygon vertices).</value>
+        /// <value>A linear-gradient fill; overrides &#x60;fill&#x60;.</value>
+        [DataMember(Name = "fillGradient", EmitDefaultValue = true)]
+        public LinearGradient FillGradient { get; set; }
+
+        /// <summary>
+        /// A pattern fill; overrides &#x60;fill&#x60;.
+        /// </summary>
+        /// <value>A pattern fill; overrides &#x60;fill&#x60;.</value>
+        [DataMember(Name = "fillPattern", EmitDefaultValue = true)]
+        public PatternFill FillPattern { get; set; }
+
+        /// <summary>
+        /// Explicit points (line endpoints, polygon/path vertices).
+        /// </summary>
+        /// <value>Explicit points (line endpoints, polygon/path vertices).</value>
         [DataMember(Name = "points", EmitDefaultValue = true)]
         public List<Vector2> Points { get; set; }
 
@@ -129,6 +203,13 @@ namespace tochiRes.osbTK.Model
         public double? StrokeWidth { get; set; }
 
         /// <summary>
+        /// The text payload for a &#x60;Text&#x60; shape.
+        /// </summary>
+        /// <value>The text payload for a &#x60;Text&#x60; shape.</value>
+        [DataMember(Name = "text", EmitDefaultValue = true)]
+        public string Text { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -136,14 +217,23 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Shape {\n");
+            sb.Append("  BooleanOperation: ").Append(BooleanOperation).Append("\n");
+            sb.Append("  Cap: ").Append(Cap).Append("\n");
             sb.Append("  Center: ").Append(Center).Append("\n");
+            sb.Append("  Clip: ").Append(Clip).Append("\n");
             sb.Append("  CornerRadius: ").Append(CornerRadius).Append("\n");
+            sb.Append("  CurveKind: ").Append(CurveKind).Append("\n");
+            sb.Append("  Dash: ").Append(Dash).Append("\n");
             sb.Append("  Fill: ").Append(Fill).Append("\n");
+            sb.Append("  FillGradient: ").Append(FillGradient).Append("\n");
+            sb.Append("  FillPattern: ").Append(FillPattern).Append("\n");
+            sb.Append("  Join: ").Append(Join).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Points: ").Append(Points).Append("\n");
             sb.Append("  Size: ").Append(Size).Append("\n");
             sb.Append("  Stroke: ").Append(Stroke).Append("\n");
             sb.Append("  StrokeWidth: ").Append(StrokeWidth).Append("\n");
+            sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

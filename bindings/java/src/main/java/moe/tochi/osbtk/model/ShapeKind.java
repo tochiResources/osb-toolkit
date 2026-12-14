@@ -39,7 +39,11 @@ public enum ShapeKind {
   
   LINE("Line"),
   
-  POLYGON("Polygon");
+  POLYGON("Polygon"),
+  
+  PATH("Path"),
+  
+  TEXT("Text");
 
   private String value;
 

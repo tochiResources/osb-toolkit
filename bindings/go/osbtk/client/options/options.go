@@ -26,6 +26,18 @@ type ArcOptions struct {
 	SweepAngle float64
 }
 
+// A sprite-atlas packing request.
+type AtlasOptions struct {
+	// The maximum atlas width in pixels.
+	MaxWidth int32
+	// The atlas output path.
+	Output string
+	// The padding between frames in pixels (default `0`).
+	Padding *int32
+	// The frame image paths.
+	Paths []string
+}
+
 // A polygon boolean request.
 type BooleanOptions struct {
 	// The clip polygon.
@@ -324,6 +336,8 @@ type RenderShapesOptions struct {
 	Output string
 	// The shapes to draw, in order.
 	Shapes []osbtk.Shape
+	// Render at `n`x and downsample for anti-aliasing (default `1`).
+	Supersample *int32
 	// The canvas width in pixels.
 	Width int32
 }

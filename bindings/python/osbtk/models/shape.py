@@ -17,8 +17,14 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from osbtk.models.boolean_operation import BooleanOperation
+from osbtk.models.curve_kind import CurveKind
+from osbtk.models.line_cap import LineCap
+from osbtk.models.line_join import LineJoin
+from osbtk.models.linear_gradient import LinearGradient
+from osbtk.models.pattern_fill import PatternFill
 from osbtk.models.rgba_color import RgbaColor
 from osbtk.models.shape_kind import ShapeKind
 from osbtk.models.vector2 import Vector2
@@ -30,15 +36,24 @@ class Shape(BaseModel):
     """
     A shape to draw.
     """ # noqa: E501
-    center: Vector2 = Field(description="The centre (rect/rounded-rect/ellipse/circle).")
+    boolean_operation: Optional[BooleanOperation] = Field(default=None, description="The operation used to combine `points` with `clip`.", alias="booleanOperation")
+    cap: Optional[LineCap] = Field(default=None, description="The stroke end cap (default `butt`).")
+    center: Vector2 = Field(description="The centre (rect/rounded-rect/ellipse/circle/text).")
+    clip: Optional[List[Vector2]] = Field(default=None, description="A polygon to combine with `points` before drawing.")
     corner_radius: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The corner radius for a rounded rectangle.", alias="cornerRadius")
+    curve_kind: Optional[CurveKind] = Field(default=None, description="How a `Path`'s points are joined (default `catmullRom`).", alias="curveKind")
+    dash: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="A dash pattern as `[dash, gap]` lengths.")
     fill: Optional[RgbaColor] = Field(default=None, description="The fill colour.")
+    fill_gradient: Optional[LinearGradient] = Field(default=None, description="A linear-gradient fill; overrides `fill`.", alias="fillGradient")
+    fill_pattern: Optional[PatternFill] = Field(default=None, description="A pattern fill; overrides `fill`.", alias="fillPattern")
+    join: Optional[LineJoin] = Field(default=None, description="The stroke corner join (default `miter`).")
     kind: ShapeKind = Field(description="The shape kind.")
-    points: Optional[List[Vector2]] = Field(default=None, description="Explicit points (line endpoints, polygon vertices).")
+    points: Optional[List[Vector2]] = Field(default=None, description="Explicit points (line endpoints, polygon/path vertices).")
     size: Vector2 = Field(description="The size (width and height; a circle's diameter is `size.x`).")
     stroke: Optional[RgbaColor] = Field(default=None, description="The stroke colour.")
     stroke_width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The stroke width in pixels (default `1`).", alias="strokeWidth")
-    __properties: ClassVar[List[str]] = ["center", "cornerRadius", "fill", "kind", "points", "size", "stroke", "strokeWidth"]
+    text: Optional[StrictStr] = Field(default=None, description="The text payload for a `Text` shape.")
+    __properties: ClassVar[List[str]] = ["booleanOperation", "cap", "center", "clip", "cornerRadius", "curveKind", "dash", "fill", "fillGradient", "fillPattern", "join", "kind", "points", "size", "stroke", "strokeWidth", "text"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,9 +97,21 @@ class Shape(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of center
         if self.center:
             _dict['center'] = self.center.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in clip (list)
+        _items = []
+        if self.clip:
+            for _item_clip in self.clip:
+                _items.append(_item_clip.to_dict() if _item_clip is not None else None)
+            _dict['clip'] = _items
         # override the default output from pydantic by calling `to_dict()` of fill
         if self.fill:
             _dict['fill'] = self.fill.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of fill_gradient
+        if self.fill_gradient:
+            _dict['fillGradient'] = self.fill_gradient.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of fill_pattern
+        if self.fill_pattern:
+            _dict['fillPattern'] = self.fill_pattern.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in points (list)
         _items = []
         if self.points:
@@ -97,15 +124,55 @@ class Shape(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of stroke
         if self.stroke:
             _dict['stroke'] = self.stroke.to_dict()
+        # set to None if boolean_operation (nullable) is None
+        # and model_fields_set contains the field
+        if self.boolean_operation is None and "boolean_operation" in self.model_fields_set:
+            _dict['booleanOperation'] = None
+
+        # set to None if cap (nullable) is None
+        # and model_fields_set contains the field
+        if self.cap is None and "cap" in self.model_fields_set:
+            _dict['cap'] = None
+
+        # set to None if clip (nullable) is None
+        # and model_fields_set contains the field
+        if self.clip is None and "clip" in self.model_fields_set:
+            _dict['clip'] = None
+
         # set to None if corner_radius (nullable) is None
         # and model_fields_set contains the field
         if self.corner_radius is None and "corner_radius" in self.model_fields_set:
             _dict['cornerRadius'] = None
 
+        # set to None if curve_kind (nullable) is None
+        # and model_fields_set contains the field
+        if self.curve_kind is None and "curve_kind" in self.model_fields_set:
+            _dict['curveKind'] = None
+
+        # set to None if dash (nullable) is None
+        # and model_fields_set contains the field
+        if self.dash is None and "dash" in self.model_fields_set:
+            _dict['dash'] = None
+
         # set to None if fill (nullable) is None
         # and model_fields_set contains the field
         if self.fill is None and "fill" in self.model_fields_set:
             _dict['fill'] = None
+
+        # set to None if fill_gradient (nullable) is None
+        # and model_fields_set contains the field
+        if self.fill_gradient is None and "fill_gradient" in self.model_fields_set:
+            _dict['fillGradient'] = None
+
+        # set to None if fill_pattern (nullable) is None
+        # and model_fields_set contains the field
+        if self.fill_pattern is None and "fill_pattern" in self.model_fields_set:
+            _dict['fillPattern'] = None
+
+        # set to None if join (nullable) is None
+        # and model_fields_set contains the field
+        if self.join is None and "join" in self.model_fields_set:
+            _dict['join'] = None
 
         # set to None if points (nullable) is None
         # and model_fields_set contains the field
@@ -122,6 +189,11 @@ class Shape(BaseModel):
         if self.stroke_width is None and "stroke_width" in self.model_fields_set:
             _dict['strokeWidth'] = None
 
+        # set to None if text (nullable) is None
+        # and model_fields_set contains the field
+        if self.text is None and "text" in self.model_fields_set:
+            _dict['text'] = None
+
         return _dict
 
     @classmethod
@@ -134,14 +206,23 @@ class Shape(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "booleanOperation": obj.get("booleanOperation"),
+            "cap": obj.get("cap"),
             "center": Vector2.from_dict(obj["center"]) if obj.get("center") is not None else None,
+            "clip": [Vector2.from_dict(_item) for _item in obj["clip"]] if obj.get("clip") is not None else None,
             "cornerRadius": obj.get("cornerRadius"),
+            "curveKind": obj.get("curveKind"),
+            "dash": obj.get("dash"),
             "fill": RgbaColor.from_dict(obj["fill"]) if obj.get("fill") is not None else None,
+            "fillGradient": LinearGradient.from_dict(obj["fillGradient"]) if obj.get("fillGradient") is not None else None,
+            "fillPattern": PatternFill.from_dict(obj["fillPattern"]) if obj.get("fillPattern") is not None else None,
+            "join": obj.get("join"),
             "kind": obj.get("kind"),
             "points": [Vector2.from_dict(_item) for _item in obj["points"]] if obj.get("points") is not None else None,
             "size": Vector2.from_dict(obj["size"]) if obj.get("size") is not None else None,
             "stroke": RgbaColor.from_dict(obj["stroke"]) if obj.get("stroke") is not None else None,
-            "strokeWidth": obj.get("strokeWidth")
+            "strokeWidth": obj.get("strokeWidth"),
+            "text": obj.get("text")
         })
         return _obj
 

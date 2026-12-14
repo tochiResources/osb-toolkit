@@ -69,7 +69,19 @@ namespace tochiRes.osbTK.Model
         /// Enum Polygon for value: Polygon
         /// </summary>
         [EnumMember(Value = "Polygon")]
-        Polygon = 6
+        Polygon = 6,
+
+        /// <summary>
+        /// Enum Path for value: Path
+        /// </summary>
+        [EnumMember(Value = "Path")]
+        Path = 7,
+
+        /// <summary>
+        /// Enum Text for value: Text
+        /// </summary>
+        [EnumMember(Value = "Text")]
+        Text = 8
     }
 
 }

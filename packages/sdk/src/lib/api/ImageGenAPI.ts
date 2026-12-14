@@ -14,6 +14,16 @@
 
 import * as runtime from '../runtime';
 import {
+    type AtlasRequest,
+    AtlasRequestFromJSON,
+    AtlasRequestToJSON,
+} from '../models/AtlasRequest';
+import {
+    type AtlasResult,
+    AtlasResultFromJSON,
+    AtlasResultToJSON,
+} from '../models/AtlasResult';
+import {
     type ImageInfo,
     ImageInfoFromJSON,
     ImageInfoToJSON,
@@ -23,6 +33,13 @@ import {
     RenderShapesRequestFromJSON,
     RenderShapesRequestToJSON,
 } from '../models/RenderShapesRequest';
+
+export interface ApiImageGenAPIPackAtlasRequest {
+    /**
+     * 
+     */
+    atlasRequest: AtlasRequest;
+}
 
 export interface ApiImageGenAPIRenderShapesOperationRequest {
     /**
@@ -35,6 +52,51 @@ export interface ApiImageGenAPIRenderShapesOperationRequest {
  * 
  */
 export class ImageGenAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for packAtlas without sending the request
+     */
+    protected async _packAtlasRequestOpts(requestParameters: ApiImageGenAPIPackAtlasRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['atlasRequest'] == null) {
+            throw new runtime.RequiredError(
+                'atlasRequest',
+                'Required parameter "atlasRequest" was null or undefined when calling packAtlas().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/ImageGen.packAtlas`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: AtlasRequestToJSON(requestParameters['atlasRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _packAtlasRaw(requestParameters: ApiImageGenAPIPackAtlasRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AtlasResult>> {
+        const requestOptions = await this._packAtlasRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AtlasResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async packAtlas(atlasRequest: AtlasRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AtlasResult> {
+        const response = await this._packAtlasRaw({ atlasRequest: atlasRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for renderShapes without sending the request

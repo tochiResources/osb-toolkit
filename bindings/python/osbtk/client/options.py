@@ -43,6 +43,18 @@ class ArcOptions:
     count: Optional[int] = None
 
 @dataclass
+class AtlasOptions:
+    """A sprite-atlas packing request."""
+    # The maximum atlas width in pixels.
+    maxWidth: int
+    # The atlas output path.
+    output: str
+    # The frame image paths.
+    paths: List[str]
+    # The padding between frames in pixels (default `0`).
+    padding: Optional[int] = None
+
+@dataclass
 class BooleanOptions:
     """A polygon boolean request."""
     # The clip polygon.
@@ -343,6 +355,8 @@ class RenderShapesOptions:
     output: str
     # The background colour (default transparent).
     background: Optional[RgbaColor] = None
+    # Render at `n`x and downsample for anti-aliasing (default `1`).
+    supersample: Optional[int] = None
 
 @dataclass
 class Scene2dAddChildOptions:

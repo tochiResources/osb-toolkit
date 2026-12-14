@@ -51,6 +51,10 @@ export interface RenderShapesRequest {
      */
     shapes: Array<Shape>;
     /**
+     * Render at `n`x and downsample for anti-aliasing (default `1`).
+     */
+    supersample?: number | null;
+    /**
      * The canvas width in pixels.
      */
     width: number;
@@ -81,6 +85,7 @@ export function RenderShapesRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'height': json['height'],
         'output': json['output'],
         'shapes': ((json['shapes'] as Array<any>).map(ShapeFromJSON)),
+        'supersample': json['supersample'] === undefined ? undefined : json['supersample'] === null ? null : json['supersample'],
         'width': json['width'],
     };
 }
@@ -100,6 +105,7 @@ export function RenderShapesRequestToJSONTyped(value?: RenderShapesRequest | nul
         'height': value['height'],
         'output': value['output'],
         'shapes': ((value['shapes'] as Array<any>).map(ShapeToJSON)),
+        'supersample': value['supersample'],
         'width': value['width'],
     };
 }

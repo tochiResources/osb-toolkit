@@ -1,9 +1,10 @@
 import { ImageGenAPI } from '../../api/ImageGenAPI';
+import type { AtlasResult } from '../../models/AtlasResult';
 import type { ImageInfo } from '../../models/ImageInfo';
 import type { RgbaColor } from '../../models/RgbaColor';
 import type { Shape } from '../../models/Shape';
-import type { RenderShapesOptions } from '../options';
-import { isRenderShapesOptions } from '../options';
+import type { AtlasOptions, RenderShapesOptions } from '../options';
+import { isAtlasOptions, isRenderShapesOptions } from '../options';
 
 /**
  * The clean `ImageGen` client.
@@ -13,6 +14,42 @@ export class ImageGen {
 
     static instanceOf(value: unknown): value is ImageGen {
         return value instanceof ImageGen;
+    }
+
+    /**
+     * A sprite-atlas packing request.
+     *
+     * @param maxWidth The maximum atlas width in pixels.
+     * @param output The atlas output path.
+     * @param paths The frame image paths.
+     *
+     * @returns The packed atlas
+     */
+    async packAtlas(maxWidth: number, output: string, paths: string[]): Promise<AtlasResult>;
+    /**
+     * A sprite-atlas packing request.
+     *
+     * @param maxWidth The maximum atlas width in pixels.
+     * @param output The atlas output path.
+     * @param paths The frame image paths.
+     * @param padding The padding between frames in pixels (default `0`).
+     *
+     * @returns The packed atlas
+     */
+    async packAtlas(maxWidth: number, output: string, paths: string[], padding: number | null): Promise<AtlasResult>;
+    /**
+     * A sprite-atlas packing request.
+     *
+     * @param options A sprite-atlas packing request.
+     *
+     * @returns The packed atlas
+     */
+    async packAtlas(options: AtlasOptions): Promise<AtlasResult>;
+    async packAtlas(optionsOrMaxWidth?: AtlasOptions | number, output?: string, paths?: string[], padding?: number | null): Promise<AtlasResult> {
+        const options: AtlasOptions = isAtlasOptions(optionsOrMaxWidth)
+            ? optionsOrMaxWidth
+            : ({ maxWidth: optionsOrMaxWidth, output: output, paths: paths, padding: padding } as AtlasOptions);
+        return this.api.packAtlas(options);
     }
 
     /**
@@ -41,15 +78,28 @@ export class ImageGen {
     /**
      * A shape-rendering request: a canvas, a background and a shape list.
      *
+     * @param width The canvas width in pixels.
+     * @param height The canvas height in pixels.
+     * @param shapes The shapes to draw, in order.
+     * @param output The output file path (its extension selects the format).
+     * @param background The background colour (default transparent).
+     * @param supersample Render at `n`x and downsample for anti-aliasing (default `1`).
+     *
+     * @returns The rendered image's metadata
+     */
+    async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, supersample: number | null): Promise<ImageInfo>;
+    /**
+     * A shape-rendering request: a canvas, a background and a shape list.
+     *
      * @param options A shape-rendering request: a canvas, a background and a shape list.
      *
      * @returns The rendered image's metadata
      */
     async renderShapes(options: RenderShapesOptions): Promise<ImageInfo>;
-    async renderShapes(optionsOrWidth?: RenderShapesOptions | number, height?: number, shapes?: Shape[], output?: string, background?: RgbaColor | null): Promise<ImageInfo> {
+    async renderShapes(optionsOrWidth?: RenderShapesOptions | number, height?: number, shapes?: Shape[], output?: string, background?: RgbaColor | null, supersample?: number | null): Promise<ImageInfo> {
         const options: RenderShapesOptions = isRenderShapesOptions(optionsOrWidth)
             ? optionsOrWidth
-            : ({ width: optionsOrWidth, height: height, shapes: shapes, output: output, background: background } as RenderShapesOptions);
+            : ({ width: optionsOrWidth, height: height, shapes: shapes, output: output, background: background, supersample: supersample } as RenderShapesOptions);
         return this.api.renderShapes(options);
     }
 }

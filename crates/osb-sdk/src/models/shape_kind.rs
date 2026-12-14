@@ -27,6 +27,10 @@ pub enum ShapeKind {
     Line,
     #[serde(rename = "Polygon")]
     Polygon,
+    #[serde(rename = "Path")]
+    Path,
+    #[serde(rename = "Text")]
+    Text,
 }
 
 impl std::fmt::Display for ShapeKind {
@@ -38,6 +42,8 @@ impl std::fmt::Display for ShapeKind {
             Self::Circle => write!(f, "Circle"),
             Self::Line => write!(f, "Line"),
             Self::Polygon => write!(f, "Polygon"),
+            Self::Path => write!(f, "Path"),
+            Self::Text => write!(f, "Text"),
         }
     }
 }

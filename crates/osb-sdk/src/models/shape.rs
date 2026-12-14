@@ -14,9 +14,33 @@ use serde::{Deserialize, Serialize};
 /// Shape : A shape to draw.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Shape {
-    /// The centre (rect/rounded-rect/ellipse/circle).
+    /// The operation used to combine `points` with `clip`.
+    #[serde(
+        rename = "booleanOperation",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub boolean_operation: Option<Option<models::BooleanOperation>>,
+    /// The stroke end cap (default `butt`).
+    #[serde(
+        rename = "cap",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cap: Option<Option<models::LineCap>>,
+    /// The centre (rect/rounded-rect/ellipse/circle/text).
     #[serde(rename = "center")]
     pub center: Box<models::Vector2>,
+    /// A polygon to combine with `points` before drawing.
+    #[serde(
+        rename = "clip",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub clip: Option<Option<Vec<models::Vector2>>>,
     /// The corner radius for a rounded rectangle.
     #[serde(
         rename = "cornerRadius",
@@ -25,6 +49,22 @@ pub struct Shape {
         skip_serializing_if = "Option::is_none"
     )]
     pub corner_radius: Option<Option<f64>>,
+    /// How a `Path`'s points are joined (default `catmullRom`).
+    #[serde(
+        rename = "curveKind",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub curve_kind: Option<Option<models::CurveKind>>,
+    /// A dash pattern as `[dash, gap]` lengths.
+    #[serde(
+        rename = "dash",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dash: Option<Option<Vec<f64>>>,
     /// The fill colour.
     #[serde(
         rename = "fill",
@@ -33,10 +73,34 @@ pub struct Shape {
         skip_serializing_if = "Option::is_none"
     )]
     pub fill: Option<Option<Box<models::RgbaColor>>>,
+    /// A linear-gradient fill; overrides `fill`.
+    #[serde(
+        rename = "fillGradient",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fill_gradient: Option<Option<Box<models::LinearGradient>>>,
+    /// A pattern fill; overrides `fill`.
+    #[serde(
+        rename = "fillPattern",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fill_pattern: Option<Option<Box<models::PatternFill>>>,
+    /// The stroke corner join (default `miter`).
+    #[serde(
+        rename = "join",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub join: Option<Option<models::LineJoin>>,
     /// The shape kind.
     #[serde(rename = "kind")]
     pub kind: models::ShapeKind,
-    /// Explicit points (line endpoints, polygon vertices).
+    /// Explicit points (line endpoints, polygon/path vertices).
     #[serde(
         rename = "points",
         default,
@@ -63,20 +127,37 @@ pub struct Shape {
         skip_serializing_if = "Option::is_none"
     )]
     pub stroke_width: Option<Option<f64>>,
+    /// The text payload for a `Text` shape.
+    #[serde(
+        rename = "text",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub text: Option<Option<String>>,
 }
 
 impl Shape {
     /// A shape to draw.
     pub fn new(center: models::Vector2, kind: models::ShapeKind, size: models::Vector2) -> Shape {
         Shape {
+            boolean_operation: None,
+            cap: None,
             center: Box::new(center),
+            clip: None,
             corner_radius: None,
+            curve_kind: None,
+            dash: None,
             fill: None,
+            fill_gradient: None,
+            fill_pattern: None,
+            join: None,
             kind,
             points: None,
             size: Box::new(size),
             stroke: None,
             stroke_width: None,
+            text: None,
         }
     }
 }

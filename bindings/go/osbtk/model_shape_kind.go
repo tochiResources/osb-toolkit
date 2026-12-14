@@ -26,6 +26,8 @@ const (
 	SHAPEKIND_CIRCLE       ShapeKind = "Circle"
 	SHAPEKIND_LINE         ShapeKind = "Line"
 	SHAPEKIND_POLYGON      ShapeKind = "Polygon"
+	SHAPEKIND_PATH         ShapeKind = "Path"
+	SHAPEKIND_TEXT         ShapeKind = "Text"
 )
 
 // All allowed values of ShapeKind enum
@@ -36,6 +38,8 @@ var AllowedShapeKindEnumValues = []ShapeKind{
 	"Circle",
 	"Line",
 	"Polygon",
+	"Path",
+	"Text",
 }
 
 func (v *ShapeKind) UnmarshalJSON(src []byte) error {

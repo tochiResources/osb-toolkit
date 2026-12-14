@@ -76,6 +76,11 @@ public class RenderShapesRequest {
   @javax.annotation.Nonnull
   private List<Shape> shapes = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_SUPERSAMPLE = "supersample";
+  @SerializedName(SERIALIZED_NAME_SUPERSAMPLE)
+  @javax.annotation.Nullable
+  private Integer supersample;
+
   public static final String SERIALIZED_NAME_WIDTH = "width";
   @SerializedName(SERIALIZED_NAME_WIDTH)
   @javax.annotation.Nonnull
@@ -169,6 +174,26 @@ public class RenderShapesRequest {
   }
 
 
+  public RenderShapesRequest supersample(@javax.annotation.Nullable Integer supersample) {
+    this.supersample = supersample;
+    return this;
+  }
+
+  /**
+   * Render at &#x60;n&#x60;x and downsample for anti-aliasing (default &#x60;1&#x60;).
+   * minimum: 0
+   * @return supersample
+   */
+  @javax.annotation.Nullable
+  public Integer getSupersample() {
+    return supersample;
+  }
+
+  public void setSupersample(@javax.annotation.Nullable Integer supersample) {
+    this.supersample = supersample;
+  }
+
+
   public RenderShapesRequest width(@javax.annotation.Nonnull Integer width) {
     this.width = width;
     return this;
@@ -203,6 +228,7 @@ public class RenderShapesRequest {
         Objects.equals(this.height, renderShapesRequest.height) &&
         Objects.equals(this.output, renderShapesRequest.output) &&
         Objects.equals(this.shapes, renderShapesRequest.shapes) &&
+        Objects.equals(this.supersample, renderShapesRequest.supersample) &&
         Objects.equals(this.width, renderShapesRequest.width);
   }
 
@@ -212,7 +238,7 @@ public class RenderShapesRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(background, height, output, shapes, width);
+    return Objects.hash(background, height, output, shapes, supersample, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -230,6 +256,7 @@ public class RenderShapesRequest {
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    output: ").append(toIndentedString(output)).append("\n");
     sb.append("    shapes: ").append(toIndentedString(shapes)).append("\n");
+    sb.append("    supersample: ").append(toIndentedString(supersample)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -249,7 +276,7 @@ public class RenderShapesRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("background", "height", "output", "shapes", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("background", "height", "output", "shapes", "supersample", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("height", "output", "shapes", "width"));

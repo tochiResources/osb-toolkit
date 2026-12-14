@@ -183,7 +183,9 @@ function rustBody(tag: string, op: Operation): string {
     case 'Image.process':
       return 'crate::Client::image_process(&options.path, &options.output, options.options)';
     case 'ImageGen.renderShapes':
-      return 'crate::Client::render_shapes(models::RenderShapesRequest {\n            background: options.background.map(|value| Some(Box::new(value))),\n            height: options.height,\n            output: options.output,\n            shapes: options.shapes,\n            width: options.width,\n        })';
+      return 'crate::Client::render_shapes(models::RenderShapesRequest {\n            background: options.background.map(|value| Some(Box::new(value))),\n            height: options.height,\n            output: options.output,\n            shapes: options.shapes,\n            supersample: options.supersample.map(Some),\n            width: options.width,\n        })';
+    case 'ImageGen.packAtlas':
+      return 'crate::Client::pack_atlas(models::AtlasRequest {\n            max_width: options.max_width,\n            output: options.output,\n            padding: options.padding.map(Some),\n            paths: options.paths,\n        })';
     case 'Media.info':
       return 'crate::Client::media_info(&options.path)';
     case 'Media.extractFrames':

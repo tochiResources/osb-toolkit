@@ -27,6 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.AtlasRequest;
+import moe.tochi.osbtk.model.AtlasResult;
 import moe.tochi.osbtk.model.ImageInfo;
 import moe.tochi.osbtk.model.RenderShapesRequest;
 
@@ -73,6 +75,133 @@ public class ImageGenAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for packAtlas
+     * @param atlasRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The packed atlas </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call packAtlasCall(@javax.annotation.Nonnull AtlasRequest atlasRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = atlasRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/ImageGen.packAtlas";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call packAtlasValidateBeforeCall(@javax.annotation.Nonnull AtlasRequest atlasRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'atlasRequest' is set
+        if (atlasRequest == null) {
+            throw new ApiException("Missing the required parameter 'atlasRequest' when calling packAtlas(Async)");
+        }
+
+        return packAtlasCall(atlasRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param atlasRequest  (required)
+     * @return AtlasResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The packed atlas </td><td>  -  </td></tr>
+     </table>
+     */
+    public AtlasResult packAtlas(@javax.annotation.Nonnull AtlasRequest atlasRequest) throws ApiException {
+        ApiResponse<AtlasResult> localVarResp = _packAtlasWithHttpInfo(atlasRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param atlasRequest  (required)
+     * @return ApiResponse&lt;AtlasResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The packed atlas </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<AtlasResult> _packAtlasWithHttpInfo(@javax.annotation.Nonnull AtlasRequest atlasRequest) throws ApiException {
+        okhttp3.Call localVarCall = packAtlasValidateBeforeCall(atlasRequest, null);
+        Type localVarReturnType = new TypeToken<AtlasResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param atlasRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The packed atlas </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call packAtlasAsync(@javax.annotation.Nonnull AtlasRequest atlasRequest, final ApiCallback<AtlasResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = packAtlasValidateBeforeCall(atlasRequest, _callback);
+        Type localVarReturnType = new TypeToken<AtlasResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for renderShapes
      * @param renderShapesRequest  (required)

@@ -25,6 +25,10 @@ public final class RenderShapesOptions {
      */
     public final List<Shape> shapes;
     /**
+     * Render at `n`x and downsample for anti-aliasing (default `1`).
+     */
+    public final Integer supersample;
+    /**
      * The canvas width in pixels.
      */
     public final Integer width;
@@ -34,6 +38,7 @@ public final class RenderShapesOptions {
         this.height = builder.height;
         this.output = builder.output;
         this.shapes = builder.shapes;
+        this.supersample = builder.supersample;
         this.width = builder.width;
     }
 
@@ -46,6 +51,7 @@ public final class RenderShapesOptions {
         private Integer height;
         private String output;
         private List<Shape> shapes;
+        private Integer supersample;
         private Integer width;
 
         public Builder background(RgbaColor value) {
@@ -65,6 +71,11 @@ public final class RenderShapesOptions {
 
         public Builder shapes(List<Shape> value) {
             this.shapes = value;
+            return this;
+        }
+
+        public Builder supersample(Integer value) {
+            this.supersample = value;
             return this;
         }
 

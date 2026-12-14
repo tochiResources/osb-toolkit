@@ -1,6 +1,6 @@
 [package]
 name = "osb-image-gen"
-description = "Image generation: draw primitive shapes (rect/rounded-rect/ellipse/circle/line/polygon) with fill and stroke onto a raster image (M25)."
+description = "Image generation: draw primitive shapes (rect/rounded-rect/ellipse/circle/line/polygon/path/text) with fill, gradient, pattern and dashed stroke, plus sprite-atlas packing (M25)."
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
@@ -11,6 +11,7 @@ authors = ["T0chi"]
 osb-core = { path = "../osb-core" }
 osb-api = { path = "../osb-api" }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif"] }
+font8x8 = "0.3"
 
 [lints]
 workspace = true

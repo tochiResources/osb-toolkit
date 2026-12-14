@@ -24,6 +24,8 @@ export const ShapeKind = {
     Circle: 'Circle',
     Line: 'Line',
     Polygon: 'Polygon',
+    Path: 'Path',
+    Text: 'Text',
 } as const;
 export type ShapeKind = typeof ShapeKind[keyof typeof ShapeKind];
 

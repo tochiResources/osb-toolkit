@@ -1501,6 +1501,11 @@ public:
         return call("ImageGen.renderShapes", request_json);
     }
 
+    /// Packs frame images into an atlas (the request JSON minus `op`).
+    Json pack_atlas(const std::string& request_json) const {
+        return call("ImageGen.packAtlas", request_json);
+    }
+
 private:
     const Library* library_;
 

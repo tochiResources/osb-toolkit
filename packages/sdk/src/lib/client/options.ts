@@ -64,6 +64,32 @@ export function isArcOptions(value: unknown): value is ArcOptions {
 }
 
 /**
+ * A sprite-atlas packing request.
+ */
+export interface AtlasOptions {
+    /**
+     * The maximum atlas width in pixels.
+     */
+    maxWidth: number;
+    /**
+     * The atlas output path.
+     */
+    output: string;
+    /**
+     * The padding between frames in pixels (default `0`).
+     */
+    padding?: number | null;
+    /**
+     * The frame image paths.
+     */
+    paths: string[];
+}
+
+export function isAtlasOptions(value: unknown): value is AtlasOptions {
+    return typeof value === 'object' && value !== null && ('maxWidth' in value && 'output' in value && 'paths' in value);
+}
+
+/**
  * A polygon boolean request.
  */
 export interface BooleanOptions {
@@ -709,6 +735,10 @@ export interface RenderShapesOptions {
      * The shapes to draw, in order.
      */
     shapes: Shape[];
+    /**
+     * Render at `n`x and downsample for anti-aliasing (default `1`).
+     */
+    supersample?: number | null;
     /**
      * The canvas width in pixels.
      */

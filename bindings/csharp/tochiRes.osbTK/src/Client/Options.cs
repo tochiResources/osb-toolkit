@@ -52,6 +52,32 @@ public sealed class ArcOptions
 }
 
 /// <summary>
+/// A sprite-atlas packing request.
+/// </summary>
+public sealed class AtlasOptions
+{
+    /// <summary>
+    /// The maximum atlas width in pixels.
+    /// </summary>
+    public int MaxWidth { get; set; }
+
+    /// <summary>
+    /// The atlas output path.
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The padding between frames in pixels (default `0`).
+    /// </summary>
+    public int? Padding { get; set; }
+
+    /// <summary>
+    /// The frame image paths.
+    /// </summary>
+    public List<string> Paths { get; set; }
+}
+
+/// <summary>
 /// A polygon boolean request.
 /// </summary>
 public sealed class BooleanOptions
@@ -681,6 +707,11 @@ public sealed class RenderShapesOptions
     /// The shapes to draw, in order.
     /// </summary>
     public List<Shape> Shapes { get; set; }
+
+    /// <summary>
+    /// Render at `n`x and downsample for anti-aliasing (default `1`).
+    /// </summary>
+    public int? Supersample { get; set; }
 
     /// <summary>
     /// The canvas width in pixels.

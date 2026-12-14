@@ -23,6 +23,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.BooleanOperation;
+import moe.tochi.osbtk.model.CurveKind;
+import moe.tochi.osbtk.model.LineCap;
+import moe.tochi.osbtk.model.LineJoin;
+import moe.tochi.osbtk.model.LinearGradient;
+import moe.tochi.osbtk.model.PatternFill;
 import moe.tochi.osbtk.model.RgbaColor;
 import moe.tochi.osbtk.model.ShapeKind;
 import moe.tochi.osbtk.model.Vector2;
@@ -57,20 +63,60 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Shape {
+  public static final String SERIALIZED_NAME_BOOLEAN_OPERATION = "booleanOperation";
+  @SerializedName(SERIALIZED_NAME_BOOLEAN_OPERATION)
+  @javax.annotation.Nullable
+  private BooleanOperation booleanOperation;
+
+  public static final String SERIALIZED_NAME_CAP = "cap";
+  @SerializedName(SERIALIZED_NAME_CAP)
+  @javax.annotation.Nullable
+  private LineCap cap;
+
   public static final String SERIALIZED_NAME_CENTER = "center";
   @SerializedName(SERIALIZED_NAME_CENTER)
   @javax.annotation.Nonnull
   private Vector2 center;
+
+  public static final String SERIALIZED_NAME_CLIP = "clip";
+  @SerializedName(SERIALIZED_NAME_CLIP)
+  @javax.annotation.Nullable
+  private List<Vector2> clip;
 
   public static final String SERIALIZED_NAME_CORNER_RADIUS = "cornerRadius";
   @SerializedName(SERIALIZED_NAME_CORNER_RADIUS)
   @javax.annotation.Nullable
   private Double cornerRadius;
 
+  public static final String SERIALIZED_NAME_CURVE_KIND = "curveKind";
+  @SerializedName(SERIALIZED_NAME_CURVE_KIND)
+  @javax.annotation.Nullable
+  private CurveKind curveKind;
+
+  public static final String SERIALIZED_NAME_DASH = "dash";
+  @SerializedName(SERIALIZED_NAME_DASH)
+  @javax.annotation.Nullable
+  private List<Double> dash;
+
   public static final String SERIALIZED_NAME_FILL = "fill";
   @SerializedName(SERIALIZED_NAME_FILL)
   @javax.annotation.Nullable
   private RgbaColor fill;
+
+  public static final String SERIALIZED_NAME_FILL_GRADIENT = "fillGradient";
+  @SerializedName(SERIALIZED_NAME_FILL_GRADIENT)
+  @javax.annotation.Nullable
+  private LinearGradient fillGradient;
+
+  public static final String SERIALIZED_NAME_FILL_PATTERN = "fillPattern";
+  @SerializedName(SERIALIZED_NAME_FILL_PATTERN)
+  @javax.annotation.Nullable
+  private PatternFill fillPattern;
+
+  public static final String SERIALIZED_NAME_JOIN = "join";
+  @SerializedName(SERIALIZED_NAME_JOIN)
+  @javax.annotation.Nullable
+  private LineJoin join;
 
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
@@ -97,8 +143,51 @@ public class Shape {
   @javax.annotation.Nullable
   private Double strokeWidth;
 
+  public static final String SERIALIZED_NAME_TEXT = "text";
+  @SerializedName(SERIALIZED_NAME_TEXT)
+  @javax.annotation.Nullable
+  private String text;
+
   public Shape() {
   }
+
+  public Shape booleanOperation(@javax.annotation.Nullable BooleanOperation booleanOperation) {
+    this.booleanOperation = booleanOperation;
+    return this;
+  }
+
+  /**
+   * The operation used to combine &#x60;points&#x60; with &#x60;clip&#x60;.
+   * @return booleanOperation
+   */
+  @javax.annotation.Nullable
+  public BooleanOperation getBooleanOperation() {
+    return booleanOperation;
+  }
+
+  public void setBooleanOperation(@javax.annotation.Nullable BooleanOperation booleanOperation) {
+    this.booleanOperation = booleanOperation;
+  }
+
+
+  public Shape cap(@javax.annotation.Nullable LineCap cap) {
+    this.cap = cap;
+    return this;
+  }
+
+  /**
+   * The stroke end cap (default &#x60;butt&#x60;).
+   * @return cap
+   */
+  @javax.annotation.Nullable
+  public LineCap getCap() {
+    return cap;
+  }
+
+  public void setCap(@javax.annotation.Nullable LineCap cap) {
+    this.cap = cap;
+  }
+
 
   public Shape center(@javax.annotation.Nonnull Vector2 center) {
     this.center = center;
@@ -106,7 +195,7 @@ public class Shape {
   }
 
   /**
-   * The centre (rect/rounded-rect/ellipse/circle).
+   * The centre (rect/rounded-rect/ellipse/circle/text).
    * @return center
    */
   @javax.annotation.Nonnull
@@ -116,6 +205,33 @@ public class Shape {
 
   public void setCenter(@javax.annotation.Nonnull Vector2 center) {
     this.center = center;
+  }
+
+
+  public Shape clip(@javax.annotation.Nullable List<Vector2> clip) {
+    this.clip = clip;
+    return this;
+  }
+
+  public Shape addClipItem(Vector2 clipItem) {
+    if (this.clip == null) {
+      this.clip = new ArrayList<>();
+    }
+    this.clip.add(clipItem);
+    return this;
+  }
+
+  /**
+   * A polygon to combine with &#x60;points&#x60; before drawing.
+   * @return clip
+   */
+  @javax.annotation.Nullable
+  public List<Vector2> getClip() {
+    return clip;
+  }
+
+  public void setClip(@javax.annotation.Nullable List<Vector2> clip) {
+    this.clip = clip;
   }
 
 
@@ -138,6 +254,52 @@ public class Shape {
   }
 
 
+  public Shape curveKind(@javax.annotation.Nullable CurveKind curveKind) {
+    this.curveKind = curveKind;
+    return this;
+  }
+
+  /**
+   * How a &#x60;Path&#x60;&#39;s points are joined (default &#x60;catmullRom&#x60;).
+   * @return curveKind
+   */
+  @javax.annotation.Nullable
+  public CurveKind getCurveKind() {
+    return curveKind;
+  }
+
+  public void setCurveKind(@javax.annotation.Nullable CurveKind curveKind) {
+    this.curveKind = curveKind;
+  }
+
+
+  public Shape dash(@javax.annotation.Nullable List<Double> dash) {
+    this.dash = dash;
+    return this;
+  }
+
+  public Shape addDashItem(Double dashItem) {
+    if (this.dash == null) {
+      this.dash = new ArrayList<>();
+    }
+    this.dash.add(dashItem);
+    return this;
+  }
+
+  /**
+   * A dash pattern as &#x60;[dash, gap]&#x60; lengths.
+   * @return dash
+   */
+  @javax.annotation.Nullable
+  public List<Double> getDash() {
+    return dash;
+  }
+
+  public void setDash(@javax.annotation.Nullable List<Double> dash) {
+    this.dash = dash;
+  }
+
+
   public Shape fill(@javax.annotation.Nullable RgbaColor fill) {
     this.fill = fill;
     return this;
@@ -154,6 +316,63 @@ public class Shape {
 
   public void setFill(@javax.annotation.Nullable RgbaColor fill) {
     this.fill = fill;
+  }
+
+
+  public Shape fillGradient(@javax.annotation.Nullable LinearGradient fillGradient) {
+    this.fillGradient = fillGradient;
+    return this;
+  }
+
+  /**
+   * A linear-gradient fill; overrides &#x60;fill&#x60;.
+   * @return fillGradient
+   */
+  @javax.annotation.Nullable
+  public LinearGradient getFillGradient() {
+    return fillGradient;
+  }
+
+  public void setFillGradient(@javax.annotation.Nullable LinearGradient fillGradient) {
+    this.fillGradient = fillGradient;
+  }
+
+
+  public Shape fillPattern(@javax.annotation.Nullable PatternFill fillPattern) {
+    this.fillPattern = fillPattern;
+    return this;
+  }
+
+  /**
+   * A pattern fill; overrides &#x60;fill&#x60;.
+   * @return fillPattern
+   */
+  @javax.annotation.Nullable
+  public PatternFill getFillPattern() {
+    return fillPattern;
+  }
+
+  public void setFillPattern(@javax.annotation.Nullable PatternFill fillPattern) {
+    this.fillPattern = fillPattern;
+  }
+
+
+  public Shape join(@javax.annotation.Nullable LineJoin join) {
+    this.join = join;
+    return this;
+  }
+
+  /**
+   * The stroke corner join (default &#x60;miter&#x60;).
+   * @return join
+   */
+  @javax.annotation.Nullable
+  public LineJoin getJoin() {
+    return join;
+  }
+
+  public void setJoin(@javax.annotation.Nullable LineJoin join) {
+    this.join = join;
   }
 
 
@@ -190,7 +409,7 @@ public class Shape {
   }
 
   /**
-   * Explicit points (line endpoints, polygon vertices).
+   * Explicit points (line endpoints, polygon/path vertices).
    * @return points
    */
   @javax.annotation.Nullable
@@ -260,6 +479,25 @@ public class Shape {
   }
 
 
+  public Shape text(@javax.annotation.Nullable String text) {
+    this.text = text;
+    return this;
+  }
+
+  /**
+   * The text payload for a &#x60;Text&#x60; shape.
+   * @return text
+   */
+  @javax.annotation.Nullable
+  public String getText() {
+    return text;
+  }
+
+  public void setText(@javax.annotation.Nullable String text) {
+    this.text = text;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -270,14 +508,23 @@ public class Shape {
       return false;
     }
     Shape shape = (Shape) o;
-    return Objects.equals(this.center, shape.center) &&
+    return Objects.equals(this.booleanOperation, shape.booleanOperation) &&
+        Objects.equals(this.cap, shape.cap) &&
+        Objects.equals(this.center, shape.center) &&
+        Objects.equals(this.clip, shape.clip) &&
         Objects.equals(this.cornerRadius, shape.cornerRadius) &&
+        Objects.equals(this.curveKind, shape.curveKind) &&
+        Objects.equals(this.dash, shape.dash) &&
         Objects.equals(this.fill, shape.fill) &&
+        Objects.equals(this.fillGradient, shape.fillGradient) &&
+        Objects.equals(this.fillPattern, shape.fillPattern) &&
+        Objects.equals(this.join, shape.join) &&
         Objects.equals(this.kind, shape.kind) &&
         Objects.equals(this.points, shape.points) &&
         Objects.equals(this.size, shape.size) &&
         Objects.equals(this.stroke, shape.stroke) &&
-        Objects.equals(this.strokeWidth, shape.strokeWidth);
+        Objects.equals(this.strokeWidth, shape.strokeWidth) &&
+        Objects.equals(this.text, shape.text);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -286,7 +533,7 @@ public class Shape {
 
   @Override
   public int hashCode() {
-    return Objects.hash(center, cornerRadius, fill, kind, points, size, stroke, strokeWidth);
+    return Objects.hash(booleanOperation, cap, center, clip, cornerRadius, curveKind, dash, fill, fillGradient, fillPattern, join, kind, points, size, stroke, strokeWidth, text);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -300,14 +547,23 @@ public class Shape {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Shape {\n");
+    sb.append("    booleanOperation: ").append(toIndentedString(booleanOperation)).append("\n");
+    sb.append("    cap: ").append(toIndentedString(cap)).append("\n");
     sb.append("    center: ").append(toIndentedString(center)).append("\n");
+    sb.append("    clip: ").append(toIndentedString(clip)).append("\n");
     sb.append("    cornerRadius: ").append(toIndentedString(cornerRadius)).append("\n");
+    sb.append("    curveKind: ").append(toIndentedString(curveKind)).append("\n");
+    sb.append("    dash: ").append(toIndentedString(dash)).append("\n");
     sb.append("    fill: ").append(toIndentedString(fill)).append("\n");
+    sb.append("    fillGradient: ").append(toIndentedString(fillGradient)).append("\n");
+    sb.append("    fillPattern: ").append(toIndentedString(fillPattern)).append("\n");
+    sb.append("    join: ").append(toIndentedString(join)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    points: ").append(toIndentedString(points)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("    stroke: ").append(toIndentedString(stroke)).append("\n");
     sb.append("    strokeWidth: ").append(toIndentedString(strokeWidth)).append("\n");
+    sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -326,7 +582,7 @@ public class Shape {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("center", "cornerRadius", "fill", "kind", "points", "size", "stroke", "strokeWidth"));
+    openapiFields = new HashSet<String>(Arrays.asList("booleanOperation", "cap", "center", "clip", "cornerRadius", "curveKind", "dash", "fill", "fillGradient", "fillPattern", "join", "kind", "points", "size", "stroke", "strokeWidth", "text"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("center", "kind", "size"));
@@ -360,11 +616,53 @@ public class Shape {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `booleanOperation`
+      if (jsonObj.get("booleanOperation") != null && !jsonObj.get("booleanOperation").isJsonNull()) {
+        BooleanOperation.validateJsonElement(jsonObj.get("booleanOperation"));
+      }
+      // validate the optional field `cap`
+      if (jsonObj.get("cap") != null && !jsonObj.get("cap").isJsonNull()) {
+        LineCap.validateJsonElement(jsonObj.get("cap"));
+      }
       // validate the required field `center`
       Vector2.validateJsonElement(jsonObj.get("center"));
+      if (jsonObj.get("clip") != null && !jsonObj.get("clip").isJsonNull()) {
+        JsonArray jsonArrayclip = jsonObj.getAsJsonArray("clip");
+        if (jsonArrayclip != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("clip").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `clip` to be an array in the JSON string but got `%s`", jsonObj.get("clip").toString()));
+          }
+
+          // validate the optional field `clip` (array)
+          for (int i = 0; i < jsonArrayclip.size(); i++) {
+            Vector2.validateJsonElement(jsonArrayclip.get(i));
+          };
+        }
+      }
+      // validate the optional field `curveKind`
+      if (jsonObj.get("curveKind") != null && !jsonObj.get("curveKind").isJsonNull()) {
+        CurveKind.validateJsonElement(jsonObj.get("curveKind"));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("dash") != null && !jsonObj.get("dash").isJsonNull() && !jsonObj.get("dash").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `dash` to be an array in the JSON string but got `%s`", jsonObj.get("dash").toString()));
+      }
       // validate the optional field `fill`
       if (jsonObj.get("fill") != null && !jsonObj.get("fill").isJsonNull()) {
         RgbaColor.validateJsonElement(jsonObj.get("fill"));
+      }
+      // validate the optional field `fillGradient`
+      if (jsonObj.get("fillGradient") != null && !jsonObj.get("fillGradient").isJsonNull()) {
+        LinearGradient.validateJsonElement(jsonObj.get("fillGradient"));
+      }
+      // validate the optional field `fillPattern`
+      if (jsonObj.get("fillPattern") != null && !jsonObj.get("fillPattern").isJsonNull()) {
+        PatternFill.validateJsonElement(jsonObj.get("fillPattern"));
+      }
+      // validate the optional field `join`
+      if (jsonObj.get("join") != null && !jsonObj.get("join").isJsonNull()) {
+        LineJoin.validateJsonElement(jsonObj.get("join"));
       }
       // validate the required field `kind`
       ShapeKind.validateJsonElement(jsonObj.get("kind"));
@@ -387,6 +685,9 @@ public class Shape {
       // validate the optional field `stroke`
       if (jsonObj.get("stroke") != null && !jsonObj.get("stroke").isJsonNull()) {
         RgbaColor.validateJsonElement(jsonObj.get("stroke"));
+      }
+      if ((jsonObj.get("text") != null && !jsonObj.get("text").isJsonNull()) && !jsonObj.get("text").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text").toString()));
       }
   }
 

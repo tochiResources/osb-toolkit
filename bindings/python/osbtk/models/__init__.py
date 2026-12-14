@@ -16,6 +16,9 @@
 from osbtk.models.animation_meta import AnimationMeta
 from osbtk.models.apply_easing_request import ApplyEasingRequest
 from osbtk.models.arc_request import ArcRequest
+from osbtk.models.atlas_frame import AtlasFrame
+from osbtk.models.atlas_request import AtlasRequest
+from osbtk.models.atlas_result import AtlasResult
 from osbtk.models.audio_duration_result import AudioDurationResult
 from osbtk.models.bake_options_input import BakeOptionsInput
 from osbtk.models.baked_command import BakedCommand
@@ -97,7 +100,10 @@ from osbtk.models.keyframe2d import Keyframe2d
 from osbtk.models.keyframe3 import Keyframe3
 from osbtk.models.layer_handle import LayerHandle
 from osbtk.models.layer_handle_request import LayerHandleRequest
+from osbtk.models.line_cap import LineCap
 from osbtk.models.line_intersect_request import LineIntersectRequest
+from osbtk.models.line_join import LineJoin
+from osbtk.models.linear_gradient import LinearGradient
 from osbtk.models.load_beatmap_result import LoadBeatmapResult
 from osbtk.models.media_info import MediaInfo
 from osbtk.models.node2d_input import Node2dInput
@@ -118,6 +124,7 @@ from osbtk.models.parameter_value_one_of1 import ParameterValueOneOf1
 from osbtk.models.parameter_value_one_of2 import ParameterValueOneOf2
 from osbtk.models.parse_osb_result import ParseOsbResult
 from osbtk.models.path_request import PathRequest
+from osbtk.models.pattern_fill import PatternFill
 from osbtk.models.point_list_result import PointListResult
 from osbtk.models.random_request import RandomRequest
 from osbtk.models.random_result import RandomResult
@@ -146,6 +153,7 @@ from osbtk.models.segment_request import SegmentRequest
 from osbtk.models.segment_reverse_depth_request import SegmentReverseDepthRequest
 from osbtk.models.shape import Shape
 from osbtk.models.shape_kind import ShapeKind
+from osbtk.models.shape_pattern_kind import ShapePatternKind
 from osbtk.models.simplify_request import SimplifyRequest
 from osbtk.models.sprite2d_input import Sprite2dInput
 from osbtk.models.sprite_count_result import SpriteCountResult

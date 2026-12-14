@@ -34,8 +34,9 @@ class RenderShapesRequest(BaseModel):
     height: Annotated[int, Field(strict=True, ge=0)] = Field(description="The canvas height in pixels.")
     output: StrictStr = Field(description="The output file path (its extension selects the format).")
     shapes: List[Shape] = Field(description="The shapes to draw, in order.")
+    supersample: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Render at `n`x and downsample for anti-aliasing (default `1`).")
     width: Annotated[int, Field(strict=True, ge=0)] = Field(description="The canvas width in pixels.")
-    __properties: ClassVar[List[str]] = ["background", "height", "output", "shapes", "width"]
+    __properties: ClassVar[List[str]] = ["background", "height", "output", "shapes", "supersample", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +91,11 @@ class RenderShapesRequest(BaseModel):
         if self.background is None and "background" in self.model_fields_set:
             _dict['background'] = None
 
+        # set to None if supersample (nullable) is None
+        # and model_fields_set contains the field
+        if self.supersample is None and "supersample" in self.model_fields_set:
+            _dict['supersample'] = None
+
         return _dict
 
     @classmethod
@@ -106,6 +112,7 @@ class RenderShapesRequest(BaseModel):
             "height": obj.get("height"),
             "output": obj.get("output"),
             "shapes": [Shape.from_dict(_item) for _item in obj["shapes"]] if obj.get("shapes") is not None else None,
+            "supersample": obj.get("supersample"),
             "width": obj.get("width")
         })
         return _obj

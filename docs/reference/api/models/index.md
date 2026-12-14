@@ -3,6 +3,9 @@
 - [AnimationMeta](./AnimationMeta.md)
 - [ApplyEasingRequest](./ApplyEasingRequest.md)
 - [ArcRequest](./ArcRequest.md)
+- [AtlasFrame](./AtlasFrame.md)
+- [AtlasRequest](./AtlasRequest.md)
+- [AtlasResult](./AtlasResult.md)
 - [AudioDurationResult](./AudioDurationResult.md)
 - [BakeOptionsInput](./BakeOptionsInput.md)
 - [BakedCommand](./BakedCommand.md)
@@ -84,7 +87,10 @@
 - [Keyframe3](./Keyframe3.md)
 - [LayerHandleRequest](./LayerHandleRequest.md)
 - [LayerHandle](./LayerHandle.md)
+- [LineCap](./LineCap.md)
 - [LineIntersectRequest](./LineIntersectRequest.md)
+- [LineJoin](./LineJoin.md)
+- [LinearGradient](./LinearGradient.md)
 - [LoadBeatmapResult](./LoadBeatmapResult.md)
 - [MediaInfo](./MediaInfo.md)
 - [Node2dInput](./Node2dInput.md)
@@ -105,6 +111,7 @@
 - [ParameterValue_oneOf_2](./ParameterValue_oneOf_2.md)
 - [ParseOsbResult](./ParseOsbResult.md)
 - [PathRequest](./PathRequest.md)
+- [PatternFill](./PatternFill.md)
 - [PointListResult](./PointListResult.md)
 - [RandomRequest](./RandomRequest.md)
 - [RandomResult](./RandomResult.md)
@@ -132,6 +139,7 @@
 - [SegmentRequest](./SegmentRequest.md)
 - [SegmentReverseDepthRequest](./SegmentReverseDepthRequest.md)
 - [ShapeKind](./ShapeKind.md)
+- [ShapePatternKind](./ShapePatternKind.md)
 - [Shape](./Shape.md)
 - [SimplifyRequest](./SimplifyRequest.md)
 - [Sprite2dInput](./Sprite2dInput.md)
@@ -170,6 +178,7 @@ directly (shown as `—`).
 | --- | --- | --- |
 | [`ApplyEasingRequest`](./ApplyEasingRequest.md) | `ApplyEasingOptions` | [`Core`](../core/Core.md) |
 | [`ArcRequest`](./ArcRequest.md) | `ArcOptions` | [`Curve`](../core/Curve.md) |
+| [`AtlasRequest`](./AtlasRequest.md) | `AtlasOptions` | [`ImageGen`](../libraries/ImageGen.md) |
 | [`BooleanRequest`](./BooleanRequest.md) | `BooleanOptions` | [`Curve`](../core/Curve.md) |
 | [`CommandRequest`](./CommandRequest.md) | `CommandOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`CreateAnimationRequest`](./CreateAnimationRequest.md) | `CreateAnimationOptions` | [`Layer`](../runtime/Layer.md) |

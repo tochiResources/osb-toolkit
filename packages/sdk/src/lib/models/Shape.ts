@@ -13,6 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PatternFill } from './PatternFill';
+import {
+    PatternFillFromJSON,
+    PatternFillFromJSONTyped,
+    PatternFillToJSON,
+    PatternFillToJSONTyped,
+} from './PatternFill';
+import type { LineJoin } from './LineJoin';
+import {
+    LineJoinFromJSON,
+    LineJoinFromJSONTyped,
+    LineJoinToJSON,
+    LineJoinToJSONTyped,
+} from './LineJoin';
+import type { LinearGradient } from './LinearGradient';
+import {
+    LinearGradientFromJSON,
+    LinearGradientFromJSONTyped,
+    LinearGradientToJSON,
+    LinearGradientToJSONTyped,
+} from './LinearGradient';
+import type { CurveKind } from './CurveKind';
+import {
+    CurveKindFromJSON,
+    CurveKindFromJSONTyped,
+    CurveKindToJSON,
+    CurveKindToJSONTyped,
+} from './CurveKind';
 import type { Vector2 } from './Vector2';
 import {
     Vector2FromJSON,
@@ -20,6 +48,20 @@ import {
     Vector2ToJSON,
     Vector2ToJSONTyped,
 } from './Vector2';
+import type { BooleanOperation } from './BooleanOperation';
+import {
+    BooleanOperationFromJSON,
+    BooleanOperationFromJSONTyped,
+    BooleanOperationToJSON,
+    BooleanOperationToJSONTyped,
+} from './BooleanOperation';
+import type { LineCap } from './LineCap';
+import {
+    LineCapFromJSON,
+    LineCapFromJSONTyped,
+    LineCapToJSON,
+    LineCapToJSONTyped,
+} from './LineCap';
 import type { ShapeKind } from './ShapeKind';
 import {
     ShapeKindFromJSON,
@@ -42,23 +84,55 @@ import {
  */
 export interface Shape {
     /**
-     * The centre (rect/rounded-rect/ellipse/circle).
+     * The operation used to combine `points` with `clip`.
+     */
+    booleanOperation?: BooleanOperation | null;
+    /**
+     * The stroke end cap (default `butt`).
+     */
+    cap?: LineCap | null;
+    /**
+     * The centre (rect/rounded-rect/ellipse/circle/text).
      */
     center: Vector2;
+    /**
+     * A polygon to combine with `points` before drawing.
+     */
+    clip?: Array<Vector2> | null;
     /**
      * The corner radius for a rounded rectangle.
      */
     cornerRadius?: number | null;
     /**
+     * How a `Path`'s points are joined (default `catmullRom`).
+     */
+    curveKind?: CurveKind | null;
+    /**
+     * A dash pattern as `[dash, gap]` lengths.
+     */
+    dash?: Array<number> | null;
+    /**
      * The fill colour.
      */
     fill?: RgbaColor | null;
+    /**
+     * A linear-gradient fill; overrides `fill`.
+     */
+    fillGradient?: LinearGradient | null;
+    /**
+     * A pattern fill; overrides `fill`.
+     */
+    fillPattern?: PatternFill | null;
+    /**
+     * The stroke corner join (default `miter`).
+     */
+    join?: LineJoin | null;
     /**
      * The shape kind.
      */
     kind: ShapeKind;
     /**
-     * Explicit points (line endpoints, polygon vertices).
+     * Explicit points (line endpoints, polygon/path vertices).
      */
     points?: Array<Vector2> | null;
     /**
@@ -73,6 +147,10 @@ export interface Shape {
      * The stroke width in pixels (default `1`).
      */
     strokeWidth?: number | null;
+    /**
+     * The text payload for a `Text` shape.
+     */
+    text?: string | null;
 }
 
 
@@ -97,14 +175,23 @@ export function ShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sha
     }
     return {
         
+        'booleanOperation': json['booleanOperation'] === undefined ? undefined : json['booleanOperation'] === null ? null : BooleanOperationFromJSON(json['booleanOperation']),
+        'cap': json['cap'] === undefined ? undefined : json['cap'] === null ? null : LineCapFromJSON(json['cap']),
         'center': Vector2FromJSON(json['center']),
+        'clip': json['clip'] === undefined ? undefined : json['clip'] === null ? null : ((json['clip'] as Array<any>).map(Vector2FromJSON)),
         'cornerRadius': json['cornerRadius'] === undefined ? undefined : json['cornerRadius'] === null ? null : json['cornerRadius'],
+        'curveKind': json['curveKind'] === undefined ? undefined : json['curveKind'] === null ? null : CurveKindFromJSON(json['curveKind']),
+        'dash': json['dash'] === undefined ? undefined : json['dash'] === null ? null : json['dash'],
         'fill': json['fill'] === undefined ? undefined : json['fill'] === null ? null : RgbaColorFromJSON(json['fill']),
+        'fillGradient': json['fillGradient'] === undefined ? undefined : json['fillGradient'] === null ? null : LinearGradientFromJSON(json['fillGradient']),
+        'fillPattern': json['fillPattern'] === undefined ? undefined : json['fillPattern'] === null ? null : PatternFillFromJSON(json['fillPattern']),
+        'join': json['join'] === undefined ? undefined : json['join'] === null ? null : LineJoinFromJSON(json['join']),
         'kind': ShapeKindFromJSON(json['kind']),
         'points': json['points'] === undefined ? undefined : json['points'] === null ? null : ((json['points'] as Array<any>).map(Vector2FromJSON)),
         'size': Vector2FromJSON(json['size']),
         'stroke': json['stroke'] === undefined ? undefined : json['stroke'] === null ? null : RgbaColorFromJSON(json['stroke']),
         'strokeWidth': json['strokeWidth'] === undefined ? undefined : json['strokeWidth'] === null ? null : json['strokeWidth'],
+        'text': json['text'] === undefined ? undefined : json['text'] === null ? null : json['text'],
     };
 }
 
@@ -119,14 +206,23 @@ export function ShapeToJSONTyped(value?: Shape | null, ignoreDiscriminator: bool
 
     return {
         
+        'booleanOperation': BooleanOperationToJSON(value['booleanOperation']),
+        'cap': LineCapToJSON(value['cap']),
         'center': Vector2ToJSON(value['center']),
+        'clip': value['clip'] == null ? undefined : ((value['clip'] as Array<any>).map(Vector2ToJSON)),
         'cornerRadius': value['cornerRadius'],
+        'curveKind': CurveKindToJSON(value['curveKind']),
+        'dash': value['dash'],
         'fill': RgbaColorToJSON(value['fill']),
+        'fillGradient': LinearGradientToJSON(value['fillGradient']),
+        'fillPattern': PatternFillToJSON(value['fillPattern']),
+        'join': LineJoinToJSON(value['join']),
         'kind': ShapeKindToJSON(value['kind']),
         'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Vector2ToJSON)),
         'size': Vector2ToJSON(value['size']),
         'stroke': RgbaColorToJSON(value['stroke']),
         'strokeWidth': value['strokeWidth'],
+        'text': value['text'],
     };
 }
 

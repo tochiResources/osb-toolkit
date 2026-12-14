@@ -71,6 +71,7 @@ pub fn exec(request: &str) -> String {
         "Image.info" => image_info_op(&value),
         "Image.process" => image_process_op(&value),
         "ImageGen.renderShapes" => render_shapes_op(&value),
+        "ImageGen.packAtlas" => pack_atlas_op(&value),
         "Media.info" => media_info_op(&value),
         "Media.extractFrames" => extract_frames_op(&value),
         "Media.encodeVideo" => encode_video_op(&value),
@@ -487,6 +488,17 @@ fn render_shapes_op(value: &Value) -> String {
     };
     match osb_image_gen::render(&request) {
         Ok(info) => to_json(&info),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn pack_atlas_op(value: &Value) -> String {
+    let request: osb_api::AtlasRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_image_gen::pack_atlas(&request) {
+        Ok(result) => to_json(&result),
         Err(error) => error_json(&error),
     }
 }

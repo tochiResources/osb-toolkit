@@ -182,16 +182,26 @@ fn renders_shapes() {
             size: Box::new(Vector2 { x: 20.0, y: 20.0 }),
             corner_radius: None,
             points: None,
+            curve_kind: None,
+            text: None,
+            clip: None,
+            boolean_operation: None,
             fill: Some(Some(Box::new(RgbaColor {
                 r: 10,
                 g: 20,
                 b: 30,
                 a: 255,
             }))),
+            fill_gradient: None,
+            fill_pattern: None,
             stroke: None,
             stroke_width: None,
+            dash: None,
+            cap: None,
+            join: None,
         }],
         output: output.to_str().unwrap().to_string(),
+        supersample: None,
     };
     let info = osb_sdk::image_gen::render_shapes(request).unwrap();
     assert_eq!(info.width, 32);

@@ -191,22 +191,56 @@ struct RgbaColor {
     int r = 0;
 };
 
+/// A two-colour linear gradient.
+struct LinearGradient {
+    /// The gradient direction in degrees (0 = left-to-right).
+    double angle = 0.0;
+    /// The colour at the gradient's start.
+    RgbaColor from = {};
+    /// The colour at the gradient's end.
+    RgbaColor to = {};
+};
+
+/// A pattern fill.
+struct PatternFill {
+    /// The pattern colour.
+    RgbaColor color = {};
+    /// The pattern kind.
+    std::string kind = "";
+    /// The pattern opacity in `0.0..=1.0`.
+    double opacity = 0.0;
+    /// The cell size in pixels.
+    double size = 0.0;
+};
+
 /// A shape to draw.
 struct Shape {
-    /// The centre (rect/rounded-rect/ellipse/circle).
+    std::optional<std::string> boolean_operation;
+    std::optional<std::string> cap;
+    /// The centre (rect/rounded-rect/ellipse/circle/text).
     sdk::Vector2 center = {};
+    /// A polygon to combine with `points` before drawing.
+    std::optional<std::vector<sdk::Vector2>> clip;
     /// The corner radius for a rounded rectangle.
     std::optional<double> corner_radius;
+    std::optional<std::string> curve_kind;
+    /// A dash pattern as `[dash, gap]` lengths.
+    std::optional<std::vector<double>> dash;
     std::optional<RgbaColor> fill;
+    std::optional<LinearGradient> fill_gradient;
+    std::optional<PatternFill> fill_pattern;
+    std::optional<std::string> join;
     /// The shape kind.
     std::string kind = "";
-    /// Explicit points (line endpoints, polygon vertices).
+    /// Explicit points (line endpoints, polygon/path vertices).
     std::optional<std::vector<sdk::Vector2>> points;
     /// The size (width and height; a circle's diameter is `size.x`).
     sdk::Vector2 size = {};
     std::optional<RgbaColor> stroke;
     /// The stroke width in pixels (default `1`).
     std::optional<double> stroke_width;
+    /// The text payload for a `Text` shape.
+    std::optional<std::string> text;
 };
 
 /// An easing evaluation request.
@@ -229,6 +263,18 @@ struct ArcOptions {
     double sweep_angle = 0.0;
     /// The number of points (default `64`).
     int count = 64;
+};
+
+/// A sprite-atlas packing request.
+struct AtlasOptions {
+    /// The frame image paths.
+    std::vector<std::string> paths = {};
+    /// The atlas output path.
+    std::string output = "";
+    /// The maximum atlas width in pixels.
+    int max_width = 0;
+    /// The padding between frames in pixels (default `0`).
+    std::optional<int> padding;
 };
 
 /// A polygon boolean request.
@@ -526,6 +572,8 @@ struct RenderShapesOptions {
     std::vector<Shape> shapes = {};
     /// The background colour (default transparent).
     std::optional<RgbaColor> background;
+    /// Render at `n`x and downsample for anti-aliasing (default `1`).
+    std::optional<int> supersample;
 };
 
 /// A `Scene2d.addChild` request: append a node to a scene's root.
@@ -679,8 +727,12 @@ inline std::string json(const ImageOutline& value);
 inline std::string json(const ImagePattern& value);
 inline std::string json(const ImageOptions& value);
 inline std::string json(const RgbaColor& value);
+inline std::string json(const LinearGradient& value);
+inline std::string json(const PatternFill& value);
 inline std::string json(const Shape& value);
 inline std::string json(const std::vector<sdk::Vector2>& value);
+inline std::string json(const std::vector<double>& value);
+inline std::string json(const std::vector<std::string>& value);
 inline std::string json(const std::vector<Shape>& value);
 
 inline std::string json(const ImageColor& value) {
@@ -859,6 +911,37 @@ inline std::string json(const RgbaColor& value) {
     return body;
 }
 
+inline std::string json(const LinearGradient& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("angle", sdk::detail::number(value.angle));
+    add("from", json(value.from));
+    add("to", json(value.to));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const PatternFill& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("kind", sdk::detail::quote(value.kind));
+    add("opacity", sdk::detail::number(value.opacity));
+    add("size", sdk::detail::number(value.size));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const Shape& value) {
     std::string body = "{";
     bool first = true;
@@ -867,14 +950,23 @@ inline std::string json(const Shape& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.boolean_operation) add("booleanOperation", sdk::detail::quote(*value.boolean_operation));
+    if (value.cap) add("cap", sdk::detail::quote(*value.cap));
     add("center", detail::vec(value.center));
+    if (value.clip) add("clip", json(*value.clip));
     if (value.corner_radius) add("cornerRadius", sdk::detail::number(*value.corner_radius));
+    if (value.curve_kind) add("curveKind", sdk::detail::quote(*value.curve_kind));
+    if (value.dash) add("dash", json(*value.dash));
     if (value.fill) add("fill", json(*value.fill));
+    if (value.fill_gradient) add("fillGradient", json(*value.fill_gradient));
+    if (value.fill_pattern) add("fillPattern", json(*value.fill_pattern));
+    if (value.join) add("join", sdk::detail::quote(*value.join));
     add("kind", sdk::detail::quote(value.kind));
     if (value.points) add("points", json(*value.points));
     add("size", detail::vec(value.size));
     if (value.stroke) add("stroke", json(*value.stroke));
     if (value.stroke_width) add("strokeWidth", sdk::detail::number(*value.stroke_width));
+    if (value.text) add("text", sdk::detail::quote(*value.text));
     body += "}";
     return body;
 }
@@ -885,10 +977,38 @@ inline std::string json(const std::vector<sdk::Vector2>& value) {
     });
 }
 
+inline std::string json(const std::vector<double>& value) {
+    return detail::array_json(value, [](const double& item) {
+        return sdk::detail::number(item);
+    });
+}
+
+inline std::string json(const std::vector<std::string>& value) {
+    return detail::array_json(value, [](const std::string& item) {
+        return sdk::detail::quote(item);
+    });
+}
+
 inline std::string json(const std::vector<Shape>& value) {
     return detail::array_json(value, [](const Shape& item) {
         return json(item);
     });
+}
+
+inline std::string request_json(const AtlasOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("paths", json(value.paths));
+    add("output", sdk::detail::quote(value.output));
+    add("maxWidth", std::to_string(value.max_width));
+    if (value.padding) add("padding", std::to_string(*value.padding));
+    body += "}";
+    return body;
 }
 
 inline std::string request_json(const EncodeVideoOptions& value) {
@@ -955,6 +1075,7 @@ inline std::string request_json(const RenderShapesOptions& value) {
     add("output", sdk::detail::quote(value.output));
     add("shapes", json(value.shapes));
     if (value.background) add("background", json(*value.background));
+    if (value.supersample) add("supersample", std::to_string(*value.supersample));
     body += "}";
     return body;
 }
@@ -1210,6 +1331,11 @@ private:
 class ImageGen {
 public:
     explicit ImageGen(const Library& library) : impl_(library) {}
+
+    /// A sprite-atlas packing request.
+    Json pack_atlas(const AtlasOptions& options) const {
+        return impl_.pack_atlas(request_json(options));
+    }
 
     /// A shape-rendering request: a canvas, a background and a shape list.
     Json render_shapes(const RenderShapesOptions& options) const {
