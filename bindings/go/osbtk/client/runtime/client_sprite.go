@@ -8,7 +8,7 @@ import (
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Sprite is the handle-bound clean sprite client.
+// Sprite is the handle-bound clean client.
 type Sprite struct {
 	api    *osbtk.SpriteService
 	layer  int32

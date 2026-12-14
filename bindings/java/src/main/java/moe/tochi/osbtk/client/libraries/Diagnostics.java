@@ -34,7 +34,7 @@ public final class Diagnostics {
      *
      * @return Diagnostics for the beatmap model
      */
-    public DiagnosticReport diagnoseBeatmap(Beatmap beatmap) throws ApiException {
+    public moe.tochi.osbtk.model.DiagnosticReport diagnoseBeatmap(Beatmap beatmap) throws ApiException {
         return diagnoseBeatmap(DiagnoseBeatmapOptions.builder().beatmap(beatmap).build());
     }
 
@@ -45,7 +45,7 @@ public final class Diagnostics {
      *
      * @return Diagnostics for the beatmap model
      */
-    public DiagnosticReport diagnoseBeatmap(DiagnoseBeatmapOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.DiagnosticReport diagnoseBeatmap(DiagnoseBeatmapOptions options) throws ApiException {
         return api.diagnoseBeatmap(new DiagnoseBeatmapRequest()
             .beatmap(options.beatmap));
     }
@@ -57,7 +57,7 @@ public final class Diagnostics {
      *
      * @return Diagnostics for an `.osb` storyboard
      */
-    public DiagnosticReport diagnoseOsb(String text) throws ApiException {
+    public moe.tochi.osbtk.model.DiagnosticReport diagnoseOsb(String text) throws ApiException {
         return diagnoseOsb(TextOptions.builder().text(text).build());
     }
 
@@ -68,7 +68,7 @@ public final class Diagnostics {
      *
      * @return Diagnostics for an `.osb` storyboard
      */
-    public DiagnosticReport diagnoseOsb(TextOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.DiagnosticReport diagnoseOsb(TextOptions options) throws ApiException {
         return api.diagnoseOsb(new TextRequest()
             .text(options.text));
     }
@@ -80,7 +80,7 @@ public final class Diagnostics {
      *
      * @return Diagnostics for an `.osu` beatmap
      */
-    public DiagnosticReport diagnoseOsu(String text) throws ApiException {
+    public moe.tochi.osbtk.model.DiagnosticReport diagnoseOsu(String text) throws ApiException {
         return diagnoseOsu(TextOptions.builder().text(text).build());
     }
 
@@ -91,7 +91,7 @@ public final class Diagnostics {
      *
      * @return Diagnostics for an `.osu` beatmap
      */
-    public DiagnosticReport diagnoseOsu(TextOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.DiagnosticReport diagnoseOsu(TextOptions options) throws ApiException {
         return api.diagnoseOsu(new TextRequest()
             .text(options.text));
     }
@@ -103,7 +103,7 @@ public final class Diagnostics {
      *
      * @return Diagnostics for the storyboard model
      */
-    public DiagnosticReport diagnoseStoryboard(Storyboard storyboard) throws ApiException {
+    public moe.tochi.osbtk.model.DiagnosticReport diagnoseStoryboard(Storyboard storyboard) throws ApiException {
         return diagnoseStoryboard(DiagnoseStoryboardOptions.builder().storyboard(storyboard).build());
     }
 
@@ -114,7 +114,7 @@ public final class Diagnostics {
      *
      * @return Diagnostics for the storyboard model
      */
-    public DiagnosticReport diagnoseStoryboard(DiagnoseStoryboardOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.DiagnosticReport diagnoseStoryboard(DiagnoseStoryboardOptions options) throws ApiException {
         return api.diagnoseStoryboard(new DiagnoseStoryboardRequest()
             .storyboard(options.storyboard));
     }

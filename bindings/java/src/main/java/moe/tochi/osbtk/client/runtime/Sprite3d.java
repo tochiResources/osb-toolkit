@@ -28,7 +28,7 @@ public final class Sprite3d {
      *
      * @return A new 3D sprite node
      */
-    public Node3dInput create(String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput create(String texturePath) throws ApiException {
         return create(Sprite3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -40,7 +40,7 @@ public final class Sprite3d {
      *
      * @return A new 3D sprite node
      */
-    public Node3dInput create(String texturePath, Boolean additive) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, Boolean additive) throws ApiException {
         return create(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).build());
     }
 
@@ -53,7 +53,7 @@ public final class Sprite3d {
      *
      * @return A new 3D sprite node
      */
-    public Node3dInput create(String texturePath, Boolean additive, Integer origin) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, Boolean additive, Integer origin) throws ApiException {
         return create(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).origin(origin).build());
     }
 
@@ -64,7 +64,7 @@ public final class Sprite3d {
      *
      * @return A new 3D sprite node
      */
-    public Node3dInput create(Sprite3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput create(Sprite3dCreateOptions options) throws ApiException {
         return api.create(new Sprite3dCreateRequest()
             .additive(options.additive)
             .origin(options.origin)

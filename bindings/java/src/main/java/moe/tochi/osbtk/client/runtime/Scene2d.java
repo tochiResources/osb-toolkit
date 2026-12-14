@@ -43,7 +43,7 @@ public final class Scene2d {
      *
      * @return The updated scene
      */
-    public Scene2dInput addChild(Node2dInput child, Scene2dInput scene) throws ApiException {
+    public moe.tochi.osbtk.model.Scene2dInput addChild(Node2dInput child, Scene2dInput scene) throws ApiException {
         return addChild(Scene2dAddChildOptions.builder().child(child).scene(scene).build());
     }
 
@@ -54,7 +54,7 @@ public final class Scene2d {
      *
      * @return The updated scene
      */
-    public Scene2dInput addChild(Scene2dAddChildOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Scene2dInput addChild(Scene2dAddChildOptions options) throws ApiException {
         return api.addChild(new Scene2dAddChildRequest()
             .child(options.child)
             .scene(options.scene));
@@ -65,7 +65,7 @@ public final class Scene2d {
      *
      * @return A new 2D camera value
      */
-    public Camera2dInput createCamera() throws ApiException {
+    public moe.tochi.osbtk.model.Camera2dInput createCamera() throws ApiException {
         return api.createCamera();
     }
 
@@ -74,7 +74,7 @@ public final class Scene2d {
      *
      * @return A new group node
      */
-    public Node2dInput createNode() throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput createNode() throws ApiException {
         return createNode(Scene2dCreateNodeOptions.builder().build());
     }
 
@@ -85,7 +85,7 @@ public final class Scene2d {
      *
      * @return A new group node
      */
-    public Node2dInput createNode(OsbLayer layer) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput createNode(OsbLayer layer) throws ApiException {
         return createNode(Scene2dCreateNodeOptions.builder().layer(layer).build());
     }
 
@@ -97,7 +97,7 @@ public final class Scene2d {
      *
      * @return A new group node
      */
-    public Node2dInput createNode(OsbLayer layer, String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput createNode(OsbLayer layer, String name) throws ApiException {
         return createNode(Scene2dCreateNodeOptions.builder().layer(layer).name(name).build());
     }
 
@@ -108,7 +108,7 @@ public final class Scene2d {
      *
      * @return A new group node
      */
-    public Node2dInput createNode(Scene2dCreateNodeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput createNode(Scene2dCreateNodeOptions options) throws ApiException {
         return api.createNode(new Scene2dCreateNodeRequest()
             .layer(options.layer)
             .name(options.name));
@@ -122,7 +122,7 @@ public final class Scene2d {
      *
      * @return A new sprite node
      */
-    public Node2dInput createSprite(OsbOrigin origin, String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput createSprite(OsbOrigin origin, String texturePath) throws ApiException {
         return createSprite(Scene2dCreateSpriteOptions.builder().origin(origin).texturePath(texturePath).build());
     }
 
@@ -135,7 +135,7 @@ public final class Scene2d {
      *
      * @return A new sprite node
      */
-    public Node2dInput createSprite(OsbOrigin origin, String texturePath, Boolean additive) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput createSprite(OsbOrigin origin, String texturePath, Boolean additive) throws ApiException {
         return createSprite(Scene2dCreateSpriteOptions.builder().origin(origin).texturePath(texturePath).additive(additive).build());
     }
 
@@ -146,7 +146,7 @@ public final class Scene2d {
      *
      * @return A new sprite node
      */
-    public Node2dInput createSprite(Scene2dCreateSpriteOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput createSprite(Scene2dCreateSpriteOptions options) throws ApiException {
         return api.createSprite(new Scene2dCreateSpriteRequest()
             .additive(options.additive)
             .origin(options.origin)
@@ -160,7 +160,7 @@ public final class Scene2d {
      *
      * @return The baked 2D storyboard
      */
-    public Storyboard generate(Scene2dInput input) throws ApiException {
+    public moe.tochi.osbtk.model.Storyboard generate(Scene2dInput input) throws ApiException {
         return generate(Scene2dGenerateOptions.builder().input(input).build());
     }
 
@@ -171,7 +171,7 @@ public final class Scene2d {
      *
      * @return The baked 2D storyboard
      */
-    public Storyboard generate(Scene2dGenerateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Storyboard generate(Scene2dGenerateOptions options) throws ApiException {
         return api.generate(new Scene2dGenerateRequest()
             .input(options.input));
     }
@@ -183,7 +183,7 @@ public final class Scene2d {
      *
      * @return The scene's keyframed span
      */
-    public Scene2dTimeRangeResult timeRange(Scene2dInput scene) throws ApiException {
+    public moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(Scene2dInput scene) throws ApiException {
         return timeRange(Scene2dTimeRangeOptions.builder().scene(scene).build());
     }
 
@@ -194,7 +194,7 @@ public final class Scene2d {
      *
      * @return The scene's keyframed span
      */
-    public Scene2dTimeRangeResult timeRange(Scene2dTimeRangeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(Scene2dTimeRangeOptions options) throws ApiException {
         return api.timeRange(new Scene2dTimeRangeRequest()
             .scene(options.scene));
     }

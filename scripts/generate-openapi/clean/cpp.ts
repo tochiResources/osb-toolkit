@@ -1211,8 +1211,11 @@ export function emitCppClean(): void {
   const contract = readContract();
   const options = new Map<string, OptionModel>();
   for (const tag of [...cppCleanTags, ...cppRuntimeTags]) {
+    const supported = (cppRuntimeTags as readonly string[]).includes(tag)
+      ? isCppRuntimeOp
+      : isCppCleanOp;
     for (const op of contract.operations.get(tag) ?? []) {
-      if (!isCppCleanOp(tag, op)) continue;
+      if (!supported(tag, op)) continue;
       const option = optionFor(contract, op);
       if (option && option.properties.length > 0) options.set(option.name, option);
     }

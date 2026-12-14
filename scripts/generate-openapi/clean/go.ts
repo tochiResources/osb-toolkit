@@ -113,9 +113,10 @@ function emitGoOptions(dir: string, contract: Contract): void {
 }
 
 function goBinding(tag: string, name: string): string {
-  if (name === 'layerHandle') return 'c.handle';
-  if (name === 'sprite') return tag === 'Sprite' ? 'c.sprite' : 'sprite';
-  return tag === 'Sprite' ? 'c.layer' : 'c.handle';
+  const spriteBound = tag === 'Sprite' || tag === 'Animation';
+  if (name === 'layerHandle') return tag === 'Layer' ? 'c.handle' : 'nil';
+  if (name === 'sprite') return spriteBound ? 'c.sprite' : 'sprite';
+  return spriteBound ? 'c.layer' : 'c.handle';
 }
 
 function goRequest(tag: string, source: string, contract: Contract): string[] {
@@ -130,6 +131,7 @@ function goRequest(tag: string, source: string, contract: Contract): string[] {
   const lines = [`body := osbtk.New${source}(${args.join(', ')})`];
   for (const property of optional) {
     if (isBindingProperty(property.name, property.property)) {
+      if (property.name === 'layerHandle' && tag !== 'Layer') continue;
       lines.push(`body.Set${pascal(property.name)}(${goBinding(tag, property.name)})`);
       continue;
     }
@@ -359,6 +361,7 @@ function emitGo(contract: Contract): void {
   for (const [tag, operations] of [...contract.operations].sort()) {
     const isLayer = tag === 'Layer';
     const isSprite = tag === 'Sprite';
+    const isBound = isSprite || tag === 'Animation';
     const section = sectionOf(tag);
     const outDir = join(dir, section);
     mkdirSync(outDir, { recursive: true });
@@ -418,8 +421,8 @@ function emitGo(contract: Contract): void {
       .join('\n\n');
     const member = isLayer
       ? `// Layer is the handle-bound clean layer client.\ntype Layer struct {\n\tapi     *osbtk.LayerService\n\tsprites *osbtk.SpriteService\n\thandle  int32\n}\n\nfunc NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {\n\treturn &Layer{api: api, sprites: sprites, handle: handle}\n}`
-      : isSprite
-        ? `// Sprite is the handle-bound clean sprite client.\ntype Sprite struct {\n\tapi    *osbtk.SpriteService\n\tlayer  int32\n\tsprite int32\n}\n\nfunc NewSprite(api *osbtk.SpriteService, layer int32, sprite int32) *Sprite {\n\treturn &Sprite{api: api, layer: layer, sprite: sprite}\n}`
+      : isBound
+        ? `// ${tag} is the handle-bound clean client.\ntype ${tag} struct {\n\tapi    *osbtk.${tag}Service\n\tlayer  int32\n\tsprite int32\n}\n\nfunc New${tag}(api *osbtk.${tag}Service, layer int32, sprite int32) *${tag} {\n\treturn &${tag}{api: api, layer: layer, sprite: sprite}\n}`
         : `// ${tag} is the clean high-level client.\ntype ${tag} struct {\n\tapi *osbtk.${tag}Service\n}\n\nfunc New${tag}(api *osbtk.${tag}Service) *${tag} {\n\treturn &${tag}{api: api}\n}`;
     const optionsImport = usesOptions
       ? '\tclean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n'
@@ -431,7 +434,39 @@ function emitGo(contract: Contract): void {
   }
 }
 
-const clientkitRuntime = new Set(['Audio', 'Generator', 'Helpers', 'Scene2d', 'Scene3d']);
+const clientkitRuntime = new Set([
+  'Audio',
+  'Generator',
+  'Helpers',
+  'Scene2d',
+  'Scene3d',
+  'Animation',
+  'Beatmap',
+  'Camera2d',
+  'Camera3d',
+  'ControlPoint',
+  'Line3d',
+  'Mesh3d',
+  'Node2d',
+  'Node3d',
+  'Object2d',
+  'Object3d',
+  'Sample',
+  'Sprite2d',
+  'Sprite3d',
+  'Triangle3d',
+]);
+const clientkitCore = new Set([
+  'Core',
+  'Curve',
+  'Parsing',
+  'Keyframe',
+  'Timeline',
+  'Color',
+  'Command',
+  'Origin',
+  'Easing',
+]);
 const runtimeLive = new Set(['Audio', 'Generator']);
 
 /** Writes the composed clean `clientkit` facade over the generated clients. */
@@ -439,7 +474,7 @@ function emitGoClientkit(contract: Contract): void {
   const tags = [...contract.operations.keys()].sort();
   const runtime = tags.filter(tag => clientkitRuntime.has(tag));
   const live = tags.filter(tag => runtimeLive.has(tag));
-  const coreTags = tags.filter(tag => tag === 'Core' || tag === 'Curve' || tag === 'Parsing');
+  const coreTags = tags.filter(tag => clientkitCore.has(tag));
   const coreExtra = coreTags.filter(tag => tag !== 'Core');
   const hasCore = coreTags.includes('Core');
   const libraries = tags.filter(
@@ -462,7 +497,13 @@ function emitGoClientkit(contract: Contract): void {
     if (hasCore) inits.push('\t\tCore: core.NewCore(api.CoreAPI),');
     for (const tag of coreExtra) inits.push(`\t\t${tag}: core.New${tag}(api.${tag}API),`);
   }
-  for (const tag of runtime) inits.push(`\t\t${tag}: cleanruntime.New${tag}(api.${tag}API),`);
+  for (const tag of runtime) {
+    if (tag === 'Animation') {
+      inits.push('\t\tAnimation: cleanruntime.NewAnimation(api.AnimationAPI, 0, 0),');
+    } else {
+      inits.push(`\t\t${tag}: cleanruntime.New${tag}(api.${tag}API),`);
+    }
+  }
   for (const tag of libraries) inits.push(`\t\t${tag}: libraries.New${tag}(api.${tag}API),`);
 
   const importLines = [

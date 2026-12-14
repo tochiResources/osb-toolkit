@@ -123,7 +123,7 @@ public final class Sprite {
      *
      * @return The sprite's initial state
      */
-    public SpriteInfo info() throws ApiException {
+    public moe.tochi.osbtk.model.SpriteInfo info() throws ApiException {
         return api.info(new HandleRequest()
             .layer(this.layer)
             .sprite(this.sprite));
@@ -186,7 +186,7 @@ public final class Sprite {
      *
      * @return The sampled sprite state
      */
-    public SpriteState stateAt(Double time) throws ApiException {
+    public moe.tochi.osbtk.model.SpriteState stateAt(Double time) throws ApiException {
         return stateAt(SpriteTimeOptions.builder().time(time).build());
     }
 
@@ -197,7 +197,7 @@ public final class Sprite {
      *
      * @return The sampled sprite state
      */
-    public SpriteState stateAt(SpriteTimeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.SpriteState stateAt(SpriteTimeOptions options) throws ApiException {
         return api.stateAt(new SpriteTimeRequest()
             .layer(this.layer)
             .sprite(this.sprite)

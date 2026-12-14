@@ -31,7 +31,7 @@ public final class Image {
      *
      * @return The image's metadata
      */
-    public ImageInfo info(String path) throws ApiException {
+    public moe.tochi.osbtk.model.ImageInfo info(String path) throws ApiException {
         return info(PathOptions.builder().path(path).build());
     }
 
@@ -42,7 +42,7 @@ public final class Image {
      *
      * @return The image's metadata
      */
-    public ImageInfo info(PathOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.ImageInfo info(PathOptions options) throws ApiException {
         return api.info(new PathRequest()
             .path(options.path));
     }
@@ -56,7 +56,7 @@ public final class Image {
      *
      * @return The processed image's metadata
      */
-    public ImageInfo process(ImageOptions options, String output, String path) throws ApiException {
+    public moe.tochi.osbtk.model.ImageInfo process(ImageOptions options, String output, String path) throws ApiException {
         return process(ImageProcessOptions.builder().options(options).output(output).path(path).build());
     }
 
@@ -67,7 +67,7 @@ public final class Image {
      *
      * @return The processed image's metadata
      */
-    public ImageInfo process(ImageProcessOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.ImageInfo process(ImageProcessOptions options) throws ApiException {
         return api.process(new ImageProcessRequest()
             .options(options.options)
             .output(options.output)

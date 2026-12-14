@@ -219,7 +219,7 @@ function rustBody(tag: string, op: Operation): string {
     case 'Scene3d.generate':
       return 'crate::Client::generate_scene3d(options.input)';
     case 'Scene3d.createNode':
-      return 'crate::Client::scene3d_create_node()';
+      return 'crate::Client::scene3d_create_node(models::Node3dCreateRequest { layer: options.layer.map(Some), name: options.name.map(Some) })';
     case 'Scene3d.createSprite':
       return 'crate::Client::scene3d_create_sprite(models::Scene3dCreateSpriteRequest {\n            additive: Some(options.additive),\n            origin: Some(options.origin),\n            texture_path: options.texture_path,\n        })';
     case 'Scene3d.addChild':

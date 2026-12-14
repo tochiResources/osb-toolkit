@@ -32,7 +32,7 @@ public final class Text {
      *
      * @return The laid-out glyphs
      */
-    public TextLayoutResult layout(GlyphAtlasInput atlas, String text) throws ApiException {
+    public moe.tochi.osbtk.model.TextLayoutResult layout(GlyphAtlasInput atlas, String text) throws ApiException {
         return layout(TextLayoutOptions.builder().atlas(atlas).text(text).build());
     }
 
@@ -45,7 +45,7 @@ public final class Text {
      *
      * @return The laid-out glyphs
      */
-    public TextLayoutResult layout(GlyphAtlasInput atlas, String text, TextOptionsInput layoutOptions) throws ApiException {
+    public moe.tochi.osbtk.model.TextLayoutResult layout(GlyphAtlasInput atlas, String text, TextOptionsInput layoutOptions) throws ApiException {
         return layout(TextLayoutOptions.builder().atlas(atlas).text(text).layoutOptions(layoutOptions).build());
     }
 
@@ -56,7 +56,7 @@ public final class Text {
      *
      * @return The laid-out glyphs
      */
-    public TextLayoutResult layout(TextLayoutOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.TextLayoutResult layout(TextLayoutOptions options) throws ApiException {
         return api.layout(new TextLayoutRequest()
             .atlas(options.atlas)
             .layoutOptions(options.layoutOptions)
@@ -71,7 +71,7 @@ public final class Text {
      *
      * @return A text node ready for a scene
      */
-    public Node3dInput plane(GlyphAtlasInput atlas, String text) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput plane(GlyphAtlasInput atlas, String text) throws ApiException {
         return plane(TextLayoutOptions.builder().atlas(atlas).text(text).build());
     }
 
@@ -84,7 +84,7 @@ public final class Text {
      *
      * @return A text node ready for a scene
      */
-    public Node3dInput plane(GlyphAtlasInput atlas, String text, TextOptionsInput layoutOptions) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput plane(GlyphAtlasInput atlas, String text, TextOptionsInput layoutOptions) throws ApiException {
         return plane(TextLayoutOptions.builder().atlas(atlas).text(text).layoutOptions(layoutOptions).build());
     }
 
@@ -95,7 +95,7 @@ public final class Text {
      *
      * @return A text node ready for a scene
      */
-    public Node3dInput plane(TextLayoutOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput plane(TextLayoutOptions options) throws ApiException {
         return api.plane(new TextLayoutRequest()
             .atlas(options.atlas)
             .layoutOptions(options.layoutOptions)

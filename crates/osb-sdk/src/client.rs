@@ -99,8 +99,14 @@ impl Client {
     }
 
     /// Creates an empty 3D node.
-    pub fn scene3d_create_node() -> Result<crate::models::Node3dInput, Error> {
-        call(json!({ "op": "Scene3d.createNode" }))
+    pub fn scene3d_create_node(
+        request: crate::models::Node3dCreateRequest,
+    ) -> Result<crate::models::Node3dInput, Error> {
+        call(json!({
+            "op": "Scene3d.createNode",
+            "layer": request.layer,
+            "name": request.name,
+        }))
     }
 
     /// Creates a 3D sprite node.

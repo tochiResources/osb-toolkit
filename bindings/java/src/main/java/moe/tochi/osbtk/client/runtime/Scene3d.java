@@ -51,7 +51,7 @@ public final class Scene3d {
      *
      * @return The updated scene
      */
-    public Scene3dInput addChild(Node3dInput child, Scene3dInput scene) throws ApiException {
+    public moe.tochi.osbtk.model.Scene3dInput addChild(Node3dInput child, Scene3dInput scene) throws ApiException {
         return addChild(Scene3dAddChildOptions.builder().child(child).scene(scene).build());
     }
 
@@ -62,7 +62,7 @@ public final class Scene3d {
      *
      * @return The updated scene
      */
-    public Scene3dInput addChild(Scene3dAddChildOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Scene3dInput addChild(Scene3dAddChildOptions options) throws ApiException {
         return api.addChild(new Scene3dAddChildRequest()
             .child(options.child)
             .scene(options.scene));
@@ -73,7 +73,7 @@ public final class Scene3d {
      *
      * @return A new 3D camera value
      */
-    public Camera3dInput createCamera() throws ApiException {
+    public moe.tochi.osbtk.model.Camera3dInput createCamera() throws ApiException {
         return createCamera(Camera3dCreateOptions.builder().build());
     }
 
@@ -84,7 +84,7 @@ public final class Scene3d {
      *
      * @return A new 3D camera value
      */
-    public Camera3dInput createCamera(Camera3dKind kind) throws ApiException {
+    public moe.tochi.osbtk.model.Camera3dInput createCamera(Camera3dKind kind) throws ApiException {
         return createCamera(Camera3dCreateOptions.builder().kind(kind).build());
     }
 
@@ -95,7 +95,7 @@ public final class Scene3d {
      *
      * @return A new 3D camera value
      */
-    public Camera3dInput createCamera(Camera3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Camera3dInput createCamera(Camera3dCreateOptions options) throws ApiException {
         return api.createCamera(new Camera3dCreateRequest()
             .kind(options.kind));
     }
@@ -107,7 +107,7 @@ public final class Scene3d {
      *
      * @return A new 3D line node
      */
-    public Node3dInput createLine(String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath) throws ApiException {
         return createLine(Line3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -119,7 +119,7 @@ public final class Scene3d {
      *
      * @return A new 3D line node
      */
-    public Node3dInput createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
         return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -132,7 +132,7 @@ public final class Scene3d {
      *
      * @return A new 3D line node
      */
-    public Node3dInput createLine(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
         return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
     }
 
@@ -143,7 +143,7 @@ public final class Scene3d {
      *
      * @return A new 3D line node
      */
-    public Node3dInput createLine(Line3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createLine(Line3dCreateOptions options) throws ApiException {
         return api.createLine(new Line3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .origin(options.origin)
@@ -155,7 +155,7 @@ public final class Scene3d {
      *
      * @return A new 3D mesh node
      */
-    public Node3dInput createMesh() throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createMesh() throws ApiException {
         return createMesh(Mesh3dCreateOptions.builder().build());
     }
 
@@ -166,7 +166,7 @@ public final class Scene3d {
      *
      * @return A new 3D mesh node
      */
-    public Node3dInput createMesh(String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createMesh(String name) throws ApiException {
         return createMesh(Mesh3dCreateOptions.builder().name(name).build());
     }
 
@@ -177,7 +177,7 @@ public final class Scene3d {
      *
      * @return A new 3D mesh node
      */
-    public Node3dInput createMesh(Mesh3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createMesh(Mesh3dCreateOptions options) throws ApiException {
         return api.createMesh(new Mesh3dCreateRequest()
             .name(options.name));
     }
@@ -187,7 +187,7 @@ public final class Scene3d {
      *
      * @return A new 3D node
      */
-    public Node3dInput createNode() throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createNode() throws ApiException {
         return createNode(Node3dCreateOptions.builder().build());
     }
 
@@ -198,7 +198,7 @@ public final class Scene3d {
      *
      * @return A new 3D node
      */
-    public Node3dInput createNode(OsbLayer layer) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createNode(OsbLayer layer) throws ApiException {
         return createNode(Node3dCreateOptions.builder().layer(layer).build());
     }
 
@@ -210,7 +210,7 @@ public final class Scene3d {
      *
      * @return A new 3D node
      */
-    public Node3dInput createNode(OsbLayer layer, String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createNode(OsbLayer layer, String name) throws ApiException {
         return createNode(Node3dCreateOptions.builder().layer(layer).name(name).build());
     }
 
@@ -221,7 +221,7 @@ public final class Scene3d {
      *
      * @return A new 3D node
      */
-    public Node3dInput createNode(Node3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createNode(Node3dCreateOptions options) throws ApiException {
         return api.createNode(new Node3dCreateRequest()
             .layer(options.layer)
             .name(options.name));
@@ -234,7 +234,7 @@ public final class Scene3d {
      *
      * @return A new 3D sprite node
      */
-    public Node3dInput createSprite(String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createSprite(String texturePath) throws ApiException {
         return createSprite(Scene3dCreateSpriteOptions.builder().texturePath(texturePath).build());
     }
 
@@ -246,7 +246,7 @@ public final class Scene3d {
      *
      * @return A new 3D sprite node
      */
-    public Node3dInput createSprite(String texturePath, Boolean additive) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createSprite(String texturePath, Boolean additive) throws ApiException {
         return createSprite(Scene3dCreateSpriteOptions.builder().texturePath(texturePath).additive(additive).build());
     }
 
@@ -259,7 +259,7 @@ public final class Scene3d {
      *
      * @return A new 3D sprite node
      */
-    public Node3dInput createSprite(String texturePath, Boolean additive, Integer origin) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createSprite(String texturePath, Boolean additive, Integer origin) throws ApiException {
         return createSprite(Scene3dCreateSpriteOptions.builder().texturePath(texturePath).additive(additive).origin(origin).build());
     }
 
@@ -270,7 +270,7 @@ public final class Scene3d {
      *
      * @return A new 3D sprite node
      */
-    public Node3dInput createSprite(Scene3dCreateSpriteOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createSprite(Scene3dCreateSpriteOptions options) throws ApiException {
         return api.createSprite(new Scene3dCreateSpriteRequest()
             .additive(options.additive)
             .origin(options.origin)
@@ -284,7 +284,7 @@ public final class Scene3d {
      *
      * @return A new 3D triangle node
      */
-    public Node3dInput createTriangle(String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath) throws ApiException {
         return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -296,7 +296,7 @@ public final class Scene3d {
      *
      * @return A new 3D triangle node
      */
-    public Node3dInput createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
         return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -309,7 +309,7 @@ public final class Scene3d {
      *
      * @return A new 3D triangle node
      */
-    public Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
         return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
     }
 
@@ -320,7 +320,7 @@ public final class Scene3d {
      *
      * @return A new 3D triangle node
      */
-    public Node3dInput createTriangle(Triangle3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(Triangle3dCreateOptions options) throws ApiException {
         return api.createTriangle(new Triangle3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .origin(options.origin)
@@ -334,7 +334,7 @@ public final class Scene3d {
      *
      * @return Baked command spans
      */
-    public BakedStoryboard generate(Scene3dInput input) throws ApiException {
+    public moe.tochi.osbtk.model.BakedStoryboard generate(Scene3dInput input) throws ApiException {
         return generate(Scene3dGenerateOptions.builder().input(input).build());
     }
 
@@ -345,7 +345,7 @@ public final class Scene3d {
      *
      * @return Baked command spans
      */
-    public BakedStoryboard generate(Scene3dGenerateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.BakedStoryboard generate(Scene3dGenerateOptions options) throws ApiException {
         return api.generate(new Scene3dGenerateRequest()
             .input(options.input));
     }
@@ -357,7 +357,7 @@ public final class Scene3d {
      *
      * @return The scene's keyframed span
      */
-    public Scene3dTimeRangeResult timeRange(Scene3dInput scene) throws ApiException {
+    public moe.tochi.osbtk.model.Scene3dTimeRangeResult timeRange(Scene3dInput scene) throws ApiException {
         return timeRange(Scene3dTimeRangeOptions.builder().scene(scene).build());
     }
 
@@ -368,7 +368,7 @@ public final class Scene3d {
      *
      * @return The scene's keyframed span
      */
-    public Scene3dTimeRangeResult timeRange(Scene3dTimeRangeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Scene3dTimeRangeResult timeRange(Scene3dTimeRangeOptions options) throws ApiException {
         return api.timeRange(new Scene3dTimeRangeRequest()
             .scene(options.scene));
     }

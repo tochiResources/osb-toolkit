@@ -993,7 +993,10 @@ impl Scene3d {
     }
 
     pub fn create_node(&self, options: Node3dCreateOptions) -> Result<models::Node3dInput, Error> {
-        crate::Client::scene3d_create_node()
+        crate::Client::scene3d_create_node(models::Node3dCreateRequest {
+            layer: options.layer.map(Some),
+            name: options.name.map(Some),
+        })
     }
 
     pub fn create_sprite(

@@ -35,7 +35,7 @@ public final class ImageGen {
      *
      * @return The packed atlas
      */
-    public AtlasResult packAtlas(Integer maxWidth, String output, List<String> paths) throws ApiException {
+    public moe.tochi.osbtk.model.AtlasResult packAtlas(Integer maxWidth, String output, List<String> paths) throws ApiException {
         return packAtlas(AtlasOptions.builder().maxWidth(maxWidth).output(output).paths(paths).build());
     }
 
@@ -49,7 +49,7 @@ public final class ImageGen {
      *
      * @return The packed atlas
      */
-    public AtlasResult packAtlas(Integer maxWidth, String output, List<String> paths, Integer padding) throws ApiException {
+    public moe.tochi.osbtk.model.AtlasResult packAtlas(Integer maxWidth, String output, List<String> paths, Integer padding) throws ApiException {
         return packAtlas(AtlasOptions.builder().maxWidth(maxWidth).output(output).paths(paths).padding(padding).build());
     }
 
@@ -60,7 +60,7 @@ public final class ImageGen {
      *
      * @return The packed atlas
      */
-    public AtlasResult packAtlas(AtlasOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.AtlasResult packAtlas(AtlasOptions options) throws ApiException {
         return api.packAtlas(new AtlasRequest()
             .maxWidth(options.maxWidth)
             .output(options.output)
@@ -78,7 +78,7 @@ public final class ImageGen {
      *
      * @return The rendered image's metadata
      */
-    public ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output) throws ApiException {
+    public moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output) throws ApiException {
         return renderShapes(RenderShapesOptions.builder().width(width).height(height).shapes(shapes).output(output).build());
     }
 
@@ -93,7 +93,7 @@ public final class ImageGen {
      *
      * @return The rendered image's metadata
      */
-    public ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background) throws ApiException {
+    public moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background) throws ApiException {
         return renderShapes(RenderShapesOptions.builder().width(width).height(height).shapes(shapes).output(output).background(background).build());
     }
 
@@ -109,7 +109,7 @@ public final class ImageGen {
      *
      * @return The rendered image's metadata
      */
-    public ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background, Integer supersample) throws ApiException {
+    public moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background, Integer supersample) throws ApiException {
         return renderShapes(RenderShapesOptions.builder().width(width).height(height).shapes(shapes).output(output).background(background).supersample(supersample).build());
     }
 
@@ -120,7 +120,7 @@ public final class ImageGen {
      *
      * @return The rendered image's metadata
      */
-    public ImageInfo renderShapes(RenderShapesOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.ImageInfo renderShapes(RenderShapesOptions options) throws ApiException {
         return api.renderShapes(new RenderShapesRequest()
             .background(options.background)
             .height(options.height)

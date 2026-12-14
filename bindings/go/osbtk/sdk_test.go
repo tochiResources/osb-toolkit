@@ -431,8 +431,9 @@ func TestDiagnostics(t *testing.T) {
 
 func TestScene3dGenerate(t *testing.T) {
 	five := 5.0
+	sprite := "sb/dot.png"
 	scene := Scene3dInput{
-		Nodes: []Node3dInput{{Sprite: "sb/dot.png"}},
+		Nodes: []Node3dInput{{Sprite: &sprite}},
 		Camera: &Camera3dInput{
 			Position: []Keyframe3{{Time: 0, Value: []float64{0, 0, five}}},
 		},

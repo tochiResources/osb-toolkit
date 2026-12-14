@@ -61,7 +61,7 @@ public final class Sample {
     public void create(CreateSampleOptions options) throws ApiException {
         api.create(new CreateSampleRequest()
             .layer(options.layer)
-            .layerHandle(this.handle)
+            .layerHandle(null)
             .path(options.path)
             .time(options.time)
             .volume(options.volume));

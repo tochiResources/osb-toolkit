@@ -209,7 +209,9 @@ function javaResult(tag: string, name: string, op: Operation): string {
     case 'unknown':
       return 'Object';
     default:
-      return info.array ? `List<${info.raw}>` : (info.raw ?? 'void');
+      return info.array
+        ? `List<moe.tochi.osbtk.model.${info.raw}>`
+        : (info.raw ? `moe.tochi.osbtk.model.${info.raw}` : 'void');
   }
 }
 
@@ -218,9 +220,10 @@ function javaRequest(tag: string, source: string, contract: Contract): string {
     .map(property => {
       let value: string;
       if (isBindingProperty(property.name, property.property)) {
-        if (property.name === 'layerHandle') value = 'this.handle';
-        else if (property.name === 'sprite') value = tag === 'Sprite' ? 'this.sprite' : 'sprite';
-        else value = tag === 'Sprite' ? 'this.layer' : 'this.handle';
+        const spriteBound = tag === 'Sprite' || tag === 'Animation';
+        if (property.name === 'layerHandle') value = tag === 'Layer' ? 'this.handle' : 'null';
+        else if (property.name === 'sprite') value = spriteBound ? 'this.sprite' : 'sprite';
+        else value = spriteBound ? 'this.layer' : 'this.handle';
       } else {
         value = `options.${property.name}`;
       }
@@ -311,7 +314,7 @@ function emitJava(contract: Contract): void {
   for (const [tag, operations] of [...contract.operations].sort()) {
     const isLayer = tag === 'Layer';
     const isSprite = tag === 'Sprite';
-    const bound = isLayer || isSprite;
+    const bound = isLayer || isSprite || tag === 'Animation';
     const section = sectionOf(tag);
     const outDir = join(dir, section);
     mkdirSync(outDir, { recursive: true });
@@ -337,7 +340,10 @@ function emitJava(contract: Contract): void {
     const imports = [
       'import moe.tochi.osbtk.ApiException;',
       `import moe.tochi.osbtk.api.${tag}API;`,
-      ...[...models].sort().map(type => `import moe.tochi.osbtk.model.${type};`),
+      ...[...models]
+        .filter(type => type !== tag)
+        .sort()
+        .map(type => `import moe.tochi.osbtk.model.${type};`),
       ...[...optionNames].sort().map(type => `import moe.tochi.osbtk.client.${type};`),
       ...(isLayer ? ['import moe.tochi.osbtk.api.SpriteAPI;'] : []),
       ...(tag === 'Sprite'
@@ -352,6 +358,8 @@ function emitJava(contract: Contract): void {
         let call = '';
         if (isLayer && op.body === 'HandleRequest') {
           args = 'int sprite';
+          call = javaRequest(tag, op.body, contract);
+        } else if (bound && op.body === 'HandleRequest') {
           call = javaRequest(tag, op.body, contract);
         } else if (option) {
           args = hasOptions ? `${option.name} options` : '';
@@ -373,7 +381,11 @@ function emitJava(contract: Contract): void {
           }
         }
         const overloads: string[] = [];
-        if (option && option.properties.length > 0) {
+        if (
+          option &&
+          option.properties.length > 0 &&
+          !option.properties.some(property => property.type === tag)
+        ) {
           const order = orderedProperties(option);
           const requiredCount = order.filter(property => property.required).length;
           const start = requiredCount === 0 ? 0 : requiredCount;
@@ -421,7 +433,7 @@ function emitJava(contract: Contract): void {
     const member = isLayer
       ? `    private final LayerAPI api;\n    private final SpriteAPI sprites;\n    private final int handle;\n\n    public Layer(LayerAPI api, SpriteAPI sprites, int handle) {\n        this.api = api;\n        this.sprites = sprites;\n        this.handle = handle;\n    }`
       : bound
-        ? `    private final SpriteAPI api;\n    private final int layer;\n    private final int sprite;\n\n    public Sprite(SpriteAPI api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
+        ? `    private final ${tag}API api;\n    private final int layer;\n    private final int sprite;\n\n    public ${tag}(${tag}API api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
         : `    private final ${tag}API api;\n\n    public ${tag}(${tag}API api) {\n        this.api = api;\n    }`;
     const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The clean \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.java`), text, 'utf8');

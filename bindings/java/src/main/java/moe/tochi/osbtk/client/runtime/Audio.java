@@ -40,7 +40,7 @@ public final class Audio {
      *
      * @return The FFT magnitudes
      */
-    public FftResult fft(String path) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path) throws ApiException {
         return fft(FftOptions.builder().path(path).build());
     }
 
@@ -52,7 +52,7 @@ public final class Audio {
      *
      * @return The FFT magnitudes
      */
-    public FftResult fft(String path, Integer magnitudes) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path, Integer magnitudes) throws ApiException {
         return fft(FftOptions.builder().path(path).magnitudes(magnitudes).build());
     }
 
@@ -65,7 +65,7 @@ public final class Audio {
      *
      * @return The FFT magnitudes
      */
-    public FftResult fft(String path, Integer magnitudes, Double time) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path, Integer magnitudes, Double time) throws ApiException {
         return fft(FftOptions.builder().path(path).magnitudes(magnitudes).time(time).build());
     }
 
@@ -76,7 +76,7 @@ public final class Audio {
      *
      * @return The FFT magnitudes
      */
-    public FftResult fft(FftOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(FftOptions options) throws ApiException {
         return api.fft(new FftRequest()
             .magnitudes(options.magnitudes)
             .path(options.path)
@@ -91,7 +91,7 @@ public final class Audio {
      *
      * @return The FFT magnitudes
      */
-    public FftResult getFft(Double time, Integer magnitudes) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes) throws ApiException {
         return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).build());
     }
 
@@ -104,7 +104,7 @@ public final class Audio {
      *
      * @return The FFT magnitudes
      */
-    public FftResult getFft(Double time, Integer magnitudes, Double cutoff) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff) throws ApiException {
         return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).build());
     }
 
@@ -118,7 +118,7 @@ public final class Audio {
      *
      * @return The FFT magnitudes
      */
-    public FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing) throws ApiException {
         return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).build());
     }
 
@@ -129,7 +129,7 @@ public final class Audio {
      *
      * @return The FFT magnitudes
      */
-    public FftResult getFft(GetFftOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(GetFftOptions options) throws ApiException {
         return api.getFft(new GetFftRequest()
             .cutoff(options.cutoff)
             .easing(options.easing)

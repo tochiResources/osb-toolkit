@@ -22,45 +22,45 @@ import (
 type Client struct {
 	API *osbtk.ClientAPI
 
-	Core    *core.Core
-	Curve   *core.Curve
-	Parsing *core.Parsing
+	Core     *core.Core
+	Color    *core.Color
+	Command  *core.Command
+	Curve    *core.Curve
+	Easing   *core.Easing
+	Keyframe *core.Keyframe
+	Origin   *core.Origin
+	Parsing  *core.Parsing
+	Timeline *core.Timeline
 
-	Audio     *cleanruntime.Audio
-	Generator *cleanruntime.Generator
-	Helpers   *cleanruntime.Helpers
-	Scene2d   *cleanruntime.Scene2d
-	Scene3d   *cleanruntime.Scene3d
+	Animation    *cleanruntime.Animation
+	Audio        *cleanruntime.Audio
+	Beatmap      *cleanruntime.Beatmap
+	Camera2d     *cleanruntime.Camera2d
+	Camera3d     *cleanruntime.Camera3d
+	ControlPoint *cleanruntime.ControlPoint
+	Generator    *cleanruntime.Generator
+	Helpers      *cleanruntime.Helpers
+	Line3d       *cleanruntime.Line3d
+	Mesh3d       *cleanruntime.Mesh3d
+	Node2d       *cleanruntime.Node2d
+	Node3d       *cleanruntime.Node3d
+	Object2d     *cleanruntime.Object2d
+	Object3d     *cleanruntime.Object3d
+	Sample       *cleanruntime.Sample
+	Scene2d      *cleanruntime.Scene2d
+	Scene3d      *cleanruntime.Scene3d
+	Sprite2d     *cleanruntime.Sprite2d
+	Sprite3d     *cleanruntime.Sprite3d
+	Triangle3d   *cleanruntime.Triangle3d
 
-	Animation    *libraries.Animation
-	Beatmap      *libraries.Beatmap
-	Camera2d     *libraries.Camera2d
-	Camera3d     *libraries.Camera3d
-	Color        *libraries.Color
-	Command      *libraries.Command
-	ControlPoint *libraries.ControlPoint
-	Diagnostics  *libraries.Diagnostics
-	Easing       *libraries.Easing
-	Image        *libraries.Image
-	ImageGen     *libraries.ImageGen
-	Keyframe     *libraries.Keyframe
-	Line3d       *libraries.Line3d
-	Media        *libraries.Media
-	Mesh3d       *libraries.Mesh3d
-	Node2d       *libraries.Node2d
-	Node3d       *libraries.Node3d
-	Object2d     *libraries.Object2d
-	Object3d     *libraries.Object3d
-	Optimize     *libraries.Optimize
-	Origin       *libraries.Origin
-	Procedural   *libraries.Procedural
-	Sample       *libraries.Sample
-	Sprite2d     *libraries.Sprite2d
-	Sprite3d     *libraries.Sprite3d
-	Subdivision  *libraries.Subdivision
-	Text         *libraries.Text
-	Timeline     *libraries.Timeline
-	Triangle3d   *libraries.Triangle3d
+	Diagnostics *libraries.Diagnostics
+	Image       *libraries.Image
+	ImageGen    *libraries.ImageGen
+	Media       *libraries.Media
+	Optimize    *libraries.Optimize
+	Procedural  *libraries.Procedural
+	Subdivision *libraries.Subdivision
+	Text        *libraries.Text
 }
 
 // New builds the stateless client over the native bridge.
@@ -72,42 +72,42 @@ func New() (*Client, error) {
 	return &Client{
 		API:          api,
 		Core:         core.NewCore(api.CoreAPI),
+		Color:        core.NewColor(api.ColorAPI),
+		Command:      core.NewCommand(api.CommandAPI),
 		Curve:        core.NewCurve(api.CurveAPI),
+		Easing:       core.NewEasing(api.EasingAPI),
+		Keyframe:     core.NewKeyframe(api.KeyframeAPI),
+		Origin:       core.NewOrigin(api.OriginAPI),
 		Parsing:      core.NewParsing(api.ParsingAPI),
+		Timeline:     core.NewTimeline(api.TimelineAPI),
+		Animation:    cleanruntime.NewAnimation(api.AnimationAPI, 0, 0),
 		Audio:        cleanruntime.NewAudio(api.AudioAPI),
+		Beatmap:      cleanruntime.NewBeatmap(api.BeatmapAPI),
+		Camera2d:     cleanruntime.NewCamera2d(api.Camera2dAPI),
+		Camera3d:     cleanruntime.NewCamera3d(api.Camera3dAPI),
+		ControlPoint: cleanruntime.NewControlPoint(api.ControlPointAPI),
 		Generator:    cleanruntime.NewGenerator(api.GeneratorAPI),
 		Helpers:      cleanruntime.NewHelpers(api.HelpersAPI),
+		Line3d:       cleanruntime.NewLine3d(api.Line3dAPI),
+		Mesh3d:       cleanruntime.NewMesh3d(api.Mesh3dAPI),
+		Node2d:       cleanruntime.NewNode2d(api.Node2dAPI),
+		Node3d:       cleanruntime.NewNode3d(api.Node3dAPI),
+		Object2d:     cleanruntime.NewObject2d(api.Object2dAPI),
+		Object3d:     cleanruntime.NewObject3d(api.Object3dAPI),
+		Sample:       cleanruntime.NewSample(api.SampleAPI),
 		Scene2d:      cleanruntime.NewScene2d(api.Scene2dAPI),
 		Scene3d:      cleanruntime.NewScene3d(api.Scene3dAPI),
-		Animation:    libraries.NewAnimation(api.AnimationAPI),
-		Beatmap:      libraries.NewBeatmap(api.BeatmapAPI),
-		Camera2d:     libraries.NewCamera2d(api.Camera2dAPI),
-		Camera3d:     libraries.NewCamera3d(api.Camera3dAPI),
-		Color:        libraries.NewColor(api.ColorAPI),
-		Command:      libraries.NewCommand(api.CommandAPI),
-		ControlPoint: libraries.NewControlPoint(api.ControlPointAPI),
+		Sprite2d:     cleanruntime.NewSprite2d(api.Sprite2dAPI),
+		Sprite3d:     cleanruntime.NewSprite3d(api.Sprite3dAPI),
+		Triangle3d:   cleanruntime.NewTriangle3d(api.Triangle3dAPI),
 		Diagnostics:  libraries.NewDiagnostics(api.DiagnosticsAPI),
-		Easing:       libraries.NewEasing(api.EasingAPI),
 		Image:        libraries.NewImage(api.ImageAPI),
 		ImageGen:     libraries.NewImageGen(api.ImageGenAPI),
-		Keyframe:     libraries.NewKeyframe(api.KeyframeAPI),
-		Line3d:       libraries.NewLine3d(api.Line3dAPI),
 		Media:        libraries.NewMedia(api.MediaAPI),
-		Mesh3d:       libraries.NewMesh3d(api.Mesh3dAPI),
-		Node2d:       libraries.NewNode2d(api.Node2dAPI),
-		Node3d:       libraries.NewNode3d(api.Node3dAPI),
-		Object2d:     libraries.NewObject2d(api.Object2dAPI),
-		Object3d:     libraries.NewObject3d(api.Object3dAPI),
 		Optimize:     libraries.NewOptimize(api.OptimizeAPI),
-		Origin:       libraries.NewOrigin(api.OriginAPI),
 		Procedural:   libraries.NewProcedural(api.ProceduralAPI),
-		Sample:       libraries.NewSample(api.SampleAPI),
-		Sprite2d:     libraries.NewSprite2d(api.Sprite2dAPI),
-		Sprite3d:     libraries.NewSprite3d(api.Sprite3dAPI),
 		Subdivision:  libraries.NewSubdivision(api.SubdivisionAPI),
 		Text:         libraries.NewText(api.TextAPI),
-		Timeline:     libraries.NewTimeline(api.TimelineAPI),
-		Triangle3d:   libraries.NewTriangle3d(api.Triangle3dAPI),
 	}, nil
 }
 

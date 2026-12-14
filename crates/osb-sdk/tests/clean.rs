@@ -81,7 +81,7 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
         .unwrap();
     let scene3d = models::Scene3dInput {
         nodes: vec![models::Node3dInput {
-            sprite: "sb/3d.png".to_string(),
+            sprite: Some("sb/3d.png".to_string()),
             scene2d: Some(Some(Box::new(scene2d))),
             ..Default::default()
         }],
@@ -113,8 +113,14 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
 #[test]
 fn builds_a_3d_scene_with_value_ops() {
     let client = Client::new();
-    let node = client.scene3d.create_node().unwrap();
-    assert_eq!(node.sprite, "");
+    let node = client
+        .scene3d
+        .create_node(Node3dCreateOptions {
+            layer: None,
+            name: None,
+        })
+        .unwrap();
+    assert!(node.sprite.is_none());
     let sprite = client
         .scene3d
         .create_sprite(Scene3dCreateSpriteOptions {

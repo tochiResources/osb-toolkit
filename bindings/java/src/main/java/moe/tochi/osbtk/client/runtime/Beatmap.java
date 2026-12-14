@@ -2,7 +2,6 @@ package moe.tochi.osbtk.client.runtime;
 
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.BeatmapAPI;
-import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.BeatmapTimeRequest;
 import moe.tochi.osbtk.model.BeatmapValueRequest;
 import moe.tochi.osbtk.model.ControlPoint;
@@ -28,18 +27,6 @@ public final class Beatmap {
     /**
      * A `Beatmap.*` value query.
      *
-     * @param beatmap The beatmap value.
-     * @param time The query time in milliseconds.
-     *
-     * @return The beat duration at the time
-     */
-    public double beatDurationAt(Beatmap beatmap, Double time) throws ApiException {
-        return beatDurationAt(BeatmapTimeOptions.builder().beatmap(beatmap).time(time).build());
-    }
-
-    /**
-     * A `Beatmap.*` value query.
-     *
      * @param options A `Beatmap.*` value query.
      *
      * @return The beat duration at the time
@@ -48,18 +35,6 @@ public final class Beatmap {
         return api.beatDurationAt(new BeatmapTimeRequest()
             .beatmap(options.beatmap)
             .time(options.time)).getValue();
-    }
-
-    /**
-     * A `Beatmap.*` value query.
-     *
-     * @param beatmap The beatmap value.
-     * @param time The query time in milliseconds.
-     *
-     * @return The BPM at the time
-     */
-    public double bpmAt(Beatmap beatmap, Double time) throws ApiException {
-        return bpmAt(BeatmapTimeOptions.builder().beatmap(beatmap).time(time).build());
     }
 
     /**
@@ -78,37 +53,14 @@ public final class Beatmap {
     /**
      * A `Beatmap.*` value query.
      *
-     * @param beatmap The beatmap value.
-     * @param time The query time in milliseconds.
-     *
-     * @return The active control point, if any
-     */
-    public OptionalControlPointResult controlPointAt(Beatmap beatmap, Double time) throws ApiException {
-        return controlPointAt(BeatmapTimeOptions.builder().beatmap(beatmap).time(time).build());
-    }
-
-    /**
-     * A `Beatmap.*` value query.
-     *
      * @param options A `Beatmap.*` value query.
      *
      * @return The active control point, if any
      */
-    public OptionalControlPointResult controlPointAt(BeatmapTimeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.OptionalControlPointResult controlPointAt(BeatmapTimeOptions options) throws ApiException {
         return api.controlPointAt(new BeatmapTimeRequest()
             .beatmap(options.beatmap)
             .time(options.time));
-    }
-
-    /**
-     * A value request carrying a beatmap.
-     *
-     * @param beatmap The beatmap model.
-     *
-     * @return The number of hit objects
-     */
-    public double hitObjectCount(Beatmap beatmap) throws ApiException {
-        return hitObjectCount(BeatmapValueOptions.builder().beatmap(beatmap).build());
     }
 
     /**
@@ -126,23 +78,11 @@ public final class Beatmap {
     /**
      * A `Beatmap.*` value query.
      *
-     * @param beatmap The beatmap value.
-     * @param time The query time in milliseconds.
-     *
-     * @return The active red timing point
-     */
-    public ControlPoint timingPointAt(Beatmap beatmap, Double time) throws ApiException {
-        return timingPointAt(BeatmapTimeOptions.builder().beatmap(beatmap).time(time).build());
-    }
-
-    /**
-     * A `Beatmap.*` value query.
-     *
      * @param options A `Beatmap.*` value query.
      *
      * @return The active red timing point
      */
-    public ControlPoint timingPointAt(BeatmapTimeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.ControlPoint timingPointAt(BeatmapTimeOptions options) throws ApiException {
         return api.timingPointAt(new BeatmapTimeRequest()
             .beatmap(options.beatmap)
             .time(options.time));

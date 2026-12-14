@@ -62,7 +62,7 @@ public final class Generator {
      *
      * @return The loaded beatmap, or null
      */
-    public Beatmap beatmap() throws ApiException {
+    public moe.tochi.osbtk.model.Beatmap beatmap() throws ApiException {
         return api.beatmap();
     }
 
@@ -89,7 +89,7 @@ public final class Generator {
      *
      * @return The active control point, or null
      */
-    public ControlPoint controlPointAt(Double time) throws ApiException {
+    public moe.tochi.osbtk.model.ControlPoint controlPointAt(Double time) throws ApiException {
         return controlPointAt(TimeOptions.builder().time(time).build());
     }
 
@@ -100,7 +100,7 @@ public final class Generator {
      *
      * @return The active control point, or null
      */
-    public ControlPoint controlPointAt(TimeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.ControlPoint controlPointAt(TimeOptions options) throws ApiException {
         return api.controlPointAt(new TimeRequest()
             .time(options.time));
     }
@@ -112,7 +112,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D camera value
      */
-    public SceneCameraValue createCamera(SceneKind dimension) throws ApiException {
+    public moe.tochi.osbtk.model.SceneCameraValue createCamera(SceneKind dimension) throws ApiException {
         return createCamera(GeneratorCameraCreateOptions.builder().dimension(dimension).build());
     }
 
@@ -124,7 +124,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D camera value
      */
-    public SceneCameraValue createCamera(SceneKind dimension, Camera3dKind kind) throws ApiException {
+    public moe.tochi.osbtk.model.SceneCameraValue createCamera(SceneKind dimension, Camera3dKind kind) throws ApiException {
         return createCamera(GeneratorCameraCreateOptions.builder().dimension(dimension).kind(kind).build());
     }
 
@@ -135,7 +135,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D camera value
      */
-    public SceneCameraValue createCamera(GeneratorCameraCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.SceneCameraValue createCamera(GeneratorCameraCreateOptions options) throws ApiException {
         return api.createCamera(new GeneratorCameraCreateRequest()
             .dimension(options.dimension)
             .kind(options.kind));
@@ -171,7 +171,7 @@ public final class Generator {
      *
      * @return A new 3D line node
      */
-    public Node3dInput createLine(String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath) throws ApiException {
         return createLine(Line3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -183,7 +183,7 @@ public final class Generator {
      *
      * @return A new 3D line node
      */
-    public Node3dInput createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
         return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -196,7 +196,7 @@ public final class Generator {
      *
      * @return A new 3D line node
      */
-    public Node3dInput createLine(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
         return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
     }
 
@@ -207,7 +207,7 @@ public final class Generator {
      *
      * @return A new 3D line node
      */
-    public Node3dInput createLine(Line3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createLine(Line3dCreateOptions options) throws ApiException {
         return api.createLine(new Line3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .origin(options.origin)
@@ -219,7 +219,7 @@ public final class Generator {
      *
      * @return A new 3D mesh node
      */
-    public Node3dInput createMesh() throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createMesh() throws ApiException {
         return createMesh(Mesh3dCreateOptions.builder().build());
     }
 
@@ -230,7 +230,7 @@ public final class Generator {
      *
      * @return A new 3D mesh node
      */
-    public Node3dInput createMesh(String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createMesh(String name) throws ApiException {
         return createMesh(Mesh3dCreateOptions.builder().name(name).build());
     }
 
@@ -241,7 +241,7 @@ public final class Generator {
      *
      * @return A new 3D mesh node
      */
-    public Node3dInput createMesh(Mesh3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createMesh(Mesh3dCreateOptions options) throws ApiException {
         return api.createMesh(new Mesh3dCreateRequest()
             .name(options.name));
     }
@@ -253,7 +253,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D node value
      */
-    public SceneNodeValue createNode(SceneKind dimension) throws ApiException {
+    public moe.tochi.osbtk.model.SceneNodeValue createNode(SceneKind dimension) throws ApiException {
         return createNode(GeneratorNodeCreateOptions.builder().dimension(dimension).build());
     }
 
@@ -265,7 +265,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D node value
      */
-    public SceneNodeValue createNode(SceneKind dimension, OsbLayer layer) throws ApiException {
+    public moe.tochi.osbtk.model.SceneNodeValue createNode(SceneKind dimension, OsbLayer layer) throws ApiException {
         return createNode(GeneratorNodeCreateOptions.builder().dimension(dimension).layer(layer).build());
     }
 
@@ -278,7 +278,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D node value
      */
-    public SceneNodeValue createNode(SceneKind dimension, OsbLayer layer, String name) throws ApiException {
+    public moe.tochi.osbtk.model.SceneNodeValue createNode(SceneKind dimension, OsbLayer layer, String name) throws ApiException {
         return createNode(GeneratorNodeCreateOptions.builder().dimension(dimension).layer(layer).name(name).build());
     }
 
@@ -289,7 +289,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D node value
      */
-    public SceneNodeValue createNode(GeneratorNodeCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.SceneNodeValue createNode(GeneratorNodeCreateOptions options) throws ApiException {
         return api.createNode(new GeneratorNodeCreateRequest()
             .dimension(options.dimension)
             .layer(options.layer)
@@ -303,7 +303,7 @@ public final class Generator {
      *
      * @return An empty scene value
      */
-    public SceneInput createScene(SceneKind kind) throws ApiException {
+    public moe.tochi.osbtk.model.SceneInput createScene(SceneKind kind) throws ApiException {
         return createScene(SceneCreateOptions.builder().kind(kind).build());
     }
 
@@ -314,7 +314,7 @@ public final class Generator {
      *
      * @return An empty scene value
      */
-    public SceneInput createScene(SceneCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.SceneInput createScene(SceneCreateOptions options) throws ApiException {
         return api.createScene(new SceneCreateRequest()
             .kind(options.kind));
     }
@@ -350,7 +350,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D sprite node value
      */
-    public SceneNodeValue createSprite(SceneKind dimension, String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.SceneNodeValue createSprite(SceneKind dimension, String texturePath) throws ApiException {
         return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).build());
     }
 
@@ -363,7 +363,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D sprite node value
      */
-    public SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive) throws ApiException {
+    public moe.tochi.osbtk.model.SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive) throws ApiException {
         return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).build());
     }
 
@@ -377,7 +377,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D sprite node value
      */
-    public SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, OsbOrigin origin) throws ApiException {
+    public moe.tochi.osbtk.model.SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, OsbOrigin origin) throws ApiException {
         return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).origin(origin).build());
     }
 
@@ -392,7 +392,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D sprite node value
      */
-    public SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, OsbOrigin origin, Integer origin3d) throws ApiException {
+    public moe.tochi.osbtk.model.SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, OsbOrigin origin, Integer origin3d) throws ApiException {
         return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).origin(origin).origin3d(origin3d).build());
     }
 
@@ -403,7 +403,7 @@ public final class Generator {
      *
      * @return A new 2D or 3D sprite node value
      */
-    public SceneNodeValue createSprite(GeneratorSpriteCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.SceneNodeValue createSprite(GeneratorSpriteCreateOptions options) throws ApiException {
         return api.createSprite(new GeneratorSpriteCreateRequest()
             .additive(options.additive)
             .dimension(options.dimension)
@@ -419,7 +419,7 @@ public final class Generator {
      *
      * @return A new 3D triangle node
      */
-    public Node3dInput createTriangle(String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath) throws ApiException {
         return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -431,7 +431,7 @@ public final class Generator {
      *
      * @return A new 3D triangle node
      */
-    public Node3dInput createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
         return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -444,7 +444,7 @@ public final class Generator {
      *
      * @return A new 3D triangle node
      */
-    public Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
         return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
     }
 
@@ -455,7 +455,7 @@ public final class Generator {
      *
      * @return A new 3D triangle node
      */
-    public Node3dInput createTriangle(Triangle3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(Triangle3dCreateOptions options) throws ApiException {
         return api.createTriangle(new Triangle3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .origin(options.origin)
@@ -469,7 +469,7 @@ public final class Generator {
      *
      * @return An empty world value
      */
-    public SceneInput createWorld(SceneKind kind) throws ApiException {
+    public moe.tochi.osbtk.model.SceneInput createWorld(SceneKind kind) throws ApiException {
         return createWorld(SceneCreateOptions.builder().kind(kind).build());
     }
 
@@ -480,7 +480,7 @@ public final class Generator {
      *
      * @return An empty world value
      */
-    public SceneInput createWorld(SceneCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.SceneInput createWorld(SceneCreateOptions options) throws ApiException {
         return api.createWorld(new SceneCreateRequest()
             .kind(options.kind));
     }
@@ -490,7 +490,7 @@ public final class Generator {
      *
      * @return The built storyboard model
      */
-    public Storyboard generate() throws ApiException {
+    public moe.tochi.osbtk.model.Storyboard generate() throws ApiException {
         return api.generate();
     }
 
@@ -501,7 +501,7 @@ public final class Generator {
      *
      * @return The baked storyboard model
      */
-    public Storyboard generateScene(SceneInput scene) throws ApiException {
+    public moe.tochi.osbtk.model.Storyboard generateScene(SceneInput scene) throws ApiException {
         return generateScene(SceneGenerateOptions.builder().scene(scene).build());
     }
 
@@ -512,7 +512,7 @@ public final class Generator {
      *
      * @return The baked storyboard model
      */
-    public Storyboard generateScene(SceneGenerateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Storyboard generateScene(SceneGenerateOptions options) throws ApiException {
         return api.generateScene(new SceneGenerateRequest()
             .scene(options.scene));
     }
@@ -593,7 +593,7 @@ public final class Generator {
      *
      * @return A summary of the loaded beatmap
      */
-    public LoadBeatmapResult loadBeatmap(String text) throws ApiException {
+    public moe.tochi.osbtk.model.LoadBeatmapResult loadBeatmap(String text) throws ApiException {
         return loadBeatmap(TextOptions.builder().text(text).build());
     }
 
@@ -604,7 +604,7 @@ public final class Generator {
      *
      * @return A summary of the loaded beatmap
      */
-    public LoadBeatmapResult loadBeatmap(TextOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.LoadBeatmapResult loadBeatmap(TextOptions options) throws ApiException {
         return api.loadBeatmap(new TextRequest()
             .text(options.text));
     }
@@ -657,7 +657,7 @@ public final class Generator {
      *
      * @return The built storyboard model
      */
-    public Storyboard storyboard() throws ApiException {
+    public moe.tochi.osbtk.model.Storyboard storyboard() throws ApiException {
         return api.storyboard();
     }
 
@@ -668,7 +668,7 @@ public final class Generator {
      *
      * @return The active red timing point
      */
-    public ControlPoint timingPointAt(Double time) throws ApiException {
+    public moe.tochi.osbtk.model.ControlPoint timingPointAt(Double time) throws ApiException {
         return timingPointAt(TimeOptions.builder().time(time).build());
     }
 
@@ -679,7 +679,7 @@ public final class Generator {
      *
      * @return The active red timing point
      */
-    public ControlPoint timingPointAt(TimeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.ControlPoint timingPointAt(TimeOptions options) throws ApiException {
         return api.timingPointAt(new TimeRequest()
             .time(options.time));
     }

@@ -36,7 +36,7 @@ public final class Optimize {
      *
      * @return The optimized `.osb` text and stats
      */
-    public OptimizeResult optimizeOsb(OptimizeOptionsInput options, String text) throws ApiException {
+    public moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptionsInput options, String text) throws ApiException {
         return optimizeOsb(OptimizeOptions.builder().options(options).text(text).build());
     }
 
@@ -47,7 +47,7 @@ public final class Optimize {
      *
      * @return The optimized `.osb` text and stats
      */
-    public OptimizeResult optimizeOsb(OptimizeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptions options) throws ApiException {
         return api.optimizeOsb(new OptimizeRequest()
             .options(options.options)
             .text(options.text));
@@ -60,7 +60,7 @@ public final class Optimize {
      *
      * @return The optimized `.osu` text and stats
      */
-    public OptimizeOsuResult optimizeOsu(String text) throws ApiException {
+    public moe.tochi.osbtk.model.OptimizeOsuResult optimizeOsu(String text) throws ApiException {
         return optimizeOsu(OptimizeOsuOptions.builder().text(text).build());
     }
 
@@ -71,7 +71,7 @@ public final class Optimize {
      *
      * @return The optimized `.osu` text and stats
      */
-    public OptimizeOsuResult optimizeOsu(OptimizeOsuOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.OptimizeOsuResult optimizeOsu(OptimizeOsuOptions options) throws ApiException {
         return api.optimizeOsu(new OptimizeOsuRequest()
             .text(options.text));
     }
@@ -84,7 +84,7 @@ public final class Optimize {
      *
      * @return The optimized `.osb` text and stats
      */
-    public OptimizeResult optimizeStoryboard(OptimizeOptionsInput options, Storyboard storyboard) throws ApiException {
+    public moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeOptionsInput options, Storyboard storyboard) throws ApiException {
         return optimizeStoryboard(OptimizeStoryboardOptions.builder().options(options).storyboard(storyboard).build());
     }
 
@@ -95,7 +95,7 @@ public final class Optimize {
      *
      * @return The optimized `.osb` text and stats
      */
-    public OptimizeResult optimizeStoryboard(OptimizeStoryboardOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeStoryboardOptions options) throws ApiException {
         return api.optimizeStoryboard(new OptimizeStoryboardRequest()
             .options(options.options)
             .storyboard(options.storyboard));

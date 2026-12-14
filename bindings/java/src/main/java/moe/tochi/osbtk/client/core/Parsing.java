@@ -41,7 +41,7 @@ public final class Parsing {
      *
      * @return The serialized .osu text
      */
-    public ExportOsuResult exportOsu(Beatmap beatmap) throws ApiException {
+    public moe.tochi.osbtk.model.ExportOsuResult exportOsu(Beatmap beatmap) throws ApiException {
         return exportOsu(ExportOsuOptions.builder().beatmap(beatmap).build());
     }
 
@@ -52,7 +52,7 @@ public final class Parsing {
      *
      * @return The serialized .osu text
      */
-    public ExportOsuResult exportOsu(ExportOsuOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.ExportOsuResult exportOsu(ExportOsuOptions options) throws ApiException {
         return api.exportOsu(new ExportOsuRequest()
             .beatmap(options.beatmap));
     }
@@ -65,7 +65,7 @@ public final class Parsing {
      *
      * @return The written archive manifest
      */
-    public OszManifest exportOsz(List<String> files, String output) throws ApiException {
+    public moe.tochi.osbtk.model.OszManifest exportOsz(List<String> files, String output) throws ApiException {
         return exportOsz(OszExportOptions.builder().files(files).output(output).build());
     }
 
@@ -76,7 +76,7 @@ public final class Parsing {
      *
      * @return The written archive manifest
      */
-    public OszManifest exportOsz(OszExportOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.OszManifest exportOsz(OszExportOptions options) throws ApiException {
         return api.exportOsz(new OszExportRequest()
             .files(options.files)
             .output(options.output));
@@ -90,7 +90,7 @@ public final class Parsing {
      *
      * @return The extracted archive manifest
      */
-    public OszManifest importOsz(String outputDir, String path) throws ApiException {
+    public moe.tochi.osbtk.model.OszManifest importOsz(String outputDir, String path) throws ApiException {
         return importOsz(OszImportOptions.builder().outputDir(outputDir).path(path).build());
     }
 
@@ -101,7 +101,7 @@ public final class Parsing {
      *
      * @return The extracted archive manifest
      */
-    public OszManifest importOsz(OszImportOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.OszManifest importOsz(OszImportOptions options) throws ApiException {
         return api.importOsz(new OszImportRequest()
             .outputDir(options.outputDir)
             .path(options.path));
@@ -114,7 +114,7 @@ public final class Parsing {
      *
      * @return The storyboard summary
      */
-    public ParseOsbResult parseOsb(String text) throws ApiException {
+    public moe.tochi.osbtk.model.ParseOsbResult parseOsb(String text) throws ApiException {
         return parseOsb(TextOptions.builder().text(text).build());
     }
 
@@ -125,7 +125,7 @@ public final class Parsing {
      *
      * @return The storyboard summary
      */
-    public ParseOsbResult parseOsb(TextOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.ParseOsbResult parseOsb(TextOptions options) throws ApiException {
         return api.parseOsb(new TextRequest()
             .text(options.text));
     }
@@ -137,7 +137,7 @@ public final class Parsing {
      *
      * @return The parsed beatmap
      */
-    public Beatmap parseOsu(String text) throws ApiException {
+    public moe.tochi.osbtk.model.Beatmap parseOsu(String text) throws ApiException {
         return parseOsu(TextOptions.builder().text(text).build());
     }
 
@@ -148,7 +148,7 @@ public final class Parsing {
      *
      * @return The parsed beatmap
      */
-    public Beatmap parseOsu(TextOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Beatmap parseOsu(TextOptions options) throws ApiException {
         return api.parseOsu(new TextRequest()
             .text(options.text));
     }
@@ -161,7 +161,7 @@ public final class Parsing {
      *
      * @return The simplified polyline
      */
-    public PointListResult simplify(List<Vector2> points, Double tolerance) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult simplify(List<Vector2> points, Double tolerance) throws ApiException {
         return simplify(SimplifyOptions.builder().points(points).tolerance(tolerance).build());
     }
 
@@ -172,7 +172,7 @@ public final class Parsing {
      *
      * @return The simplified polyline
      */
-    public PointListResult simplify(SimplifyOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult simplify(SimplifyOptions options) throws ApiException {
         return api.simplify(new SimplifyRequest()
             .points(options.points)
             .tolerance(options.tolerance));

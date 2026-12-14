@@ -57,7 +57,7 @@ public final class Curve {
      *
      * @return Points along a circular arc
      */
-    public PointListResult arc(Vector2 center, Double radius, Double startAngle, Double sweepAngle) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult arc(Vector2 center, Double radius, Double startAngle, Double sweepAngle) throws ApiException {
         return arc(ArcOptions.builder().center(center).radius(radius).startAngle(startAngle).sweepAngle(sweepAngle).build());
     }
 
@@ -72,7 +72,7 @@ public final class Curve {
      *
      * @return Points along a circular arc
      */
-    public PointListResult arc(Vector2 center, Double radius, Double startAngle, Double sweepAngle, Integer count) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult arc(Vector2 center, Double radius, Double startAngle, Double sweepAngle, Integer count) throws ApiException {
         return arc(ArcOptions.builder().center(center).radius(radius).startAngle(startAngle).sweepAngle(sweepAngle).count(count).build());
     }
 
@@ -83,7 +83,7 @@ public final class Curve {
      *
      * @return Points along a circular arc
      */
-    public PointListResult arc(ArcOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult arc(ArcOptions options) throws ApiException {
         return api.arc(new ArcRequest()
             .center(options.center)
             .count(options.count)
@@ -101,7 +101,7 @@ public final class Curve {
      *
      * @return The resulting contours
      */
-    public ContourListResult booleanOp(List<Vector2> clip, BooleanOperation operation, List<Vector2> subject) throws ApiException {
+    public moe.tochi.osbtk.model.ContourListResult booleanOp(List<Vector2> clip, BooleanOperation operation, List<Vector2> subject) throws ApiException {
         return booleanOp(BooleanOptions.builder().clip(clip).operation(operation).subject(subject).build());
     }
 
@@ -112,7 +112,7 @@ public final class Curve {
      *
      * @return The resulting contours
      */
-    public ContourListResult booleanOp(BooleanOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.ContourListResult booleanOp(BooleanOptions options) throws ApiException {
         return api.callBoolean(new BooleanRequest()
             .clip(options.clip)
             .operation(options.operation)
@@ -126,7 +126,7 @@ public final class Curve {
      *
      * @return The curve's axis-aligned bounding box
      */
-    public Box2 boundingBox(CurveSpec curve) throws ApiException {
+    public moe.tochi.osbtk.model.Box2 boundingBox(CurveSpec curve) throws ApiException {
         return boundingBox(CurveOptions.builder().curve(curve).build());
     }
 
@@ -137,7 +137,7 @@ public final class Curve {
      *
      * @return The curve's axis-aligned bounding box
      */
-    public Box2 boundingBox(CurveOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Box2 boundingBox(CurveOptions options) throws ApiException {
         return api.boundingBox(new CurveRequest()
             .curve(options.curve));
     }
@@ -215,7 +215,7 @@ public final class Curve {
      *
      * @return Points around an ellipse
      */
-    public PointListResult ellipse(Vector2 center, Double radiusX, Double radiusY) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult ellipse(Vector2 center, Double radiusX, Double radiusY) throws ApiException {
         return ellipse(EllipseOptions.builder().center(center).radiusX(radiusX).radiusY(radiusY).build());
     }
 
@@ -229,7 +229,7 @@ public final class Curve {
      *
      * @return Points around an ellipse
      */
-    public PointListResult ellipse(Vector2 center, Double radiusX, Double radiusY, Integer count) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult ellipse(Vector2 center, Double radiusX, Double radiusY, Integer count) throws ApiException {
         return ellipse(EllipseOptions.builder().center(center).radiusX(radiusX).radiusY(radiusY).count(count).build());
     }
 
@@ -240,7 +240,7 @@ public final class Curve {
      *
      * @return Points around an ellipse
      */
-    public PointListResult ellipse(EllipseOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult ellipse(EllipseOptions options) throws ApiException {
         return api.ellipse(new EllipseRequest()
             .center(options.center)
             .count(options.count)
@@ -256,7 +256,7 @@ public final class Curve {
      *
      * @return The fitted cubic Bézier segments
      */
-    public FitResult fit(List<Vector2> points, Double tolerance) throws ApiException {
+    public moe.tochi.osbtk.model.FitResult fit(List<Vector2> points, Double tolerance) throws ApiException {
         return fit(FitOptions.builder().points(points).tolerance(tolerance).build());
     }
 
@@ -267,7 +267,7 @@ public final class Curve {
      *
      * @return The fitted cubic Bézier segments
      */
-    public FitResult fit(FitOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.FitResult fit(FitOptions options) throws ApiException {
         return api.fit(new FitRequest()
             .points(options.points)
             .tolerance(options.tolerance));
@@ -280,7 +280,7 @@ public final class Curve {
      *
      * @return The flattened polyline
      */
-    public PointListResult flatten(CurveSpec curve) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult flatten(CurveSpec curve) throws ApiException {
         return flatten(CurveOptions.builder().curve(curve).build());
     }
 
@@ -291,7 +291,7 @@ public final class Curve {
      *
      * @return The flattened polyline
      */
-    public PointListResult flatten(CurveOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult flatten(CurveOptions options) throws ApiException {
         return api.flatten(new CurveRequest()
             .curve(options.curve));
     }
@@ -356,7 +356,7 @@ public final class Curve {
      *
      * @return The unit normal at `t`
      */
-    public Vector2 normal(CurveSpec curve, Double t) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 normal(CurveSpec curve, Double t) throws ApiException {
         return normal(CurvePointOptions.builder().curve(curve).t(t).build());
     }
 
@@ -369,7 +369,7 @@ public final class Curve {
      *
      * @return The unit normal at `t`
      */
-    public Vector2 normal(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 normal(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
         return normal(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
     }
 
@@ -380,7 +380,7 @@ public final class Curve {
      *
      * @return The unit normal at `t`
      */
-    public Vector2 normal(CurvePointOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 normal(CurvePointOptions options) throws ApiException {
         return api.normal(new CurvePointRequest()
             .byArcLength(options.byArcLength)
             .curve(options.curve)
@@ -395,7 +395,7 @@ public final class Curve {
      *
      * @return The polyline offset along the curve's normal
      */
-    public PointListResult offset(CurveSpec curve, Double distance) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult offset(CurveSpec curve, Double distance) throws ApiException {
         return offset(CurveOffsetOptions.builder().curve(curve).distance(distance).build());
     }
 
@@ -406,7 +406,7 @@ public final class Curve {
      *
      * @return The polyline offset along the curve's normal
      */
-    public PointListResult offset(CurveOffsetOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult offset(CurveOffsetOptions options) throws ApiException {
         return api.offset(new CurveOffsetRequest()
             .curve(options.curve)
             .distance(options.distance));
@@ -420,7 +420,7 @@ public final class Curve {
      *
      * @return The point at `t`, parametrically or by arc length
      */
-    public Vector2 point(CurveSpec curve, Double t) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 point(CurveSpec curve, Double t) throws ApiException {
         return point(CurvePointOptions.builder().curve(curve).t(t).build());
     }
 
@@ -433,7 +433,7 @@ public final class Curve {
      *
      * @return The point at `t`, parametrically or by arc length
      */
-    public Vector2 point(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 point(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
         return point(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
     }
 
@@ -444,7 +444,7 @@ public final class Curve {
      *
      * @return The point at `t`, parametrically or by arc length
      */
-    public Vector2 point(CurvePointOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 point(CurvePointOptions options) throws ApiException {
         return api.point(new CurvePointRequest()
             .byArcLength(options.byArcLength)
             .curve(options.curve)
@@ -459,7 +459,7 @@ public final class Curve {
      *
      * @return `count` points along the curve
      */
-    public PointListResult sample(Integer count, CurveSpec curve) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult sample(Integer count, CurveSpec curve) throws ApiException {
         return sample(CurveSampleOptions.builder().count(count).curve(curve).build());
     }
 
@@ -472,7 +472,7 @@ public final class Curve {
      *
      * @return `count` points along the curve
      */
-    public PointListResult sample(Integer count, CurveSpec curve, Boolean byArcLength) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult sample(Integer count, CurveSpec curve, Boolean byArcLength) throws ApiException {
         return sample(CurveSampleOptions.builder().count(count).curve(curve).byArcLength(byArcLength).build());
     }
 
@@ -483,7 +483,7 @@ public final class Curve {
      *
      * @return `count` points along the curve
      */
-    public PointListResult sample(CurveSampleOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult sample(CurveSampleOptions options) throws ApiException {
         return api.sample(new CurveSampleRequest()
             .byArcLength(options.byArcLength)
             .count(options.count)
@@ -498,7 +498,7 @@ public final class Curve {
      *
      * @return The closed stroke outline
      */
-    public PointListResult stroke(List<Vector2> points, Double width) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult stroke(List<Vector2> points, Double width) throws ApiException {
         return stroke(StrokeOptions.builder().points(points).width(width).build());
     }
 
@@ -511,7 +511,7 @@ public final class Curve {
      *
      * @return The closed stroke outline
      */
-    public PointListResult stroke(List<Vector2> points, Double width, Boolean closed) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult stroke(List<Vector2> points, Double width, Boolean closed) throws ApiException {
         return stroke(StrokeOptions.builder().points(points).width(width).closed(closed).build());
     }
 
@@ -522,7 +522,7 @@ public final class Curve {
      *
      * @return The closed stroke outline
      */
-    public PointListResult stroke(StrokeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.PointListResult stroke(StrokeOptions options) throws ApiException {
         return api.stroke(new StrokeRequest()
             .closed(options.closed)
             .points(options.points)
@@ -537,7 +537,7 @@ public final class Curve {
      *
      * @return The unit tangent at `t`
      */
-    public Vector2 tangent(CurveSpec curve, Double t) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 tangent(CurveSpec curve, Double t) throws ApiException {
         return tangent(CurvePointOptions.builder().curve(curve).t(t).build());
     }
 
@@ -550,7 +550,7 @@ public final class Curve {
      *
      * @return The unit tangent at `t`
      */
-    public Vector2 tangent(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 tangent(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
         return tangent(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
     }
 
@@ -561,7 +561,7 @@ public final class Curve {
      *
      * @return The unit tangent at `t`
      */
-    public Vector2 tangent(CurvePointOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 tangent(CurvePointOptions options) throws ApiException {
         return api.tangent(new CurvePointRequest()
             .byArcLength(options.byArcLength)
             .curve(options.curve)

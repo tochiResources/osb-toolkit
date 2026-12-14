@@ -289,7 +289,7 @@ public final class Layer {
      *
      * @return The segment's indexes and bounds
      */
-    public SegmentIndexesResult indexes() throws ApiException {
+    public moe.tochi.osbtk.model.SegmentIndexesResult indexes() throws ApiException {
         return api.indexes(new SegmentRequest()
             .layer(this.handle));
     }

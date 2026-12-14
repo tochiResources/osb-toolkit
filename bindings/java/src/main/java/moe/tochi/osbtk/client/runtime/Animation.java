@@ -14,9 +14,13 @@ import java.util.List;
  */
 public final class Animation {
     private final AnimationAPI api;
+    private final int layer;
+    private final int sprite;
 
-    public Animation(AnimationAPI api) {
+    public Animation(AnimationAPI api, int layer, int sprite) {
         this.api = api;
+        this.layer = layer;
+        this.sprite = sprite;
     }
 
     public static boolean instanceOf(Object value) {
@@ -30,7 +34,7 @@ public final class Animation {
      *
      * @return The active animation frame
      */
-    public FrameIndexResult frameAt(Double time) throws ApiException {
+    public moe.tochi.osbtk.model.FrameIndexResult frameAt(Double time) throws ApiException {
         return frameAt(SpriteTimeOptions.builder().time(time).build());
     }
 
@@ -41,10 +45,10 @@ public final class Animation {
      *
      * @return The active animation frame
      */
-    public FrameIndexResult frameAt(SpriteTimeOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.FrameIndexResult frameAt(SpriteTimeOptions options) throws ApiException {
         return api.frameAt(new SpriteTimeRequest()
-            .layer(this.handle)
-            .sprite(sprite)
+            .layer(this.layer)
+            .sprite(this.sprite)
             .time(options.time));
     }
 
@@ -53,9 +57,9 @@ public final class Animation {
      *
      * @return The sprite's animation metadata
      */
-    public AnimationMeta info() throws ApiException {
+    public moe.tochi.osbtk.model.AnimationMeta info() throws ApiException {
         return api.info(new HandleRequest()
-            .layer(this.handle)
-            .sprite(sprite));
+            .layer(this.layer)
+            .sprite(this.sprite));
     }
 }

@@ -116,7 +116,7 @@ public final class Core {
      *
      * @return The anchor offset for the origin
      */
-    public Vector2 getOriginVector(OsbOrigin origin, Double width, Double height) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 getOriginVector(OsbOrigin origin, Double width, Double height) throws ApiException {
         return getOriginVector(GetOriginVectorOptions.builder().origin(origin).width(width).height(height).build());
     }
 
@@ -127,7 +127,7 @@ public final class Core {
      *
      * @return The anchor offset for the origin
      */
-    public Vector2 getOriginVector(GetOriginVectorOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Vector2 getOriginVector(GetOriginVectorOptions options) throws ApiException {
         return api.getOriginVector(new GetOriginVectorRequest()
             .height(options.height)
             .origin(options.origin)
@@ -170,7 +170,7 @@ public final class Core {
      *
      * @return The stateless math result
      */
-    public MathResult math(String name) throws ApiException {
+    public moe.tochi.osbtk.model.MathResult math(String name) throws ApiException {
         return math(MathOptions.builder().name(name).build());
     }
 
@@ -182,7 +182,7 @@ public final class Core {
      *
      * @return The stateless math result
      */
-    public MathResult math(String name, List<Object> args) throws ApiException {
+    public moe.tochi.osbtk.model.MathResult math(String name, List<Object> args) throws ApiException {
         return math(MathOptions.builder().name(name).args(args).build());
     }
 
@@ -193,7 +193,7 @@ public final class Core {
      *
      * @return The stateless math result
      */
-    public MathResult math(MathOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.MathResult math(MathOptions options) throws ApiException {
         return api.math(new MathRequest()
             .args(options.args)
             .name(options.name));

@@ -33,7 +33,6 @@ func (c *Sample) Create(ctx context.Context, options clean.CreateSampleOptions) 
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
-	body.SetLayerHandle(c.handle)
 	if options.Volume != nil {
 		body.SetVolume(*options.Volume)
 	}

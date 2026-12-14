@@ -30,7 +30,7 @@ public final class Sprite2d {
      *
      * @return A new 2D sprite node
      */
-    public Node2dInput create(OsbOrigin origin, String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput create(OsbOrigin origin, String texturePath) throws ApiException {
         return create(Scene2dCreateSpriteOptions.builder().origin(origin).texturePath(texturePath).build());
     }
 
@@ -43,7 +43,7 @@ public final class Sprite2d {
      *
      * @return A new 2D sprite node
      */
-    public Node2dInput create(OsbOrigin origin, String texturePath, Boolean additive) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput create(OsbOrigin origin, String texturePath, Boolean additive) throws ApiException {
         return create(Scene2dCreateSpriteOptions.builder().origin(origin).texturePath(texturePath).additive(additive).build());
     }
 
@@ -54,7 +54,7 @@ public final class Sprite2d {
      *
      * @return A new 2D sprite node
      */
-    public Node2dInput create(Scene2dCreateSpriteOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput create(Scene2dCreateSpriteOptions options) throws ApiException {
         return api.create(new Scene2dCreateSpriteRequest()
             .additive(options.additive)
             .origin(options.origin)

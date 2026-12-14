@@ -32,7 +32,7 @@ public final class Object2d {
      *
      * @return The updated 2D node
      */
-    public Node2dInput addChild(Node2dInput child, Node2dInput node) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput addChild(Node2dInput child, Node2dInput node) throws ApiException {
         return addChild(Node2dAddChildOptions.builder().child(child).node(node).build());
     }
 
@@ -43,7 +43,7 @@ public final class Object2d {
      *
      * @return The updated 2D node
      */
-    public Node2dInput addChild(Node2dAddChildOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node2dInput addChild(Node2dAddChildOptions options) throws ApiException {
         return api.addChild(new Node2dAddChildRequest()
             .child(options.child)
             .node(options.node));
@@ -57,7 +57,7 @@ public final class Object2d {
      *
      * @return The sampled 2D object state
      */
-    public Object2dState stateAt(Node2dInput node, Double time) throws ApiException {
+    public moe.tochi.osbtk.model.Object2dState stateAt(Node2dInput node, Double time) throws ApiException {
         return stateAt(Object2dStateOptions.builder().node(node).time(time).build());
     }
 
@@ -68,7 +68,7 @@ public final class Object2d {
      *
      * @return The sampled 2D object state
      */
-    public Object2dState stateAt(Object2dStateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Object2dState stateAt(Object2dStateOptions options) throws ApiException {
         return api.stateAt(new Object2dStateRequest()
             .node(options.node)
             .time(options.time));

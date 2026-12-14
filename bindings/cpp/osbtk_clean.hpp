@@ -376,6 +376,66 @@ struct BooleanOptions {
     std::vector<sdk::Vector2> subject = {};
 };
 
+/// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
+struct CommandOptions {
+    /// The command kind.
+    std::string kind = "";
+    /// The start time.
+    double start_time = 0.0;
+    /// The end time.
+    double end_time = 0.0;
+    /// The easing function.
+    std::string easing = "None";
+    /// The start value as JSON (scalar, point or color).
+    std::string start_json = "";
+    /// The end value as JSON (scalar, point or color).
+    std::string end_json = "";
+    /// The parameter kind for a `parameter` command.
+    std::string parameter = "";
+};
+
+/// Create an animation sprite.
+struct CreateAnimationOptions {
+    /// The texture path.
+    std::string path = "";
+    /// The number of frames.
+    int frames = 0;
+    /// Delay between frames, in milliseconds.
+    double frame_delay = 0.0;
+    /// How the animation loops.
+    sdk::OsbLoopType loop_type = sdk::OsbLoopType::LoopForever;
+    /// The sprite anchor origin.
+    sdk::OsbOrigin origin = sdk::OsbOrigin::Centre;
+    /// The initial position.
+    sdk::Vector2 position;
+    /// The target layer name (ignored when the layer handle is bound).
+    std::string layer = "";
+};
+
+/// Create a sound sample on a layer.
+struct CreateSampleOptions {
+    /// The sample path.
+    std::string path = "";
+    /// The sample time.
+    double time = 0.0;
+    /// The sample volume.
+    double volume = 100.0;
+    /// The target layer name (ignored when the layer handle is bound).
+    std::string layer = "";
+};
+
+/// Create a sprite.
+struct CreateSpriteOptions {
+    /// The texture path.
+    std::string path = "";
+    /// The sprite anchor origin.
+    sdk::OsbOrigin origin = sdk::OsbOrigin::Centre;
+    /// The initial position; omitted means the sprite default.
+    std::optional<sdk::Vector2> position;
+    /// The target layer name (ignored when the layer handle is bound).
+    std::string layer = "";
+};
+
 /// A curve hit-test request.
 struct CurveDistanceOptions {
     /// The curve.
@@ -561,6 +621,12 @@ struct InScreenBoundsOptions {
     sdk::Vector2 origin = {};
 };
 
+/// Resolve (or create) a layer by name.
+struct LayerHandleOptions {
+    /// The layer name.
+    std::string name = "";
+};
+
 /// A line-segment intersection request.
 struct LineIntersectOptions {
     /// The first segment's start.
@@ -636,6 +702,14 @@ struct OszImportOptions {
 struct PathOptions {
     /// The input file path.
     std::string path = "";
+};
+
+/// A deterministic random request.
+struct RandomOptions {
+    /// The exclusive upper bound.
+    double max = 0.0;
+    /// The inclusive lower bound.
+    double min = 0.0;
 };
 
 /// A shape-rendering request: a canvas, a background and a shape list.
@@ -721,12 +795,56 @@ struct Scene3dTimeRangeOptions {
     std::string scene_json = "{}";
 };
 
+/// Record a depth index on a segment.
+struct SegmentAddIndexOptions {
+    /// The depth index.
+    double index = 0.0;
+};
+
+/// Move a segment to another osu! layer (`ChangePosition`).
+struct SegmentChangePositionOptions {
+    /// The destination osu! layer.
+    sdk::OsbLayer osb_layer = sdk::OsbLayer::Background;
+};
+
+/// Set a segment's reverse-depth flag.
+struct SegmentReverseDepthOptions {
+    /// Whether children are emitted in reverse order.
+    bool value = false;
+};
+
 /// A Douglas-Peucker simplification request.
 struct SimplifyOptions {
     /// The polyline to simplify.
     std::vector<sdk::Vector2> points = {};
     /// The maximum deviation to allow.
     double tolerance = 0.0;
+};
+
+/// A sprite handle pair plus a sample time.
+struct SpriteTimeOptions {
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// Start a loop group.
+struct StartLoopGroupOptions {
+    /// The loop start time.
+    double start_time = 0.0;
+    /// The number of iterations.
+    double count = 0.0;
+};
+
+/// Start a trigger group.
+struct StartTriggerGroupOptions {
+    /// The trigger name.
+    std::string name = "";
+    /// The trigger start time.
+    double start_time = 0.0;
+    /// The trigger end time.
+    double end_time = 0.0;
+    /// The trigger group index.
+    int group = 0;
 };
 
 /// A storyboard-to-video export request.
@@ -773,6 +891,12 @@ struct StrokeOptions {
 struct TextOptions {
     /// The text payload.
     std::string text = "";
+};
+
+/// A time query.
+struct TimeOptions {
+    /// The time.
+    double time = 0.0;
 };
 
 inline std::string json(const SliderData& value);

@@ -36,7 +36,7 @@ public final class Procedural {
      *
      * @return The generated sprite manifest
      */
-    public SpriteManifestResult generate(List<Double> anchor, Vector2 bitmapSize, ProjectionContextInput context, String outDir, SpriteProjectionInput projection, String sourcePath) throws ApiException {
+    public moe.tochi.osbtk.model.SpriteManifestResult generate(List<Double> anchor, Vector2 bitmapSize, ProjectionContextInput context, String outDir, SpriteProjectionInput projection, String sourcePath) throws ApiException {
         return generate(SpriteGenerateOptions.builder().anchor(anchor).bitmapSize(bitmapSize).context(context).outDir(outDir).projection(projection).sourcePath(sourcePath).build());
     }
 
@@ -47,7 +47,7 @@ public final class Procedural {
      *
      * @return The generated sprite manifest
      */
-    public SpriteManifestResult generate(SpriteGenerateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.SpriteManifestResult generate(SpriteGenerateOptions options) throws ApiException {
         return api.generate(new SpriteGenerateRequest()
             .anchor(options.anchor)
             .bitmapSize(options.bitmapSize)

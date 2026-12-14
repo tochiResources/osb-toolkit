@@ -26,7 +26,7 @@ public final class Mesh3d {
      *
      * @return A new 3D mesh node
      */
-    public Node3dInput create() throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput create() throws ApiException {
         return create(Mesh3dCreateOptions.builder().build());
     }
 
@@ -37,7 +37,7 @@ public final class Mesh3d {
      *
      * @return A new 3D mesh node
      */
-    public Node3dInput create(String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput create(String name) throws ApiException {
         return create(Mesh3dCreateOptions.builder().name(name).build());
     }
 
@@ -48,7 +48,7 @@ public final class Mesh3d {
      *
      * @return A new 3D mesh node
      */
-    public Node3dInput create(Mesh3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput create(Mesh3dCreateOptions options) throws ApiException {
         return api.create(new Mesh3dCreateRequest()
             .name(options.name));
     }

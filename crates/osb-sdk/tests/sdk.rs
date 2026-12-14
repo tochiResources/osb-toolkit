@@ -311,7 +311,7 @@ fn bakes_a_typed_scene_and_evaluates_custom_easing() {
 
     let scene = Scene3dInput {
         nodes: vec![Node3dInput {
-            sprite: "sb/dot.png".to_string(),
+            sprite: Some("sb/dot.png".to_string()),
             ..Default::default()
         }],
         camera: Some(Box::new(Camera3dInput {

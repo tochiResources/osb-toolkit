@@ -37,7 +37,7 @@ public final class Object3d {
      *
      * @return The updated 3D node
      */
-    public Node3dInput addChild(Node3dInput child, Node3dInput node) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput addChild(Node3dInput child, Node3dInput node) throws ApiException {
         return addChild(Node3dAddChildOptions.builder().child(child).node(node).build());
     }
 
@@ -48,7 +48,7 @@ public final class Object3d {
      *
      * @return The updated 3D node
      */
-    public Node3dInput addChild(Node3dAddChildOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput addChild(Node3dAddChildOptions options) throws ApiException {
         return api.addChild(new Node3dAddChildRequest()
             .child(options.child)
             .node(options.node));
@@ -61,7 +61,7 @@ public final class Object3d {
      *
      * @return The parsed mesh node
      */
-    public Node3dInput parseGltf(List<Integer> bytes) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput parseGltf(List<Integer> bytes) throws ApiException {
         return parseGltf(ParseBytesOptions.builder().bytes(bytes).build());
     }
 
@@ -73,7 +73,7 @@ public final class Object3d {
      *
      * @return The parsed mesh node
      */
-    public Node3dInput parseGltf(List<Integer> bytes, ObjParseOptionsInput parseOptions) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput parseGltf(List<Integer> bytes, ObjParseOptionsInput parseOptions) throws ApiException {
         return parseGltf(ParseBytesOptions.builder().bytes(bytes).parseOptions(parseOptions).build());
     }
 
@@ -84,7 +84,7 @@ public final class Object3d {
      *
      * @return The parsed mesh node
      */
-    public Node3dInput parseGltf(ParseBytesOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput parseGltf(ParseBytesOptions options) throws ApiException {
         return api.parseGltf(new ParseBytesRequest()
             .bytes(options.bytes)
             .parseOptions(options.parseOptions));
@@ -97,7 +97,7 @@ public final class Object3d {
      *
      * @return The parsed mesh node
      */
-    public Node3dInput parseObj(String text) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput parseObj(String text) throws ApiException {
         return parseObj(ParseObjOptions.builder().text(text).build());
     }
 
@@ -109,7 +109,7 @@ public final class Object3d {
      *
      * @return The parsed mesh node
      */
-    public Node3dInput parseObj(String text, ObjParseOptionsInput parseOptions) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput parseObj(String text, ObjParseOptionsInput parseOptions) throws ApiException {
         return parseObj(ParseObjOptions.builder().text(text).parseOptions(parseOptions).build());
     }
 
@@ -120,7 +120,7 @@ public final class Object3d {
      *
      * @return The parsed mesh node
      */
-    public Node3dInput parseObj(ParseObjOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput parseObj(ParseObjOptions options) throws ApiException {
         return api.parseObj(new ParseObjRequest()
             .parseOptions(options.parseOptions)
             .text(options.text));
@@ -133,7 +133,7 @@ public final class Object3d {
      *
      * @return The parsed mesh node
      */
-    public Node3dInput parseStl(List<Integer> bytes) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput parseStl(List<Integer> bytes) throws ApiException {
         return parseStl(ParseBytesOptions.builder().bytes(bytes).build());
     }
 
@@ -145,7 +145,7 @@ public final class Object3d {
      *
      * @return The parsed mesh node
      */
-    public Node3dInput parseStl(List<Integer> bytes, ObjParseOptionsInput parseOptions) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput parseStl(List<Integer> bytes, ObjParseOptionsInput parseOptions) throws ApiException {
         return parseStl(ParseBytesOptions.builder().bytes(bytes).parseOptions(parseOptions).build());
     }
 
@@ -156,7 +156,7 @@ public final class Object3d {
      *
      * @return The parsed mesh node
      */
-    public Node3dInput parseStl(ParseBytesOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3dInput parseStl(ParseBytesOptions options) throws ApiException {
         return api.parseStl(new ParseBytesRequest()
             .bytes(options.bytes)
             .parseOptions(options.parseOptions));
@@ -170,7 +170,7 @@ public final class Object3d {
      *
      * @return The sampled 3D object state
      */
-    public Object3dState stateAt(Node3dInput node, Double time) throws ApiException {
+    public moe.tochi.osbtk.model.Object3dState stateAt(Node3dInput node, Double time) throws ApiException {
         return stateAt(Object3dStateOptions.builder().node(node).time(time).build());
     }
 
@@ -181,7 +181,7 @@ public final class Object3d {
      *
      * @return The sampled 3D object state
      */
-    public Object3dState stateAt(Object3dStateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Object3dState stateAt(Object3dStateOptions options) throws ApiException {
         return api.stateAt(new Object3dStateRequest()
             .node(options.node)
             .time(options.time));
