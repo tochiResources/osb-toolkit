@@ -56,6 +56,16 @@ export default defineConfig({
         ci: {
           changelog: {
             branches: { main: 'dev', dev: 'dev' },
+            // Never publish a major from Conventional Commits: breaking
+            // changes and feats bump minor, everything else bumps patch.
+            // A major release needs this rule changed deliberately.
+            versioning: {
+              bump: {
+                major: false,
+                minor: [{ breaking: true }, { type: 'feat' }],
+                patch: true,
+              },
+            },
           },
           ci: {
             steps: {
