@@ -33,14 +33,24 @@ class ImageOptions(BaseModel):
     brightness: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Brightness in `-1.0..=1.0`.")
     contrast: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Contrast in `-1.0..=1.0`.")
     crop: Optional[ImageCrop] = Field(default=None, description="Crop to a rectangle.")
+    dilate: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Morphological dilation radius.")
+    edge: Optional[StrictBool] = Field(default=None, description="Apply a Sobel edge filter.")
+    erode: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Morphological erosion radius.")
     flip_horizontal: Optional[StrictBool] = Field(default=None, description="Mirror horizontally.", alias="flipHorizontal")
     flip_vertical: Optional[StrictBool] = Field(default=None, description="Mirror vertically.", alias="flipVertical")
+    gamma: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Gamma adjustment (`>1` darkens, `<1` lightens).")
     grayscale: Optional[StrictBool] = Field(default=None, description="Convert to grayscale.")
     invert: Optional[StrictBool] = Field(default=None, description="Invert the colours.")
+    median: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Median-filter radius in pixels.")
+    noise: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deterministic monochrome noise amount in `0.0..=1.0`.")
+    pixelate: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Pixelate block size.")
+    posterize: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Posterize levels per channel.")
     resize_height: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Resize to this height (the width is derived when omitted).", alias="resizeHeight")
     resize_width: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Resize to this width (the height is derived when omitted).", alias="resizeWidth")
     rotate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Rotate by degrees (rounded to a multiple of 90).")
-    __properties: ClassVar[List[str]] = ["blur", "brightness", "contrast", "crop", "flipHorizontal", "flipVertical", "grayscale", "invert", "resizeHeight", "resizeWidth", "rotate"]
+    sharpen: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Unsharp-mask sigma.")
+    threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Luma threshold in `0.0..=1.0` (black/white output).")
+    __properties: ClassVar[List[str]] = ["blur", "brightness", "contrast", "crop", "dilate", "edge", "erode", "flipHorizontal", "flipVertical", "gamma", "grayscale", "invert", "median", "noise", "pixelate", "posterize", "resizeHeight", "resizeWidth", "rotate", "sharpen", "threshold"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -104,6 +114,21 @@ class ImageOptions(BaseModel):
         if self.crop is None and "crop" in self.model_fields_set:
             _dict['crop'] = None
 
+        # set to None if dilate (nullable) is None
+        # and model_fields_set contains the field
+        if self.dilate is None and "dilate" in self.model_fields_set:
+            _dict['dilate'] = None
+
+        # set to None if edge (nullable) is None
+        # and model_fields_set contains the field
+        if self.edge is None and "edge" in self.model_fields_set:
+            _dict['edge'] = None
+
+        # set to None if erode (nullable) is None
+        # and model_fields_set contains the field
+        if self.erode is None and "erode" in self.model_fields_set:
+            _dict['erode'] = None
+
         # set to None if flip_horizontal (nullable) is None
         # and model_fields_set contains the field
         if self.flip_horizontal is None and "flip_horizontal" in self.model_fields_set:
@@ -114,6 +139,11 @@ class ImageOptions(BaseModel):
         if self.flip_vertical is None and "flip_vertical" in self.model_fields_set:
             _dict['flipVertical'] = None
 
+        # set to None if gamma (nullable) is None
+        # and model_fields_set contains the field
+        if self.gamma is None and "gamma" in self.model_fields_set:
+            _dict['gamma'] = None
+
         # set to None if grayscale (nullable) is None
         # and model_fields_set contains the field
         if self.grayscale is None and "grayscale" in self.model_fields_set:
@@ -123,6 +153,26 @@ class ImageOptions(BaseModel):
         # and model_fields_set contains the field
         if self.invert is None and "invert" in self.model_fields_set:
             _dict['invert'] = None
+
+        # set to None if median (nullable) is None
+        # and model_fields_set contains the field
+        if self.median is None and "median" in self.model_fields_set:
+            _dict['median'] = None
+
+        # set to None if noise (nullable) is None
+        # and model_fields_set contains the field
+        if self.noise is None and "noise" in self.model_fields_set:
+            _dict['noise'] = None
+
+        # set to None if pixelate (nullable) is None
+        # and model_fields_set contains the field
+        if self.pixelate is None and "pixelate" in self.model_fields_set:
+            _dict['pixelate'] = None
+
+        # set to None if posterize (nullable) is None
+        # and model_fields_set contains the field
+        if self.posterize is None and "posterize" in self.model_fields_set:
+            _dict['posterize'] = None
 
         # set to None if resize_height (nullable) is None
         # and model_fields_set contains the field
@@ -138,6 +188,16 @@ class ImageOptions(BaseModel):
         # and model_fields_set contains the field
         if self.rotate is None and "rotate" in self.model_fields_set:
             _dict['rotate'] = None
+
+        # set to None if sharpen (nullable) is None
+        # and model_fields_set contains the field
+        if self.sharpen is None and "sharpen" in self.model_fields_set:
+            _dict['sharpen'] = None
+
+        # set to None if threshold (nullable) is None
+        # and model_fields_set contains the field
+        if self.threshold is None and "threshold" in self.model_fields_set:
+            _dict['threshold'] = None
 
         return _dict
 
@@ -155,13 +215,23 @@ class ImageOptions(BaseModel):
             "brightness": obj.get("brightness"),
             "contrast": obj.get("contrast"),
             "crop": ImageCrop.from_dict(obj["crop"]) if obj.get("crop") is not None else None,
+            "dilate": obj.get("dilate"),
+            "edge": obj.get("edge"),
+            "erode": obj.get("erode"),
             "flipHorizontal": obj.get("flipHorizontal"),
             "flipVertical": obj.get("flipVertical"),
+            "gamma": obj.get("gamma"),
             "grayscale": obj.get("grayscale"),
             "invert": obj.get("invert"),
+            "median": obj.get("median"),
+            "noise": obj.get("noise"),
+            "pixelate": obj.get("pixelate"),
+            "posterize": obj.get("posterize"),
             "resizeHeight": obj.get("resizeHeight"),
             "resizeWidth": obj.get("resizeWidth"),
-            "rotate": obj.get("rotate")
+            "rotate": obj.get("rotate"),
+            "sharpen": obj.get("sharpen"),
+            "threshold": obj.get("threshold")
         })
         return _obj
 

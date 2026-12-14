@@ -46,6 +46,30 @@ pub struct ImageOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub crop: Option<Option<Box<models::ImageCrop>>>,
+    /// Morphological dilation radius.
+    #[serde(
+        rename = "dilate",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dilate: Option<Option<i32>>,
+    /// Apply a Sobel edge filter.
+    #[serde(
+        rename = "edge",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub edge: Option<Option<bool>>,
+    /// Morphological erosion radius.
+    #[serde(
+        rename = "erode",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub erode: Option<Option<i32>>,
     /// Mirror horizontally.
     #[serde(
         rename = "flipHorizontal",
@@ -62,6 +86,14 @@ pub struct ImageOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub flip_vertical: Option<Option<bool>>,
+    /// Gamma adjustment (`>1` darkens, `<1` lightens).
+    #[serde(
+        rename = "gamma",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gamma: Option<Option<f64>>,
     /// Convert to grayscale.
     #[serde(
         rename = "grayscale",
@@ -78,6 +110,38 @@ pub struct ImageOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub invert: Option<Option<bool>>,
+    /// Median-filter radius in pixels.
+    #[serde(
+        rename = "median",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub median: Option<Option<i32>>,
+    /// Deterministic monochrome noise amount in `0.0..=1.0`.
+    #[serde(
+        rename = "noise",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub noise: Option<Option<f64>>,
+    /// Pixelate block size.
+    #[serde(
+        rename = "pixelate",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pixelate: Option<Option<i32>>,
+    /// Posterize levels per channel.
+    #[serde(
+        rename = "posterize",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub posterize: Option<Option<i32>>,
     /// Resize to this height (the width is derived when omitted).
     #[serde(
         rename = "resizeHeight",
@@ -102,6 +166,22 @@ pub struct ImageOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub rotate: Option<Option<f64>>,
+    /// Unsharp-mask sigma.
+    #[serde(
+        rename = "sharpen",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sharpen: Option<Option<f64>>,
+    /// Luma threshold in `0.0..=1.0` (black/white output).
+    #[serde(
+        rename = "threshold",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub threshold: Option<Option<f64>>,
 }
 
 impl ImageOptions {
@@ -112,13 +192,23 @@ impl ImageOptions {
             brightness: None,
             contrast: None,
             crop: None,
+            dilate: None,
+            edge: None,
+            erode: None,
             flip_horizontal: None,
             flip_vertical: None,
+            gamma: None,
             grayscale: None,
             invert: None,
+            median: None,
+            noise: None,
+            pixelate: None,
+            posterize: None,
             resize_height: None,
             resize_width: None,
             rotate: None,
+            sharpen: None,
+            threshold: None,
         }
     }
 }

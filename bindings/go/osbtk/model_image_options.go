@@ -27,20 +27,40 @@ type ImageOptions struct {
 	Contrast NullableFloat64 `json:"contrast,omitempty"`
 	// Crop to a rectangle.
 	Crop NullableImageCrop `json:"crop,omitempty"`
+	// Morphological dilation radius.
+	Dilate NullableInt32 `json:"dilate,omitempty"`
+	// Apply a Sobel edge filter.
+	Edge NullableBool `json:"edge,omitempty"`
+	// Morphological erosion radius.
+	Erode NullableInt32 `json:"erode,omitempty"`
 	// Mirror horizontally.
 	FlipHorizontal NullableBool `json:"flipHorizontal,omitempty"`
 	// Mirror vertically.
 	FlipVertical NullableBool `json:"flipVertical,omitempty"`
+	// Gamma adjustment (`>1` darkens, `<1` lightens).
+	Gamma NullableFloat64 `json:"gamma,omitempty"`
 	// Convert to grayscale.
 	Grayscale NullableBool `json:"grayscale,omitempty"`
 	// Invert the colours.
 	Invert NullableBool `json:"invert,omitempty"`
+	// Median-filter radius in pixels.
+	Median NullableInt32 `json:"median,omitempty"`
+	// Deterministic monochrome noise amount in `0.0..=1.0`.
+	Noise NullableFloat64 `json:"noise,omitempty"`
+	// Pixelate block size.
+	Pixelate NullableInt32 `json:"pixelate,omitempty"`
+	// Posterize levels per channel.
+	Posterize NullableInt32 `json:"posterize,omitempty"`
 	// Resize to this height (the width is derived when omitted).
 	ResizeHeight NullableInt32 `json:"resizeHeight,omitempty"`
 	// Resize to this width (the height is derived when omitted).
 	ResizeWidth NullableInt32 `json:"resizeWidth,omitempty"`
 	// Rotate by degrees (rounded to a multiple of 90).
 	Rotate NullableFloat64 `json:"rotate,omitempty"`
+	// Unsharp-mask sigma.
+	Sharpen NullableFloat64 `json:"sharpen,omitempty"`
+	// Luma threshold in `0.0..=1.0` (black/white output).
+	Threshold NullableFloat64 `json:"threshold,omitempty"`
 }
 
 // NewImageOptions instantiates a new ImageOptions object
@@ -232,6 +252,135 @@ func (o *ImageOptions) UnsetCrop() {
 	o.Crop.Unset()
 }
 
+// GetDilate returns the Dilate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetDilate() int32 {
+	if o == nil || IsNil(o.Dilate.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Dilate.Get()
+}
+
+// GetDilateOk returns a tuple with the Dilate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetDilateOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Dilate.Get(), o.Dilate.IsSet()
+}
+
+// HasDilate returns a boolean if a field has been set.
+func (o *ImageOptions) HasDilate() bool {
+	if o != nil && o.Dilate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDilate gets a reference to the given NullableInt32 and assigns it to the Dilate field.
+func (o *ImageOptions) SetDilate(v int32) {
+	o.Dilate.Set(&v)
+}
+
+// SetDilateNil sets the value for Dilate to be an explicit nil
+func (o *ImageOptions) SetDilateNil() {
+	o.Dilate.Set(nil)
+}
+
+// UnsetDilate ensures that no value is present for Dilate, not even an explicit nil
+func (o *ImageOptions) UnsetDilate() {
+	o.Dilate.Unset()
+}
+
+// GetEdge returns the Edge field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetEdge() bool {
+	if o == nil || IsNil(o.Edge.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Edge.Get()
+}
+
+// GetEdgeOk returns a tuple with the Edge field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetEdgeOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Edge.Get(), o.Edge.IsSet()
+}
+
+// HasEdge returns a boolean if a field has been set.
+func (o *ImageOptions) HasEdge() bool {
+	if o != nil && o.Edge.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEdge gets a reference to the given NullableBool and assigns it to the Edge field.
+func (o *ImageOptions) SetEdge(v bool) {
+	o.Edge.Set(&v)
+}
+
+// SetEdgeNil sets the value for Edge to be an explicit nil
+func (o *ImageOptions) SetEdgeNil() {
+	o.Edge.Set(nil)
+}
+
+// UnsetEdge ensures that no value is present for Edge, not even an explicit nil
+func (o *ImageOptions) UnsetEdge() {
+	o.Edge.Unset()
+}
+
+// GetErode returns the Erode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetErode() int32 {
+	if o == nil || IsNil(o.Erode.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Erode.Get()
+}
+
+// GetErodeOk returns a tuple with the Erode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetErodeOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Erode.Get(), o.Erode.IsSet()
+}
+
+// HasErode returns a boolean if a field has been set.
+func (o *ImageOptions) HasErode() bool {
+	if o != nil && o.Erode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetErode gets a reference to the given NullableInt32 and assigns it to the Erode field.
+func (o *ImageOptions) SetErode(v int32) {
+	o.Erode.Set(&v)
+}
+
+// SetErodeNil sets the value for Erode to be an explicit nil
+func (o *ImageOptions) SetErodeNil() {
+	o.Erode.Set(nil)
+}
+
+// UnsetErode ensures that no value is present for Erode, not even an explicit nil
+func (o *ImageOptions) UnsetErode() {
+	o.Erode.Unset()
+}
+
 // GetFlipHorizontal returns the FlipHorizontal field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ImageOptions) GetFlipHorizontal() bool {
 	if o == nil || IsNil(o.FlipHorizontal.Get()) {
@@ -318,6 +467,49 @@ func (o *ImageOptions) UnsetFlipVertical() {
 	o.FlipVertical.Unset()
 }
 
+// GetGamma returns the Gamma field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetGamma() float64 {
+	if o == nil || IsNil(o.Gamma.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Gamma.Get()
+}
+
+// GetGammaOk returns a tuple with the Gamma field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetGammaOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Gamma.Get(), o.Gamma.IsSet()
+}
+
+// HasGamma returns a boolean if a field has been set.
+func (o *ImageOptions) HasGamma() bool {
+	if o != nil && o.Gamma.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGamma gets a reference to the given NullableFloat64 and assigns it to the Gamma field.
+func (o *ImageOptions) SetGamma(v float64) {
+	o.Gamma.Set(&v)
+}
+
+// SetGammaNil sets the value for Gamma to be an explicit nil
+func (o *ImageOptions) SetGammaNil() {
+	o.Gamma.Set(nil)
+}
+
+// UnsetGamma ensures that no value is present for Gamma, not even an explicit nil
+func (o *ImageOptions) UnsetGamma() {
+	o.Gamma.Unset()
+}
+
 // GetGrayscale returns the Grayscale field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ImageOptions) GetGrayscale() bool {
 	if o == nil || IsNil(o.Grayscale.Get()) {
@@ -402,6 +594,178 @@ func (o *ImageOptions) SetInvertNil() {
 // UnsetInvert ensures that no value is present for Invert, not even an explicit nil
 func (o *ImageOptions) UnsetInvert() {
 	o.Invert.Unset()
+}
+
+// GetMedian returns the Median field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetMedian() int32 {
+	if o == nil || IsNil(o.Median.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Median.Get()
+}
+
+// GetMedianOk returns a tuple with the Median field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetMedianOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Median.Get(), o.Median.IsSet()
+}
+
+// HasMedian returns a boolean if a field has been set.
+func (o *ImageOptions) HasMedian() bool {
+	if o != nil && o.Median.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMedian gets a reference to the given NullableInt32 and assigns it to the Median field.
+func (o *ImageOptions) SetMedian(v int32) {
+	o.Median.Set(&v)
+}
+
+// SetMedianNil sets the value for Median to be an explicit nil
+func (o *ImageOptions) SetMedianNil() {
+	o.Median.Set(nil)
+}
+
+// UnsetMedian ensures that no value is present for Median, not even an explicit nil
+func (o *ImageOptions) UnsetMedian() {
+	o.Median.Unset()
+}
+
+// GetNoise returns the Noise field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetNoise() float64 {
+	if o == nil || IsNil(o.Noise.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Noise.Get()
+}
+
+// GetNoiseOk returns a tuple with the Noise field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetNoiseOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Noise.Get(), o.Noise.IsSet()
+}
+
+// HasNoise returns a boolean if a field has been set.
+func (o *ImageOptions) HasNoise() bool {
+	if o != nil && o.Noise.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNoise gets a reference to the given NullableFloat64 and assigns it to the Noise field.
+func (o *ImageOptions) SetNoise(v float64) {
+	o.Noise.Set(&v)
+}
+
+// SetNoiseNil sets the value for Noise to be an explicit nil
+func (o *ImageOptions) SetNoiseNil() {
+	o.Noise.Set(nil)
+}
+
+// UnsetNoise ensures that no value is present for Noise, not even an explicit nil
+func (o *ImageOptions) UnsetNoise() {
+	o.Noise.Unset()
+}
+
+// GetPixelate returns the Pixelate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetPixelate() int32 {
+	if o == nil || IsNil(o.Pixelate.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Pixelate.Get()
+}
+
+// GetPixelateOk returns a tuple with the Pixelate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetPixelateOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Pixelate.Get(), o.Pixelate.IsSet()
+}
+
+// HasPixelate returns a boolean if a field has been set.
+func (o *ImageOptions) HasPixelate() bool {
+	if o != nil && o.Pixelate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPixelate gets a reference to the given NullableInt32 and assigns it to the Pixelate field.
+func (o *ImageOptions) SetPixelate(v int32) {
+	o.Pixelate.Set(&v)
+}
+
+// SetPixelateNil sets the value for Pixelate to be an explicit nil
+func (o *ImageOptions) SetPixelateNil() {
+	o.Pixelate.Set(nil)
+}
+
+// UnsetPixelate ensures that no value is present for Pixelate, not even an explicit nil
+func (o *ImageOptions) UnsetPixelate() {
+	o.Pixelate.Unset()
+}
+
+// GetPosterize returns the Posterize field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetPosterize() int32 {
+	if o == nil || IsNil(o.Posterize.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Posterize.Get()
+}
+
+// GetPosterizeOk returns a tuple with the Posterize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetPosterizeOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Posterize.Get(), o.Posterize.IsSet()
+}
+
+// HasPosterize returns a boolean if a field has been set.
+func (o *ImageOptions) HasPosterize() bool {
+	if o != nil && o.Posterize.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPosterize gets a reference to the given NullableInt32 and assigns it to the Posterize field.
+func (o *ImageOptions) SetPosterize(v int32) {
+	o.Posterize.Set(&v)
+}
+
+// SetPosterizeNil sets the value for Posterize to be an explicit nil
+func (o *ImageOptions) SetPosterizeNil() {
+	o.Posterize.Set(nil)
+}
+
+// UnsetPosterize ensures that no value is present for Posterize, not even an explicit nil
+func (o *ImageOptions) UnsetPosterize() {
+	o.Posterize.Unset()
 }
 
 // GetResizeHeight returns the ResizeHeight field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -533,6 +897,92 @@ func (o *ImageOptions) UnsetRotate() {
 	o.Rotate.Unset()
 }
 
+// GetSharpen returns the Sharpen field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetSharpen() float64 {
+	if o == nil || IsNil(o.Sharpen.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Sharpen.Get()
+}
+
+// GetSharpenOk returns a tuple with the Sharpen field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetSharpenOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sharpen.Get(), o.Sharpen.IsSet()
+}
+
+// HasSharpen returns a boolean if a field has been set.
+func (o *ImageOptions) HasSharpen() bool {
+	if o != nil && o.Sharpen.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSharpen gets a reference to the given NullableFloat64 and assigns it to the Sharpen field.
+func (o *ImageOptions) SetSharpen(v float64) {
+	o.Sharpen.Set(&v)
+}
+
+// SetSharpenNil sets the value for Sharpen to be an explicit nil
+func (o *ImageOptions) SetSharpenNil() {
+	o.Sharpen.Set(nil)
+}
+
+// UnsetSharpen ensures that no value is present for Sharpen, not even an explicit nil
+func (o *ImageOptions) UnsetSharpen() {
+	o.Sharpen.Unset()
+}
+
+// GetThreshold returns the Threshold field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImageOptions) GetThreshold() float64 {
+	if o == nil || IsNil(o.Threshold.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Threshold.Get()
+}
+
+// GetThresholdOk returns a tuple with the Threshold field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImageOptions) GetThresholdOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Threshold.Get(), o.Threshold.IsSet()
+}
+
+// HasThreshold returns a boolean if a field has been set.
+func (o *ImageOptions) HasThreshold() bool {
+	if o != nil && o.Threshold.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetThreshold gets a reference to the given NullableFloat64 and assigns it to the Threshold field.
+func (o *ImageOptions) SetThreshold(v float64) {
+	o.Threshold.Set(&v)
+}
+
+// SetThresholdNil sets the value for Threshold to be an explicit nil
+func (o *ImageOptions) SetThresholdNil() {
+	o.Threshold.Set(nil)
+}
+
+// UnsetThreshold ensures that no value is present for Threshold, not even an explicit nil
+func (o *ImageOptions) UnsetThreshold() {
+	o.Threshold.Unset()
+}
+
 func (o ImageOptions) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -555,17 +1005,41 @@ func (o ImageOptions) ToMap() (map[string]interface{}, error) {
 	if o.Crop.IsSet() {
 		toSerialize["crop"] = o.Crop.Get()
 	}
+	if o.Dilate.IsSet() {
+		toSerialize["dilate"] = o.Dilate.Get()
+	}
+	if o.Edge.IsSet() {
+		toSerialize["edge"] = o.Edge.Get()
+	}
+	if o.Erode.IsSet() {
+		toSerialize["erode"] = o.Erode.Get()
+	}
 	if o.FlipHorizontal.IsSet() {
 		toSerialize["flipHorizontal"] = o.FlipHorizontal.Get()
 	}
 	if o.FlipVertical.IsSet() {
 		toSerialize["flipVertical"] = o.FlipVertical.Get()
 	}
+	if o.Gamma.IsSet() {
+		toSerialize["gamma"] = o.Gamma.Get()
+	}
 	if o.Grayscale.IsSet() {
 		toSerialize["grayscale"] = o.Grayscale.Get()
 	}
 	if o.Invert.IsSet() {
 		toSerialize["invert"] = o.Invert.Get()
+	}
+	if o.Median.IsSet() {
+		toSerialize["median"] = o.Median.Get()
+	}
+	if o.Noise.IsSet() {
+		toSerialize["noise"] = o.Noise.Get()
+	}
+	if o.Pixelate.IsSet() {
+		toSerialize["pixelate"] = o.Pixelate.Get()
+	}
+	if o.Posterize.IsSet() {
+		toSerialize["posterize"] = o.Posterize.Get()
 	}
 	if o.ResizeHeight.IsSet() {
 		toSerialize["resizeHeight"] = o.ResizeHeight.Get()
@@ -575,6 +1049,12 @@ func (o ImageOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Rotate.IsSet() {
 		toSerialize["rotate"] = o.Rotate.Get()
+	}
+	if o.Sharpen.IsSet() {
+		toSerialize["sharpen"] = o.Sharpen.Get()
+	}
+	if o.Threshold.IsSet() {
+		toSerialize["threshold"] = o.Threshold.Get()
 	}
 	return toSerialize, nil
 }

@@ -71,6 +71,36 @@ pub struct ImageOptions {
     /// Gaussian blur sigma.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub blur: Option<f64>,
+    /// Gamma adjustment (`>1` darkens, `<1` lightens).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gamma: Option<f64>,
+    /// Unsharp-mask sigma.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sharpen: Option<f64>,
+    /// Median-filter radius in pixels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub median: Option<u32>,
+    /// Apply a Sobel edge filter.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge: Option<bool>,
+    /// Morphological dilation radius.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dilate: Option<u32>,
+    /// Morphological erosion radius.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub erode: Option<u32>,
+    /// Luma threshold in `0.0..=1.0` (black/white output).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+    /// Posterize levels per channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub posterize: Option<u32>,
+    /// Pixelate block size.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pixelate: Option<u32>,
+    /// Deterministic monochrome noise amount in `0.0..=1.0`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub noise: Option<f64>,
 }
 
 /// An image processing request: read `path`, apply `options`, write `output`.

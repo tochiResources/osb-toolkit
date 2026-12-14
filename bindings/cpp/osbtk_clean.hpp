@@ -67,20 +67,40 @@ struct ImageOptions {
     /// Contrast in `-1.0..=1.0`.
     std::optional<double> contrast;
     std::optional<ImageCrop> crop;
+    /// Morphological dilation radius.
+    std::optional<int> dilate;
+    /// Apply a Sobel edge filter.
+    std::optional<bool> edge;
+    /// Morphological erosion radius.
+    std::optional<int> erode;
     /// Mirror horizontally.
     std::optional<bool> flip_horizontal;
     /// Mirror vertically.
     std::optional<bool> flip_vertical;
+    /// Gamma adjustment (`>1` darkens, `<1` lightens).
+    std::optional<double> gamma;
     /// Convert to grayscale.
     std::optional<bool> grayscale;
     /// Invert the colours.
     std::optional<bool> invert;
+    /// Median-filter radius in pixels.
+    std::optional<int> median;
+    /// Deterministic monochrome noise amount in `0.0..=1.0`.
+    std::optional<double> noise;
+    /// Pixelate block size.
+    std::optional<int> pixelate;
+    /// Posterize levels per channel.
+    std::optional<int> posterize;
     /// Resize to this height (the width is derived when omitted).
     std::optional<int> resize_height;
     /// Resize to this width (the height is derived when omitted).
     std::optional<int> resize_width;
     /// Rotate by degrees (rounded to a multiple of 90).
     std::optional<double> rotate;
+    /// Unsharp-mask sigma.
+    std::optional<double> sharpen;
+    /// Luma threshold in `0.0..=1.0` (black/white output).
+    std::optional<double> threshold;
 };
 
 /// An 8-bit RGBA colour.
@@ -580,13 +600,23 @@ inline std::string json(const ImageOptions& value) {
     if (value.brightness) add("brightness", sdk::detail::number(*value.brightness));
     if (value.contrast) add("contrast", sdk::detail::number(*value.contrast));
     if (value.crop) add("crop", json(*value.crop));
+    if (value.dilate) add("dilate", std::to_string(*value.dilate));
+    if (value.edge) add("edge", (*value.edge ? "true" : "false"));
+    if (value.erode) add("erode", std::to_string(*value.erode));
     if (value.flip_horizontal) add("flipHorizontal", (*value.flip_horizontal ? "true" : "false"));
     if (value.flip_vertical) add("flipVertical", (*value.flip_vertical ? "true" : "false"));
+    if (value.gamma) add("gamma", sdk::detail::number(*value.gamma));
     if (value.grayscale) add("grayscale", (*value.grayscale ? "true" : "false"));
     if (value.invert) add("invert", (*value.invert ? "true" : "false"));
+    if (value.median) add("median", std::to_string(*value.median));
+    if (value.noise) add("noise", sdk::detail::number(*value.noise));
+    if (value.pixelate) add("pixelate", std::to_string(*value.pixelate));
+    if (value.posterize) add("posterize", std::to_string(*value.posterize));
     if (value.resize_height) add("resizeHeight", std::to_string(*value.resize_height));
     if (value.resize_width) add("resizeWidth", std::to_string(*value.resize_width));
     if (value.rotate) add("rotate", sdk::detail::number(*value.rotate));
+    if (value.sharpen) add("sharpen", sdk::detail::number(*value.sharpen));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
     body += "}";
     return body;
 }

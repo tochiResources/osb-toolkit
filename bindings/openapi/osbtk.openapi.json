@@ -4111,6 +4111,31 @@
               }
             ]
           },
+          "dilate": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Morphological dilation radius.",
+            "minimum": 0
+          },
+          "edge": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Apply a Sobel edge filter."
+          },
+          "erode": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Morphological erosion radius.",
+            "minimum": 0
+          },
           "flipHorizontal": {
             "type": [
               "boolean",
@@ -4125,6 +4150,14 @@
             ],
             "description": "Mirror vertically."
           },
+          "gamma": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Gamma adjustment (`>1` darkens, `<1` lightens)."
+          },
           "grayscale": {
             "type": [
               "boolean",
@@ -4138,6 +4171,41 @@
               "null"
             ],
             "description": "Invert the colours."
+          },
+          "median": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Median-filter radius in pixels.",
+            "minimum": 0
+          },
+          "noise": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Deterministic monochrome noise amount in `0.0..=1.0`."
+          },
+          "pixelate": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Pixelate block size.",
+            "minimum": 0
+          },
+          "posterize": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Posterize levels per channel.",
+            "minimum": 0
           },
           "resizeHeight": {
             "type": [
@@ -4164,6 +4232,22 @@
             ],
             "format": "double",
             "description": "Rotate by degrees (rounded to a multiple of 90)."
+          },
+          "sharpen": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Unsharp-mask sigma."
+          },
+          "threshold": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Luma threshold in `0.0..=1.0` (black/white output)."
           }
         }
       },

@@ -41,26 +41,46 @@ namespace tochiRes.osbTK.Model
         /// <param name="brightness">Brightness in &#x60;-1.0..&#x3D;1.0&#x60;..</param>
         /// <param name="contrast">Contrast in &#x60;-1.0..&#x3D;1.0&#x60;..</param>
         /// <param name="crop">Crop to a rectangle..</param>
+        /// <param name="dilate">Morphological dilation radius..</param>
+        /// <param name="edge">Apply a Sobel edge filter..</param>
+        /// <param name="erode">Morphological erosion radius..</param>
         /// <param name="flipHorizontal">Mirror horizontally..</param>
         /// <param name="flipVertical">Mirror vertically..</param>
+        /// <param name="gamma">Gamma adjustment (&#x60;&gt;1&#x60; darkens, &#x60;&lt;1&#x60; lightens)..</param>
         /// <param name="grayscale">Convert to grayscale..</param>
         /// <param name="invert">Invert the colours..</param>
+        /// <param name="median">Median-filter radius in pixels..</param>
+        /// <param name="noise">Deterministic monochrome noise amount in &#x60;0.0..&#x3D;1.0&#x60;..</param>
+        /// <param name="pixelate">Pixelate block size..</param>
+        /// <param name="posterize">Posterize levels per channel..</param>
         /// <param name="resizeHeight">Resize to this height (the width is derived when omitted)..</param>
         /// <param name="resizeWidth">Resize to this width (the height is derived when omitted)..</param>
         /// <param name="rotate">Rotate by degrees (rounded to a multiple of 90)..</param>
-        public ImageOptions(double? blur = default, double? brightness = default, double? contrast = default, ImageCrop crop = default, bool? flipHorizontal = default, bool? flipVertical = default, bool? grayscale = default, bool? invert = default, int? resizeHeight = default, int? resizeWidth = default, double? rotate = default)
+        /// <param name="sharpen">Unsharp-mask sigma..</param>
+        /// <param name="threshold">Luma threshold in &#x60;0.0..&#x3D;1.0&#x60; (black/white output)..</param>
+        public ImageOptions(double? blur = default, double? brightness = default, double? contrast = default, ImageCrop crop = default, int? dilate = default, bool? edge = default, int? erode = default, bool? flipHorizontal = default, bool? flipVertical = default, double? gamma = default, bool? grayscale = default, bool? invert = default, int? median = default, double? noise = default, int? pixelate = default, int? posterize = default, int? resizeHeight = default, int? resizeWidth = default, double? rotate = default, double? sharpen = default, double? threshold = default)
         {
             this.Blur = blur;
             this.Brightness = brightness;
             this.Contrast = contrast;
             this.Crop = crop;
+            this.Dilate = dilate;
+            this.Edge = edge;
+            this.Erode = erode;
             this.FlipHorizontal = flipHorizontal;
             this.FlipVertical = flipVertical;
+            this.Gamma = gamma;
             this.Grayscale = grayscale;
             this.Invert = invert;
+            this.Median = median;
+            this.Noise = noise;
+            this.Pixelate = pixelate;
+            this.Posterize = posterize;
             this.ResizeHeight = resizeHeight;
             this.ResizeWidth = resizeWidth;
             this.Rotate = rotate;
+            this.Sharpen = sharpen;
+            this.Threshold = threshold;
         }
 
         /// <summary>
@@ -92,6 +112,27 @@ namespace tochiRes.osbTK.Model
         public ImageCrop Crop { get; set; }
 
         /// <summary>
+        /// Morphological dilation radius.
+        /// </summary>
+        /// <value>Morphological dilation radius.</value>
+        [DataMember(Name = "dilate", EmitDefaultValue = true)]
+        public int? Dilate { get; set; }
+
+        /// <summary>
+        /// Apply a Sobel edge filter.
+        /// </summary>
+        /// <value>Apply a Sobel edge filter.</value>
+        [DataMember(Name = "edge", EmitDefaultValue = true)]
+        public bool? Edge { get; set; }
+
+        /// <summary>
+        /// Morphological erosion radius.
+        /// </summary>
+        /// <value>Morphological erosion radius.</value>
+        [DataMember(Name = "erode", EmitDefaultValue = true)]
+        public int? Erode { get; set; }
+
+        /// <summary>
         /// Mirror horizontally.
         /// </summary>
         /// <value>Mirror horizontally.</value>
@@ -106,6 +147,13 @@ namespace tochiRes.osbTK.Model
         public bool? FlipVertical { get; set; }
 
         /// <summary>
+        /// Gamma adjustment (&#x60;&gt;1&#x60; darkens, &#x60;&lt;1&#x60; lightens).
+        /// </summary>
+        /// <value>Gamma adjustment (&#x60;&gt;1&#x60; darkens, &#x60;&lt;1&#x60; lightens).</value>
+        [DataMember(Name = "gamma", EmitDefaultValue = true)]
+        public double? Gamma { get; set; }
+
+        /// <summary>
         /// Convert to grayscale.
         /// </summary>
         /// <value>Convert to grayscale.</value>
@@ -118,6 +166,34 @@ namespace tochiRes.osbTK.Model
         /// <value>Invert the colours.</value>
         [DataMember(Name = "invert", EmitDefaultValue = true)]
         public bool? Invert { get; set; }
+
+        /// <summary>
+        /// Median-filter radius in pixels.
+        /// </summary>
+        /// <value>Median-filter radius in pixels.</value>
+        [DataMember(Name = "median", EmitDefaultValue = true)]
+        public int? Median { get; set; }
+
+        /// <summary>
+        /// Deterministic monochrome noise amount in &#x60;0.0..&#x3D;1.0&#x60;.
+        /// </summary>
+        /// <value>Deterministic monochrome noise amount in &#x60;0.0..&#x3D;1.0&#x60;.</value>
+        [DataMember(Name = "noise", EmitDefaultValue = true)]
+        public double? Noise { get; set; }
+
+        /// <summary>
+        /// Pixelate block size.
+        /// </summary>
+        /// <value>Pixelate block size.</value>
+        [DataMember(Name = "pixelate", EmitDefaultValue = true)]
+        public int? Pixelate { get; set; }
+
+        /// <summary>
+        /// Posterize levels per channel.
+        /// </summary>
+        /// <value>Posterize levels per channel.</value>
+        [DataMember(Name = "posterize", EmitDefaultValue = true)]
+        public int? Posterize { get; set; }
 
         /// <summary>
         /// Resize to this height (the width is derived when omitted).
@@ -141,6 +217,20 @@ namespace tochiRes.osbTK.Model
         public double? Rotate { get; set; }
 
         /// <summary>
+        /// Unsharp-mask sigma.
+        /// </summary>
+        /// <value>Unsharp-mask sigma.</value>
+        [DataMember(Name = "sharpen", EmitDefaultValue = true)]
+        public double? Sharpen { get; set; }
+
+        /// <summary>
+        /// Luma threshold in &#x60;0.0..&#x3D;1.0&#x60; (black/white output).
+        /// </summary>
+        /// <value>Luma threshold in &#x60;0.0..&#x3D;1.0&#x60; (black/white output).</value>
+        [DataMember(Name = "threshold", EmitDefaultValue = true)]
+        public double? Threshold { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -152,13 +242,23 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Brightness: ").Append(Brightness).Append("\n");
             sb.Append("  Contrast: ").Append(Contrast).Append("\n");
             sb.Append("  Crop: ").Append(Crop).Append("\n");
+            sb.Append("  Dilate: ").Append(Dilate).Append("\n");
+            sb.Append("  Edge: ").Append(Edge).Append("\n");
+            sb.Append("  Erode: ").Append(Erode).Append("\n");
             sb.Append("  FlipHorizontal: ").Append(FlipHorizontal).Append("\n");
             sb.Append("  FlipVertical: ").Append(FlipVertical).Append("\n");
+            sb.Append("  Gamma: ").Append(Gamma).Append("\n");
             sb.Append("  Grayscale: ").Append(Grayscale).Append("\n");
             sb.Append("  Invert: ").Append(Invert).Append("\n");
+            sb.Append("  Median: ").Append(Median).Append("\n");
+            sb.Append("  Noise: ").Append(Noise).Append("\n");
+            sb.Append("  Pixelate: ").Append(Pixelate).Append("\n");
+            sb.Append("  Posterize: ").Append(Posterize).Append("\n");
             sb.Append("  ResizeHeight: ").Append(ResizeHeight).Append("\n");
             sb.Append("  ResizeWidth: ").Append(ResizeWidth).Append("\n");
             sb.Append("  Rotate: ").Append(Rotate).Append("\n");
+            sb.Append("  Sharpen: ").Append(Sharpen).Append("\n");
+            sb.Append("  Threshold: ").Append(Threshold).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -179,6 +279,36 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Dilate (int?) minimum
+            if (this.Dilate < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Dilate, must be a value greater than or equal to 0.", new [] { "Dilate" });
+            }
+
+            // Erode (int?) minimum
+            if (this.Erode < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Erode, must be a value greater than or equal to 0.", new [] { "Erode" });
+            }
+
+            // Median (int?) minimum
+            if (this.Median < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Median, must be a value greater than or equal to 0.", new [] { "Median" });
+            }
+
+            // Pixelate (int?) minimum
+            if (this.Pixelate < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Pixelate, must be a value greater than or equal to 0.", new [] { "Pixelate" });
+            }
+
+            // Posterize (int?) minimum
+            if (this.Posterize < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Posterize, must be a value greater than or equal to 0.", new [] { "Posterize" });
+            }
+
             // ResizeHeight (int?) minimum
             if (this.ResizeHeight < (int?)0)
             {

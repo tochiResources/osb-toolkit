@@ -73,6 +73,21 @@ public class ImageOptions {
   @javax.annotation.Nullable
   private ImageCrop crop;
 
+  public static final String SERIALIZED_NAME_DILATE = "dilate";
+  @SerializedName(SERIALIZED_NAME_DILATE)
+  @javax.annotation.Nullable
+  private Integer dilate;
+
+  public static final String SERIALIZED_NAME_EDGE = "edge";
+  @SerializedName(SERIALIZED_NAME_EDGE)
+  @javax.annotation.Nullable
+  private Boolean edge;
+
+  public static final String SERIALIZED_NAME_ERODE = "erode";
+  @SerializedName(SERIALIZED_NAME_ERODE)
+  @javax.annotation.Nullable
+  private Integer erode;
+
   public static final String SERIALIZED_NAME_FLIP_HORIZONTAL = "flipHorizontal";
   @SerializedName(SERIALIZED_NAME_FLIP_HORIZONTAL)
   @javax.annotation.Nullable
@@ -83,6 +98,11 @@ public class ImageOptions {
   @javax.annotation.Nullable
   private Boolean flipVertical;
 
+  public static final String SERIALIZED_NAME_GAMMA = "gamma";
+  @SerializedName(SERIALIZED_NAME_GAMMA)
+  @javax.annotation.Nullable
+  private Double gamma;
+
   public static final String SERIALIZED_NAME_GRAYSCALE = "grayscale";
   @SerializedName(SERIALIZED_NAME_GRAYSCALE)
   @javax.annotation.Nullable
@@ -92,6 +112,26 @@ public class ImageOptions {
   @SerializedName(SERIALIZED_NAME_INVERT)
   @javax.annotation.Nullable
   private Boolean invert;
+
+  public static final String SERIALIZED_NAME_MEDIAN = "median";
+  @SerializedName(SERIALIZED_NAME_MEDIAN)
+  @javax.annotation.Nullable
+  private Integer median;
+
+  public static final String SERIALIZED_NAME_NOISE = "noise";
+  @SerializedName(SERIALIZED_NAME_NOISE)
+  @javax.annotation.Nullable
+  private Double noise;
+
+  public static final String SERIALIZED_NAME_PIXELATE = "pixelate";
+  @SerializedName(SERIALIZED_NAME_PIXELATE)
+  @javax.annotation.Nullable
+  private Integer pixelate;
+
+  public static final String SERIALIZED_NAME_POSTERIZE = "posterize";
+  @SerializedName(SERIALIZED_NAME_POSTERIZE)
+  @javax.annotation.Nullable
+  private Integer posterize;
 
   public static final String SERIALIZED_NAME_RESIZE_HEIGHT = "resizeHeight";
   @SerializedName(SERIALIZED_NAME_RESIZE_HEIGHT)
@@ -107,6 +147,16 @@ public class ImageOptions {
   @SerializedName(SERIALIZED_NAME_ROTATE)
   @javax.annotation.Nullable
   private Double rotate;
+
+  public static final String SERIALIZED_NAME_SHARPEN = "sharpen";
+  @SerializedName(SERIALIZED_NAME_SHARPEN)
+  @javax.annotation.Nullable
+  private Double sharpen;
+
+  public static final String SERIALIZED_NAME_THRESHOLD = "threshold";
+  @SerializedName(SERIALIZED_NAME_THRESHOLD)
+  @javax.annotation.Nullable
+  private Double threshold;
 
   public ImageOptions() {
   }
@@ -187,6 +237,65 @@ public class ImageOptions {
   }
 
 
+  public ImageOptions dilate(@javax.annotation.Nullable Integer dilate) {
+    this.dilate = dilate;
+    return this;
+  }
+
+  /**
+   * Morphological dilation radius.
+   * minimum: 0
+   * @return dilate
+   */
+  @javax.annotation.Nullable
+  public Integer getDilate() {
+    return dilate;
+  }
+
+  public void setDilate(@javax.annotation.Nullable Integer dilate) {
+    this.dilate = dilate;
+  }
+
+
+  public ImageOptions edge(@javax.annotation.Nullable Boolean edge) {
+    this.edge = edge;
+    return this;
+  }
+
+  /**
+   * Apply a Sobel edge filter.
+   * @return edge
+   */
+  @javax.annotation.Nullable
+  public Boolean getEdge() {
+    return edge;
+  }
+
+  public void setEdge(@javax.annotation.Nullable Boolean edge) {
+    this.edge = edge;
+  }
+
+
+  public ImageOptions erode(@javax.annotation.Nullable Integer erode) {
+    this.erode = erode;
+    return this;
+  }
+
+  /**
+   * Morphological erosion radius.
+   * minimum: 0
+   * @return erode
+   */
+  @javax.annotation.Nullable
+  public Integer getErode() {
+    return erode;
+  }
+
+  public void setErode(@javax.annotation.Nullable Integer erode) {
+    this.erode = erode;
+  }
+
+
   public ImageOptions flipHorizontal(@javax.annotation.Nullable Boolean flipHorizontal) {
     this.flipHorizontal = flipHorizontal;
     return this;
@@ -225,6 +334,25 @@ public class ImageOptions {
   }
 
 
+  public ImageOptions gamma(@javax.annotation.Nullable Double gamma) {
+    this.gamma = gamma;
+    return this;
+  }
+
+  /**
+   * Gamma adjustment (&#x60;&gt;1&#x60; darkens, &#x60;&lt;1&#x60; lightens).
+   * @return gamma
+   */
+  @javax.annotation.Nullable
+  public Double getGamma() {
+    return gamma;
+  }
+
+  public void setGamma(@javax.annotation.Nullable Double gamma) {
+    this.gamma = gamma;
+  }
+
+
   public ImageOptions grayscale(@javax.annotation.Nullable Boolean grayscale) {
     this.grayscale = grayscale;
     return this;
@@ -260,6 +388,85 @@ public class ImageOptions {
 
   public void setInvert(@javax.annotation.Nullable Boolean invert) {
     this.invert = invert;
+  }
+
+
+  public ImageOptions median(@javax.annotation.Nullable Integer median) {
+    this.median = median;
+    return this;
+  }
+
+  /**
+   * Median-filter radius in pixels.
+   * minimum: 0
+   * @return median
+   */
+  @javax.annotation.Nullable
+  public Integer getMedian() {
+    return median;
+  }
+
+  public void setMedian(@javax.annotation.Nullable Integer median) {
+    this.median = median;
+  }
+
+
+  public ImageOptions noise(@javax.annotation.Nullable Double noise) {
+    this.noise = noise;
+    return this;
+  }
+
+  /**
+   * Deterministic monochrome noise amount in &#x60;0.0..&#x3D;1.0&#x60;.
+   * @return noise
+   */
+  @javax.annotation.Nullable
+  public Double getNoise() {
+    return noise;
+  }
+
+  public void setNoise(@javax.annotation.Nullable Double noise) {
+    this.noise = noise;
+  }
+
+
+  public ImageOptions pixelate(@javax.annotation.Nullable Integer pixelate) {
+    this.pixelate = pixelate;
+    return this;
+  }
+
+  /**
+   * Pixelate block size.
+   * minimum: 0
+   * @return pixelate
+   */
+  @javax.annotation.Nullable
+  public Integer getPixelate() {
+    return pixelate;
+  }
+
+  public void setPixelate(@javax.annotation.Nullable Integer pixelate) {
+    this.pixelate = pixelate;
+  }
+
+
+  public ImageOptions posterize(@javax.annotation.Nullable Integer posterize) {
+    this.posterize = posterize;
+    return this;
+  }
+
+  /**
+   * Posterize levels per channel.
+   * minimum: 0
+   * @return posterize
+   */
+  @javax.annotation.Nullable
+  public Integer getPosterize() {
+    return posterize;
+  }
+
+  public void setPosterize(@javax.annotation.Nullable Integer posterize) {
+    this.posterize = posterize;
   }
 
 
@@ -322,6 +529,44 @@ public class ImageOptions {
   }
 
 
+  public ImageOptions sharpen(@javax.annotation.Nullable Double sharpen) {
+    this.sharpen = sharpen;
+    return this;
+  }
+
+  /**
+   * Unsharp-mask sigma.
+   * @return sharpen
+   */
+  @javax.annotation.Nullable
+  public Double getSharpen() {
+    return sharpen;
+  }
+
+  public void setSharpen(@javax.annotation.Nullable Double sharpen) {
+    this.sharpen = sharpen;
+  }
+
+
+  public ImageOptions threshold(@javax.annotation.Nullable Double threshold) {
+    this.threshold = threshold;
+    return this;
+  }
+
+  /**
+   * Luma threshold in &#x60;0.0..&#x3D;1.0&#x60; (black/white output).
+   * @return threshold
+   */
+  @javax.annotation.Nullable
+  public Double getThreshold() {
+    return threshold;
+  }
+
+  public void setThreshold(@javax.annotation.Nullable Double threshold) {
+    this.threshold = threshold;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -336,13 +581,23 @@ public class ImageOptions {
         Objects.equals(this.brightness, imageOptions.brightness) &&
         Objects.equals(this.contrast, imageOptions.contrast) &&
         Objects.equals(this.crop, imageOptions.crop) &&
+        Objects.equals(this.dilate, imageOptions.dilate) &&
+        Objects.equals(this.edge, imageOptions.edge) &&
+        Objects.equals(this.erode, imageOptions.erode) &&
         Objects.equals(this.flipHorizontal, imageOptions.flipHorizontal) &&
         Objects.equals(this.flipVertical, imageOptions.flipVertical) &&
+        Objects.equals(this.gamma, imageOptions.gamma) &&
         Objects.equals(this.grayscale, imageOptions.grayscale) &&
         Objects.equals(this.invert, imageOptions.invert) &&
+        Objects.equals(this.median, imageOptions.median) &&
+        Objects.equals(this.noise, imageOptions.noise) &&
+        Objects.equals(this.pixelate, imageOptions.pixelate) &&
+        Objects.equals(this.posterize, imageOptions.posterize) &&
         Objects.equals(this.resizeHeight, imageOptions.resizeHeight) &&
         Objects.equals(this.resizeWidth, imageOptions.resizeWidth) &&
-        Objects.equals(this.rotate, imageOptions.rotate);
+        Objects.equals(this.rotate, imageOptions.rotate) &&
+        Objects.equals(this.sharpen, imageOptions.sharpen) &&
+        Objects.equals(this.threshold, imageOptions.threshold);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -351,7 +606,7 @@ public class ImageOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(blur, brightness, contrast, crop, flipHorizontal, flipVertical, grayscale, invert, resizeHeight, resizeWidth, rotate);
+    return Objects.hash(blur, brightness, contrast, crop, dilate, edge, erode, flipHorizontal, flipVertical, gamma, grayscale, invert, median, noise, pixelate, posterize, resizeHeight, resizeWidth, rotate, sharpen, threshold);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -369,13 +624,23 @@ public class ImageOptions {
     sb.append("    brightness: ").append(toIndentedString(brightness)).append("\n");
     sb.append("    contrast: ").append(toIndentedString(contrast)).append("\n");
     sb.append("    crop: ").append(toIndentedString(crop)).append("\n");
+    sb.append("    dilate: ").append(toIndentedString(dilate)).append("\n");
+    sb.append("    edge: ").append(toIndentedString(edge)).append("\n");
+    sb.append("    erode: ").append(toIndentedString(erode)).append("\n");
     sb.append("    flipHorizontal: ").append(toIndentedString(flipHorizontal)).append("\n");
     sb.append("    flipVertical: ").append(toIndentedString(flipVertical)).append("\n");
+    sb.append("    gamma: ").append(toIndentedString(gamma)).append("\n");
     sb.append("    grayscale: ").append(toIndentedString(grayscale)).append("\n");
     sb.append("    invert: ").append(toIndentedString(invert)).append("\n");
+    sb.append("    median: ").append(toIndentedString(median)).append("\n");
+    sb.append("    noise: ").append(toIndentedString(noise)).append("\n");
+    sb.append("    pixelate: ").append(toIndentedString(pixelate)).append("\n");
+    sb.append("    posterize: ").append(toIndentedString(posterize)).append("\n");
     sb.append("    resizeHeight: ").append(toIndentedString(resizeHeight)).append("\n");
     sb.append("    resizeWidth: ").append(toIndentedString(resizeWidth)).append("\n");
     sb.append("    rotate: ").append(toIndentedString(rotate)).append("\n");
+    sb.append("    sharpen: ").append(toIndentedString(sharpen)).append("\n");
+    sb.append("    threshold: ").append(toIndentedString(threshold)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -394,7 +659,7 @@ public class ImageOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("blur", "brightness", "contrast", "crop", "flipHorizontal", "flipVertical", "grayscale", "invert", "resizeHeight", "resizeWidth", "rotate"));
+    openapiFields = new HashSet<String>(Arrays.asList("blur", "brightness", "contrast", "crop", "dilate", "edge", "erode", "flipHorizontal", "flipVertical", "gamma", "grayscale", "invert", "median", "noise", "pixelate", "posterize", "resizeHeight", "resizeWidth", "rotate", "sharpen", "threshold"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

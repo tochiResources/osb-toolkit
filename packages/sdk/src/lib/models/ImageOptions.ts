@@ -44,6 +44,18 @@ export interface ImageOptions {
      */
     crop?: ImageCrop | null;
     /**
+     * Morphological dilation radius.
+     */
+    dilate?: number | null;
+    /**
+     * Apply a Sobel edge filter.
+     */
+    edge?: boolean | null;
+    /**
+     * Morphological erosion radius.
+     */
+    erode?: number | null;
+    /**
      * Mirror horizontally.
      */
     flipHorizontal?: boolean | null;
@@ -52,6 +64,10 @@ export interface ImageOptions {
      */
     flipVertical?: boolean | null;
     /**
+     * Gamma adjustment (`>1` darkens, `<1` lightens).
+     */
+    gamma?: number | null;
+    /**
      * Convert to grayscale.
      */
     grayscale?: boolean | null;
@@ -59,6 +75,22 @@ export interface ImageOptions {
      * Invert the colours.
      */
     invert?: boolean | null;
+    /**
+     * Median-filter radius in pixels.
+     */
+    median?: number | null;
+    /**
+     * Deterministic monochrome noise amount in `0.0..=1.0`.
+     */
+    noise?: number | null;
+    /**
+     * Pixelate block size.
+     */
+    pixelate?: number | null;
+    /**
+     * Posterize levels per channel.
+     */
+    posterize?: number | null;
     /**
      * Resize to this height (the width is derived when omitted).
      */
@@ -71,6 +103,14 @@ export interface ImageOptions {
      * Rotate by degrees (rounded to a multiple of 90).
      */
     rotate?: number | null;
+    /**
+     * Unsharp-mask sigma.
+     */
+    sharpen?: number | null;
+    /**
+     * Luma threshold in `0.0..=1.0` (black/white output).
+     */
+    threshold?: number | null;
 }
 
 /**
@@ -94,13 +134,23 @@ export function ImageOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'brightness': json['brightness'] === undefined ? undefined : json['brightness'] === null ? null : json['brightness'],
         'contrast': json['contrast'] === undefined ? undefined : json['contrast'] === null ? null : json['contrast'],
         'crop': json['crop'] === undefined ? undefined : json['crop'] === null ? null : ImageCropFromJSON(json['crop']),
+        'dilate': json['dilate'] === undefined ? undefined : json['dilate'] === null ? null : json['dilate'],
+        'edge': json['edge'] === undefined ? undefined : json['edge'] === null ? null : json['edge'],
+        'erode': json['erode'] === undefined ? undefined : json['erode'] === null ? null : json['erode'],
         'flipHorizontal': json['flipHorizontal'] === undefined ? undefined : json['flipHorizontal'] === null ? null : json['flipHorizontal'],
         'flipVertical': json['flipVertical'] === undefined ? undefined : json['flipVertical'] === null ? null : json['flipVertical'],
+        'gamma': json['gamma'] === undefined ? undefined : json['gamma'] === null ? null : json['gamma'],
         'grayscale': json['grayscale'] === undefined ? undefined : json['grayscale'] === null ? null : json['grayscale'],
         'invert': json['invert'] === undefined ? undefined : json['invert'] === null ? null : json['invert'],
+        'median': json['median'] === undefined ? undefined : json['median'] === null ? null : json['median'],
+        'noise': json['noise'] === undefined ? undefined : json['noise'] === null ? null : json['noise'],
+        'pixelate': json['pixelate'] === undefined ? undefined : json['pixelate'] === null ? null : json['pixelate'],
+        'posterize': json['posterize'] === undefined ? undefined : json['posterize'] === null ? null : json['posterize'],
         'resizeHeight': json['resizeHeight'] === undefined ? undefined : json['resizeHeight'] === null ? null : json['resizeHeight'],
         'resizeWidth': json['resizeWidth'] === undefined ? undefined : json['resizeWidth'] === null ? null : json['resizeWidth'],
         'rotate': json['rotate'] === undefined ? undefined : json['rotate'] === null ? null : json['rotate'],
+        'sharpen': json['sharpen'] === undefined ? undefined : json['sharpen'] === null ? null : json['sharpen'],
+        'threshold': json['threshold'] === undefined ? undefined : json['threshold'] === null ? null : json['threshold'],
     };
 }
 
@@ -119,13 +169,23 @@ export function ImageOptionsToJSONTyped(value?: ImageOptions | null, ignoreDiscr
         'brightness': value['brightness'],
         'contrast': value['contrast'],
         'crop': ImageCropToJSON(value['crop']),
+        'dilate': value['dilate'],
+        'edge': value['edge'],
+        'erode': value['erode'],
         'flipHorizontal': value['flipHorizontal'],
         'flipVertical': value['flipVertical'],
+        'gamma': value['gamma'],
         'grayscale': value['grayscale'],
         'invert': value['invert'],
+        'median': value['median'],
+        'noise': value['noise'],
+        'pixelate': value['pixelate'],
+        'posterize': value['posterize'],
         'resizeHeight': value['resizeHeight'],
         'resizeWidth': value['resizeWidth'],
         'rotate': value['rotate'],
+        'sharpen': value['sharpen'],
+        'threshold': value['threshold'],
     };
 }
 
