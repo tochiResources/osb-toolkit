@@ -111,6 +111,12 @@ const scene = await osb.scene2d.addChild(sprite, { root: { name: 'root' } });
 const storyboard = await osb.scene2d.generate(scene); // Storyboard model
 ```
 
+`Scene2d` also accepts `Line2d`, `Triangle2d` and `Mesh2d` leaves. `Line2d`
+resolves its animated start/end/thickness to one stretched sprite, `Triangle2d`
+to two filled sprites, and `Mesh2d` to one or two sprites per face (honouring
+material names). Their factories are `Line2d.create`, `Triangle2d.create` and
+`Mesh2d.create` on the same entry point as the scene clients.
+
 `Scene3d` mirrors this with `createNode`, `createSprite`, `createLine`,
 `createTriangle`, `createMesh`, `createCamera`, `addChild`, `timeRange` and
 `generate`. The 3D value classes expose their factories directly:
