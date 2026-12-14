@@ -56,6 +56,7 @@ import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.RenderShapesRequest;
 import moe.tochi.osbtk.model.Scene2dInput;
 import moe.tochi.osbtk.model.Scene3dInput;
+import moe.tochi.osbtk.model.TextResult;
 import moe.tochi.osbtk.model.SimplifyRequest;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
@@ -1324,6 +1325,11 @@ public final class osb {
         /** The built storyboard model, so {@code generate()}'s result can be read back. */
         public moe.tochi.osbtk.model.Storyboard storyboard() throws ApiException {
             return runtime.generator().storyboard();
+        }
+
+        /** Exports the built storyboard as `.osb` text. */
+        public TextResult exportOsb() throws ApiException {
+            return runtime.generator().exportOsb();
         }
 
         /** Frees the underlying runtime. */

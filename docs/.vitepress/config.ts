@@ -16,6 +16,7 @@ export default defineConfig({
         items: [
           { text: 'Introduction', link: '/' },
           { text: 'Getting started', link: '/getting-started' },
+          { text: 'Authoring and exporting', link: '/authoring' },
           { text: 'How it works', link: '/how-it-works' },
         ],
       },

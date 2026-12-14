@@ -3,6 +3,7 @@ import type { Beatmap } from '../../models/Beatmap';
 import type { ControlPoint } from '../../models/ControlPoint';
 import type { LoadBeatmapResult } from '../../models/LoadBeatmapResult';
 import type { Storyboard } from '../../models/Storyboard';
+import type { TextResult } from '../../models/TextResult';
 import type { LayerHandleOptions, RandomOptions, TextOptions, TimeOptions } from '../options';
 import { isLayerHandleOptions, isRandomOptions, isTextOptions, isTimeOptions } from '../options';
 
@@ -46,6 +47,15 @@ export class Generator {
             ? optionsOrTime
             : ({ time: optionsOrTime } as TimeOptions);
         return this.api.controlPointAt(options);
+    }
+
+    /**
+     * Calls the Generator.exportOsb bridge operation.
+     *
+     * @returns The storyboard exported as `.osb` text
+     */
+    async exportOsb(): Promise<TextResult> {
+        return this.api.exportOsb();
     }
 
     /**

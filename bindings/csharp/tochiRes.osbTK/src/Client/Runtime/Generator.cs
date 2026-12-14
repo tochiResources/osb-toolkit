@@ -41,6 +41,12 @@ public sealed class Generator
     public ControlPoint ControlPointAt(TimeOptions options) => api.ControlPointAt(new TimeRequest(options.Time));
 
     /// <summary>
+    /// Calls the Generator.exportOsb bridge operation.
+    /// </summary>
+    /// <returns>The storyboard exported as `.osb` text</returns>
+    public TextResult ExportOsb() => api.ExportOsb();
+
+    /// <summary>
     /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
     /// </summary>
     /// <param name="Text">The text payload.</param>

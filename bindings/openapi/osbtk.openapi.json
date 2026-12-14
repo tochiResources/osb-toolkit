@@ -1413,6 +1413,26 @@
         }
       }
     },
+    "/runtime/Generator.exportOsb": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "operationId": "Generator.exportOsb",
+        "responses": {
+          "200": {
+            "description": "The storyboard exported as `.osb` text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Generator.importOsb": {
       "post": {
         "tags": [
@@ -6164,6 +6184,19 @@
       "TextRequest": {
         "type": "object",
         "description": "A request carrying a block of text (an effect script, `.osu` or `.osb`).",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The text payload."
+          }
+        }
+      },
+      "TextResult": {
+        "type": "object",
+        "description": "A text result (for example an exported `.osb` storyboard).",
         "required": [
           "text"
         ],

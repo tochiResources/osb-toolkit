@@ -137,6 +137,7 @@
 - [StoryboardTrigger](./StoryboardTrigger.md)
 - [Storyboard](./Storyboard.md)
 - [TextRequest](./TextRequest.md)
+- [TextResult](./TextResult.md)
 - [TimeRequest](./TimeRequest.md)
 - [Transform2dInput](./Transform2dInput.md)
 - [Vector2](./Vector2.md)

@@ -8,6 +8,7 @@ from ...models.load_beatmap_result import LoadBeatmapResult
 from ...models.random_request import RandomRequest
 from ...models.storyboard import Storyboard
 from ...models.text_request import TextRequest
+from ...models.text_result import TextResult
 from ...models.time_request import TimeRequest
 from ..options import LayerHandleOptions, RandomOptions, TextOptions, TimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
@@ -64,6 +65,14 @@ class Generator:
         """
         options = args[0] if args and isinstance(args[0], TimeOptions) else TimeOptions(*args, **kwargs)
         return self._api.control_point_at(TimeRequest(**to_kwargs(options)))
+
+    def export_osb(self) -> TextResult:
+        """Calls the Generator.exportOsb bridge operation.
+
+        Returns:
+            The storyboard exported as `.osb` text
+        """
+        return self._api.export_osb()
 
     @overload
     def import_osb(self, text: str) -> int:

@@ -248,6 +248,8 @@ function rustRuntimeBody(tag: string, op: Operation): string {
       return 'let result: models::SpriteCountResult = self.runtime.exec(json!({ "op": "Generator.spriteCount" }))?;\n        Ok(result.sprite_count)';
     case 'Generator.storyboard':
       return 'self.runtime.exec(json!({ "op": "Generator.storyboard" }))';
+    case 'Generator.exportOsb':
+      return 'self.runtime.exec(json!({ "op": "Generator.exportOsb" }))';
     case 'Generator.timingPointAt':
       return 'self.runtime.exec(json!({ "op": "Generator.timingPointAt", "time": options.time }))';
     case 'Layer.addIndex':

@@ -150,6 +150,7 @@ from osbtk.models.storyboard_sample import StoryboardSample
 from osbtk.models.storyboard_sprite import StoryboardSprite
 from osbtk.models.storyboard_trigger import StoryboardTrigger
 from osbtk.models.text_request import TextRequest
+from osbtk.models.text_result import TextResult
 from osbtk.models.time_request import TimeRequest
 from osbtk.models.transform2d_input import Transform2dInput
 from osbtk.models.vector2 import Vector2

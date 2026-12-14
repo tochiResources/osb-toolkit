@@ -1403,6 +1403,9 @@ public:
     /// The built storyboard model (`storyboard`).
     Json storyboard() { return call("Generator.storyboard", "{}"); }
 
+    /// The built storyboard exported as `.osb` text (`exportOsb`).
+    Json export_osb() { return call("Generator.exportOsb", "{}"); }
+
     /// Adds a sound sample to a layer (`CreateSample`).
     void create_sample(const std::string& layer, const std::string& path, double time, double volume) {
         call("Layer.createSample", "{\"layer\":" + detail::quote(layer) + ",\"path\":" + detail::quote(path)

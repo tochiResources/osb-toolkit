@@ -27,6 +27,12 @@ A time query.
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The time in milliseconds. |
 
+### `exportOsb`
+
+```ts
+exportOsb(): TextResult
+```
+
 ### `importOsb`
 
 ```ts

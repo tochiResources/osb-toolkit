@@ -29,3 +29,7 @@ flowchart LR
     interceptor -->|intercepts fetch| exec
     interceptor --> entrypoint
     interceptor --> core
+
+    export["Generator.exportOsb<br/>.osb text"]:::sdk
+    entrypoint --> export
+    core --> export

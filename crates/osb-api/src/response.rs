@@ -139,3 +139,10 @@ pub struct ErrorResult {
     /// A human-readable error message.
     pub error: String,
 }
+
+/// A text result (for example an exported `.osb` storyboard).
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+pub struct TextResult {
+    /// The text payload.
+    pub text: String,
+}

@@ -824,6 +824,8 @@ function cppRuntimeBody(tag: string, op: Operation): string {
       return 'return static_cast<int>(runtime_->exec("Generator.spriteCount", "{}").at("spriteCount").number());';
     case 'Generator.storyboard':
       return 'return runtime_->exec("Generator.storyboard", "{}");';
+    case 'Generator.exportOsb':
+      return 'return runtime_->exec("Generator.exportOsb", "{}").at("text").string();';
     case 'Generator.timingPointAt':
       return 'return runtime_->exec("Generator.timingPointAt", "{\\"time\\":" + sdk::detail::number(options.time) + "}");';
     case 'Layer.addIndex':

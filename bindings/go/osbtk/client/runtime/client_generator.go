@@ -42,6 +42,15 @@ func (c *Generator) ControlPointAt(ctx context.Context, options clean.TimeOption
 	return c.api.ControlPointAt(ctx).TimeRequest(*body).Execute()
 }
 
+// ExportOsb: Calls the Generator.exportOsb bridge operation.
+//
+// ctx: The request context.
+//
+// returns: The storyboard exported as `.osb` text
+func (c *Generator) ExportOsb(ctx context.Context) (*osbtk.TextResult, *http.Response, error) {
+	return c.api.ExportOsb(ctx).Execute()
+}
+
 // ImportOsb: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // ctx: The request context.
