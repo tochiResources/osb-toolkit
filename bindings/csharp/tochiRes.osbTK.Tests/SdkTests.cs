@@ -123,6 +123,10 @@ public class SdkTests
 
         Assert.Equal(50.0, sprite.AnchorAt(500).X, 4);
         Assert.Equal(25.0, sprite.AnchorAt(500).Y, 4);
+
+        sprite.SetAnchor(new Vector2 { X = 7, Y = 8 });
+        Assert.Equal(7.0, sprite.AnchorAt(0).X, 4);
+        Assert.Equal(8.0, sprite.AnchorAt(0).Y, 4);
     }
 
     [Fact]

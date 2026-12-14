@@ -223,6 +223,8 @@ function csharpSpriteExtras(): string {
 
     public Model.Vector2 AnchorAt(double time) => StateAt(time).Anchor;
 
+    public Sprite SetAnchor(Model.Vector2 anchor) => Anchor(0, anchor);
+
     public bool AdditiveAt(double time) => StateAt(time).Additive;
 
     public bool FlipHAt(double time) => StateAt(time).FlipH;
