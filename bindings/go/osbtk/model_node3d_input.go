@@ -53,6 +53,8 @@ type Node3dInput struct {
 	SpriteRotation []Keyframe1 `json:"spriteRotation,omitempty"`
 	// Per-sprite scale keyframes.
 	SpriteScale []Keyframe2 `json:"spriteScale,omitempty"`
+	// The node's per-field transform timeline.
+	Timeline NullableTransformTimeline3dInput `json:"timeline,omitempty"`
 	// Painter's-algorithm depth keyframes.
 	ZDepth []Keyframe1 `json:"zDepth,omitempty"`
 }
@@ -658,6 +660,49 @@ func (o *Node3dInput) SetSpriteScale(v []Keyframe2) {
 	o.SpriteScale = v
 }
 
+// GetTimeline returns the Timeline field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetTimeline() TransformTimeline3dInput {
+	if o == nil || IsNil(o.Timeline.Get()) {
+		var ret TransformTimeline3dInput
+		return ret
+	}
+	return *o.Timeline.Get()
+}
+
+// GetTimelineOk returns a tuple with the Timeline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetTimelineOk() (*TransformTimeline3dInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Timeline.Get(), o.Timeline.IsSet()
+}
+
+// HasTimeline returns a boolean if a field has been set.
+func (o *Node3dInput) HasTimeline() bool {
+	if o != nil && o.Timeline.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeline gets a reference to the given NullableTransformTimeline3dInput and assigns it to the Timeline field.
+func (o *Node3dInput) SetTimeline(v TransformTimeline3dInput) {
+	o.Timeline.Set(&v)
+}
+
+// SetTimelineNil sets the value for Timeline to be an explicit nil
+func (o *Node3dInput) SetTimelineNil() {
+	o.Timeline.Set(nil)
+}
+
+// UnsetTimeline ensures that no value is present for Timeline, not even an explicit nil
+func (o *Node3dInput) UnsetTimeline() {
+	o.Timeline.Unset()
+}
+
 // GetZDepth returns the ZDepth field value if set, zero value otherwise.
 func (o *Node3dInput) GetZDepth() []Keyframe1 {
 	if o == nil || IsNil(o.ZDepth) {
@@ -745,6 +790,9 @@ func (o Node3dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SpriteScale) {
 		toSerialize["spriteScale"] = o.SpriteScale
+	}
+	if o.Timeline.IsSet() {
+		toSerialize["timeline"] = o.Timeline.Get()
 	}
 	if !IsNil(o.ZDepth) {
 		toSerialize["zDepth"] = o.ZDepth

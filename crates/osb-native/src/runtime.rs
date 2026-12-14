@@ -31,6 +31,7 @@ use crate::{error_json, to_json};
 pub struct OsbTKRuntime {
     context: Context,
     storyboard: Storyboard,
+    transaction_stack: Vec<Storyboard>,
 }
 
 impl OsbTKRuntime {
@@ -38,6 +39,28 @@ impl OsbTKRuntime {
         OsbTKRuntime {
             context: Context::new(width, height),
             storyboard: Storyboard::new(),
+            transaction_stack: Vec::new(),
+        }
+    }
+
+    /// Pushes a snapshot of the storyboard so it can be restored on rollback.
+    pub fn begin_transaction(&mut self) {
+        self.transaction_stack.push(self.storyboard.clone());
+    }
+
+    /// Accepts the changes since the matching begin and discards the snapshot.
+    pub fn commit_transaction(&mut self) -> bool {
+        self.transaction_stack.pop().is_some()
+    }
+
+    /// Restores the snapshot from the matching begin.
+    pub fn rollback_transaction(&mut self) -> bool {
+        match self.transaction_stack.pop() {
+            Some(snapshot) => {
+                self.storyboard = snapshot;
+                true
+            }
+            None => false,
         }
     }
 }
@@ -50,6 +73,16 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
     };
     match value.get("op").and_then(Value::as_str).unwrap_or("") {
         "Generator.importOsb" => import_osb(runtime, &value),
+        "Generator.beginTransaction" => {
+            runtime.begin_transaction();
+            to_json(&OkResult { ok: true })
+        }
+        "Generator.commitTransaction" => to_json(&BoolResult {
+            value: runtime.commit_transaction(),
+        }),
+        "Generator.rollbackTransaction" => to_json(&BoolResult {
+            value: runtime.rollback_transaction(),
+        }),
         "bakeScene" => bake_scene(runtime, &value),
         "Generator.loadBeatmap" => load_beatmap(runtime, &value),
         "Generator.beatmap" => beatmap(runtime),
@@ -952,5 +985,57 @@ mod tests {
             serde_json::json!({ "op": "Core.applyEasing", "id": 3, "t": 0.5 }),
         );
         assert!((numeric["value"].as_f64().unwrap() - 0.25).abs() < 1e-6);
+    }
+}
+
+#[cfg(test)]
+mod transaction_tests {
+    use super::*;
+
+    fn run(runtime: &mut OsbTKRuntime, request: Value) -> Value {
+        serde_json::from_str(&runtime_exec(runtime, &request.to_string())).unwrap()
+    }
+
+    fn sprite_count(runtime: &mut OsbTKRuntime) -> u64 {
+        run(
+            runtime,
+            serde_json::json!({ "op": "Generator.spriteCount" }),
+        )["spriteCount"]
+            .as_u64()
+            .unwrap()
+    }
+
+    #[test]
+    fn rollback_restores_the_storyboard_and_commit_keeps_it() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.beginTransaction" }),
+        );
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer.createSprite", "layer": "Foreground", "path": "sb/a.png" }),
+        );
+        assert_eq!(sprite_count(&mut runtime), 1);
+        let rolled_back = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.rollbackTransaction" }),
+        );
+        assert_eq!(rolled_back["value"], true);
+        assert_eq!(sprite_count(&mut runtime), 0);
+
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.beginTransaction" }),
+        );
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer.createSprite", "layer": "Foreground", "path": "sb/b.png" }),
+        );
+        run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.commitTransaction" }),
+        );
+        assert_eq!(sprite_count(&mut runtime), 1);
     }
 }

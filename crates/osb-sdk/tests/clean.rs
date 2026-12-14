@@ -461,3 +461,56 @@ fn drives_curve_fit_stroke_and_boolean() {
     assert_eq!(result.contours.len(), 1);
     assert_eq!(result.contours[0].len(), 4);
 }
+
+#[test]
+fn bakes_typed_node_timelines() {
+    let client = Client::new();
+    let timeline = models::TransformTimeline2dInput {
+        position: Some(Box::new(models::TimelineInput {
+            clips: Some(vec![models::TimelineClipInput {
+                start: Some(0.0),
+                keys: Some(vec![
+                    models::TimelineKeyInput {
+                        time: 0.0,
+                        value: Some(vec![0.0, 0.0]),
+                        easing: None,
+                    },
+                    models::TimelineKeyInput {
+                        time: 100.0,
+                        value: Some(vec![50.0, 0.0]),
+                        easing: None,
+                    },
+                ]),
+            }]),
+            children: None,
+        })),
+        ..Default::default()
+    };
+    let scene = models::Scene2dInput {
+        root: Some(Box::new(models::Node2dInput {
+            timeline: Some(Some(Box::new(timeline))),
+            children: Some(vec![models::Node2dInput {
+                sprite: Some(Some(Box::new(models::Sprite2dInput {
+                    texture_path: "sb/dot.png".to_string(),
+                    ..Default::default()
+                }))),
+                ..Default::default()
+            }]),
+            ..Default::default()
+        })),
+        start_time: Some(Some(0.0)),
+        end_time: Some(Some(100.0)),
+        ..Default::default()
+    };
+    let storyboard = client
+        .scene2d
+        .generate(Scene2dGenerateOptions { input: scene })
+        .unwrap();
+    let commands: usize = storyboard
+        .layers
+        .iter()
+        .flat_map(|layer| layer.sprites.iter())
+        .map(|sprite| sprite.commands.len())
+        .sum();
+    assert!(commands > 0);
+}

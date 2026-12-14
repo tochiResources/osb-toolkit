@@ -683,3 +683,25 @@ fn exports_osu_and_osz_archives() {
     .unwrap();
     assert!(imported.osu_text.is_some());
 }
+
+#[test]
+fn transactions_rollback_and_commit_through_the_guard() {
+    let mut runtime = Runtime::new(640.0, 480.0);
+    {
+        let mut transaction = runtime.transaction().unwrap();
+        transaction
+            .create_sprite("Foreground", "sb/temporary.png", OsbOrigin::Centre)
+            .unwrap();
+        assert_eq!(transaction.sprite_count().unwrap(), 1);
+    }
+    assert_eq!(runtime.sprite_count().unwrap(), 0);
+
+    {
+        let mut transaction = runtime.transaction().unwrap();
+        transaction
+            .create_sprite("Foreground", "sb/kept.png", OsbOrigin::Centre)
+            .unwrap();
+        transaction.commit().unwrap();
+    }
+    assert_eq!(runtime.sprite_count().unwrap(), 1);
+}

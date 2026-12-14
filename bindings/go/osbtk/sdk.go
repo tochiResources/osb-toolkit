@@ -65,6 +65,40 @@ func (instance *Runtime) Audio() *AudioService {
 	return instance.client.AudioAPI
 }
 
+// BeginTransaction starts a transaction: changes can be rolled back or committed.
+func (instance *Runtime) BeginTransaction() error {
+	_, err := instance.callExec(`{"op":"Generator.beginTransaction"}`)
+	return err
+}
+
+// CommitTransaction accepts the most recent transaction.
+func (instance *Runtime) CommitTransaction() (bool, error) {
+	return instance.transactionResult("Generator.commitTransaction")
+}
+
+// RollbackTransaction restores the storyboard to the most recent transaction's start.
+func (instance *Runtime) RollbackTransaction() (bool, error) {
+	return instance.transactionResult("Generator.rollbackTransaction")
+}
+
+func (instance *Runtime) transactionResult(op string) (bool, error) {
+	text, err := instance.callExec(`{"op":"` + op + `"}`)
+	if err != nil {
+		return false, err
+	}
+	var result struct {
+		Value bool   `json:"value"`
+		Error string `json:"error"`
+	}
+	if err := json.Unmarshal([]byte(text), &result); err != nil {
+		return false, err
+	}
+	if result.Error != "" {
+		return false, fmt.Errorf("osbtk: %s", result.Error)
+	}
+	return result.Value, nil
+}
+
 func (instance *Runtime) callExec(request string) (string, error) {
 	buffer := cString(request)
 	result := instance.library.runtimeExec(instance.handle, &buffer[0])

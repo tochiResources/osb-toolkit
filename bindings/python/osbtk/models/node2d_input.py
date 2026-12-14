@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.osb_layer import OsbLayer
 from osbtk.models.sprite2d_input import Sprite2dInput
 from osbtk.models.transform2d_input import Transform2dInput
+from osbtk.models.transform_timeline2d_input import TransformTimeline2dInput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,8 +38,9 @@ class Node2dInput(BaseModel):
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer this node's sprites are written to.")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     sprite: Optional[Sprite2dInput] = Field(default=None, description="A sprite leaf; absent for a group node.")
+    timeline: Optional[TransformTimeline2dInput] = Field(default=None, description="The node's per-field transform timeline.")
     transform: Optional[Transform2dInput] = Field(default=None, description="The node's static transform channels.")
-    __properties: ClassVar[List[str]] = ["children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "name", "sprite", "transform"]
+    __properties: ClassVar[List[str]] = ["children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "name", "sprite", "timeline", "transform"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,6 +90,9 @@ class Node2dInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of sprite
         if self.sprite:
             _dict['sprite'] = self.sprite.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of timeline
+        if self.timeline:
+            _dict['timeline'] = self.timeline.to_dict()
         # override the default output from pydantic by calling `to_dict()` of transform
         if self.transform:
             _dict['transform'] = self.transform.to_dict()
@@ -121,6 +126,11 @@ class Node2dInput(BaseModel):
         if self.sprite is None and "sprite" in self.model_fields_set:
             _dict['sprite'] = None
 
+        # set to None if timeline (nullable) is None
+        # and model_fields_set contains the field
+        if self.timeline is None and "timeline" in self.model_fields_set:
+            _dict['timeline'] = None
+
         # set to None if transform (nullable) is None
         # and model_fields_set contains the field
         if self.transform is None and "transform" in self.model_fields_set:
@@ -145,6 +155,7 @@ class Node2dInput(BaseModel):
             "layer": obj.get("layer"),
             "name": obj.get("name"),
             "sprite": Sprite2dInput.from_dict(obj["sprite"]) if obj.get("sprite") is not None else None,
+            "timeline": TransformTimeline2dInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None,
             "transform": Transform2dInput.from_dict(obj["transform"]) if obj.get("transform") is not None else None
         })
         return _obj

@@ -24,6 +24,7 @@ from osbtk.models.keyframe1 import Keyframe1
 from osbtk.models.keyframe2 import Keyframe2
 from osbtk.models.keyframe3 import Keyframe3
 from osbtk.models.scene2d_input import Scene2dInput
+from osbtk.models.transform_timeline3d_input import TransformTimeline3dInput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -48,8 +49,9 @@ class Node3dInput(BaseModel):
     sprite: StrictStr = Field(description="The sprite texture path.")
     sprite_rotation: Optional[List[Keyframe1]] = Field(default=None, description="Per-sprite rotation keyframes (radians).", alias="spriteRotation")
     sprite_scale: Optional[List[Keyframe2]] = Field(default=None, description="Per-sprite scale keyframes.", alias="spriteScale")
+    timeline: Optional[TransformTimeline3dInput] = Field(default=None, description="The node's per-field transform timeline.")
     z_depth: Optional[List[Keyframe1]] = Field(default=None, description="Painter's-algorithm depth keyframes.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["additive", "children", "frameDelay", "frames", "inheritsRotation", "inheritsZDepth", "origin", "pivot", "position", "rotation", "rotationMode", "scale", "scene2d", "sprite", "spriteRotation", "spriteScale", "zDepth"]
+    __properties: ClassVar[List[str]] = ["additive", "children", "frameDelay", "frames", "inheritsRotation", "inheritsZDepth", "origin", "pivot", "position", "rotation", "rotationMode", "scale", "scene2d", "sprite", "spriteRotation", "spriteScale", "timeline", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -135,6 +137,9 @@ class Node3dInput(BaseModel):
             for _item_sprite_scale in self.sprite_scale:
                 _items.append(_item_sprite_scale.to_dict() if _item_sprite_scale is not None else None)
             _dict['spriteScale'] = _items
+        # override the default output from pydantic by calling `to_dict()` of timeline
+        if self.timeline:
+            _dict['timeline'] = self.timeline.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in z_depth (list)
         _items = []
         if self.z_depth:
@@ -176,6 +181,11 @@ class Node3dInput(BaseModel):
         if self.scene2d is None and "scene2d" in self.model_fields_set:
             _dict['scene2d'] = None
 
+        # set to None if timeline (nullable) is None
+        # and model_fields_set contains the field
+        if self.timeline is None and "timeline" in self.model_fields_set:
+            _dict['timeline'] = None
+
         return _dict
 
     @classmethod
@@ -204,6 +214,7 @@ class Node3dInput(BaseModel):
             "sprite": obj.get("sprite"),
             "spriteRotation": [Keyframe1.from_dict(_item) for _item in obj["spriteRotation"]] if obj.get("spriteRotation") is not None else None,
             "spriteScale": [Keyframe2.from_dict(_item) for _item in obj["spriteScale"]] if obj.get("spriteScale") is not None else None,
+            "timeline": TransformTimeline3dInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None,
             "zDepth": [Keyframe1.from_dict(_item) for _item in obj["zDepth"]] if obj.get("zDepth") is not None else None
         })
         return _obj

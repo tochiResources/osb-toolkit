@@ -70,6 +70,69 @@ pub struct Sprite2dInput {
     pub commands: Vec<StoryboardCommand>,
 }
 
+/// A timeline keyframe: a time, a value vector and an optional easing id.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct TimelineKeyInput {
+    /// The key time in milliseconds.
+    pub time: f64,
+    /// The key value (1-4 components depending on the channel).
+    #[serde(default)]
+    pub value: Vec<f64>,
+    /// The easing id applied from this key.
+    #[serde(default)]
+    pub easing: Option<u8>,
+}
+
+/// A timeline clip: a channel placed at `start` (key times are clip-relative).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct TimelineClipInput {
+    /// The clip start time in milliseconds.
+    #[serde(default)]
+    pub start: f64,
+    /// The clip's keys.
+    #[serde(default)]
+    pub keys: Vec<TimelineKeyInput>,
+}
+
+/// A timeline: clips plus nested groups sharing the same time coordinate.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct TimelineInput {
+    /// The timeline clips.
+    #[serde(default)]
+    pub clips: Vec<TimelineClipInput>,
+    /// Nested timelines.
+    #[serde(default)]
+    #[schema(no_recursion)]
+    pub children: Vec<TimelineInput>,
+}
+
+/// A 2D node's per-field transform timeline.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct TransformTimeline2dInput {
+    /// Position offset over time.
+    #[serde(default)]
+    pub position: TimelineInput,
+    /// Additional scale over time.
+    #[serde(default)]
+    pub scale: TimelineInput,
+    /// Additional rotation over time.
+    #[serde(default)]
+    pub rotation: TimelineInput,
+    /// Opacity multiplier over time.
+    #[serde(default)]
+    pub opacity: TimelineInput,
+    /// Colour multiplier over time.
+    #[serde(default)]
+    pub color: TimelineInput,
+    /// Anchor offset over time.
+    #[serde(default)]
+    pub anchor: TimelineInput,
+}
+
 /// A node in a plain 2D scene tree.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
@@ -86,6 +149,9 @@ pub struct Node2dInput {
     /// A sprite leaf; absent for a group node.
     #[serde(default)]
     pub sprite: Option<Sprite2dInput>,
+    /// The node's per-field transform timeline.
+    #[serde(default)]
+    pub timeline: Option<TransformTimeline2dInput>,
     /// Child nodes.
     #[serde(default)]
     #[schema(no_recursion)]

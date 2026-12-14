@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { TransformTimeline2dInput } from './TransformTimeline2dInput';
+import {
+    TransformTimeline2dInputFromJSON,
+    TransformTimeline2dInputFromJSONTyped,
+    TransformTimeline2dInputToJSON,
+    TransformTimeline2dInputToJSONTyped,
+} from './TransformTimeline2dInput';
 import type { OsbLayer } from './OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -70,6 +77,10 @@ export interface Node2dInput {
      */
     sprite?: Sprite2dInput | null;
     /**
+     * The node's per-field transform timeline.
+     */
+    timeline?: TransformTimeline2dInput | null;
+    /**
      * The node's static transform channels.
      */
     transform?: Transform2dInput | null;
@@ -101,6 +112,7 @@ export function Node2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : Sprite2dInputFromJSON(json['sprite']),
+        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline2dInputFromJSON(json['timeline']),
         'transform': json['transform'] === undefined ? undefined : json['transform'] === null ? null : Transform2dInputFromJSON(json['transform']),
     };
 }
@@ -123,6 +135,7 @@ export function Node2dInputToJSONTyped(value?: Node2dInput | null, ignoreDiscrim
         'layer': OsbLayerToJSON(value['layer']),
         'name': value['name'],
         'sprite': Sprite2dInputToJSON(value['sprite']),
+        'timeline': TransformTimeline2dInputToJSON(value['timeline']),
         'transform': Transform2dInputToJSON(value['transform']),
     };
 }

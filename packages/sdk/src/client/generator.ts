@@ -66,6 +66,30 @@ export class Runtime {
     return new Sprite(this.spriteApi, layer, sprite);
   }
 
+  /** Starts a transaction: changes can be rolled back or committed. */
+  beginTransaction(): void {
+    this.op('Generator.beginTransaction');
+  }
+
+  /** Accepts the most recent transaction. */
+  commitTransaction(): boolean {
+    return Boolean(this.op('Generator.commitTransaction').value);
+  }
+
+  /** Restores the storyboard to the most recent transaction's start. */
+  rollbackTransaction(): boolean {
+    return Boolean(this.op('Generator.rollbackTransaction').value);
+  }
+
+  /** Runs a transaction op directly against the native handle. */
+  private op(op: string): Record<string, unknown> {
+    const value = JSON.parse(this.handle.exec(JSON.stringify({ op }))) as Record<string, unknown>;
+    if (typeof value.error === 'string') {
+      throw new Error(value.error);
+    }
+    return value;
+  }
+
   /** Frees the underlying native runtime. */
   free(): void {
     runtimeFinalizer.unregister(this);

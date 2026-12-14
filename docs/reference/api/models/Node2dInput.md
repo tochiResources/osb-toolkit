@@ -10,6 +10,7 @@
 | **layer** | [**OsbLayer**](OsbLayer.md) | The osu! layer this node&#39;s sprites are written to. | [optional] [default to null] |
 | **name** | **String** | A label for debugging. | [optional] [default to null] |
 | **sprite** | [**Sprite2dInput**](Sprite2dInput.md) | A sprite leaf; absent for a group node. | [optional] [default to null] |
+| **timeline** | [**TransformTimeline2dInput**](TransformTimeline2dInput.md) | The node&#39;s per-field transform timeline. | [optional] [default to null] |
 | **transform** | [**Transform2dInput**](Transform2dInput.md) | The node&#39;s static transform channels. | [optional] [default to null] |
 
 

@@ -65,6 +65,14 @@ pub struct Node2dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub sprite: Option<Option<Box<models::Sprite2dInput>>>,
+    /// The node's per-field transform timeline.
+    #[serde(
+        rename = "timeline",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub timeline: Option<Option<Box<models::TransformTimeline2dInput>>>,
     /// The node's static transform channels.
     #[serde(
         rename = "transform",
@@ -86,6 +94,7 @@ impl Node2dInput {
             layer: None,
             name: None,
             sprite: None,
+            timeline: None,
             transform: None,
         }
     }

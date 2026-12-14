@@ -91,6 +91,26 @@ class SdkTests(unittest.TestCase):
         finally:
             runtime.close()
 
+    def test_rolls_back_and_commits_transactions(self) -> None:
+        runtime = Runtime()
+        try:
+            runtime.begin_transaction()
+            runtime.layer.create_sprite(
+                CreateSpriteRequest(layer="Foreground", path="sb/temporary.png", origin="Centre")
+            )
+            self.assertEqual(runtime.generator.sprite_count(), 1)
+            self.assertTrue(runtime.rollback_transaction())
+            self.assertEqual(runtime.generator.sprite_count(), 0)
+
+            runtime.begin_transaction()
+            runtime.layer.create_sprite(
+                CreateSpriteRequest(layer="Foreground", path="sb/kept.png", origin="Centre")
+            )
+            self.assertTrue(runtime.commit_transaction())
+            self.assertEqual(runtime.generator.sprite_count(), 1)
+        finally:
+            runtime.close()
+
     def test_drives_the_handle_bound_clean_client(self) -> None:
         runtime = Runtime()
         try:

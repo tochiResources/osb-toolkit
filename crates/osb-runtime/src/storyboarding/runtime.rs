@@ -53,6 +53,7 @@ pub enum ExportItem<'a> {
 
 /// The mutable storyboard an effect builds: a tree of layers/segments and their
 /// sprites/samples.
+#[derive(Debug, Clone)]
 pub struct Storyboard {
     segments: Vec<Layer>,
     roots: Vec<usize>,

@@ -119,6 +119,27 @@ public static partial class osb
             public FftResult GetFft(double time, int magnitudes = 64, Easing easing = Easing.None, double cutoff = 0) =>
                 _audio.GetFft(time, magnitudes, cutoff, easing);
 
+            /// <summary>Starts a transaction: changes can be rolled back or committed.</summary>
+            public void BeginTransaction() => TransactionOp("Generator.beginTransaction");
+
+            /// <summary>Accepts the most recent transaction.</summary>
+            public bool CommitTransaction() =>
+                TransactionOp("Generator.commitTransaction")["value"]!.Value<bool>();
+
+            /// <summary>Restores the storyboard to the most recent transaction's start.</summary>
+            public bool RollbackTransaction() =>
+                TransactionOp("Generator.rollbackTransaction")["value"]!.Value<bool>();
+
+            private JObject TransactionOp(string op)
+            {
+                var response = JObject.Parse(_native.Exec($"{{\"op\":\"{op}\"}}"));
+                if (response["error"] is { } error)
+                {
+                    throw new InvalidOperationException(error.Value<string>());
+                }
+                return response;
+            }
+
             /// <summary>Releases the native runtime.</summary>
             public void Dispose()
             {

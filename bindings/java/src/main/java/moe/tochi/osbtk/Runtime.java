@@ -19,6 +19,7 @@ public final class Runtime implements AutoCloseable {
     private static final Cleaner CLEANER = Cleaner.create();
 
     private final Cleaner.Cleanable cleanable;
+    private final MemorySegment handle;
     private final moe.tochi.osbtk.client.runtime.Generator generator;
     private final LayerAPI layer;
     private final SpriteAPI sprite;
@@ -30,6 +31,7 @@ public final class Runtime implements AutoCloseable {
 
     public Runtime(double width, double height) {
         MemorySegment handle = NativeBridge.runtimeNew(width, height);
+        this.handle = handle;
         this.cleanable = CLEANER.register(this, new NativeState(handle));
 
         OkHttpClient httpClient =
@@ -63,6 +65,31 @@ public final class Runtime implements AutoCloseable {
     /** The clean audio client bound to this runtime. */
     public moe.tochi.osbtk.client.runtime.Audio audio() {
         return audio;
+    }
+
+    /** Starts a transaction: changes can be rolled back or committed. */
+    public void beginTransaction() {
+        transactionOp("Generator.beginTransaction");
+    }
+
+    /** Accepts the most recent transaction. */
+    public boolean commitTransaction() {
+        return transactionOp("Generator.commitTransaction").get("value").getAsBoolean();
+    }
+
+    /** Restores the storyboard to the most recent transaction's start. */
+    public boolean rollbackTransaction() {
+        return transactionOp("Generator.rollbackTransaction").get("value").getAsBoolean();
+    }
+
+    private com.google.gson.JsonObject transactionOp(String op) {
+        String text = NativeBridge.runtimeExec(handle, "{\"op\":\"" + op + "\"}");
+        com.google.gson.JsonObject json =
+                com.google.gson.JsonParser.parseString(text).getAsJsonObject();
+        if (json.has("error")) {
+            throw new IllegalStateException(json.get("error").getAsString());
+        }
+        return json;
     }
 
     @Override

@@ -5441,6 +5441,17 @@
               }
             ]
           },
+          "timeline": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TransformTimeline2dInput",
+                "description": "The node's per-field transform timeline."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "transform": {
             "oneOf": [
               {
@@ -5576,6 +5587,17 @@
               "$ref": "#/components/schemas/Keyframe2"
             },
             "description": "Per-sprite scale keyframes."
+          },
+          "timeline": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TransformTimeline3dInput",
+                "description": "The node's per-field transform timeline."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "zDepth": {
             "type": "array",
@@ -7524,6 +7546,75 @@
           }
         }
       },
+      "TimelineClipInput": {
+        "type": "object",
+        "description": "A timeline clip: a channel placed at `start` (key times are clip-relative).",
+        "properties": {
+          "keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineKeyInput"
+            },
+            "description": "The clip's keys."
+          },
+          "start": {
+            "type": "number",
+            "format": "double",
+            "description": "The clip start time in milliseconds."
+          }
+        }
+      },
+      "TimelineInput": {
+        "type": "object",
+        "description": "A timeline: clips plus nested groups sharing the same time coordinate.",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineInput"
+            },
+            "description": "Nested timelines."
+          },
+          "clips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineClipInput"
+            },
+            "description": "The timeline clips."
+          }
+        }
+      },
+      "TimelineKeyInput": {
+        "type": "object",
+        "description": "A timeline keyframe: a time, a value vector and an optional easing id.",
+        "required": [
+          "time"
+        ],
+        "properties": {
+          "easing": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The easing id applied from this key.",
+            "minimum": 0
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The key time in milliseconds."
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The key value (1-4 components depending on the channel)."
+          }
+        }
+      },
       "Transform2dInput": {
         "type": "object",
         "description": "A node's static transform channels.",
@@ -7593,6 +7684,70 @@
                 "type": "null"
               }
             ]
+          }
+        }
+      },
+      "TransformTimeline2dInput": {
+        "type": "object",
+        "description": "A 2D node's per-field transform timeline.",
+        "properties": {
+          "anchor": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Anchor offset over time."
+          },
+          "color": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Colour multiplier over time."
+          },
+          "opacity": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Opacity multiplier over time."
+          },
+          "position": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Position offset over time."
+          },
+          "rotation": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Additional rotation over time."
+          },
+          "scale": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Additional scale over time."
+          }
+        }
+      },
+      "TransformTimeline3dInput": {
+        "type": "object",
+        "description": "A 3D node's per-field transform timeline.",
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Colour multiplier over time."
+          },
+          "opacity": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Opacity multiplier over time."
+          },
+          "pivot": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Pivot offset over time."
+          },
+          "position": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Position offset over time."
+          },
+          "rotation": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Additional rotation over time."
+          },
+          "scale": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Additional scale over time."
+          },
+          "zDepth": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Depth offset over time."
           }
         }
       },

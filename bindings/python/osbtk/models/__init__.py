@@ -180,7 +180,12 @@ from osbtk.models.storyboard_video_request import StoryboardVideoRequest
 from osbtk.models.stroke_request import StrokeRequest
 from osbtk.models.text_request import TextRequest
 from osbtk.models.time_request import TimeRequest
+from osbtk.models.timeline_clip_input import TimelineClipInput
+from osbtk.models.timeline_input import TimelineInput
+from osbtk.models.timeline_key_input import TimelineKeyInput
 from osbtk.models.transform2d_input import Transform2dInput
+from osbtk.models.transform_timeline2d_input import TransformTimeline2dInput
+from osbtk.models.transform_timeline3d_input import TransformTimeline3dInput
 from osbtk.models.vector2 import Vector2
 from osbtk.models.vector3 import Vector3
 from osbtk.models.vector4 import Vector4

@@ -19,6 +19,7 @@
 | **sprite** | **String** | The sprite texture path. | [default to null] |
 | **spriteRotation** | [**List**](Keyframe1.md) | Per-sprite rotation keyframes (radians). | [optional] [default to null] |
 | **spriteScale** | [**List**](Keyframe2.md) | Per-sprite scale keyframes. | [optional] [default to null] |
+| **timeline** | [**TransformTimeline3dInput**](TransformTimeline3dInput.md) | The node&#39;s per-field transform timeline. | [optional] [default to null] |
 | **zDepth** | [**List**](Keyframe1.md) | Painter&#39;s-algorithm depth keyframes. | [optional] [default to null] |
 
 

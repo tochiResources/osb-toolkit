@@ -58,8 +58,9 @@ namespace tochiRes.osbTK.Model
         /// <param name="sprite">The sprite texture path. (required).</param>
         /// <param name="spriteRotation">Per-sprite rotation keyframes (radians)..</param>
         /// <param name="spriteScale">Per-sprite scale keyframes..</param>
+        /// <param name="timeline">The node&#39;s per-field transform timeline..</param>
         /// <param name="zDepth">Painter&#39;s-algorithm depth keyframes..</param>
-        public Node3dInput(bool? additive = default, List<Node3dInput> children = default, double? frameDelay = default, List<string> frames = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, int? origin = default, List<Keyframe3> pivot = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, string rotationMode = default, List<Keyframe3> scale = default, Scene2dInput scene2d = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe1> zDepth = default)
+        public Node3dInput(bool? additive = default, List<Node3dInput> children = default, double? frameDelay = default, List<string> frames = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, int? origin = default, List<Keyframe3> pivot = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, string rotationMode = default, List<Keyframe3> scale = default, Scene2dInput scene2d = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, TransformTimeline3dInput timeline = default, List<Keyframe1> zDepth = default)
         {
             // to ensure "sprite" is required (not null)
             if (sprite == null)
@@ -82,6 +83,7 @@ namespace tochiRes.osbTK.Model
             this.Scene2d = scene2d;
             this.SpriteRotation = spriteRotation;
             this.SpriteScale = spriteScale;
+            this.Timeline = timeline;
             this.ZDepth = zDepth;
         }
 
@@ -198,6 +200,13 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe2> SpriteScale { get; set; }
 
         /// <summary>
+        /// The node&#39;s per-field transform timeline.
+        /// </summary>
+        /// <value>The node&#39;s per-field transform timeline.</value>
+        [DataMember(Name = "timeline", EmitDefaultValue = true)]
+        public TransformTimeline3dInput Timeline { get; set; }
+
+        /// <summary>
         /// Painter&#39;s-algorithm depth keyframes.
         /// </summary>
         /// <value>Painter&#39;s-algorithm depth keyframes.</value>
@@ -228,6 +237,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Sprite: ").Append(Sprite).Append("\n");
             sb.Append("  SpriteRotation: ").Append(SpriteRotation).Append("\n");
             sb.Append("  SpriteScale: ").Append(SpriteScale).Append("\n");
+            sb.Append("  Timeline: ").Append(Timeline).Append("\n");
             sb.Append("  ZDepth: ").Append(ZDepth).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

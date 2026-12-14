@@ -27,6 +27,7 @@ import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe2;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.TransformTimeline3dInput;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -137,6 +138,11 @@ public class Node3dInput {
   @SerializedName(SERIALIZED_NAME_SPRITE_SCALE)
   @javax.annotation.Nullable
   private List<Keyframe2> spriteScale = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_TIMELINE = "timeline";
+  @SerializedName(SERIALIZED_NAME_TIMELINE)
+  @javax.annotation.Nullable
+  private TransformTimeline3dInput timeline;
 
   public static final String SERIALIZED_NAME_Z_DEPTH = "zDepth";
   @SerializedName(SERIALIZED_NAME_Z_DEPTH)
@@ -515,6 +521,25 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput timeline(@javax.annotation.Nullable TransformTimeline3dInput timeline) {
+    this.timeline = timeline;
+    return this;
+  }
+
+  /**
+   * The node&#39;s per-field transform timeline.
+   * @return timeline
+   */
+  @javax.annotation.Nullable
+  public TransformTimeline3dInput getTimeline() {
+    return timeline;
+  }
+
+  public void setTimeline(@javax.annotation.Nullable TransformTimeline3dInput timeline) {
+    this.timeline = timeline;
+  }
+
+
   public Node3dInput zDepth(@javax.annotation.Nullable List<Keyframe1> zDepth) {
     this.zDepth = zDepth;
     return this;
@@ -568,6 +593,7 @@ public class Node3dInput {
         Objects.equals(this.sprite, node3dInput.sprite) &&
         Objects.equals(this.spriteRotation, node3dInput.spriteRotation) &&
         Objects.equals(this.spriteScale, node3dInput.spriteScale) &&
+        Objects.equals(this.timeline, node3dInput.timeline) &&
         Objects.equals(this.zDepth, node3dInput.zDepth);
   }
 
@@ -577,7 +603,7 @@ public class Node3dInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, children, frameDelay, frames, inheritsRotation, inheritsZDepth, origin, pivot, position, rotation, rotationMode, scale, scene2d, sprite, spriteRotation, spriteScale, zDepth);
+    return Objects.hash(additive, children, frameDelay, frames, inheritsRotation, inheritsZDepth, origin, pivot, position, rotation, rotationMode, scale, scene2d, sprite, spriteRotation, spriteScale, timeline, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -607,6 +633,7 @@ public class Node3dInput {
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    spriteRotation: ").append(toIndentedString(spriteRotation)).append("\n");
     sb.append("    spriteScale: ").append(toIndentedString(spriteScale)).append("\n");
+    sb.append("    timeline: ").append(toIndentedString(timeline)).append("\n");
     sb.append("    zDepth: ").append(toIndentedString(zDepth)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -626,7 +653,7 @@ public class Node3dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "children", "frameDelay", "frames", "inheritsRotation", "inheritsZDepth", "origin", "pivot", "position", "rotation", "rotationMode", "scale", "scene2d", "sprite", "spriteRotation", "spriteScale", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "children", "frameDelay", "frames", "inheritsRotation", "inheritsZDepth", "origin", "pivot", "position", "rotation", "rotationMode", "scale", "scene2d", "sprite", "spriteRotation", "spriteScale", "timeline", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("sprite"));
@@ -771,6 +798,10 @@ public class Node3dInput {
             Keyframe2.validateJsonElement(jsonArrayspriteScale.get(i));
           };
         }
+      }
+      // validate the optional field `timeline`
+      if (jsonObj.get("timeline") != null && !jsonObj.get("timeline").isJsonNull()) {
+        TransformTimeline3dInput.validateJsonElement(jsonObj.get("timeline"));
       }
       if (jsonObj.get("zDepth") != null && !jsonObj.get("zDepth").isJsonNull()) {
         JsonArray jsonArrayzDepth = jsonObj.getAsJsonArray("zDepth");

@@ -84,6 +84,24 @@ describe('@tochii/osb-sdk-js', () => {
     }
   });
 
+  it('rolls back and commits runtime transactions', async () => {
+    const runtime = new Runtime();
+    try {
+      runtime.beginTransaction();
+      await (await runtime.layer('Foreground')).createSprite('sb/temporary.png', OsbOrigin.Centre);
+      expect(await runtime.generator.spriteCount()).toBe(1);
+      expect(runtime.rollbackTransaction()).toBe(true);
+      expect(await runtime.generator.spriteCount()).toBe(0);
+
+      runtime.beginTransaction();
+      await (await runtime.layer('Foreground')).createSprite('sb/kept.png', OsbOrigin.Centre);
+      expect(runtime.commitTransaction()).toBe(true);
+      expect(await runtime.generator.spriteCount()).toBe(1);
+    } finally {
+      runtime.free();
+    }
+  });
+
   it('exposes the typed sprite command helpers', async () => {
     const runtime = new Runtime();
     try {

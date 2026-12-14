@@ -33,6 +33,8 @@ type Node2dInput struct {
 	Name NullableString `json:"name,omitempty"`
 	// A sprite leaf; absent for a group node.
 	Sprite NullableSprite2dInput `json:"sprite,omitempty"`
+	// The node's per-field transform timeline.
+	Timeline NullableTransformTimeline2dInput `json:"timeline,omitempty"`
 	// The node's static transform channels.
 	Transform NullableTransform2dInput `json:"transform,omitempty"`
 }
@@ -344,6 +346,49 @@ func (o *Node2dInput) UnsetSprite() {
 	o.Sprite.Unset()
 }
 
+// GetTimeline returns the Timeline field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node2dInput) GetTimeline() TransformTimeline2dInput {
+	if o == nil || IsNil(o.Timeline.Get()) {
+		var ret TransformTimeline2dInput
+		return ret
+	}
+	return *o.Timeline.Get()
+}
+
+// GetTimelineOk returns a tuple with the Timeline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node2dInput) GetTimelineOk() (*TransformTimeline2dInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Timeline.Get(), o.Timeline.IsSet()
+}
+
+// HasTimeline returns a boolean if a field has been set.
+func (o *Node2dInput) HasTimeline() bool {
+	if o != nil && o.Timeline.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeline gets a reference to the given NullableTransformTimeline2dInput and assigns it to the Timeline field.
+func (o *Node2dInput) SetTimeline(v TransformTimeline2dInput) {
+	o.Timeline.Set(&v)
+}
+
+// SetTimelineNil sets the value for Timeline to be an explicit nil
+func (o *Node2dInput) SetTimelineNil() {
+	o.Timeline.Set(nil)
+}
+
+// UnsetTimeline ensures that no value is present for Timeline, not even an explicit nil
+func (o *Node2dInput) UnsetTimeline() {
+	o.Timeline.Unset()
+}
+
 // GetTransform returns the Transform field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Node2dInput) GetTransform() Transform2dInput {
 	if o == nil || IsNil(o.Transform.Get()) {
@@ -417,6 +462,9 @@ func (o Node2dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Sprite.IsSet() {
 		toSerialize["sprite"] = o.Sprite.Get()
+	}
+	if o.Timeline.IsSet() {
+		toSerialize["timeline"] = o.Timeline.Get()
 	}
 	if o.Transform.IsSet() {
 		toSerialize["transform"] = o.Transform.Get()

@@ -1659,9 +1659,7 @@ fn parse_timeline(value: &Value) -> Result<Timeline, String> {
     if let Some(clips) = value.get("clips").and_then(Value::as_array) {
         for clip in clips {
             let start = clip.get("start").and_then(Value::as_f64).unwrap_or(0.0);
-            let channel = clip
-                .get("channel")
-                .ok_or_else(|| "a timeline clip needs a `channel`".to_string())?;
+            let channel = clip.get("channel").unwrap_or(clip);
             timeline.add(parse_channel(channel)?, start);
         }
     }

@@ -41,6 +41,13 @@ import {
     Scene2dInputToJSON,
     Scene2dInputToJSONTyped,
 } from './Scene2dInput';
+import type { TransformTimeline3dInput } from './TransformTimeline3dInput';
+import {
+    TransformTimeline3dInputFromJSON,
+    TransformTimeline3dInputFromJSONTyped,
+    TransformTimeline3dInputToJSON,
+    TransformTimeline3dInputToJSONTyped,
+} from './TransformTimeline3dInput';
 
 /**
  * A node in a plain 3D scene tree.
@@ -113,6 +120,10 @@ export interface Node3dInput {
      */
     spriteScale?: Array<Keyframe2>;
     /**
+     * The node's per-field transform timeline.
+     */
+    timeline?: TransformTimeline3dInput | null;
+    /**
      * Painter's-algorithm depth keyframes.
      */
     zDepth?: Array<Keyframe1>;
@@ -152,6 +163,7 @@ export function Node3dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'sprite': json['sprite'],
         'spriteRotation': json['spriteRotation'] == null ? undefined : ((json['spriteRotation'] as Array<any>).map(Keyframe1FromJSON)),
         'spriteScale': json['spriteScale'] == null ? undefined : ((json['spriteScale'] as Array<any>).map(Keyframe2FromJSON)),
+        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline3dInputFromJSON(json['timeline']),
         'zDepth': json['zDepth'] == null ? undefined : ((json['zDepth'] as Array<any>).map(Keyframe1FromJSON)),
     };
 }
@@ -183,6 +195,7 @@ export function Node3dInputToJSONTyped(value?: Node3dInput | null, ignoreDiscrim
         'sprite': value['sprite'],
         'spriteRotation': value['spriteRotation'] == null ? undefined : ((value['spriteRotation'] as Array<any>).map(Keyframe1ToJSON)),
         'spriteScale': value['spriteScale'] == null ? undefined : ((value['spriteScale'] as Array<any>).map(Keyframe2ToJSON)),
+        'timeline': TransformTimeline3dInputToJSON(value['timeline']),
         'zDepth': value['zDepth'] == null ? undefined : ((value['zDepth'] as Array<any>).map(Keyframe1ToJSON)),
     };
 }

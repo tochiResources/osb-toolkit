@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::math::{Color4, Vector2};
-use crate::storyboarding2d::Scene2dInput;
+use crate::storyboarding2d::{Scene2dInput, TimelineInput};
 
 /// A keyframed scalar.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
@@ -32,6 +32,33 @@ pub struct Keyframe3 {
     pub time: f64,
     /// The value `[x, y, z]`.
     pub value: [f64; 3],
+}
+
+/// A 3D node's per-field transform timeline.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct TransformTimeline3dInput {
+    /// Position offset over time.
+    #[serde(default)]
+    pub position: TimelineInput,
+    /// Additional scale over time.
+    #[serde(default)]
+    pub scale: TimelineInput,
+    /// Additional rotation over time.
+    #[serde(default)]
+    pub rotation: TimelineInput,
+    /// Pivot offset over time.
+    #[serde(default)]
+    pub pivot: TimelineInput,
+    /// Depth offset over time.
+    #[serde(default)]
+    pub z_depth: TimelineInput,
+    /// Colour multiplier over time.
+    #[serde(default)]
+    pub color: TimelineInput,
+    /// Opacity multiplier over time.
+    #[serde(default)]
+    pub opacity: TimelineInput,
 }
 
 /// A node in a plain 3D scene tree.
@@ -82,6 +109,9 @@ pub struct Node3dInput {
     /// Whether the node inherits its parent's depth.
     #[serde(default)]
     pub inherits_z_depth: Option<bool>,
+    /// The node's per-field transform timeline.
+    #[serde(default)]
+    pub timeline: Option<TransformTimeline3dInput>,
     /// Child nodes.
     #[serde(default)]
     #[schema(no_recursion)]

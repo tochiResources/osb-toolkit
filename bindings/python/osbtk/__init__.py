@@ -110,6 +110,26 @@ class Runtime:
     def close(self) -> None:
         self._native.close()
 
+    def begin_transaction(self) -> None:
+        """Starts a transaction: changes can be rolled back or committed."""
+        self._transaction_op("Generator.beginTransaction")
+
+    def commit_transaction(self) -> bool:
+        """Accepts the most recent transaction."""
+        return bool(self._transaction_op("Generator.commitTransaction").get("value"))
+
+    def rollback_transaction(self) -> bool:
+        """Restores the storyboard to the most recent transaction's start."""
+        return bool(self._transaction_op("Generator.rollbackTransaction").get("value"))
+
+    def _transaction_op(self, op: str) -> Any:
+        response = self._native.exec(json.dumps({"op": op}))
+        if isinstance(response, str):
+            response = json.loads(response)
+        if "error" in response:
+            raise RuntimeError(response["error"])
+        return response
+
     def __enter__(self) -> "Runtime":
         return self
 

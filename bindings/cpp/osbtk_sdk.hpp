@@ -1643,6 +1643,15 @@ public:
     /// Runs a raw bridge request (`op` + a JSON body) against this runtime.
     Json exec(const std::string& op, const std::string& body) { return call(op, body); }
 
+    /// Starts a transaction: changes can be rolled back or committed.
+    void begin_transaction() { call("Generator.beginTransaction", "{}"); }
+
+    /// Accepts the most recent transaction.
+    bool commit_transaction() { return call("Generator.commitTransaction", "{}").at("value").boolean(); }
+
+    /// Restores the storyboard to the most recent transaction's start.
+    bool rollback_transaction() { return call("Generator.rollbackTransaction", "{}").at("value").boolean(); }
+
 private:
     osbtk::Runtime native_;
 

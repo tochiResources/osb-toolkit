@@ -97,6 +97,14 @@ pub struct Node3dInput {
     /// Per-sprite scale keyframes.
     #[serde(rename = "spriteScale", skip_serializing_if = "Option::is_none")]
     pub sprite_scale: Option<Vec<models::Keyframe2>>,
+    /// The node's per-field transform timeline.
+    #[serde(
+        rename = "timeline",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub timeline: Option<Option<Box<models::TransformTimeline3dInput>>>,
     /// Painter's-algorithm depth keyframes.
     #[serde(rename = "zDepth", skip_serializing_if = "Option::is_none")]
     pub z_depth: Option<Vec<models::Keyframe1>>,
@@ -122,6 +130,7 @@ impl Node3dInput {
             sprite,
             sprite_rotation: None,
             sprite_scale: None,
+            timeline: None,
             z_depth: None,
         }
     }

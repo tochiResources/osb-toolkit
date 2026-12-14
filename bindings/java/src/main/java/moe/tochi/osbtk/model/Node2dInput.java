@@ -26,6 +26,7 @@ import java.util.List;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Sprite2dInput;
 import moe.tochi.osbtk.model.Transform2dInput;
+import moe.tochi.osbtk.model.TransformTimeline2dInput;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -91,6 +92,11 @@ public class Node2dInput {
   @SerializedName(SERIALIZED_NAME_SPRITE)
   @javax.annotation.Nullable
   private Sprite2dInput sprite;
+
+  public static final String SERIALIZED_NAME_TIMELINE = "timeline";
+  @SerializedName(SERIALIZED_NAME_TIMELINE)
+  @javax.annotation.Nullable
+  private TransformTimeline2dInput timeline;
 
   public static final String SERIALIZED_NAME_TRANSFORM = "transform";
   @SerializedName(SERIALIZED_NAME_TRANSFORM)
@@ -241,6 +247,25 @@ public class Node2dInput {
   }
 
 
+  public Node2dInput timeline(@javax.annotation.Nullable TransformTimeline2dInput timeline) {
+    this.timeline = timeline;
+    return this;
+  }
+
+  /**
+   * The node&#39;s per-field transform timeline.
+   * @return timeline
+   */
+  @javax.annotation.Nullable
+  public TransformTimeline2dInput getTimeline() {
+    return timeline;
+  }
+
+  public void setTimeline(@javax.annotation.Nullable TransformTimeline2dInput timeline) {
+    this.timeline = timeline;
+  }
+
+
   public Node2dInput transform(@javax.annotation.Nullable Transform2dInput transform) {
     this.transform = transform;
     return this;
@@ -277,6 +302,7 @@ public class Node2dInput {
         Objects.equals(this.layer, node2dInput.layer) &&
         Objects.equals(this.name, node2dInput.name) &&
         Objects.equals(this.sprite, node2dInput.sprite) &&
+        Objects.equals(this.timeline, node2dInput.timeline) &&
         Objects.equals(this.transform, node2dInput.transform);
   }
 
@@ -286,7 +312,7 @@ public class Node2dInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(children, inheritsColor, inheritsOpacity, inheritsTransform, layer, name, sprite, transform);
+    return Objects.hash(children, inheritsColor, inheritsOpacity, inheritsTransform, layer, name, sprite, timeline, transform);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -307,6 +333,7 @@ public class Node2dInput {
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
+    sb.append("    timeline: ").append(toIndentedString(timeline)).append("\n");
     sb.append("    transform: ").append(toIndentedString(transform)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -326,7 +353,7 @@ public class Node2dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "name", "sprite", "transform"));
+    openapiFields = new HashSet<String>(Arrays.asList("children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "name", "sprite", "timeline", "transform"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -377,6 +404,10 @@ public class Node2dInput {
       // validate the optional field `sprite`
       if (jsonObj.get("sprite") != null && !jsonObj.get("sprite").isJsonNull()) {
         Sprite2dInput.validateJsonElement(jsonObj.get("sprite"));
+      }
+      // validate the optional field `timeline`
+      if (jsonObj.get("timeline") != null && !jsonObj.get("timeline").isJsonNull()) {
+        TransformTimeline2dInput.validateJsonElement(jsonObj.get("timeline"));
       }
       // validate the optional field `transform`
       if (jsonObj.get("transform") != null && !jsonObj.get("transform").isJsonNull()) {

@@ -656,6 +656,69 @@ impl Runtime {
             &request.to_string(),
         ))
     }
+
+    /// Starts a transaction: a snapshot restored by [`Self::rollback_transaction`]
+    /// unless [`Self::commit_transaction`] accepts it first. Transactions nest.
+    pub fn begin_transaction(&mut self) -> Result<OkResult, Error> {
+        self.call(json!({ "op": "Generator.beginTransaction" }))
+    }
+
+    /// Accepts the most recent transaction.
+    pub fn commit_transaction(&mut self) -> Result<BoolResult, Error> {
+        self.call(json!({ "op": "Generator.commitTransaction" }))
+    }
+
+    /// Restores the snapshot taken by the most recent transaction.
+    pub fn rollback_transaction(&mut self) -> Result<BoolResult, Error> {
+        self.call(json!({ "op": "Generator.rollbackTransaction" }))
+    }
+
+    /// Begins a transaction and returns a scope guard that rolls back on drop
+    /// unless [`Transaction::commit`] is called. The guard derefs to the runtime.
+    pub fn transaction(&mut self) -> Result<Transaction<'_>, Error> {
+        self.begin_transaction()?;
+        Ok(Transaction {
+            runtime: self,
+            committed: false,
+        })
+    }
+}
+
+/// A transaction scope guard: reverts the runtime's storyboard unless committed.
+pub struct Transaction<'a> {
+    runtime: &'a mut Runtime,
+    committed: bool,
+}
+
+impl Transaction<'_> {
+    /// Accepts the transaction's changes.
+    pub fn commit(mut self) -> Result<(), Error> {
+        self.runtime.commit_transaction()?;
+        self.committed = true;
+        Ok(())
+    }
+}
+
+impl std::ops::Deref for Transaction<'_> {
+    type Target = Runtime;
+
+    fn deref(&self) -> &Runtime {
+        self.runtime
+    }
+}
+
+impl std::ops::DerefMut for Transaction<'_> {
+    fn deref_mut(&mut self) -> &mut Runtime {
+        self.runtime
+    }
+}
+
+impl Drop for Transaction<'_> {
+    fn drop(&mut self) {
+        if !self.committed {
+            let _ = self.runtime.rollback_transaction();
+        }
+    }
 }
 
 /// A storyboard segment bound to a runtime: the `StoryboardSegment` surface with
