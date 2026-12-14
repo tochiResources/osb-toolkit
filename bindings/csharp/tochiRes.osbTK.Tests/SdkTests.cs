@@ -6,7 +6,10 @@ using System.Linq;
 using TochiRes.Errors;
 
 using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Client.Runtime;
 using tochiRes.osbTK.Model;
+
+using Beatmap = tochiRes.osbTK.Model.Beatmap;
 
 using Xunit;
 
@@ -79,8 +82,8 @@ public class SdkTests
             .Layer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
         sprite.Move(0, 1000, new Vector2 { X = 0, Y = 0 }, new Vector2 { X = 100, Y = 0 });
-        sprite.FlipHorizontal(0, 1000);
-        sprite.FlipVertical(0, 1000);
+        sprite.FlipH(0, 1000);
+        sprite.FlipV(0, 1000);
 
         Assert.Equal(50.0, sprite.PositionAt(500).X, 4);
         Assert.True(sprite.FlipHAt(500));
@@ -138,9 +141,9 @@ public class SdkTests
             );
         sprite.StartLoopGroup(0, 3).Fade(0, 100, 0, 1).EndGroup();
 
-        Assert.Equal(4, sprite.Info.Animation!.Frames);
-        Assert.Equal(OsbLoopType.LoopForever, sprite.Info.Animation.LoopType);
-        Assert.Equal(1, sprite.Info.LoopCount);
+        Assert.Equal(4, sprite.Info().Animation!.Frames);
+        Assert.Equal(OsbLoopType.LoopForever, sprite.Info().Animation.LoopType);
+        Assert.Equal(1, sprite.Info().LoopCount);
     }
 
     [Fact]
@@ -192,7 +195,7 @@ public class SdkTests
         group.CreateSprite("sb/group.png", OsbOrigin.Centre);
         Layer child = group.CreateSegment();
         child.CreateSprite("sb/child.png", OsbOrigin.Centre);
-        child.SetReverseDepth(true).AddIndex(3).AddIndex(-1);
+        child.ReverseDepth(true).AddIndex(3).AddIndex(-1);
 
         SegmentIndexesResult indexes = child.Indexes();
         Assert.Equal(3.0, indexes.Highest);

@@ -16,11 +16,11 @@ public abstract class Generator
     protected Generator(double width = 640, double height = 480) =>
         Runtime = new osb.Storyboarding.Runtime(width, height);
 
-    /// <summary>Returns a layer by name.</summary>
-    public Layer GetLayer(string name) => Runtime.Layer(name);
+    /// <summary>Returns the generated clean layer by name.</summary>
+    public Client.Runtime.Layer GetLayer(string name) => Runtime.Layer(name);
 
     /// <summary>Returns a standard layer.</summary>
-    public Layer GetLayer(OsbLayer layer) => Runtime.GetLayer(layer);
+    public Client.Runtime.Layer GetLayer(OsbLayer layer) => Runtime.GetLayer(layer);
 
     /// <summary>The loaded beatmap.</summary>
     public Beatmap? Beatmap => Runtime.Beatmap;

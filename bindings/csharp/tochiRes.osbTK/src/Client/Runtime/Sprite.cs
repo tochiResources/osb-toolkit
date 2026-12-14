@@ -31,7 +31,7 @@ public sealed class Sprite
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Command(string Kind, double StartTime, double EndTime, Model.Easing Easing) =>
+    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing) =>
         Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing });
 
     /// <summary>
@@ -42,7 +42,7 @@ public sealed class Sprite
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
-    public void Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start) =>
+    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start) =>
         Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start });
 
     /// <summary>
@@ -54,7 +54,7 @@ public sealed class Sprite
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    public void Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End) =>
+    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End) =>
         Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End });
 
     /// <summary>
@@ -67,24 +67,26 @@ public sealed class Sprite
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
-    public void Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter) =>
+    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter) =>
         Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter });
 
     /// <summary>
     /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
     /// </summary>
     /// <param name="options">A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.</param>
-    public void Command(CommandOptions options)
+    public Sprite Command(CommandOptions options)
     {
         api.Command(new Model.CommandRequest(options.Easing, options.End, options.EndTime, options.Kind, this.layer, options.Parameter, this.sprite, options.Start, options.StartTime));
+        return this;
     }
 
     /// <summary>
     /// A sprite handle pair.
     /// </summary>
-    public void EndGroup()
+    public Sprite EndGroup()
     {
         api.EndGroup(new Model.HandleRequest(this.layer, this.sprite));
+        return this;
     }
 
     /// <summary>
@@ -98,16 +100,17 @@ public sealed class Sprite
     /// </summary>
     /// <param name="StartTime">The loop start time in milliseconds.</param>
     /// <param name="Count">The number of iterations.</param>
-    public void StartLoopGroup(double StartTime, double Count) =>
+    public Sprite StartLoopGroup(double StartTime, double Count) =>
         StartLoopGroup(new StartLoopGroupOptions { StartTime = StartTime, Count = Count });
 
     /// <summary>
     /// Start a loop group.
     /// </summary>
     /// <param name="options">Start a loop group.</param>
-    public void StartLoopGroup(StartLoopGroupOptions options)
+    public Sprite StartLoopGroup(StartLoopGroupOptions options)
     {
         api.StartLoopGroup(new Model.StartLoopGroupRequest(options.Count, this.layer, this.sprite, options.StartTime));
+        return this;
     }
 
     /// <summary>
@@ -117,16 +120,17 @@ public sealed class Sprite
     /// <param name="StartTime">The trigger start time in milliseconds.</param>
     /// <param name="EndTime">The trigger end time in milliseconds.</param>
     /// <param name="Group">The trigger group index.</param>
-    public void StartTriggerGroup(string Name, double StartTime, double EndTime, int Group) =>
+    public Sprite StartTriggerGroup(string Name, double StartTime, double EndTime, int Group) =>
         StartTriggerGroup(new StartTriggerGroupOptions { Name = Name, StartTime = StartTime, EndTime = EndTime, Group = Group });
 
     /// <summary>
     /// Start a trigger group.
     /// </summary>
     /// <param name="options">Start a trigger group.</param>
-    public void StartTriggerGroup(StartTriggerGroupOptions options)
+    public Sprite StartTriggerGroup(StartTriggerGroupOptions options)
     {
         api.StartTriggerGroup(new Model.StartTriggerGroupRequest(options.EndTime, options.Group, this.layer, options.Name, this.sprite, options.StartTime));
+        return this;
     }
 
     /// <summary>
@@ -144,116 +148,158 @@ public sealed class Sprite
     /// <returns>The sampled sprite state</returns>
     public Model.SpriteState StateAt(SpriteTimeOptions options) => api.StateAt(new Model.SpriteTimeRequest(this.layer, this.sprite, options.Time));
 
-    public void MoveX(Easing easing, double startTime, double endTime, double start, double end) =>
+    public Sprite MoveX(Easing easing, double startTime, double endTime, double start, double end)
+    {
         Command("moveX", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void MoveX(double startTime, double endTime, double start, double end) =>
+    public Sprite MoveX(double startTime, double endTime, double start, double end) =>
         MoveX(Easing.None, startTime, endTime, start, end);
 
-    public void MoveX(double time, double value) =>
+    public Sprite MoveX(double time, double value) =>
         MoveX(Easing.None, time, time, value, value);
 
-    public void MoveY(Easing easing, double startTime, double endTime, double start, double end) =>
+    public Sprite MoveY(Easing easing, double startTime, double endTime, double start, double end)
+    {
         Command("moveY", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void MoveY(double startTime, double endTime, double start, double end) =>
+    public Sprite MoveY(double startTime, double endTime, double start, double end) =>
         MoveY(Easing.None, startTime, endTime, start, end);
 
-    public void MoveY(double time, double value) =>
+    public Sprite MoveY(double time, double value) =>
         MoveY(Easing.None, time, time, value, value);
 
-    public void Scale(Easing easing, double startTime, double endTime, double start, double end) =>
+    public Sprite Scale(Easing easing, double startTime, double endTime, double start, double end)
+    {
         Command("scale", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void Scale(double startTime, double endTime, double start, double end) =>
+    public Sprite Scale(double startTime, double endTime, double start, double end) =>
         Scale(Easing.None, startTime, endTime, start, end);
 
-    public void Scale(double time, double value) =>
+    public Sprite Scale(double time, double value) =>
         Scale(Easing.None, time, time, value, value);
 
-    public void Rotate(Easing easing, double startTime, double endTime, double start, double end) =>
+    public Sprite Rotate(Easing easing, double startTime, double endTime, double start, double end)
+    {
         Command("rotate", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void Rotate(double startTime, double endTime, double start, double end) =>
+    public Sprite Rotate(double startTime, double endTime, double start, double end) =>
         Rotate(Easing.None, startTime, endTime, start, end);
 
-    public void Rotate(double time, double value) =>
+    public Sprite Rotate(double time, double value) =>
         Rotate(Easing.None, time, time, value, value);
 
-    public void Fade(Easing easing, double startTime, double endTime, double start, double end) =>
+    public Sprite Fade(Easing easing, double startTime, double endTime, double start, double end)
+    {
         Command("fade", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void Fade(double startTime, double endTime, double start, double end) =>
+    public Sprite Fade(double startTime, double endTime, double start, double end) =>
         Fade(Easing.None, startTime, endTime, start, end);
 
-    public void Fade(double time, double value) =>
+    public Sprite Fade(double time, double value) =>
         Fade(Easing.None, time, time, value, value);
 
-    public void Move(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+    public Sprite Move(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
+    {
         Command("move", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void Move(double startTime, double endTime, Vector2 start, Vector2 end) =>
+    public Sprite Move(double startTime, double endTime, Vector2 start, Vector2 end) =>
         Move(Easing.None, startTime, endTime, start, end);
 
-    public void Move(double time, Vector2 value) =>
+    public Sprite Move(double time, Vector2 value) =>
         Move(Easing.None, time, time, value, value);
 
-    public void ScaleVec(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+    public Sprite ScaleVec(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
+    {
         Command("scaleVec", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void ScaleVec(double startTime, double endTime, Vector2 start, Vector2 end) =>
+    public Sprite ScaleVec(double startTime, double endTime, Vector2 start, Vector2 end) =>
         ScaleVec(Easing.None, startTime, endTime, start, end);
 
-    public void ScaleVec(double time, Vector2 value) =>
+    public Sprite ScaleVec(double time, Vector2 value) =>
         ScaleVec(Easing.None, time, time, value, value);
 
-    public void Anchor(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+    public Sprite Anchor(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
+    {
         Command("anchor", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void Anchor(double startTime, double endTime, Vector2 start, Vector2 end) =>
+    public Sprite Anchor(double startTime, double endTime, Vector2 start, Vector2 end) =>
         Anchor(Easing.None, startTime, endTime, start, end);
 
-    public void Anchor(double time, Vector2 value) =>
+    public Sprite Anchor(double time, Vector2 value) =>
         Anchor(Easing.None, time, time, value, value);
 
-    public void Color(Easing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+    public Sprite Color(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
+    {
         Command("color", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void Color(double startTime, double endTime, Color4 start, Color4 end) =>
+    public Sprite Color(double startTime, double endTime, Color4 start, Color4 end) =>
         Color(Easing.None, startTime, endTime, start, end);
 
-    public void Color(double time, Color4 value) =>
+    public Sprite Color(double time, Color4 value) =>
         Color(Easing.None, time, time, value, value);
 
-    public void ColorHsb(Easing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+    public Sprite ColorHsb(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
+    {
         Command("colorHsb", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void ColorHsb(double startTime, double endTime, Color4 start, Color4 end) =>
+    public Sprite ColorHsb(double startTime, double endTime, Color4 start, Color4 end) =>
         ColorHsb(Easing.None, startTime, endTime, start, end);
 
-    public void ColorHsb(double time, Color4 value) =>
+    public Sprite ColorHsb(double time, Color4 value) =>
         ColorHsb(Easing.None, time, time, value, value);
 
-    public void Additive(double startTime, double endTime) =>
+    public Sprite Additive(double startTime, double endTime)
+    {
         Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.Additive);
+        return this;
+    }
 
-    public void Additive(double time) =>
+    public Sprite Additive(double time) =>
         Additive(time, time);
 
-    public void FlipH(double startTime, double endTime) =>
+    public Sprite FlipH(double startTime, double endTime)
+    {
         Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.FlipHorizontal);
+        return this;
+    }
 
-    public void FlipH(double time) =>
+    public Sprite FlipH(double time) =>
         FlipH(time, time);
 
-    public void FlipV(double startTime, double endTime) =>
+    public Sprite FlipV(double startTime, double endTime)
+    {
         Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.FlipVertical);
+        return this;
+    }
 
-    public void FlipV(double time) =>
+    public Sprite FlipV(double time) =>
         FlipV(time, time);
 
-    public void Parameter(Easing easing, double startTime, double endTime, ParameterType parameter) =>
+    public Sprite Parameter(Easing easing, double startTime, double endTime, ParameterType parameter)
+    {
         Command("parameter", startTime, endTime, easing, 1, 1, parameter);
+        return this;
+    }
 
     public Model.Vector2 PositionAt(double time) => StateAt(time).Position;
 

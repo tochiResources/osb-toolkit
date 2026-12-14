@@ -28,32 +28,34 @@ public sealed class Layer
     /// Record a depth index on a segment.
     /// </summary>
     /// <param name="Index">The index to record.</param>
-    public void AddIndex(double Index) =>
+    public Layer AddIndex(double Index) =>
         AddIndex(new SegmentAddIndexOptions { Index = Index });
 
     /// <summary>
     /// Record a depth index on a segment.
     /// </summary>
     /// <param name="options">Record a depth index on a segment.</param>
-    public void AddIndex(SegmentAddIndexOptions options)
+    public Layer AddIndex(SegmentAddIndexOptions options)
     {
         api.AddIndex(new Model.SegmentAddIndexRequest(options.Index, this.handle));
+        return this;
     }
 
     /// <summary>
     /// Move a segment to another osu! layer (`ChangePosition`).
     /// </summary>
     /// <param name="OsbLayer">The destination osu! layer.</param>
-    public void ChangePosition(Model.OsbLayer OsbLayer) =>
+    public Layer ChangePosition(Model.OsbLayer OsbLayer) =>
         ChangePosition(new SegmentChangePositionOptions { OsbLayer = OsbLayer });
 
     /// <summary>
     /// Move a segment to another osu! layer (`ChangePosition`).
     /// </summary>
     /// <param name="options">Move a segment to another osu! layer (`ChangePosition`).</param>
-    public void ChangePosition(SegmentChangePositionOptions options)
+    public Layer ChangePosition(SegmentChangePositionOptions options)
     {
         api.ChangePosition(new Model.SegmentChangePositionRequest(this.handle, options.OsbLayer));
+        return this;
     }
 
     /// <summary>
@@ -105,7 +107,7 @@ public sealed class Layer
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
-    public void CreateSample(string Path, double Time) =>
+    public Layer CreateSample(string Path, double Time) =>
         CreateSample(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
@@ -114,7 +116,7 @@ public sealed class Layer
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
-    public void CreateSample(string Path, double Time, double? Volume) =>
+    public Layer CreateSample(string Path, double Time, double? Volume) =>
         CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
@@ -124,16 +126,17 @@ public sealed class Layer
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
-    public void CreateSample(string Path, double Time, double? Volume, string Layer) =>
+    public Layer CreateSample(string Path, double Time, double? Volume, string Layer) =>
         CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
     /// Create a sound sample on a layer.
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
-    public void CreateSample(CreateSampleOptions options)
+    public Layer CreateSample(CreateSampleOptions options)
     {
         api.CreateSample(new Model.CreateSampleRequest(options.Layer, this.handle, options.Path, options.Time, options.Volume));
+        return this;
     }
 
     /// <summary>
@@ -209,32 +212,35 @@ public sealed class Layer
     /// <summary>
     /// A segment handle request.
     /// </summary>
-    public void MoveToBottom()
+    public Layer MoveToBottom()
     {
         api.MoveToBottom(new Model.SegmentRequest(this.handle));
+        return this;
     }
 
     /// <summary>
     /// A segment handle request.
     /// </summary>
-    public void MoveToTop()
+    public Layer MoveToTop()
     {
         api.MoveToTop(new Model.SegmentRequest(this.handle));
+        return this;
     }
 
     /// <summary>
     /// Set a segment's reverse-depth flag.
     /// </summary>
     /// <param name="Value">Whether children are emitted in reverse order.</param>
-    public void ReverseDepth(bool Value) =>
+    public Layer ReverseDepth(bool Value) =>
         ReverseDepth(new SegmentReverseDepthOptions { Value = Value });
 
     /// <summary>
     /// Set a segment's reverse-depth flag.
     /// </summary>
     /// <param name="options">Set a segment's reverse-depth flag.</param>
-    public void ReverseDepth(SegmentReverseDepthOptions options)
+    public Layer ReverseDepth(SegmentReverseDepthOptions options)
     {
         api.ReverseDepth(new Model.SegmentReverseDepthRequest(this.handle, options.Value));
+        return this;
     }
 }

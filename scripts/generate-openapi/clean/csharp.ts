@@ -142,43 +142,55 @@ function csharpSpriteExtras(): string {
   const scalar = (
     name: string,
     kind: string
-  ) => `    public void ${name}(Easing easing, double startTime, double endTime, double start, double end) =>
+  ) => `    public Sprite ${name}(Easing easing, double startTime, double endTime, double start, double end)
+    {
         Command("${kind}", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void ${name}(double startTime, double endTime, double start, double end) =>
+    public Sprite ${name}(double startTime, double endTime, double start, double end) =>
         ${name}(Easing.None, startTime, endTime, start, end);
 
-    public void ${name}(double time, double value) =>
+    public Sprite ${name}(double time, double value) =>
         ${name}(Easing.None, time, time, value, value);`;
   const vector = (
     name: string,
     kind: string
-  ) => `    public void ${name}(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+  ) => `    public Sprite ${name}(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
+    {
         Command("${kind}", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void ${name}(double startTime, double endTime, Vector2 start, Vector2 end) =>
+    public Sprite ${name}(double startTime, double endTime, Vector2 start, Vector2 end) =>
         ${name}(Easing.None, startTime, endTime, start, end);
 
-    public void ${name}(double time, Vector2 value) =>
+    public Sprite ${name}(double time, Vector2 value) =>
         ${name}(Easing.None, time, time, value, value);`;
   const color = (
     name: string,
     kind: string
-  ) => `    public void ${name}(Easing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+  ) => `    public Sprite ${name}(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
+    {
         Command("${kind}", startTime, endTime, easing, start, end);
+        return this;
+    }
 
-    public void ${name}(double startTime, double endTime, Color4 start, Color4 end) =>
+    public Sprite ${name}(double startTime, double endTime, Color4 start, Color4 end) =>
         ${name}(Easing.None, startTime, endTime, start, end);
 
-    public void ${name}(double time, Color4 value) =>
+    public Sprite ${name}(double time, Color4 value) =>
         ${name}(Easing.None, time, time, value, value);`;
   const parameter = (
     name: string,
     parameter: string
-  ) => `    public void ${name}(double startTime, double endTime) =>
+  ) => `    public Sprite ${name}(double startTime, double endTime)
+    {
         Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.${parameter});
+        return this;
+    }
 
-    public void ${name}(double time) =>
+    public Sprite ${name}(double time) =>
         ${name}(time, time);`;
   return [
     scalar('MoveX', 'moveX'),
@@ -194,8 +206,11 @@ function csharpSpriteExtras(): string {
     parameter('Additive', 'Additive'),
     parameter('FlipH', 'FlipHorizontal'),
     parameter('FlipV', 'FlipVertical'),
-    `    public void Parameter(Easing easing, double startTime, double endTime, ParameterType parameter) =>
-        Command("parameter", startTime, endTime, easing, 1, 1, parameter);`,
+    `    public Sprite Parameter(Easing easing, double startTime, double endTime, ParameterType parameter)
+    {
+        Command("parameter", startTime, endTime, easing, 1, 1, parameter);
+        return this;
+    }`,
     `    public Model.Vector2 PositionAt(double time) => StateAt(time).Position;
 
     public Model.Vector2 ScaleAt(double time) => StateAt(time).Scale;
@@ -251,7 +266,11 @@ function emitCSharp(contract: Contract): void {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = api.${method}(${call});\n        return new Layer(this.api, this.sprites, handle.Layer);\n    }`;
         } else {
           const info = cleanResultInfo(tag, op);
-          if (info.kind === 'void') {
+          if (info.kind === 'void' && isSprite) {
+            text = `    public Sprite ${method}(${args})\n    {\n        api.${method}(${call});\n        return this;\n    }`;
+          } else if (info.kind === 'void' && isLayer) {
+            text = `    public Layer ${method}(${args})\n    {\n        api.${method}(${call});\n        return this;\n    }`;
+          } else if (info.kind === 'void') {
             text = `    public void ${method}(${args})\n    {\n        api.${method}(${call});\n    }`;
           } else {
             const access = info.property
@@ -261,6 +280,12 @@ function emitCSharp(contract: Contract): void {
           }
         }
         const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
+        const overloadResult =
+          result === 'void' && isSprite
+            ? 'Sprite'
+            : result === 'void' && isLayer
+              ? 'Layer'
+              : result;
         const overloads: string[] = [];
         if (overload.length) {
           const requiredCount = overload.filter(property => property.required).length;
@@ -295,7 +320,7 @@ function emitCSharp(contract: Contract): void {
               result !== 'void'
             );
             overloads.push(
-              `${doc}    public ${result} ${method}(${parameters}) =>\n        ${method}(new ${option.name} { ${initializer} });`
+              `${doc}    public ${overloadResult} ${method}(${parameters}) =>\n        ${method}(new ${option.name} { ${initializer} });`
             );
           }
         }

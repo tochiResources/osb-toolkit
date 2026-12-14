@@ -97,23 +97,22 @@ public static partial class osb
             /// <summary>A deterministic random value in <c>[min, max)</c>.</summary>
             public double Random(double min, double max) => _generator.Random(max, min);
 
-            /// <summary>Returns (creating on first use) a layer by name.</summary>
-            public Layer Layer(string name)
+            /// <summary>Returns (creating on first use) the generated clean layer by name.</summary>
+            public Client.Runtime.Layer Layer(string name)
             {
                 ArgumentException.ThrowIfNullOrEmpty(name);
                 int handle = _generator.LayerHandle(name);
-                return new Layer(_layer, _sprite, name, handle);
+                return new Client.Runtime.Layer(_layer, _sprite, handle);
             }
 
+            /// <summary>Returns a standard osu! layer.</summary>
+            public Client.Runtime.Layer Layer(OsbLayer layer) => Layer(layer.ToString());
+
+            /// <summary>Returns (creating on first use) the generated clean layer by name.</summary>
+            public Client.Runtime.Layer GetLayer(string name) => Layer(name);
 
             /// <summary>Returns a standard osu! layer.</summary>
-            public Layer Layer(OsbLayer layer) => Layer(layer.ToString());
-
-            /// <summary>Returns (creating on first use) a layer by name.</summary>
-            public Layer GetLayer(string name) => Layer(name);
-
-            /// <summary>Returns a standard osu! layer.</summary>
-            public Layer GetLayer(OsbLayer layer) => Layer(layer);
+            public Client.Runtime.Layer GetLayer(OsbLayer layer) => Layer(layer);
 
             /// <summary>Reads FFT magnitudes from the runtime's loaded audio.</summary>
             public FftResult GetFft(double time, int magnitudes = 64, Easing easing = Easing.None, double cutoff = 0) =>
