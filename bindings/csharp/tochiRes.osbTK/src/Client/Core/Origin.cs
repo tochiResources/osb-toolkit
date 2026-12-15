@@ -43,4 +43,32 @@ public sealed class Origin
     /// <param name="options">A motion-graphics helper call: a helper `name` plus its input.</param>
     /// <returns>The origin helper result</returns>
     public object Call(HelperOptions options) => api.Call(new Model.HelperRequest(options.Input, options.Name)).Value;
+
+    /// <summary>
+    /// An origin helper's typed input.
+    /// </summary>
+    /// <param name="options">An origin helper's typed input.</param>
+    /// <returns>The Origin.getOriginVector helper result</returns>
+    public object GetOriginVector(OriginHelperOptions options) => api.GetOriginVector(new Model.OriginHelperRequest(options.Anchor, options.Height, options.Origin, options.OriginOffset, options.Position, options.Rotation, options.Size, options.Width)).Value;
+
+    /// <summary>
+    /// An origin helper's typed input.
+    /// </summary>
+    /// <param name="options">An origin helper's typed input.</param>
+    /// <returns>The Origin.inScreenBounds helper result</returns>
+    public object InScreenBounds(OriginHelperOptions options) => api.InScreenBounds(new Model.OriginHelperRequest(options.Anchor, options.Height, options.Origin, options.OriginOffset, options.Position, options.Rotation, options.Size, options.Width)).Value;
+
+    /// <summary>
+    /// An origin helper's typed input.
+    /// </summary>
+    /// <param name="options">An origin helper's typed input.</param>
+    /// <returns>The Origin.resolveAnchor helper result</returns>
+    public object ResolveAnchor(OriginHelperOptions options) => api.ResolveAnchor(new Model.OriginHelperRequest(options.Anchor, options.Height, options.Origin, options.OriginOffset, options.Position, options.Rotation, options.Size, options.Width)).Value;
+
+    /// <summary>
+    /// An origin helper's typed input.
+    /// </summary>
+    /// <param name="options">An origin helper's typed input.</param>
+    /// <returns>The Origin.resolveAnchor3d helper result</returns>
+    public object ResolveAnchor3d(OriginHelperOptions options) => api.ResolveAnchor3d(new Model.OriginHelperRequest(options.Anchor, options.Height, options.Origin, options.OriginOffset, options.Position, options.Rotation, options.Size, options.Width)).Value;
 }

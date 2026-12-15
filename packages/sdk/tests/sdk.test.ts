@@ -11,6 +11,12 @@ import {
   Animation,
   BooleanOperation,
   Core,
+  CoreColor,
+  CoreCommand,
+  CoreEasing,
+  CoreKeyframe,
+  CoreOrigin,
+  CoreTimeline,
   Curve,
   CurveKind,
   Easing,
@@ -322,6 +328,76 @@ describe('@tochii/osb-sdk-js', () => {
     } finally {
       runtime.free();
     }
+  });
+
+  it('runs typed keyframe and helper clients', async () => {
+    const channel = {
+      keys: [
+        { time: 0, value: [1] },
+        { time: 100, value: [2] },
+      ],
+    };
+    const scaled = (await CoreKeyframe.scaleKeyframes({ channel, factor: 3 })) as {
+      keys: { time: number; value: number[] }[];
+    };
+    expect(scaled.keys[0]?.value[0]).toBeCloseTo(3, 6);
+    expect(scaled.keys[1]?.value[0]).toBeCloseTo(6, 6);
+    const flattened = (await CoreKeyframe.flatten({
+      channel: {
+        keys: [
+          { time: 0, value: [0, 2] },
+          { time: 100, value: [2, 4] },
+        ],
+      },
+      mode: 'mean',
+    })) as { keys: { value: number[] }[] };
+    expect(flattened.keys[0]?.value[0]).toBeCloseTo(1, 6);
+
+    const command = {
+      kind: 'fade',
+      startTime: 0,
+      endTime: 100,
+      easing: Easing.None,
+      cubicBezier: null,
+      start: { kind: 'scalar', value: 0 },
+      end: { kind: 'scalar', value: 1 },
+    } as unknown as StoryboardCommand;
+    const shifted = (await CoreCommand.shiftCommands({
+      commands: [command],
+      delta: 100,
+    })) as StoryboardCommand[];
+    expect(shifted[0]?.startTime).toBe(100);
+    expect(shifted[0]?.endTime).toBe(200);
+
+    const lightened = (await CoreColor.lighten({
+      color: { r: 0.5, g: 0.5, b: 0.5, a: 1 },
+      amount: 0.1,
+    })) as { r: number };
+    expect(lightened.r).toBeGreaterThan(0.5);
+
+    const anchor = (await CoreOrigin.resolveAnchor({
+      origin: OsbOrigin.Centre,
+      anchor: { x: 10, y: -5, z: 0 },
+      width: 100,
+      height: 100,
+    })) as { x: number; y: number };
+    expect(anchor.x).toBeCloseTo(60, 6);
+    expect(anchor.y).toBeCloseTo(45, 6);
+
+    expect(
+      await CoreEasing.stretchEasing({
+        easing: Easing.InQuad,
+        t: 50,
+        from: 0,
+        to: 100,
+      })
+    ).toBeCloseTo(0.25, 6);
+
+    const timeline = (await CoreTimeline.shift({
+      timeline: { clips: [{ start: 0, channel }] },
+      delta: 100,
+    })) as { clips: { start: number }[] };
+    expect(timeline.clips[0]?.start).toBe(100);
   });
 
   it('accepts options objects for the handle-bound clean client', async () => {

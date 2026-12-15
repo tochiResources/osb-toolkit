@@ -13,7 +13,10 @@ use crate::curve::{
     LineIntersectRequest, OptionalPointResult, StrokeRequest,
 };
 use crate::diagnostics::DiagnosticReport;
-use crate::helper::{HelperRequest, HelperResult};
+use crate::helper::{
+    ColorRequest, CommandHelperRequest, EasingHelperRequest, HelperRequest, HelperResult,
+    KeyframeRequest, OriginHelperRequest, TimelineRequest,
+};
 use crate::image::{ImageInfo, ImageProcessRequest, PathRequest};
 use crate::image_gen::{AtlasRequest, AtlasResult, RenderShapesRequest};
 use crate::mapset::{
@@ -2376,3 +2379,1094 @@ pub(crate) fn control_point_bpm() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn control_point_is_inherited() {}
+
+// -- typed motion-graphics helpers --
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.stagger",
+    tag = "Keyframe",
+    operation_id = "Keyframe.stagger",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.stagger helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_stagger() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.pulse",
+    tag = "Keyframe",
+    operation_id = "Keyframe.pulse",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.pulse helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_pulse() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.scatter",
+    tag = "Keyframe",
+    operation_id = "Keyframe.scatter",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.scatter helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_scatter() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.flatten",
+    tag = "Keyframe",
+    operation_id = "Keyframe.flatten",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.flatten helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_flatten() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.scaleKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.scaleKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.scaleKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_scale_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.offsetKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.offsetKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.offsetKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_offset_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.mirror",
+    tag = "Keyframe",
+    operation_id = "Keyframe.mirror",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.mirror helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_mirror() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.randomize",
+    tag = "Keyframe",
+    operation_id = "Keyframe.randomize",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.randomize helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_randomize() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.reverseKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.reverseKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.reverseKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_reverse_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.repeatKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.repeatKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.repeatKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_repeat_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.loopKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.loopKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.loopKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_loop_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.resampleKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.resampleKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.resampleKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_resample_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.smoothKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.smoothKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.smoothKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_smooth_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.simplifyKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.simplifyKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.simplifyKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_simplify_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.alignKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.alignKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.alignKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_align_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.easeKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.easeKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.easeKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_ease_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Keyframe.mergeKeyframes",
+    tag = "Keyframe",
+    operation_id = "Keyframe.mergeKeyframes",
+    request_body = KeyframeRequest,
+    responses((status = 200, description = "The Keyframe.mergeKeyframes helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn keyframe_merge_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.new",
+    tag = "Timeline",
+    operation_id = "Timeline.new",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.new helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_new() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.duration",
+    tag = "Timeline",
+    operation_id = "Timeline.duration",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.duration helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_duration() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.timeRange",
+    tag = "Timeline",
+    operation_id = "Timeline.timeRange",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.timeRange helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_time_range() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.shift",
+    tag = "Timeline",
+    operation_id = "Timeline.shift",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.shift helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_shift() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.scale",
+    tag = "Timeline",
+    operation_id = "Timeline.scale",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.scale helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_scale() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.reverse",
+    tag = "Timeline",
+    operation_id = "Timeline.reverse",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.reverse helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_reverse() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.repeat",
+    tag = "Timeline",
+    operation_id = "Timeline.repeat",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.repeat helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_repeat() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.stagger",
+    tag = "Timeline",
+    operation_id = "Timeline.stagger",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.stagger helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_stagger() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.slice",
+    tag = "Timeline",
+    operation_id = "Timeline.slice",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.slice helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_slice() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.flush",
+    tag = "Timeline",
+    operation_id = "Timeline.flush",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.flush helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_flush() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.merge",
+    tag = "Timeline",
+    operation_id = "Timeline.merge",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.merge helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_merge() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.add",
+    tag = "Timeline",
+    operation_id = "Timeline.add",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.add helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_add() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.group",
+    tag = "Timeline",
+    operation_id = "Timeline.group",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.group helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_group() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.allClips",
+    tag = "Timeline",
+    operation_id = "Timeline.allClips",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.allClips helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_all_clips() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.childCount",
+    tag = "Timeline",
+    operation_id = "Timeline.childCount",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.childCount helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_child_count() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Timeline.clipCount",
+    tag = "Timeline",
+    operation_id = "Timeline.clipCount",
+    request_body = TimelineRequest,
+    responses((status = 200, description = "The Timeline.clipCount helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_clip_count() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.lighten",
+    tag = "Color",
+    operation_id = "Color.lighten",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.lighten helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_lighten() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.darken",
+    tag = "Color",
+    operation_id = "Color.darken",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.darken helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_darken() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.saturate",
+    tag = "Color",
+    operation_id = "Color.saturate",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.saturate helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_saturate() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.desaturate",
+    tag = "Color",
+    operation_id = "Color.desaturate",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.desaturate helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_desaturate() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.adjustHue",
+    tag = "Color",
+    operation_id = "Color.adjustHue",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.adjustHue helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_adjust_hue() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.rotateHue",
+    tag = "Color",
+    operation_id = "Color.rotateHue",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.rotateHue helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_rotate_hue() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.complement",
+    tag = "Color",
+    operation_id = "Color.complement",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.complement helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_complement() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.grayscale",
+    tag = "Color",
+    operation_id = "Color.grayscale",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.grayscale helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_grayscale() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.invert",
+    tag = "Color",
+    operation_id = "Color.invert",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.invert helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_invert() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.mix",
+    tag = "Color",
+    operation_id = "Color.mix",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.mix helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_mix() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.tint",
+    tag = "Color",
+    operation_id = "Color.tint",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.tint helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_tint() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.shade",
+    tag = "Color",
+    operation_id = "Color.shade",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.shade helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_shade() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.opacify",
+    tag = "Color",
+    operation_id = "Color.opacify",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.opacify helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_opacify() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.fadeIn",
+    tag = "Color",
+    operation_id = "Color.fadeIn",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.fadeIn helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_fade_in() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.transparentize",
+    tag = "Color",
+    operation_id = "Color.transparentize",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.transparentize helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_transparentize() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.fadeOut",
+    tag = "Color",
+    operation_id = "Color.fadeOut",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.fadeOut helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_fade_out() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.withAlpha",
+    tag = "Color",
+    operation_id = "Color.withAlpha",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.withAlpha helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_with_alpha() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.fade",
+    tag = "Color",
+    operation_id = "Color.fade",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.fade helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_fade() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.setComponent",
+    tag = "Color",
+    operation_id = "Color.setComponent",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.setComponent helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_set_component() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.toSpace",
+    tag = "Color",
+    operation_id = "Color.toSpace",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.toSpace helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_to_space() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.fromSpace",
+    tag = "Color",
+    operation_id = "Color.fromSpace",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.fromSpace helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_from_space() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.offset",
+    tag = "Color",
+    operation_id = "Color.offset",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.offset helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_offset() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.scale",
+    tag = "Color",
+    operation_id = "Color.scale",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.scale helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_scale() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.randomize",
+    tag = "Color",
+    operation_id = "Color.randomize",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.randomize helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_randomize() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.apply",
+    tag = "Color",
+    operation_id = "Color.apply",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.apply helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_apply() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.gradient",
+    tag = "Color",
+    operation_id = "Color.gradient",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.gradient helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_gradient() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.gradientChannel",
+    tag = "Color",
+    operation_id = "Color.gradientChannel",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.gradientChannel helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_gradient_channel() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.offsetChannel",
+    tag = "Color",
+    operation_id = "Color.offsetChannel",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.offsetChannel helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_offset_channel() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.scaleChannel",
+    tag = "Color",
+    operation_id = "Color.scaleChannel",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.scaleChannel helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_scale_channel() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.randomizeChannel",
+    tag = "Color",
+    operation_id = "Color.randomizeChannel",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.randomizeChannel helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_randomize_channel() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Color.applyChannel",
+    tag = "Color",
+    operation_id = "Color.applyChannel",
+    request_body = ColorRequest,
+    responses((status = 200, description = "The Color.applyChannel helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn color_apply_channel() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.selectCommands",
+    tag = "Command",
+    operation_id = "Command.selectCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.selectCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_select_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.shiftCommands",
+    tag = "Command",
+    operation_id = "Command.shiftCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.shiftCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_shift_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.scaleCommands",
+    tag = "Command",
+    operation_id = "Command.scaleCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.scaleCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_scale_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.reverseCommands",
+    tag = "Command",
+    operation_id = "Command.reverseCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.reverseCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_reverse_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.mergeCommands",
+    tag = "Command",
+    operation_id = "Command.mergeCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.mergeCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_merge_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.splitCommands",
+    tag = "Command",
+    operation_id = "Command.splitCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.splitCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_split_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.flattenCommands",
+    tag = "Command",
+    operation_id = "Command.flattenCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.flattenCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_flatten_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.randomizeCommands",
+    tag = "Command",
+    operation_id = "Command.randomizeCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.randomizeCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_randomize_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.filterCommands",
+    tag = "Command",
+    operation_id = "Command.filterCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.filterCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_filter_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.removeCommands",
+    tag = "Command",
+    operation_id = "Command.removeCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.removeCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_remove_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.mapCommands",
+    tag = "Command",
+    operation_id = "Command.mapCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.mapCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_map_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.duplicateCommands",
+    tag = "Command",
+    operation_id = "Command.duplicateCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.duplicateCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_duplicate_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.alignCommands",
+    tag = "Command",
+    operation_id = "Command.alignCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.alignCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_align_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.quantizeCommands",
+    tag = "Command",
+    operation_id = "Command.quantizeCommands",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.quantizeCommands helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_quantize_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.setEasing",
+    tag = "Command",
+    operation_id = "Command.setEasing",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.setEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_set_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.applyEasing",
+    tag = "Command",
+    operation_id = "Command.applyEasing",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.applyEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_apply_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.applyBezier",
+    tag = "Command",
+    operation_id = "Command.applyBezier",
+    request_body = CommandHelperRequest,
+    responses((status = 200, description = "The Command.applyBezier helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_apply_bezier() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Origin.getOriginVector",
+    tag = "Origin",
+    operation_id = "Origin.getOriginVector",
+    request_body = OriginHelperRequest,
+    responses((status = 200, description = "The Origin.getOriginVector helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn origin_get_origin_vector() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Origin.resolveAnchor",
+    tag = "Origin",
+    operation_id = "Origin.resolveAnchor",
+    request_body = OriginHelperRequest,
+    responses((status = 200, description = "The Origin.resolveAnchor helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn origin_resolve_anchor() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Origin.resolveAnchor3d",
+    tag = "Origin",
+    operation_id = "Origin.resolveAnchor3d",
+    request_body = OriginHelperRequest,
+    responses((status = 200, description = "The Origin.resolveAnchor3d helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn origin_resolve_anchor3d() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Origin.inScreenBounds",
+    tag = "Origin",
+    operation_id = "Origin.inScreenBounds",
+    request_body = OriginHelperRequest,
+    responses((status = 200, description = "The Origin.inScreenBounds helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn origin_in_screen_bounds() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.stretchEasing",
+    tag = "Easing",
+    operation_id = "Easing.stretchEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.stretchEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_stretch_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.amplifyEasing",
+    tag = "Easing",
+    operation_id = "Easing.amplifyEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.amplifyEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_amplify_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.reverseEasing",
+    tag = "Easing",
+    operation_id = "Easing.reverseEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.reverseEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_reverse_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.mirrorEasing",
+    tag = "Easing",
+    operation_id = "Easing.mirrorEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.mirrorEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_mirror_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.pingPongEasing",
+    tag = "Easing",
+    operation_id = "Easing.pingPongEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.pingPongEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_ping_pong_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.repeatEasing",
+    tag = "Easing",
+    operation_id = "Easing.repeatEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.repeatEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_repeat_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.composeEasing",
+    tag = "Easing",
+    operation_id = "Easing.composeEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.composeEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_compose_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.blendEasing",
+    tag = "Easing",
+    operation_id = "Easing.blendEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.blendEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_blend_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.bezierValue",
+    tag = "Easing",
+    operation_id = "Easing.bezierValue",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.bezierValue helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_bezier_value() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.amplifyBezier",
+    tag = "Easing",
+    operation_id = "Easing.amplifyBezier",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.amplifyBezier helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_amplify_bezier() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.sampleEasing",
+    tag = "Easing",
+    operation_id = "Easing.sampleEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.sampleEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_sample_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.sampleBezier",
+    tag = "Easing",
+    operation_id = "Easing.sampleBezier",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.sampleBezier helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_sample_bezier() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.staggerEasing",
+    tag = "Easing",
+    operation_id = "Easing.staggerEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.staggerEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_stagger_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Easing.remapEasing",
+    tag = "Easing",
+    operation_id = "Easing.remapEasing",
+    request_body = EasingHelperRequest,
+    responses((status = 200, description = "The Easing.remapEasing helper result", body = HelperResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn easing_remap_easing() {}

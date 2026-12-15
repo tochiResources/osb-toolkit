@@ -5,10 +5,12 @@ import type { Camera2dInput } from '../models/Camera2dInput';
 import type { Camera3dInput } from '../models/Camera3dInput';
 import type { Camera3dKind } from '../models/Camera3dKind';
 import type { Color4 } from '../models/Color4';
+import type { ColorStopInput } from '../models/ColorStopInput';
 import type { CommandValue } from '../models/CommandValue';
 import type { ControlPoint } from '../models/ControlPoint';
 import type { CurveSpec } from '../models/CurveSpec';
 import type { Easing } from '../models/Easing';
+import type { EasingSegmentInput } from '../models/EasingSegmentInput';
 import type { GlyphAtlasInput } from '../models/GlyphAtlasInput';
 import type { ImageOptions } from '../models/ImageOptions';
 import type { LayerHandle } from '../models/LayerHandle';
@@ -31,9 +33,11 @@ import type { Shape } from '../models/Shape';
 import type { SpriteOrientationInput } from '../models/SpriteOrientationInput';
 import type { SpriteProjectionInput } from '../models/SpriteProjectionInput';
 import type { Storyboard } from '../models/Storyboard';
+import type { StoryboardCommand } from '../models/StoryboardCommand';
 import type { StoryboardCommandKind } from '../models/StoryboardCommandKind';
 import type { TextOptionsInput } from '../models/TextOptionsInput';
 import type { Vector2 } from '../models/Vector2';
+import type { Vector3 } from '../models/Vector3';
 
 /**
  * An easing evaluation request.
@@ -225,6 +229,222 @@ export interface Camera3dStateOptions {
 
 export function isCamera3dStateOptions(value: unknown): value is Camera3dStateOptions {
     return typeof value === 'object' && value !== null && ('camera' in value && 'time' in value);
+}
+
+/**
+ * A color helper's typed input.
+ */
+export interface ColorOptions {
+    /**
+     * The target alpha.
+     */
+    alpha?: number | null;
+    /**
+     * The operation amount/weight.
+     */
+    amount?: number | null;
+    /**
+     * A color keyframe channel.
+     */
+    channel?: unknown;
+    /**
+     * The input color.
+     */
+    color?: Color4 | null;
+    /**
+     * The component index for setComponent.
+     */
+    component?: number | null;
+    /**
+     * The gradient channel sample count.
+     */
+    count?: number | null;
+    /**
+     * The hue rotation in degrees.
+     */
+    degrees?: number | null;
+    /**
+     * A vec4 delta for offset/offsetChannel/randomize.
+     */
+    delta?: unknown;
+    /**
+     * The gradient channel range end.
+     */
+    end?: number | null;
+    /**
+     * A vec4 factor for scale/scaleChannel.
+     */
+    factor?: unknown;
+    /**
+     * The maximum vec4 for randomize.
+     */
+    max?: unknown;
+    /**
+     * The minimum vec4 for randomize.
+     */
+    min?: unknown;
+    /**
+     * The named color operation for `apply`/`applyChannel`.
+     */
+    op?: string | null;
+    /**
+     * The second color for mixing.
+     */
+    other?: Color4 | null;
+    /**
+     * Whether gradients repeat.
+     */
+    repeat?: boolean | null;
+    /**
+     * The randomization seed.
+     */
+    seed?: number | null;
+    /**
+     * The color space (`rgb`, `hsl`, `hsv`, `oklab`).
+     */
+    space?: string | null;
+    /**
+     * The gradient channel range start.
+     */
+    start?: number | null;
+    /**
+     * Gradient stops.
+     */
+    stops?: ColorStopInput[] | null;
+    /**
+     * The gradient sample time.
+     */
+    t?: number | null;
+    /**
+     * A numeric value (setComponent/fromSpace vector).
+     */
+    value?: unknown;
+    /**
+     * The mixing/tint weight.
+     */
+    weight?: number | null;
+}
+
+export function isColorOptions(value: unknown): value is ColorOptions {
+    return typeof value === 'object' && value !== null && ('alpha' in value || 'amount' in value || 'channel' in value || 'color' in value || 'component' in value || 'count' in value || 'degrees' in value || 'delta' in value || 'end' in value || 'factor' in value || 'max' in value || 'min' in value || 'op' in value || 'other' in value || 'repeat' in value || 'seed' in value || 'space' in value || 'start' in value || 'stops' in value || 't' in value || 'value' in value || 'weight' in value);
+}
+
+/**
+ * A 2D command helper's typed input.
+ */
+export interface CommandHelperOptions {
+    /**
+     * The scaling anchor time.
+     */
+    anchor?: number | null;
+    /**
+     * The split time.
+     */
+    at?: number | null;
+    /**
+     * The alignment beat duration.
+     */
+    beat?: number | null;
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The duplication count.
+     */
+    count?: number | null;
+    /**
+     * The shift delta.
+     */
+    delta?: number | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing | null;
+    /**
+     * The range end time.
+     */
+    end?: number | null;
+    /**
+     * The scaling factor.
+     */
+    factor?: number | null;
+    /**
+     * A command kind filter or target.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The randomization maximum.
+     */
+    max?: number | null;
+    /**
+     * The randomization minimum.
+     */
+    min?: number | null;
+    /**
+     * The flatten mode.
+     */
+    mode?: string | null;
+    /**
+     * The duplication time offset.
+     */
+    offset?: number | null;
+    /**
+     * The easing sample count.
+     */
+    samples?: number | null;
+    /**
+     * The randomization seed.
+     */
+    seed?: number | null;
+    /**
+     * The range start time.
+     */
+    start?: number | null;
+    /**
+     * The alignment subdivision.
+     */
+    subdivision?: number | null;
+    /**
+     * The quantize time step.
+     */
+    timeStep?: number | null;
+    /**
+     * The merge tolerance.
+     */
+    tolerance?: number | null;
+    /**
+     * The value offset for mapCommands.
+     */
+    valueOffset?: number | null;
+    /**
+     * The value scale for mapCommands.
+     */
+    valueScale?: number | null;
+    /**
+     * The alignment/quantize value step.
+     */
+    valueStep?: number | null;
+    /**
+     * The cubic-bezier x1 control point.
+     */
+    x1?: number | null;
+    /**
+     * The cubic-bezier x2 control point.
+     */
+    x2?: number | null;
+    /**
+     * The cubic-bezier y1 control point.
+     */
+    y1?: number | null;
+    /**
+     * The cubic-bezier y2 control point.
+     */
+    y2?: number | null;
+}
+
+export function isCommandHelperOptions(value: unknown): value is CommandHelperOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value);
 }
 
 /**
@@ -530,6 +750,84 @@ export interface DifficultyRangeOptions {
 
 export function isDifficultyRangeOptions(value: unknown): value is DifficultyRangeOptions {
     return typeof value === 'object' && value !== null && ('difficulty' in value && 'max' in value && 'mid' in value && 'min' in value);
+}
+
+/**
+ * An easing helper's typed input.
+ */
+export interface EasingHelperOptions {
+    /**
+     * The first easing for blendEasing.
+     */
+    a?: Easing | null;
+    /**
+     * The amplification amount.
+     */
+    amount?: number | null;
+    /**
+     * The second easing for blendEasing.
+     */
+    b?: Easing | null;
+    /**
+     * The repeat/sample count.
+     */
+    count?: number | null;
+    /**
+     * The primary easing function.
+     */
+    easing?: Easing | null;
+    /**
+     * The remap range start.
+     */
+    from?: number | null;
+    /**
+     * The stagger index.
+     */
+    index?: number | null;
+    /**
+     * The inner easing for composeEasing.
+     */
+    inner?: Easing | null;
+    /**
+     * The outer easing for composeEasing.
+     */
+    outer?: Easing | null;
+    /**
+     * The piecewise remap segments.
+     */
+    segments?: EasingSegmentInput[] | null;
+    /**
+     * The stagger step.
+     */
+    step?: number | null;
+    /**
+     * The normalized time.
+     */
+    t?: number | null;
+    /**
+     * The remap range end.
+     */
+    to?: number | null;
+    /**
+     * The cubic-bezier x1 control point.
+     */
+    x1?: number | null;
+    /**
+     * The cubic-bezier x2 control point.
+     */
+    x2?: number | null;
+    /**
+     * The cubic-bezier y1 control point.
+     */
+    y1?: number | null;
+    /**
+     * The cubic-bezier y2 control point.
+     */
+    y2?: number | null;
+}
+
+export function isEasingHelperOptions(value: unknown): value is EasingHelperOptions {
+    return typeof value === 'object' && value !== null && ('a' in value || 'amount' in value || 'b' in value || 'count' in value || 'easing' in value || 'from' in value || 'index' in value || 'inner' in value || 'outer' in value || 'segments' in value || 'step' in value || 't' in value || 'to' in value || 'x1' in value || 'x2' in value || 'y1' in value || 'y2' in value);
 }
 
 /**
@@ -1041,6 +1339,156 @@ export function isInScreenBoundsOptions(value: unknown): value is InScreenBounds
 }
 
 /**
+ * A keyframe helper's typed input (channel/command transforms and constructors).
+ */
+export interface KeyframeOptions {
+    /**
+     * The merge/blend amount.
+     */
+    amount?: number | null;
+    /**
+     * The pulse amplitude.
+     */
+    amplitude?: number | null;
+    /**
+     * The channel axis (`x`, `y` or `z`).
+     */
+    axis?: string | null;
+    /**
+     * The pulse base value.
+     */
+    base?: number | null;
+    /**
+     * The alignment beat duration.
+     */
+    beat?: number | null;
+    /**
+     * A keyframe channel (`{ keys: [{ time, value: [...] }] }`).
+     */
+    channel?: unknown;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The repeat/resample/scatter count.
+     */
+    count?: number | null;
+    /**
+     * The simplification decimal precision.
+     */
+    decimals?: number | null;
+    /**
+     * The offset delta.
+     */
+    delta?: number | null;
+    /**
+     * A delta channel for offsetKeyframes.
+     */
+    deltaChannel?: unknown;
+    /**
+     * The pulse duration.
+     */
+    duration?: number | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing | null;
+    /**
+     * The range end time.
+     */
+    end?: number | null;
+    /**
+     * The scaling factor.
+     */
+    factor?: number | null;
+    /**
+     * The pulse frequency.
+     */
+    frequency?: number | null;
+    /**
+     * The stagger index.
+     */
+    index?: number | null;
+    /**
+     * The command kind for command-based transforms.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The maximum randomization value (number or vec3 array depending on op).
+     */
+    max?: unknown;
+    /**
+     * The minimum randomization value (number or vec3 array depending on op).
+     */
+    min?: unknown;
+    /**
+     * The flatten mode (`mean`, `first`, `last` or `value`).
+     */
+    mode?: string | null;
+    /**
+     * The alignment offset.
+     */
+    offset?: number | null;
+    /**
+     * A second channel for mergeKeyframes.
+     */
+    other?: unknown;
+    /**
+     * The pulse phase.
+     */
+    phase?: number | null;
+    /**
+     * Whether repeats ping-pong.
+     */
+    pingPong?: boolean | null;
+    /**
+     * The mirror pivot value.
+     */
+    pivot?: number | null;
+    /**
+     * The easing sample count.
+     */
+    samples?: number | null;
+    /**
+     * The deterministic randomization seed.
+     */
+    seed?: number | null;
+    /**
+     * The scatter spread.
+     */
+    spread?: number | null;
+    /**
+     * The range start time.
+     */
+    start?: number | null;
+    /**
+     * The time/randomization step.
+     */
+    step?: number | null;
+    /**
+     * The alignment subdivision.
+     */
+    subdivision?: number | null;
+    /**
+     * The simplification tolerance.
+     */
+    tolerance?: number | null;
+    /**
+     * The flatten value when `mode` is `value`.
+     */
+    value?: number | null;
+    /**
+     * The smoothing window size.
+     */
+    window?: number | null;
+}
+
+export function isKeyframeOptions(value: unknown): value is KeyframeOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value || 'amplitude' in value || 'axis' in value || 'base' in value || 'beat' in value || 'channel' in value || 'commands' in value || 'count' in value || 'decimals' in value || 'delta' in value || 'deltaChannel' in value || 'duration' in value || 'easing' in value || 'end' in value || 'factor' in value || 'frequency' in value || 'index' in value || 'kind' in value || 'max' in value || 'min' in value || 'mode' in value || 'offset' in value || 'other' in value || 'phase' in value || 'pingPong' in value || 'pivot' in value || 'samples' in value || 'seed' in value || 'spread' in value || 'start' in value || 'step' in value || 'subdivision' in value || 'tolerance' in value || 'value' in value || 'window' in value);
+}
+
+/**
  * Resolve (or create) a layer by name.
  */
 export interface LayerHandleOptions {
@@ -1410,6 +1858,48 @@ export interface OrientationResolveOptions {
 
 export function isOrientationResolveOptions(value: unknown): value is OrientationResolveOptions {
     return typeof value === 'object' && value !== null && ('context' in value && 'orientation' in value);
+}
+
+/**
+ * An origin helper's typed input.
+ */
+export interface OriginHelperOptions {
+    /**
+     * The anchor offset (2D or 3D) in texture pixels.
+     */
+    anchor?: Vector3 | null;
+    /**
+     * The image height.
+     */
+    height?: number | null;
+    /**
+     * The anchor origin enum.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The resolved origin vector for inScreenBounds.
+     */
+    originOffset?: Vector2 | null;
+    /**
+     * The sprite centre for inScreenBounds.
+     */
+    position?: Vector2 | null;
+    /**
+     * The rotation in radians for inScreenBounds.
+     */
+    rotation?: number | null;
+    /**
+     * The sprite size for inScreenBounds.
+     */
+    size?: Vector2 | null;
+    /**
+     * The image width.
+     */
+    width?: number | null;
+}
+
+export function isOriginHelperOptions(value: unknown): value is OriginHelperOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value || 'height' in value || 'origin' in value || 'originOffset' in value || 'position' in value || 'rotation' in value || 'size' in value || 'width' in value);
 }
 
 /**
@@ -2274,6 +2764,64 @@ export interface TimeOptions {
 
 export function isTimeOptions(value: unknown): value is TimeOptions {
     return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * A timeline helper's typed input.
+ */
+export interface TimelineOptions {
+    /**
+     * The scaling anchor time.
+     */
+    anchor?: number | null;
+    /**
+     * A channel to add as a clip.
+     */
+    channel?: unknown;
+    /**
+     * A child timeline to group.
+     */
+    child?: unknown;
+    /**
+     * The repeat count.
+     */
+    count?: number | null;
+    /**
+     * The shift delta.
+     */
+    delta?: number | null;
+    /**
+     * The range end time.
+     */
+    end?: number | null;
+    /**
+     * The scaling factor.
+     */
+    factor?: number | null;
+    /**
+     * Another timeline for merge.
+     */
+    other?: unknown;
+    /**
+     * Whether repeats ping-pong.
+     */
+    pingPong?: boolean | null;
+    /**
+     * The range start time.
+     */
+    start?: number | null;
+    /**
+     * The stagger step.
+     */
+    step?: number | null;
+    /**
+     * The timeline model (`{ clips, children }`).
+     */
+    timeline?: unknown;
+}
+
+export function isTimelineOptions(value: unknown): value is TimelineOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value || 'channel' in value || 'child' in value || 'count' in value || 'delta' in value || 'end' in value || 'factor' in value || 'other' in value || 'pingPong' in value || 'start' in value || 'step' in value || 'timeline' in value);
 }
 
 /**

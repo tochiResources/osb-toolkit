@@ -2,7 +2,10 @@ package moe.tochi.osbtk.client.core;
 
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.EasingAPI;
+import moe.tochi.osbtk.model.EasingHelperRequest;
+import moe.tochi.osbtk.model.EasingSegmentInput;
 import moe.tochi.osbtk.model.HelperRequest;
+import moe.tochi.osbtk.client.EasingHelperOptions;
 import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
@@ -18,6 +21,118 @@ public final class Easing {
 
     public static boolean instanceOf(Object value) {
         return value instanceof Easing;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.amplifyBezier helper result
+     */
+    public Object amplifyBezier(EasingHelperOptions options) throws ApiException {
+        return api.amplifyBezier(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.amplifyEasing helper result
+     */
+    public Object amplifyEasing(EasingHelperOptions options) throws ApiException {
+        return api.amplifyEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.bezierValue helper result
+     */
+    public Object bezierValue(EasingHelperOptions options) throws ApiException {
+        return api.bezierValue(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.blendEasing helper result
+     */
+    public Object blendEasing(EasingHelperOptions options) throws ApiException {
+        return api.blendEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
     }
 
     /**
@@ -54,5 +169,285 @@ public final class Easing {
         return api.call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.composeEasing helper result
+     */
+    public Object composeEasing(EasingHelperOptions options) throws ApiException {
+        return api.composeEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.mirrorEasing helper result
+     */
+    public Object mirrorEasing(EasingHelperOptions options) throws ApiException {
+        return api.mirrorEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.pingPongEasing helper result
+     */
+    public Object pingPongEasing(EasingHelperOptions options) throws ApiException {
+        return api.pingPongEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.remapEasing helper result
+     */
+    public Object remapEasing(EasingHelperOptions options) throws ApiException {
+        return api.remapEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.repeatEasing helper result
+     */
+    public Object repeatEasing(EasingHelperOptions options) throws ApiException {
+        return api.repeatEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.reverseEasing helper result
+     */
+    public Object reverseEasing(EasingHelperOptions options) throws ApiException {
+        return api.reverseEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.sampleBezier helper result
+     */
+    public Object sampleBezier(EasingHelperOptions options) throws ApiException {
+        return api.sampleBezier(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.sampleEasing helper result
+     */
+    public Object sampleEasing(EasingHelperOptions options) throws ApiException {
+        return api.sampleEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.staggerEasing helper result
+     */
+    public Object staggerEasing(EasingHelperOptions options) throws ApiException {
+        return api.staggerEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @param options An easing helper's typed input.
+     *
+     * @return The Easing.stretchEasing helper result
+     */
+    public Object stretchEasing(EasingHelperOptions options) throws ApiException {
+        return api.stretchEasing(new EasingHelperRequest()
+            .a(options.a)
+            .amount(options.amount)
+            .b(options.b)
+            .count(options.count)
+            .easing(options.easing)
+            .from(options.from)
+            .index(options.index)
+            .inner(options.inner)
+            .outer(options.outer)
+            .segments(options.segments)
+            .step(options.step)
+            .t(options.t)
+            .to(options.to)
+            .x1(options.x1)
+            .x2(options.x2)
+            .y1(options.y1)
+            .y2(options.y2)).getValue();
     }
 }

@@ -180,6 +180,263 @@ public sealed class Camera3dStateOptions
 }
 
 /// <summary>
+/// A color helper's typed input.
+/// </summary>
+public sealed class ColorOptions
+{
+    /// <summary>
+    /// The target alpha.
+    /// </summary>
+    public double? Alpha { get; set; }
+
+    /// <summary>
+    /// The operation amount/weight.
+    /// </summary>
+    public double? Amount { get; set; }
+
+    /// <summary>
+    /// A color keyframe channel.
+    /// </summary>
+    public object Channel { get; set; }
+
+    /// <summary>
+    /// The input color.
+    /// </summary>
+    public Color4 Color { get; set; }
+
+    /// <summary>
+    /// The component index for setComponent.
+    /// </summary>
+    public int? Component { get; set; }
+
+    /// <summary>
+    /// The gradient channel sample count.
+    /// </summary>
+    public int? Count { get; set; }
+
+    /// <summary>
+    /// The hue rotation in degrees.
+    /// </summary>
+    public double? Degrees { get; set; }
+
+    /// <summary>
+    /// A vec4 delta for offset/offsetChannel/randomize.
+    /// </summary>
+    public object Delta { get; set; }
+
+    /// <summary>
+    /// The gradient channel range end.
+    /// </summary>
+    public double? End { get; set; }
+
+    /// <summary>
+    /// A vec4 factor for scale/scaleChannel.
+    /// </summary>
+    public object Factor { get; set; }
+
+    /// <summary>
+    /// The maximum vec4 for randomize.
+    /// </summary>
+    public object Max { get; set; }
+
+    /// <summary>
+    /// The minimum vec4 for randomize.
+    /// </summary>
+    public object Min { get; set; }
+
+    /// <summary>
+    /// The named color operation for `apply`/`applyChannel`.
+    /// </summary>
+    public string Op { get; set; }
+
+    /// <summary>
+    /// The second color for mixing.
+    /// </summary>
+    public Color4 Other { get; set; }
+
+    /// <summary>
+    /// Whether gradients repeat.
+    /// </summary>
+    public bool? Repeat { get; set; }
+
+    /// <summary>
+    /// The randomization seed.
+    /// </summary>
+    public int? Seed { get; set; }
+
+    /// <summary>
+    /// The color space (`rgb`, `hsl`, `hsv`, `oklab`).
+    /// </summary>
+    public string Space { get; set; }
+
+    /// <summary>
+    /// The gradient channel range start.
+    /// </summary>
+    public double? Start { get; set; }
+
+    /// <summary>
+    /// Gradient stops.
+    /// </summary>
+    public List<ColorStopInput> Stops { get; set; }
+
+    /// <summary>
+    /// The gradient sample time.
+    /// </summary>
+    public double? T { get; set; }
+
+    /// <summary>
+    /// A numeric value (setComponent/fromSpace vector).
+    /// </summary>
+    public object Value { get; set; }
+
+    /// <summary>
+    /// The mixing/tint weight.
+    /// </summary>
+    public double? Weight { get; set; }
+}
+
+/// <summary>
+/// A 2D command helper's typed input.
+/// </summary>
+public sealed class CommandHelperOptions
+{
+    /// <summary>
+    /// The scaling anchor time.
+    /// </summary>
+    public double? Anchor { get; set; }
+
+    /// <summary>
+    /// The split time.
+    /// </summary>
+    public double? At { get; set; }
+
+    /// <summary>
+    /// The alignment beat duration.
+    /// </summary>
+    public double? Beat { get; set; }
+
+    /// <summary>
+    /// The input commands.
+    /// </summary>
+    public List<StoryboardCommand> Commands { get; set; }
+
+    /// <summary>
+    /// The duplication count.
+    /// </summary>
+    public int? Count { get; set; }
+
+    /// <summary>
+    /// The shift delta.
+    /// </summary>
+    public double? Delta { get; set; }
+
+    /// <summary>
+    /// The easing function.
+    /// </summary>
+    public Easing? Easing { get; set; }
+
+    /// <summary>
+    /// The range end time.
+    /// </summary>
+    public double? End { get; set; }
+
+    /// <summary>
+    /// The scaling factor.
+    /// </summary>
+    public double? Factor { get; set; }
+
+    /// <summary>
+    /// A command kind filter or target.
+    /// </summary>
+    public StoryboardCommandKind? Kind { get; set; }
+
+    /// <summary>
+    /// The randomization maximum.
+    /// </summary>
+    public double? Max { get; set; }
+
+    /// <summary>
+    /// The randomization minimum.
+    /// </summary>
+    public double? Min { get; set; }
+
+    /// <summary>
+    /// The flatten mode.
+    /// </summary>
+    public string Mode { get; set; }
+
+    /// <summary>
+    /// The duplication time offset.
+    /// </summary>
+    public double? Offset { get; set; }
+
+    /// <summary>
+    /// The easing sample count.
+    /// </summary>
+    public int? Samples { get; set; }
+
+    /// <summary>
+    /// The randomization seed.
+    /// </summary>
+    public int? Seed { get; set; }
+
+    /// <summary>
+    /// The range start time.
+    /// </summary>
+    public double? Start { get; set; }
+
+    /// <summary>
+    /// The alignment subdivision.
+    /// </summary>
+    public int? Subdivision { get; set; }
+
+    /// <summary>
+    /// The quantize time step.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// The merge tolerance.
+    /// </summary>
+    public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// The value offset for mapCommands.
+    /// </summary>
+    public double? ValueOffset { get; set; }
+
+    /// <summary>
+    /// The value scale for mapCommands.
+    /// </summary>
+    public double? ValueScale { get; set; }
+
+    /// <summary>
+    /// The alignment/quantize value step.
+    /// </summary>
+    public double? ValueStep { get; set; }
+
+    /// <summary>
+    /// The cubic-bezier x1 control point.
+    /// </summary>
+    public double? X1 { get; set; }
+
+    /// <summary>
+    /// The cubic-bezier x2 control point.
+    /// </summary>
+    public double? X2 { get; set; }
+
+    /// <summary>
+    /// The cubic-bezier y1 control point.
+    /// </summary>
+    public double? Y1 { get; set; }
+
+    /// <summary>
+    /// The cubic-bezier y2 control point.
+    /// </summary>
+    public double? Y2 { get; set; }
+}
+
+/// <summary>
 /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
 /// depending on `kind`.
 /// </summary>
@@ -473,6 +730,97 @@ public sealed class DifficultyRangeOptions
     /// The output value at difficulty `0`.
     /// </summary>
     public double Min { get; set; }
+}
+
+/// <summary>
+/// An easing helper's typed input.
+/// </summary>
+public sealed class EasingHelperOptions
+{
+    /// <summary>
+    /// The first easing for blendEasing.
+    /// </summary>
+    public Easing? A { get; set; }
+
+    /// <summary>
+    /// The amplification amount.
+    /// </summary>
+    public double? Amount { get; set; }
+
+    /// <summary>
+    /// The second easing for blendEasing.
+    /// </summary>
+    public Easing? B { get; set; }
+
+    /// <summary>
+    /// The repeat/sample count.
+    /// </summary>
+    public int? Count { get; set; }
+
+    /// <summary>
+    /// The primary easing function.
+    /// </summary>
+    public Easing? Easing { get; set; }
+
+    /// <summary>
+    /// The remap range start.
+    /// </summary>
+    public double? From { get; set; }
+
+    /// <summary>
+    /// The stagger index.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
+    /// The inner easing for composeEasing.
+    /// </summary>
+    public Easing? Inner { get; set; }
+
+    /// <summary>
+    /// The outer easing for composeEasing.
+    /// </summary>
+    public Easing? Outer { get; set; }
+
+    /// <summary>
+    /// The piecewise remap segments.
+    /// </summary>
+    public List<EasingSegmentInput> Segments { get; set; }
+
+    /// <summary>
+    /// The stagger step.
+    /// </summary>
+    public double? Step { get; set; }
+
+    /// <summary>
+    /// The normalized time.
+    /// </summary>
+    public double? T { get; set; }
+
+    /// <summary>
+    /// The remap range end.
+    /// </summary>
+    public double? To { get; set; }
+
+    /// <summary>
+    /// The cubic-bezier x1 control point.
+    /// </summary>
+    public double? X1 { get; set; }
+
+    /// <summary>
+    /// The cubic-bezier x2 control point.
+    /// </summary>
+    public double? X2 { get; set; }
+
+    /// <summary>
+    /// The cubic-bezier y1 control point.
+    /// </summary>
+    public double? Y1 { get; set; }
+
+    /// <summary>
+    /// The cubic-bezier y2 control point.
+    /// </summary>
+    public double? Y2 { get; set; }
 }
 
 /// <summary>
@@ -987,6 +1335,187 @@ public sealed class InScreenBoundsOptions
 }
 
 /// <summary>
+/// A keyframe helper's typed input (channel/command transforms and constructors).
+/// </summary>
+public sealed class KeyframeOptions
+{
+    /// <summary>
+    /// The merge/blend amount.
+    /// </summary>
+    public double? Amount { get; set; }
+
+    /// <summary>
+    /// The pulse amplitude.
+    /// </summary>
+    public double? Amplitude { get; set; }
+
+    /// <summary>
+    /// The channel axis (`x`, `y` or `z`).
+    /// </summary>
+    public string Axis { get; set; }
+
+    /// <summary>
+    /// The pulse base value.
+    /// </summary>
+    public double? Base { get; set; }
+
+    /// <summary>
+    /// The alignment beat duration.
+    /// </summary>
+    public double? Beat { get; set; }
+
+    /// <summary>
+    /// A keyframe channel (`{ keys: [{ time, value: [...] }] }`).
+    /// </summary>
+    public object Channel { get; set; }
+
+    /// <summary>
+    /// A command list to transform through its keyframe channel.
+    /// </summary>
+    public List<StoryboardCommand> Commands { get; set; }
+
+    /// <summary>
+    /// The repeat/resample/scatter count.
+    /// </summary>
+    public int? Count { get; set; }
+
+    /// <summary>
+    /// The simplification decimal precision.
+    /// </summary>
+    public int? Decimals { get; set; }
+
+    /// <summary>
+    /// The offset delta.
+    /// </summary>
+    public double? Delta { get; set; }
+
+    /// <summary>
+    /// A delta channel for offsetKeyframes.
+    /// </summary>
+    public object DeltaChannel { get; set; }
+
+    /// <summary>
+    /// The pulse duration.
+    /// </summary>
+    public double? Duration { get; set; }
+
+    /// <summary>
+    /// The easing function.
+    /// </summary>
+    public Easing? Easing { get; set; }
+
+    /// <summary>
+    /// The range end time.
+    /// </summary>
+    public double? End { get; set; }
+
+    /// <summary>
+    /// The scaling factor.
+    /// </summary>
+    public double? Factor { get; set; }
+
+    /// <summary>
+    /// The pulse frequency.
+    /// </summary>
+    public double? Frequency { get; set; }
+
+    /// <summary>
+    /// The stagger index.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
+    /// The command kind for command-based transforms.
+    /// </summary>
+    public StoryboardCommandKind? Kind { get; set; }
+
+    /// <summary>
+    /// The maximum randomization value (number or vec3 array depending on op).
+    /// </summary>
+    public object Max { get; set; }
+
+    /// <summary>
+    /// The minimum randomization value (number or vec3 array depending on op).
+    /// </summary>
+    public object Min { get; set; }
+
+    /// <summary>
+    /// The flatten mode (`mean`, `first`, `last` or `value`).
+    /// </summary>
+    public string Mode { get; set; }
+
+    /// <summary>
+    /// The alignment offset.
+    /// </summary>
+    public double? Offset { get; set; }
+
+    /// <summary>
+    /// A second channel for mergeKeyframes.
+    /// </summary>
+    public object Other { get; set; }
+
+    /// <summary>
+    /// The pulse phase.
+    /// </summary>
+    public double? Phase { get; set; }
+
+    /// <summary>
+    /// Whether repeats ping-pong.
+    /// </summary>
+    public bool? PingPong { get; set; }
+
+    /// <summary>
+    /// The mirror pivot value.
+    /// </summary>
+    public double? Pivot { get; set; }
+
+    /// <summary>
+    /// The easing sample count.
+    /// </summary>
+    public int? Samples { get; set; }
+
+    /// <summary>
+    /// The deterministic randomization seed.
+    /// </summary>
+    public int? Seed { get; set; }
+
+    /// <summary>
+    /// The scatter spread.
+    /// </summary>
+    public double? Spread { get; set; }
+
+    /// <summary>
+    /// The range start time.
+    /// </summary>
+    public double? Start { get; set; }
+
+    /// <summary>
+    /// The time/randomization step.
+    /// </summary>
+    public double? Step { get; set; }
+
+    /// <summary>
+    /// The alignment subdivision.
+    /// </summary>
+    public int? Subdivision { get; set; }
+
+    /// <summary>
+    /// The simplification tolerance.
+    /// </summary>
+    public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// The flatten value when `mode` is `value`.
+    /// </summary>
+    public double? Value { get; set; }
+
+    /// <summary>
+    /// The smoothing window size.
+    /// </summary>
+    public int? Window { get; set; }
+}
+
+/// <summary>
 /// Resolve (or create) a layer by name.
 /// </summary>
 public sealed class LayerHandleOptions
@@ -1319,6 +1848,52 @@ public sealed class OrientationResolveOptions
     /// The orientation algorithm.
     /// </summary>
     public SpriteOrientationInput Orientation { get; set; }
+}
+
+/// <summary>
+/// An origin helper's typed input.
+/// </summary>
+public sealed class OriginHelperOptions
+{
+    /// <summary>
+    /// The anchor offset (2D or 3D) in texture pixels.
+    /// </summary>
+    public Vector3 Anchor { get; set; }
+
+    /// <summary>
+    /// The image height.
+    /// </summary>
+    public double? Height { get; set; }
+
+    /// <summary>
+    /// The anchor origin enum.
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The resolved origin vector for inScreenBounds.
+    /// </summary>
+    public Vector2 OriginOffset { get; set; }
+
+    /// <summary>
+    /// The sprite centre for inScreenBounds.
+    /// </summary>
+    public Vector2 Position { get; set; }
+
+    /// <summary>
+    /// The rotation in radians for inScreenBounds.
+    /// </summary>
+    public double? Rotation { get; set; }
+
+    /// <summary>
+    /// The sprite size for inScreenBounds.
+    /// </summary>
+    public Vector2 Size { get; set; }
+
+    /// <summary>
+    /// The image width.
+    /// </summary>
+    public double? Width { get; set; }
 }
 
 /// <summary>
@@ -2126,6 +2701,72 @@ public sealed class TimeOptions
     /// The time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+}
+
+/// <summary>
+/// A timeline helper's typed input.
+/// </summary>
+public sealed class TimelineOptions
+{
+    /// <summary>
+    /// The scaling anchor time.
+    /// </summary>
+    public double? Anchor { get; set; }
+
+    /// <summary>
+    /// A channel to add as a clip.
+    /// </summary>
+    public object Channel { get; set; }
+
+    /// <summary>
+    /// A child timeline to group.
+    /// </summary>
+    public object Child { get; set; }
+
+    /// <summary>
+    /// The repeat count.
+    /// </summary>
+    public int? Count { get; set; }
+
+    /// <summary>
+    /// The shift delta.
+    /// </summary>
+    public double? Delta { get; set; }
+
+    /// <summary>
+    /// The range end time.
+    /// </summary>
+    public double? End { get; set; }
+
+    /// <summary>
+    /// The scaling factor.
+    /// </summary>
+    public double? Factor { get; set; }
+
+    /// <summary>
+    /// Another timeline for merge.
+    /// </summary>
+    public object Other { get; set; }
+
+    /// <summary>
+    /// Whether repeats ping-pong.
+    /// </summary>
+    public bool? PingPong { get; set; }
+
+    /// <summary>
+    /// The range start time.
+    /// </summary>
+    public double? Start { get; set; }
+
+    /// <summary>
+    /// The stagger step.
+    /// </summary>
+    public double? Step { get; set; }
+
+    /// <summary>
+    /// The timeline model (`{ clips, children }`).
+    /// </summary>
+    public object Timeline { get; set; }
 }
 
 /// <summary>

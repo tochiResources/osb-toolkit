@@ -160,6 +160,7 @@ pub fn exec(request: &str) -> String {
         "Command.call" => crate::helpers::namespace_helper(&value, "command"),
         "Origin.call" => crate::helpers::namespace_helper(&value, "origin"),
         "Easing.call" => crate::helpers::namespace_helper(&value, "easing"),
+        op if crate::helpers::is_typed_helper_op(op) => crate::helpers::typed_helper_op(op, &value),
         other => error_json(&format!("unknown op: {other}")),
     }
 }
@@ -1449,5 +1450,110 @@ mod tests {
         );
         let ticks: Value = serde_json::from_str(&ticks).unwrap();
         assert_eq!(ticks["ticks"].as_array().unwrap().len(), 2);
+    }
+    #[test]
+    fn runs_typed_helper_operations() {
+        let scaled = exec(
+            &serde_json::json!({
+                "op": "Keyframe.scaleKeyframes",
+                "channel": { "keys": [
+                    { "time": 0, "value": [1] },
+                    { "time": 100, "value": [2] }
+                ] },
+                "factor": 3
+            })
+            .to_string(),
+        );
+        let scaled: Value = serde_json::from_str(&scaled).unwrap();
+        assert_eq!(scaled["value"]["keys"][0]["value"][0], 3.0);
+        assert_eq!(scaled["value"]["keys"][1]["value"][0], 6.0);
+
+        let flattened = exec(
+            &serde_json::json!({
+                "op": "Keyframe.flatten",
+                "channel": { "keys": [
+                    { "time": 0, "value": [0, 2] },
+                    { "time": 100, "value": [2, 4] }
+                ] },
+                "mode": "mean"
+            })
+            .to_string(),
+        );
+        let flattened: Value = serde_json::from_str(&flattened).unwrap();
+        assert_eq!(
+            flattened["value"]["keys"][0]["value"],
+            serde_json::json!([1.0, 3.0])
+        );
+
+        let shifted = exec(
+            &serde_json::json!({
+                "op": "Command.shiftCommands",
+                "commands": [{
+                    "kind": "fade",
+                    "startTime": 0,
+                    "endTime": 100,
+                    "easing": "None",
+                    "start": { "kind": "scalar", "value": 0 },
+                    "end": { "kind": "scalar", "value": 1 }
+                }],
+                "delta": 100
+            })
+            .to_string(),
+        );
+        let shifted: Value = serde_json::from_str(&shifted).unwrap();
+        assert_eq!(shifted["value"][0]["startTime"], 100.0);
+        assert_eq!(shifted["value"][0]["endTime"], 200.0);
+
+        let lightened = exec(
+            &serde_json::json!({
+                "op": "Color.lighten",
+                "color": { "r": 0.5, "g": 0.5, "b": 0.5, "a": 1.0 },
+                "amount": 0.1
+            })
+            .to_string(),
+        );
+        let lightened: Value = serde_json::from_str(&lightened).unwrap();
+        assert!(lightened["value"]["r"].as_f64().unwrap() > 0.5);
+
+        let anchor = exec(
+            &serde_json::json!({
+                "op": "Origin.resolveAnchor",
+                "origin": "Centre",
+                "anchor": { "x": 10, "y": -5, "z": 0 },
+                "width": 100,
+                "height": 100
+            })
+            .to_string(),
+        );
+        let anchor: Value = serde_json::from_str(&anchor).unwrap();
+        assert_eq!(anchor["value"]["x"], 60.0);
+        assert_eq!(anchor["value"]["y"], 45.0);
+
+        let eased = exec(
+            &serde_json::json!({
+                "op": "Easing.stretchEasing",
+                "easing": "InQuad",
+                "t": 50,
+                "from": 0,
+                "to": 100
+            })
+            .to_string(),
+        );
+        let eased: Value = serde_json::from_str(&eased).unwrap();
+        assert!((eased["value"].as_f64().unwrap() - 0.25).abs() < 1e-6);
+
+        let shifted_timeline = exec(
+            &serde_json::json!({
+                "op": "Timeline.shift",
+                "timeline": { "clips": [{
+                    "start": 0,
+                    "channel": { "keys": [{ "time": 0, "value": [0] }] }
+                }] },
+                "delta": 100
+            })
+            .to_string(),
+        );
+        let shifted_timeline: Value = serde_json::from_str(&shifted_timeline).unwrap();
+        assert_eq!(shifted_timeline["value"]["clips"][0]["start"], 100.0);
     }
 }

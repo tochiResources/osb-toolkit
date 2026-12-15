@@ -23,6 +23,18 @@ import {
     HelperResultFromJSON,
     HelperResultToJSON,
 } from '../models/HelperResult';
+import {
+    type KeyframeRequest,
+    KeyframeRequestFromJSON,
+    KeyframeRequestToJSON,
+} from '../models/KeyframeRequest';
+
+export interface ApiKeyframeAPIAlignKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
 
 export interface ApiKeyframeAPICallRequest {
     /**
@@ -31,10 +43,167 @@ export interface ApiKeyframeAPICallRequest {
     helperRequest: HelperRequest;
 }
 
+export interface ApiKeyframeAPIEaseKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIFlattenRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPILoopKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIMergeKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIMirrorRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIOffsetKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIPulseRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIRandomizeRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIRepeatKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIResampleKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIReverseKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIScaleKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIScatterRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPISimplifyKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPISmoothKeyframesRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
+export interface ApiKeyframeAPIStaggerRequest {
+    /**
+     * 
+     */
+    keyframeRequest: KeyframeRequest;
+}
+
 /**
  * 
  */
 export class KeyframeAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for alignKeyframes without sending the request
+     */
+    protected async _alignKeyframesRequestOpts(requestParameters: ApiKeyframeAPIAlignKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling alignKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.alignKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _alignKeyframesRaw(requestParameters: ApiKeyframeAPIAlignKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._alignKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async alignKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._alignKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for call without sending the request
@@ -78,6 +247,726 @@ export class KeyframeAPI extends runtime.BaseAPI {
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for easeKeyframes without sending the request
+     */
+    protected async _easeKeyframesRequestOpts(requestParameters: ApiKeyframeAPIEaseKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling easeKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.easeKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _easeKeyframesRaw(requestParameters: ApiKeyframeAPIEaseKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._easeKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async easeKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._easeKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for flatten without sending the request
+     */
+    protected async _flattenRequestOpts(requestParameters: ApiKeyframeAPIFlattenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling flatten().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.flatten`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _flattenRaw(requestParameters: ApiKeyframeAPIFlattenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._flattenRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async flatten(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._flattenRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for loopKeyframes without sending the request
+     */
+    protected async _loopKeyframesRequestOpts(requestParameters: ApiKeyframeAPILoopKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling loopKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.loopKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _loopKeyframesRaw(requestParameters: ApiKeyframeAPILoopKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._loopKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async loopKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._loopKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for mergeKeyframes without sending the request
+     */
+    protected async _mergeKeyframesRequestOpts(requestParameters: ApiKeyframeAPIMergeKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling mergeKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.mergeKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _mergeKeyframesRaw(requestParameters: ApiKeyframeAPIMergeKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._mergeKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async mergeKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._mergeKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for mirror without sending the request
+     */
+    protected async _mirrorRequestOpts(requestParameters: ApiKeyframeAPIMirrorRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling mirror().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.mirror`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _mirrorRaw(requestParameters: ApiKeyframeAPIMirrorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._mirrorRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async mirror(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._mirrorRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for offsetKeyframes without sending the request
+     */
+    protected async _offsetKeyframesRequestOpts(requestParameters: ApiKeyframeAPIOffsetKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling offsetKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.offsetKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _offsetKeyframesRaw(requestParameters: ApiKeyframeAPIOffsetKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._offsetKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async offsetKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._offsetKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for pulse without sending the request
+     */
+    protected async _pulseRequestOpts(requestParameters: ApiKeyframeAPIPulseRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling pulse().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.pulse`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _pulseRaw(requestParameters: ApiKeyframeAPIPulseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._pulseRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async pulse(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._pulseRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for randomize without sending the request
+     */
+    protected async _randomizeRequestOpts(requestParameters: ApiKeyframeAPIRandomizeRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling randomize().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.randomize`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _randomizeRaw(requestParameters: ApiKeyframeAPIRandomizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._randomizeRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async randomize(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._randomizeRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for repeatKeyframes without sending the request
+     */
+    protected async _repeatKeyframesRequestOpts(requestParameters: ApiKeyframeAPIRepeatKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling repeatKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.repeatKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _repeatKeyframesRaw(requestParameters: ApiKeyframeAPIRepeatKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._repeatKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async repeatKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._repeatKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for resampleKeyframes without sending the request
+     */
+    protected async _resampleKeyframesRequestOpts(requestParameters: ApiKeyframeAPIResampleKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling resampleKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.resampleKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _resampleKeyframesRaw(requestParameters: ApiKeyframeAPIResampleKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._resampleKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async resampleKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._resampleKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for reverseKeyframes without sending the request
+     */
+    protected async _reverseKeyframesRequestOpts(requestParameters: ApiKeyframeAPIReverseKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling reverseKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.reverseKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _reverseKeyframesRaw(requestParameters: ApiKeyframeAPIReverseKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._reverseKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async reverseKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._reverseKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleKeyframes without sending the request
+     */
+    protected async _scaleKeyframesRequestOpts(requestParameters: ApiKeyframeAPIScaleKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling scaleKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.scaleKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _scaleKeyframesRaw(requestParameters: ApiKeyframeAPIScaleKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._scaleKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async scaleKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._scaleKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scatter without sending the request
+     */
+    protected async _scatterRequestOpts(requestParameters: ApiKeyframeAPIScatterRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling scatter().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.scatter`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _scatterRaw(requestParameters: ApiKeyframeAPIScatterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._scatterRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async scatter(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._scatterRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for simplifyKeyframes without sending the request
+     */
+    protected async _simplifyKeyframesRequestOpts(requestParameters: ApiKeyframeAPISimplifyKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling simplifyKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.simplifyKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _simplifyKeyframesRaw(requestParameters: ApiKeyframeAPISimplifyKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._simplifyKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async simplifyKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._simplifyKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for smoothKeyframes without sending the request
+     */
+    protected async _smoothKeyframesRequestOpts(requestParameters: ApiKeyframeAPISmoothKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling smoothKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.smoothKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _smoothKeyframesRaw(requestParameters: ApiKeyframeAPISmoothKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._smoothKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async smoothKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._smoothKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for stagger without sending the request
+     */
+    protected async _staggerRequestOpts(requestParameters: ApiKeyframeAPIStaggerRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['keyframeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'keyframeRequest',
+                'Required parameter "keyframeRequest" was null or undefined when calling stagger().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Keyframe.stagger`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: KeyframeRequestToJSON(requestParameters['keyframeRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _staggerRaw(requestParameters: ApiKeyframeAPIStaggerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._staggerRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async stagger(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._staggerRaw({ keyframeRequest: keyframeRequest }, initOverrides);
         return await response.value();
     }
 

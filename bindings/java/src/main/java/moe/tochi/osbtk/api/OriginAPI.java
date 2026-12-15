@@ -29,6 +29,7 @@ import java.io.IOException;
 
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.HelperResult;
+import moe.tochi.osbtk.model.OriginHelperRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -196,6 +197,514 @@ public class OriginAPI {
     public okhttp3.Call callAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = callValidateBeforeCall(helperRequest, _callback);
+        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getOriginVector
+     * @param originHelperRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getOriginVectorCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = originHelperRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Origin.getOriginVector";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getOriginVectorValidateBeforeCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'originHelperRequest' is set
+        if (originHelperRequest == null) {
+            throw new ApiException("Missing the required parameter 'originHelperRequest' when calling getOriginVector(Async)");
+        }
+
+        return getOriginVectorCall(originHelperRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param originHelperRequest  (required)
+     * @return HelperResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public HelperResult getOriginVector(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
+        ApiResponse<HelperResult> localVarResp = _getOriginVectorWithHttpInfo(originHelperRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param originHelperRequest  (required)
+     * @return ApiResponse&lt;HelperResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<HelperResult> _getOriginVectorWithHttpInfo(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
+        okhttp3.Call localVarCall = getOriginVectorValidateBeforeCall(originHelperRequest, null);
+        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param originHelperRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getOriginVectorAsync(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getOriginVectorValidateBeforeCall(originHelperRequest, _callback);
+        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for inScreenBounds
+     * @param originHelperRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call inScreenBoundsCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = originHelperRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Origin.inScreenBounds";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call inScreenBoundsValidateBeforeCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'originHelperRequest' is set
+        if (originHelperRequest == null) {
+            throw new ApiException("Missing the required parameter 'originHelperRequest' when calling inScreenBounds(Async)");
+        }
+
+        return inScreenBoundsCall(originHelperRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param originHelperRequest  (required)
+     * @return HelperResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public HelperResult inScreenBounds(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
+        ApiResponse<HelperResult> localVarResp = _inScreenBoundsWithHttpInfo(originHelperRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param originHelperRequest  (required)
+     * @return ApiResponse&lt;HelperResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<HelperResult> _inScreenBoundsWithHttpInfo(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
+        okhttp3.Call localVarCall = inScreenBoundsValidateBeforeCall(originHelperRequest, null);
+        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param originHelperRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call inScreenBoundsAsync(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = inScreenBoundsValidateBeforeCall(originHelperRequest, _callback);
+        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for resolveAnchor
+     * @param originHelperRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call resolveAnchorCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = originHelperRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Origin.resolveAnchor";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call resolveAnchorValidateBeforeCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'originHelperRequest' is set
+        if (originHelperRequest == null) {
+            throw new ApiException("Missing the required parameter 'originHelperRequest' when calling resolveAnchor(Async)");
+        }
+
+        return resolveAnchorCall(originHelperRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param originHelperRequest  (required)
+     * @return HelperResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public HelperResult resolveAnchor(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
+        ApiResponse<HelperResult> localVarResp = _resolveAnchorWithHttpInfo(originHelperRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param originHelperRequest  (required)
+     * @return ApiResponse&lt;HelperResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<HelperResult> _resolveAnchorWithHttpInfo(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
+        okhttp3.Call localVarCall = resolveAnchorValidateBeforeCall(originHelperRequest, null);
+        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param originHelperRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call resolveAnchorAsync(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = resolveAnchorValidateBeforeCall(originHelperRequest, _callback);
+        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for resolveAnchor3d
+     * @param originHelperRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call resolveAnchor3dCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = originHelperRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Origin.resolveAnchor3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call resolveAnchor3dValidateBeforeCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'originHelperRequest' is set
+        if (originHelperRequest == null) {
+            throw new ApiException("Missing the required parameter 'originHelperRequest' when calling resolveAnchor3d(Async)");
+        }
+
+        return resolveAnchor3dCall(originHelperRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param originHelperRequest  (required)
+     * @return HelperResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public HelperResult resolveAnchor3d(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
+        ApiResponse<HelperResult> localVarResp = _resolveAnchor3dWithHttpInfo(originHelperRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param originHelperRequest  (required)
+     * @return ApiResponse&lt;HelperResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<HelperResult> _resolveAnchor3dWithHttpInfo(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
+        okhttp3.Call localVarCall = resolveAnchor3dValidateBeforeCall(originHelperRequest, null);
+        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param originHelperRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call resolveAnchor3dAsync(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = resolveAnchor3dValidateBeforeCall(originHelperRequest, _callback);
         Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

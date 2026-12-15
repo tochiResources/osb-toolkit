@@ -182,6 +182,104 @@ public class SdkTests
     }
 
     [Fact]
+    public void RunsTypedKeyframeAndHelperClients()
+    {
+        static JToken AsToken(object value) => value is JToken token ? token : JToken.FromObject(value);
+        JToken scaled = AsToken(
+            Entry.Keyframe.ScaleKeyframes(
+                new KeyframeOptions
+                {
+                    Channel = JObject.Parse(
+                        "{\"keys\":[{\"time\":0,\"value\":[1]},{\"time\":100,\"value\":[2]}]}"
+                    ),
+                    Factor = 3,
+                }
+            )
+        );
+        Assert.Equal(3.0, scaled["keys"]![0]!["value"]![0]!.Value<double>());
+        Assert.Equal(6.0, scaled["keys"]![1]!["value"]![0]!.Value<double>());
+
+        JToken flattened = AsToken(
+            Entry.Keyframe.Flatten(
+                new KeyframeOptions
+                {
+                    Channel = JObject.Parse(
+                        "{\"keys\":[{\"time\":0,\"value\":[0,2]},{\"time\":100,\"value\":[2,4]}]}"
+                    ),
+                    Mode = "mean",
+                }
+            )
+        );
+        Assert.Equal(1.0, flattened["keys"]![0]!["value"]![0]!.Value<double>());
+
+        List<StoryboardCommand> commands = JArray
+            .Parse(
+                "[{\"kind\":\"fade\",\"startTime\":0,\"endTime\":100,\"easing\":\"None\","
+                    + "\"start\":{\"kind\":\"scalar\",\"value\":0},"
+                    + "\"end\":{\"kind\":\"scalar\",\"value\":1}}]"
+            )
+            .ToObject<List<StoryboardCommand>>()!;
+        JToken shifted = AsToken(
+            Entry.Command.ShiftCommands(
+                new CommandHelperOptions { Commands = commands, Delta = 100 }
+            )
+        );
+        Assert.Equal(100.0, shifted[0]!["startTime"]!.Value<double>());
+        Assert.Equal(200.0, shifted[0]!["endTime"]!.Value<double>());
+
+        JToken lightened = AsToken(
+            Entry.Color.Lighten(
+                new ColorOptions
+                {
+                    Color = new Color4(1, 0.5, 0.5, 0.5),
+                    Amount = 0.1,
+                }
+            )
+        );
+        Assert.True(lightened["r"]!.Value<double>() > 0.5);
+
+        JToken anchor = AsToken(
+            Entry.Origin.ResolveAnchor(
+                new OriginHelperOptions
+                {
+                    Origin = OsbOrigin.Centre,
+                    Anchor = new Vector3 { X = 10, Y = -5, Z = 0 },
+                    Width = 100,
+                    Height = 100,
+                }
+            )
+        );
+        Assert.Equal(60.0, anchor["x"]!.Value<double>());
+        Assert.Equal(45.0, anchor["y"]!.Value<double>());
+
+        JToken eased = AsToken(
+            Entry.EasingHelpers.StretchEasing(
+                new EasingHelperOptions
+                {
+                    Easing = Easing.InQuad,
+                    T = 50,
+                    From = 0,
+                    To = 100,
+                }
+            )
+        );
+        Assert.Equal(0.25, eased.Value<double>(), 6);
+
+        JToken timeline = AsToken(
+            Entry.Timeline.Shift(
+                new TimelineOptions
+                {
+                    Timeline = JObject.Parse(
+                        "{\"clips\":[{\"start\":0,\"channel\":{\"keys\":[{\"time\":0,\"value\":[0]}]}}]}"
+                    ),
+                    Delta = 100,
+                }
+            )
+        );
+        Assert.Equal(100.0, timeline["clips"]![0]!["start"]!.Value<double>());
+    }
+
+    [Fact]
     public void EditsSpriteCommandsStatsBoundsAndState()
     {
         using Entry.Storyboarding.Runtime runtime = new();

@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type CommandHelperRequest,
+    CommandHelperRequestFromJSON,
+    CommandHelperRequestToJSON,
+} from '../models/CommandHelperRequest';
+import {
     type HelperRequest,
     HelperRequestFromJSON,
     HelperRequestToJSON,
@@ -24,6 +29,27 @@ import {
     HelperResultToJSON,
 } from '../models/HelperResult';
 
+export interface ApiCommandAPIAlignCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIApplyBezierRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIApplyEasingRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
 export interface ApiCommandAPICallRequest {
     /**
      * 
@@ -31,10 +57,243 @@ export interface ApiCommandAPICallRequest {
     helperRequest: HelperRequest;
 }
 
+export interface ApiCommandAPIDuplicateCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIFilterCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIFlattenCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIMapCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIMergeCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIQuantizeCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIRandomizeCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIRemoveCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIReverseCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIScaleCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPISelectCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPISetEasingRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPIShiftCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
+export interface ApiCommandAPISplitCommandsRequest {
+    /**
+     * 
+     */
+    commandHelperRequest: CommandHelperRequest;
+}
+
 /**
  * 
  */
 export class CommandAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for alignCommands without sending the request
+     */
+    protected async _alignCommandsRequestOpts(requestParameters: ApiCommandAPIAlignCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling alignCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.alignCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _alignCommandsRaw(requestParameters: ApiCommandAPIAlignCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._alignCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async alignCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._alignCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for applyBezier without sending the request
+     */
+    protected async _applyBezierRequestOpts(requestParameters: ApiCommandAPIApplyBezierRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling applyBezier().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.applyBezier`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _applyBezierRaw(requestParameters: ApiCommandAPIApplyBezierRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._applyBezierRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async applyBezier(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._applyBezierRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for applyEasing without sending the request
+     */
+    protected async _applyEasingRequestOpts(requestParameters: ApiCommandAPIApplyEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling applyEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.applyEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _applyEasingRaw(requestParameters: ApiCommandAPIApplyEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._applyEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async applyEasing(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._applyEasingRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for call without sending the request
@@ -78,6 +337,636 @@ export class CommandAPI extends runtime.BaseAPI {
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for duplicateCommands without sending the request
+     */
+    protected async _duplicateCommandsRequestOpts(requestParameters: ApiCommandAPIDuplicateCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling duplicateCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.duplicateCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _duplicateCommandsRaw(requestParameters: ApiCommandAPIDuplicateCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._duplicateCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async duplicateCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._duplicateCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for filterCommands without sending the request
+     */
+    protected async _filterCommandsRequestOpts(requestParameters: ApiCommandAPIFilterCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling filterCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.filterCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _filterCommandsRaw(requestParameters: ApiCommandAPIFilterCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._filterCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async filterCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._filterCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for flattenCommands without sending the request
+     */
+    protected async _flattenCommandsRequestOpts(requestParameters: ApiCommandAPIFlattenCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling flattenCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.flattenCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _flattenCommandsRaw(requestParameters: ApiCommandAPIFlattenCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._flattenCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async flattenCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._flattenCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for mapCommands without sending the request
+     */
+    protected async _mapCommandsRequestOpts(requestParameters: ApiCommandAPIMapCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling mapCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.mapCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _mapCommandsRaw(requestParameters: ApiCommandAPIMapCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._mapCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async mapCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._mapCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for mergeCommands without sending the request
+     */
+    protected async _mergeCommandsRequestOpts(requestParameters: ApiCommandAPIMergeCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling mergeCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.mergeCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _mergeCommandsRaw(requestParameters: ApiCommandAPIMergeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._mergeCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async mergeCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._mergeCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for quantizeCommands without sending the request
+     */
+    protected async _quantizeCommandsRequestOpts(requestParameters: ApiCommandAPIQuantizeCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling quantizeCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.quantizeCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _quantizeCommandsRaw(requestParameters: ApiCommandAPIQuantizeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._quantizeCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async quantizeCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._quantizeCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for randomizeCommands without sending the request
+     */
+    protected async _randomizeCommandsRequestOpts(requestParameters: ApiCommandAPIRandomizeCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling randomizeCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.randomizeCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _randomizeCommandsRaw(requestParameters: ApiCommandAPIRandomizeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._randomizeCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async randomizeCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._randomizeCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for removeCommands without sending the request
+     */
+    protected async _removeCommandsRequestOpts(requestParameters: ApiCommandAPIRemoveCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling removeCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.removeCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _removeCommandsRaw(requestParameters: ApiCommandAPIRemoveCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._removeCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async removeCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._removeCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for reverseCommands without sending the request
+     */
+    protected async _reverseCommandsRequestOpts(requestParameters: ApiCommandAPIReverseCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling reverseCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.reverseCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _reverseCommandsRaw(requestParameters: ApiCommandAPIReverseCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._reverseCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async reverseCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._reverseCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleCommands without sending the request
+     */
+    protected async _scaleCommandsRequestOpts(requestParameters: ApiCommandAPIScaleCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling scaleCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.scaleCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _scaleCommandsRaw(requestParameters: ApiCommandAPIScaleCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._scaleCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async scaleCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._scaleCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for selectCommands without sending the request
+     */
+    protected async _selectCommandsRequestOpts(requestParameters: ApiCommandAPISelectCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling selectCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.selectCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _selectCommandsRaw(requestParameters: ApiCommandAPISelectCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._selectCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async selectCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._selectCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for setEasing without sending the request
+     */
+    protected async _setEasingRequestOpts(requestParameters: ApiCommandAPISetEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling setEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.setEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _setEasingRaw(requestParameters: ApiCommandAPISetEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._setEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async setEasing(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._setEasingRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for shiftCommands without sending the request
+     */
+    protected async _shiftCommandsRequestOpts(requestParameters: ApiCommandAPIShiftCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling shiftCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.shiftCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _shiftCommandsRaw(requestParameters: ApiCommandAPIShiftCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._shiftCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async shiftCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._shiftCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for splitCommands without sending the request
+     */
+    protected async _splitCommandsRequestOpts(requestParameters: ApiCommandAPISplitCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['commandHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'commandHelperRequest',
+                'Required parameter "commandHelperRequest" was null or undefined when calling splitCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Command.splitCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CommandHelperRequestToJSON(requestParameters['commandHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _splitCommandsRaw(requestParameters: ApiCommandAPISplitCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._splitCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async splitCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._splitCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
         return await response.value();
     }
 

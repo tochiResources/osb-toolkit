@@ -1,5 +1,5 @@
 import { OriginAPI } from '../../api/OriginAPI';
-import type { HelperOptions } from '../options';
+import type { HelperOptions, OriginHelperOptions } from '../options';
 import { isHelperOptions } from '../options';
 
 /**
@@ -42,5 +42,41 @@ export class Origin {
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
         return (await this.api.call(options)).value;
+    }
+
+    /**
+     * An origin helper's typed input.
+     *
+     * @returns The Origin.getOriginVector helper result
+     */
+    async getOriginVector(options: OriginHelperOptions = {}): Promise<unknown> {
+        return (await this.api.getOriginVector(options)).value;
+    }
+
+    /**
+     * An origin helper's typed input.
+     *
+     * @returns The Origin.inScreenBounds helper result
+     */
+    async inScreenBounds(options: OriginHelperOptions = {}): Promise<unknown> {
+        return (await this.api.inScreenBounds(options)).value;
+    }
+
+    /**
+     * An origin helper's typed input.
+     *
+     * @returns The Origin.resolveAnchor helper result
+     */
+    async resolveAnchor(options: OriginHelperOptions = {}): Promise<unknown> {
+        return (await this.api.resolveAnchor(options)).value;
+    }
+
+    /**
+     * An origin helper's typed input.
+     *
+     * @returns The Origin.resolveAnchor3d helper result
+     */
+    async resolveAnchor3d(options: OriginHelperOptions = {}): Promise<unknown> {
+        return (await this.api.resolveAnchor3d(options)).value;
     }
 }

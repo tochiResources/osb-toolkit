@@ -264,34 +264,46 @@ function emitCSharp(contract: Contract): void {
         }
         const result = csharpResult(tag, op.name, op);
         const method = pascal(op.name);
+        const apiMethod = op.name === 'new' ? 'CallNew' : method;
         let text: string;
         if (isLayer && op.name === 'createSprite') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${method}(${call});\n        return new Sprite(this.sprites, handle.Layer, handle.Sprite);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return new Sprite(this.sprites, handle.Layer, handle.Sprite);\n    }`;
         } else if (isLayer && op.name === 'createAnimation') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${method}(${call});\n        return new Animation(this.animations, this.sprites, handle.Layer, handle.Sprite);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return new Animation(this.animations, this.sprites, handle.Layer, handle.Sprite);\n    }`;
         } else if (isLayer && op.name === 'createSample') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${method}(${call});\n        return new Sample(this.samples, handle.Layer, handle.Sample);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return new Sample(this.samples, handle.Layer, handle.Sample);\n    }`;
         } else if (isSample && op.name === 'create') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${method}(${call});\n        return new Sample(this.api, handle.Layer, handle.Sample);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return new Sample(this.api, handle.Layer, handle.Sample);\n    }`;
         } else if (isLayer && op.name === 'createSegment') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${method}(${call});\n        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.Layer);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.Layer);\n    }`;
         } else {
           const info = cleanResultInfo(tag, op);
           const hide = tag === 'Animation' && op.name === 'info' ? 'new ' : '';
           if (info.kind === 'void' && isSprite) {
-            text = `    public Sprite ${method}(${args})\n    {\n        ${apiField}.${method}(${call});\n        return this;\n    }`;
+            text = `    public Sprite ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n        return this;\n    }`;
           } else if (info.kind === 'void' && isLayer) {
-            text = `    public Layer ${method}(${args})\n    {\n        ${apiField}.${method}(${call});\n        return this;\n    }`;
+            text = `    public Layer ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n        return this;\n    }`;
           } else if (info.kind === 'void') {
-            text = `    public void ${method}(${args})\n    {\n        ${apiField}.${method}(${call});\n    }`;
+            text = `    public void ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n    }`;
           } else {
             const access = info.property
               ? `.${info.property === 'version' ? 'VarVersion' : pascal(info.property)}`
               : '';
-            text = `    public ${hide}${result} ${method}(${args}) => ${apiField}.${method}(${call})${access};`;
+            text = `    public ${hide}${result} ${method}(${args}) => ${apiField}.${apiMethod}(${call})${access};`;
           }
         }
-        const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
+        const helperOption =
+          option !== undefined &&
+          [
+            'KeyframeRequest',
+            'TimelineRequest',
+            'ColorRequest',
+            'CommandHelperRequest',
+            'OriginHelperRequest',
+            'EasingHelperRequest',
+          ].includes(option.source);
+        const overload =
+          option && option.properties.length > 0 && !helperOption ? orderedProperties(option) : [];
         const overloadResult =
           result === 'void' && isSprite
             ? 'Sprite'

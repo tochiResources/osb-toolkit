@@ -1,5 +1,5 @@
 import { EasingAPI } from '../../api/EasingAPI';
-import type { HelperOptions } from '../options';
+import type { EasingHelperOptions, HelperOptions } from '../options';
 import { isHelperOptions } from '../options';
 
 /**
@@ -10,6 +10,42 @@ export class Easing {
 
     static instanceOf(value: unknown): value is Easing {
         return value instanceof Easing;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.amplifyBezier helper result
+     */
+    async amplifyBezier(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.amplifyBezier(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.amplifyEasing helper result
+     */
+    async amplifyEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.amplifyEasing(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.bezierValue helper result
+     */
+    async bezierValue(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.bezierValue(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.blendEasing helper result
+     */
+    async blendEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.blendEasing(options)).value;
     }
 
     /**
@@ -42,5 +78,95 @@ export class Easing {
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
         return (await this.api.call(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.composeEasing helper result
+     */
+    async composeEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.composeEasing(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.mirrorEasing helper result
+     */
+    async mirrorEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.mirrorEasing(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.pingPongEasing helper result
+     */
+    async pingPongEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.pingPongEasing(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.remapEasing helper result
+     */
+    async remapEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.remapEasing(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.repeatEasing helper result
+     */
+    async repeatEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.repeatEasing(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.reverseEasing helper result
+     */
+    async reverseEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.reverseEasing(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.sampleBezier helper result
+     */
+    async sampleBezier(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.sampleBezier(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.sampleEasing helper result
+     */
+    async sampleEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.sampleEasing(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.staggerEasing helper result
+     */
+    async staggerEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.staggerEasing(options)).value;
+    }
+
+    /**
+     * An easing helper's typed input.
+     *
+     * @returns The Easing.stretchEasing helper result
+     */
+    async stretchEasing(options: EasingHelperOptions = {}): Promise<unknown> {
+        return (await this.api.stretchEasing(options)).value;
     }
 }

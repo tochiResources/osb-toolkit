@@ -23,12 +23,45 @@ import {
     HelperResultFromJSON,
     HelperResultToJSON,
 } from '../models/HelperResult';
+import {
+    type OriginHelperRequest,
+    OriginHelperRequestFromJSON,
+    OriginHelperRequestToJSON,
+} from '../models/OriginHelperRequest';
 
 export interface ApiOriginAPICallRequest {
     /**
      * 
      */
     helperRequest: HelperRequest;
+}
+
+export interface ApiOriginAPIGetOriginVectorRequest {
+    /**
+     * 
+     */
+    originHelperRequest: OriginHelperRequest;
+}
+
+export interface ApiOriginAPIInScreenBoundsRequest {
+    /**
+     * 
+     */
+    originHelperRequest: OriginHelperRequest;
+}
+
+export interface ApiOriginAPIResolveAnchorRequest {
+    /**
+     * 
+     */
+    originHelperRequest: OriginHelperRequest;
+}
+
+export interface ApiOriginAPIResolveAnchor3dRequest {
+    /**
+     * 
+     */
+    originHelperRequest: OriginHelperRequest;
 }
 
 /**
@@ -78,6 +111,186 @@ export class OriginAPI extends runtime.BaseAPI {
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getOriginVector without sending the request
+     */
+    protected async _getOriginVectorRequestOpts(requestParameters: ApiOriginAPIGetOriginVectorRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['originHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'originHelperRequest',
+                'Required parameter "originHelperRequest" was null or undefined when calling getOriginVector().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Origin.getOriginVector`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OriginHelperRequestToJSON(requestParameters['originHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _getOriginVectorRaw(requestParameters: ApiOriginAPIGetOriginVectorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._getOriginVectorRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async getOriginVector(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._getOriginVectorRaw({ originHelperRequest: originHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for inScreenBounds without sending the request
+     */
+    protected async _inScreenBoundsRequestOpts(requestParameters: ApiOriginAPIInScreenBoundsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['originHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'originHelperRequest',
+                'Required parameter "originHelperRequest" was null or undefined when calling inScreenBounds().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Origin.inScreenBounds`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OriginHelperRequestToJSON(requestParameters['originHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _inScreenBoundsRaw(requestParameters: ApiOriginAPIInScreenBoundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._inScreenBoundsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async inScreenBounds(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._inScreenBoundsRaw({ originHelperRequest: originHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for resolveAnchor without sending the request
+     */
+    protected async _resolveAnchorRequestOpts(requestParameters: ApiOriginAPIResolveAnchorRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['originHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'originHelperRequest',
+                'Required parameter "originHelperRequest" was null or undefined when calling resolveAnchor().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Origin.resolveAnchor`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OriginHelperRequestToJSON(requestParameters['originHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _resolveAnchorRaw(requestParameters: ApiOriginAPIResolveAnchorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._resolveAnchorRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async resolveAnchor(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._resolveAnchorRaw({ originHelperRequest: originHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for resolveAnchor3d without sending the request
+     */
+    protected async _resolveAnchor3dRequestOpts(requestParameters: ApiOriginAPIResolveAnchor3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['originHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'originHelperRequest',
+                'Required parameter "originHelperRequest" was null or undefined when calling resolveAnchor3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Origin.resolveAnchor3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OriginHelperRequestToJSON(requestParameters['originHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _resolveAnchor3dRaw(requestParameters: ApiOriginAPIResolveAnchor3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._resolveAnchor3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async resolveAnchor3d(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._resolveAnchor3dRaw({ originHelperRequest: originHelperRequest }, initOverrides);
         return await response.value();
     }
 

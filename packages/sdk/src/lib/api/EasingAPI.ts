@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type EasingHelperRequest,
+    EasingHelperRequestFromJSON,
+    EasingHelperRequestToJSON,
+} from '../models/EasingHelperRequest';
+import {
     type HelperRequest,
     HelperRequestFromJSON,
     HelperRequestToJSON,
@@ -24,6 +29,34 @@ import {
     HelperResultToJSON,
 } from '../models/HelperResult';
 
+export interface ApiEasingAPIAmplifyBezierRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPIAmplifyEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPIBezierValueRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPIBlendEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
 export interface ApiEasingAPICallRequest {
     /**
      * 
@@ -31,10 +64,260 @@ export interface ApiEasingAPICallRequest {
     helperRequest: HelperRequest;
 }
 
+export interface ApiEasingAPIComposeEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPIMirrorEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPIPingPongEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPIRemapEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPIRepeatEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPIReverseEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPISampleBezierRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPISampleEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPIStaggerEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
+export interface ApiEasingAPIStretchEasingRequest {
+    /**
+     * 
+     */
+    easingHelperRequest: EasingHelperRequest;
+}
+
 /**
  * 
  */
 export class EasingAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for amplifyBezier without sending the request
+     */
+    protected async _amplifyBezierRequestOpts(requestParameters: ApiEasingAPIAmplifyBezierRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling amplifyBezier().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.amplifyBezier`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _amplifyBezierRaw(requestParameters: ApiEasingAPIAmplifyBezierRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._amplifyBezierRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async amplifyBezier(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._amplifyBezierRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for amplifyEasing without sending the request
+     */
+    protected async _amplifyEasingRequestOpts(requestParameters: ApiEasingAPIAmplifyEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling amplifyEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.amplifyEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _amplifyEasingRaw(requestParameters: ApiEasingAPIAmplifyEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._amplifyEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async amplifyEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._amplifyEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for bezierValue without sending the request
+     */
+    protected async _bezierValueRequestOpts(requestParameters: ApiEasingAPIBezierValueRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling bezierValue().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.bezierValue`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _bezierValueRaw(requestParameters: ApiEasingAPIBezierValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._bezierValueRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async bezierValue(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._bezierValueRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for blendEasing without sending the request
+     */
+    protected async _blendEasingRequestOpts(requestParameters: ApiEasingAPIBlendEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling blendEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.blendEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _blendEasingRaw(requestParameters: ApiEasingAPIBlendEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._blendEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async blendEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._blendEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for call without sending the request
@@ -78,6 +361,456 @@ export class EasingAPI extends runtime.BaseAPI {
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for composeEasing without sending the request
+     */
+    protected async _composeEasingRequestOpts(requestParameters: ApiEasingAPIComposeEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling composeEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.composeEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _composeEasingRaw(requestParameters: ApiEasingAPIComposeEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._composeEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async composeEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._composeEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for mirrorEasing without sending the request
+     */
+    protected async _mirrorEasingRequestOpts(requestParameters: ApiEasingAPIMirrorEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling mirrorEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.mirrorEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _mirrorEasingRaw(requestParameters: ApiEasingAPIMirrorEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._mirrorEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async mirrorEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._mirrorEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for pingPongEasing without sending the request
+     */
+    protected async _pingPongEasingRequestOpts(requestParameters: ApiEasingAPIPingPongEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling pingPongEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.pingPongEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _pingPongEasingRaw(requestParameters: ApiEasingAPIPingPongEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._pingPongEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async pingPongEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._pingPongEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for remapEasing without sending the request
+     */
+    protected async _remapEasingRequestOpts(requestParameters: ApiEasingAPIRemapEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling remapEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.remapEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _remapEasingRaw(requestParameters: ApiEasingAPIRemapEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._remapEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async remapEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._remapEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for repeatEasing without sending the request
+     */
+    protected async _repeatEasingRequestOpts(requestParameters: ApiEasingAPIRepeatEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling repeatEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.repeatEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _repeatEasingRaw(requestParameters: ApiEasingAPIRepeatEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._repeatEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async repeatEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._repeatEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for reverseEasing without sending the request
+     */
+    protected async _reverseEasingRequestOpts(requestParameters: ApiEasingAPIReverseEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling reverseEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.reverseEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _reverseEasingRaw(requestParameters: ApiEasingAPIReverseEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._reverseEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async reverseEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._reverseEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for sampleBezier without sending the request
+     */
+    protected async _sampleBezierRequestOpts(requestParameters: ApiEasingAPISampleBezierRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling sampleBezier().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.sampleBezier`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _sampleBezierRaw(requestParameters: ApiEasingAPISampleBezierRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._sampleBezierRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async sampleBezier(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._sampleBezierRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for sampleEasing without sending the request
+     */
+    protected async _sampleEasingRequestOpts(requestParameters: ApiEasingAPISampleEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling sampleEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.sampleEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _sampleEasingRaw(requestParameters: ApiEasingAPISampleEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._sampleEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async sampleEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._sampleEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for staggerEasing without sending the request
+     */
+    protected async _staggerEasingRequestOpts(requestParameters: ApiEasingAPIStaggerEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling staggerEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.staggerEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _staggerEasingRaw(requestParameters: ApiEasingAPIStaggerEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._staggerEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async staggerEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._staggerEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for stretchEasing without sending the request
+     */
+    protected async _stretchEasingRequestOpts(requestParameters: ApiEasingAPIStretchEasingRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingHelperRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingHelperRequest',
+                'Required parameter "easingHelperRequest" was null or undefined when calling stretchEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.stretchEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingHelperRequestToJSON(requestParameters['easingHelperRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _stretchEasingRaw(requestParameters: ApiEasingAPIStretchEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+        const requestOptions = await this._stretchEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async stretchEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+        const response = await this._stretchEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
         return await response.value();
     }
 

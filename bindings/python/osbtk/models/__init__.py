@@ -52,6 +52,9 @@ from osbtk.models.camera3d_state import Camera3dState
 from osbtk.models.camera3d_state_request import Camera3dStateRequest
 from osbtk.models.channel2d import Channel2d
 from osbtk.models.color4 import Color4
+from osbtk.models.color_request import ColorRequest
+from osbtk.models.color_stop_input import ColorStopInput
+from osbtk.models.command_helper_request import CommandHelperRequest
 from osbtk.models.command_kind import CommandKind
 from osbtk.models.command_kind_stats import CommandKindStats
 from osbtk.models.command_request import CommandRequest
@@ -81,7 +84,9 @@ from osbtk.models.diagnostic_report import DiagnosticReport
 from osbtk.models.diagnostic_severity import DiagnosticSeverity
 from osbtk.models.difficulty_range_request import DifficultyRangeRequest
 from osbtk.models.easing import Easing
+from osbtk.models.easing_helper_request import EasingHelperRequest
 from osbtk.models.easing_result import EasingResult
+from osbtk.models.easing_segment_input import EasingSegmentInput
 from osbtk.models.easing_value_request import EasingValueRequest
 from osbtk.models.ellipse_request import EllipseRequest
 from osbtk.models.encode_video_request import EncodeVideoRequest
@@ -135,6 +140,7 @@ from osbtk.models.keyframe2 import Keyframe2
 from osbtk.models.keyframe2d import Keyframe2d
 from osbtk.models.keyframe3 import Keyframe3
 from osbtk.models.keyframe4 import Keyframe4
+from osbtk.models.keyframe_request import KeyframeRequest
 from osbtk.models.layer_handle import LayerHandle
 from osbtk.models.layer_handle_request import LayerHandleRequest
 from osbtk.models.legacy_axis_input import LegacyAxisInput
@@ -184,6 +190,7 @@ from osbtk.models.optimize_storyboard_request import OptimizeStoryboardRequest
 from osbtk.models.optional_control_point_result import OptionalControlPointResult
 from osbtk.models.optional_point_result import OptionalPointResult
 from osbtk.models.orientation_resolve_request import OrientationResolveRequest
+from osbtk.models.origin_helper_request import OriginHelperRequest
 from osbtk.models.osb_layer import OsbLayer
 from osbtk.models.osb_loop_type import OsbLoopType
 from osbtk.models.osb_origin import OsbOrigin
@@ -303,6 +310,7 @@ from osbtk.models.time_request import TimeRequest
 from osbtk.models.timeline_clip_input import TimelineClipInput
 from osbtk.models.timeline_input import TimelineInput
 from osbtk.models.timeline_key_input import TimelineKeyInput
+from osbtk.models.timeline_request import TimelineRequest
 from osbtk.models.timing_points_result import TimingPointsResult
 from osbtk.models.timing_tick import TimingTick
 from osbtk.models.timing_tick_request import TimingTickRequest

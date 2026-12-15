@@ -39,3 +39,159 @@ func (c *Origin) Call(ctx context.Context, options clean.HelperOptions) (any, *h
 	}
 	return value.Value, resp, nil
 }
+
+// GetOriginVector: An origin helper's typed input.
+//
+// ctx: The request context.
+// options: An origin helper's typed input.
+//
+// returns: The Origin.getOriginVector helper result
+func (c *Origin) GetOriginVector(ctx context.Context, options clean.OriginHelperOptions) (any, *http.Response, error) {
+	body := osbtk.NewOriginHelperRequest()
+	if options.Anchor != nil {
+		body.SetAnchor(*options.Anchor)
+	}
+	if options.Height != nil {
+		body.SetHeight(*options.Height)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	if options.OriginOffset != nil {
+		body.SetOriginOffset(*options.OriginOffset)
+	}
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	if options.Rotation != nil {
+		body.SetRotation(*options.Rotation)
+	}
+	if options.Size != nil {
+		body.SetSize(*options.Size)
+	}
+	if options.Width != nil {
+		body.SetWidth(*options.Width)
+	}
+	value, resp, err := c.api.GetOriginVector(ctx).OriginHelperRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// InScreenBounds: An origin helper's typed input.
+//
+// ctx: The request context.
+// options: An origin helper's typed input.
+//
+// returns: The Origin.inScreenBounds helper result
+func (c *Origin) InScreenBounds(ctx context.Context, options clean.OriginHelperOptions) (any, *http.Response, error) {
+	body := osbtk.NewOriginHelperRequest()
+	if options.Anchor != nil {
+		body.SetAnchor(*options.Anchor)
+	}
+	if options.Height != nil {
+		body.SetHeight(*options.Height)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	if options.OriginOffset != nil {
+		body.SetOriginOffset(*options.OriginOffset)
+	}
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	if options.Rotation != nil {
+		body.SetRotation(*options.Rotation)
+	}
+	if options.Size != nil {
+		body.SetSize(*options.Size)
+	}
+	if options.Width != nil {
+		body.SetWidth(*options.Width)
+	}
+	value, resp, err := c.api.InScreenBounds(ctx).OriginHelperRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ResolveAnchor: An origin helper's typed input.
+//
+// ctx: The request context.
+// options: An origin helper's typed input.
+//
+// returns: The Origin.resolveAnchor helper result
+func (c *Origin) ResolveAnchor(ctx context.Context, options clean.OriginHelperOptions) (any, *http.Response, error) {
+	body := osbtk.NewOriginHelperRequest()
+	if options.Anchor != nil {
+		body.SetAnchor(*options.Anchor)
+	}
+	if options.Height != nil {
+		body.SetHeight(*options.Height)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	if options.OriginOffset != nil {
+		body.SetOriginOffset(*options.OriginOffset)
+	}
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	if options.Rotation != nil {
+		body.SetRotation(*options.Rotation)
+	}
+	if options.Size != nil {
+		body.SetSize(*options.Size)
+	}
+	if options.Width != nil {
+		body.SetWidth(*options.Width)
+	}
+	value, resp, err := c.api.ResolveAnchor(ctx).OriginHelperRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ResolveAnchor3d: An origin helper's typed input.
+//
+// ctx: The request context.
+// options: An origin helper's typed input.
+//
+// returns: The Origin.resolveAnchor3d helper result
+func (c *Origin) ResolveAnchor3d(ctx context.Context, options clean.OriginHelperOptions) (any, *http.Response, error) {
+	body := osbtk.NewOriginHelperRequest()
+	if options.Anchor != nil {
+		body.SetAnchor(*options.Anchor)
+	}
+	if options.Height != nil {
+		body.SetHeight(*options.Height)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	if options.OriginOffset != nil {
+		body.SetOriginOffset(*options.OriginOffset)
+	}
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	if options.Rotation != nil {
+		body.SetRotation(*options.Rotation)
+	}
+	if options.Size != nil {
+		body.SetSize(*options.Size)
+	}
+	if options.Width != nil {
+		body.SetWidth(*options.Width)
+	}
+	value, resp, err := c.api.ResolveAnchor3d(ctx).OriginHelperRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return value.Value, resp, nil
+}

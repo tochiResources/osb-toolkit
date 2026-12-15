@@ -21,6 +21,15 @@ export function tsPropertyType(property: OptionProperty): string {
   return `${property.type}${property.nullable ? ' | null' : ''}`;
 }
 
+const helperOptionSources = [
+  'KeyframeRequest',
+  'TimelineRequest',
+  'ColorRequest',
+  'CommandHelperRequest',
+  'OriginHelperRequest',
+  'EasingHelperRequest',
+];
+
 function tsGuardName(option: OptionModel): string {
   return `is${option.name}`;
 }
@@ -118,13 +127,14 @@ function tsDoc(
 function tsApiMethodName(name: string): string {
   // OpenAPI Generator escapes the `boolean` operation method with a leading
   // underscore because it collides with the TypeScript primitive type.
-  return name === 'boolean' ? '_boolean' : name;
+  return name === 'boolean' ? '_boolean' : name === 'new' ? '_new' : name;
 }
 
 function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const apiMethod = tsApiMethodName(op.name);
   const result = tsResultType(tag, op);
   const hasOptions = (option?.properties.length ?? 0) > 0;
+  const helperOption = option !== undefined && helperOptionSources.includes(option.source);
   const isLayer = tag === 'Layer';
   const isSprite = tag === 'Sprite';
   const isSample = tag === 'Sample';
@@ -163,7 +173,11 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   } else if (isBound && op.body === 'HandleRequest') {
     call = boundFields;
   } else if (option) {
-    args = hasOptions ? `options: ${option.name}` : '';
+    args = hasOptions
+      ? helperOption && option.properties.every(property => !property.required)
+        ? `options: ${option.name} = {}`
+        : `options: ${option.name}`
+      : '';
     call = hasOptions ? 'options' : '{}';
   }
   if (isSprite && op.name === 'command') {
@@ -193,6 +207,7 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   const overload =
     option &&
     option.properties.length > 0 &&
+    !helperOption &&
     !option.properties.some(property => property.type === tag)
       ? orderedProperties(option)
       : [];
@@ -371,7 +386,7 @@ function emitTypeScript(contract: Contract): void {
       if (info.kind === 'raw' && info.raw) results.add(info.raw);
       if (info.kind === 'point') results.add('Vector2');
       const option = optionFor(contract, op);
-      if (option) {
+      if (option && !helperOptionSources.includes(option.source)) {
         for (const property of option.properties) {
           for (const ref of property.refs) results.add(ref);
         }
@@ -414,7 +429,10 @@ function emitTypeScript(contract: Contract): void {
       const option = optionFor(contract, op);
       if (option && option.properties.length > 0) {
         options.add(option.name);
-        if (!option.properties.some(property => property.type === tag)) {
+        if (
+          !helperOptionSources.includes(option.source) &&
+          !option.properties.some(property => property.type === tag)
+        ) {
           guards.add(tsGuardName(option));
         }
       }

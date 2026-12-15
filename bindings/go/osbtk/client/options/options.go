@@ -90,6 +90,112 @@ type Camera3dStateOptions struct {
 	Time float64
 }
 
+// A color helper's typed input.
+type ColorOptions struct {
+	// The target alpha.
+	Alpha *float64
+	// The operation amount/weight.
+	Amount *float64
+	// A color keyframe channel.
+	Channel interface{}
+	// The input color.
+	Color *osbtk.Color4
+	// The component index for setComponent.
+	Component *int32
+	// The gradient channel sample count.
+	Count *int32
+	// The hue rotation in degrees.
+	Degrees *float64
+	// A vec4 delta for offset/offsetChannel/randomize.
+	Delta interface{}
+	// The gradient channel range end.
+	End *float64
+	// A vec4 factor for scale/scaleChannel.
+	Factor interface{}
+	// The maximum vec4 for randomize.
+	Max interface{}
+	// The minimum vec4 for randomize.
+	Min interface{}
+	// The named color operation for `apply`/`applyChannel`.
+	Op *string
+	// The second color for mixing.
+	Other *osbtk.Color4
+	// Whether gradients repeat.
+	Repeat *bool
+	// The randomization seed.
+	Seed *int32
+	// The color space (`rgb`, `hsl`, `hsv`, `oklab`).
+	Space *string
+	// The gradient channel range start.
+	Start *float64
+	// Gradient stops.
+	Stops []osbtk.ColorStopInput
+	// The gradient sample time.
+	T *float64
+	// A numeric value (setComponent/fromSpace vector).
+	Value interface{}
+	// The mixing/tint weight.
+	Weight *float64
+}
+
+// A 2D command helper's typed input.
+type CommandHelperOptions struct {
+	// The scaling anchor time.
+	Anchor *float64
+	// The split time.
+	At *float64
+	// The alignment beat duration.
+	Beat *float64
+	// The input commands.
+	Commands []osbtk.StoryboardCommand
+	// The duplication count.
+	Count *int32
+	// The shift delta.
+	Delta *float64
+	// The easing function.
+	Easing *osbtk.Easing
+	// The range end time.
+	End *float64
+	// The scaling factor.
+	Factor *float64
+	// A command kind filter or target.
+	Kind *osbtk.StoryboardCommandKind
+	// The randomization maximum.
+	Max *float64
+	// The randomization minimum.
+	Min *float64
+	// The flatten mode.
+	Mode *string
+	// The duplication time offset.
+	Offset *float64
+	// The easing sample count.
+	Samples *int32
+	// The randomization seed.
+	Seed *int32
+	// The range start time.
+	Start *float64
+	// The alignment subdivision.
+	Subdivision *int32
+	// The quantize time step.
+	TimeStep *float64
+	// The merge tolerance.
+	Tolerance *float64
+	// The value offset for mapCommands.
+	ValueOffset *float64
+	// The value scale for mapCommands.
+	ValueScale *float64
+	// The alignment/quantize value step.
+	ValueStep *float64
+	// The cubic-bezier x1 control point.
+	X1 *float64
+	// The cubic-bezier x2 control point.
+	X2 *float64
+	// The cubic-bezier y1 control point.
+	Y1 *float64
+	// The cubic-bezier y2 control point.
+	Y2 *float64
+}
+
 // A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
 // depending on `kind`.
 type CommandOptions struct {
@@ -229,6 +335,44 @@ type DifficultyRangeOptions struct {
 	Mid float64
 	// The output value at difficulty `0`.
 	Min float64
+}
+
+// An easing helper's typed input.
+type EasingHelperOptions struct {
+	// The first easing for blendEasing.
+	A *osbtk.Easing
+	// The amplification amount.
+	Amount *float64
+	// The second easing for blendEasing.
+	B *osbtk.Easing
+	// The repeat/sample count.
+	Count *int32
+	// The primary easing function.
+	Easing *osbtk.Easing
+	// The remap range start.
+	From *float64
+	// The stagger index.
+	Index *int32
+	// The inner easing for composeEasing.
+	Inner *osbtk.Easing
+	// The outer easing for composeEasing.
+	Outer *osbtk.Easing
+	// The piecewise remap segments.
+	Segments []osbtk.EasingSegmentInput
+	// The stagger step.
+	Step *float64
+	// The normalized time.
+	T *float64
+	// The remap range end.
+	To *float64
+	// The cubic-bezier x1 control point.
+	X1 *float64
+	// The cubic-bezier x2 control point.
+	X2 *float64
+	// The cubic-bezier y1 control point.
+	Y1 *float64
+	// The cubic-bezier y2 control point.
+	Y2 *float64
 }
 
 // A named-or-custom easing evaluation request.
@@ -467,6 +611,80 @@ type InScreenBoundsOptions struct {
 	Size osbtk.Vector2
 }
 
+// A keyframe helper's typed input (channel/command transforms and constructors).
+type KeyframeOptions struct {
+	// The merge/blend amount.
+	Amount *float64
+	// The pulse amplitude.
+	Amplitude *float64
+	// The channel axis (`x`, `y` or `z`).
+	Axis *string
+	// The pulse base value.
+	Base *float64
+	// The alignment beat duration.
+	Beat *float64
+	// A keyframe channel (`{ keys: [{ time, value: [...] }] }`).
+	Channel interface{}
+	// A command list to transform through its keyframe channel.
+	Commands []osbtk.StoryboardCommand
+	// The repeat/resample/scatter count.
+	Count *int32
+	// The simplification decimal precision.
+	Decimals *int32
+	// The offset delta.
+	Delta *float64
+	// A delta channel for offsetKeyframes.
+	DeltaChannel interface{}
+	// The pulse duration.
+	Duration *float64
+	// The easing function.
+	Easing *osbtk.Easing
+	// The range end time.
+	End *float64
+	// The scaling factor.
+	Factor *float64
+	// The pulse frequency.
+	Frequency *float64
+	// The stagger index.
+	Index *int32
+	// The command kind for command-based transforms.
+	Kind *osbtk.StoryboardCommandKind
+	// The maximum randomization value (number or vec3 array depending on op).
+	Max interface{}
+	// The minimum randomization value (number or vec3 array depending on op).
+	Min interface{}
+	// The flatten mode (`mean`, `first`, `last` or `value`).
+	Mode *string
+	// The alignment offset.
+	Offset *float64
+	// A second channel for mergeKeyframes.
+	Other interface{}
+	// The pulse phase.
+	Phase *float64
+	// Whether repeats ping-pong.
+	PingPong *bool
+	// The mirror pivot value.
+	Pivot *float64
+	// The easing sample count.
+	Samples *int32
+	// The deterministic randomization seed.
+	Seed *int32
+	// The scatter spread.
+	Spread *float64
+	// The range start time.
+	Start *float64
+	// The time/randomization step.
+	Step *float64
+	// The alignment subdivision.
+	Subdivision *int32
+	// The simplification tolerance.
+	Tolerance *float64
+	// The flatten value when `mode` is `value`.
+	Value *float64
+	// The smoothing window size.
+	Window *int32
+}
+
 // Resolve (or create) a layer by name.
 type LayerHandleOptions struct {
 	// The layer name.
@@ -631,6 +849,26 @@ type OrientationResolveOptions struct {
 	Context osbtk.ProjectionContextInput
 	// The orientation algorithm.
 	Orientation osbtk.SpriteOrientationInput
+}
+
+// An origin helper's typed input.
+type OriginHelperOptions struct {
+	// The anchor offset (2D or 3D) in texture pixels.
+	Anchor *osbtk.Vector3
+	// The image height.
+	Height *float64
+	// The anchor origin enum.
+	Origin *osbtk.OsbOrigin
+	// The resolved origin vector for inScreenBounds.
+	OriginOffset *osbtk.Vector2
+	// The sprite centre for inScreenBounds.
+	Position *osbtk.Vector2
+	// The rotation in radians for inScreenBounds.
+	Rotation *float64
+	// The sprite size for inScreenBounds.
+	Size *osbtk.Vector2
+	// The image width.
+	Width *float64
 }
 
 // An `.osz` export request.
@@ -1021,6 +1259,34 @@ type TextOptions struct {
 type TimeOptions struct {
 	// The time in milliseconds.
 	Time float64
+}
+
+// A timeline helper's typed input.
+type TimelineOptions struct {
+	// The scaling anchor time.
+	Anchor *float64
+	// A channel to add as a clip.
+	Channel interface{}
+	// A child timeline to group.
+	Child interface{}
+	// The repeat count.
+	Count *int32
+	// The shift delta.
+	Delta *float64
+	// The range end time.
+	End *float64
+	// The scaling factor.
+	Factor *float64
+	// Another timeline for merge.
+	Other interface{}
+	// Whether repeats ping-pong.
+	PingPong *bool
+	// The range start time.
+	Start *float64
+	// The stagger step.
+	Step *float64
+	// The timeline model (`{ clips, children }`).
+	Timeline interface{}
 }
 
 // A stateless `Beatmap.timingTicks` request.

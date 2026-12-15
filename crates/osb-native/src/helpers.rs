@@ -15,7 +15,10 @@
 //! The legacy `storyboarding3dHelper`/`storyboardHelper` ops are aliases that
 //! prefix an unprefixed name for the matching library.
 
-use osb_api::helper::{HelperRequest, HelperResult};
+use osb_api::helper::{
+    ColorRequest, CommandHelperRequest, EasingHelperRequest, HelperRequest, HelperResult,
+    KeyframeRequest, OriginHelperRequest, TimelineRequest,
+};
 use osb_api::storyboard::{
     CommandValue as ApiCommandValue, StoryboardCommand, StoryboardCommandKind,
 };
@@ -37,6 +40,72 @@ use osb_runtime::storyboarding3d::{layout_text, GlyphAtlas, TextOptions};
 use serde_json::{json, Value};
 
 use crate::{error_json, to_json};
+
+/// Whether `op` is one of the typed per-namespace helper operations.
+pub fn is_typed_helper_op(op: &str) -> bool {
+    let Some((tag, name)) = op.split_once('.') else {
+        return false;
+    };
+    matches!(
+        tag,
+        "Keyframe" | "Timeline" | "Color" | "Command" | "Origin" | "Easing"
+    ) && name != "call"
+}
+
+/// Runs a typed helper operation (`Keyframe.flatten`, `Color.lighten`, ...).
+pub fn typed_helper_op(op: &str, value: &Value) -> String {
+    let Some((tag, name)) = op.split_once('.') else {
+        return error_json(&format!("unknown op: {op}"));
+    };
+    let mut body = value.clone();
+    if let Some(object) = body.as_object_mut() {
+        object.remove("op");
+    }
+    let input = match tag {
+        "Keyframe" => match serde_json::from_value::<KeyframeRequest>(body) {
+            Ok(request) => serde_json::to_value(request).unwrap_or(Value::Null),
+            Err(error) => return error_json(&error.to_string()),
+        },
+        "Timeline" => match serde_json::from_value::<TimelineRequest>(body) {
+            Ok(request) => serde_json::to_value(request).unwrap_or(Value::Null),
+            Err(error) => return error_json(&error.to_string()),
+        },
+        "Color" => match serde_json::from_value::<ColorRequest>(body) {
+            Ok(request) => serde_json::to_value(request).unwrap_or(Value::Null),
+            Err(error) => return error_json(&error.to_string()),
+        },
+        "Command" => match serde_json::from_value::<CommandHelperRequest>(body) {
+            Ok(request) => serde_json::to_value(request).unwrap_or(Value::Null),
+            Err(error) => return error_json(&error.to_string()),
+        },
+        "Origin" => {
+            let request = match serde_json::from_value::<OriginHelperRequest>(body) {
+                Ok(request) => request,
+                Err(error) => return error_json(&error.to_string()),
+            };
+            let mut input = serde_json::to_value(&request).unwrap_or(Value::Null);
+            if name == "inScreenBounds" {
+                if let Some(object) = input.as_object_mut() {
+                    object.remove("origin");
+                    if let Some(offset) = request.origin_offset {
+                        object.insert("origin".to_string(), json!(offset));
+                    }
+                }
+            }
+            input
+        }
+        "Easing" => match serde_json::from_value::<EasingHelperRequest>(body) {
+            Ok(request) => serde_json::to_value(request).unwrap_or(Value::Null),
+            Err(error) => return error_json(&error.to_string()),
+        },
+        other => return error_json(&format!("unknown helper library: {other}")),
+    };
+    let normalized = format!("{}.{}", tag.to_ascii_lowercase(), name);
+    match dispatch(&normalized, &input) {
+        Ok(result) => to_json(&HelperResult { value: result }),
+        Err(message) => error_json(&message),
+    }
+}
 
 /// Runs a shared `helper` request.
 pub fn helper(value: &Value) -> String {
@@ -949,6 +1018,15 @@ fn dispatch_color(name: &str, input: &Value) -> Result<Value, String> {
             number(input, "end", 1000.0),
             bool_field(input, "repeat", false),
         )),
+        "lighten" | "darken" | "saturate" | "desaturate" | "adjustHue" | "rotateHue"
+        | "complement" | "grayscale" | "invert" | "mix" | "tint" | "shade" | "opacify"
+        | "fadeIn" | "transparentize" | "fadeOut" | "withAlpha" | "fade" | "setComponent" => {
+            color_json(apply_named_color(
+                color_field(input, "color", Color4::WHITE),
+                name,
+                input,
+            )?)
+        }
         other => return Err(format!("unknown color helper: {other}")),
     })
 }

@@ -1,5 +1,5 @@
 import { KeyframeAPI } from '../../api/KeyframeAPI';
-import type { HelperOptions } from '../options';
+import type { HelperOptions, KeyframeOptions } from '../options';
 import { isHelperOptions } from '../options';
 
 /**
@@ -10,6 +10,15 @@ export class Keyframe {
 
     static instanceOf(value: unknown): value is Keyframe {
         return value instanceof Keyframe;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.alignKeyframes helper result
+     */
+    async alignKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.alignKeyframes(options)).value;
     }
 
     /**
@@ -42,5 +51,149 @@ export class Keyframe {
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
         return (await this.api.call(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.easeKeyframes helper result
+     */
+    async easeKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.easeKeyframes(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.flatten helper result
+     */
+    async flatten(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.flatten(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.loopKeyframes helper result
+     */
+    async loopKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.loopKeyframes(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.mergeKeyframes helper result
+     */
+    async mergeKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.mergeKeyframes(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.mirror helper result
+     */
+    async mirror(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.mirror(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.offsetKeyframes helper result
+     */
+    async offsetKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.offsetKeyframes(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.pulse helper result
+     */
+    async pulse(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.pulse(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.randomize helper result
+     */
+    async randomize(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.randomize(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.repeatKeyframes helper result
+     */
+    async repeatKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.repeatKeyframes(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.resampleKeyframes helper result
+     */
+    async resampleKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.resampleKeyframes(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.reverseKeyframes helper result
+     */
+    async reverseKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.reverseKeyframes(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.scaleKeyframes helper result
+     */
+    async scaleKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.scaleKeyframes(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.scatter helper result
+     */
+    async scatter(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.scatter(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.simplifyKeyframes helper result
+     */
+    async simplifyKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.simplifyKeyframes(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.smoothKeyframes helper result
+     */
+    async smoothKeyframes(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.smoothKeyframes(options)).value;
+    }
+
+    /**
+     * A keyframe helper's typed input (channel/command transforms and constructors).
+     *
+     * @returns The Keyframe.stagger helper result
+     */
+    async stagger(options: KeyframeOptions = {}): Promise<unknown> {
+        return (await this.api.stagger(options)).value;
     }
 }

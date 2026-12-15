@@ -1,5 +1,5 @@
 import { TimelineAPI } from '../../api/TimelineAPI';
-import type { HelperOptions } from '../options';
+import type { HelperOptions, TimelineOptions } from '../options';
 import { isHelperOptions } from '../options';
 
 /**
@@ -10,6 +10,24 @@ export class Timeline {
 
     static instanceOf(value: unknown): value is Timeline {
         return value instanceof Timeline;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.add helper result
+     */
+    async add(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.add(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.allClips helper result
+     */
+    async allClips(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.allClips(options)).value;
     }
 
     /**
@@ -42,5 +60,131 @@ export class Timeline {
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
         return (await this.api.call(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.childCount helper result
+     */
+    async childCount(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.childCount(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.clipCount helper result
+     */
+    async clipCount(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.clipCount(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.duration helper result
+     */
+    async duration(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.duration(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.flush helper result
+     */
+    async flush(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.flush(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.group helper result
+     */
+    async group(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.group(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.merge helper result
+     */
+    async merge(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.merge(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.new helper result
+     */
+    async new(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api._new(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.repeat helper result
+     */
+    async repeat(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.repeat(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.reverse helper result
+     */
+    async reverse(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.reverse(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.scale helper result
+     */
+    async scale(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.scale(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.shift helper result
+     */
+    async shift(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.shift(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.slice helper result
+     */
+    async slice(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.slice(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.stagger helper result
+     */
+    async stagger(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.stagger(options)).value;
+    }
+
+    /**
+     * A timeline helper's typed input.
+     *
+     * @returns The Timeline.timeRange helper result
+     */
+    async timeRange(options: TimelineOptions = {}): Promise<unknown> {
+        return (await this.api.timeRange(options)).value;
     }
 }

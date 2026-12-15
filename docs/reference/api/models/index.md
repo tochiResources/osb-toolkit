@@ -39,6 +39,9 @@
 - [Camera3dState](./Camera3dState.md)
 - [Channel2d](./Channel2d.md)
 - [Color4](./Color4.md)
+- [ColorRequest](./ColorRequest.md)
+- [ColorStopInput](./ColorStopInput.md)
+- [CommandHelperRequest](./CommandHelperRequest.md)
 - [CommandKindStats](./CommandKindStats.md)
 - [CommandKind](./CommandKind.md)
 - [CommandRequest](./CommandRequest.md)
@@ -67,7 +70,9 @@
 - [DiagnosticSeverity](./DiagnosticSeverity.md)
 - [Diagnostic](./Diagnostic.md)
 - [DifficultyRangeRequest](./DifficultyRangeRequest.md)
+- [EasingHelperRequest](./EasingHelperRequest.md)
 - [EasingResult](./EasingResult.md)
+- [EasingSegmentInput](./EasingSegmentInput.md)
 - [EasingValueRequest](./EasingValueRequest.md)
 - [Easing](./Easing.md)
 - [EllipseRequest](./EllipseRequest.md)
@@ -122,6 +127,7 @@
 - [Keyframe2d](./Keyframe2d.md)
 - [Keyframe3](./Keyframe3.md)
 - [Keyframe4](./Keyframe4.md)
+- [KeyframeRequest](./KeyframeRequest.md)
 - [LayerHandleRequest](./LayerHandleRequest.md)
 - [LayerHandle](./LayerHandle.md)
 - [LegacyAxisInput](./LegacyAxisInput.md)
@@ -171,6 +177,7 @@
 - [OptionalControlPointResult](./OptionalControlPointResult.md)
 - [OptionalPointResult](./OptionalPointResult.md)
 - [OrientationResolveRequest](./OrientationResolveRequest.md)
+- [OriginHelperRequest](./OriginHelperRequest.md)
 - [OsbLayer](./OsbLayer.md)
 - [OsbLoopType](./OsbLoopType.md)
 - [OsbOrigin](./OsbOrigin.md)
@@ -290,6 +297,7 @@
 - [TimelineClipInput](./TimelineClipInput.md)
 - [TimelineInput](./TimelineInput.md)
 - [TimelineKeyInput](./TimelineKeyInput.md)
+- [TimelineRequest](./TimelineRequest.md)
 - [TimingPointsResult](./TimingPointsResult.md)
 - [TimingTickRequest](./TimingTickRequest.md)
 - [TimingTickSpanRequest](./TimingTickSpanRequest.md)
@@ -327,6 +335,8 @@ directly (shown as `—`).
 | [`Camera2dStateRequest`](./Camera2dStateRequest.md) | `Camera2dStateOptions` | [`Camera2d`](../runtime/Camera2d.md) |
 | [`Camera3dCreateRequest`](./Camera3dCreateRequest.md) | `Camera3dCreateOptions` | [`Camera3d`](../runtime/Camera3d.md), [`Scene3d`](../runtime/Scene3d.md) |
 | [`Camera3dStateRequest`](./Camera3dStateRequest.md) | `Camera3dStateOptions` | [`Camera3d`](../runtime/Camera3d.md) |
+| [`ColorRequest`](./ColorRequest.md) | `ColorOptions` | [`Color`](../core/Color.md) |
+| [`CommandHelperRequest`](./CommandHelperRequest.md) | `CommandHelperOptions` | [`Command`](../core/Command.md) |
 | [`CommandRequest`](./CommandRequest.md) | `CommandOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`ControlPointValueRequest`](./ControlPointValueRequest.md) | `ControlPointValueOptions` | [`ControlPoint`](../runtime/ControlPoint.md) |
 | [`CreateAnimationRequest`](./CreateAnimationRequest.md) | `CreateAnimationOptions` | [`Layer`](../runtime/Layer.md) |
@@ -340,6 +350,7 @@ directly (shown as `—`).
 | [`DiagnoseBeatmapRequest`](./DiagnoseBeatmapRequest.md) | `DiagnoseBeatmapOptions` | [`Diagnostics`](../libraries/Diagnostics.md) |
 | [`DiagnoseStoryboardRequest`](./DiagnoseStoryboardRequest.md) | `DiagnoseStoryboardOptions` | [`Diagnostics`](../libraries/Diagnostics.md) |
 | [`DifficultyRangeRequest`](./DifficultyRangeRequest.md) | `DifficultyRangeOptions` | [`Beatmap`](../runtime/Beatmap.md) |
+| [`EasingHelperRequest`](./EasingHelperRequest.md) | `EasingHelperOptions` | [`Easing`](../core/Easing.md) |
 | [`EasingValueRequest`](./EasingValueRequest.md) | `EasingValueOptions` | [`Core`](../core/Core.md) |
 | [`EllipseRequest`](./EllipseRequest.md) | `EllipseOptions` | [`Curve`](../core/Curve.md) |
 | [`EncodeVideoRequest`](./EncodeVideoRequest.md) | `EncodeVideoOptions` | [`Media`](../libraries/Media.md) |
@@ -360,6 +371,7 @@ directly (shown as `—`).
 | [`HelperRequest`](./HelperRequest.md) | `HelperOptions` | [`Color`](../core/Color.md), [`Command`](../core/Command.md), [`Easing`](../core/Easing.md), [`Helpers`](../runtime/Helpers.md), [`Keyframe`](../core/Keyframe.md), [`Origin`](../core/Origin.md), [`Timeline`](../core/Timeline.md) |
 | [`ImageProcessRequest`](./ImageProcessRequest.md) | `ImageProcessOptions` | [`Image`](../libraries/Image.md) |
 | [`InScreenBoundsRequest`](./InScreenBoundsRequest.md) | `InScreenBoundsOptions` | [`Core`](../core/Core.md) |
+| [`KeyframeRequest`](./KeyframeRequest.md) | `KeyframeOptions` | [`Keyframe`](../core/Keyframe.md) |
 | [`LayerHandleRequest`](./LayerHandleRequest.md) | `LayerHandleOptions` | [`Generator`](../runtime/Generator.md) |
 | [`Line2dCreateRequest`](./Line2dCreateRequest.md) | `Line2dCreateOptions` | [`Line2d`](../runtime/Line2d.md) |
 | [`Line3dCreateRequest`](./Line3dCreateRequest.md) | `Line3dCreateOptions` | [`Line3d`](../runtime/Line3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
@@ -380,6 +392,7 @@ directly (shown as `—`).
 | [`OptimizeRequest`](./OptimizeRequest.md) | `OptimizeOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OptimizeStoryboardRequest`](./OptimizeStoryboardRequest.md) | `OptimizeStoryboardOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OrientationResolveRequest`](./OrientationResolveRequest.md) | `OrientationResolveOptions` | [`Orientation`](../libraries/Orientation.md) |
+| [`OriginHelperRequest`](./OriginHelperRequest.md) | `OriginHelperOptions` | [`Origin`](../core/Origin.md) |
 | [`OszExportRequest`](./OszExportRequest.md) | `OszExportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`OszImportRequest`](./OszImportRequest.md) | `OszImportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`ParseBytesRequest`](./ParseBytesRequest.md) | `ParseBytesOptions` | [`Object3d`](../runtime/Object3d.md) |
@@ -423,6 +436,7 @@ directly (shown as `—`).
 | [`SubdivisionRequest`](./SubdivisionRequest.md) | `SubdivisionOptions` | [`Subdivision`](../libraries/Subdivision.md) |
 | [`TextLayoutRequest`](./TextLayoutRequest.md) | `TextLayoutOptions` | [`Text`](../libraries/Text.md) |
 | [`TextRequest`](./TextRequest.md) | `TextOptions` | [`Diagnostics`](../libraries/Diagnostics.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
+| [`TimelineRequest`](./TimelineRequest.md) | `TimelineOptions` | [`Timeline`](../core/Timeline.md) |
 | [`TimeRequest`](./TimeRequest.md) | `TimeOptions` | [`Generator`](../runtime/Generator.md) |
 | [`TimingTickRequest`](./TimingTickRequest.md) | `TimingTickOptions` | [`Beatmap`](../runtime/Beatmap.md) |
 | [`TimingTickSpanRequest`](./TimingTickSpanRequest.md) | `TimingTickSpanOptions` | [`Generator`](../runtime/Generator.md) |

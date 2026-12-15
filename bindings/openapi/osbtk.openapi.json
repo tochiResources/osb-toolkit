@@ -533,6 +533,96 @@
         }
       }
     },
+    "/bridge/Color.adjustHue": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.adjustHue",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.adjustHue helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.apply": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.apply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.apply helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.applyChannel": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.applyChannel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.applyChannel helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Color.call": {
       "post": {
         "tags": [
@@ -563,6 +653,936 @@
         }
       }
     },
+    "/bridge/Color.complement": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.complement",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.complement helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.darken": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.darken",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.darken helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.desaturate": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.desaturate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.desaturate helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.fade": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.fade",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.fade helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.fadeIn": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.fadeIn",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.fadeIn helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.fadeOut": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.fadeOut",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.fadeOut helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.fromSpace": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.fromSpace",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.fromSpace helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.gradient": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.gradient",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.gradient helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.gradientChannel": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.gradientChannel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.gradientChannel helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.grayscale": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.grayscale",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.grayscale helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.invert": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.invert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.invert helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.lighten": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.lighten",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.lighten helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.mix": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.mix",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.mix helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.offset": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.offset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.offset helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.offsetChannel": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.offsetChannel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.offsetChannel helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.opacify": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.opacify",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.opacify helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.randomize": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.randomize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.randomize helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.randomizeChannel": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.randomizeChannel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.randomizeChannel helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.rotateHue": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.rotateHue",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.rotateHue helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.saturate": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.saturate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.saturate helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.scale": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.scale",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.scale helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.scaleChannel": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.scaleChannel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.scaleChannel helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.setComponent": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.setComponent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.setComponent helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.shade": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.shade",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.shade helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.tint": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.tint",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.tint helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.toSpace": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.toSpace",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.toSpace helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.transparentize": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.transparentize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.transparentize helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Color.withAlpha": {
+      "post": {
+        "tags": [
+          "Color"
+        ],
+        "operationId": "Color.withAlpha",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Color.withAlpha helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.alignCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.alignCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.alignCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.applyBezier": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.applyBezier",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.applyBezier helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.applyEasing": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.applyEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.applyEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Command.call": {
       "post": {
         "tags": [
@@ -582,6 +1602,426 @@
         "responses": {
           "200": {
             "description": "The command helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.duplicateCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.duplicateCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.duplicateCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.filterCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.filterCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.filterCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.flattenCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.flattenCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.flattenCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.mapCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.mapCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.mapCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.mergeCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.mergeCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.mergeCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.quantizeCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.quantizeCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.quantizeCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.randomizeCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.randomizeCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.randomizeCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.removeCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.removeCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.removeCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.reverseCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.reverseCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.reverseCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.scaleCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.scaleCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.scaleCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.selectCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.selectCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.selectCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.setEasing": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.setEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.setEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.shiftCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.shiftCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.shiftCommands helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Command.splitCommands": {
+      "post": {
+        "tags": [
+          "Command"
+        ],
+        "operationId": "Command.splitCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Command.splitCommands helper result",
             "content": {
               "application/json": {
                 "schema": {
@@ -1423,6 +2863,126 @@
         }
       }
     },
+    "/bridge/Easing.amplifyBezier": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.amplifyBezier",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.amplifyBezier helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.amplifyEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.amplifyEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.amplifyEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.bezierValue": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.bezierValue",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.bezierValue helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.blendEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.blendEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.blendEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Easing.call": {
       "post": {
         "tags": [
@@ -1442,6 +3002,306 @@
         "responses": {
           "200": {
             "description": "The easing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.composeEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.composeEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.composeEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.mirrorEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.mirrorEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.mirrorEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.pingPongEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.pingPongEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.pingPongEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.remapEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.remapEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.remapEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.repeatEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.repeatEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.repeatEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.reverseEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.reverseEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.reverseEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.sampleBezier": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.sampleBezier",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.sampleBezier helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.sampleEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.sampleEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.sampleEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.staggerEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.staggerEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.staggerEasing helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Easing.stretchEasing": {
+      "post": {
+        "tags": [
+          "Easing"
+        ],
+        "operationId": "Easing.stretchEasing",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Easing.stretchEasing helper result",
             "content": {
               "application/json": {
                 "schema": {
@@ -1663,6 +3523,36 @@
         }
       }
     },
+    "/bridge/Keyframe.alignKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.alignKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.alignKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Keyframe.call": {
       "post": {
         "tags": [
@@ -1682,6 +3572,486 @@
         "responses": {
           "200": {
             "description": "The keyframe helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.easeKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.easeKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.easeKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.flatten": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.flatten",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.flatten helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.loopKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.loopKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.loopKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.mergeKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.mergeKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.mergeKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.mirror": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.mirror",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.mirror helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.offsetKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.offsetKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.offsetKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.pulse": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.pulse",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.pulse helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.randomize": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.randomize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.randomize helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.repeatKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.repeatKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.repeatKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.resampleKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.resampleKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.resampleKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.reverseKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.reverseKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.reverseKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.scaleKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.scaleKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.scaleKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.scatter": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.scatter",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.scatter helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.simplifyKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.simplifyKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.simplifyKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.smoothKeyframes": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.smoothKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.smoothKeyframes helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Keyframe.stagger": {
+      "post": {
+        "tags": [
+          "Keyframe"
+        ],
+        "operationId": "Keyframe.stagger",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyframeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Keyframe.stagger helper result",
             "content": {
               "application/json": {
                 "schema": {
@@ -2533,6 +4903,126 @@
         }
       }
     },
+    "/bridge/Origin.getOriginVector": {
+      "post": {
+        "tags": [
+          "Origin"
+        ],
+        "operationId": "Origin.getOriginVector",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OriginHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Origin.getOriginVector helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Origin.inScreenBounds": {
+      "post": {
+        "tags": [
+          "Origin"
+        ],
+        "operationId": "Origin.inScreenBounds",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OriginHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Origin.inScreenBounds helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Origin.resolveAnchor": {
+      "post": {
+        "tags": [
+          "Origin"
+        ],
+        "operationId": "Origin.resolveAnchor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OriginHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Origin.resolveAnchor helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Origin.resolveAnchor3d": {
+      "post": {
+        "tags": [
+          "Origin"
+        ],
+        "operationId": "Origin.resolveAnchor3d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OriginHelperRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Origin.resolveAnchor3d helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Parsing.exportOsu": {
       "post": {
         "tags": [
@@ -3363,6 +5853,66 @@
         }
       }
     },
+    "/bridge/Timeline.add": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.add",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.add helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.allClips": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.allClips",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.allClips helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Timeline.call": {
       "post": {
         "tags": [
@@ -3382,6 +5932,426 @@
         "responses": {
           "200": {
             "description": "The timeline helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.childCount": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.childCount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.childCount helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.clipCount": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.clipCount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.clipCount helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.duration": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.duration",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.duration helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.flush": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.flush",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.flush helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.group": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.group",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.group helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.merge": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.merge",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.merge helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.new": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.new",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.new helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.repeat": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.repeat",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.repeat helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.reverse": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.reverse",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.reverse helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.scale": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.scale",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.scale helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.shift": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.shift",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.shift helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.slice": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.slice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.slice helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.stagger": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.stagger",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.stagger helper result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelperResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Timeline.timeRange": {
+      "post": {
+        "tags": [
+          "Timeline"
+        ],
+        "operationId": "Timeline.timeRange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Timeline.timeRange helper result",
             "content": {
               "application/json": {
                 "schema": {
@@ -7332,6 +10302,414 @@
           }
         }
       },
+      "ColorRequest": {
+        "type": "object",
+        "description": "A color helper's typed input.",
+        "properties": {
+          "alpha": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The target alpha."
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The operation amount/weight."
+          },
+          "channel": {
+            "description": "A color keyframe channel."
+          },
+          "color": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Color4",
+                "description": "The input color."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "component": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The component index for setComponent.",
+            "minimum": 0
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The gradient channel sample count.",
+            "minimum": 0
+          },
+          "degrees": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The hue rotation in degrees."
+          },
+          "delta": {
+            "description": "A vec4 delta for offset/offsetChannel/randomize."
+          },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The gradient channel range end."
+          },
+          "factor": {
+            "description": "A vec4 factor for scale/scaleChannel."
+          },
+          "max": {
+            "description": "The maximum vec4 for randomize."
+          },
+          "min": {
+            "description": "The minimum vec4 for randomize."
+          },
+          "op": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The named color operation for `apply`/`applyChannel`."
+          },
+          "other": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Color4",
+                "description": "The second color for mixing."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repeat": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether gradients repeat."
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The randomization seed.",
+            "minimum": 0
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (`rgb`, `hsl`, `hsv`, `oklab`)."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The gradient channel range start."
+          },
+          "stops": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ColorStopInput"
+            },
+            "description": "Gradient stops."
+          },
+          "t": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The gradient sample time."
+          },
+          "value": {
+            "description": "A numeric value (setComponent/fromSpace vector)."
+          },
+          "weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The mixing/tint weight."
+          }
+        }
+      },
+      "ColorStopInput": {
+        "type": "object",
+        "description": "A gradient stop input for color helpers.",
+        "required": [
+          "offset",
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The stop color."
+          },
+          "offset": {
+            "type": "number",
+            "format": "double",
+            "description": "The stop offset in `0..=1`."
+          }
+        }
+      },
+      "CommandHelperRequest": {
+        "type": "object",
+        "description": "A 2D command helper's typed input.",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "anchor": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The scaling anchor time."
+          },
+          "at": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The split time."
+          },
+          "beat": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The alignment beat duration."
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The duplication count.",
+            "minimum": 0
+          },
+          "delta": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The shift delta."
+          },
+          "easing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The easing function."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end time."
+          },
+          "factor": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The scaling factor."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "A command kind filter or target."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The randomization maximum."
+          },
+          "min": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The randomization minimum."
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The flatten mode."
+          },
+          "offset": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The duplication time offset."
+          },
+          "samples": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The easing sample count.",
+            "minimum": 0
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The randomization seed.",
+            "minimum": 0
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start time."
+          },
+          "subdivision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The alignment subdivision.",
+            "minimum": 0
+          },
+          "timeStep": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The quantize time step."
+          },
+          "tolerance": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The merge tolerance."
+          },
+          "valueOffset": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The value offset for mapCommands."
+          },
+          "valueScale": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The value scale for mapCommands."
+          },
+          "valueStep": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The alignment/quantize value step."
+          },
+          "x1": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The cubic-bezier x1 control point."
+          },
+          "x2": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The cubic-bezier x2 control point."
+          },
+          "y1": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The cubic-bezier y1 control point."
+          },
+          "y2": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The cubic-bezier y2 control point."
+          }
+        }
+      },
       "CommandKind": {
         "type": "string",
         "description": "The kind of a baked 2D command.",
@@ -8201,6 +11579,165 @@
           "InOutBounce"
         ]
       },
+      "EasingHelperRequest": {
+        "type": "object",
+        "description": "An easing helper's typed input.",
+        "properties": {
+          "a": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The first easing for blendEasing."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The amplification amount."
+          },
+          "b": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The second easing for blendEasing."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The repeat/sample count.",
+            "minimum": 0
+          },
+          "easing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The primary easing function."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "from": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The remap range start."
+          },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The stagger index.",
+            "minimum": 0
+          },
+          "inner": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The inner easing for composeEasing."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The outer easing for composeEasing."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "segments": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/EasingSegmentInput"
+            },
+            "description": "The piecewise remap segments."
+          },
+          "step": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The stagger step."
+          },
+          "t": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The normalized time."
+          },
+          "to": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The remap range end."
+          },
+          "x1": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The cubic-bezier x1 control point."
+          },
+          "x2": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The cubic-bezier x2 control point."
+          },
+          "y1": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The cubic-bezier y1 control point."
+          },
+          "y2": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The cubic-bezier y2 control point."
+          }
+        }
+      },
       "EasingResult": {
         "type": "object",
         "description": "An easing function applied to a normalized time.",
@@ -8212,6 +11749,49 @@
             "type": "number",
             "format": "double",
             "description": "The eased value."
+          }
+        }
+      },
+      "EasingSegmentInput": {
+        "type": "object",
+        "description": "A piecewise easing remap segment.",
+        "required": [
+          "start",
+          "end",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "easing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The easing applied inside the segment."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end": {
+            "type": "number",
+            "format": "double",
+            "description": "The segment end in normalized time."
+          },
+          "from": {
+            "type": "number",
+            "format": "double",
+            "description": "The output value at start."
+          },
+          "start": {
+            "type": "number",
+            "format": "double",
+            "description": "The segment start in normalized time."
+          },
+          "to": {
+            "type": "number",
+            "format": "double",
+            "description": "The output value at end."
           }
         }
       },
@@ -10085,6 +13665,275 @@
           }
         }
       },
+      "KeyframeRequest": {
+        "type": "object",
+        "description": "A keyframe helper's typed input (channel/command transforms and constructors).",
+        "properties": {
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The merge/blend amount."
+          },
+          "amplitude": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The pulse amplitude."
+          },
+          "axis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The channel axis (`x`, `y` or `z`)."
+          },
+          "base": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The pulse base value."
+          },
+          "beat": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The alignment beat duration."
+          },
+          "channel": {
+            "description": "A keyframe channel (`{ keys: [{ time, value: [...] }] }`)."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The repeat/resample/scatter count.",
+            "minimum": 0
+          },
+          "decimals": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The simplification decimal precision.",
+            "minimum": 0
+          },
+          "delta": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The offset delta."
+          },
+          "deltaChannel": {
+            "description": "A delta channel for offsetKeyframes."
+          },
+          "duration": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The pulse duration."
+          },
+          "easing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The easing function."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end time."
+          },
+          "factor": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The scaling factor."
+          },
+          "frequency": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The pulse frequency."
+          },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The stagger index.",
+            "minimum": 0
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max": {
+            "description": "The maximum randomization value (number or vec3 array depending on op)."
+          },
+          "min": {
+            "description": "The minimum randomization value (number or vec3 array depending on op)."
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The flatten mode (`mean`, `first`, `last` or `value`)."
+          },
+          "offset": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The alignment offset."
+          },
+          "other": {
+            "description": "A second channel for mergeKeyframes."
+          },
+          "phase": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The pulse phase."
+          },
+          "pingPong": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether repeats ping-pong."
+          },
+          "pivot": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The mirror pivot value."
+          },
+          "samples": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The easing sample count.",
+            "minimum": 0
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The deterministic randomization seed.",
+            "minimum": 0
+          },
+          "spread": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The scatter spread."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start time."
+          },
+          "step": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The time/randomization step."
+          },
+          "subdivision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The alignment subdivision.",
+            "minimum": 0
+          },
+          "tolerance": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The simplification tolerance."
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The flatten value when `mode` is `value`."
+          },
+          "window": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The smoothing window size.",
+            "minimum": 0
+          }
+        }
+      },
       "LayerHandle": {
         "type": "object",
         "description": "A stable handle to a layer in a runtime's storyboard.",
@@ -11646,6 +15495,91 @@
           "orientation": {
             "$ref": "#/components/schemas/SpriteOrientationInput",
             "description": "The orientation algorithm."
+          }
+        }
+      },
+      "OriginHelperRequest": {
+        "type": "object",
+        "description": "An origin helper's typed input.",
+        "properties": {
+          "anchor": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector3",
+                "description": "The anchor offset (2D or 3D) in texture pixels."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "height": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The image height."
+          },
+          "origin": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbOrigin",
+                "description": "The anchor origin enum."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "originOffset": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector2",
+                "description": "The resolved origin vector for inScreenBounds."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "position": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector2",
+                "description": "The sprite centre for inScreenBounds."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rotation": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The rotation in radians for inScreenBounds."
+          },
+          "size": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector2",
+                "description": "The sprite size for inScreenBounds."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "width": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The image width."
           }
         }
       },
@@ -15089,6 +19023,87 @@
               "format": "double"
             },
             "description": "The key value (1-4 components depending on the channel)."
+          }
+        }
+      },
+      "TimelineRequest": {
+        "type": "object",
+        "description": "A timeline helper's typed input.",
+        "properties": {
+          "anchor": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The scaling anchor time."
+          },
+          "channel": {
+            "description": "A channel to add as a clip."
+          },
+          "child": {
+            "description": "A child timeline to group."
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The repeat count.",
+            "minimum": 0
+          },
+          "delta": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The shift delta."
+          },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end time."
+          },
+          "factor": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The scaling factor."
+          },
+          "other": {
+            "description": "Another timeline for merge."
+          },
+          "pingPong": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether repeats ping-pong."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start time."
+          },
+          "step": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The stagger step."
+          },
+          "timeline": {
+            "description": "The timeline model (`{ clips, children }`)."
           }
         }
       },

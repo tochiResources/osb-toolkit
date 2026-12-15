@@ -10,10 +10,12 @@ from ..models.camera2d_input import Camera2dInput
 from ..models.camera3d_input import Camera3dInput
 from ..models.camera3d_kind import Camera3dKind
 from ..models.color4 import Color4
+from ..models.color_stop_input import ColorStopInput
 from ..models.command_value import CommandValue
 from ..models.control_point import ControlPoint
 from ..models.curve_spec import CurveSpec
 from ..models.easing import Easing
+from ..models.easing_segment_input import EasingSegmentInput
 from ..models.glyph_atlas_input import GlyphAtlasInput
 from ..models.image_options import ImageOptions
 from ..models.layer_handle import LayerHandle
@@ -36,9 +38,11 @@ from ..models.shape import Shape
 from ..models.sprite_orientation_input import SpriteOrientationInput
 from ..models.sprite_projection_input import SpriteProjectionInput
 from ..models.storyboard import Storyboard
+from ..models.storyboard_command import StoryboardCommand
 from ..models.storyboard_command_kind import StoryboardCommandKind
 from ..models.text_options_input import TextOptionsInput
 from ..models.vector2 import Vector2
+from ..models.vector3 import Vector3
 
 @dataclass
 class ApplyEasingOptions:
@@ -125,6 +129,112 @@ class Camera3dStateOptions:
     camera: Camera3dInput
     # The sample time in milliseconds.
     time: float
+
+@dataclass
+class ColorOptions:
+    """A color helper's typed input."""
+    # The target alpha.
+    alpha: Optional[float] = None
+    # The operation amount/weight.
+    amount: Optional[float] = None
+    # A color keyframe channel.
+    channel: Optional[Any] = None
+    # The input color.
+    color: Optional[Color4] = None
+    # The component index for setComponent.
+    component: Optional[int] = None
+    # The gradient channel sample count.
+    count: Optional[int] = None
+    # The hue rotation in degrees.
+    degrees: Optional[float] = None
+    # A vec4 delta for offset/offsetChannel/randomize.
+    delta: Optional[Any] = None
+    # The gradient channel range end.
+    end: Optional[float] = None
+    # A vec4 factor for scale/scaleChannel.
+    factor: Optional[Any] = None
+    # The maximum vec4 for randomize.
+    max: Optional[Any] = None
+    # The minimum vec4 for randomize.
+    min: Optional[Any] = None
+    # The named color operation for `apply`/`applyChannel`.
+    op: Optional[str] = None
+    # The second color for mixing.
+    other: Optional[Color4] = None
+    # Whether gradients repeat.
+    repeat: Optional[bool] = None
+    # The randomization seed.
+    seed: Optional[int] = None
+    # The color space (`rgb`, `hsl`, `hsv`, `oklab`).
+    space: Optional[str] = None
+    # The gradient channel range start.
+    start: Optional[float] = None
+    # Gradient stops.
+    stops: Optional[List[ColorStopInput]] = None
+    # The gradient sample time.
+    t: Optional[float] = None
+    # A numeric value (setComponent/fromSpace vector).
+    value: Optional[Any] = None
+    # The mixing/tint weight.
+    weight: Optional[float] = None
+
+@dataclass
+class CommandHelperOptions:
+    """A 2D command helper's typed input."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The scaling anchor time.
+    anchor: Optional[float] = None
+    # The split time.
+    at: Optional[float] = None
+    # The alignment beat duration.
+    beat: Optional[float] = None
+    # The duplication count.
+    count: Optional[int] = None
+    # The shift delta.
+    delta: Optional[float] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The range end time.
+    end: Optional[float] = None
+    # The scaling factor.
+    factor: Optional[float] = None
+    # A command kind filter or target.
+    kind: Optional[StoryboardCommandKind] = None
+    # The randomization maximum.
+    max: Optional[float] = None
+    # The randomization minimum.
+    min: Optional[float] = None
+    # The flatten mode.
+    mode: Optional[str] = None
+    # The duplication time offset.
+    offset: Optional[float] = None
+    # The easing sample count.
+    samples: Optional[int] = None
+    # The randomization seed.
+    seed: Optional[int] = None
+    # The range start time.
+    start: Optional[float] = None
+    # The alignment subdivision.
+    subdivision: Optional[int] = None
+    # The quantize time step.
+    timeStep: Optional[float] = None
+    # The merge tolerance.
+    tolerance: Optional[float] = None
+    # The value offset for mapCommands.
+    valueOffset: Optional[float] = None
+    # The value scale for mapCommands.
+    valueScale: Optional[float] = None
+    # The alignment/quantize value step.
+    valueStep: Optional[float] = None
+    # The cubic-bezier x1 control point.
+    x1: Optional[float] = None
+    # The cubic-bezier x2 control point.
+    x2: Optional[float] = None
+    # The cubic-bezier y1 control point.
+    y1: Optional[float] = None
+    # The cubic-bezier y2 control point.
+    y2: Optional[float] = None
 
 @dataclass
 class CommandOptions:
@@ -266,6 +376,44 @@ class DifficultyRangeOptions:
     mid: float
     # The output value at difficulty `0`.
     min: float
+
+@dataclass
+class EasingHelperOptions:
+    """An easing helper's typed input."""
+    # The first easing for blendEasing.
+    a: Optional[Easing] = None
+    # The amplification amount.
+    amount: Optional[float] = None
+    # The second easing for blendEasing.
+    b: Optional[Easing] = None
+    # The repeat/sample count.
+    count: Optional[int] = None
+    # The primary easing function.
+    easing: Optional[Easing] = None
+    # The remap range start.
+    from: Optional[float] = None
+    # The stagger index.
+    index: Optional[int] = None
+    # The inner easing for composeEasing.
+    inner: Optional[Easing] = None
+    # The outer easing for composeEasing.
+    outer: Optional[Easing] = None
+    # The piecewise remap segments.
+    segments: Optional[List[EasingSegmentInput]] = None
+    # The stagger step.
+    step: Optional[float] = None
+    # The normalized time.
+    t: Optional[float] = None
+    # The remap range end.
+    to: Optional[float] = None
+    # The cubic-bezier x1 control point.
+    x1: Optional[float] = None
+    # The cubic-bezier x2 control point.
+    x2: Optional[float] = None
+    # The cubic-bezier y1 control point.
+    y1: Optional[float] = None
+    # The cubic-bezier y2 control point.
+    y2: Optional[float] = None
 
 @dataclass
 class EasingValueOptions:
@@ -504,6 +652,80 @@ storyboard area."""
     origin: Vector2
 
 @dataclass
+class KeyframeOptions:
+    """A keyframe helper's typed input (channel/command transforms and constructors)."""
+    # The merge/blend amount.
+    amount: Optional[float] = None
+    # The pulse amplitude.
+    amplitude: Optional[float] = None
+    # The channel axis (`x`, `y` or `z`).
+    axis: Optional[str] = None
+    # The pulse base value.
+    base: Optional[float] = None
+    # The alignment beat duration.
+    beat: Optional[float] = None
+    # A keyframe channel (`{ keys: [{ time, value: [...] }] }`).
+    channel: Optional[Any] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The repeat/resample/scatter count.
+    count: Optional[int] = None
+    # The simplification decimal precision.
+    decimals: Optional[int] = None
+    # The offset delta.
+    delta: Optional[float] = None
+    # A delta channel for offsetKeyframes.
+    deltaChannel: Optional[Any] = None
+    # The pulse duration.
+    duration: Optional[float] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The range end time.
+    end: Optional[float] = None
+    # The scaling factor.
+    factor: Optional[float] = None
+    # The pulse frequency.
+    frequency: Optional[float] = None
+    # The stagger index.
+    index: Optional[int] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # The maximum randomization value (number or vec3 array depending on op).
+    max: Optional[Any] = None
+    # The minimum randomization value (number or vec3 array depending on op).
+    min: Optional[Any] = None
+    # The flatten mode (`mean`, `first`, `last` or `value`).
+    mode: Optional[str] = None
+    # The alignment offset.
+    offset: Optional[float] = None
+    # A second channel for mergeKeyframes.
+    other: Optional[Any] = None
+    # The pulse phase.
+    phase: Optional[float] = None
+    # Whether repeats ping-pong.
+    pingPong: Optional[bool] = None
+    # The mirror pivot value.
+    pivot: Optional[float] = None
+    # The easing sample count.
+    samples: Optional[int] = None
+    # The deterministic randomization seed.
+    seed: Optional[int] = None
+    # The scatter spread.
+    spread: Optional[float] = None
+    # The range start time.
+    start: Optional[float] = None
+    # The time/randomization step.
+    step: Optional[float] = None
+    # The alignment subdivision.
+    subdivision: Optional[int] = None
+    # The simplification tolerance.
+    tolerance: Optional[float] = None
+    # The flatten value when `mode` is `value`.
+    value: Optional[float] = None
+    # The smoothing window size.
+    window: Optional[int] = None
+
+@dataclass
 class LayerHandleOptions:
     """Resolve (or create) a layer by name."""
     # The layer name.
@@ -668,6 +890,26 @@ class OrientationResolveOptions:
     context: ProjectionContextInput
     # The orientation algorithm.
     orientation: SpriteOrientationInput
+
+@dataclass
+class OriginHelperOptions:
+    """An origin helper's typed input."""
+    # The anchor offset (2D or 3D) in texture pixels.
+    anchor: Optional[Vector3] = None
+    # The image height.
+    height: Optional[float] = None
+    # The anchor origin enum.
+    origin: Optional[OsbOrigin] = None
+    # The resolved origin vector for inScreenBounds.
+    originOffset: Optional[Vector2] = None
+    # The sprite centre for inScreenBounds.
+    position: Optional[Vector2] = None
+    # The rotation in radians for inScreenBounds.
+    rotation: Optional[float] = None
+    # The sprite size for inScreenBounds.
+    size: Optional[Vector2] = None
+    # The image width.
+    width: Optional[float] = None
 
 @dataclass
 class OszExportOptions:
@@ -1058,6 +1300,34 @@ class TimeOptions:
     """A time query."""
     # The time in milliseconds.
     time: float
+
+@dataclass
+class TimelineOptions:
+    """A timeline helper's typed input."""
+    # The scaling anchor time.
+    anchor: Optional[float] = None
+    # A channel to add as a clip.
+    channel: Optional[Any] = None
+    # A child timeline to group.
+    child: Optional[Any] = None
+    # The repeat count.
+    count: Optional[int] = None
+    # The shift delta.
+    delta: Optional[float] = None
+    # The range end time.
+    end: Optional[float] = None
+    # The scaling factor.
+    factor: Optional[float] = None
+    # Another timeline for merge.
+    other: Optional[Any] = None
+    # Whether repeats ping-pong.
+    pingPong: Optional[bool] = None
+    # The range start time.
+    start: Optional[float] = None
+    # The stagger step.
+    step: Optional[float] = None
+    # The timeline model (`{ clips, children }`).
+    timeline: Optional[Any] = None
 
 @dataclass
 class TimingTickOptions:
