@@ -80,7 +80,7 @@ pub trait Disposable {
 }
 
 struct StoryboardRuntimeGuard {
-    runtime: Option<OsbRuntime>,
+    runtime: Option<Runtime>,
     dispose: bool,
 }
 
@@ -102,7 +102,7 @@ impl Drop for StoryboardRuntimeGuard {
 pub fn create_storyboard<T, E, F>(callback: F) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
+    F: FnOnce(&mut Runtime) -> Result<T, E>,
 {
     create_storyboard_with(StoryboardOptions::default(), callback)
 }
@@ -113,30 +113,30 @@ where
 pub fn create_storyboard_with<T, E, F>(options: StoryboardOptions, callback: F) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
+    F: FnOnce(&mut Runtime) -> Result<T, E>,
 {
     let mut guard = StoryboardRuntimeGuard {
-        runtime: Some(OsbRuntime::new(options.width as f32, options.height as f32)),
+        runtime: Some(Runtime::new(options.width as f32, options.height as f32)),
         dispose: options.dispose,
     };
     callback(guard.runtime.as_mut().expect("storyboard runtime"))
 }
 
 /// A live storyboard runtime bound to the native engine.
-pub struct OsbRuntime {
+pub struct Runtime {
     inner: osb_native::OsbTKRuntime,
 }
 
-impl Disposable for OsbRuntime {
+impl Disposable for Runtime {
     fn dispose(self) {
         let _ = self;
     }
 }
 
-impl OsbRuntime {
+impl Runtime {
     /// Creates a runtime of the given storyboard resolution.
     pub fn new(width: f32, height: f32) -> Self {
-        OsbRuntime {
+        Runtime {
             inner: osb_native::OsbTKRuntime::new(width, height),
         }
     }
@@ -800,7 +800,7 @@ impl OsbRuntime {
 
 /// A transaction scope guard: reverts the runtime's storyboard unless committed.
 pub struct Transaction<'a> {
-    sb: &'a mut OsbRuntime,
+    sb: &'a mut Runtime,
     committed: bool,
 }
 
@@ -814,15 +814,15 @@ impl Transaction<'_> {
 }
 
 impl std::ops::Deref for Transaction<'_> {
-    type Target = OsbRuntime;
+    type Target = Runtime;
 
-    fn deref(&self) -> &OsbRuntime {
+    fn deref(&self) -> &Runtime {
         self.sb
     }
 }
 
 impl std::ops::DerefMut for Transaction<'_> {
-    fn deref_mut(&mut self) -> &mut OsbRuntime {
+    fn deref_mut(&mut self) -> &mut Runtime {
         self.sb
     }
 }
@@ -836,10 +836,10 @@ impl Drop for Transaction<'_> {
 }
 
 /// A storyboard group bound to a runtime: the `StoryboardGroup` surface with
-/// the handle implicit (the flat `*_on`/`group_*` methods on [`OsbRuntime`] are the
+/// the handle implicit (the flat `*_on`/`group_*` methods on [`Runtime`] are the
 /// handle-first equivalents).
 pub struct Group<'a> {
-    sb: &'a mut OsbRuntime,
+    sb: &'a mut Runtime,
     handle: LayerHandle,
 }
 
@@ -988,7 +988,7 @@ impl<'a> Group<'a> {
     }
 
     /// Borrows the underlying runtime (for command authoring).
-    pub fn sb(&mut self) -> &mut OsbRuntime {
+    pub fn sb(&mut self) -> &mut Runtime {
         self.sb
     }
 }

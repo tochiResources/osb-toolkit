@@ -1,5 +1,5 @@
-// A minimal, runnable storyboard authored through the hand-written OsbGenerator
-// and OsbRuntime helpers plus the generated osb_client clients. No texture/audio
+// A minimal, runnable storyboard authored through the hand-written Generator
+// and Runtime helpers plus the generated osb_client clients. No texture/audio
 // files are required to author the model: the storyboard is read back, exported
 // to `.osb` text, diagnosed, and round-tripped through the parser.
 //
@@ -14,12 +14,12 @@ use osb_sdk::models::{
     Easing, OptimizeOptionsInput, OsbLoopType, OsbOrigin, SampleHandle, ScalarResult,
 };
 use osb_sdk::osb_client::{Client as OsbClient, OptimizeStoryboardOptions, TextOptions};
-use osb_sdk::{diagnostics, io, run, Error, Generate, OsbGenerator};
+use osb_sdk::{diagnostics, io, run, Error, Generate, Generator};
 
 struct SimpleStoryboard;
 
 impl Generate for SimpleStoryboard {
-    fn generate(&mut self, generator: &mut OsbGenerator) -> Result<(), Error> {
+    fn generate(&mut self, generator: &mut Generator) -> Result<(), Error> {
         let sb = generator.sb();
 
         {

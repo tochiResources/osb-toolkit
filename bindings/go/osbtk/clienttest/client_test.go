@@ -10,7 +10,7 @@ import (
 )
 
 func TestHandleBoundOsbClient(t *testing.T) {
-	sb, err := osbtk.NewOsbRuntime(640, 480)
+	sb, err := osbtk.NewRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}

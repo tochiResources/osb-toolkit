@@ -4,7 +4,7 @@
 
 // osb_client high-level C++ clients: one class per contract tag with `<X>Options`
 // inputs, mirroring the generated osb_client clients in the other SDKs. The runtime
-// classes are bound to a live `OsbRuntime`; the stateless classes wrap
+// classes are bound to a live `Runtime`; the stateless classes wrap
 // `osbtk_sdk.hpp`.
 
 #include <optional>
@@ -57,7 +57,7 @@ inline Json call_library(const Library* library, const std::string& op, const st
     return call(*library, op, body);
 }
 
-inline Json call_runtime(sdk::OsbRuntime* sb, const std::string& op, const std::string& body) {
+inline Json call_runtime(sdk::Runtime* sb, const std::string& op, const std::string& body) {
     if (sb == nullptr) {
         throw std::runtime_error("osbtk: this operation needs a runtime");
     }
@@ -9685,7 +9685,7 @@ public:
     /// Binds the client to a stateless library.
     explicit Audio(const Library& library) : library_(&library) {}
     /// Binds the client to a stateless library and a live runtime.
-    Audio(const Library& library, sdk::OsbRuntime& sb) : library_(&library), sb_(&sb) {}
+    Audio(const Library& library, sdk::Runtime& sb) : library_(&library), sb_(&sb) {}
 
     /// Return the duration of the runtime's loaded audio in milliseconds.
     double audio_duration() const {
@@ -9722,7 +9722,7 @@ public:
 
 private:
     const Library* library_;
-    sdk::OsbRuntime* sb_ = nullptr;
+    sdk::Runtime* sb_ = nullptr;
 };
 
 /// The osb_client `Beatmap` client.
@@ -10574,15 +10574,15 @@ private:
     sdk::Scene3d::Helpers impl_;
 };
 
-/// The osb_client `OsbGenerator` client bound to a live runtime.
-class OsbGenerator {
+/// The osb_client `Generator` client bound to a live runtime.
+class Generator {
 public:
     /// Binds the generator client to a stateless library and a live runtime.
-    explicit OsbGenerator(const Library& library, sdk::OsbRuntime& sb)
+    explicit Generator(const Library& library, sdk::Runtime& sb)
         : library_(&library), sb_(&sb) {}
 
     /// Binds the generator client to a live runtime only.
-    explicit OsbGenerator(sdk::OsbRuntime& sb) : library_(nullptr), sb_(&sb) {}
+    explicit Generator(sdk::Runtime& sb) : library_(nullptr), sb_(&sb) {}
 
     /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
     Json active_context(const GeneratorTimelineInfoOptions& options) {
@@ -11036,14 +11036,14 @@ public:
 
 private:
     const Library* library_ = nullptr;
-    sdk::OsbRuntime* sb_;
+    sdk::Runtime* sb_;
 };
 
 /// The osb_client `Sprite` client bound to a live runtime.
 class Sprite {
 public:
     /// Binds the sprite client to a runtime and a layer/sprite handle pair.
-    Sprite(sdk::OsbRuntime& sb, int layer, int sprite)
+    Sprite(sdk::Runtime& sb, int layer, int sprite)
         : sb_(&sb), layer_(layer), sprite_(sprite) {}
 
     /// The layer handle index.
@@ -11148,7 +11148,7 @@ public:
     }
 
 protected:
-    sdk::OsbRuntime* sb_;
+    sdk::Runtime* sb_;
     int layer_;
     int sprite_;
 };
@@ -11189,7 +11189,7 @@ public:
 class Sample {
 public:
     /// Binds the sample client to a runtime and a layer/sample handle pair.
-    Sample(sdk::OsbRuntime& sb, int layer = 0, int sample = 0)
+    Sample(sdk::Runtime& sb, int layer = 0, int sample = 0)
         : sb_(&sb), layer_(layer), sample_(sample) {}
 
     /// The layer handle index.
@@ -11220,7 +11220,7 @@ public:
     }
 
 private:
-    sdk::OsbRuntime* sb_;
+    sdk::Runtime* sb_;
     int layer_;
     int sample_;
 };
@@ -11229,7 +11229,7 @@ private:
 class Group {
 public:
     /// Binds the group client to a runtime and a group handle.
-    Group(sdk::OsbRuntime& sb, int handle) : sb_(&sb), handle_(handle) {}
+    Group(sdk::Runtime& sb, int handle) : sb_(&sb), handle_(handle) {}
 
     /// Record a depth index on the group for ordering diagnostics and exports.
     void add_index(const GroupAddIndexOptions& options) {
@@ -11374,7 +11374,7 @@ public:
     }
 
 private:
-    sdk::OsbRuntime* sb_;
+    sdk::Runtime* sb_;
     int handle_;
 };
 
@@ -11382,7 +11382,7 @@ private:
 class Layer {
 public:
     /// Binds the layer client to a runtime and a layer handle.
-    Layer(sdk::OsbRuntime& sb, int handle) : sb_(&sb), handle_(handle) {}
+    Layer(sdk::Runtime& sb, int handle) : sb_(&sb), handle_(handle) {}
 
     /// Record a depth index on the layer or group for ordering diagnostics and exports.
     void add_index(const GroupAddIndexOptions& options) {
@@ -11489,19 +11489,19 @@ public:
     }
 
 private:
-    sdk::OsbRuntime* sb_;
+    sdk::Runtime* sb_;
     int handle_;
 };
 
 /// A live storyboard runtime: the osb_client entry point for the handle-bound clients.
-class OsbRuntime {
+class Runtime {
 public:
     /// Creates a live runtime with the given storyboard resolution.
-    explicit OsbRuntime(const Library& library, double width = 640.0, double height = 480.0)
+    explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
         : library_(&library), native_(library, width, height) {}
 
     /// The osb_client generator client bound to this runtime.
-    OsbGenerator generator() { return OsbGenerator(*library_, native_); }
+    Generator generator() { return Generator(*library_, native_); }
 
     /// The osb_client audio client bound to this runtime.
     Audio audio() { return Audio(*library_, native_); }
@@ -11537,11 +11537,11 @@ public:
     Sample sample(int layer, int sample) { return Sample(native_, layer, sample); }
 
     /// The underlying hand-written runtime.
-    sdk::OsbRuntime& native() { return native_; }
+    sdk::Runtime& native() { return native_; }
 
 private:
     const Library* library_;
-    sdk::OsbRuntime native_;
+    sdk::Runtime native_;
 };
 
 namespace detail {
@@ -11549,7 +11549,7 @@ namespace detail {
 /// Owns a storyboard runtime for one callback scope.
 struct StoryboardRuntimeGuard {
     /// The runtime to manage.
-    OsbRuntime* runtime;
+    Runtime* runtime;
     /// Whether to delete the runtime on scope exit.
     bool dispose;
     /// Deletes the runtime when dispose is true.
@@ -11567,9 +11567,9 @@ struct StoryboardRuntimeGuard {
 /// `callback` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
-    -> decltype(callback(std::declval<OsbRuntime&>())) {
+    -> decltype(callback(std::declval<Runtime&>())) {
     detail::StoryboardRuntimeGuard guard{
-        new OsbRuntime(library, options.width, options.height),
+        new Runtime(library, options.width, options.height),
         options.dispose,
     };
     return callback(*guard.runtime);
@@ -11579,7 +11579,7 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
 /// afterwards, including when `callback` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, Callback&& callback)
-    -> decltype(callback(std::declval<OsbRuntime&>())) {
+    -> decltype(callback(std::declval<Runtime&>())) {
     return create_storyboard(library, sdk::StoryboardOptions{}, std::forward<Callback>(callback));
 }
 

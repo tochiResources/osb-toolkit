@@ -17,7 +17,7 @@ export function generateJava(): void {
         'groupId=moe.tochi,artifactId=osbtk-sdk,invokerPackage=moe.tochi.osbtk,apiPackage=moe.tochi.osbtk.api,modelPackage=moe.tochi.osbtk.model,library=okhttp-gson,hideGenerationTimestamp=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
     });
 
-    // The hand-written `osbTK.java`/`OsbRuntime.java`/`bridge/**` stay; the
+    // The hand-written `osbTK.java`/`Runtime.java`/`bridge/**` stay; the
     // generated `api`/`model` trees are replaced (stale files removed) and
     // the generated supporting files are copied over.
     const generated = join(out, 'src', 'main', 'java', 'moe', 'tochi', 'osbtk');

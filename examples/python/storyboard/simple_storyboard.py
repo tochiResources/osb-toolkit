@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import OSU, create_temp_root, remove_tree, sb_layer, write_text
 
-from osbtk import OsbRuntime, StoryboardOptions, create_storyboard, osb
+from osbtk import Runtime, StoryboardOptions, create_storyboard, osb
 from osbtk.client.options import (
     CommandOptions,
     CreateAnimationOptions,
@@ -32,7 +32,7 @@ from osbtk.client.options import (
 from osbtk.models import CubicBezierEasing, Easing, OsbLoopType, OsbOrigin, Vector2
 
 
-def author(sb: OsbRuntime) -> None:
+def author(sb: Runtime) -> None:
     background = sb_layer(sb, "Background")
     backdrop = background.create_sprite(
         CreateSpriteOptions(
@@ -130,7 +130,7 @@ def main() -> None:
     root = create_temp_root("simple-storyboard")
     try:
 
-        def run(sb: OsbRuntime) -> None:
+        def run(sb: Runtime) -> None:
             author(sb)
 
             # Inspect the live model and handles.

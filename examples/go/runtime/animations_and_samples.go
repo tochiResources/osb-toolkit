@@ -12,14 +12,14 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
 
 		foreground, err := sb.GetLayer("Foreground")
 		if err != nil {
@@ -99,10 +99,10 @@ func main() {
 			},
 			"sample": map[string]any{"info": sampleInfo.Path, "line": sampleLine},
 			"guards": []bool{
-				osbRuntime.IsAnimation(animation),
-				osbRuntime.IsSample(sample),
-				osbRuntime.IsSprite(animation),
-				osbRuntime.IsSample(sample2),
+				osbClientRuntime.IsAnimation(animation),
+				osbClientRuntime.IsSample(sample),
+				osbClientRuntime.IsSprite(animation),
+				osbClientRuntime.IsSample(sample2),
 			},
 		})
 		return nil

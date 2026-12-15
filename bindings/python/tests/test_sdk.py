@@ -12,8 +12,8 @@ from typing import Any
 
 from osbtk import (
     Disposable,
-    OsbGenerator,
-    OsbRuntime,
+    Generator,
+    Runtime,
     StoryboardOptions,
     create_storyboard,
     osb,
@@ -97,7 +97,7 @@ class SdkTests(unittest.TestCase):
         self.assertAlmostEqual(osb.core.apply_easing("InQuad", 0.5), 0.25, places=6)
 
     def test_drives_the_storyboard_through_the_generated_client(self) -> None:
-        sb = OsbRuntime()
+        sb = Runtime()
         try:
             handle = sb._layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/dot.png", origin="Centre")
@@ -122,9 +122,9 @@ class SdkTests(unittest.TestCase):
             sb.close()
 
     def test_create_storyboard_scopes_and_closes_the_runtime(self) -> None:
-        captured: dict[str, OsbRuntime] = {}
+        captured: dict[str, Runtime] = {}
 
-        def author(sb: OsbRuntime) -> Any:
+        def author(sb: Runtime) -> Any:
             captured["sync"] = sb
             sb._layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/dot.png", origin="Centre")
@@ -136,7 +136,7 @@ class SdkTests(unittest.TestCase):
         self.assertEqual(len(foreground.sprites), 1)
         self.assertTrue(captured["sync"].closed)
 
-        def author_with_options(sb: OsbRuntime) -> None:
+        def author_with_options(sb: Runtime) -> None:
             captured["options"] = sb
             sb._layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/custom.png", origin="Centre")
@@ -146,7 +146,7 @@ class SdkTests(unittest.TestCase):
 
         create_storyboard(StoryboardOptions(width=800, height=600), author_with_options)
 
-        def fail(sb: OsbRuntime) -> None:
+        def fail(sb: Runtime) -> None:
             captured["throw"] = sb
             raise ValueError("callback failure")
 
@@ -154,7 +154,7 @@ class SdkTests(unittest.TestCase):
             create_storyboard(fail)
         self.assertTrue(captured["throw"].closed)
 
-        async def reject(sb: OsbRuntime) -> None:
+        async def reject(sb: Runtime) -> None:
             captured["reject"] = sb
             raise RuntimeError("async failure")
 
@@ -163,9 +163,9 @@ class SdkTests(unittest.TestCase):
         self.assertTrue(captured["reject"].closed)
 
     def test_create_storyboard_can_leave_the_runtime_open(self) -> None:
-        kept: dict[str, OsbRuntime] = {}
+        kept: dict[str, Runtime] = {}
 
-        def author(sb: OsbRuntime) -> Any:
+        def author(sb: Runtime) -> Any:
             kept["sync"] = sb
             sb._layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/kept.png", origin="Centre")
@@ -179,7 +179,7 @@ class SdkTests(unittest.TestCase):
         kept["sync"].close()
         self.assertTrue(kept["sync"].closed)
 
-        def fail(sb: OsbRuntime) -> None:
+        def fail(sb: Runtime) -> None:
             kept["throw"] = sb
             raise ValueError("kept failure")
 
@@ -189,7 +189,7 @@ class SdkTests(unittest.TestCase):
         kept["throw"].close()
 
     def test_rolls_back_and_commits_transactions(self) -> None:
-        sb = OsbRuntime()
+        sb = Runtime()
         try:
             sb.begin_transaction()
             sb._layer.create_sprite(
@@ -209,7 +209,7 @@ class SdkTests(unittest.TestCase):
             sb.close()
 
     def test_drives_the_handle_bound_osb_client(self) -> None:
-        sb = OsbRuntime()
+        sb = Runtime()
         try:
             handle = sb.generator.get_layer("Foreground")
             layer = OsbClientLayer(sb._layer, sb.sprite, handle)
@@ -251,7 +251,7 @@ class SdkTests(unittest.TestCase):
         from osbtk.client.options import GeneratorObjectOptions, LayerHandleOptions
         from osbtk.models import OsbLayer
 
-        sb = OsbRuntime()
+        sb = Runtime()
         try:
             lyrics = sb.get_layer("Lyrics", OsbLayer.OVERLAY)
             lyrics.create_sprite("sb/lyrics.png", "Centre")
@@ -311,7 +311,7 @@ class SdkTests(unittest.TestCase):
             sb.close()
 
     def test_drives_typed_animation_and_sample_handles(self) -> None:
-        sb = OsbRuntime()
+        sb = Runtime()
         try:
             handle = sb.generator.get_layer("Foreground")
             layer = OsbClientLayer(sb._layer, sb.sprite, handle)
@@ -381,7 +381,7 @@ class SdkTests(unittest.TestCase):
         from osbtk.models import CubicBezierEasing
 
         self.assertEqual(CubicBezierEasing(0.42, 0.0, 0.58, 1.0).x2, 0.58)
-        sb = OsbRuntime()
+        sb = Runtime()
         try:
             layer = OsbClientLayer(sb._layer, sb.sprite, sb.generator.get_layer("Foreground"))
             sprite = layer.create_sprite(CreateSpriteOptions(path="sb/dot.png", origin="Centre"))
@@ -540,7 +540,7 @@ class SdkTests(unittest.TestCase):
             osb.media.info("does-not-exist.mp4")
 
     def test_runs_a_generator_backed_effect(self) -> None:
-        class Pulse(OsbGenerator):
+        class Pulse(Generator):
             def generate(self) -> None:
                 self.create_sprite("Foreground", "sb/dot.png", "Centre")
 
@@ -554,7 +554,7 @@ class SdkTests(unittest.TestCase):
     def test_authors_a_sprite_through_the_facade(self) -> None:
         captured = []
 
-        class Effect(OsbGenerator):
+        class Effect(Generator):
             def generate(self) -> None:
                 layer = self.get_layer("Foreground")
                 sprite = layer.create_sprite("sb/dot.png", "Centre")
@@ -576,7 +576,7 @@ class SdkTests(unittest.TestCase):
     def test_animates_and_samples_a_sprite_anchor(self) -> None:
         captured = []
 
-        class Effect(OsbGenerator):
+        class Effect(Generator):
             def generate(self) -> None:
                 layer = self.get_layer("Foreground")
                 sprite = layer.create_sprite("sb/dot.png", "Centre")
@@ -594,7 +594,7 @@ class SdkTests(unittest.TestCase):
     def test_reads_back_the_built_storyboard(self) -> None:
         captured = []
 
-        class Effect(OsbGenerator):
+        class Effect(Generator):
             def generate(self) -> None:
                 layer = self.get_layer("Foreground")
                 sprite = layer.create_sprite("sb/dot.png", "Centre")
@@ -621,7 +621,7 @@ class SdkTests(unittest.TestCase):
     def test_nests_groups_through_the_facade(self) -> None:
         captured = []
 
-        class Effect(OsbGenerator):
+        class Effect(Generator):
             def generate(self) -> None:
                 group = self.get_layer("Group")
                 group.create_sprite("sb/group.png", "Centre")
@@ -646,7 +646,7 @@ class SdkTests(unittest.TestCase):
     def test_applies_group_transforms_to_descendant_sprites(self) -> None:
         captured = []
 
-        class Effect(OsbGenerator):
+        class Effect(Generator):
             def generate(self) -> None:
                 foreground = self.get_layer("Foreground")
                 group = foreground.create_group()
@@ -885,7 +885,7 @@ class SdkTests(unittest.TestCase):
         self.assertAlmostEqual(anchor["z"], 42.0, 6)
 
     def test_exports_a_live_storyboard_model_and_round_trips(self) -> None:
-        class Rich(OsbGenerator):
+        class Rich(Generator):
             def generate(self) -> None:
                 layer = self.get_layer("Foreground")
                 dot = layer.create_sprite("sb/dot.png", "Centre", {"x": 320.0, "y": 240.0})
@@ -926,7 +926,7 @@ class SdkTests(unittest.TestCase):
             self.assertGreater(flat.stats.loops_flattened, 0)
             self.assertGreater(flat.stats.triggers_flattened, 0)
 
-            sb = OsbRuntime()
+            sb = Runtime()
             try:
                 sb._native.import_osb(result.osb)
                 reimported = sb.generator.storyboard()

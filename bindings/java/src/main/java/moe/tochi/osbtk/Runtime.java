@@ -16,22 +16,22 @@ import okhttp3.OkHttpClient;
  * through the bridge transport; {@link #close()} releases the native runtime (a
  * {@link Cleaner} frees it as a fallback if you forget).
  */
-public final class OsbRuntime implements AutoCloseable {
+public final class Runtime implements AutoCloseable {
     private static final Cleaner CLEANER = Cleaner.create();
 
     private final Cleaner.Cleanable cleanable;
     private final MemorySegment handle;
-    private final moe.tochi.osbtk.client.runtime.OsbGenerator generator;
+    private final moe.tochi.osbtk.client.runtime.Generator generator;
     private final LayerAPI layerApi;
     private final SpriteAPI sprite;
     private final moe.tochi.osbtk.client.runtime.Audio audio;
     private volatile boolean closed;
 
-    public OsbRuntime() {
+    public Runtime() {
         this(640, 480);
     }
 
-    public OsbRuntime(double width, double height) {
+    public Runtime(double width, double height) {
         MemorySegment handle = NativeBridge.runtimeNew(width, height);
         this.handle = handle;
         this.cleanable = CLEANER.register(this, new NativeState(handle));
@@ -43,14 +43,14 @@ public final class OsbRuntime implements AutoCloseable {
                         .build();
         ApiClient apiClient = new ApiClient(httpClient);
         apiClient.setBasePath("http://osbtk.invalid");
-        this.generator = new moe.tochi.osbtk.client.runtime.OsbGenerator(new GeneratorAPI(apiClient));
+        this.generator = new moe.tochi.osbtk.client.runtime.Generator(new GeneratorAPI(apiClient));
         this.layerApi = new LayerAPI(apiClient);
         this.sprite = new SpriteAPI(apiClient);
         this.audio = new moe.tochi.osbtk.client.runtime.Audio(new AudioAPI(apiClient));
     }
 
     /** The OsbClient generator client bound to this runtime. */
-    public moe.tochi.osbtk.client.runtime.OsbGenerator generator() {
+    public moe.tochi.osbtk.client.runtime.Generator generator() {
         return generator;
     }
 

@@ -5,7 +5,7 @@ import java.nio.file.Path;
 import java.util.Map;
 
 import moe.tochi.osbtk.ApiException;
-import moe.tochi.osbtk.OsbRuntime;
+import moe.tochi.osbtk.Runtime;
 import moe.tochi.osbtk.StoryboardOptions;
 import moe.tochi.osbtk.api.DiagnosticsAPI;
 import moe.tochi.osbtk.api.OptimizeAPI;
@@ -36,12 +36,12 @@ import shared.Examples;
 
 /** A runnable minimal storyboard authored through the scoped Java runtime client. */
 final class SimpleStoryboard {
-    private static Layer boundLayer(OsbRuntime sb, String name) throws ApiException {
+    private static Layer boundLayer(Runtime sb, String name) throws ApiException {
         return new Layer(
                 sb.layerApi(), sb.sprite(), sb.generator().getLayer(name));
     }
 
-    public static void generate(OsbRuntime sb) throws ApiException {
+    public static void generate(Runtime sb) throws ApiException {
         Layer background = boundLayer(sb, "Background");
         Sprite backdrop =
                 background.createSprite(

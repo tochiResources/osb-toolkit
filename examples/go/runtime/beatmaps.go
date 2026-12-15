@@ -26,7 +26,7 @@ func main() {
 		panic(err)
 	}
 
-	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
 
 		client, err := clientkit.New()
 		if err != nil {

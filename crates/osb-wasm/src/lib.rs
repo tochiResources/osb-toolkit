@@ -1,5 +1,5 @@
 //! `wasm-bindgen` surface over the osbTK JSON runtime bridge. It mirrors `crates/osb-native` - `version`, `bake3d`, `exec` and a
-//! `OsbRuntime` class - so the same engine drives JavaScript/TypeScript in the
+//! `Runtime` class - so the same engine drives JavaScript/TypeScript in the
 //! browser and Node.
 
 use osb_native::{bake_to_json, exec as exec_bridge, runtime_exec, OsbTKRuntime};
@@ -25,15 +25,15 @@ pub fn exec_bridge_js(request_json: &str) -> String {
 
 /// A live runtime (storyboard + context) - the storyboard API.
 #[wasm_bindgen]
-pub struct OsbRuntime {
+pub struct Runtime {
     inner: OsbTKRuntime,
 }
 
 #[wasm_bindgen]
-impl OsbRuntime {
+impl Runtime {
     #[wasm_bindgen(constructor)]
-    pub fn new(width: f64, height: f64) -> OsbRuntime {
-        OsbRuntime {
+    pub fn new(width: f64, height: f64) -> Runtime {
+        Runtime {
             inner: OsbTKRuntime::new(width as f32, height as f32),
         }
     }
@@ -43,6 +43,9 @@ impl OsbRuntime {
     pub fn exec(&mut self, request_json: &str) -> String {
         runtime_exec(&mut self.inner, request_json)
     }
+
+    /// Releases the runtime. Consumes the handle so it cannot be used again.
+    pub fn dispose(self) {}
 }
 
 // -- File operations (osb-io / osb-io-wasm) --------------------------------

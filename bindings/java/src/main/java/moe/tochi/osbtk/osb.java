@@ -668,7 +668,7 @@ public final class osb {
                 StoryboardOptions options, StoryboardAction action) throws Exception {
             java.util.Objects.requireNonNull(options, "options");
             java.util.Objects.requireNonNull(action, "action");
-            OsbRuntime sb = new OsbRuntime(options.width, options.height);
+            Runtime sb = new Runtime(options.width, options.height);
             try {
                 action.accept(sb);
                 return sb.generator().storyboard();
@@ -1477,16 +1477,16 @@ public final class osb {
      * A storyboard generator (the {@code StoryboardObjectGenerator} equivalent).
      * Subclass it and override {@link #generate()}.
      */
-    public abstract static class OsbGenerator implements AutoCloseable {
+    public abstract static class Generator implements AutoCloseable {
         /** The live storyboard runtime. */
-        public final OsbRuntime sb;
+        public final Runtime sb;
 
-        protected OsbGenerator() {
+        protected Generator() {
             this(640.0, 480.0);
         }
 
-        protected OsbGenerator(double width, double height) {
-            this.sb = new OsbRuntime(width, height);
+        protected Generator(double width, double height) {
+            this.sb = new Runtime(width, height);
         }
 
         /** {@code CreateSprite}. */

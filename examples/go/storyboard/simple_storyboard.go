@@ -17,21 +17,21 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
 
 		client, err := clientkit.New()
 		if err != nil {
 			panic(err)
 		}
 
-		command := func(sprite *osbRuntime.Sprite, opts options.CommandOptions) {
+		command := func(sprite *osbClientRuntime.Sprite, opts options.CommandOptions) {
 			if _, err := sprite.Command(ctx, opts); err != nil {
 				panic(err)
 			}

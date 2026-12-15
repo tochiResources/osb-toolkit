@@ -6,16 +6,16 @@ namespace tochiRes.osbTK;
 /// <summary>
 /// A storyboard generator (the <c>StoryboardObjectGenerator</c> equivalent).
 /// Subclass it, override <see cref="Generate"/> and drive the storyboard through
-/// the effect-script API exposed by <see cref="osb.Storyboarding.OsbRuntime"/>.
+/// the effect-script API exposed by <see cref="osb.Storyboarding.Runtime"/>.
 /// </summary>
-public abstract class OsbGenerator : IOsbGenerator
+public abstract class Generator : IGenerator
 {
     /// <summary>The live storyboard runtime.</summary>
-    public osb.Storyboarding.OsbRuntime Sb { get; }
+    public osb.Storyboarding.Runtime Sb { get; }
 
     /// <summary>Creates a generator for a storyboard of the given resolution.</summary>
-    protected OsbGenerator(double width = 640, double height = 480) =>
-        Sb = new osb.Storyboarding.OsbRuntime(width, height);
+    protected Generator(double width = 640, double height = 480) =>
+        Sb = new osb.Storyboarding.Runtime(width, height);
 
     /// <summary>Resolves or creates a layer by name.</summary>
     public Client.Runtime.Layer GetLayer(string name, OsbLayer? osbLayer = null) =>

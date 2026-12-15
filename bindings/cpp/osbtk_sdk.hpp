@@ -1642,9 +1642,9 @@ public:
 };
 
 /// A live storyboard runtime bound to a native handle.
-class OsbRuntime {
+class Runtime {
 public:
-    OsbRuntime(const Library& library, double width = 640.0, double height = 480.0)
+    Runtime(const Library& library, double width = 640.0, double height = 480.0)
         : native_(library, width, height) {}
 
     Handle create_sprite(const std::string& layer, const std::string& path, OsbOrigin origin = OsbOrigin::Centre) {
@@ -1705,7 +1705,7 @@ public:
     bool rollback_transaction() { return call("Generator.rollbackTransaction", "{}").at("value").boolean(); }
 
 private:
-    osbtk::OsbRuntime native_;
+    osbtk::Runtime native_;
 
     static std::string vec(Vector2 value) {
         return "{\"x\":" + detail::number(value.x) + ",\"y\":" + detail::number(value.y) + "}";
@@ -1734,7 +1734,7 @@ namespace detail {
 /// Owns a storyboard runtime for one callback scope.
 struct StoryboardRuntimeGuard {
     /// The runtime to manage.
-    OsbRuntime* runtime;
+    Runtime* runtime;
     /// Whether to delete the runtime on scope exit.
     bool dispose;
     /// Deletes the runtime when `dispose` is true.
@@ -1763,9 +1763,9 @@ struct StoryboardOptions {
 /// `callback` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, const StoryboardOptions& options, Callback&& callback)
-    -> decltype(callback(std::declval<OsbRuntime&>())) {
+    -> decltype(callback(std::declval<Runtime&>())) {
     detail::StoryboardRuntimeGuard guard{
-        new OsbRuntime(library, options.width, options.height),
+        new Runtime(library, options.width, options.height),
         options.dispose,
     };
     return callback(*guard.runtime);
@@ -1775,14 +1775,14 @@ auto create_storyboard(const Library& library, const StoryboardOptions& options,
 /// afterwards, including when `callback` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, Callback&& callback)
-    -> decltype(callback(std::declval<OsbRuntime&>())) {
+    -> decltype(callback(std::declval<Runtime&>())) {
     return create_storyboard(library, StoryboardOptions{}, std::forward<Callback>(callback));
 }
 
 /// A storyboard sprite (`OsbSprite`).
 class Sprite {
 public:
-    Sprite(OsbRuntime& sb, int layer, int sprite) : sb_(&sb), layer_(layer), sprite_(sprite) {}
+    Sprite(Runtime& sb, int layer, int sprite) : sb_(&sb), layer_(layer), sprite_(sprite) {}
 
     /// The sprite's initial state and metadata.
     Json info() { return sb_->exec("Sprite.info", handle_json()); }
@@ -2158,7 +2158,7 @@ private:
                + ",\"b\":" + detail::number(value.b) + ",\"a\":" + detail::number(value.a) + "}";
     }
 
-    OsbRuntime* sb_;
+    Runtime* sb_;
     int layer_;
     int sprite_;
 };
@@ -2166,7 +2166,7 @@ private:
 /// A storyboard layer or group container. The handle is implicit.
 class Layer {
 public:
-    Layer(OsbRuntime& sb, std::string name, int handle)
+    Layer(Runtime& sb, std::string name, int handle)
         : sb_(&sb), name_(std::move(name)), handle_(handle) {}
 
     /// `CreateSprite`.
@@ -2237,16 +2237,16 @@ public:
     const std::string& name() const { return name_; }
 
 private:
-    OsbRuntime* sb_;
+    Runtime* sb_;
     std::string name_;
     int handle_;
 };
 
 /// A storyboard generator (the `StoryboardObjectGenerator` equivalent).
 /// Subclass it and override `generate`.
-class OsbGenerator {
+class Generator {
 public:
-    explicit OsbGenerator(const Library& library, double width = 640.0, double height = 480.0)
+    explicit Generator(const Library& library, double width = 640.0, double height = 480.0)
         : sb_(library, width, height) {}
 
     /// `CreateSprite`.
@@ -2333,15 +2333,15 @@ public:
     Json storyboard() { return sb_.storyboard(); }
 
     /// The underlying runtime (for command authoring).
-    OsbRuntime& sb() { return sb_; }
+    Runtime& sb() { return sb_; }
 
     /// `Generate`: build the storyboard.
     virtual void generate() = 0;
 
-    virtual ~OsbGenerator() = default;
+    virtual ~Generator() = default;
 
 private:
-    OsbRuntime sb_;
+    Runtime sb_;
 };
 
 }  // namespace osbtk::sdk

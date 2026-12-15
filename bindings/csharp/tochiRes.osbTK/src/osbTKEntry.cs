@@ -8,7 +8,7 @@ namespace tochiRes.osbTK;
 /// <summary>
 /// The osb SDK entry point. The OsbClient generated clients are the primary surface;
 /// the hand-written pieces are only the domain conveniences the contract cannot
-/// express: <see cref="Storyboarding"/> (the effect <see cref="Storyboarding.OsbRuntime"/>,
+/// express: <see cref="Storyboarding"/> (the effect <see cref="Storyboarding.Runtime"/>,
 /// its parsing helpers and the 2D command helpers), <see cref="Storyboarding3d"/>
 /// (the 3D keyframe helpers), <see cref="Scene3d"/> (3D scene generation) and
 /// <see cref="Helpers"/> (the shared motion-graphics helpers).
@@ -92,8 +92,8 @@ public static partial class osb
     public static Client.Runtime.Mesh2d Mesh2d { get; } =
         new(new Mesh2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
-    /// <summary>The generated OsbClient OsbGenerator client.</summary>
-    public static Client.Runtime.OsbGenerator GeneratorClient { get; } =
+    /// <summary>The generated OsbClient Generator client.</summary>
+    public static Client.Runtime.Generator GeneratorClient { get; } =
         new(new GeneratorAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
     /// <summary>The 2D object-value client.</summary>

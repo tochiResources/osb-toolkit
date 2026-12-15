@@ -3,7 +3,7 @@ use crate::audio::AudioBuffer;
 use crate::context::Context;
 use crate::mapset::Beatmap;
 use crate::render::{render, Concurrency, RenderOptions};
-use crate::storyboarding::{Effect, OsbRuntime, Storyboard};
+use crate::storyboarding::{Effect, Runtime, Storyboard};
 
 /// Owns an effect's context and built storyboard, and renders frames.
 ///
@@ -60,9 +60,9 @@ impl EffectInstance {
 
     /// A mutable authoring view over the storyboard and context; invalidates the
     /// build cache.
-    pub fn sb_mut(&mut self) -> OsbRuntime<'_> {
+    pub fn sb_mut(&mut self) -> Runtime<'_> {
         self.built = false;
-        OsbRuntime::new(&mut self.storyboard, &mut self.context)
+        Runtime::new(&mut self.storyboard, &mut self.context)
     }
 
     /// Mutable access to the effect, for applying host parameter values before build.

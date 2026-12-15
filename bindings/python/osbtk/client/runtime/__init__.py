@@ -4,7 +4,7 @@ from .beatmap import Beatmap
 from .camera2d import Camera2d
 from .camera3d import Camera3d
 from .control_point import ControlPoint
-from .osb_generator import OsbGenerator
+from .generator import Generator
 from .group import Group
 from .helpers import Helpers
 from .layer import Layer
@@ -25,4 +25,4 @@ from .triangle2d import Triangle2d
 from .triangle3d import Triangle3d
 from .world import World
 
-__all__ = ["Animation", "Audio", "Beatmap", "Camera2d", "Camera3d", "ControlPoint", "OsbGenerator", "Group", "Helpers", "Layer", "Line2d", "Line3d", "Mesh2d", "Mesh3d", "Node2d", "Node3d", "Object2d", "Object3d", "Sample", "Scene2d", "Scene3d", "Sprite", "TimelineContext", "Triangle2d", "Triangle3d", "World"]
+__all__ = ["Animation", "Audio", "Beatmap", "Camera2d", "Camera3d", "ControlPoint", "Generator", "Group", "Helpers", "Layer", "Line2d", "Line3d", "Mesh2d", "Mesh3d", "Node2d", "Node3d", "Object2d", "Object3d", "Sample", "Scene2d", "Scene3d", "Sprite", "TimelineContext", "Triangle2d", "Triangle3d", "World"]

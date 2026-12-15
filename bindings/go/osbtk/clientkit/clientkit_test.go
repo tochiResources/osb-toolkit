@@ -26,8 +26,8 @@ func newClient(t *testing.T) *clientkit.Client {
 
 func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	ctx := context.Background()
-	var captured *clientkit.OsbRuntime
-	err := clientkit.CreateStoryboard(func(instance *clientkit.OsbRuntime) error {
+	var captured *clientkit.Runtime
+	err := clientkit.CreateStoryboard(func(instance *clientkit.Runtime) error {
 		captured = instance
 		layer, err := instance.GetLayer("Foreground")
 		if err != nil {
@@ -46,10 +46,10 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed after clientkit.CreateStoryboard")
 	}
 
-	var custom *clientkit.OsbRuntime
+	var custom *clientkit.Runtime
 	err = clientkit.CreateStoryboardWithOptions(
 		clientkit.StoryboardOptions{Width: 800, Height: 600},
-		func(instance *clientkit.OsbRuntime) error {
+		func(instance *clientkit.Runtime) error {
 			custom = instance
 			return nil
 		},
@@ -61,9 +61,9 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed after CreateStoryboardWithOptions")
 	}
 
-	var throwing *clientkit.OsbRuntime
+	var throwing *clientkit.Runtime
 	sentinel := errors.New("callback failure")
-	err = clientkit.CreateStoryboard(func(instance *clientkit.OsbRuntime) error {
+	err = clientkit.CreateStoryboard(func(instance *clientkit.Runtime) error {
 		throwing = instance
 		return sentinel
 	})
@@ -75,10 +75,10 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	}
 
 	keepDispose := false
-	var kept *clientkit.OsbRuntime
+	var kept *clientkit.Runtime
 	err = clientkit.CreateStoryboardWithOptions(
 		clientkit.StoryboardOptions{Width: 640, Height: 480, Dispose: &keepDispose},
-		func(instance *clientkit.OsbRuntime) error {
+		func(instance *clientkit.Runtime) error {
 			kept = instance
 			var disposable clientkit.Disposable = instance
 			_ = disposable
@@ -96,10 +96,10 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed manually")
 	}
 
-	var keptOnError *clientkit.OsbRuntime
+	var keptOnError *clientkit.Runtime
 	err = clientkit.CreateStoryboardWithOptions(
 		clientkit.StoryboardOptions{Dispose: &keepDispose},
-		func(instance *clientkit.OsbRuntime) error {
+		func(instance *clientkit.Runtime) error {
 			keptOnError = instance
 			return sentinel
 		},
@@ -412,7 +412,7 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 
 func TestResolvesLayersThroughGetLayer(t *testing.T) {
 	ctx := context.Background()
-	sb, err := clientkit.NewOsbRuntime(640, 480)
+	sb, err := clientkit.NewRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -515,7 +515,7 @@ func int32Ptr(value int32) *int32    { return &value }
 
 func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	ctx := context.Background()
-	sb, err := clientkit.NewOsbRuntime(640, 480)
+	sb, err := clientkit.NewRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -625,7 +625,7 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 
 func TestTypedInt64RandomAndReservedOperations(t *testing.T) {
 	ctx := context.Background()
-	sb, err := clientkit.NewOsbRuntime(640, 480)
+	sb, err := clientkit.NewRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}

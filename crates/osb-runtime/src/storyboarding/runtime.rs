@@ -1040,15 +1040,15 @@ impl SpriteTarget for &String {
 /// The two halves are separate references, so an effect can hold sprite
 /// references (borrowing the storyboard) while it reads the beatmap or audio.
 /// The storyboard is owned by the caller (the host), not by this view.
-pub struct OsbRuntime<'a> {
+pub struct Runtime<'a> {
     pub storyboard: &'a mut Storyboard,
     pub context: &'a mut Context,
 }
 
-impl<'a> OsbRuntime<'a> {
+impl<'a> Runtime<'a> {
     /// Builds a view over a storyboard and a context.
     pub fn new(storyboard: &'a mut Storyboard, context: &'a mut Context) -> Self {
-        OsbRuntime {
+        Runtime {
             storyboard,
             context,
         }
@@ -1119,7 +1119,7 @@ impl<'a> OsbRuntime<'a> {
 /// `Generate()`'s only output is the storyboard it authors, so `generate`
 /// returns it. It is handed the read-mostly [`Context`] (beatmap, audio, RNG,
 /// resolution) and returns a freshly built [`Storyboard`]; use
-/// [`OsbRuntime::new`] for a view that builds into a storyboard of your choosing.
+/// [`Runtime::new`] for a view that builds into a storyboard of your choosing.
 pub trait Effect {
     fn generate(&mut self, context: &mut Context) -> Storyboard;
 
@@ -1139,7 +1139,7 @@ mod tests {
     use crate::storyboarding::OsbOrigin;
 
     /// The two halves a host owns (context in, storyboard out); the test body
-    /// builds a `OsbRuntime` view over them.
+    /// builds a `Runtime` view over them.
     fn sb(width: f32, height: f32) -> (Storyboard, Context) {
         (Storyboard::new(), Context::new(width, height))
     }
@@ -1147,7 +1147,7 @@ mod tests {
     #[test]
     fn builds_layers_and_sprites() {
         let (mut storyboard, mut context) = sb(1920.0, 1080.0);
-        let mut rt = OsbRuntime::new(&mut storyboard, &mut context);
+        let mut rt = Runtime::new(&mut storyboard, &mut context);
         rt.layer(OsbLayer::Background)
             .create_sprite("sb/bg.png", OsbOrigin::Centre);
         rt.layer(OsbLayer::Foreground)
@@ -1160,7 +1160,7 @@ mod tests {
     fn holds_sprite_while_reading_context() {
         let (mut storyboard, mut context) = sb(1920.0, 1080.0);
         context.set_beatmap(crate::mapset::Beatmap::new());
-        let rt = OsbRuntime::new(&mut storyboard, &mut context);
+        let rt = Runtime::new(&mut storyboard, &mut context);
         // The storyboard and context borrows must be disjoint.
         let sprite = rt
             .storyboard
@@ -1174,7 +1174,7 @@ mod tests {
     #[test]
     fn imports_inline_osb_text() {
         let (mut storyboard, mut context) = sb(1920.0, 1080.0);
-        let mut rt = OsbRuntime::new(&mut storyboard, &mut context);
+        let mut rt = Runtime::new(&mut storyboard, &mut context);
         // A newline means the argument is `.osb` text rather than a file path.
         rt.import_osb("[Events]\nSprite,Pass,Centre,\"sb/x.png\",10,20\n F,0,0,1,0,1\n");
         assert_eq!(rt.storyboard.layer(OsbLayer::Pass).len(), 1);
@@ -1187,7 +1187,7 @@ mod tests {
     #[test]
     fn sprite_handles_do_not_borrow_the_storyboard() {
         let (mut storyboard, mut context) = sb(1920.0, 1080.0);
-        let rt = OsbRuntime::new(&mut storyboard, &mut context);
+        let rt = Runtime::new(&mut storyboard, &mut context);
         let dot = rt.storyboard.create_sprite_at(
             "Dot",
             "sb/x.png",
@@ -1211,7 +1211,7 @@ mod tests {
     #[test]
     fn layer_handles_create_sprites() {
         let (mut storyboard, mut context) = sb(1920.0, 1080.0);
-        let rt = OsbRuntime::new(&mut storyboard, &mut context);
+        let rt = Runtime::new(&mut storyboard, &mut context);
         let layer = rt.storyboard.layer_handle("Spectrum");
         let bar = rt.storyboard.create_sprite_at(
             layer,
@@ -1225,7 +1225,7 @@ mod tests {
     #[test]
     fn create_layer_assigns_osb_layer_and_rejects_duplicates() {
         let (mut storyboard, mut context) = sb(1920.0, 1080.0);
-        let mut rt = OsbRuntime::new(&mut storyboard, &mut context);
+        let mut rt = Runtime::new(&mut storyboard, &mut context);
         let lyrics = rt
             .create_layer("Lyrics", OsbLayer::Overlay)
             .expect("custom layer");
@@ -1254,7 +1254,7 @@ mod tests {
     #[test]
     fn layers_nest_and_reorder() {
         let (mut storyboard, mut context) = sb(1920.0, 1080.0);
-        let rt = OsbRuntime::new(&mut storyboard, &mut context);
+        let rt = Runtime::new(&mut storyboard, &mut context);
         let group = rt.storyboard.layer_handle("Group");
         rt.storyboard
             .create_sprite(group, "sb/group.png", OsbOrigin::Centre);
@@ -1290,7 +1290,7 @@ mod tests {
     #[test]
     fn flush_and_discard() {
         let (mut storyboard, mut context) = sb(1920.0, 1080.0);
-        let rt = OsbRuntime::new(&mut storyboard, &mut context);
+        let rt = Runtime::new(&mut storyboard, &mut context);
         let layer = rt.storyboard.layer_handle("Foreground");
         let keep = rt
             .storyboard
@@ -1321,7 +1321,7 @@ mod tests {
     #[test]
     fn layers_and_indexes() {
         let (mut storyboard, mut context) = sb(1920.0, 1080.0);
-        let rt = OsbRuntime::new(&mut storyboard, &mut context);
+        let rt = Runtime::new(&mut storyboard, &mut context);
         let group_handle = rt.storyboard.layer_handle("Group");
         rt.storyboard.group_mut(group_handle).add_index(4.0);
         rt.storyboard.group_mut(group_handle).add_index(-1.0);
@@ -1340,7 +1340,7 @@ mod tests {
     #[test]
     fn group_transforms_resolve_vector_math_into_children() {
         let (mut storyboard, mut context) = sb(1920.0, 1080.0);
-        let rt = OsbRuntime::new(&mut storyboard, &mut context);
+        let rt = Runtime::new(&mut storyboard, &mut context);
         let layer = rt.storyboard.layer_handle("Foreground");
         let group = rt.storyboard.create_group(layer);
         let dot = rt.storyboard.create_sprite_at(

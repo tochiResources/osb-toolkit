@@ -29,7 +29,7 @@ func main() {
 		panic(err)
 	}
 
-	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
 
 		configured, _, err := sb.Generator.ConfigureContext(ctx, options.GeneratorContextOptions{
 			Name:             shared.Ptr("ExampleEffect"),

@@ -24,7 +24,7 @@ int main() {
 
         const auto audio_frequency = examples::attempt("Audio.getFftFrequency", [&] {
             return osbtk::osb_client::create_storyboard(
-                lib, [&](osbtk::osb_client::OsbRuntime& sb) {
+                lib, [&](osbtk::osb_client::Runtime& sb) {
                     osbtk::osb_client::FftFrequencyOptions options;
                     options.custom_frequency = 800.0;
                     return sb.audio().get_fft_frequency(options);

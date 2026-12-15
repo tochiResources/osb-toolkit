@@ -62,7 +62,7 @@ int main() {
         return fail("easing: " + std::to_string(eased));
     }
 
-    int created = osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::OsbRuntime& sb) {
+    int created = osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::Runtime& sb) {
         return sb.create_sprite("Foreground", "sb/dot.png").sprite;
     });
     if (created < 0) {
@@ -71,7 +71,7 @@ int main() {
     osbtk::sdk::StoryboardOptions options;
     options.width = 800.0;
     options.height = 600.0;
-    int custom = osbtk::sdk::create_storyboard(lib, options, [](osbtk::sdk::OsbRuntime& sb) {
+    int custom = osbtk::sdk::create_storyboard(lib, options, [](osbtk::sdk::Runtime& sb) {
         return sb.sprite_count();
     });
     if (custom != 0) {
@@ -79,8 +79,8 @@ int main() {
     }
     osbtk::sdk::StoryboardOptions keep_options;
     keep_options.dispose = false;
-    osbtk::sdk::OsbRuntime* kept_runtime = nullptr;
-    int kept_count = osbtk::sdk::create_storyboard(lib, keep_options, [&](osbtk::sdk::OsbRuntime& sb) {
+    osbtk::sdk::Runtime* kept_runtime = nullptr;
+    int kept_count = osbtk::sdk::create_storyboard(lib, keep_options, [&](osbtk::sdk::Runtime& sb) {
         kept_runtime = &sb;
         sb.create_sprite("Foreground", "sb/kept.png");
         return sb.sprite_count();
@@ -91,7 +91,7 @@ int main() {
     delete kept_runtime;
     bool callback_threw = false;
     try {
-        osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::OsbRuntime& sb) {
+        osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::Runtime& sb) {
             sb.create_sprite("Foreground", "sb/throw.png");
             throw std::runtime_error("callback failure");
         });
@@ -221,9 +221,9 @@ int main() {
         return fail("media error not surfaced");
     }
 
-    class Pulse : public osbtk::sdk::OsbGenerator {
+    class Pulse : public osbtk::sdk::Generator {
     public:
-        using OsbGenerator::OsbGenerator;
+        using Generator::Generator;
         void generate() override { create_sprite("Foreground", "sb/dot.png"); }
     };
     Pulse effect(lib);
@@ -305,7 +305,7 @@ int main() {
         return fail("in screen bounds");
     }
 
-    osbtk::sdk::OsbRuntime sb(lib);
+    osbtk::sdk::Runtime sb(lib);
     osbtk::sdk::Handle handle = sb.create_sprite("Foreground", "sb/dot.png");
     sb.move(handle, 0.0, 1000.0, {0.0, 0.0}, {100.0, 0.0});
     osbtk::sdk::SpriteState state = sb.sprite_state_at(handle, 500.0);

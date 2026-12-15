@@ -14,7 +14,7 @@ using LayerApi = tochiRes.osbTK.Api.LayerAPI;
 using SampleApi = tochiRes.osbTK.Api.SampleAPI;
 using SpriteApi = tochiRes.osbTK.Api.SpriteAPI;
 
-using NativeOsbRuntime = global::tochiRes.osbTK.Native.OsbRuntime;
+using NativeRuntime = global::tochiRes.osbTK.Native.Runtime;
 
 namespace tochiRes.osbTK;
 
@@ -22,7 +22,7 @@ public static partial class osb
 {
     /// <summary>
     /// The storyboarding library: `.osu`/`.osb` parsing (static) and the
-    /// storyboard <see cref="OsbRuntime"/>.
+    /// storyboard <see cref="Runtime"/>.
     /// </summary>
     public static class Storyboarding
     {
@@ -38,10 +38,10 @@ public static partial class osb
         /// drives the generated clients through the bridge transport. Dispose it
         /// when done (a finalizer frees it as a fallback).
         /// </summary>
-        public class OsbRuntime : IOsbRuntime
+        public class Runtime : IRuntime
         {
-            private readonly NativeOsbRuntime _native;
-            private readonly Client.Runtime.OsbGenerator _generator;
+            private readonly NativeRuntime _native;
+            private readonly Client.Runtime.Generator _generator;
             private readonly Client.Runtime.Audio _audio;
             private readonly LayerApi _layer;
             private readonly SpriteApi _sprite;
@@ -50,11 +50,11 @@ public static partial class osb
             private bool _disposed;
 
             /// <summary>Creates a runtime of the given storyboard resolution.</summary>
-            public OsbRuntime(double width = 640, double height = 480)
+            public Runtime(double width = 640, double height = 480)
             {
-                _native = new NativeOsbRuntime(width, height);
+                _native = new NativeRuntime(width, height);
                 var transport = new osbTKTransport(_native);
-                _generator = new Client.Runtime.OsbGenerator(
+                _generator = new Client.Runtime.Generator(
                     new GeneratorApi(transport, transport, DefaultConfiguration)
                 );
                 _audio = new Client.Runtime.Audio(
@@ -70,7 +70,7 @@ public static partial class osb
             public Client.Runtime.Audio Audio => _audio;
 
             /// <summary>The OsbClient generator/client context bound to this runtime.</summary>
-            public Client.Runtime.OsbGenerator Generator => _generator;
+            public Client.Runtime.Generator Generator => _generator;
 
             /// <summary>The number of sprites on the storyboard.</summary>
             public int SpriteCount => _generator.SpriteCount();
@@ -178,10 +178,10 @@ public static partial class osb
             }
 
             /// <summary>Frees the native runtime if <see cref="Dispose"/> was not called.</summary>
-            ~OsbRuntime() => Dispose();
+            ~Runtime() => Dispose();
         }
 
-        /// <summary>Global options for the runtime initialized by <see cref="CreateStoryboard(Action{OsbRuntime})"/>.</summary>
+        /// <summary>Global options for the runtime initialized by <see cref="CreateStoryboard(Action{Runtime})"/>.</summary>
         public sealed class StoryboardOptions
         {
             /// <summary>The storyboard width in pixels (default <c>640</c>).</summary>
@@ -202,14 +202,14 @@ public static partial class osb
         /// Creates a runtime, runs <paramref name="callback"/> with it and always
         /// disposes the runtime afterwards, including when the callback throws.
         /// </summary>
-        public static void CreateStoryboard(Action<OsbRuntime> callback) =>
+        public static void CreateStoryboard(Action<Runtime> callback) =>
             CreateStoryboard(new StoryboardOptions(), callback);
 
         /// <summary>
         /// Creates a runtime, runs <paramref name="callback"/> with it and always
         /// disposes the runtime afterwards, returning the callback's result.
         /// </summary>
-        public static T CreateStoryboard<T>(Func<OsbRuntime, T> callback) =>
+        public static T CreateStoryboard<T>(Func<Runtime, T> callback) =>
             CreateStoryboard(new StoryboardOptions(), callback);
 
         /// <summary>
@@ -217,11 +217,11 @@ public static partial class osb
         /// <paramref name="callback"/> with it and always disposes the runtime
         /// afterwards, including when the callback throws.
         /// </summary>
-        public static void CreateStoryboard(StoryboardOptions options, Action<OsbRuntime> callback)
+        public static void CreateStoryboard(StoryboardOptions options, Action<Runtime> callback)
         {
             ArgumentNullException.ThrowIfNull(options);
             ArgumentNullException.ThrowIfNull(callback);
-            OsbRuntime sb = new(options.Width, options.Height);
+            Runtime sb = new(options.Width, options.Height);
             try
             {
                 callback(sb);
@@ -240,11 +240,11 @@ public static partial class osb
         /// <paramref name="callback"/> with it and always disposes the runtime
         /// afterwards, returning the callback's result.
         /// </summary>
-        public static T CreateStoryboard<T>(StoryboardOptions options, Func<OsbRuntime, T> callback)
+        public static T CreateStoryboard<T>(StoryboardOptions options, Func<Runtime, T> callback)
         {
             ArgumentNullException.ThrowIfNull(options);
             ArgumentNullException.ThrowIfNull(callback);
-            OsbRuntime sb = new(options.Width, options.Height);
+            Runtime sb = new(options.Width, options.Height);
             try
             {
                 return callback(sb);

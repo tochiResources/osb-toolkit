@@ -33,13 +33,13 @@ public static partial class osb
         public static ParseOsbResult ParseOsb(string text) => Parsing.ParseOsb(text);
 
         /// <summary>
-        /// A live storyboard runtime, reusing <see cref="Storyboarding.OsbRuntime"/>
+        /// A live storyboard runtime, reusing <see cref="Storyboarding.Runtime"/>
         /// (3D effects drive the same storyboard).
         /// </summary>
-        public sealed class OsbRuntime : Storyboarding.OsbRuntime
+        public sealed class Runtime : Storyboarding.Runtime
         {
             /// <summary>Creates a runtime of the given storyboard resolution.</summary>
-            public OsbRuntime(double width = 640, double height = 480)
+            public Runtime(double width = 640, double height = 480)
                 : base(width, height) { }
         }
 

@@ -14,14 +14,14 @@ import {
   OsbLoopType,
   OsbOrigin,
   Parsing,
-  type OsbRuntime,
+  type Runtime,
   createStoryboard,
   osb,
 } from '@tochii/osb-sdk-js';
 
 import { OSU } from '../shared/helpers';
 
-async function author(sb: OsbRuntime): Promise<void> {
+async function author(sb: Runtime): Promise<void> {
   const background = await sb.getLayer('Background');
   const backdrop = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
     x: 320,

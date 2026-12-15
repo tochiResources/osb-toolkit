@@ -82,12 +82,12 @@ void scale_vec(Sprite& sprite, double time, Vector2 value) {
 
 }  // namespace
 
-class SimpleStoryboard : public osbtk::sdk::OsbGenerator {
+class SimpleStoryboard : public osbtk::sdk::Generator {
 public:
-    using OsbGenerator::OsbGenerator;
+    using Generator::Generator;
 
     void generate() override {
-        osbtk::osb_client::OsbGenerator generator(sb());
+        osbtk::osb_client::Generator generator(sb());
 
         auto layer_for = [&](const std::string& name) {
             osbtk::osb_client::LayerHandleOptions options;
@@ -227,7 +227,7 @@ int main() {
         osu_text.text = examples::OSU;
         const osbtk::sdk::Beatmap beatmap = client.parsing.parse_osu(osu_text);
 
-        osbtk::osb_client::OsbGenerator generator(effect.sb());
+        osbtk::osb_client::Generator generator(effect.sb());
         const osbtk::sdk::Json loaded = generator.load_beatmap(osu_text);
         const double beatmap_count = generator.beatmap_count();
 

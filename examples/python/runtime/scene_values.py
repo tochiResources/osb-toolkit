@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from shared.helpers import STATELESS
 
 from osbtk.api.generator_api import GeneratorAPI
-from osbtk.client import OsbGenerator as GeneratorClient
+from osbtk.client import Generator as GeneratorClient
 from osbtk.client.options import (
     GeneratorCameraCreateOptions,
     GeneratorNodeCreateOptions,

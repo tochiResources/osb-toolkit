@@ -40,7 +40,7 @@ from osbtk.client import (
     Core,
     Curve,
     Diagnostics,
-    OsbGenerator as GeneratorClient,
+    Generator as GeneratorClient,
     Image,
     ImageGen,
     Line2d,
@@ -60,11 +60,11 @@ from osbtk.facade import Group, Layer, Sprite
 
 __all__ = [
     "osb",
-    "OsbRuntime",
+    "Runtime",
     "Disposable",
     "StoryboardOptions",
     "create_storyboard",
-    "OsbGenerator",
+    "Generator",
     "Group",
     "Layer",
     "Sprite",
@@ -117,14 +117,14 @@ class Disposable(ABC):
         """Releases the object's native resources."""
 
 
-class OsbRuntime(Disposable):
+class Runtime(Disposable):
     """A live storyboard runtime bound to a native handle."""
 
     def __init__(self, width: float = 640, height: float = 480) -> None:
-        from osbtk._native import OsbRuntime as _NativeOsbRuntime
+        from osbtk._native import Runtime as _NativeRuntime
 
         self._closed = False
-        self._native = _NativeOsbRuntime(width, height)
+        self._native = _NativeRuntime(width, height)
         self.bridge = lambda request: self._native.exec(json.dumps(request))
         client = ApiClient()
         client.rest_client = BridgeRestClient(self._native.exec)
@@ -187,7 +187,7 @@ class OsbRuntime(Disposable):
             raise RuntimeError(response["error"])
         return response
 
-    def __enter__(self) -> "OsbRuntime":
+    def __enter__(self) -> "Runtime":
         return self
 
     def __exit__(self, *_: object) -> None:
@@ -207,8 +207,8 @@ class StoryboardOptions:
 
 
 def create_storyboard(
-    callback_or_options: Callable[[OsbRuntime], Any] | StoryboardOptions,
-    callback: Callable[[OsbRuntime], Any] | None = None,
+    callback_or_options: Callable[[Runtime], Any] | StoryboardOptions,
+    callback: Callable[[Runtime], Any] | None = None,
 ) -> Any:
     """Creates a runtime, runs a callback with it and closes it by default.
 
@@ -229,7 +229,7 @@ def create_storyboard(
     if not callable(body):
         raise TypeError("create_storyboard requires a callback function")
 
-    sb = OsbRuntime(options.width, options.height)
+    sb = Runtime(options.width, options.height)
 
     def close() -> None:
         if options.dispose:
@@ -253,12 +253,12 @@ def create_storyboard(
     return result
 
 
-class OsbGenerator(Disposable):
+class Generator(Disposable):
     """A storyboard generator (the ``StoryboardObjectGenerator`` equivalent).
     Subclass it and override ``generate()``."""
 
     def __init__(self, width: float = 640.0, height: float = 480.0) -> None:
-        self.sb = OsbRuntime(width, height)
+        self.sb = Runtime(width, height)
 
     def create_sprite(self, layer: str, path: str, origin: str = "Centre") -> Any:
         return self.get_layer(layer).create_sprite(path, origin)
@@ -349,7 +349,7 @@ class OsbGenerator(Disposable):
     def close(self) -> None:
         self.sb.close()
 
-    def __enter__(self) -> "OsbGenerator":
+    def __enter__(self) -> "Generator":
         return self
 
     def __exit__(self, *_: object) -> None:
@@ -359,7 +359,7 @@ class OsbGenerator(Disposable):
         raise NotImplementedError
 
 
-def run(effect: OsbGenerator) -> OsbGenerator:
+def run(effect: Generator) -> Generator:
     """Runs an effect's ``generate()`` against a fresh generator."""
     effect.generate()
     return effect

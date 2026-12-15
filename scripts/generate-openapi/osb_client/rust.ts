@@ -31,8 +31,8 @@ const rustOsbClientTags = [
   'Mesh2d',
 ] as const;
 
-/** The handle-bound runtime tags; their clients borrow a `OsbRuntime`. */
-const rustOsbRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite'] as const;
+/** The handle-bound runtime tags; their clients borrow a `Runtime`. */
+const rustRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite'] as const;
 
 function rustTypeName(property: OptionProperty): string {
   const inner =
@@ -259,7 +259,7 @@ function rustBody(tag: string, op: Operation): string {
   }
 }
 
-function rustOsbRuntimeResultType(tag: string, op: Operation): string {
+function rustRuntimeResultType(tag: string, op: Operation): string {
   if (tag === 'Generator' && op.name === 'beatmap') return 'Option<models::Beatmap>';
   if (tag === 'Generator' && op.name === 'controlPointAt') {
     return 'Option<models::ControlPoint>';
@@ -275,7 +275,7 @@ function rustOsbRuntimeResultType(tag: string, op: Operation): string {
   return rustResultType(tag, op);
 }
 
-function rustOsbRuntimeBody(tag: string, op: Operation): string {
+function rustRuntimeBody(tag: string, op: Operation): string {
   const key = `${tag}.${op.name}`;
   switch (key) {
     case 'Generator.beatmap':
@@ -583,8 +583,8 @@ function rustOsbRuntimeBody(tag: string, op: Operation): string {
  */
 function isRustOsbClientOp(tag: string, op: Operation): boolean {
   try {
-    if ((rustOsbRuntimeTags as readonly string[]).includes(tag)) {
-      rustOsbRuntimeBody(tag, op);
+    if ((rustRuntimeTags as readonly string[]).includes(tag)) {
+      rustRuntimeBody(tag, op);
     } else {
       rustBody(tag, op);
     }
@@ -609,7 +609,7 @@ function rustMethod(tag: string, op: Operation, option: OptionModel | undefined)
   )}, Error> {\n        ${rustBody(tag, op)}\n    }`;
 }
 
-function rustOsbRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
+function rustRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
   const args =
@@ -618,10 +618,10 @@ function rustOsbRuntimeMethod(tag: string, op: Operation, option: OptionModel | 
       : hasOptions
         ? `, options: ${option!.name}`
         : '';
-  return `${doc}    pub fn ${snake(op.name)}(&mut self${args}) -> Result<${rustOsbRuntimeResultType(
+  return `${doc}    pub fn ${snake(op.name)}(&mut self${args}) -> Result<${rustRuntimeResultType(
     tag,
     op
-  )}, Error> {\n        ${rustOsbRuntimeBody(tag, op)}\n    }`;
+  )}, Error> {\n        ${rustRuntimeBody(tag, op)}\n    }`;
 }
 
 function emitAudioClass(operations: Operation[], contract: Contract): string {
@@ -644,7 +644,7 @@ function emitAudioClass(operations: Operation[], contract: Contract): string {
   return `/// The osb_client \`Audio\` client. \`fft\` is stateless; \`get_fft\` and
 /// \`audio_duration\` need a live runtime.
 pub struct Audio<'a> {
-    sb: Option<&'a mut crate::OsbRuntime>,
+    sb: Option<&'a mut crate::Runtime>,
 }
 
 impl<'a> Audio<'a> {
@@ -652,25 +652,25 @@ ${methods}
 }`;
 }
 
-function emitOsbRuntimeClass(tag: string, operations: Operation[], contract: Contract): string {
+function emitRuntimeClass(tag: string, operations: Operation[], contract: Contract): string {
   const methods = operations
     .filter(op => isRustOsbClientOp(tag, op))
-    .map(op => rustOsbRuntimeMethod(tag, op, optionFor(contract, op)))
+    .map(op => rustRuntimeMethod(tag, op, optionFor(contract, op)))
     .join('\n\n');
   if (tag === 'Generator') {
-    return `/// The osb_client \`OsbGenerator\` client bound to a live runtime.
-pub struct OsbGenerator<'a> {
-    sb: &'a mut crate::OsbRuntime,
+    return `/// The osb_client \`Generator\` client bound to a live runtime.
+pub struct Generator<'a> {
+    sb: &'a mut crate::Runtime,
 }
 
-impl<'a> OsbGenerator<'a> {
+impl<'a> Generator<'a> {
 ${methods}
 }`;
   }
   if (tag === 'Sprite') {
     return `/// The osb_client \`Sprite\` client bound to a live runtime.
 pub struct Sprite<'a> {
-    sb: &'a mut crate::OsbRuntime,
+    sb: &'a mut crate::Runtime,
     handle: models::Handle,
 }
 
@@ -691,7 +691,7 @@ ${methods}
   const label = tag === 'Group' ? 'group' : 'layer';
   return `/// The osb_client \`${tag}\` client bound to a live runtime.
 pub struct ${tag}<'a> {
-    sb: &'a mut crate::OsbRuntime,
+    sb: &'a mut crate::Runtime,
     handle: models::LayerHandle,
 }
 
@@ -709,7 +709,7 @@ ${methods}
 export function emitRustOsbClient(): void {
   const contract = readContract();
   const options = new Map<string, OptionModel>();
-  for (const tag of [...rustOsbClientTags, ...rustOsbRuntimeTags]) {
+  for (const tag of [...rustOsbClientTags, ...rustRuntimeTags]) {
     for (const op of contract.operations.get(tag) ?? []) {
       if (!isRustOsbClientOp(tag, op)) continue;
       const option = optionFor(contract, op);
@@ -747,8 +747,8 @@ export function emitRustOsbClient(): void {
     .join('\n\n');
 
   const audioClass = emitAudioClass(contract.operations.get('Audio') ?? [], contract);
-  const runtimeClasses = rustOsbRuntimeTags
-    .map(tag => emitOsbRuntimeClass(tag, contract.operations.get(tag) ?? [], contract))
+  const runtimeClasses = rustRuntimeTags
+    .map(tag => emitRuntimeClass(tag, contract.operations.get(tag) ?? [], contract))
     .join('\n\n');
 
   const composition = rustOsbClientTags
@@ -767,8 +767,8 @@ export function emitRustOsbClient(): void {
   const text = `//! The osb_client high-level Rust clients: one class per contract tag with
 //! \`<X>Options\` inputs, mirroring the generated osb_client clients in the other SDKs.
 //!
-//! The stateless classes wrap \`crate::Client\`; [\`OsbRuntime\`] owns a live
-//! [\`crate::OsbRuntime\`] and exposes the handle-bound \`OsbGenerator\`, \`Layer\`, \`Group\` and
+//! The stateless classes wrap \`crate::Client\`; [\`Runtime\`] owns a live
+//! [\`crate::Runtime\`] and exposes the handle-bound \`Generator\`, \`Layer\`, \`Group\` and
 //! \`Sprite\` clients.
 
 use serde_json::{json, Value};
@@ -785,27 +785,27 @@ ${audioClass}
 ${runtimeClasses}
 
 /// A live storyboard sb: the osb_client entry point for the handle-bound clients.
-pub struct OsbRuntime {
-    inner: crate::OsbRuntime,
+pub struct Runtime {
+    inner: crate::Runtime,
 }
 
-impl Default for OsbRuntime {
+impl Default for Runtime {
     fn default() -> Self {
         Self::new(640.0, 480.0)
     }
 }
 
-impl OsbRuntime {
+impl Runtime {
     /// Creates a runtime of the given storyboard resolution.
     pub fn new(width: f64, height: f64) -> Self {
-        OsbRuntime {
-            inner: crate::OsbRuntime::new(width as f32, height as f32),
+        Runtime {
+            inner: crate::Runtime::new(width as f32, height as f32),
         }
     }
 
     /// The osb_client generator client bound to this runtime.
-    pub fn generator(&mut self) -> OsbGenerator<'_> {
-        OsbGenerator {
+    pub fn generator(&mut self) -> Generator<'_> {
+        Generator {
             sb: &mut self.inner,
         }
     }
@@ -858,7 +858,7 @@ impl OsbRuntime {
 }
 
 struct StoryboardRuntimeGuard {
-    runtime: Option<OsbRuntime>,
+    runtime: Option<Runtime>,
     dispose: bool,
 }
 
@@ -879,7 +879,7 @@ impl Drop for StoryboardRuntimeGuard {
 pub fn create_storyboard<T, E, F>(callback: F) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
+    F: FnOnce(&mut Runtime) -> Result<T, E>,
 {
     create_storyboard_with(crate::StoryboardOptions::default(), callback)
 }
@@ -893,10 +893,10 @@ pub fn create_storyboard_with<T, E, F>(
 ) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
+    F: FnOnce(&mut Runtime) -> Result<T, E>,
 {
     let mut guard = StoryboardRuntimeGuard {
-        runtime: Some(OsbRuntime::new(options.width, options.height)),
+        runtime: Some(Runtime::new(options.width, options.height)),
         dispose: options.dispose,
     };
     callback(guard.runtime.as_mut().expect("osb_client runtime"))

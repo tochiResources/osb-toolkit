@@ -55,9 +55,9 @@ class osbTKTests(unittest.TestCase):
         self.assertIn("error", osbtk.exec("not json"))
 
     def test_drives_the_storyboard_runtime(self) -> None:
-        from osbtk._native import OsbRuntime
+        from osbtk._native import Runtime
 
-        sb = OsbRuntime()
+        sb = Runtime()
         try:
             handle = sb.create_sprite("Foreground", "sb/dot.png")
             sb.command(handle, "move", 0, 1000, start={"x": 0, "y": 0}, end={"x": 100, "y": 0})

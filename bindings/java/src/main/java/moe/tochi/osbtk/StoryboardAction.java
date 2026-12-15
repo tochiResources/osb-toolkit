@@ -4,5 +4,5 @@ package moe.tochi.osbtk;
 @FunctionalInterface
 public interface StoryboardAction {
     /** Authors the storyboard using the live runtime. */
-    void accept(OsbRuntime sb) throws Exception;
+    void accept(Runtime sb) throws Exception;
 }

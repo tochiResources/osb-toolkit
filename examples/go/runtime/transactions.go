@@ -18,7 +18,7 @@ import (
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
 
 		foreground, err := sb.GetLayer("Foreground")
 		if err != nil {

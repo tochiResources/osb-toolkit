@@ -71,7 +71,7 @@ public class BindingTests
     [Fact]
     public void DrivesTheStoryboardRuntime()
     {
-        using OsbRuntime sb = new();
+        using Runtime sb = new();
         using JsonDocument handle = JsonDocument.Parse(
             sb.Exec(JsonSerializer.Serialize(new { op = "Layer.createSprite", layer = "Foreground", path = "sb/dot.png" }))
         );

@@ -30,46 +30,46 @@ type Disposable interface {
 	Close()
 }
 
-// OsbRuntime is a live storyboard runtime bound to a native handle.
-type OsbRuntime struct {
+// Runtime is a live storyboard runtime bound to a native handle.
+type Runtime struct {
 	library *nativeLibrary
 	handle  uintptr
 	client  *ClientAPI
 }
 
-var _ Disposable = (*OsbRuntime)(nil)
+var _ Disposable = (*Runtime)(nil)
 
-// NewOsbRuntime creates a runtime of the given storyboard resolution.
-func NewOsbRuntime(width, height float64) (*OsbRuntime, error) {
+// NewRuntime creates a runtime of the given storyboard resolution.
+func NewRuntime(width, height float64) (*Runtime, error) {
 	library, err := loadNative()
 	if err != nil {
 		return nil, err
 	}
-	instance := &OsbRuntime{library: library, handle: library.runtimeNew(width, height)}
+	instance := &Runtime{library: library, handle: library.runtimeNew(width, height)}
 	configuration := NewConfiguration()
 	configuration.HTTPClient = &http.Client{Transport: bridgeTransport{exec: instance.callExec}}
 	instance.client = NewClientAPI(configuration)
-	goruntime.SetFinalizer(instance, func(r *OsbRuntime) { r.Close() })
+	goruntime.SetFinalizer(instance, func(r *Runtime) { r.Close() })
 	return instance, nil
 }
 
 // Generator is the generated generator client bound to this runtime.
-func (instance *OsbRuntime) Generator() *GeneratorService {
+func (instance *Runtime) Generator() *GeneratorService {
 	return instance.client.GeneratorAPI
 }
 
 // LayerAPI is the generated layer client bound to this runtime.
-func (instance *OsbRuntime) LayerAPI() *LayerService {
+func (instance *Runtime) LayerAPI() *LayerService {
 	return instance.client.LayerAPI
 }
 
 // GetLayer resolves (or creates) a layer by name, or looks one up by index.
-func (instance *OsbRuntime) GetLayer(value any, osbLayer ...OsbLayer) (*Layer, error) {
+func (instance *Runtime) GetLayer(value any, osbLayer ...OsbLayer) (*Layer, error) {
 	return getLayerFromBridge(sbBridge(instance), value, osbLayer...)
 }
 
 // Group is the generated group client bound to this runtime.
-func (instance *OsbRuntime) Group() *GroupService {
+func (instance *Runtime) Group() *GroupService {
 	return instance.client.GroupAPI
 }
 
@@ -79,42 +79,42 @@ func (a *LayerService) Group() *GroupService {
 }
 
 // Sprite is the generated sprite client bound to this runtime.
-func (instance *OsbRuntime) Sprite() *SpriteService {
+func (instance *Runtime) Sprite() *SpriteService {
 	return instance.client.SpriteAPI
 }
 
 // Animation is the generated animation client bound to this runtime.
-func (instance *OsbRuntime) Animation() *AnimationService {
+func (instance *Runtime) Animation() *AnimationService {
 	return instance.client.AnimationAPI
 }
 
 // Sample is the generated sample client bound to this runtime.
-func (instance *OsbRuntime) Sample() *SampleService {
+func (instance *Runtime) Sample() *SampleService {
 	return instance.client.SampleAPI
 }
 
 // Audio is the generated audio client bound to this runtime.
-func (instance *OsbRuntime) Audio() *AudioService {
+func (instance *Runtime) Audio() *AudioService {
 	return instance.client.AudioAPI
 }
 
 // BeginTransaction starts a transaction: changes can be rolled back or committed.
-func (instance *OsbRuntime) BeginTransaction() error {
+func (instance *Runtime) BeginTransaction() error {
 	_, err := instance.callExec(`{"op":"Generator.beginTransaction"}`)
 	return err
 }
 
 // CommitTransaction accepts the most recent transaction.
-func (instance *OsbRuntime) CommitTransaction() (bool, error) {
+func (instance *Runtime) CommitTransaction() (bool, error) {
 	return instance.transactionResult("Generator.commitTransaction")
 }
 
 // RollbackTransaction restores the storyboard to the most recent transaction's start.
-func (instance *OsbRuntime) RollbackTransaction() (bool, error) {
+func (instance *Runtime) RollbackTransaction() (bool, error) {
 	return instance.transactionResult("Generator.rollbackTransaction")
 }
 
-func (instance *OsbRuntime) transactionResult(op string) (bool, error) {
+func (instance *Runtime) transactionResult(op string) (bool, error) {
 	text, err := instance.callExec(`{"op":"` + op + `"}`)
 	if err != nil {
 		return false, err
@@ -132,7 +132,7 @@ func (instance *OsbRuntime) transactionResult(op string) (bool, error) {
 	return result.Value, nil
 }
 
-func (instance *OsbRuntime) callExec(request string) (string, error) {
+func (instance *Runtime) callExec(request string) (string, error) {
 	buffer := cString(request)
 	result := instance.library.runtimeExec(instance.handle, &buffer[0])
 	goruntime.KeepAlive(buffer)
@@ -145,7 +145,7 @@ func (instance *OsbRuntime) callExec(request string) (string, error) {
 }
 
 // Close frees the underlying native runtime. Safe to call more than once.
-func (instance *OsbRuntime) Close() {
+func (instance *Runtime) Close() {
 	if instance.handle != 0 {
 		goruntime.SetFinalizer(instance, nil)
 		instance.library.runtimeFree(instance.handle)
@@ -154,7 +154,7 @@ func (instance *OsbRuntime) Close() {
 }
 
 // IsClosed reports whether Close has released the underlying native runtime.
-func (instance *OsbRuntime) IsClosed() bool {
+func (instance *Runtime) IsClosed() bool {
 	return instance.handle == 0
 }
 
@@ -176,14 +176,14 @@ func DefaultStoryboardOptions() StoryboardOptions {
 
 // CreateStoryboard creates a runtime, runs callback with it and closes the
 // runtime afterwards, including when callback returns an error or panics.
-func CreateStoryboard(callback func(*OsbRuntime) error) error {
+func CreateStoryboard(callback func(*Runtime) error) error {
 	return CreateStoryboardWithOptions(DefaultStoryboardOptions(), callback)
 }
 
 // CreateStoryboardWithOptions creates a runtime with options, runs callback
 // with it and closes the runtime afterwards unless options.Dispose is false,
 // including when callback returns an error or panics.
-func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*OsbRuntime) error) error {
+func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*Runtime) error) error {
 	if callback == nil {
 		return fmt.Errorf("osbtk: createStoryboard requires a callback")
 	}
@@ -195,7 +195,7 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*OsbRu
 	if height == 0 {
 		height = 480
 	}
-	instance, err := NewOsbRuntime(width, height)
+	instance, err := NewRuntime(width, height)
 	if err != nil {
 		return err
 	}
@@ -205,24 +205,24 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*OsbRu
 	return callback(instance)
 }
 
-// OsbGenerator is a storyboard generator (the StoryboardObjectGenerator
+// Generator is a storyboard generator (the StoryboardObjectGenerator
 // equivalent). Set Generate and call it, or use the helpers.
-type OsbGenerator struct {
-	sb     *OsbRuntime
+type Generator struct {
+	sb     *Runtime
 	bridge bridgeFunc
 	// Generate builds the storyboard (`Generate`).
-	Generate func(*OsbGenerator)
+	Generate func(*Generator)
 }
 
-var _ Disposable = (*OsbGenerator)(nil)
+var _ Disposable = (*Generator)(nil)
 
-// NewOsbGenerator creates a generator for a storyboard of the given resolution.
-func NewOsbGenerator(width, height float64) (*OsbGenerator, error) {
-	instance, err := NewOsbRuntime(width, height)
+// NewGenerator creates a generator for a storyboard of the given resolution.
+func NewGenerator(width, height float64) (*Generator, error) {
+	instance, err := NewRuntime(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return &OsbGenerator{sb: instance, bridge: sbBridge(instance)}, nil
+	return &Generator{sb: instance, bridge: sbBridge(instance)}, nil
 }
 
 func getLayerFromBridge(bridge bridgeFunc, value any, osbLayer ...OsbLayer) (*Layer, error) {
@@ -305,12 +305,12 @@ func decodeResponse(response map[string]any, target any) error {
 }
 
 // GetLayer returns a layer that creates sprites/animations/samples (`GetLayer`).
-func (g *OsbGenerator) GetLayer(value any, osbLayer ...OsbLayer) (*Layer, error) {
+func (g *Generator) GetLayer(value any, osbLayer ...OsbLayer) (*Layer, error) {
 	return getLayerFromBridge(g.bridge, value, osbLayer...)
 }
 
 // GetSprite finds a storyboard sprite by global index or name.
-func (g *OsbGenerator) GetSprite(value any) (*Sprite, error) {
+func (g *Generator) GetSprite(value any) (*Sprite, error) {
 	request, err := objectRequest("getSprite", value)
 	if err != nil {
 		return nil, err
@@ -327,7 +327,7 @@ func (g *OsbGenerator) GetSprite(value any) (*Sprite, error) {
 }
 
 // GetLine finds a generated line node by index or name.
-func (g *OsbGenerator) GetLine(value any) (*Node3dInput, error) {
+func (g *Generator) GetLine(value any) (*Node3dInput, error) {
 	request, err := objectRequest("getLine", value)
 	if err != nil {
 		return nil, err
@@ -344,7 +344,7 @@ func (g *OsbGenerator) GetLine(value any) (*Node3dInput, error) {
 }
 
 // GetTriangle finds a generated triangle node by index or name.
-func (g *OsbGenerator) GetTriangle(value any) (*Node3dInput, error) {
+func (g *Generator) GetTriangle(value any) (*Node3dInput, error) {
 	request, err := objectRequest("getTriangle", value)
 	if err != nil {
 		return nil, err
@@ -361,7 +361,7 @@ func (g *OsbGenerator) GetTriangle(value any) (*Node3dInput, error) {
 }
 
 // GetMesh finds a generated mesh node by index or name.
-func (g *OsbGenerator) GetMesh(value any) (*Node3dInput, error) {
+func (g *Generator) GetMesh(value any) (*Node3dInput, error) {
 	request, err := objectRequest("getMesh", value)
 	if err != nil {
 		return nil, err
@@ -378,7 +378,7 @@ func (g *OsbGenerator) GetMesh(value any) (*Node3dInput, error) {
 }
 
 // GetScene finds a generator scene by index or name.
-func (g *OsbGenerator) GetScene(value any) (*SceneInput, error) {
+func (g *Generator) GetScene(value any) (*SceneInput, error) {
 	request, err := objectRequest("getScene", value)
 	if err != nil {
 		return nil, err
@@ -395,7 +395,7 @@ func (g *OsbGenerator) GetScene(value any) (*SceneInput, error) {
 }
 
 // GetCamera finds a generator or scene camera by index or name.
-func (g *OsbGenerator) GetCamera(value any) (*SceneCameraValue, error) {
+func (g *Generator) GetCamera(value any) (*SceneCameraValue, error) {
 	request, err := objectRequest("getCamera", value)
 	if err != nil {
 		return nil, err
@@ -412,7 +412,7 @@ func (g *OsbGenerator) GetCamera(value any) (*SceneCameraValue, error) {
 }
 
 // AudioDuration returns the loaded audio duration in milliseconds.
-func (g *OsbGenerator) AudioDuration() (float64, error) {
+func (g *Generator) AudioDuration() (float64, error) {
 	response, err := g.bridge(map[string]any{"op": "Generator.audioDuration"})
 	if err != nil {
 		return 0, err
@@ -424,7 +424,7 @@ func (g *OsbGenerator) AudioDuration() (float64, error) {
 }
 
 // CreateSprite creates a sprite on a layer (`CreateSprite`).
-func (g *OsbGenerator) CreateSprite(layer, path string, origin OsbOrigin) (*Handle, error) {
+func (g *Generator) CreateSprite(layer, path string, origin OsbOrigin) (*Handle, error) {
 	request := CreateSpriteRequest{Path: path, Origin: origin}
 	request.SetLayer(layer)
 	handle, _, err := g.sb.LayerAPI().CreateSprite(context.Background()).
@@ -434,7 +434,7 @@ func (g *OsbGenerator) CreateSprite(layer, path string, origin OsbOrigin) (*Hand
 }
 
 // CreateAnimation creates an animation sprite (`CreateAnimation`).
-func (g *OsbGenerator) CreateAnimation(request CreateAnimationRequest) (*Handle, error) {
+func (g *Generator) CreateAnimation(request CreateAnimationRequest) (*Handle, error) {
 	handle, _, err := g.sb.LayerAPI().CreateAnimation(context.Background()).
 		CreateAnimationRequest(request).
 		Execute()
@@ -442,7 +442,7 @@ func (g *OsbGenerator) CreateAnimation(request CreateAnimationRequest) (*Handle,
 }
 
 // CreateSample adds a sound sample to a layer (`CreateSample`).
-func (g *OsbGenerator) CreateSample(layer, path string, time, volume float64) error {
+func (g *Generator) CreateSample(layer, path string, time, volume float64) error {
 	request := CreateSampleRequest{
 		Path:   path,
 		Time:   time,
@@ -456,13 +456,13 @@ func (g *OsbGenerator) CreateSample(layer, path string, time, volume float64) er
 }
 
 // GetBeatmap returns the loaded beatmap (`GetBeatmap`).
-func (g *OsbGenerator) GetBeatmap() (*Beatmap, error) {
+func (g *Generator) GetBeatmap() (*Beatmap, error) {
 	beatmap, _, err := g.sb.Generator().Beatmap(context.Background()).Execute()
 	return beatmap, err
 }
 
 // GetFft returns the FFT magnitudes of the loaded audio (`GetFft`).
-func (g *OsbGenerator) GetFft(time float64, magnitudes int32) (*FftResult, error) {
+func (g *Generator) GetFft(time float64, magnitudes int32) (*FftResult, error) {
 	result, _, err := g.sb.Audio().GetFft(context.Background()).
 		GetFftRequest(GetFftRequest{Time: time, Magnitudes: magnitudes}).
 		Execute()
@@ -470,7 +470,7 @@ func (g *OsbGenerator) GetFft(time float64, magnitudes int32) (*FftResult, error
 }
 
 // TimingPointAt returns the active red timing point (`GetTimingPointAt`).
-func (g *OsbGenerator) TimingPointAt(time float64) (*ControlPoint, error) {
+func (g *Generator) TimingPointAt(time float64) (*ControlPoint, error) {
 	point, _, err := g.sb.Generator().TimingPointAt(context.Background()).
 		TimeRequest(TimeRequest{Time: time}).
 		Execute()
@@ -478,7 +478,7 @@ func (g *OsbGenerator) TimingPointAt(time float64) (*ControlPoint, error) {
 }
 
 // SpriteCount returns the number of sprites on the storyboard.
-func (g *OsbGenerator) SpriteCount() (int32, error) {
+func (g *Generator) SpriteCount() (int32, error) {
 	result, _, err := g.sb.Generator().SpriteCount(context.Background()).Execute()
 	if err != nil {
 		return 0, err
@@ -487,18 +487,18 @@ func (g *OsbGenerator) SpriteCount() (int32, error) {
 }
 
 // Storyboard returns the built storyboard model (`storyboard`).
-func (g *OsbGenerator) Storyboard() (*Storyboard, error) {
+func (g *Generator) Storyboard() (*Storyboard, error) {
 	storyboard, _, err := g.sb.Generator().Storyboard(context.Background()).Execute()
 	return storyboard, err
 }
 
 // Close frees the underlying runtime.
-func (g *OsbGenerator) Close() {
+func (g *Generator) Close() {
 	g.sb.Close()
 }
 
 // RunGenerator runs a generator's Generate (effect entry point).
-func RunGenerator(g *OsbGenerator) {
+func RunGenerator(g *Generator) {
 	if g.Generate != nil {
 		g.Generate(g)
 	}
@@ -507,7 +507,7 @@ func RunGenerator(g *OsbGenerator) {
 // bridgeFunc is a JSON-dict bridge over a runtime.
 type bridgeFunc func(request map[string]any) (map[string]any, error)
 
-func sbBridge(instance *OsbRuntime) bridgeFunc {
+func sbBridge(instance *Runtime) bridgeFunc {
 	return func(request map[string]any) (map[string]any, error) {
 		text, err := json.Marshal(request)
 		if err != nil {

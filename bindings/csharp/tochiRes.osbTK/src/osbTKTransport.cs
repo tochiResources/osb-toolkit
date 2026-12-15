@@ -8,7 +8,7 @@ using Newtonsoft.Json.Linq;
 using tochiRes.osbTK.Client;
 
 using NativeFacade = global::tochiRes.osbTK.Native.osb;
-using NativeOsbRuntime = global::tochiRes.osbTK.Native.OsbRuntime;
+using NativeRuntime = global::tochiRes.osbTK.Native.Runtime;
 
 namespace tochiRes.osbTK;
 
@@ -21,9 +21,9 @@ namespace tochiRes.osbTK;
 /// </summary>
 internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
 {
-    private readonly NativeOsbRuntime? _sb;
+    private readonly NativeRuntime? _sb;
 
-    internal osbTKTransport(NativeOsbRuntime? sb = null)
+    internal osbTKTransport(NativeRuntime? sb = null)
     {
         _sb = sb;
     }

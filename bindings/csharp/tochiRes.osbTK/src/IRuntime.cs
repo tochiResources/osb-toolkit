@@ -6,13 +6,13 @@ namespace tochiRes.osbTK;
 /// The public surface of a live storyboard runtime: the effect context, the
 /// storyboard being built and the bound generated clients.
 /// </summary>
-public interface IOsbRuntime : IDisposable
+public interface IRuntime : IDisposable
 {
     /// <summary>The OsbClient audio client bound to this runtime.</summary>
     Client.Runtime.Audio Audio { get; }
 
     /// <summary>The OsbClient generator/client context bound to this runtime.</summary>
-    Client.Runtime.OsbGenerator Generator { get; }
+    Client.Runtime.Generator Generator { get; }
 
     /// <summary>The number of sprites on the storyboard.</summary>
     int SpriteCount { get; }

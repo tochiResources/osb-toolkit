@@ -77,7 +77,7 @@ public class SdkTests
     [Fact]
     public void DrivesTheStoryboardThroughTheGeneratedClient()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         Sprite sprite = sb
             .GetLayer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
@@ -94,7 +94,7 @@ public class SdkTests
     [Fact]
     public void ResolvesLayersThroughGetLayer()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         sb.GetLayer("Lyrics", OsbLayer.Overlay).CreateSprite(
             "sb/lyrics.png",
             OsbOrigin.Centre
@@ -139,7 +139,7 @@ public class SdkTests
     [Fact]
     public void ReadsBackTheBuiltStoryboard()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         Sprite sprite = sb
             .GetLayer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
@@ -154,7 +154,7 @@ public class SdkTests
     [Fact]
     public void AnimatesAndSamplesASpriteAnchor()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         Sprite sprite = sb
             .GetLayer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
@@ -177,7 +177,7 @@ public class SdkTests
     [Fact]
     public void ConfiguresGeneratorContextRandomFftAndAuthoringHelpers()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         GeneratorContextInfo configured = sb.Generator.ConfigureContext(
             new GeneratorContextOptions
             {
@@ -229,7 +229,7 @@ public class SdkTests
     [Fact]
     public void AcceptsInlineAndAmplifiedCubicBezierCommandEasings()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         Client.Runtime.Sprite sprite = sb
             .GetLayer(OsbLayer.Foreground)
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
@@ -348,7 +348,7 @@ public class SdkTests
     [Fact]
     public void EditsSpriteCommandsStatsBoundsAndState()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         Client.Runtime.Sprite sprite = sb
             .GetLayer(OsbLayer.Foreground)
             .CreateSprite("sb/dot.png", OsbOrigin.Centre, new Vector2 { X = 320, Y = 240 });
@@ -430,7 +430,7 @@ public class SdkTests
     [Fact]
     public void SamplesAnimationsAndLoopGroups()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         Animation sprite = sb
             .GetLayer(OsbLayer.Foreground)
             .CreateAnimation(
@@ -465,7 +465,7 @@ public class SdkTests
     [Fact]
     public void LoadsAndQueriesABeatmap()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         sb.LoadBeatmap(
             "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
                 + "[TimingPoints]\n0,500,4,2,1,100,1,0\n"
@@ -489,7 +489,7 @@ public class SdkTests
     [Fact]
     public void ExposesTheStoryboardFacade()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         Layer layer = sb.GetLayer(OsbLayer.Foreground);
         Sprite sprite = layer
             .CreateSprite("sb/dot.png", OsbOrigin.Centre)
@@ -506,7 +506,7 @@ public class SdkTests
     [Fact]
     public void NestsGroupsThroughTheFacade()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         Layer group = sb.GetLayer("Group");
         group.CreateSprite("sb/group.png", OsbOrigin.Centre);
         Group child = group.CreateGroup();
@@ -532,7 +532,7 @@ public class SdkTests
         );
         Assert.Equal("song.mp3", beatmap.AudioFilename);
 
-        using Entry.Storyboarding3d.OsbRuntime sb = new();
+        using Entry.Storyboarding3d.Runtime sb = new();
         Sprite sprite = sb
             .GetLayer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
@@ -752,7 +752,7 @@ public class SdkTests
     [Fact]
     public void ScopesAndDisposesTheRuntimeWithCreateStoryboard()
     {
-        Entry.Storyboarding.OsbRuntime? captured = null;
+        Entry.Storyboarding.Runtime? captured = null;
         Storyboard storyboard = Entry.Storyboarding.CreateStoryboard(sb =>
         {
             captured = sb;
@@ -763,7 +763,7 @@ public class SdkTests
         Assert.NotNull(captured);
         Assert.True(captured!.IsDisposed);
 
-        Entry.Storyboarding.OsbRuntime? actionSb = null;
+        Entry.Storyboarding.Runtime? actionSb = null;
         Entry.Storyboarding.CreateStoryboard(
             new Entry.Storyboarding.StoryboardOptions { Width = 800, Height = 600 },
             sb =>
@@ -775,7 +775,7 @@ public class SdkTests
         Assert.NotNull(actionSb);
         Assert.True(actionSb!.IsDisposed);
 
-        Entry.Storyboarding.OsbRuntime? throwingSb = null;
+        Entry.Storyboarding.Runtime? throwingSb = null;
         Assert.Throws<InvalidOperationException>(() =>
             Entry.Storyboarding.CreateStoryboard(
                 new Entry.Storyboarding.StoryboardOptions(),
@@ -793,7 +793,7 @@ public class SdkTests
     [Fact]
     public void CreateStoryboardCanLeaveTheRuntimeOpen()
     {
-        Entry.Storyboarding.OsbRuntime? kept = null;
+        Entry.Storyboarding.Runtime? kept = null;
         Storyboard storyboard = Entry.Storyboarding.CreateStoryboard(
             new Entry.Storyboarding.StoryboardOptions
             {
@@ -814,7 +814,7 @@ public class SdkTests
         kept.Dispose();
         Assert.True(kept.IsDisposed);
 
-        Entry.Storyboarding.OsbRuntime? throwingSb = null;
+        Entry.Storyboarding.Runtime? throwingSb = null;
         Assert.Throws<InvalidOperationException>(() =>
             Entry.Storyboarding.CreateStoryboard(
                 new Entry.Storyboarding.StoryboardOptions { Dispose = false },
@@ -835,13 +835,13 @@ public class SdkTests
     {
         using Pulse effect = new();
         Assert.IsAssignableFrom<IDisposable>(effect);
-        Assert.IsAssignableFrom<IOsbGenerator>(effect);
-        Assert.IsAssignableFrom<IOsbRuntime>(effect.Sb);
+        Assert.IsAssignableFrom<IGenerator>(effect);
+        Assert.IsAssignableFrom<IRuntime>(effect.Sb);
         effect.Generate();
         Assert.Equal(1, effect.SpriteCount);
     }
 
-    private sealed class Pulse : OsbGenerator
+    private sealed class Pulse : Generator
     {
         public override void Generate()
         {
@@ -1259,7 +1259,7 @@ public class SdkTests
         Assert.True(Entry.BeatmapClient.TimingTicks(beatmap, 1000, 4, 0).Ticks.Count >= 5);
 
         string dir = Path.Combine(Path.GetTempPath(), $"osbtk-mapset-{Guid.NewGuid():N}");
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         try
         {
             LoadBeatmapResult loaded = sb.Generator.LoadBeatmap(RichOsu);
@@ -1349,7 +1349,7 @@ public class SdkTests
     [Fact]
     public void SupportsWriterSettingsSplittingAndWriteOsb()
     {
-        using Entry.Storyboarding.OsbRuntime sb = new();
+        using Entry.Storyboarding.Runtime sb = new();
         Layer layer = sb.GetLayer("Foreground");
         Sprite sprite = layer.CreateSprite(
             "sb/dot.png",

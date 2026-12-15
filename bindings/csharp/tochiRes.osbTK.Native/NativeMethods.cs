@@ -48,11 +48,11 @@ internal static class NativeMethods
 
     public static string Exec(string requestJson) => Call(osbtk_exec, requestJson);
 
-    public static IntPtr OsbRuntimeNew(double width, double height) => osbtk_runtime_new(width, height);
+    public static IntPtr RuntimeNew(double width, double height) => osbtk_runtime_new(width, height);
 
-    public static void OsbRuntimeFree(IntPtr sb) => osbtk_runtime_free(sb);
+    public static void RuntimeFree(IntPtr sb) => osbtk_runtime_free(sb);
 
-    public static string OsbRuntimeExec(IntPtr sb, string requestJson)
+    public static string RuntimeExec(IntPtr sb, string requestJson)
     {
         IntPtr input = Marshal.StringToCoTaskMemUTF8(requestJson);
         try

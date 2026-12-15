@@ -1,8 +1,8 @@
 //! The osb_client high-level Rust clients: one class per contract tag with
 //! `<X>Options` inputs, mirroring the generated osb_client clients in the other SDKs.
 //!
-//! The stateless classes wrap `crate::Client`; [`OsbRuntime`] owns a live
-//! [`crate::OsbRuntime`] and exposes the handle-bound `OsbGenerator`, `Layer`, `Group` and
+//! The stateless classes wrap `crate::Client`; [`Runtime`] owns a live
+//! [`crate::Runtime`] and exposes the handle-bound `Generator`, `Layer`, `Group` and
 //! `Sprite` clients.
 
 use serde_json::{json, Value};
@@ -1268,7 +1268,7 @@ impl Mesh2d {
 /// The osb_client `Audio` client. `fft` is stateless; `get_fft` and
 /// `audio_duration` need a live runtime.
 pub struct Audio<'a> {
-    sb: Option<&'a mut crate::OsbRuntime>,
+    sb: Option<&'a mut crate::Runtime>,
 }
 
 impl<'a> Audio<'a> {
@@ -1331,12 +1331,12 @@ impl<'a> Audio<'a> {
     }
 }
 
-/// The osb_client `OsbGenerator` client bound to a live runtime.
-pub struct OsbGenerator<'a> {
-    sb: &'a mut crate::OsbRuntime,
+/// The osb_client `Generator` client bound to a live runtime.
+pub struct Generator<'a> {
+    sb: &'a mut crate::Runtime,
 }
 
-impl<'a> OsbGenerator<'a> {
+impl<'a> Generator<'a> {
     /// Return the duration of the runtime's loaded audio in milliseconds.
     pub fn audio_duration(&mut self) -> Result<f64, Error> {
         let result: models::AudioDurationResult =
@@ -1507,7 +1507,7 @@ impl<'a> OsbGenerator<'a> {
 
 /// The osb_client `Layer` client bound to a live runtime.
 pub struct Layer<'a> {
-    sb: &'a mut crate::OsbRuntime,
+    sb: &'a mut crate::Runtime,
     handle: models::LayerHandle,
 }
 
@@ -1655,7 +1655,7 @@ impl<'a> Layer<'a> {
 
 /// The osb_client `Group` client bound to a live runtime.
 pub struct Group<'a> {
-    sb: &'a mut crate::OsbRuntime,
+    sb: &'a mut crate::Runtime,
     handle: models::LayerHandle,
 }
 
@@ -1954,7 +1954,7 @@ impl<'a> Group<'a> {
 
 /// The osb_client `Sprite` client bound to a live runtime.
 pub struct Sprite<'a> {
-    sb: &'a mut crate::OsbRuntime,
+    sb: &'a mut crate::Runtime,
     handle: models::Handle,
 }
 
@@ -2023,27 +2023,27 @@ impl<'a> Sprite<'a> {
 }
 
 /// A live storyboard sb: the osb_client entry point for the handle-bound clients.
-pub struct OsbRuntime {
-    inner: crate::OsbRuntime,
+pub struct Runtime {
+    inner: crate::Runtime,
 }
 
-impl Default for OsbRuntime {
+impl Default for Runtime {
     fn default() -> Self {
         Self::new(640.0, 480.0)
     }
 }
 
-impl OsbRuntime {
+impl Runtime {
     /// Creates a runtime of the given storyboard resolution.
     pub fn new(width: f64, height: f64) -> Self {
-        OsbRuntime {
-            inner: crate::OsbRuntime::new(width as f32, height as f32),
+        Runtime {
+            inner: crate::Runtime::new(width as f32, height as f32),
         }
     }
 
     /// The osb_client generator client bound to this runtime.
-    pub fn generator(&mut self) -> OsbGenerator<'_> {
-        OsbGenerator {
+    pub fn generator(&mut self) -> Generator<'_> {
+        Generator {
             sb: &mut self.inner,
         }
     }
@@ -2096,7 +2096,7 @@ impl OsbRuntime {
 }
 
 struct StoryboardRuntimeGuard {
-    runtime: Option<OsbRuntime>,
+    runtime: Option<Runtime>,
     dispose: bool,
 }
 
@@ -2117,7 +2117,7 @@ impl Drop for StoryboardRuntimeGuard {
 pub fn create_storyboard<T, E, F>(callback: F) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
+    F: FnOnce(&mut Runtime) -> Result<T, E>,
 {
     create_storyboard_with(crate::StoryboardOptions::default(), callback)
 }
@@ -2131,10 +2131,10 @@ pub fn create_storyboard_with<T, E, F>(
 ) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
+    F: FnOnce(&mut Runtime) -> Result<T, E>,
 {
     let mut guard = StoryboardRuntimeGuard {
-        runtime: Some(OsbRuntime::new(options.width, options.height)),
+        runtime: Some(Runtime::new(options.width, options.height)),
         dispose: options.dispose,
     };
     callback(guard.runtime.as_mut().expect("osb_client runtime"))

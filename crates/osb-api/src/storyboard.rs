@@ -1,7 +1,7 @@
 //! The full storyboard model, read back from a live runtime.
 //!
 //! The runtime `Effect::generate` returns a [`Storyboard`](osb_runtime) model;
-//! this module is the wire form of that model so the SDK `OsbGenerator` can return
+//! this module is the wire form of that model so the SDK `Generator` can return
 //! the authored storyboard, matching the runtime shape. Commands are emitted in
 //! a stable order (time, then kind) so the JSON is deterministic.
 

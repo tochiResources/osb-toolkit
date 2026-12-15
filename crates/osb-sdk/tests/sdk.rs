@@ -2,7 +2,7 @@
 //! native bridge, with the shared golden corpus for parity.
 
 use osb_sdk::models::{Easing, HitObjectKind, OsbLayer, OsbOrigin, Vector2};
-use osb_sdk::{Client, OsbRuntime};
+use osb_sdk::{Client, Runtime};
 
 const OSU: &str = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n\
 [TimingPoints]\n0,500,4,2,1,100,1,0\n\
@@ -44,7 +44,7 @@ fn storyboarding3d_reuses_the_storyboarding_surface() {
 
 #[test]
 fn drives_the_storyboard_through_the_bridge() {
-    let mut sb = OsbRuntime::new(640.0, 480.0);
+    let mut sb = Runtime::new(640.0, 480.0);
     let handle = sb
         .create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)
         .unwrap();
@@ -122,8 +122,8 @@ fn create_storyboard_scopes_the_runtime() {
     );
 
     fn assert_disposable<T: osb_sdk::Disposable>() {}
-    assert_disposable::<osb_sdk::OsbRuntime>();
-    assert_disposable::<osb_sdk::OsbGenerator>();
+    assert_disposable::<osb_sdk::Runtime>();
+    assert_disposable::<osb_sdk::Generator>();
 
     let failed: Result<osb_sdk::models::Storyboard, _> =
         osb_sdk::create_storyboard(|sb| sb.get_layer(999usize).map(|_| unreachable!()));
@@ -139,7 +139,7 @@ fn create_storyboard_scopes_the_runtime() {
 
 #[test]
 fn resolves_layers_by_name_or_index_through_get_layer() {
-    let mut sb = OsbRuntime::new(640.0, 480.0);
+    let mut sb = Runtime::new(640.0, 480.0);
     let lyrics = sb
         .get_layer_with_osb_layer("Lyrics", Some(OsbLayer::Overlay))
         .unwrap();
@@ -216,7 +216,7 @@ fn resolves_layers_by_name_or_index_through_get_layer() {
 
 #[test]
 fn nests_groups_through_the_object_facade() {
-    let mut sb = OsbRuntime::new(640.0, 480.0);
+    let mut sb = Runtime::new(640.0, 480.0);
     {
         let group_handle = sb.get_layer("Group").unwrap();
         let mut group = sb.group(group_handle);
@@ -247,7 +247,7 @@ fn nests_groups_through_the_object_facade() {
 
 #[test]
 fn group_transforms_reach_descendant_sprites() {
-    let mut sb = OsbRuntime::new(640.0, 480.0);
+    let mut sb = Runtime::new(640.0, 480.0);
     let (handle, group_rotation) = {
         let foreground_handle = sb.get_layer("Foreground").unwrap();
         let mut foreground = sb.group(foreground_handle);
@@ -869,7 +869,7 @@ fn exports_osu_and_osz_archives() {
 
 #[test]
 fn transactions_rollback_and_commit_through_the_guard() {
-    let mut sb = OsbRuntime::new(640.0, 480.0);
+    let mut sb = Runtime::new(640.0, 480.0);
     {
         let mut transaction = sb.transaction().unwrap();
         transaction

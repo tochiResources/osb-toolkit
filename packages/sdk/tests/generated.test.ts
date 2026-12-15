@@ -562,7 +562,7 @@ describe('generated osbClient TS/C# documentation', () => {
 });
 
 describe('generated osbClient client coverage', () => {
-  const clientClassName = (tag: string) => (tag === 'Generator' ? 'OsbGenerator' : tag);
+  const clientClassName = (tag: string) => (tag === 'Generator' ? 'Generator' : tag);
 
   it('exposes every OpenAPI operation in both osbClient TS and C# clients', () => {
     const spec = JSON.parse(readFileSync(join(bindings, 'openapi/osbtk.openapi.json'), 'utf8'));

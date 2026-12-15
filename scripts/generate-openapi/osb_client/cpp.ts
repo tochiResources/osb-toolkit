@@ -72,7 +72,7 @@ const cppLegacyOsbClientTags = new Set([
   'Helpers',
 ]);
 
-/** The handle-bound runtime tags; their clients are bound to a `OsbRuntime`. */
+/** The handle-bound runtime tags; their clients are bound to a `Runtime`. */
 const cppRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite', 'Animation', 'Sample'] as const;
 
 /** The C++ member order inside each `<X>Options` struct. */
@@ -931,7 +931,7 @@ function indent(text: string, spaces: number): string {
 }
 
 function cppClassName(tag: string): string {
-  return tag === 'Generator' ? 'OsbGenerator' : tag;
+  return tag === 'Generator' ? 'Generator' : tag;
 }
 
 function cppFieldName(tag: string): string {
@@ -1400,7 +1400,7 @@ function cppConstructor(tag: string): string {
     case 'Audio':
       return [
         '    /// Binds the client to a stateless library.\n    explicit Audio(const Library& library) : library_(&library) {}',
-        '    /// Binds the client to a stateless library and a live runtime.\n    Audio(const Library& library, sdk::OsbRuntime& sb) : library_(&library), sb_(&sb) {}',
+        '    /// Binds the client to a stateless library and a live runtime.\n    Audio(const Library& library, sdk::Runtime& sb) : library_(&library), sb_(&sb) {}',
       ].join('\n');
     case 'Helpers':
       return '    /// Binds the client to a stateless library.\n    explicit Helpers(const Library& library) : library_(&library), impl_(library) {}';
@@ -1423,7 +1423,7 @@ function cppPrivateMembers(tag: string): string {
     case 'Parsing':
       return '    const Library* library_;\n    sdk::Storyboarding impl_;\n    sdk::Curve curve_;';
     case 'Audio':
-      return '    const Library* library_;\n    sdk::OsbRuntime* sb_ = nullptr;';
+      return '    const Library* library_;\n    sdk::Runtime* sb_ = nullptr;';
     case 'Helpers':
       return '    const Library* library_;\n    sdk::Scene3d::Helpers impl_;';
     case 'ImageGen':
@@ -1611,13 +1611,13 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
   switch (tag) {
     case 'Generator':
       constructor =
-        '    /// Binds the generator client to a stateless library and a live runtime.\n    explicit OsbGenerator(const Library& library, sdk::OsbRuntime& sb)\n        : library_(&library), sb_(&sb) {}\n\n    /// Binds the generator client to a live runtime only.\n    explicit OsbGenerator(sdk::OsbRuntime& sb) : library_(nullptr), sb_(&sb) {}';
-      members = '    const Library* library_ = nullptr;\n    sdk::OsbRuntime* sb_;';
+        '    /// Binds the generator client to a stateless library and a live runtime.\n    explicit Generator(const Library& library, sdk::Runtime& sb)\n        : library_(&library), sb_(&sb) {}\n\n    /// Binds the generator client to a live runtime only.\n    explicit Generator(sdk::Runtime& sb) : library_(nullptr), sb_(&sb) {}';
+      members = '    const Library* library_ = nullptr;\n    sdk::Runtime* sb_;';
       break;
     case 'Sprite':
       constructor =
-        '    /// Binds the sprite client to a runtime and a layer/sprite handle pair.\n    Sprite(sdk::OsbRuntime& sb, int layer, int sprite)\n        : sb_(&sb), layer_(layer), sprite_(sprite) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sprite handle index.\n    int sprite() const { return sprite_; }';
-      members = '    sdk::OsbRuntime* sb_;\n    int layer_;\n    int sprite_;';
+        '    /// Binds the sprite client to a runtime and a layer/sprite handle pair.\n    Sprite(sdk::Runtime& sb, int layer, int sprite)\n        : sb_(&sb), layer_(layer), sprite_(sprite) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sprite handle index.\n    int sprite() const { return sprite_; }';
+      members = '    sdk::Runtime* sb_;\n    int layer_;\n    int sprite_;';
       access = 'protected:';
       break;
     case 'Animation':
@@ -1627,25 +1627,25 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
       break;
     case 'Sample':
       constructor =
-        '    /// Binds the sample client to a runtime and a layer/sample handle pair.\n    Sample(sdk::OsbRuntime& sb, int layer = 0, int sample = 0)\n        : sb_(&sb), layer_(layer), sample_(sample) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sample handle index.\n    int sample() const { return sample_; }';
-      members = '    sdk::OsbRuntime* sb_;\n    int layer_;\n    int sample_;';
+        '    /// Binds the sample client to a runtime and a layer/sample handle pair.\n    Sample(sdk::Runtime& sb, int layer = 0, int sample = 0)\n        : sb_(&sb), layer_(layer), sample_(sample) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sample handle index.\n    int sample() const { return sample_; }';
+      members = '    sdk::Runtime* sb_;\n    int layer_;\n    int sample_;';
       break;
     case 'Layer':
       constructor =
-        '    /// Binds the layer client to a runtime and a layer handle.\n    Layer(sdk::OsbRuntime& sb, int handle) : sb_(&sb), handle_(handle) {}';
-      members = '    sdk::OsbRuntime* sb_;\n    int handle_;';
+        '    /// Binds the layer client to a runtime and a layer handle.\n    Layer(sdk::Runtime& sb, int handle) : sb_(&sb), handle_(handle) {}';
+      members = '    sdk::Runtime* sb_;\n    int handle_;';
       break;
     case 'Group':
       constructor =
-        '    /// Binds the group client to a runtime and a group handle.\n    Group(sdk::OsbRuntime& sb, int handle) : sb_(&sb), handle_(handle) {}';
-      members = '    sdk::OsbRuntime* sb_;\n    int handle_;';
+        '    /// Binds the group client to a runtime and a group handle.\n    Group(sdk::Runtime& sb, int handle) : sb_(&sb), handle_(handle) {}';
+      members = '    sdk::Runtime* sb_;\n    int handle_;';
       break;
     default:
       constructor =
         '    /// Binds the client to a runtime.\n    explicit ' +
         tag +
-        '(sdk::OsbRuntime& sb) : sb_(&sb) {}';
-      members = '    sdk::OsbRuntime* sb_;';
+        '(sdk::Runtime& sb) : sb_(&sb) {}';
+      members = '    sdk::Runtime* sb_;';
       break;
   }
   const memberSection = members ? `\n\n${access}\n${members}` : '';
@@ -1758,14 +1758,14 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
 
 function emitRuntime(): string {
   return `/// A live storyboard runtime: the osb_client entry point for the handle-bound clients.
-class OsbRuntime {
+class Runtime {
 public:
     /// Creates a live runtime with the given storyboard resolution.
-    explicit OsbRuntime(const Library& library, double width = 640.0, double height = 480.0)
+    explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
         : library_(&library), native_(library, width, height) {}
 
     /// The osb_client generator client bound to this runtime.
-    OsbGenerator generator() { return OsbGenerator(*library_, native_); }
+    Generator generator() { return Generator(*library_, native_); }
 
     /// The osb_client audio client bound to this runtime.
     Audio audio() { return Audio(*library_, native_); }
@@ -1801,11 +1801,11 @@ public:
     Sample sample(int layer, int sample) { return Sample(native_, layer, sample); }
 
     /// The underlying hand-written runtime.
-    sdk::OsbRuntime& native() { return native_; }
+    sdk::Runtime& native() { return native_; }
 
 private:
     const Library* library_;
-    sdk::OsbRuntime native_;
+    sdk::Runtime native_;
 };`;
 }
 
@@ -1911,7 +1911,7 @@ export function emitCppOsbClient(): void {
 
 // osb_client high-level C++ clients: one class per contract tag with \`<X>Options\`
 // inputs, mirroring the generated osb_client clients in the other SDKs. The runtime
-// classes are bound to a live \`OsbRuntime\`; the stateless classes wrap
+// classes are bound to a live \`Runtime\`; the stateless classes wrap
 // \`osbtk_sdk.hpp\`.
 
 #include <optional>
@@ -1964,7 +1964,7 @@ inline Json call_library(const Library* library, const std::string& op, const st
     return call(*library, op, body);
 }
 
-inline Json call_runtime(sdk::OsbRuntime* sb, const std::string& op, const std::string& body) {
+inline Json call_runtime(sdk::Runtime* sb, const std::string& op, const std::string& body) {
     if (sb == nullptr) {
         throw std::runtime_error("osbtk: this operation needs a runtime");
     }
@@ -2032,7 +2032,7 @@ namespace detail {
 /// Owns a storyboard runtime for one callback scope.
 struct StoryboardRuntimeGuard {
     /// The runtime to manage.
-    OsbRuntime* runtime;
+    Runtime* runtime;
     /// Whether to delete the runtime on scope exit.
     bool dispose;
     /// Deletes the runtime when dispose is true.
@@ -2050,9 +2050,9 @@ struct StoryboardRuntimeGuard {
 /// \`callback\` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
-    -> decltype(callback(std::declval<OsbRuntime&>())) {
+    -> decltype(callback(std::declval<Runtime&>())) {
     detail::StoryboardRuntimeGuard guard{
-        new OsbRuntime(library, options.width, options.height),
+        new Runtime(library, options.width, options.height),
         options.dispose,
     };
     return callback(*guard.runtime);
@@ -2062,7 +2062,7 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
 /// afterwards, including when \`callback\` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, Callback&& callback)
-    -> decltype(callback(std::declval<OsbRuntime&>())) {
+    -> decltype(callback(std::declval<Runtime&>())) {
     return create_storyboard(library, sdk::StoryboardOptions{}, std::forward<Callback>(callback));
 }
 

@@ -367,7 +367,7 @@ fn bakes_a_typed_2d_scene() {
 
 #[test]
 fn drives_the_osb_client_runtime_clients() {
-    let mut sb = OsbRuntime::new(640.0, 480.0);
+    let mut sb = Runtime::new(640.0, 480.0);
     {
         let mut generator = sb.generator();
         assert_eq!(generator.sprite_count().unwrap(), 0);
@@ -437,7 +437,7 @@ fn drives_the_osb_client_runtime_clients() {
 
 #[test]
 fn resolves_layers_through_get_layer() {
-    let mut sb = OsbRuntime::new(640.0, 480.0);
+    let mut sb = Runtime::new(640.0, 480.0);
     let created = {
         let mut generator = sb.generator();
         let created = generator

@@ -5,10 +5,10 @@ namespace tochiRes.osbTK;
 /// <summary>
 /// The public surface of an effect-script storyboard generator.
 /// </summary>
-public interface IOsbGenerator : IDisposable
+public interface IGenerator : IDisposable
 {
     /// <summary>The live storyboard runtime.</summary>
-    osb.Storyboarding.OsbRuntime Sb { get; }
+    osb.Storyboarding.Runtime Sb { get; }
 
     /// <summary>The loaded beatmap.</summary>
     Beatmap? Beatmap { get; }

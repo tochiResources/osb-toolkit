@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import sb_layer
 
-from osbtk import OsbRuntime, StoryboardOptions, create_storyboard
+from osbtk import Runtime, StoryboardOptions, create_storyboard
 from osbtk.client import Animation, Sample, Sprite
 from osbtk.client.options import (
     CreateAnimationOptions,
@@ -26,7 +26,7 @@ from osbtk.models import OsbLoopType, OsbOrigin, Vector2
 
 def main() -> None:
 
-    def author(sb: OsbRuntime) -> None:
+    def author(sb: Runtime) -> None:
         foreground = sb_layer(sb, "Foreground")
 
         animation = foreground.create_animation(

@@ -25,7 +25,7 @@ import {
   Audio,
   type CreateAnimationOptions,
   type GeneratorObjectOptions,
-  OsbGenerator as GeneratorClient,
+  Generator as GeneratorClient,
   Layer,
   type LayerHandleOptions,
   Sample,
@@ -43,8 +43,8 @@ export interface Disposable {
  * through the bridge transport; `dispose()` releases the native runtime (called
  * automatically by the `FinalizationRegistry` if you forget).
  */
-export class OsbRuntime implements Disposable {
-  private readonly handle: native.OsbRuntime;
+export class Runtime implements Disposable {
+  private readonly handle: native.Runtime;
   private disposed = false;
 
   /** The osbClient generator client bound to this runtime. */
@@ -59,7 +59,7 @@ export class OsbRuntime implements Disposable {
   private readonly sampleApi: SampleAPI;
 
   constructor(width = 640, height = 480) {
-    this.handle = new native.OsbRuntime(width, height);
+    this.handle = new native.Runtime(width, height);
     const configuration = new Configuration({
       fetchApi: bridgeFetch(request => this.handle.exec(request)),
     });
@@ -144,7 +144,7 @@ export class OsbRuntime implements Disposable {
 }
 
 /** Releases a runtime's native handle if `dispose()` was never called. */
-const sbFinalizer = new FinalizationRegistry<native.OsbRuntime>(handle => handle.dispose());
+const sbFinalizer = new FinalizationRegistry<native.Runtime>(handle => handle.dispose());
 
 /** Global options for the runtime initialized by {@link createStoryboard}. */
 export interface StoryboardOptions {
@@ -160,7 +160,7 @@ export interface StoryboardOptions {
 }
 
 /** A callback that authors against a live runtime before it is disposed. */
-export type StoryboardCallback<T> = (sb: OsbRuntime) => T | Promise<T>;
+export type StoryboardCallback<T> = (sb: Runtime) => T | Promise<T>;
 
 /**
  * Creates a runtime, runs `callback` with it and always disposes the runtime
@@ -183,7 +183,7 @@ export async function createStoryboard<T>(
     throw new TypeError('createStoryboard requires a callback function');
   }
   const options = typeof optionsOrCallback === 'function' ? {} : (optionsOrCallback ?? {});
-  const sb = new OsbRuntime(options.width, options.height);
+  const sb = new Runtime(options.width, options.height);
   try {
     return await callback(sb);
   } finally {
@@ -198,13 +198,13 @@ export async function createStoryboard<T>(
  * Subclass it, override `generate()` and drive the storyboard through the
  * effect-script API.
  */
-export abstract class OsbGenerator implements Disposable {
+export abstract class Generator implements Disposable {
   /** The live storyboard runtime. */
-  readonly sb: OsbRuntime;
+  readonly sb: Runtime;
 
   /** Creates a generator for a storyboard of the given resolution. */
   constructor(width = 640, height = 480) {
-    this.sb = new OsbRuntime(width, height);
+    this.sb = new Runtime(width, height);
   }
 
   /** Creates a sprite on a layer. */
@@ -337,7 +337,7 @@ function objectLookup(value: number | string | GeneratorObjectOptions): Generato
 }
 
 /** Runs an effect's `generate()` against a fresh generator. */
-export async function run(effect: OsbGenerator): Promise<OsbGenerator> {
+export async function run(effect: Generator): Promise<Generator> {
   await effect.generate();
   return effect;
 }

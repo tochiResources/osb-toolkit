@@ -1,6 +1,6 @@
 # Authoring and `.osb` round-trips
 
-The SDKs expose one class tree: `OsbGenerator`/`Layer`/`Sprite` for the live
+The SDKs expose one class tree: `Generator`/`Layer`/`Sprite` for the live
 storyboard, `Scene2d`/`Scene3d` for scene values, `Parsing` for `.osu`/`.osb`
 input, `Optimize` for `.osb` transformation/export, and `Core` for the
 non-runtime surface.
@@ -43,7 +43,7 @@ const custom = await createStoryboard({ width: 800, height: 600 }, async sb => {
 });
 ```
 
-Explicit `new OsbRuntime(...)` / `sb.dispose()` remains available for hosts
+Explicit `new Runtime(...)` / `sb.dispose()` remains available for hosts
 that need to manage the runtime lifetime themselves.
 
 ## `.osb` parsing and export
@@ -162,7 +162,7 @@ storyboard = create_storyboard(author)
 ```
 
 ```go
-err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
+err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
     layer, err := sb.GetLayer("Foreground")
     if err != nil {
         return err
@@ -175,13 +175,13 @@ err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
 ```
 
 ```cpp
-osbtk::sdk::create_storyboard(library, [](osbtk::sdk::OsbRuntime& sb) {
+osbtk::sdk::create_storyboard(library, [](osbtk::sdk::Runtime& sb) {
     sb.create_sprite("Foreground", "sb/dot.png");
 });
 ```
 
-The underlying explicit runtime classes remain available (`Entry.Storyboarding.OsbRuntime`
-in C#, `OsbRuntime` in Java/Python/Go/C++, `osb_client::OsbRuntime` / `osb_sdk::OsbRuntime` in
+The underlying explicit runtime classes remain available (`Entry.Storyboarding.Runtime`
+in C#, `Runtime` in Java/Python/Go/C++, `osb_client::Runtime` / `osb_sdk::Runtime` in
 Rust) for hosts that manage the lifetime themselves. Read the built model with
 `Storyboard`/`storyboard()`; parse and export with each SDK's `Parsing` and
 `Optimize` clients.

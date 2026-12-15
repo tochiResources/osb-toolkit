@@ -29,7 +29,7 @@ func main() {
 		panic(err)
 	}
 
-	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
 
 		generated, _, err := sb.Generator.Generate(ctx)
 		if err != nil {

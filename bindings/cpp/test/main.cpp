@@ -63,7 +63,7 @@ int main() {
         return fail("parseOsu: " + beatmap);
     }
 
-    osbtk::OsbRuntime sb(lib);
+    osbtk::Runtime sb(lib);
     std::string created = sb.exec(R"({"op":"Layer.createSprite","layer":"Foreground","path":"sb/dot.png"})");
     int layer = json_int(created, "layer");
     int sprite = json_int(created, "sprite");

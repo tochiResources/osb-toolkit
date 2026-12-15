@@ -86,7 +86,7 @@ public static class SimpleStoryboard
 
     private static class SimpleEffect
     {
-        public static void Generate(Storyboarding.OsbRuntime sb)
+        public static void Generate(Storyboarding.Runtime sb)
         {
             Layer background = sb.GetLayer("Background");
             Sprite backdrop = background.CreateSprite(

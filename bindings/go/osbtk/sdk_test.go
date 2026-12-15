@@ -57,7 +57,7 @@ func TestApplyEasing(t *testing.T) {
 }
 
 func TestRuntime(t *testing.T) {
-	instance, err := NewOsbRuntime(640, 480)
+	instance, err := NewRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,8 +122,8 @@ func TestRuntime(t *testing.T) {
 }
 
 func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
-	var captured *OsbRuntime
-	err := CreateStoryboard(func(instance *OsbRuntime) error {
+	var captured *Runtime
+	err := CreateStoryboard(func(instance *Runtime) error {
 		captured = instance
 		request := CreateSpriteRequest{Path: "sb/dot.png", Origin: OSBORIGIN_CENTRE}
 		request.SetLayer("Foreground")
@@ -151,8 +151,8 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed after createStoryboard")
 	}
 
-	var withOptions *OsbRuntime
-	err = CreateStoryboardWithOptions(StoryboardOptions{Width: 800, Height: 600}, func(instance *OsbRuntime) error {
+	var withOptions *Runtime
+	err = CreateStoryboardWithOptions(StoryboardOptions{Width: 800, Height: 600}, func(instance *Runtime) error {
 		withOptions = instance
 		return nil
 	})
@@ -163,9 +163,9 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed after CreateStoryboardWithOptions")
 	}
 
-	var thrown *OsbRuntime
+	var thrown *Runtime
 	sentinel := fmt.Errorf("callback failure")
-	err = CreateStoryboard(func(instance *OsbRuntime) error {
+	err = CreateStoryboard(func(instance *Runtime) error {
 		thrown = instance
 		return sentinel
 	})
@@ -176,7 +176,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed after callback error")
 	}
 
-	var panicked *OsbRuntime
+	var panicked *Runtime
 	recovered := false
 	func() {
 		defer func() {
@@ -184,7 +184,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 				recovered = true
 			}
 		}()
-		_ = CreateStoryboard(func(instance *OsbRuntime) error {
+		_ = CreateStoryboard(func(instance *Runtime) error {
 			panicked = instance
 			panic("callback panic")
 		})
@@ -197,10 +197,10 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	}
 
 	keptDispose := false
-	var kept *OsbRuntime
+	var kept *Runtime
 	err = CreateStoryboardWithOptions(
 		StoryboardOptions{Width: 640, Height: 480, Dispose: &keptDispose},
-		func(instance *OsbRuntime) error {
+		func(instance *Runtime) error {
 			kept = instance
 			var disposable Disposable = instance
 			_ = disposable
@@ -218,10 +218,10 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed manually")
 	}
 
-	var keptOnError *OsbRuntime
+	var keptOnError *Runtime
 	err = CreateStoryboardWithOptions(
 		StoryboardOptions{Dispose: &keptDispose},
-		func(instance *OsbRuntime) error {
+		func(instance *Runtime) error {
 			keptOnError = instance
 			return sentinel
 		},
@@ -236,7 +236,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 }
 
 func TestCubicBezierCommandEasings(t *testing.T) {
-	generator, err := NewOsbGenerator(640, 480)
+	generator, err := NewGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -276,7 +276,7 @@ func TestCubicBezierCommandEasings(t *testing.T) {
 }
 
 func TestGroups(t *testing.T) {
-	generator, err := NewOsbGenerator(640, 480)
+	generator, err := NewGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -432,13 +432,13 @@ func TestCurve(t *testing.T) {
 }
 
 func TestGenerator(t *testing.T) {
-	generator, err := NewOsbGenerator(640, 480)
+	generator, err := NewGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer generator.Close()
 
-	generator.Generate = func(g *OsbGenerator) {
+	generator.Generate = func(g *Generator) {
 		if _, err := g.CreateSprite("Foreground", "sb/dot.png", OSBORIGIN_CENTRE); err != nil {
 			t.Fatal(err)
 		}
@@ -455,7 +455,7 @@ func TestGenerator(t *testing.T) {
 }
 
 func TestReadsBackStoryboard(t *testing.T) {
-	generator, err := NewOsbGenerator(640, 480)
+	generator, err := NewGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -513,7 +513,7 @@ func TestOriginVectorAndScreenBounds(t *testing.T) {
 }
 
 func TestSpriteFacade(t *testing.T) {
-	generator, err := NewOsbGenerator(640, 480)
+	generator, err := NewGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -118,7 +118,7 @@ class OsbTKSdkTest {
 
     @Test
     void createStoryboardScopesAndClosesTheRuntime() throws Exception {
-        OsbRuntime[] captured = new OsbRuntime[1];
+        Runtime[] captured = new Runtime[1];
         Storyboard storyboard =
                 osb.Storyboarding.createStoryboard(
                         sb -> {
@@ -132,7 +132,7 @@ class OsbTKSdkTest {
         assertTrue(storyboard.getLayers().stream().anyMatch(layer -> layer.getIdentifier().equals("Foreground")));
         assertTrue(captured[0].isClosed());
 
-        OsbRuntime[] custom = new OsbRuntime[1];
+        Runtime[] custom = new Runtime[1];
         Storyboard customStoryboard =
                 osb.Storyboarding.createStoryboard(
                         StoryboardOptions.builder().width(800).height(600).build(),
@@ -147,7 +147,7 @@ class OsbTKSdkTest {
         assertTrue(customStoryboard.getLayers().stream().anyMatch(layer -> layer.getIdentifier().equals("Foreground")));
         assertTrue(custom[0].isClosed());
 
-        OsbRuntime[] throwing = new OsbRuntime[1];
+        Runtime[] throwing = new Runtime[1];
         assertThrows(
                 IllegalStateException.class,
                 () ->
@@ -161,7 +161,7 @@ class OsbTKSdkTest {
 
     @Test
     void createStoryboardCanLeaveTheRuntimeOpen() throws Exception {
-        OsbRuntime[] kept = new OsbRuntime[1];
+        Runtime[] kept = new Runtime[1];
         Storyboard storyboard =
                 osb.Storyboarding.createStoryboard(
                         StoryboardOptions.builder()
@@ -182,7 +182,7 @@ class OsbTKSdkTest {
         kept[0].close();
         assertTrue(kept[0].isClosed());
 
-        OsbRuntime[] thrown = new OsbRuntime[1];
+        Runtime[] thrown = new Runtime[1];
         assertThrows(
                 IllegalStateException.class,
                 () ->
@@ -198,7 +198,7 @@ class OsbTKSdkTest {
 
     @Test
     void resolvesLayersThroughGetLayer() throws Exception {
-        try (OsbRuntime sb = new OsbRuntime()) {
+        try (Runtime sb = new Runtime()) {
             int created = sb
                     .generator()
                     .getLayer(
@@ -247,7 +247,7 @@ class OsbTKSdkTest {
 
     @Test
     void drivesTheStoryboardThroughTheGeneratedClient() throws Exception {
-        try (OsbRuntime sb = new OsbRuntime()) {
+        try (Runtime sb = new Runtime()) {
             Handle handle =
                     sb.layerApi()
                             .createSprite(
@@ -303,7 +303,7 @@ class OsbTKSdkTest {
 
     @Test
     void drivesTheHandleBoundOsbClient() throws Exception {
-        try (OsbRuntime sb = new OsbRuntime()) {
+        try (Runtime sb = new Runtime()) {
             int handle = sb.generator().getLayer("Foreground");
             Layer layer = new Layer(sb.layerApi(), sb.sprite(), handle);
             assertTrue(Layer.instanceOf(layer));
@@ -332,7 +332,7 @@ class OsbTKSdkTest {
 
     @Test
     void acceptsInlineAndAmplifiedCubicBezierCommandEasings() throws Exception {
-        try (OsbRuntime sb = new OsbRuntime()) {
+        try (Runtime sb = new Runtime()) {
             int handle = sb.generator().getLayer("Foreground");
             Layer layer = new Layer(sb.layerApi(), sb.sprite(), handle);
             Sprite sprite =
@@ -357,7 +357,7 @@ class OsbTKSdkTest {
 
     @Test
     void drivesTypedAnimationAndSampleHandles() throws Exception {
-        try (OsbRuntime sb = new OsbRuntime()) {
+        try (Runtime sb = new Runtime()) {
             int handle = sb.generator().getLayer("Foreground");
             Layer layer = new Layer(sb.layerApi(), sb.sprite(), handle);
 
@@ -403,7 +403,7 @@ class OsbTKSdkTest {
 
     @Test
     void handlesInt64FieldsAndReservedOperationNames() throws Exception {
-        try (OsbRuntime sb = new OsbRuntime()) {
+        try (Runtime sb = new Runtime()) {
             long seed = 1234567890123L;
             assertEquals(seed, sb.generator().seed(seed).getSeed());
             assertEquals(seed, sb.generator().randomSeed().getSeed().longValue());
@@ -458,7 +458,7 @@ class OsbTKSdkTest {
     void bakesATyped2dScene() throws Exception {
         Node2dInput root = osb.Scene2d.createNode(null, "root");
         Node2dInput sprite =
-                new moe.tochi.osbtk.client.runtime.OsbGenerator(
+                new moe.tochi.osbtk.client.runtime.Generator(
                                 new GeneratorAPI(statelessClient()))
                         .createSprite(
                                 GeneratorSpriteCreateOptions.builder()
@@ -495,7 +495,7 @@ class OsbTKSdkTest {
     void bakesA3dSceneThroughValueOps() throws Exception {
         Node3dInput node = osb.Scene3d.createNode();
         Node3dInput sprite =
-                new moe.tochi.osbtk.client.runtime.OsbGenerator(
+                new moe.tochi.osbtk.client.runtime.Generator(
                                 new GeneratorAPI(statelessClient()))
                         .createSprite(
                                 GeneratorSpriteCreateOptions.builder()
@@ -639,7 +639,7 @@ class OsbTKSdkTest {
     void authorsASpriteThroughTheFacade() throws Exception {
         final double[] positionX = new double[1];
 
-        class Effect extends osb.OsbGenerator {
+        class Effect extends osb.Generator {
             @Override
             public void generate() throws ApiException {
                 osb.Layer layer = getLayer("Foreground");
@@ -671,7 +671,7 @@ class OsbTKSdkTest {
     void readsBackTheBuiltStoryboard() throws Exception {
         final String[] captured = new String[2];
 
-        class Effect extends osb.OsbGenerator {
+        class Effect extends osb.Generator {
             @Override
             public void generate() throws ApiException {
                 osb.Layer layer = getLayer("Foreground");
@@ -702,7 +702,7 @@ class OsbTKSdkTest {
     void nestsGroupsThroughTheFacade() throws Exception {
         final double[] result = new double[3];
 
-        class Effect extends osb.OsbGenerator {
+        class Effect extends osb.Generator {
             @Override
             public void generate() throws ApiException {
                 osb.Layer group = getLayer("Group");
@@ -946,7 +946,7 @@ class OsbTKSdkTest {
         return Map.of("start", start, "channel", clip.get("channel"));
     }
 
-    private static final class Pulse extends osb.OsbGenerator {
+    private static final class Pulse extends osb.Generator {
         @Override
         public void generate() throws ApiException {
             createSprite("Foreground", "sb/dot.png", OsbOrigin.CENTRE);

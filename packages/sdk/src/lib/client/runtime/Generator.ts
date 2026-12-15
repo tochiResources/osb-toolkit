@@ -36,19 +36,19 @@ import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficulty
 import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorGroupOptions, isGeneratorNodeCreateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorSpriteCreateOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions, isWorldCreateOptions } from '../options';
 
 /**
- * The osbClient `OsbGenerator` client.
+ * The osbClient `Generator` client.
  */
-export class OsbGenerator {
+export class Generator {
     /**
-     * Creates a new `OsbGenerator` client.
+     * Creates a new `Generator` client.
      */
     constructor(private readonly api: GeneratorAPI) {}
 
     /**
-     * Returns whether `value` is a `OsbGenerator` instance.
+     * Returns whether `value` is a `Generator` instance.
      */
-    static instanceOf(value: unknown): value is OsbGenerator {
-        return value instanceof OsbGenerator;
+    static instanceOf(value: unknown): value is Generator {
+        return value instanceof Generator;
     }
 
     /**
