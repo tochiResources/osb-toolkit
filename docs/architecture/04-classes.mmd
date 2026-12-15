@@ -60,7 +60,12 @@ classDiagram
     }
     class Layer {
         +createSprite() / createAnimation()
-        +createSample() / createSegment()
+        +createSample() / createGroup()
+    }
+    class Group {
+        +createSprite() / createGroup()
+        +command(kind, easing, start, end)
+        +stateAt(time)
     }
     class Core {
         <<non-runtime subpath>>
@@ -83,6 +88,8 @@ classDiagram
     Node ..> Transform
     Generator --> Scene : createScene / generateScene
     Generator --> Layer : getLayer
+    Layer --> Group : createGroup
+    Group --> Sprite : createSprite
     Layer --> Sprite : createSprite
     Generator ..> Core : Core subpath
 

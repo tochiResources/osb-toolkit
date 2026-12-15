@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `info`
 
-The image's metadata
+Read an image's dimensions and format metadata from a file path.
 
 ```ts
 info(path: string): ImageInfo
@@ -25,7 +25,7 @@ A request carrying a single file path.
 
 ### `process`
 
-The processed image's metadata
+Apply image filters, transforms and effects and write the result to an output path.
 
 ```ts
 process(options: ImageOptions, output: string, path: string): ImageInfo

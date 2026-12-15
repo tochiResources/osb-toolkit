@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `create`
 
-A new 2D mesh node
+Create a 2D mesh node with optional texture, origin and bitmap size.
 
 ```ts
 create(): Node2dInput

@@ -1,4 +1,4 @@
-# SegmentIndexesResult
+# GroupIndexesResult
 ## Properties
 
 | Name | Type | Description | Notes |

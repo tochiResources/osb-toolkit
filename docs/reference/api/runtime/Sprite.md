@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `clearAllCommands`
 
-Whether any commands were cleared
+Remove all commands from the sprite and report whether any were cleared.
 
 ```ts
 clearAllCommands(): boolean
@@ -30,7 +30,7 @@ Clear all commands on a sprite, optionally within a time range.
 
 ### `clearCommands`
 
-Whether any commands were cleared
+Clear sprite commands matching a kind, time range or selector.
 
 ```ts
 clearCommands(kind: StoryboardCommandKind): boolean
@@ -53,7 +53,7 @@ Clear commands of one kind on a sprite, optionally within a time range.
 
 ### `command`
 
-Acknowledged
+Append a typed sprite command such as move, scale, fade or parameter.
 
 ```ts
 command(kind: string, startTime: number, endTime: number, easing: Easing): void
@@ -88,7 +88,7 @@ depending on `kind`.
 
 ### `commandStats`
 
-The sprite's command counts, costs, bounds and diagnostics
+Return command counts, costs, bounds and diagnostics for the sprite.
 
 ```ts
 commandStats(): SpriteCommandStats
@@ -96,7 +96,7 @@ commandStats(): SpriteCommandStats
 
 ### `commands`
 
-The sprite's commands, loops and triggers
+Return the sprite's top-level commands, loop groups and trigger groups.
 
 ```ts
 commands(): SpriteCommandsResult
@@ -104,7 +104,7 @@ commands(): SpriteCommandsResult
 
 ### `endGroup`
 
-Acknowledged
+Close the most recent loop or trigger command group on the sprite.
 
 ```ts
 endGroup(): void
@@ -112,7 +112,7 @@ endGroup(): void
 
 ### `inScreenBounds`
 
-Whether the sprite's sampled bounds intersect the screen
+Check whether the sprite's sampled bounds intersect the screen at a time.
 
 ```ts
 inScreenBounds(size: Vector2, time: number): boolean
@@ -134,7 +134,7 @@ An instance screen-bounds query.
 
 ### `info`
 
-The sprite's initial state
+Return the sprite's identifier, texture, origin and initial state.
 
 ```ts
 info(): SpriteInfo
@@ -142,7 +142,7 @@ info(): SpriteInfo
 
 ### `isActive`
 
-Whether any command is active at the time
+Return whether any sprite command is active at the requested time.
 
 ```ts
 isActive(time: number): boolean
@@ -159,7 +159,7 @@ A sprite handle pair plus a sample time.
 
 ### `setExclude`
 
-Acknowledged
+Set whether the sprite is excluded from storyboard output.
 
 ```ts
 setExclude(exclude: boolean): void
@@ -176,7 +176,7 @@ Set a sprite's excluded flag.
 
 ### `setInitialState`
 
-The updated sprite state
+Update the sprite's initial texture, origin, position, transform or flags.
 
 ```ts
 setInitialState(): SpriteInfo
@@ -218,7 +218,7 @@ Update a sprite's initial state, name or exclusion flag.
 
 ### `setName`
 
-Acknowledged
+Set the sprite's display name.
 
 ```ts
 setName(name: string): void
@@ -235,7 +235,7 @@ Set a sprite's name.
 
 ### `startLoopGroup`
 
-Acknowledged
+Start a loop command group on the sprite with a count and start time.
 
 ```ts
 startLoopGroup(startTime: number, count: number): void
@@ -253,7 +253,7 @@ Start a loop group.
 
 ### `startTriggerGroup`
 
-Acknowledged
+Start a trigger command group on the sprite with a name, time span and group id.
 
 ```ts
 startTriggerGroup(name: string, startTime: number, endTime: number, group: number): void
@@ -273,7 +273,7 @@ Start a trigger group.
 
 ### `stateAt`
 
-The sampled sprite state
+Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
 
 ```ts
 stateAt(time: number): SpriteState
@@ -290,7 +290,7 @@ A sprite handle pair plus a sample time.
 
 ### `timeRange`
 
-The sprite's command time span
+Return the sprite's effective command time span.
 
 ```ts
 timeRange(): TimeRangeResult
@@ -298,7 +298,7 @@ timeRange(): TimeRangeResult
 
 ### `writeOsb`
 
-The sprite's `.osb` text
+Write the sprite as .osb text using optional writer settings.
 
 ```ts
 writeOsb(): string

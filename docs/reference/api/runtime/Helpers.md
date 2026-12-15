@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `call`
 
-The shared motion-graphics helper's result
+Dispatch a shared motion-graphics helper by name with a raw input object.
 
 ```ts
 call(name: string): unknown
@@ -27,7 +27,7 @@ A motion-graphics helper call: a helper `name` plus its input.
 
 ### `commands`
 
-The helper's result (a command list or scalar)
+Dispatch a storyboard command helper such as select, shift or merge by name.
 
 ```ts
 commands(name: string): unknown
@@ -46,7 +46,7 @@ A motion-graphics helper call: a helper `name` plus its input.
 
 ### `keyframes`
 
-The helper's result (a keyframe channel or vectors)
+Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
 ```ts
 keyframes(name: string): unknown

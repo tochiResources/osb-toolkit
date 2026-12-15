@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
-The updated 3D node
+Append a child to a 3D object node and return the updated node.
 
 ```ts
 addChild(child: Node3dInput, node: Node3dInput): Node3dInput
@@ -26,7 +26,7 @@ A `Node3d.addChild` request.
 
 ### `parseGltf`
 
-The parsed mesh node
+Parse a glTF binary or text mesh into a 3D mesh node.
 
 ```ts
 parseGltf(bytes: number[]): Node3dInput
@@ -45,7 +45,7 @@ A binary STL/GLB parsing request.
 
 ### `parseObj`
 
-The parsed mesh node
+Parse Wavefront OBJ text into a 3D mesh node.
 
 ```ts
 parseObj(text: string): Node3dInput
@@ -64,7 +64,7 @@ A text-based OBJ parsing request.
 
 ### `parseStl`
 
-The parsed mesh node
+Parse binary or text STL mesh data into a 3D mesh node.
 
 ```ts
 parseStl(bytes: number[]): Node3dInput
@@ -83,7 +83,7 @@ A binary STL/GLB parsing request.
 
 ### `rotationFlip`
 
-The updated 3D object state
+Apply a rotation-flip operation to a sampled 3D object state.
 
 ```ts
 rotationFlip(state: Object3dState): Object3dState
@@ -102,7 +102,7 @@ An `Object3d.rotationFlip` request: optionally negates a state's rotation.
 
 ### `stateAt`
 
-The sampled 3D object state
+Sample a 3D object node's world transform, opacity and depth state at a time.
 
 ```ts
 stateAt(node: Node3dInput, time: number): Object3dState

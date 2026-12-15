@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
-The updated 2D node
+Append a child node to a 2D group node and return the updated node.
 
 ```ts
 addChild(child: Node2dInput, node: Node2dInput): Node2dInput
@@ -26,7 +26,7 @@ A `Node2d.addChild` request.
 
 ### `create`
 
-An empty 2D group node
+Create an empty 2D group node with an optional name and layer.
 
 ```ts
 create(): Node2dInput
@@ -46,7 +46,7 @@ A `Node2d.create` request.
 
 ### `timeRange`
 
-The node's keyframed span
+Return the 2D node subtree's keyframed time span.
 
 ```ts
 timeRange(node: Node2dInput): TimeRangeResult

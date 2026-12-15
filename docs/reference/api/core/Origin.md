@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `call`
 
-The origin helper result
+Dispatch a raw origin helper by name.
 
 ```ts
 call(name: string): unknown
@@ -27,7 +27,7 @@ A motion-graphics helper call: a helper `name` plus its input.
 
 ### `getOriginVector`
 
-The Origin.getOriginVector helper result
+Return an anchor origin's offset vector for an image size.
 
 ```ts
 getOriginVector(): unknown
@@ -59,7 +59,7 @@ An origin helper's typed input.
 
 ### `inScreenBounds`
 
-The Origin.inScreenBounds helper result
+Check whether a rotated sprite's bounds intersect the screen.
 
 ```ts
 inScreenBounds(): unknown
@@ -91,7 +91,7 @@ An origin helper's typed input.
 
 ### `resolveAnchor`
 
-The Origin.resolveAnchor helper result
+Resolve a 2D anchor point relative to an image size and origin.
 
 ```ts
 resolveAnchor(): unknown
@@ -123,7 +123,7 @@ An origin helper's typed input.
 
 ### `resolveAnchor3d`
 
-The Origin.resolveAnchor3d helper result
+Resolve a 3D anchor point relative to an image size and origin.
 
 ```ts
 resolveAnchor3d(): unknown

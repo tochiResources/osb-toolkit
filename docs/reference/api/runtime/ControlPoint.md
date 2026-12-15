@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `bpm`
 
-The BPM for the control point
+Return the control point's effective beats per minute.
 
 ```ts
 bpm(controlPoint: ControlPoint): number
@@ -25,7 +25,7 @@ A `ControlPoint.*` value query.
 
 ### `isInherited`
 
-Whether the control point is inherited
+Return whether the control point is inherited rather than a red timing point.
 
 ```ts
 isInherited(controlPoint: ControlPoint): boolean

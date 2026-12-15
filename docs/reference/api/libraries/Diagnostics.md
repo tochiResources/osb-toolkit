@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `diagnoseBeatmap`
 
-Diagnostics for the beatmap model
+Diagnose a beatmap model for timing, structure and metadata issues.
 
 ```ts
 diagnoseBeatmap(beatmap: Beatmap): DiagnosticReport
@@ -25,7 +25,7 @@ A diagnostics request for the beatmap model.
 
 ### `diagnoseOsb`
 
-Diagnostics for an `.osb` storyboard
+Diagnose .osb storyboard text for parse and authoring issues.
 
 ```ts
 diagnoseOsb(text: string): DiagnosticReport
@@ -42,7 +42,7 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
 ### `diagnoseOsu`
 
-Diagnostics for an `.osu` beatmap
+Diagnose .osu beatmap text for timing and structure issues.
 
 ```ts
 diagnoseOsu(text: string): DiagnosticReport
@@ -59,7 +59,7 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
 ### `diagnoseStoryboard`
 
-Diagnostics for the storyboard model
+Diagnose a storyboard model for command, timing and overlap issues.
 
 ```ts
 diagnoseStoryboard(storyboard: Storyboard): DiagnosticReport

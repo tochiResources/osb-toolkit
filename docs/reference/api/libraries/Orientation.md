@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `resolve`
 
-The resolved screen rotation and scale
+Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
 ```ts
 resolve(context: ProjectionContextInput, orientation: SpriteOrientationInput): ResolvedSpriteOutput

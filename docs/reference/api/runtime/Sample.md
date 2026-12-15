@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `create`
 
-The new sample handle
+Create a sound sample on a target layer and return its handle.
 
 ```ts
 create(path: string, time: number): Sample
@@ -30,7 +30,7 @@ Create a sound sample on a layer.
 
 ### `info`
 
-The sample's state and identity
+Return a sample's path, time, volume and exclusion state.
 
 ```ts
 info(): SampleInfo
@@ -38,7 +38,7 @@ info(): SampleInfo
 
 ### `setExclude`
 
-Acknowledged
+Set whether a sample is excluded from storyboard output.
 
 ```ts
 setExclude(exclude: boolean): void
@@ -55,7 +55,7 @@ Set a sample's excluded flag.
 
 ### `writeOsb`
 
-The sample's `.osb` line
+Write a sample as its .osb line with optional export settings.
 
 ```ts
 writeOsb(): string

@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
-The updated scene
+Append a child node to a 2D scene and return the updated scene.
 
 ```ts
 addChild(child: Node2dInput, scene: Scene2dInput): Scene2dInput
@@ -26,7 +26,7 @@ A `Scene2d.addChild` request: append a node to a scene's root.
 
 ### `createCamera`
 
-A new 2D camera value
+Create an empty 2D camera value for a 2D scene.
 
 ```ts
 createCamera(): Camera2dInput
@@ -34,7 +34,7 @@ createCamera(): Camera2dInput
 
 ### `createNode`
 
-A new group node
+Create a 2D group node for a scene with an optional layer and name.
 
 ```ts
 createNode(): Node2dInput
@@ -54,7 +54,7 @@ A `Scene2d.createNode` request: an empty group node.
 
 ### `createSprite`
 
-A new sprite node
+Create a 2D sprite node for a scene with a texture path, origin and optional position.
 
 ```ts
 createSprite(origin: OsbOrigin, texturePath: string): Node2dInput
@@ -74,7 +74,7 @@ A `Scene2d.createSprite` request: a sprite leaf.
 
 ### `generate`
 
-The baked 2D storyboard
+Bake a 2D scene of animated nodes into a storyboard model.
 
 ```ts
 generate(input: Scene2dInput): Storyboard
@@ -91,7 +91,7 @@ A `Scene2d.generate` request: a plain 2D scene.
 
 ### `timeRange`
 
-The scene's keyframed span
+Return the 2D scene's keyframed time span.
 
 ```ts
 timeRange(scene: Scene2dInput): Scene2dTimeRangeResult

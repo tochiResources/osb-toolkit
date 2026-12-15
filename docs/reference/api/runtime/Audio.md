@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `audioDuration`
 
-The loaded audio duration
+Return the duration of the runtime's loaded audio in milliseconds.
 
 ```ts
 audioDuration(): number
@@ -16,7 +16,7 @@ audioDuration(): number
 
 ### `fft`
 
-The FFT magnitudes
+Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
 ```ts
 fft(path: string): FftResult
@@ -51,7 +51,7 @@ An FFT request against a `.wav` file.
 
 ### `getFft`
 
-The FFT magnitudes
+Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
 ```ts
 getFft(time: number, magnitudes: number): FftResult
@@ -86,7 +86,7 @@ the loaded audio. |
 
 ### `getFftFrequency`
 
-The FFT frequency in hertz
+Return the dominant or custom FFT frequency in hertz.
 
 ```ts
 getFftFrequency(): number

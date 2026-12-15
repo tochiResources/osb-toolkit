@@ -131,7 +131,33 @@ const scene = await Generator.generateScene({
 
 `Object3d.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
 `Procedural.generate` and `Text.layout`/`plane` are generated library classes.
-Generator-level helpers are also generated (`createLayer`, `createSegment`,
+Generator-level helpers are also generated (`createLayer`, `createGroup`,
 `createScene`, `createWorld`, `createNode`, `createSprite`, `createLine`,
 `createTriangle`, `createMesh`, `createCamera`, `generateScene` and
 `beginTransaction`/`commitTransaction`/`rollbackTransaction`).
+
+`createLayer` accepts an optional `osbLayer` assignment for custom layers and
+rejects duplicate names, including the standard layers. `getLayer` /
+`layerHandle` resolve existing layers or create a named custom layer on first
+use with the same optional assignment:
+
+```ts
+const lyrics = await runtime.createLayer('Lyrics', OsbLayer.Overlay); // throws if taken
+const hud = await runtime.layer('Hud', OsbLayer.Pass); // resolves or creates
+```
+
+Layers and groups can host nested groups. A `Group` exposes the layer container
+operations (sprites, animations, samples, clean/discard, depth ordering) and
+sprite-style transform commands that resolve with vector math into every
+descendant sprite:
+
+```ts
+const group = await foreground.createGroup();
+await group.rotate(Easing.OutSine, 0, 1000, 0, 0.35);
+await group.fade(Easing.OutQuad, 0, 1000, 1, 0.8);
+const child = await group.createSprite('sb/child.png', OsbOrigin.Centre);
+```
+
+Group handles are shared with layer handles, so `layer.createGroup()` and
+`group.createGroup()` nest groups, and sprites created inside a transformed
+group export with the group transform baked in.

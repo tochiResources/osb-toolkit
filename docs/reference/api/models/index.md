@@ -99,13 +99,26 @@
 - [GeneratorCameraCreateRequest](./GeneratorCameraCreateRequest.md)
 - [GeneratorContextInfo](./GeneratorContextInfo.md)
 - [GeneratorContextRequest](./GeneratorContextRequest.md)
+- [GeneratorGroupRequest](./GeneratorGroupRequest.md)
 - [GeneratorNodeCreateRequest](./GeneratorNodeCreateRequest.md)
-- [GeneratorSegmentRequest](./GeneratorSegmentRequest.md)
 - [GeneratorSpriteCreateRequest](./GeneratorSpriteCreateRequest.md)
 - [GetFftRequest](./GetFftRequest.md)
 - [GetOriginVectorRequest](./GetOriginVectorRequest.md)
 - [GlyphAtlasInput](./GlyphAtlasInput.md)
 - [GlyphInput](./GlyphInput.md)
+- [GroupAddIndexRequest](./GroupAddIndexRequest.md)
+- [GroupBoundsRequest](./GroupBoundsRequest.md)
+- [GroupChangePositionRequest](./GroupChangePositionRequest.md)
+- [GroupCleanResult](./GroupCleanResult.md)
+- [GroupClearCommandsRequest](./GroupClearCommandsRequest.md)
+- [GroupClearRequest](./GroupClearRequest.md)
+- [GroupCommandRequest](./GroupCommandRequest.md)
+- [GroupDiscardResult](./GroupDiscardResult.md)
+- [GroupIndexesResult](./GroupIndexesResult.md)
+- [GroupInitialStateRequest](./GroupInitialStateRequest.md)
+- [GroupRequest](./GroupRequest.md)
+- [GroupReverseDepthRequest](./GroupReverseDepthRequest.md)
+- [GroupTimeRequest](./GroupTimeRequest.md)
 - [HandleRequest](./HandleRequest.md)
 - [Handle](./Handle.md)
 - [HelperRequest](./HelperRequest.md)
@@ -240,13 +253,6 @@
 - [SceneKind](./SceneKind.md)
 - [SceneNodeValue](./SceneNodeValue.md)
 - [SeedResult](./SeedResult.md)
-- [SegmentAddIndexRequest](./SegmentAddIndexRequest.md)
-- [SegmentChangePositionRequest](./SegmentChangePositionRequest.md)
-- [SegmentCleanResult](./SegmentCleanResult.md)
-- [SegmentDiscardResult](./SegmentDiscardResult.md)
-- [SegmentIndexesResult](./SegmentIndexesResult.md)
-- [SegmentRequest](./SegmentRequest.md)
-- [SegmentReverseDepthRequest](./SegmentReverseDepthRequest.md)
 - [ShapeKind](./ShapeKind.md)
 - [ShapePatternKind](./ShapePatternKind.md)
 - [Shape](./Shape.md)
@@ -330,7 +336,7 @@
 
 Every `*Request` model is exposed to the osbClient SDKs as the matching `*Options` type.
 Handle properties (`layerHandle`, `sprite` and numeric `layer`) are bound by the
-`Layer`/`Sprite` clients and omitted from `<X>Options`. Requests that contain only
+`Layer`/`Group`/`Sprite` clients and omitted from `<X>Options`. Requests that contain only
 handle fields have no options type; the osbClient takes the bound handle
 directly (shown as `—`).
 
@@ -353,9 +359,9 @@ directly (shown as `—`).
 | [`CommandHelperRequest`](./CommandHelperRequest.md) | `CommandHelperOptions` | [`Command`](../core/Command.md) |
 | [`CommandRequest`](./CommandRequest.md) | `CommandOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`ControlPointValueRequest`](./ControlPointValueRequest.md) | `ControlPointValueOptions` | [`ControlPoint`](../runtime/ControlPoint.md) |
-| [`CreateAnimationRequest`](./CreateAnimationRequest.md) | `CreateAnimationOptions` | [`Layer`](../runtime/Layer.md) |
-| [`CreateSampleRequest`](./CreateSampleRequest.md) | `CreateSampleOptions` | [`Layer`](../runtime/Layer.md), [`Sample`](../runtime/Sample.md) |
-| [`CreateSpriteRequest`](./CreateSpriteRequest.md) | `CreateSpriteOptions` | [`Layer`](../runtime/Layer.md) |
+| [`CreateAnimationRequest`](./CreateAnimationRequest.md) | `CreateAnimationOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
+| [`CreateSampleRequest`](./CreateSampleRequest.md) | `CreateSampleOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md), [`Sample`](../runtime/Sample.md) |
+| [`CreateSpriteRequest`](./CreateSpriteRequest.md) | `CreateSpriteOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
 | [`CurveDistanceRequest`](./CurveDistanceRequest.md) | `CurveDistanceOptions` | [`Curve`](../core/Curve.md) |
 | [`CurveOffsetRequest`](./CurveOffsetRequest.md) | `CurveOffsetOptions` | [`Curve`](../core/Curve.md) |
 | [`CurvePointRequest`](./CurvePointRequest.md) | `CurvePointOptions` | [`Curve`](../core/Curve.md) |
@@ -378,12 +384,22 @@ directly (shown as `—`).
 | [`FitRequest`](./FitRequest.md) | `FitOptions` | [`Curve`](../core/Curve.md) |
 | [`GeneratorCameraCreateRequest`](./GeneratorCameraCreateRequest.md) | `GeneratorCameraCreateOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorContextRequest`](./GeneratorContextRequest.md) | `GeneratorContextOptions` | [`Generator`](../runtime/Generator.md) |
+| [`GeneratorGroupRequest`](./GeneratorGroupRequest.md) | `GeneratorGroupOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorNodeCreateRequest`](./GeneratorNodeCreateRequest.md) | `GeneratorNodeCreateOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorSegmentRequest`](./GeneratorSegmentRequest.md) | `GeneratorSegmentOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorSpriteCreateRequest`](./GeneratorSpriteCreateRequest.md) | `GeneratorSpriteCreateOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GetFftRequest`](./GetFftRequest.md) | `GetFftOptions` | [`Audio`](../runtime/Audio.md), [`Generator`](../runtime/Generator.md) |
 | [`GetOriginVectorRequest`](./GetOriginVectorRequest.md) | `GetOriginVectorOptions` | [`Core`](../core/Core.md) |
-| [`HandleRequest`](./HandleRequest.md) | — | [`Animation`](../runtime/Animation.md), [`Layer`](../runtime/Layer.md), [`Sprite`](../runtime/Sprite.md) |
+| [`GroupAddIndexRequest`](./GroupAddIndexRequest.md) | `GroupAddIndexOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
+| [`GroupBoundsRequest`](./GroupBoundsRequest.md) | `GroupBoundsOptions` | [`Group`](../runtime/Group.md) |
+| [`GroupChangePositionRequest`](./GroupChangePositionRequest.md) | `GroupChangePositionOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
+| [`GroupClearCommandsRequest`](./GroupClearCommandsRequest.md) | `GroupClearCommandsOptions` | [`Group`](../runtime/Group.md) |
+| [`GroupClearRequest`](./GroupClearRequest.md) | `GroupClearOptions` | [`Group`](../runtime/Group.md) |
+| [`GroupCommandRequest`](./GroupCommandRequest.md) | `GroupCommandOptions` | [`Group`](../runtime/Group.md) |
+| [`GroupInitialStateRequest`](./GroupInitialStateRequest.md) | `GroupInitialStateOptions` | [`Group`](../runtime/Group.md) |
+| [`GroupRequest`](./GroupRequest.md) | — | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
+| [`GroupReverseDepthRequest`](./GroupReverseDepthRequest.md) | `GroupReverseDepthOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
+| [`GroupTimeRequest`](./GroupTimeRequest.md) | `GroupTimeOptions` | [`Group`](../runtime/Group.md) |
+| [`HandleRequest`](./HandleRequest.md) | — | [`Animation`](../runtime/Animation.md), [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md), [`Sprite`](../runtime/Sprite.md) |
 | [`HelperRequest`](./HelperRequest.md) | `HelperOptions` | [`Color`](../core/Color.md), [`Command`](../core/Command.md), [`Easing`](../core/Easing.md), [`Helpers`](../runtime/Helpers.md), [`Keyframe`](../core/Keyframe.md), [`Origin`](../core/Origin.md), [`Timeline`](../core/Timeline.md) |
 | [`ImageProcessRequest`](./ImageProcessRequest.md) | `ImageProcessOptions` | [`Image`](../libraries/Image.md) |
 | [`InScreenBoundsRequest`](./InScreenBoundsRequest.md) | `InScreenBoundsOptions` | [`Core`](../core/Core.md) |
@@ -434,10 +450,6 @@ directly (shown as `—`).
 | [`Scene3dTimeRangeRequest`](./Scene3dTimeRangeRequest.md) | `Scene3dTimeRangeOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`SceneCreateRequest`](./SceneCreateRequest.md) | `SceneCreateOptions` | [`Generator`](../runtime/Generator.md) |
 | [`SceneGenerateRequest`](./SceneGenerateRequest.md) | `SceneGenerateOptions` | [`Generator`](../runtime/Generator.md) |
-| [`SegmentAddIndexRequest`](./SegmentAddIndexRequest.md) | `SegmentAddIndexOptions` | [`Layer`](../runtime/Layer.md) |
-| [`SegmentChangePositionRequest`](./SegmentChangePositionRequest.md) | `SegmentChangePositionOptions` | [`Layer`](../runtime/Layer.md) |
-| [`SegmentRequest`](./SegmentRequest.md) | — | [`Layer`](../runtime/Layer.md) |
-| [`SegmentReverseDepthRequest`](./SegmentReverseDepthRequest.md) | `SegmentReverseDepthOptions` | [`Layer`](../runtime/Layer.md) |
 | [`SimplifyRequest`](./SimplifyRequest.md) | `SimplifyOptions` | [`Parsing`](../core/Parsing.md) |
 | [`Sprite3dCreateRequest`](./Sprite3dCreateRequest.md) | `Sprite3dCreateOptions` | [`Sprite3d`](../runtime/Sprite3d.md) |
 | [`SpriteBoundsRequest`](./SpriteBoundsRequest.md) | `SpriteBoundsOptions` | [`Sprite`](../runtime/Sprite.md) |
@@ -478,8 +490,8 @@ the raw models stay available on the generated API clients.
 | [`AudioDurationResult`](./AudioDurationResult.md) | `number` |
 | [`SpriteCountResult`](./SpriteCountResult.md) | `number` |
 | [`ImportOsbResult`](./ImportOsbResult.md) | `number` |
-| [`SegmentCleanResult`](./SegmentCleanResult.md) | `number` |
-| [`SegmentDiscardResult`](./SegmentDiscardResult.md) | `number` |
+| [`GroupCleanResult`](./GroupCleanResult.md) | `number` |
+| [`GroupDiscardResult`](./GroupDiscardResult.md) | `number` |
 | [`VersionResult`](./VersionResult.md) | `string` |
 | [`OptionalPointResult`](./OptionalPointResult.md) | `Vector2 | null` |
 | [`HelperResult`](./HelperResult.md) | `unknown` |

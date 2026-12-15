@@ -1,11 +1,11 @@
 > osbClient SDKs unwrap this result to `number`.
 
-# SegmentDiscardResult
+# GroupCleanResult
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **layerCount** | **Integer** | The number of remaining top-level layers. | [default to null] |
+| **removed** | **Integer** | The number of zero-duration sprites removed. | [default to null] |
 
 
 

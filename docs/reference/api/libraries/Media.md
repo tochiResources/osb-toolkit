@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `encodeVideo`
 
-The encoded video's metadata
+Encode an image sequence into a video file and return its media metadata.
 
 ```ts
 encodeVideo(inputPattern: string, output: string, fps: number): MediaInfo
@@ -33,7 +33,7 @@ An image-sequence encoding request (frames -> video).
 
 ### `exportStoryboard`
 
-The exported video's metadata
+Render storyboard text or a model into a video file and return its media metadata.
 
 ```ts
 exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number): MediaInfo
@@ -70,7 +70,7 @@ A storyboard-to-video export request.
 
 ### `extractAudio`
 
-Acknowledged
+Extract the audio track from a media file to the requested output path.
 
 ```ts
 extractAudio(input: string, output: string): void
@@ -88,7 +88,7 @@ An audio-extraction request (media -> audio file).
 
 ### `extractFrames`
 
-The extracted frame count
+Extract image frames from a video file and return the frame count.
 
 ```ts
 extractFrames(input: string, outputDir: string): FrameResult
@@ -120,7 +120,7 @@ A frame-extraction request (video -> image sequence).
 
 ### `info`
 
-The media metadata
+Read a media file's container, stream and duration metadata.
 
 ```ts
 info(path: string): MediaInfo

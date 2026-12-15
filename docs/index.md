@@ -27,7 +27,7 @@ features:
   - title: Image processing
     details: Manipulate and generate bitmaps with various effects such as masks, filters, patterns and transforms.
   - title: Super Fast
-    details: Communicates with the native bridge utilizing your GPU/CPU cores to speed up operations.
+    details: Communicates with the native bridge for bare metal performance to speed up operations.
   - title: Diagnostics & optimization
     details: Insightful diagnostics such as overlapped commands, out-of-bounds sprites, and various optimization utilities.
 ---

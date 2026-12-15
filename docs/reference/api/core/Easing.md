@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `amplifyBezier`
 
-The Easing.amplifyBezier helper result
+Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
 ```ts
 amplifyBezier(): unknown
@@ -58,7 +58,7 @@ An easing helper's typed input.
 
 ### `amplifyEasing`
 
-The Easing.amplifyEasing helper result
+Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
 ```ts
 amplifyEasing(): unknown
@@ -108,7 +108,7 @@ An easing helper's typed input.
 
 ### `bezierValue`
 
-The Easing.bezierValue helper result
+Evaluate a cubic-bezier easing curve at normalized time t.
 
 ```ts
 bezierValue(): unknown
@@ -158,7 +158,7 @@ An easing helper's typed input.
 
 ### `blendEasing`
 
-The Easing.blendEasing helper result
+Blend the outputs of two easing functions by an amount in 0..1.
 
 ```ts
 blendEasing(): unknown
@@ -208,7 +208,7 @@ An easing helper's typed input.
 
 ### `call`
 
-The easing helper result
+Dispatch a raw easing helper by name.
 
 ```ts
 call(name: string): unknown
@@ -227,7 +227,7 @@ A motion-graphics helper call: a helper `name` plus its input.
 
 ### `composeEasing`
 
-The Easing.composeEasing helper result
+Compose two easing functions as outer(inner(t)).
 
 ```ts
 composeEasing(): unknown
@@ -277,7 +277,7 @@ An easing helper's typed input.
 
 ### `mirrorEasing`
 
-The Easing.mirrorEasing helper result
+Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
 ```ts
 mirrorEasing(): unknown
@@ -327,7 +327,7 @@ An easing helper's typed input.
 
 ### `pingPongEasing`
 
-The Easing.pingPongEasing helper result
+Run an easing forward over the first half and backward over the second.
 
 ```ts
 pingPongEasing(): unknown
@@ -377,7 +377,7 @@ An easing helper's typed input.
 
 ### `remapEasing`
 
-The Easing.remapEasing helper result
+Evaluate a piecewise easing remap defined by segments.
 
 ```ts
 remapEasing(): unknown
@@ -427,7 +427,7 @@ An easing helper's typed input.
 
 ### `repeatEasing`
 
-The Easing.repeatEasing helper result
+Tile an easing function a number of times across normalized time.
 
 ```ts
 repeatEasing(): unknown
@@ -477,7 +477,7 @@ An easing helper's typed input.
 
 ### `reverseEasing`
 
-The Easing.reverseEasing helper result
+Time-reverse an easing function while keeping the endpoints fixed.
 
 ```ts
 reverseEasing(): unknown
@@ -527,7 +527,7 @@ An easing helper's typed input.
 
 ### `sampleBezier`
 
-The Easing.sampleBezier helper result
+Sample a cubic-bezier easing curve into a list of values.
 
 ```ts
 sampleBezier(): unknown
@@ -577,7 +577,7 @@ An easing helper's typed input.
 
 ### `sampleEasing`
 
-The Easing.sampleEasing helper result
+Sample a named easing function into a list of evenly spaced values.
 
 ```ts
 sampleEasing(): unknown
@@ -627,7 +627,7 @@ An easing helper's typed input.
 
 ### `staggerEasing`
 
-The Easing.staggerEasing helper result
+Return the stagger offset for an element index and step.
 
 ```ts
 staggerEasing(): unknown
@@ -677,7 +677,7 @@ An easing helper's typed input.
 
 ### `stretchEasing`
 
-The Easing.stretchEasing helper result
+Evaluate an easing over a subrange by remapping normalized time before applying it.
 
 ```ts
 stretchEasing(): unknown

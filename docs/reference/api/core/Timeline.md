@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `add`
 
-The Timeline.add helper result
+Add a keyframe channel clip to a timeline at a start time.
 
 ```ts
 add(): unknown
@@ -48,7 +48,7 @@ A timeline helper's typed input.
 
 ### `allClips`
 
-The Timeline.allClips helper result
+Return every clip in a timeline tree in shared time coordinates.
 
 ```ts
 allClips(): unknown
@@ -88,7 +88,7 @@ A timeline helper's typed input.
 
 ### `call`
 
-The timeline helper result
+Dispatch a raw timeline helper by name.
 
 ```ts
 call(name: string): unknown
@@ -107,7 +107,7 @@ A motion-graphics helper call: a helper `name` plus its input.
 
 ### `childCount`
 
-The Timeline.childCount helper result
+Return the number of direct child timelines.
 
 ```ts
 childCount(): unknown
@@ -147,7 +147,7 @@ A timeline helper's typed input.
 
 ### `clipCount`
 
-The Timeline.clipCount helper result
+Return the total number of clips across a timeline tree.
 
 ```ts
 clipCount(): unknown
@@ -187,7 +187,7 @@ A timeline helper's typed input.
 
 ### `duration`
 
-The Timeline.duration helper result
+Return a timeline tree's latest clip end time.
 
 ```ts
 duration(): unknown
@@ -227,7 +227,7 @@ A timeline helper's typed input.
 
 ### `flush`
 
-The Timeline.flush helper result
+Flatten a timeline tree and resolve every clip to absolute time.
 
 ```ts
 flush(): unknown
@@ -267,7 +267,7 @@ A timeline helper's typed input.
 
 ### `group`
 
-The Timeline.group helper result
+Add a child timeline group and return the updated timeline.
 
 ```ts
 group(): unknown
@@ -307,7 +307,7 @@ A timeline helper's typed input.
 
 ### `merge`
 
-The Timeline.merge helper result
+Overlay another timeline's clips and children onto a timeline.
 
 ```ts
 merge(): unknown
@@ -347,7 +347,7 @@ A timeline helper's typed input.
 
 ### `new`
 
-The Timeline.new helper result
+Create an empty timeline model.
 
 ```ts
 new(): unknown
@@ -387,7 +387,7 @@ A timeline helper's typed input.
 
 ### `repeat`
 
-The Timeline.repeat helper result
+Tile a timeline several times, optionally ping-ponging alternate copies.
 
 ```ts
 repeat(): unknown
@@ -427,7 +427,7 @@ A timeline helper's typed input.
 
 ### `reverse`
 
-The Timeline.reverse helper result
+Reverse a timeline in time about a start and end time.
 
 ```ts
 reverse(): unknown
@@ -467,7 +467,7 @@ A timeline helper's typed input.
 
 ### `scale`
 
-The Timeline.scale helper result
+Scale a timeline in time about an anchor by a factor.
 
 ```ts
 scale(): unknown
@@ -507,7 +507,7 @@ A timeline helper's typed input.
 
 ### `shift`
 
-The Timeline.shift helper result
+Shift a timeline and its children by a delta in milliseconds.
 
 ```ts
 shift(): unknown
@@ -547,7 +547,7 @@ A timeline helper's typed input.
 
 ### `slice`
 
-The Timeline.slice helper result
+Extract a sub-timeline over a time range and rebase it to zero.
 
 ```ts
 slice(): unknown
@@ -587,7 +587,7 @@ A timeline helper's typed input.
 
 ### `stagger`
 
-The Timeline.stagger helper result
+Offset each clip in a timeline by an index times a step.
 
 ```ts
 stagger(): unknown
@@ -627,7 +627,7 @@ A timeline helper's typed input.
 
 ### `timeRange`
 
-The Timeline.timeRange helper result
+Return a timeline's occupied start and end time, or null when empty.
 
 ```ts
 timeRange(): unknown

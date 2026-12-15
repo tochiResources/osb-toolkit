@@ -20,6 +20,7 @@ options form only. Single-field results are unwrapped: `OkResult` is
 - [Camera3d](./runtime/Camera3d.md)
 - [ControlPoint](./runtime/ControlPoint.md)
 - [Generator](./runtime/Generator.md)
+- [Group](./runtime/Group.md)
 - [Helpers](./runtime/Helpers.md)
 - [Layer](./runtime/Layer.md)
 - [Line2d](./runtime/Line2d.md)

@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `sprite`
 
-The subdivision cells
+Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
 ```ts
 sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput): SubdivisionResult

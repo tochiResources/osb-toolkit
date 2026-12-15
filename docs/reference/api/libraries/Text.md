@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `layout`
 
-The laid-out glyphs
+Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
 ```ts
 layout(atlas: GlyphAtlasInput, text: string): TextLayoutResult
@@ -28,7 +28,7 @@ A text layout/plane request.
 
 ### `plane`
 
-A text node ready for a scene
+Create a 3D text node ready to add to a scene from laid-out glyphs.
 
 ```ts
 plane(atlas: GlyphAtlasInput, text: string): Node3dInput

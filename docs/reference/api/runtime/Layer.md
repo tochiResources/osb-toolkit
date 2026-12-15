@@ -8,16 +8,16 @@ unwrapped into ordinary values.
 
 ### `addIndex`
 
-Acknowledged
+Record a depth index on the layer or group for ordering diagnostics and exports.
 
 ```ts
 addIndex(index: number): void
-addIndex(options: SegmentAddIndexOptions): void
+addIndex(options: GroupAddIndexOptions): void
 ```
 
-**Options — `SegmentAddIndexOptions`**
+**Options — `GroupAddIndexOptions`**
 
-Record a depth index on a segment.
+Record a depth index on a group.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -25,16 +25,16 @@ Record a depth index on a segment.
 
 ### `changePosition`
 
-Acknowledged
+Move the layer or group to a different standard osu! layer.
 
 ```ts
 changePosition(osbLayer: OsbLayer): void
-changePosition(options: SegmentChangePositionOptions): void
+changePosition(options: GroupChangePositionOptions): void
 ```
 
-**Options — `SegmentChangePositionOptions`**
+**Options — `GroupChangePositionOptions`**
 
-Move a segment to another osu! layer (`ChangePosition`).
+Move a group to another osu! layer (`ChangePosition`).
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Move a segment to another osu! layer (`ChangePosition`).
 
 ### `clean`
 
-The number of sprites removed
+Remove zero-duration sprites from the layer or group and return the removed count.
 
 ```ts
 clean(): number
@@ -50,7 +50,7 @@ clean(): number
 
 ### `createAnimation`
 
-The new animation handle
+Create an animation sprite on a layer or group and return its layer/sprite handle.
 
 ```ts
 createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Animation
@@ -72,9 +72,17 @@ Create an animation sprite.
 | `position` | `Vector2` | yes | The initial position. |
 | `layer` | `string | null` | no | The target layer name (omitted when `layerHandle` is set). |
 
+### `createGroup`
+
+Create a nested child group under this layer or group and return its handle.
+
+```ts
+createGroup(): Group
+```
+
 ### `createSample`
 
-The new sample handle
+Create a sound sample on a layer or group and return its layer/sample handle.
 
 ```ts
 createSample(path: string, time: number): Sample
@@ -94,17 +102,9 @@ Create a sound sample on a layer.
 | `volume` | `number | null` | no | The sample volume (`0..=100`). |
 | `layer` | `string | null` | no | The target layer name (omitted when `layerHandle` is set). |
 
-### `createSegment`
-
-The new segment handle
-
-```ts
-createSegment(): Layer
-```
-
 ### `createSprite`
 
-The new sprite handle
+Create a sprite on a layer or group and return its layer/sprite handle.
 
 ```ts
 createSprite(path: string, origin: OsbOrigin): Sprite
@@ -126,7 +126,7 @@ Create a sprite.
 
 ### `discard`
 
-The remaining top-level layer count
+Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
 
 ```ts
 discard(): number
@@ -134,7 +134,7 @@ discard(): number
 
 ### `discardSprite`
 
-Whether the sprite was discarded
+Exclude a sprite from storyboard output and report whether it existed.
 
 ```ts
 discardSprite(sprite: number): boolean
@@ -142,15 +142,15 @@ discardSprite(sprite: number): boolean
 
 ### `indexes`
 
-The segment's indexes and bounds
+Return the layer or group's recorded depth indexes with their lowest and highest bounds.
 
 ```ts
-indexes(): SegmentIndexesResult
+indexes(): GroupIndexesResult
 ```
 
 ### `moveToBottom`
 
-Acknowledged
+Move the layer or group first among its siblings so it draws below them.
 
 ```ts
 moveToBottom(): void
@@ -158,7 +158,7 @@ moveToBottom(): void
 
 ### `moveToTop`
 
-Acknowledged
+Move the layer or group last among its siblings so it draws above them.
 
 ```ts
 moveToTop(): void
@@ -166,16 +166,16 @@ moveToTop(): void
 
 ### `reverseDepth`
 
-Acknowledged
+Set whether the layer or group emits its children in reverse depth order.
 
 ```ts
 reverseDepth(value: boolean): void
-reverseDepth(options: SegmentReverseDepthOptions): void
+reverseDepth(options: GroupReverseDepthOptions): void
 ```
 
-**Options — `SegmentReverseDepthOptions`**
+**Options — `GroupReverseDepthOptions`**
 
-Set a segment's reverse-depth flag.
+Set a group's reverse-depth flag.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -183,7 +183,7 @@ Set a segment's reverse-depth flag.
 
 ### `samples`
 
-The layer's sound samples
+Return the sound samples attached to the layer or group.
 
 ```ts
 samples(): SamplesResult
@@ -191,7 +191,7 @@ samples(): SamplesResult
 
 ### `sprites`
 
-The layer's sprites
+Return the sprites attached to the layer or group.
 
 ```ts
 sprites(): SpritesResult

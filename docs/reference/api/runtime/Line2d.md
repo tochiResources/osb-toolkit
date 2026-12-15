@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `create`
 
-A new 2D line node
+Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
 ```ts
 create(texturePath: string): Node2dInput

@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
-The updated 3D node
+Append a child node to a 3D group node and return the updated node.
 
 ```ts
 addChild(child: Node3dInput, node: Node3dInput): Node3dInput
@@ -26,7 +26,7 @@ A `Node3d.addChild` request.
 
 ### `create`
 
-An empty 3D group node
+Create an empty 3D group node with an optional name and layer.
 
 ```ts
 create(): Node3dInput
@@ -46,7 +46,7 @@ A `Node3d.create` request: an empty group node.
 
 ### `timeRange`
 
-The node's keyframed span
+Return the 3D node subtree's keyframed time span.
 
 ```ts
 timeRange(node: Node3dInput): TimeRangeResult

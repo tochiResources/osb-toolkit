@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `create`
 
-A new 2D camera value
+Create an empty 2D camera value to keyframe in a scene.
 
 ```ts
 create(): Camera2dInput
@@ -16,7 +16,7 @@ create(): Camera2dInput
 
 ### `stateAt`
 
-The sampled 2D camera
+Sample a 2D camera's position, zoom and rotation at a time.
 
 ```ts
 stateAt(camera: Camera2dInput, time: number): Camera2dState

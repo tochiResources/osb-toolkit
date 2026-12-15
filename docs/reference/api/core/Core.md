@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `applyEasing`
 
-The eased value
+Evaluate a named easing function at a normalized time in 0..1.
 
 ```ts
 applyEasing(easing: Easing, t: number): number
@@ -26,7 +26,7 @@ An easing evaluation request.
 
 ### `easingValue`
 
-The eased value (named easing or cubic-bezier)
+Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
 ```ts
 easingValue(t: number): number
@@ -47,7 +47,7 @@ A named-or-custom easing evaluation request.
 
 ### `getOriginVector`
 
-The anchor offset for the origin
+Return the anchor offset vector for an osu! origin at the given image size.
 
 ```ts
 getOriginVector(origin: OsbOrigin, width: number, height: number): Vector2
@@ -66,7 +66,7 @@ The anchor offset for an origin.
 
 ### `inScreenBounds`
 
-Whether the sprite's bounds intersect the screen
+Check whether a rotated sprite's bounds intersect the screen.
 
 ```ts
 inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): boolean
@@ -87,7 +87,7 @@ storyboard area.
 
 ### `math`
 
-The stateless math result
+Evaluate a scalar or vector math operation through the stateless math surface.
 
 ```ts
 math(name: string): MathResult
@@ -106,7 +106,7 @@ A stateless math operation: a function name plus its positional arguments.
 
 ### `version`
 
-The runtime version
+Return the native osbTK engine version string.
 
 ```ts
 version(): string

@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `packAtlas`
 
-The packed atlas
+Pack frame images into a sprite atlas and return its frames and output metadata.
 
 ```ts
 packAtlas(maxWidth: number, output: string, paths: string[]): AtlasResult
@@ -29,7 +29,7 @@ A sprite-atlas packing request.
 
 ### `renderShapes`
 
-The rendered image's metadata
+Render vector shapes into an image and return its dimensions and metadata.
 
 ```ts
 renderShapes(width: number, height: number, shapes: Shape[], output: string): ImageInfo

@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `exportOsu`
 
-The serialized .osu text
+Serialize a beatmap model back to .osu text.
 
 ```ts
 exportOsu(beatmap: Beatmap): ExportOsuResult
@@ -25,7 +25,7 @@ A request to export a beatmap as `.osu` text.
 
 ### `exportOsz`
 
-The written archive manifest
+Pack the listed files into an .osz archive and return its manifest.
 
 ```ts
 exportOsz(files: string[], output: string): OszManifest
@@ -43,7 +43,7 @@ An `.osz` export request.
 
 ### `importOsz`
 
-The extracted archive manifest
+Extract an .osz archive into a directory and return its manifest.
 
 ```ts
 importOsz(outputDir: string, path: string): OszManifest
@@ -61,7 +61,7 @@ An `.osz` import request.
 
 ### `parseOsb`
 
-The storyboard summary
+Parse .osb storyboard text into a sprite-count summary.
 
 ```ts
 parseOsb(text: string): ParseOsbResult
@@ -78,7 +78,7 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
 ### `parseOsu`
 
-The parsed beatmap
+Parse .osu beatmap text into the typed beatmap model.
 
 ```ts
 parseOsu(text: string): Beatmap
@@ -95,7 +95,7 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
 ### `parseOsuFile`
 
-The parsed beatmap
+Parse a .osu beatmap file into the typed beatmap model.
 
 ```ts
 parseOsuFile(path: string): Beatmap
@@ -112,7 +112,7 @@ A request carrying a single file path.
 
 ### `simplify`
 
-The simplified polyline
+Simplify a polyline with Douglas-Peucker tolerance.
 
 ```ts
 simplify(points: Vector2[], tolerance: number): PointListResult

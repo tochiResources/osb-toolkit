@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `create`
 
-A new 2D sprite node
+Create a 2D sprite node with a texture path, origin and optional position.
 
 ```ts
 create(origin: OsbOrigin, texturePath: string): Node2dInput

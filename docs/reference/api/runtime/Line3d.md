@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `create`
 
-A new 3D line node
+Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
 ```ts
 create(texturePath: string): Node3dInput
@@ -29,7 +29,7 @@ A `Line3d.create` request.
 
 ### `createEx`
 
-A new extended 3D line node
+Create an extended 3D line node with separate cap, edge and thickness settings.
 
 ```ts
 createEx(texturePath: string): Node3dInput

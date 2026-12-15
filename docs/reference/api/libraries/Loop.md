@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `detect`
 
-The detected loop period, if any
+Detect a repeating loop period in a channel or sample sequence.
 
 ```ts
 detect(maxPeriod: number, minPeriod: number, samples: LoopSampleInput[], tolerance: number): LoopDetectResult

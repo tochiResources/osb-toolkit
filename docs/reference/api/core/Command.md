@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `alignCommands`
 
-The Command.alignCommands helper result
+Snap command times to a beat grid and quantize scalar values to a step.
 
 ```ts
 alignCommands(commands: StoryboardCommand[]): unknown
@@ -77,7 +77,7 @@ A 2D command helper's typed input.
 
 ### `applyBezier`
 
-The Command.applyBezier helper result
+Re-ease command spans using a cubic-bezier control curve.
 
 ```ts
 applyBezier(commands: StoryboardCommand[]): unknown
@@ -146,7 +146,7 @@ A 2D command helper's typed input.
 
 ### `applyEasing`
 
-The Command.applyEasing helper result
+Re-ease command spans using the requested easing function.
 
 ```ts
 applyEasing(commands: StoryboardCommand[]): unknown
@@ -215,7 +215,7 @@ A 2D command helper's typed input.
 
 ### `call`
 
-The command helper result
+Dispatch a raw storyboard command helper by name.
 
 ```ts
 call(name: string): unknown
@@ -234,7 +234,7 @@ A motion-graphics helper call: a helper `name` plus its input.
 
 ### `duplicateCommands`
 
-The Command.duplicateCommands helper result
+Clone a command set several times, shifting each copy by an offset in milliseconds.
 
 ```ts
 duplicateCommands(commands: StoryboardCommand[]): unknown
@@ -303,7 +303,7 @@ A 2D command helper's typed input.
 
 ### `filterCommands`
 
-The Command.filterCommands helper result
+Keep only commands matching the kind or time range.
 
 ```ts
 filterCommands(commands: StoryboardCommand[]): unknown
@@ -372,7 +372,7 @@ A 2D command helper's typed input.
 
 ### `flattenCommands`
 
-The Command.flattenCommands helper result
+Collapse commands to a single constant span using the chosen flatten mode.
 
 ```ts
 flattenCommands(commands: StoryboardCommand[]): unknown
@@ -441,7 +441,7 @@ A 2D command helper's typed input.
 
 ### `mapCommands`
 
-The Command.mapCommands helper result
+Map scalar command values through a scale and offset transform.
 
 ```ts
 mapCommands(commands: StoryboardCommand[]): unknown
@@ -510,7 +510,7 @@ A 2D command helper's typed input.
 
 ### `mergeCommands`
 
-The Command.mergeCommands helper result
+Merge adjacent continuous commands of the same kind within a tolerance.
 
 ```ts
 mergeCommands(commands: StoryboardCommand[]): unknown
@@ -579,7 +579,7 @@ A 2D command helper's typed input.
 
 ### `quantizeCommands`
 
-The Command.quantizeCommands helper result
+Round command times and scalar values to the requested steps.
 
 ```ts
 quantizeCommands(commands: StoryboardCommand[]): unknown
@@ -648,7 +648,7 @@ A 2D command helper's typed input.
 
 ### `randomizeCommands`
 
-The Command.randomizeCommands helper result
+Add seeded jitter to command endpoint values within a range.
 
 ```ts
 randomizeCommands(commands: StoryboardCommand[]): unknown
@@ -717,7 +717,7 @@ A 2D command helper's typed input.
 
 ### `removeCommands`
 
-The Command.removeCommands helper result
+Remove commands matching the kind or time range.
 
 ```ts
 removeCommands(commands: StoryboardCommand[]): unknown
@@ -786,7 +786,7 @@ A 2D command helper's typed input.
 
 ### `reverseCommands`
 
-The Command.reverseCommands helper result
+Reverse command order and values in time about a span.
 
 ```ts
 reverseCommands(commands: StoryboardCommand[]): unknown
@@ -855,7 +855,7 @@ A 2D command helper's typed input.
 
 ### `scaleCommands`
 
-The Command.scaleCommands helper result
+Scale command times about an anchor by a factor.
 
 ```ts
 scaleCommands(commands: StoryboardCommand[]): unknown
@@ -924,7 +924,7 @@ A 2D command helper's typed input.
 
 ### `selectCommands`
 
-The Command.selectCommands helper result
+Select commands matching a kind and/or time range without mutating the input.
 
 ```ts
 selectCommands(commands: StoryboardCommand[]): unknown
@@ -993,7 +993,7 @@ A 2D command helper's typed input.
 
 ### `setEasing`
 
-The Command.setEasing helper result
+Set the easing function on every command in the set.
 
 ```ts
 setEasing(commands: StoryboardCommand[]): unknown
@@ -1062,7 +1062,7 @@ A 2D command helper's typed input.
 
 ### `shiftCommands`
 
-The Command.shiftCommands helper result
+Shift every command's start and end time by a delta in milliseconds.
 
 ```ts
 shiftCommands(commands: StoryboardCommand[]): unknown
@@ -1131,7 +1131,7 @@ A 2D command helper's typed input.
 
 ### `splitCommands`
 
-The Command.splitCommands helper result
+Split commands spanning a time into two linear pieces.
 
 ```ts
 splitCommands(commands: StoryboardCommand[]): unknown

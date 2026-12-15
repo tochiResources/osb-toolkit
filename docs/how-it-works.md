@@ -29,4 +29,4 @@ browser. Both ship as the surfaces the generated SDKs drive.
 
 The generated clients install a small interceptor that routes each call to the
 native JSON bridge. The stateless surface is a single `Core` class; the
-runtime/handle-bound surfaces are `Generator`, `Layer`, `Sprite` and friends.
+runtime/handle-bound surfaces are `Generator`, `Layer`, `Group`, `Sprite` and friends.

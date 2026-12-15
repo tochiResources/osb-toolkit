@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `create`
 
-A new 3D triangle node
+Create a 3D triangle node with optional texture, origin and bitmap size.
 
 ```ts
 create(texturePath: string): Node3dInput

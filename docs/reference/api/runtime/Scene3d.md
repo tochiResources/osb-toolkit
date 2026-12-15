@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
-The updated scene
+Append a child node to a 3D scene and return the updated scene.
 
 ```ts
 addChild(child: Node3dInput, scene: Scene3dInput): Scene3dInput
@@ -26,7 +26,7 @@ A `Scene3d.addChild` request: append a node to a scene's root list.
 
 ### `createCamera`
 
-A new 3D camera value
+Create an empty 3D camera value of the requested kind.
 
 ```ts
 createCamera(): Camera3dInput
@@ -44,7 +44,7 @@ A `Camera3d.create` request.
 
 ### `createLine`
 
-A new 3D line node
+Create a 3D line node for a scene with optional thickness and bitmap size.
 
 ```ts
 createLine(texturePath: string): Node3dInput
@@ -65,7 +65,7 @@ A `Line3d.create` request.
 
 ### `createMesh`
 
-A new 3D mesh node
+Create a 3D mesh node for a scene with optional texture and bitmap size.
 
 ```ts
 createMesh(): Node3dInput
@@ -83,7 +83,7 @@ A `Mesh3d.create` request.
 
 ### `createNode`
 
-A new 3D node
+Create an empty 3D group node for a scene with optional layer and name.
 
 ```ts
 createNode(): Node3dInput
@@ -103,7 +103,7 @@ A `Node3d.create` request: an empty group node.
 
 ### `createSprite`
 
-A new 3D sprite node
+Create a 3D sprite node for a scene with a texture path and optional origin.
 
 ```ts
 createSprite(texturePath: string): Node3dInput
@@ -124,7 +124,7 @@ A `Scene3d.createSprite` request: a sprite node.
 
 ### `createTriangle`
 
-A new 3D triangle node
+Create a 3D triangle node for a scene with a texture path and optional origin.
 
 ```ts
 createTriangle(texturePath: string): Node3dInput
@@ -145,7 +145,7 @@ A `Triangle3d.create` request.
 
 ### `generate`
 
-Baked command spans
+Bake a 3D scene into a storyboard model with resolved command spans.
 
 ```ts
 generate(input: Scene3dInput): BakedStoryboard
@@ -162,7 +162,7 @@ A `Scene3d.generate` request: a plain 3D scene.
 
 ### `timeRange`
 
-The scene's keyframed span
+Return the 3D scene's keyframed time span.
 
 ```ts
 timeRange(scene: Scene3dInput): Scene3dTimeRangeResult

@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `create`
 
-A new 3D mesh node
+Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
 ```ts
 create(): Node3dInput

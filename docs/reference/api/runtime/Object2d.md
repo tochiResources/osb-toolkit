@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
-The updated 2D node
+Append a child to a 2D object node and return the updated node.
 
 ```ts
 addChild(child: Node2dInput, node: Node2dInput): Node2dInput
@@ -26,7 +26,7 @@ A `Node2d.addChild` request.
 
 ### `stateAt`
 
-The sampled 2D object state
+Sample a 2D object node's transform, opacity and color state at a time.
 
 ```ts
 stateAt(node: Node2dInput, time: number): Object2dState

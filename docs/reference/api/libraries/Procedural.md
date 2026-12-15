@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `generate`
 
-The generated sprite manifest
+Generate procedural sprite resources and return the manifest of written files.
 
 ```ts
 generate(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, outDir: string, projection: SpriteProjectionInput, sourcePath: string): SpriteManifestResult

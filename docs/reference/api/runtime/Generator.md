@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `addDependency`
 
-Acknowledged
+Register a project-relative path as a generator dependency for host watching.
 
 ```ts
 addDependency(path: string): void
@@ -25,7 +25,7 @@ A request carrying a single file path.
 
 ### `audioDuration`
 
-The loaded audio duration in milliseconds
+Return the duration of the runtime's loaded audio in milliseconds.
 
 ```ts
 audioDuration(): number
@@ -33,7 +33,7 @@ audioDuration(): number
 
 ### `beatmap`
 
-The loaded beatmap, or null
+Return the currently selected beatmap, or null when none is loaded.
 
 ```ts
 beatmap(): Beatmap
@@ -41,7 +41,7 @@ beatmap(): Beatmap
 
 ### `beatmapCount`
 
-The number of loaded beatmaps
+Return the number of beatmaps loaded into the generator context.
 
 ```ts
 beatmapCount(): number
@@ -49,7 +49,7 @@ beatmapCount(): number
 
 ### `beatmaps`
 
-The loaded beatmaps
+Return every beatmap loaded into the generator context.
 
 ```ts
 beatmaps(): BeatmapsResult
@@ -57,7 +57,7 @@ beatmaps(): BeatmapsResult
 
 ### `beginTransaction`
 
-Acknowledged
+Snapshot the current storyboard so later changes can be rolled back.
 
 ```ts
 beginTransaction(): void
@@ -65,7 +65,7 @@ beginTransaction(): void
 
 ### `commitTransaction`
 
-Whether a transaction was committed
+Accept the most recent transaction snapshot and keep its changes.
 
 ```ts
 commitTransaction(): boolean
@@ -73,7 +73,7 @@ commitTransaction(): boolean
 
 ### `configureContext`
 
-The updated generator context metadata
+Update the generator context paths, name, storyboard folder and RNG seed.
 
 ```ts
 configureContext(): GeneratorContextInfo
@@ -103,7 +103,7 @@ Configure generator context paths and metadata.
 
 ### `contextInfo`
 
-The generator context metadata
+Return the generator context metadata, log and tracked dependencies.
 
 ```ts
 contextInfo(): GeneratorContextInfo
@@ -111,7 +111,7 @@ contextInfo(): GeneratorContextInfo
 
 ### `controlPointAt`
 
-The active control point, or null
+Return the control point active in the loaded beatmap at a time.
 
 ```ts
 controlPointAt(time: number): ControlPoint
@@ -128,7 +128,7 @@ A time query.
 
 ### `controlPoints`
 
-The active beatmap's control points
+Return all control points from the loaded beatmap.
 
 ```ts
 controlPoints(): ControlPointsResult
@@ -136,7 +136,7 @@ controlPoints(): ControlPointsResult
 
 ### `createCamera`
 
-A new 2D or 3D camera value
+Create a 2D or 3D camera reference value for use in a scene.
 
 ```ts
 createCamera(dimension: SceneKind): SceneCameraValue
@@ -153,26 +153,45 @@ A `Generator.createCamera` request.
 | `dimension` | `SceneKind` | yes | The scene dimension. |
 | `kind` | `Camera3dKind | null` | no | The `kind` value. |
 
+### `createGroup`
+
+Create an anonymous nested child group beneath the specified parent layer or group.
+
+```ts
+createGroup(parent: LayerHandle): number
+createGroup(options: GeneratorGroupOptions): number
+```
+
+**Options — `GeneratorGroupOptions`**
+
+A `Generator.createGroup` request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `parent` | `LayerHandle` | yes | The parent layer or group handle. |
+
 ### `createLayer`
 
-The layer handle
+Create a named layer with an optional osu! layer assignment and reject duplicate names.
 
 ```ts
 createLayer(name: string): number
+createLayer(name: string, osbLayer: OsbLayer | null): number
 createLayer(options: LayerHandleOptions): number
 ```
 
 **Options — `LayerHandleOptions`**
 
-Resolve (or create) a layer by name.
+Create or resolve a layer by name.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | yes | The layer name. |
+| `osbLayer` | `OsbLayer | null` | no | The `osbLayer` value. |
 
 ### `createLine`
 
-A new 3D line node
+Create a 3D line node referencing a line texture and optional thickness metadata.
 
 ```ts
 createLine(texturePath: string): Node3dInput
@@ -193,7 +212,7 @@ A `Line3d.create` request.
 
 ### `createMesh`
 
-A new 3D mesh node
+Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
 ```ts
 createMesh(): Node3dInput
@@ -211,7 +230,7 @@ A `Mesh3d.create` request.
 
 ### `createNode`
 
-A new 2D or 3D node value
+Create a 2D or 3D scene node value of the requested dimension.
 
 ```ts
 createNode(dimension: SceneKind): SceneNodeValue
@@ -232,7 +251,7 @@ A `Generator.createNode` request.
 
 ### `createScene`
 
-An empty scene value
+Create an empty 2D or 3D scene value for building a baked storyboard.
 
 ```ts
 createScene(kind: SceneKind): SceneInput
@@ -247,26 +266,9 @@ A `Generator.createScene` request: the scene dimension.
 | --- | --- | --- | --- |
 | `kind` | `SceneKind` | yes | The dimension of the empty scene. |
 
-### `createSegment`
-
-The new segment handle
-
-```ts
-createSegment(parent: LayerHandle): number
-createSegment(options: GeneratorSegmentOptions): number
-```
-
-**Options — `GeneratorSegmentOptions`**
-
-A `Generator.createSegment` request.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `parent` | `LayerHandle` | yes | The parent layer handle. |
-
 ### `createSprite`
 
-A new 2D or 3D sprite node value
+Create a 2D or 3D sprite node value of the requested dimension.
 
 ```ts
 createSprite(dimension: SceneKind, texturePath: string): SceneNodeValue
@@ -290,7 +292,7 @@ A `Generator.createSprite` request.
 
 ### `createTriangle`
 
-A new 3D triangle node
+Create a 3D triangle node referencing a triangle texture.
 
 ```ts
 createTriangle(texturePath: string): Node3dInput
@@ -311,7 +313,7 @@ A `Triangle3d.create` request.
 
 ### `createWorld`
 
-An empty world value
+Create an empty world value for composing scene geometry.
 
 ```ts
 createWorld(kind: SceneKind): SceneInput
@@ -328,7 +330,7 @@ A `Generator.createScene` request: the scene dimension.
 
 ### `generate`
 
-The built storyboard model
+Build and return the storyboard model authored through the generator runtime.
 
 ```ts
 generate(): Storyboard
@@ -336,7 +338,7 @@ generate(): Storyboard
 
 ### `generateScene`
 
-The baked storyboard model
+Bake a 2D or 3D scene into a storyboard model.
 
 ```ts
 generateScene(scene: SceneInput): Storyboard
@@ -353,7 +355,7 @@ A `Generator.generateScene` request: the scene to bake.
 
 ### `getBeatmap`
 
-The named beatmap, or null
+Return a loaded beatmap by difficulty name, or null when it is missing.
 
 ```ts
 getBeatmap(name: string): Beatmap
@@ -370,7 +372,7 @@ A request naming a beatmap difficulty.
 
 ### `getBitmap`
 
-The image dimensions at an arbitrary path
+Read image dimensions and metadata from an arbitrary file path.
 
 ```ts
 getBitmap(path: string): BitmapInfo
@@ -387,7 +389,7 @@ A request carrying a single file path.
 
 ### `getFft`
 
-The FFT magnitudes
+Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
 ```ts
 getFft(time: number, magnitudes: number): FftResult
@@ -422,7 +424,7 @@ the loaded audio. |
 
 ### `getFftFrequency`
 
-The FFT frequency in hertz
+Return the dominant or custom FFT frequency for the loaded audio.
 
 ```ts
 getFftFrequency(): number
@@ -442,24 +444,26 @@ Query the FFT frequency for an audio path or custom override.
 
 ### `getLayer`
 
-The layer handle
+Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
 
 ```ts
 getLayer(name: string): number
+getLayer(name: string, osbLayer: OsbLayer | null): number
 getLayer(options: LayerHandleOptions): number
 ```
 
 **Options — `LayerHandleOptions`**
 
-Resolve (or create) a layer by name.
+Create or resolve a layer by name.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | yes | The layer name. |
+| `osbLayer` | `OsbLayer | null` | no | The `osbLayer` value. |
 
 ### `getMapsetBitmap`
 
-The mapset image dimensions
+Read image dimensions from a path relative to the mapset root.
 
 ```ts
 getMapsetBitmap(path: string): BitmapInfo
@@ -476,7 +480,7 @@ A request carrying a single file path.
 
 ### `getProjectBitmap`
 
-The project image dimensions
+Read image dimensions from a path relative to the project root.
 
 ```ts
 getProjectBitmap(path: string): BitmapInfo
@@ -493,7 +497,7 @@ A request carrying a single file path.
 
 ### `hitObjects`
 
-The active beatmap's hit objects
+Return the hit objects from the loaded beatmap.
 
 ```ts
 hitObjects(): HitObjectsResult
@@ -501,7 +505,7 @@ hitObjects(): HitObjectsResult
 
 ### `importOsb`
 
-The sprite count after import
+Import .osb storyboard text into the active storyboard and return its sprite count.
 
 ```ts
 importOsb(text: string): number
@@ -518,7 +522,7 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
 ### `isWatched`
 
-Whether the path is a registered dependency
+Return whether a path is registered as a generator dependency.
 
 ```ts
 isWatched(path: string): boolean
@@ -535,24 +539,26 @@ A request carrying a single file path.
 
 ### `layerHandle`
 
-The layer handle
+Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
 
 ```ts
 layerHandle(name: string): number
+layerHandle(name: string, osbLayer: OsbLayer | null): number
 layerHandle(options: LayerHandleOptions): number
 ```
 
 **Options — `LayerHandleOptions`**
 
-Resolve (or create) a layer by name.
+Create or resolve a layer by name.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | yes | The layer name. |
+| `osbLayer` | `OsbLayer | null` | no | The `osbLayer` value. |
 
 ### `loadAudio`
 
-The loaded audio duration in milliseconds
+Load a WAV audio file into the generator context and return its duration.
 
 ```ts
 loadAudio(path: string): number
@@ -569,7 +575,7 @@ A request carrying a single file path.
 
 ### `loadBeatmap`
 
-A summary of the loaded beatmap
+Parse .osu text and make it the active beatmap.
 
 ```ts
 loadBeatmap(text: string): LoadBeatmapResult
@@ -586,7 +592,7 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
 ### `loadBeatmapFile`
 
-A summary of the loaded beatmap
+Parse a .osu file and make it the active beatmap.
 
 ```ts
 loadBeatmapFile(path: string): LoadBeatmapResult
@@ -603,7 +609,7 @@ A request carrying a single file path.
 
 ### `loadMapset`
 
-The beatmaps loaded from the mapset directory
+Load every .osu file from a mapset directory into the context.
 
 ```ts
 loadMapset(path: string): BeatmapsResult
@@ -620,7 +626,7 @@ A request carrying a single file path.
 
 ### `log`
 
-Acknowledged
+Append a line to the generator log.
 
 ```ts
 log(text: string): void
@@ -637,7 +643,7 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
 ### `logText`
 
-The generator log text
+Return the accumulated generator log text.
 
 ```ts
 logText(): string
@@ -645,7 +651,7 @@ logText(): string
 
 ### `random`
 
-A deterministic random value
+Return a deterministic random number in the requested range.
 
 ```ts
 random(max: number, min: number): number
@@ -663,7 +669,7 @@ A deterministic random request.
 
 ### `randomInt`
 
-A deterministic random integer in min..max
+Return a deterministic random 64-bit integer in the requested range.
 
 ```ts
 randomInt(max: number, min: number): IntResult
@@ -681,7 +687,7 @@ An integer random request (`min..max` with an exclusive upper bound).
 
 ### `randomSeed`
 
-The current RNG seed
+Return the current deterministic RNG seed.
 
 ```ts
 randomSeed(): SeedResult
@@ -689,7 +695,7 @@ randomSeed(): SeedResult
 
 ### `readMapsetFile`
 
-The mapset file's text contents
+Read a text file relative to the mapset root.
 
 ```ts
 readMapsetFile(path: string): string
@@ -706,7 +712,7 @@ A request carrying a single file path.
 
 ### `readProjectFile`
 
-The project file's text contents
+Read a text file relative to the project root.
 
 ```ts
 readProjectFile(path: string): string
@@ -723,7 +729,7 @@ A request carrying a single file path.
 
 ### `rollbackTransaction`
 
-Whether a transaction was rolled back
+Restore the storyboard to the most recent transaction snapshot.
 
 ```ts
 rollbackTransaction(): boolean
@@ -731,7 +737,7 @@ rollbackTransaction(): boolean
 
 ### `seed`
 
-The applied RNG seed
+Set the generator's deterministic RNG seed and return it.
 
 ```ts
 seed(seed: number): SeedResult
@@ -748,7 +754,7 @@ Set the deterministic RNG seed.
 
 ### `selectBeatmap`
 
-Whether a beatmap with the name exists and is now active
+Select a loaded beatmap by difficulty name and report whether it exists.
 
 ```ts
 selectBeatmap(name: string): boolean
@@ -765,7 +771,7 @@ A request naming a beatmap difficulty.
 
 ### `setLog`
 
-Acknowledged
+Replace the generator log text.
 
 ```ts
 setLog(text: string): void
@@ -782,7 +788,7 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
 ### `spriteCount`
 
-The storyboard sprite count
+Return the number of sprites in the generated storyboard.
 
 ```ts
 spriteCount(): number
@@ -790,7 +796,7 @@ spriteCount(): number
 
 ### `storyboard`
 
-The built storyboard model
+Return the current storyboard model built by the generator.
 
 ```ts
 storyboard(): Storyboard
@@ -798,7 +804,7 @@ storyboard(): Storyboard
 
 ### `timingPointAt`
 
-The active red timing point
+Return the red timing point active in the loaded beatmap at a time.
 
 ```ts
 timingPointAt(time: number): ControlPoint
@@ -815,7 +821,7 @@ A time query.
 
 ### `timingPoints`
 
-The active beatmap's red timing points
+Return the red timing points from the loaded beatmap.
 
 ```ts
 timingPoints(): TimingPointsResult
@@ -823,7 +829,7 @@ timingPoints(): TimingPointsResult
 
 ### `timingTicks`
 
-The timing ticks in the requested range
+Generate timing ticks over a span using the loaded beatmap.
 
 ```ts
 timingTicks(endTime: number, snapDivisor: number, startTime: number): TimingTicksResult

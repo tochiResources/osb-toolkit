@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `adjustHue`
 
-The Color.adjustHue helper result
+Rotate a color's HSL hue by the given angle in degrees.
 
 ```ts
 adjustHue(): unknown
@@ -68,7 +68,7 @@ A color helper's typed input.
 
 ### `apply`
 
-The Color.apply helper result
+Apply a named color operation to a single color.
 
 ```ts
 apply(): unknown
@@ -128,7 +128,7 @@ A color helper's typed input.
 
 ### `applyChannel`
 
-The Color.applyChannel helper result
+Apply a named color operation to every keyframe in a color channel.
 
 ```ts
 applyChannel(): unknown
@@ -188,7 +188,7 @@ A color helper's typed input.
 
 ### `call`
 
-The color helper result
+Dispatch a raw color helper by name.
 
 ```ts
 call(name: string): unknown
@@ -207,7 +207,7 @@ A motion-graphics helper call: a helper `name` plus its input.
 
 ### `complement`
 
-The Color.complement helper result
+Return the color with its HSL hue rotated by 180 degrees.
 
 ```ts
 complement(): unknown
@@ -267,7 +267,7 @@ A color helper's typed input.
 
 ### `darken`
 
-The Color.darken helper result
+Reduce a color's HSL lightness by the given amount.
 
 ```ts
 darken(): unknown
@@ -327,7 +327,7 @@ A color helper's typed input.
 
 ### `desaturate`
 
-The Color.desaturate helper result
+Reduce a color's HSL saturation by the given amount.
 
 ```ts
 desaturate(): unknown
@@ -387,7 +387,7 @@ A color helper's typed input.
 
 ### `fade`
 
-The Color.fade helper result
+Set a color's alpha channel to the given alpha value.
 
 ```ts
 fade(): unknown
@@ -447,7 +447,7 @@ A color helper's typed input.
 
 ### `fadeIn`
 
-The Color.fadeIn helper result
+Raise a color's alpha channel by the given amount.
 
 ```ts
 fadeIn(): unknown
@@ -507,7 +507,7 @@ A color helper's typed input.
 
 ### `fadeOut`
 
-The Color.fadeOut helper result
+Lower a color's alpha channel by the given amount.
 
 ```ts
 fadeOut(): unknown
@@ -567,7 +567,7 @@ A color helper's typed input.
 
 ### `fromSpace`
 
-The Color.fromSpace helper result
+Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
 ```ts
 fromSpace(): unknown
@@ -627,7 +627,7 @@ A color helper's typed input.
 
 ### `gradient`
 
-The Color.gradient helper result
+Sample a multi-stop gradient at a normalized time in the chosen color space.
 
 ```ts
 gradient(): unknown
@@ -687,7 +687,7 @@ A color helper's typed input.
 
 ### `gradientChannel`
 
-The Color.gradientChannel helper result
+Build a color keyframe channel by sampling a gradient across a time range.
 
 ```ts
 gradientChannel(): unknown
@@ -747,7 +747,7 @@ A color helper's typed input.
 
 ### `grayscale`
 
-The Color.grayscale helper result
+Drop HSL saturation to zero while preserving lightness and alpha.
 
 ```ts
 grayscale(): unknown
@@ -807,7 +807,7 @@ A color helper's typed input.
 
 ### `invert`
 
-The Color.invert helper result
+Invert RGB channels while keeping alpha unchanged.
 
 ```ts
 invert(): unknown
@@ -867,7 +867,7 @@ A color helper's typed input.
 
 ### `lighten`
 
-The Color.lighten helper result
+Raise a color's HSL lightness by the given amount.
 
 ```ts
 lighten(): unknown
@@ -927,7 +927,7 @@ A color helper's typed input.
 
 ### `mix`
 
-The Color.mix helper result
+Blend two colors using a weighted mix that accounts for alpha.
 
 ```ts
 mix(): unknown
@@ -987,7 +987,7 @@ A color helper's typed input.
 
 ### `offset`
 
-The Color.offset helper result
+Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
 ```ts
 offset(): unknown
@@ -1047,7 +1047,7 @@ A color helper's typed input.
 
 ### `offsetChannel`
 
-The Color.offsetChannel helper result
+Offset every keyframe in a color channel by a per-component delta.
 
 ```ts
 offsetChannel(): unknown
@@ -1107,7 +1107,7 @@ A color helper's typed input.
 
 ### `opacify`
 
-The Color.opacify helper result
+Increase a color's alpha channel by the given amount.
 
 ```ts
 opacify(): unknown
@@ -1167,7 +1167,7 @@ A color helper's typed input.
 
 ### `randomize`
 
-The Color.randomize helper result
+Jitter a color's components within seeded per-component ranges in the chosen space.
 
 ```ts
 randomize(): unknown
@@ -1227,7 +1227,7 @@ A color helper's typed input.
 
 ### `randomizeChannel`
 
-The Color.randomizeChannel helper result
+Jitter every keyframe of a color channel within seeded per-component ranges.
 
 ```ts
 randomizeChannel(): unknown
@@ -1287,7 +1287,7 @@ A color helper's typed input.
 
 ### `rotateHue`
 
-The Color.rotateHue helper result
+Rotate a color's HSL hue by the given angle in degrees.
 
 ```ts
 rotateHue(): unknown
@@ -1347,7 +1347,7 @@ A color helper's typed input.
 
 ### `saturate`
 
-The Color.saturate helper result
+Raise a color's HSL saturation by the given amount.
 
 ```ts
 saturate(): unknown
@@ -1407,7 +1407,7 @@ A color helper's typed input.
 
 ### `scale`
 
-The Color.scale helper result
+Multiply a color's components by a per-component factor in the chosen color space.
 
 ```ts
 scale(): unknown
@@ -1467,7 +1467,7 @@ A color helper's typed input.
 
 ### `scaleChannel`
 
-The Color.scaleChannel helper result
+Multiply every keyframe of a color channel by a per-component factor.
 
 ```ts
 scaleChannel(): unknown
@@ -1527,7 +1527,7 @@ A color helper's typed input.
 
 ### `setComponent`
 
-The Color.setComponent helper result
+Replace one component of a color in the chosen color space.
 
 ```ts
 setComponent(): unknown
@@ -1587,7 +1587,7 @@ A color helper's typed input.
 
 ### `shade`
 
-The Color.shade helper result
+Mix a color toward black by the given weight.
 
 ```ts
 shade(): unknown
@@ -1647,7 +1647,7 @@ A color helper's typed input.
 
 ### `tint`
 
-The Color.tint helper result
+Mix a color toward white by the given weight.
 
 ```ts
 tint(): unknown
@@ -1707,7 +1707,7 @@ A color helper's typed input.
 
 ### `toSpace`
 
-The Color.toSpace helper result
+Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
 ```ts
 toSpace(): unknown
@@ -1767,7 +1767,7 @@ A color helper's typed input.
 
 ### `transparentize`
 
-The Color.transparentize helper result
+Decrease a color's alpha channel by the given amount.
 
 ```ts
 transparentize(): unknown
@@ -1827,7 +1827,7 @@ A color helper's typed input.
 
 ### `withAlpha`
 
-The Color.withAlpha helper result
+Return a color with its alpha channel set to the given value.
 
 ```ts
 withAlpha(): unknown

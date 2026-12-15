@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `create`
 
-A new 3D sprite node
+Create a 3D sprite node with a texture path, origin and optional additive flag.
 
 ```ts
 create(texturePath: string): Node3dInput

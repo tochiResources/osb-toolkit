@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `alignKeyframes`
 
-The Keyframe.alignKeyframes helper result
+Snap keyframe times to a beat grid with optional offset and subdivision.
 
 ```ts
 alignKeyframes(): unknown
@@ -94,7 +94,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `call`
 
-The keyframe helper result
+Dispatch a raw keyframe helper by name.
 
 ```ts
 call(name: string): unknown
@@ -113,7 +113,7 @@ A motion-graphics helper call: a helper `name` plus its input.
 
 ### `easeKeyframes`
 
-The Keyframe.easeKeyframes helper result
+Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
 ```ts
 easeKeyframes(): unknown
@@ -199,7 +199,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `flatten`
 
-The Keyframe.flatten helper result
+Collapse a keyframe channel to a constant value using the chosen mode.
 
 ```ts
 flatten(): unknown
@@ -285,7 +285,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `loopKeyframes`
 
-The Keyframe.loopKeyframes helper result
+Repeat a keyframe channel several times, optionally ping-ponging copies.
 
 ```ts
 loopKeyframes(): unknown
@@ -371,7 +371,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `mergeKeyframes`
 
-The Keyframe.mergeKeyframes helper result
+Blend a second keyframe channel into the first by the requested amount.
 
 ```ts
 mergeKeyframes(): unknown
@@ -457,7 +457,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `mirror`
 
-The Keyframe.mirror helper result
+Reflect keyframe values about a pivot value.
 
 ```ts
 mirror(): unknown
@@ -543,7 +543,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `offsetKeyframes`
 
-The Keyframe.offsetKeyframes helper result
+Offset keyframe values by a scalar delta or a delta channel.
 
 ```ts
 offsetKeyframes(): unknown
@@ -629,7 +629,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `pulse`
 
-The Keyframe.pulse helper result
+Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
 ```ts
 pulse(): unknown
@@ -715,7 +715,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `randomize`
 
-The Keyframe.randomize helper result
+Add seeded jitter to keyframe values within the requested range and step.
 
 ```ts
 randomize(): unknown
@@ -801,7 +801,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `repeatKeyframes`
 
-The Keyframe.repeatKeyframes helper result
+Repeat a keyframe channel several times across a time span.
 
 ```ts
 repeatKeyframes(): unknown
@@ -887,7 +887,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `resampleKeyframes`
 
-The Keyframe.resampleKeyframes helper result
+Resample a keyframe channel to a fixed time step or sample count.
 
 ```ts
 resampleKeyframes(): unknown
@@ -973,7 +973,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `reverseKeyframes`
 
-The Keyframe.reverseKeyframes helper result
+Reverse keyframe timing within a time range while preserving values.
 
 ```ts
 reverseKeyframes(): unknown
@@ -1059,7 +1059,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `scaleKeyframes`
 
-The Keyframe.scaleKeyframes helper result
+Multiply keyframe values by a scaling factor.
 
 ```ts
 scaleKeyframes(): unknown
@@ -1145,7 +1145,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `scatter`
 
-The Keyframe.scatter helper result
+Generate seeded scattered 3D points around a center with a spread.
 
 ```ts
 scatter(): unknown
@@ -1231,7 +1231,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `simplifyKeyframes`
 
-The Keyframe.simplifyKeyframes helper result
+Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
 ```ts
 simplifyKeyframes(): unknown
@@ -1317,7 +1317,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `smoothKeyframes`
 
-The Keyframe.smoothKeyframes helper result
+Smooth keyframe values with a moving-average window.
 
 ```ts
 smoothKeyframes(): unknown
@@ -1403,7 +1403,7 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `stagger`
 
-The Keyframe.stagger helper result
+Return the stagger offset for an element index and step.
 
 ```ts
 stagger(): unknown

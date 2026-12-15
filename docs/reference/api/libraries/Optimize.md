@@ -8,7 +8,7 @@ unwrapped into ordinary values.
 
 ### `exportOsb`
 
-The exported `.osb` text
+Re-export .osb storyboard text using the requested writer settings.
 
 ```ts
 exportOsb(text: string): string
@@ -27,7 +27,7 @@ A direct `.osb` export request from raw text.
 
 ### `exportStoryboard`
 
-The exported `.osb` text
+Export a storyboard model to .osb text using the requested writer settings.
 
 ```ts
 exportStoryboard(storyboard: Storyboard): string
@@ -46,7 +46,7 @@ A direct `.osb` export request from a storyboard model.
 
 ### `optimizeOsb`
 
-The optimized `.osb` text and stats
+Optimize .osb storyboard text and return the rewritten text with statistics.
 
 ```ts
 optimizeOsb(options: OptimizeOptionsInput, text: string): OptimizeResult
@@ -66,7 +66,7 @@ An `.osb` optimization request.
 
 ### `optimizeOsu`
 
-The optimized `.osu` text and stats
+Remove duplicate or unnecessary timing points from .osu text and return statistics.
 
 ```ts
 optimizeOsu(text: string): OptimizeOsuResult
@@ -83,7 +83,7 @@ An `.osu` optimization request.
 
 ### `optimizeStoryboard`
 
-The optimized `.osb` text and stats
+Optimize a storyboard model and return the rewritten .osb text with statistics.
 
 ```ts
 optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard): OptimizeResult
