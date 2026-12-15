@@ -15,7 +15,7 @@ public final class Text {
 
     public static void main(String[] args) throws Exception {
         var textClient =
-                new moe.tochi.osbtk.client.libraries.Text(new TextAPI(Examples.statelessClient()));
+                new moe.tochi.osbtk.client.libraries.Text(Examples.statelessClient());
         GlyphAtlasInput atlas =
                 new GlyphAtlasInput()
                         .lineHeight(16.0)

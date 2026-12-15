@@ -25,7 +25,7 @@ public static class GeneratorContext
                 new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
                 sb =>
                 {
-                    GeneratorContextInfo context = sb.Generator.ConfigureContext(
+                    GeneratorContextInfo context = sb.ConfigureContext(
                         new GeneratorContextOptions
                         {
                             Name = "ExampleEffect",
@@ -37,32 +37,32 @@ public static class GeneratorContext
                             MapsetPath = root,
                         }
                     );
-                    GeneratorContextInfo info = sb.Generator.ContextInfo();
-                    sb.Generator.Log("runtime example");
-                    sb.Generator.Log(new TextOptions { Text = "second line" });
-                    string logText = sb.Generator.LogText();
-                    sb.Generator.SetLog(new TextOptions { Text = "reset" });
-                    sb.Generator.AddDependency("dep.txt");
-                    bool watched = sb.Generator.IsWatched("dep.txt");
-                    SeedResult seeded = sb.Generator.Seed(123);
-                    SeedResult seed = sb.Generator.RandomSeed();
-                    double random = sb.Generator.Random(new RandomOptions { Max = 10, Min = 0 });
-                    IntResult randomInt = sb.Generator.RandomInt(
+                    GeneratorContextInfo info = sb.ContextInfo();
+                    sb.Log("runtime example");
+                    sb.Log(new TextOptions { Text = "second line" });
+                    string logText = sb.LogText();
+                    sb.SetLog(new TextOptions { Text = "reset" });
+                    sb.AddDependency("dep.txt");
+                    bool watched = sb.IsWatched("dep.txt");
+                    SeedResult seeded = sb.Seed(123);
+                    SeedResult seed = sb.RandomSeed();
+                    double random = sb.Random(new RandomOptions { Max = 10, Min = 0 });
+                    IntResult randomInt = sb.RandomInt(
                         new RandomIntOptions { Max = 10, Min = 0 }
                     );
                     object audioDuration = ExampleHelpers.Attempt(
                         "Generator.loadAudio",
-                        () => sb.Generator.LoadAudio(wavPath)
+                        () => sb.LoadAudio(wavPath)
                     );
-                    FftResult fft = sb.Generator.GetFft(
+                    FftResult fft = sb.GetFft(
                         new GetFftOptions { Time = 0, Magnitudes = 4 }
                     );
-                    double fftFrequency = sb.Generator.GetFftFrequency(
+                    double fftFrequency = sb.GetFftFrequency(
                         new FftFrequencyOptions { CustomFrequency = 800 }
                     );
                     object projectText = ExampleHelpers.Attempt(
                         "Generator.readProjectFile",
-                        () => sb.Generator.ReadProjectFile(projectFile)
+                        () => sb.ReadProjectFile(projectFile)
                     );
 
                     ExampleHelpers.Print(

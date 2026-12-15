@@ -1,24 +1,33 @@
 package moe.tochi.osbtk.client.runtime;
 
+import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.ControlPointAPI;
-import moe.tochi.osbtk.model.ControlPointValueRequest;
-import moe.tochi.osbtk.client.ControlPointValueOptions;
 import java.util.List;
 
 /**
  * The OsbClient `ControlPoint` client.
  */
-public final class ControlPoint {
-    private final ControlPointAPI api;
+public class ControlPoint extends moe.tochi.osbtk.client.base.runtime.ControlPoint implements AutoCloseable {
+    /**
+     * Creates a new `ControlPoint` client.
+     */
+    public ControlPoint() {
+        this(ClientSessions.stateless(null));
+    }
 
     /**
-     * Creates a ControlPoint OsbClient.
-     *
-     * @param api the ControlPoint API
+     * Creates a new `ControlPoint` client using the given API client.
      */
-    public ControlPoint(ControlPointAPI api) {
-        this.api = api;
+    public ControlPoint(ApiClient apiClient) {
+        this(ClientSessions.stateless(apiClient));
+    }
+
+    private ControlPoint(ClientLease lease) {
+        super(new ControlPointAPI(lease.apiClient()));
+        initializeClient(lease);
     }
 
     /**
@@ -31,27 +40,4 @@ public final class ControlPoint {
         return value instanceof ControlPoint;
     }
 
-    /**
-     * Return the control point's effective beats per minute.
-     *
-     * @param options A property query against a control point.
-     *
-     * @return The BPM for the control point
-     */
-    public double bpm(ControlPointValueOptions options) throws ApiException {
-        return api.bpm(new ControlPointValueRequest()
-            .controlPoint(options.controlPoint)).getValue();
-    }
-
-    /**
-     * Return whether the control point is inherited rather than a red timing point.
-     *
-     * @param options A property query against a control point.
-     *
-     * @return Whether the control point is inherited
-     */
-    public boolean isInherited(ControlPointValueOptions options) throws ApiException {
-        return api.isInherited(new ControlPointValueRequest()
-            .controlPoint(options.controlPoint)).getValue();
-    }
 }

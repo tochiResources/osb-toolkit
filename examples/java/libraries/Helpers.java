@@ -87,7 +87,7 @@ public final class Helpers {
 
         var helperClient =
                 new moe.tochi.osbtk.client.runtime.Helpers(
-                        new HelpersAPI(Examples.statelessClient()));
+                        Examples.statelessClient());
         Map<String, Object> helperService =
                 Examples.map(
                         "call",

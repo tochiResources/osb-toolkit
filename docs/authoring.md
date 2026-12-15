@@ -32,19 +32,20 @@ const storyboard = await createStoryboard(async sb => {
   await sprite.move(Easing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
   await sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
   await sprite.endGroup();
-  return sb.generator.storyboard();
+  return sb.storyboard();
 });
 
 console.log(`layers: ${storyboard.layers.length}`);
 
 // Global runtime options are passed as the first argument:
 const custom = await createStoryboard({ width: 800, height: 600 }, async sb => {
-  return sb.generator.storyboard();
+  return sb.storyboard();
 });
 ```
 
-Explicit `new Runtime(...)` / `sb.dispose()` remains available for hosts
-that need to manage the runtime lifetime themselves.
+Explicit `new Generator(...)` / `sb.dispose()` remains available for hosts
+that need to manage the runtime lifetime themselves. The public `Generator`
+owns the runtime bridge and its factory-created clients share it.
 
 ## `.osb` parsing and export
 
@@ -73,7 +74,7 @@ To export the **live authored model** (the object returned by
 `Optimize.optimizeStoryboard`:
 
 ```ts
-const model = await sb.generator.storyboard();
+const model = await sb.storyboard();
 const { osb: text, stats } = await osb.optimize.optimizeStoryboard({}, model);
 ```
 
@@ -89,35 +90,50 @@ The same operations are `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (C#),
 
 ## Rust
 
-`create_storyboard(|sb| ...)` scopes a runtime and drops it when the
-callback returns, errors or panics; `create_storyboard_with(options, callback)`
-takes the global runtime options. The callback returns a `Result`, so the built
-model or another derived value can escape the scope:
+`osb_sdk::osb_client::create_storyboard(|sb| ...)` runs a callback with a live
+superset `Generator` and drops its runtime when the callback returns, errors or
+panics; `create_storyboard_with(options, callback)` takes the global runtime
+options. The callback returns a `Result`, so the built model or another derived
+value can escape the scope:
 
 ```rust
-use osb_sdk::models::{Easing, OsbOrigin, Vector2};
+use osb_sdk::osb_client::{
+    create_storyboard, CommandOptions, CreateSpriteOptions, LayerHandleOptions,
+};
 
-let storyboard = osb_sdk::create_storyboard(|sb| {
-    let handle = sb.create_sprite_at(
-        "Foreground",
-        "sb/dot.png",
-        OsbOrigin::Centre,
-        Vector2 { x: 320.0, y: 240.0 },
-    )?;
-    sb.move_(
-        &handle,
-        0.0,
-        1000.0,
-        Vector2 { x: 320.0, y: 240.0 },
-        Vector2 { x: 320.0, y: 100.0 },
-        Easing::OutQuad,
-    )?;
+let storyboard = create_storyboard(|sb| {
+    let mut layer = sb.get_layer(LayerHandleOptions {
+        name: Some("Foreground".to_string()),
+        index: None,
+        osb_layer: None,
+    })?;
+    let mut sprite = layer.create_sprite(CreateSpriteOptions {
+        path: "sb/dot.png".to_string(),
+        origin: osb_sdk::models::OsbOrigin::Centre,
+        position: None,
+        layer: None,
+    })?;
+    sprite.command(CommandOptions {
+        kind: "move".to_string(),
+        start_time: 0.0,
+        end_time: 1000.0,
+        easing: osb_sdk::models::Easing::OutQuad,
+        start: Some(serde_json::json!({ "x": 320.0, "y": 240.0 })),
+        end: Some(serde_json::json!({ "x": 320.0, "y": 100.0 })),
+        parameter: None,
+        start_value: None,
+        end_value: None,
+        cubic_bezier: None,
+    })?;
+    drop(sprite);
+    drop(layer);
     sb.storyboard()
 })?;
 ```
 
 `create_storyboard_with(osb_sdk::StoryboardOptions { width: 800.0, height: 600.0, ..Default::default() }, |sb| ...)`
 passes non-default options; set `dispose: false` to leave the runtime alive.
+`Generator::new(width, height)` creates the same superset generator directly.
 
 For `.osb` text use `Optimize::optimize_osb` (lossless when every option is
 false) and `Parsing::parse_osb`/`parse_osu` for input. The runtime's scene bake
@@ -130,7 +146,7 @@ passes it to the callback and always releases it afterwards (including on
 errors): `osb.Storyboarding.CreateStoryboard` (C#),
 `osb.Storyboarding.createStoryboard` (Java), `create_storyboard` (Python),
 `osbtk.CreateStoryboard`/`clientkit.CreateStoryboard` (Go) and
-`osbtk::sdk::create_storyboard` (C++). Each also has an options overload/value
+`osbtk::osb_client::create_storyboard` (C++). Each also has an options overload/value
 form for the global runtime options such as resolution. All of them default
 `dispose` to `true`; pass `Dispose = false` (C#), `.dispose(false)` (Java),
 `StoryboardOptions(dispose=False)` (Python), a false `Dispose` pointer (Go),
@@ -141,29 +157,30 @@ after the callback and dispose or close it explicitly later.
 Storyboard storyboard = osb.Storyboarding.CreateStoryboard(sb =>
 {
     sb.GetLayer("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
-    return sb.Storyboard;
+    return sb.Storyboard();
 });
 ```
 
 ```java
 Storyboard storyboard = osb.Storyboarding.createStoryboard(sb -> {
-    new Layer(sb.layerApi(), sb.sprite(), sb.generator().getLayer("Foreground"))
-        .createSprite("sb/dot.png", OsbOrigin.CENTRE);
+    sb.getLayer("Foreground").createSprite("sb/dot.png", OsbOrigin.CENTRE);
 });
 ```
 
 ```python
 def author(sb):
     sb.get_layer("Foreground").create_sprite("sb/dot.png", "Centre")
-    return sb.generator.storyboard()
+    return sb.storyboard()
 
 
 storyboard = create_storyboard(author)
 ```
 
 ```go
-err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
-    layer, err := sb.GetLayer("Foreground")
+err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
+    layer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{
+        Name: shared.Ptr("Foreground"),
+    })
     if err != nil {
         return err
     }
@@ -175,16 +192,22 @@ err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
 ```
 
 ```cpp
-osbtk::sdk::create_storyboard(library, [](osbtk::sdk::Runtime& sb) {
-    sb.create_sprite("Foreground", "sb/dot.png");
+osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::Generator& sb) {
+    auto layer = sb.get_layer("Foreground");
+    osbtk::osb_client::CreateSpriteOptions options;
+    options.path = "sb/dot.png";
+    options.origin = osbtk::sdk::OsbOrigin::Centre;
+    layer.create_sprite(options);
 });
 ```
 
-The underlying explicit runtime classes remain available (`Entry.Storyboarding.Runtime`
-in C#, `Runtime` in Java/Python/Go/C++, `osb_client::Runtime` / `osb_sdk::Runtime` in
-Rust) for hosts that manage the lifetime themselves. Read the built model with
-`Storyboard`/`storyboard()`; parse and export with each SDK's `Parsing` and
-`Optimize` clients.
+The public superset `Generator` owns the runtime in every SDK (C#
+`Client.Runtime.Generator`, Java `moe.tochi.osbtk.client.runtime.Generator`,
+Python `osbtk.Generator`, Go `client/runtime.Generator`, Rust
+`osb_client::Generator`, C++ `osbtk::osb_client::Generator`); create it directly
+for hosts that manage the lifetime themselves and dispose/close it afterwards.
+Read the built model with `Storyboard`/`storyboard()`; parse and export with each
+SDK's `Parsing` and `Optimize` clients.
 
 ## Scene values
 
@@ -283,9 +306,9 @@ and timelines; timelines may only be added to worlds and scenes. The active came
 and active scene are the active-command entries with the largest index:
 
 ```ts
-const world = await sb.generator.createWorld({ name: 'main' });
-const scene = await sb.generator.createScene(SceneKind.Scene2d);
-const timeline = await sb.generator.createTimeline({ name: 'context' });
+const world = await sb.createWorld({ name: 'main' });
+const scene = await sb.createScene(SceneKind.Scene2d);
+const timeline = await sb.createTimeline({ name: 'context' });
 
 const camA = await osb.scene2d.createCamera();
 const camB = { ...(await osb.scene2d.createCamera()), index: 10 };
@@ -304,12 +327,12 @@ A timeline context can host cameras and scenes and owns switchable mapsets and
 difficulty first:
 
 ```ts
-await sb.generator.assignMapset({
+await sb.assignMapset({
   mapset: { name: 'mapset', beatmaps: [easy, hard] },
 });
-await sb.generator.selectDifficulty({ difficulty: 'Hard' });
-const bpm = await sb.generator.bpmAt({ time: 0 });
-const context = await sb.generator.activeContext({ time: 0 });
+await sb.selectDifficulty({ difficulty: 'Hard' });
+const bpm = await sb.bpmAt({ time: 0 });
+const context = await sb.activeContext({ time: 0 });
 ```
 
 The stateless `World.*` and `TimelineContext.*` clients provide the same value

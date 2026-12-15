@@ -1,218 +1,29 @@
+import type { Configuration } from '../../runtime';
+import {
+    registerClientLifecycle,
+    resolveClientConfiguration,
+    type Disposable,
+} from '../../bridge';
 import { CoreAPI } from '../../api/CoreAPI';
-import type { CubicBezierEasing } from '../../models/CubicBezierEasing';
-import type { Easing } from '../../models/Easing';
-import type { MathResult } from '../../models/MathResult';
-import type { OsbOrigin } from '../../models/OsbOrigin';
-import type { Vector2 } from '../../models/Vector2';
-import type { ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions, MathOptions } from '../options';
-import { isApplyEasingOptions, isEasingValueOptions, isGetOriginVectorOptions, isInScreenBoundsOptions, isMathOptions } from '../options';
+import { Core as CoreBase } from '../base/core/Core';
 
 /**
  * The osbClient `Core` client.
  */
-export class Core {
+export class Core extends CoreBase implements Disposable {
     /**
      * Creates a new `Core` client.
      */
-    constructor(private readonly api: CoreAPI) {}
+    constructor(configuration?: Configuration) {
+        const resolved = resolveClientConfiguration(configuration);
+        super(resolved.configuration, new CoreAPI(resolved.configuration));
+        registerClientLifecycle(this, resolved.dispose);
+    }
 
     /**
      * Returns whether `value` is a `Core` instance.
      */
     static instanceOf(value: unknown): value is Core {
         return value instanceof Core;
-    }
-
-    /**
-     * Evaluate a named easing function at a normalized time in 0..1.
-     *
-     * @param easing The easing function.
-     * @param t The normalized time in `0.0..=1.0`.
-     *
-     * @returns The eased value at `t`
-     */
-    async applyEasing(easing: Easing, t: number): Promise<number>;
-    /**
-     * Evaluate a named easing function at a normalized time in 0..1.
-     *
-     * @param options An easing evaluation request.
-     *
-     * @returns The eased value at `t`
-     */
-    async applyEasing(options: ApplyEasingOptions): Promise<number>;
-    /**
-     * Evaluate a named easing function at a normalized time in 0..1.
-     *
-     * @param options An easing evaluation request.
-     *
-     * @returns The eased value at `t`
-     */
-    async applyEasing(optionsOrEasing?: ApplyEasingOptions | Easing, t?: number): Promise<number> {
-        const options: ApplyEasingOptions = isApplyEasingOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, t: t } as ApplyEasingOptions);
-        return (await this.api.applyEasing(options)).value;
-    }
-
-    /**
-     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-     *
-     * @param t The normalized time in `0.0..=1.0`.
-     *
-     * @returns The eased value at `t` for the named or cubic-bezier easing
-     */
-    async easingValue(t: number): Promise<number>;
-    /**
-     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-     *
-     * @param t The normalized time in `0.0..=1.0`.
-     * @param easing A named easing (used when `cubicBezier` is absent).
-     *
-     * @returns The eased value at `t` for the named or cubic-bezier easing
-     */
-    async easingValue(t: number, easing: Easing | null): Promise<number>;
-    /**
-     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-     *
-     * @param t The normalized time in `0.0..=1.0`.
-     * @param easing A named easing (used when `cubicBezier` is absent).
-     * @param cubicBezier A CSS-style cubic-bezier easing.
-     *
-     * @returns The eased value at `t` for the named or cubic-bezier easing
-     */
-    async easingValue(t: number, easing: Easing | null, cubicBezier: CubicBezierEasing | null): Promise<number>;
-    /**
-     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-     *
-     * @param options A named-or-custom easing evaluation request.
-     *
-     * @returns The eased value at `t` for the named or cubic-bezier easing
-     */
-    async easingValue(options: EasingValueOptions): Promise<number>;
-    /**
-     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-     *
-     * @param options A named-or-custom easing evaluation request.
-     *
-     * @returns The eased value at `t` for the named or cubic-bezier easing
-     */
-    async easingValue(optionsOrT?: EasingValueOptions | number, easing?: Easing | null, cubicBezier?: CubicBezierEasing | null): Promise<number> {
-        const options: EasingValueOptions = isEasingValueOptions(optionsOrT)
-            ? optionsOrT
-            : ({ t: optionsOrT, easing: easing, cubicBezier: cubicBezier } as EasingValueOptions);
-        return (await this.api.easingValue(options)).value;
-    }
-
-    /**
-     * Return the anchor offset vector for an osu! origin at the given image size.
-     *
-     * @param origin The sprite anchor origin.
-     * @param width The sprite width.
-     * @param height The sprite height.
-     *
-     * @returns The anchor offset for the origin
-     */
-    async getOriginVector(origin: OsbOrigin, width: number, height: number): Promise<Vector2>;
-    /**
-     * Return the anchor offset vector for an osu! origin at the given image size.
-     *
-     * @param options The anchor offset for an origin.
-     *
-     * @returns The anchor offset for the origin
-     */
-    async getOriginVector(options: GetOriginVectorOptions): Promise<Vector2>;
-    /**
-     * Return the anchor offset vector for an osu! origin at the given image size.
-     *
-     * @param options The anchor offset for an origin.
-     *
-     * @returns The anchor offset for the origin
-     */
-    async getOriginVector(optionsOrOrigin?: GetOriginVectorOptions | OsbOrigin, width?: number, height?: number): Promise<Vector2> {
-        const options: GetOriginVectorOptions = isGetOriginVectorOptions(optionsOrOrigin)
-            ? optionsOrOrigin
-            : ({ origin: optionsOrOrigin, width: width, height: height } as GetOriginVectorOptions);
-        return this.api.getOriginVector(options);
-    }
-
-    /**
-     * Check whether a rotated sprite's bounds intersect the screen.
-     *
-     * @param position The sprite centre position.
-     * @param size The sprite size.
-     * @param rotation The rotation in radians.
-     * @param origin The anchor offset (from `GetOriginVector`).
-     *
-     * @returns Whether the sprite's bounds intersect the screen
-     */
-    async inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): Promise<boolean>;
-    /**
-     * Check whether a rotated sprite's bounds intersect the screen.
-     *
-     * @param options Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
-     *
-     * @returns Whether the sprite's bounds intersect the screen
-     */
-    async inScreenBounds(options: InScreenBoundsOptions): Promise<boolean>;
-    /**
-     * Check whether a rotated sprite's bounds intersect the screen.
-     *
-     * @param options Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
-     *
-     * @returns Whether the sprite's bounds intersect the screen
-     */
-    async inScreenBounds(optionsOrPosition?: InScreenBoundsOptions | Vector2, size?: Vector2, rotation?: number, origin?: Vector2): Promise<boolean> {
-        const options: InScreenBoundsOptions = isInScreenBoundsOptions(optionsOrPosition)
-            ? optionsOrPosition
-            : ({ position: optionsOrPosition, size: size, rotation: rotation, origin: origin } as InScreenBoundsOptions);
-        return (await this.api.inScreenBounds(options)).value;
-    }
-
-    /**
-     * Evaluate a scalar or vector math operation through the stateless math surface.
-     *
-     * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
-     *
-     * @returns The stateless math result
-     */
-    async math(name: string): Promise<MathResult>;
-    /**
-     * Evaluate a scalar or vector math operation through the stateless math surface.
-     *
-     * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
-     * @param args The positional arguments (numbers, vectors, matrices, quaternions, ...).
-     *
-     * @returns The stateless math result
-     */
-    async math(name: string, args: unknown[]): Promise<MathResult>;
-    /**
-     * Evaluate a scalar or vector math operation through the stateless math surface.
-     *
-     * @param options A stateless math operation: a function name plus its positional arguments.
-     *
-     * @returns The stateless math result
-     */
-    async math(options: MathOptions): Promise<MathResult>;
-    /**
-     * Evaluate a scalar or vector math operation through the stateless math surface.
-     *
-     * @param options A stateless math operation: a function name plus its positional arguments.
-     *
-     * @returns The stateless math result
-     */
-    async math(optionsOrName?: MathOptions | string, args?: unknown[]): Promise<MathResult> {
-        const options: MathOptions = isMathOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName, args: args } as MathOptions);
-        return this.api.math(options);
-    }
-
-    /**
-     * Return the native osbTK engine version string.
-     *
-     * @returns The runtime version
-     */
-    async version(): Promise<string> {
-        return (await this.api.version()).version;
     }
 }

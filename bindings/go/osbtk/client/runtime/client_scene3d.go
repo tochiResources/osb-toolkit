@@ -1,179 +1,30 @@
 package runtime
 
 import (
-	"context"
-	"net/http"
-
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
 // Scene3d is the OsbClient high-level client.
 type Scene3d struct {
-	api *osbtk.Scene3dService
+	*scene3dBase
 }
 
-// NewScene3d creates a Scene3d OsbClient.
-func NewScene3d(api *osbtk.Scene3dService) *Scene3d {
-	return &Scene3d{api: api}
+func newScene3dFromSession(session *osbtk.ClientSession, owns bool) *Scene3d {
+	return &Scene3d{scene3dBase: newScene3dBase(session.API.Scene3dAPI, session, owns)}
+}
+
+// NewScene3d creates a Scene3d client bound to the stateless native bridge.
+func NewScene3d(configuration *osbtk.Configuration) *Scene3d {
+	return NewScene3dWithSession(osbtk.NewStatelessSession(configuration), true)
+}
+
+// NewScene3dWithSession creates a Scene3d client sharing an existing bridge session.
+func NewScene3dWithSession(session *osbtk.ClientSession, owns bool) *Scene3d {
+	return newScene3dFromSession(session, owns)
 }
 
 // IsScene3d reports whether `value` is a `*Scene3d` client.
 func IsScene3d(value any) bool {
 	_, ok := value.(*Scene3d)
 	return ok
-}
-
-// ActiveCamera: Select a 3D scene's active camera: the active-command camera with the largest index.
-//
-// ctx: The request context.
-// options: Wire request for `Scene3d.activeCamera` with its payload fields.
-//
-// returns: The active 3D scene camera selection
-func (c *Scene3d) ActiveCamera(ctx context.Context, options osbClient.Scene3dActiveCameraOptions) (*osbtk.ActiveItemResult, *http.Response, error) {
-	body := osbtk.NewScene3dActiveCameraRequest(options.Scene)
-	if options.Time != nil {
-		body.SetTime(*options.Time)
-	}
-	return c.api.ActiveCamera(ctx).Scene3dActiveCameraRequest(*body).Execute()
-}
-
-// AddCamera: Add a 3D camera node to a scene and return the updated scene.
-//
-// ctx: The request context.
-// options: Wire request for `Scene3d.addCamera` with its payload fields.
-//
-// returns: The scene with the camera added
-func (c *Scene3d) AddCamera(ctx context.Context, options osbClient.Scene3dAddCameraOptions) (*osbtk.Scene3dInput, *http.Response, error) {
-	body := osbtk.NewScene3dAddCameraRequest(options.Camera, options.Scene)
-	return c.api.AddCamera(ctx).Scene3dAddCameraRequest(*body).Execute()
-}
-
-// AddChild: Append a child node to a 3D scene and return the updated scene.
-//
-// ctx: The request context.
-// options: A `Scene3d.addChild` request: append a node to a scene's root list.
-//
-// returns: The updated scene
-func (c *Scene3d) AddChild(ctx context.Context, options osbClient.Scene3dAddChildOptions) (*osbtk.Scene3dInput, *http.Response, error) {
-	body := osbtk.NewScene3dAddChildRequest(options.Child, options.Scene)
-	return c.api.AddChild(ctx).Scene3dAddChildRequest(*body).Execute()
-}
-
-// AddTimeline: Add a timeline context to a 3D scene and return the updated scene.
-//
-// ctx: The request context.
-// options: Wire request for `Scene3d.addTimeline` with its payload fields.
-//
-// returns: The scene with the timeline added
-func (c *Scene3d) AddTimeline(ctx context.Context, options osbClient.Scene3dAddTimelineOptions) (*osbtk.Scene3dInput, *http.Response, error) {
-	body := osbtk.NewScene3dAddTimelineRequest(options.Scene, options.Timeline)
-	return c.api.AddTimeline(ctx).Scene3dAddTimelineRequest(*body).Execute()
-}
-
-// CreateCamera: Create an empty 3D camera value of the requested kind.
-//
-// ctx: The request context.
-// options: Create an empty 3D camera value of the requested kind.
-//
-// returns: A new 3D camera value
-func (c *Scene3d) CreateCamera(ctx context.Context, options osbClient.Camera3dCreateOptions) (*osbtk.Camera3dInput, *http.Response, error) {
-	body := osbtk.NewCamera3dCreateRequest()
-	if options.Kind != nil {
-		body.SetKind(*options.Kind)
-	}
-	return c.api.CreateCamera(ctx).Camera3dCreateRequest(*body).Execute()
-}
-
-// CreateLine: Create a 3D line node for a scene with optional thickness and bitmap size.
-//
-// ctx: The request context.
-// options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
-//
-// returns: A new 3D line node
-func (c *Scene3d) CreateLine(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
-	body := osbtk.NewLine3dCreateRequest(options.TexturePath)
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	return c.api.CreateLine(ctx).Line3dCreateRequest(*body).Execute()
-}
-
-// CreateMesh: Create a 3D mesh node for a scene with optional texture and bitmap size.
-//
-// ctx: The request context.
-// options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
-//
-// returns: A new 3D mesh node
-func (c *Scene3d) CreateMesh(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
-	body := osbtk.NewMesh3dCreateRequest()
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	return c.api.CreateMesh(ctx).Mesh3dCreateRequest(*body).Execute()
-}
-
-// CreateNode: Create an empty 3D group node for a scene with optional layer and name.
-//
-// ctx: The request context.
-// options: A `Node3d.create` request: an empty group node.
-//
-// returns: A new 3D node
-func (c *Scene3d) CreateNode(ctx context.Context, options osbClient.Node3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
-	body := osbtk.NewNode3dCreateRequest()
-	if options.Layer != nil {
-		body.SetLayer(*options.Layer)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	return c.api.CreateNode(ctx).Node3dCreateRequest(*body).Execute()
-}
-
-// CreateTriangle: Create a 3D triangle node for a scene with a texture path and optional origin.
-//
-// ctx: The request context.
-// options: Create a 3D triangle node with optional texture, origin and bitmap size.
-//
-// returns: A new 3D triangle node
-func (c *Scene3d) CreateTriangle(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
-	body := osbtk.NewTriangle3dCreateRequest(options.TexturePath)
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	return c.api.CreateTriangle(ctx).Triangle3dCreateRequest(*body).Execute()
-}
-
-// Generate: Bake a 3D scene into a storyboard model with resolved command spans.
-//
-// ctx: The request context.
-// options: A `Scene3d.generate` request: a plain 3D scene.
-//
-// returns: Baked command spans
-func (c *Scene3d) Generate(ctx context.Context, options osbClient.Scene3dGenerateOptions) (*osbtk.BakedStoryboard, *http.Response, error) {
-	body := osbtk.NewScene3dGenerateRequest(options.Input)
-	return c.api.Generate(ctx).Scene3dGenerateRequest(*body).Execute()
-}
-
-// TimeRange: Return the 3D scene's keyframed time span.
-//
-// ctx: The request context.
-// options: A `Scene3d.timeRange` request: read a scene's keyframed span.
-//
-// returns: The scene's keyframed span
-func (c *Scene3d) TimeRange(ctx context.Context, options osbClient.Scene3dTimeRangeOptions) (*osbtk.Scene3dTimeRangeResult, *http.Response, error) {
-	body := osbtk.NewScene3dTimeRangeRequest(options.Scene)
-	return c.api.TimeRange(ctx).Scene3dTimeRangeRequest(*body).Execute()
 }

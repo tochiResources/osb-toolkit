@@ -142,7 +142,10 @@ describe('generated OpenAPI documentation', () => {
   });
 
   it('documents and types named helper methods instead of unknown placeholders', () => {
-    const easing = readFileSync(join(root, 'packages/sdk/src/lib/client/core/Easing.ts'), 'utf8');
+    const easing = readFileSync(
+      join(root, 'packages/sdk/src/lib/client/base/core/Easing.ts'),
+      'utf8'
+    );
     expect(easing).not.toContain('EasingHelperOptions');
     expect(easing).not.toMatch(/@returns The .* helper result/i);
     expect(easing).not.toMatch(/@param options A `.*` request\./);
@@ -156,10 +159,13 @@ describe('generated OpenAPI documentation', () => {
       'async pingPongEasing(options: EasingPingPongEasingOptions): Promise<number>'
     );
     expect(easing).toContain('@returns The composed easing value');
-    const command = readFileSync(join(root, 'packages/sdk/src/lib/client/core/Command.ts'), 'utf8');
+    const command = readFileSync(
+      join(root, 'packages/sdk/src/lib/client/base/core/Command.ts'),
+      'utf8'
+    );
     expect(command).toContain('async call(options: HelperOptions): Promise<StoryboardCommand[]>');
     const helpers = readFileSync(
-      join(root, 'packages/sdk/src/lib/client/runtime/Helpers.ts'),
+      join(root, 'packages/sdk/src/lib/client/base/runtime/Helpers.ts'),
       'utf8'
     );
     expect(helpers).toContain('async commands(name: string): Promise<StoryboardCommand[]>');
@@ -256,7 +262,9 @@ function hasGoDocAbove(lines: string[], index: number): boolean {
 
 function hasJavadocAbove(lines: string[], index: number): boolean {
   let cursor = index - 1;
-  while (cursor >= 0 && lines[cursor].trim().startsWith('@')) cursor--;
+  while (cursor >= 0 && (lines[cursor].trim().startsWith('@') || lines[cursor].trim() === '')) {
+    cursor--;
+  }
   if (cursor < 0 || !lines[cursor].trim().endsWith('*/')) return false;
   let start = cursor;
   while (start >= 0 && !lines[start].includes('/**')) start--;
@@ -310,7 +318,8 @@ describe('generated osbClient TS/C# documentation', () => {
     const clientDir = join(rootTs, 'client');
     const clientFiles = filesUnder(clientDir).filter(
       file =>
-        file.endsWith('.ts') && /[\\/]client[\\/](runtime|core|libraries)[\\/][^\\/]+$/.test(file)
+        file.endsWith('.ts') &&
+        /[\\/]client[\\/](base[\\/])?(runtime|core|libraries)[\\/][^\\/]+$/.test(file)
     );
     const missing: string[] = [];
     for (const file of clientFiles) {
@@ -568,16 +577,18 @@ describe('generated osbClient client coverage', () => {
     const spec = JSON.parse(readFileSync(join(bindings, 'openapi/osbtk.openapi.json'), 'utf8'));
     const tsRoot = join(root, 'packages/sdk/src/lib/client');
     const csRoot = join(bindings, 'csharp/tochiRes.osbTK/src/Client');
-    const tsByTag = new Map(
-      filesUnder(tsRoot)
-        .filter(file => file.endsWith('.ts') && !file.endsWith('index.ts'))
-        .map(file => [relative(tsRoot, file).split(/[\\/]/).pop()!.replace(/\.ts$/, ''), file])
-    );
-    const csByTag = new Map(
-      filesUnder(csRoot)
-        .filter(file => file.endsWith('.cs') && !file.endsWith('Options.cs'))
-        .map(file => [relative(csRoot, file).split(/[\\/]/).pop()!.replace(/\.cs$/, ''), file])
-    );
+    const byTag = (dir: string, suffix: string, skip: string): Map<string, string[]> => {
+      const map = new Map<string, string[]>();
+      for (const file of filesUnder(dir).filter(
+        file => file.endsWith(suffix) && !file.endsWith(skip)
+      )) {
+        const tag = relative(dir, file).split(/[\\/]/).pop()!.replace(suffix, '');
+        map.set(tag, [...(map.get(tag) ?? []), file]);
+      }
+      return map;
+    };
+    const tsByTag = byTag(tsRoot, '.ts', 'index.ts');
+    const csByTag = byTag(csRoot, '.cs', 'Options.cs');
     const missing: string[] = [];
     for (const item of Object.values<any>(spec.paths)) {
       const operation = item.post;
@@ -585,22 +596,22 @@ describe('generated osbClient client coverage', () => {
       const separator = operation.operationId.indexOf('.');
       const tag = operation.operationId.slice(0, separator);
       const name = operation.operationId.slice(separator + 1);
-      const tsFile = tsByTag.get(clientClassName(tag));
-      const csFile = csByTag.get(clientClassName(tag));
-      if (!tsFile) missing.push(`TS client missing tag ${tag} for ${operation.operationId}`);
+      const tsFiles = tsByTag.get(clientClassName(tag));
+      const csFiles = csByTag.get(clientClassName(tag));
+      if (!tsFiles) missing.push(`TS client missing tag ${tag} for ${operation.operationId}`);
       else {
-        const tsSource = readFileSync(tsFile, 'utf8');
+        const tsSource = tsFiles.map(file => readFileSync(file, 'utf8')).join('\n');
         if (!new RegExp(`\\b(?:async\\s+)?${escapeRegExp(name)}\\s*\\(`).test(tsSource)) {
-          missing.push(`TS ${tag}.${name} missing from ${relative(root, tsFile)}`);
+          missing.push(`TS ${tag}.${name} missing from ${relative(root, tsFiles[0])}`);
         }
       }
-      if (!csFile) missing.push(`C# client missing tag ${tag} for ${operation.operationId}`);
+      if (!csFiles) missing.push(`C# client missing tag ${tag} for ${operation.operationId}`);
       else {
-        const csSource = readFileSync(csFile, 'utf8');
+        const csSource = csFiles.map(file => readFileSync(file, 'utf8')).join('\n');
         if (
           !new RegExp(`\\bpublic\\b[^\\n]*\\b${escapeRegExp(pascal(name))}\\s*\\(`).test(csSource)
         ) {
-          missing.push(`C# ${tag}.${name} missing from ${relative(root, csFile)}`);
+          missing.push(`C# ${tag}.${name} missing from ${relative(root, csFiles[0])}`);
         }
       }
     }
@@ -609,28 +620,49 @@ describe('generated osbClient client coverage', () => {
 
   it('exposes every OpenAPI operation in Python, Go, Java and C++ osbClient clients', () => {
     const spec = JSON.parse(readFileSync(join(bindings, 'openapi/osbtk.openapi.json'), 'utf8'));
-    const classesByFile = (dir: string, suffix: string, pattern: RegExp): Map<string, string> => {
+    const classesByFile = (
+      dir: string,
+      suffix: string,
+      pattern: RegExp,
+      stripBase = false
+    ): Map<string, string> => {
       const map = new Map<string, string>();
       for (const file of filesUnder(dir).filter(file => file.endsWith(suffix))) {
         const source = readFileSync(file, 'utf8');
-        for (const match of source.matchAll(pattern)) map.set(match[1], source);
+        for (const match of source.matchAll(pattern)) {
+          const raw = match[1] ?? match[2];
+          let tag = raw;
+          if (stripBase && raw.endsWith('Base')) {
+            const trimmed = raw.slice(0, -4);
+            tag = trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+          }
+          map.set(tag, `${map.get(tag) ?? ''}\n${source}`);
+        }
       }
       return map;
     };
     const pyByTag = classesByFile(
       join(bindings, 'python/osbtk/client'),
       '.py',
-      /^class (\w+)(?:\(|:)/gm
+      /^class (\w+)(?:\(|:)/gm,
+      true
     );
     const goByTag = classesByFile(
       join(bindings, 'go/osbtk/client'),
       '.go',
-      /^type ([A-Z]\w*) struct/gm
+      /^type (\w+) struct/gm,
+      true
     );
     const javaByTag = classesByFile(
       join(bindings, 'java/src/main/java/moe/tochi/osbtk/client'),
       '.java',
-      /^public final class (\w+)/gm
+      /^public abstract class (\w+)|^public class (\w+)/gm
+    );
+    const javaExtraByTag = classesByFile(
+      join(bindings, 'java/src/main/java/moe/tochi/osbtk/client'),
+      '.java',
+      /^public final class (\w+)/gm,
+      true
     );
     const cppByTag = new Map<string, string>();
     const cppLines = readFileSync(join(bindings, 'cpp/osbtk_osb_client.hpp'), 'utf8').split('\n');
@@ -644,7 +676,9 @@ describe('generated osbClient client coverage', () => {
       }
       if (cppTag) cppBuffer.push(line);
       if (cppTag && line === '};') {
-        cppByTag.set(cppTag, cppBuffer.join('\n'));
+        const raw = cppTag;
+        const tag = raw.endsWith('Base') ? raw.slice(0, -4) : raw;
+        cppByTag.set(tag, `${cppByTag.get(tag) ?? ''}\n${cppBuffer.join('\n')}`);
         cppTag = null;
       }
     }
@@ -667,7 +701,10 @@ describe('generated osbClient client coverage', () => {
       ) {
         missing.push(`Go ${tag}.${name} missing from osbClient client`);
       }
-      const javaSource = javaByTag.get(clientClassName(tag));
+      const javaSource =
+        (javaByTag.get(clientClassName(tag)) ?? '') +
+        '\n' +
+        (javaExtraByTag.get(clientClassName(tag)) ?? '');
       if (!javaSource) missing.push(`Java client missing tag ${tag} for ${operation.operationId}`);
       else if (
         !new RegExp(`\\bpublic\\b[^\\n]*\\b${escapeRegExp(name)}(?:Op)?\\s*\\(`).test(javaSource)

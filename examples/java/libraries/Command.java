@@ -36,7 +36,7 @@ public final class Command {
     public static void main(String[] args) throws Exception {
         var command =
                 new moe.tochi.osbtk.client.core.Command(
-                        new CommandAPI(Examples.statelessClient()));
+                        Examples.statelessClient());
         String raw =
                 "[{\"kind\":\"fade\",\"startTime\":0,\"endTime\":100,\"easing\":\"None\","
                         + "\"start\":{\"kind\":\"scalar\",\"value\":0},\"end\":{\"kind\":\"scalar\",\"value\":1}},"

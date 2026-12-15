@@ -1,4 +1,4 @@
-> osbClient SDKs unwrap this result to `number` (the layer index).
+> osbClient SDKs unwrap this result to `Layer`.
 
 # LayerHandle
 ## Properties

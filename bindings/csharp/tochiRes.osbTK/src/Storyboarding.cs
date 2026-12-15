@@ -32,155 +32,6 @@ public static partial class osb
             DefaultConfiguration
         );
 
-        /// <summary>
-        /// A live storyboard runtime: the effect context (beatmap, audio,
-        /// resolution) and the storyboard it builds. It wraps a native handle and
-        /// drives the generated clients through the bridge transport. Dispose it
-        /// when done (a finalizer frees it as a fallback).
-        /// </summary>
-        public class Runtime : IRuntime
-        {
-            private readonly NativeRuntime _native;
-            private readonly Client.Runtime.Generator _generator;
-            private readonly Client.Runtime.Audio _audio;
-            private readonly LayerApi _layer;
-            private readonly SpriteApi _sprite;
-            private readonly AnimationApi _animation;
-            private readonly SampleApi _sample;
-            private bool _disposed;
-
-            /// <summary>Creates a runtime of the given storyboard resolution.</summary>
-            public Runtime(double width = 640, double height = 480)
-            {
-                _native = new NativeRuntime(width, height);
-                var transport = new osbTKTransport(_native);
-                _generator = new Client.Runtime.Generator(
-                    new GeneratorApi(transport, transport, DefaultConfiguration)
-                );
-                _audio = new Client.Runtime.Audio(
-                    new AudioApi(transport, transport, DefaultConfiguration)
-                );
-                _layer = new LayerApi(transport, transport, DefaultConfiguration);
-                _sprite = new SpriteApi(transport, transport, DefaultConfiguration);
-                _animation = new AnimationApi(transport, transport, DefaultConfiguration);
-                _sample = new SampleApi(transport, transport, DefaultConfiguration);
-            }
-
-            /// <summary>The OsbClient audio client bound to this runtime.</summary>
-            public Client.Runtime.Audio Audio => _audio;
-
-            /// <summary>The OsbClient generator/client context bound to this runtime.</summary>
-            public Client.Runtime.Generator Generator => _generator;
-
-            /// <summary>The number of sprites on the storyboard.</summary>
-            public int SpriteCount => _generator.SpriteCount();
-
-            /// <summary>The built storyboard model.</summary>
-            public Storyboard Storyboard => _generator.Storyboard();
-
-            /// <summary>The loaded beatmap, or <c>null</c>.</summary>
-            public Beatmap? Beatmap => _generator.Beatmap();
-
-            /// <summary>Imports a `.osb` storyboard.</summary>
-            public void ImportOsb(string textOrPath)
-            {
-                ArgumentException.ThrowIfNullOrEmpty(textOrPath);
-                _generator.ImportOsb(textOrPath);
-            }
-
-            /// <summary>Loads a `.osu` beatmap into the runtime.</summary>
-            public void LoadBeatmap(string osuText)
-            {
-                ArgumentException.ThrowIfNullOrEmpty(osuText);
-                _generator.LoadBeatmap(osuText);
-            }
-
-            /// <summary>The active red timing point at a time.</summary>
-            public ControlPoint TimingPointAt(double time) => _generator.TimingPointAt(time);
-
-            /// <summary>The active control point at a time, or <c>null</c>.</summary>
-            public ControlPoint? ControlPointAt(double time) => _generator.ControlPointAt(time);
-
-            /// <summary>A deterministic random value in <c>[min, max)</c>.</summary>
-            public double Random(double min, double max) => _generator.Random(max, min);
-
-            private Client.Runtime.Layer BindLayer(int handle) =>
-                new(_layer, _sprite, _animation, _sample, handle);
-
-            /// <summary>Binds an existing layer/sprite handle pair to a sprite client.</summary>
-            public Client.Runtime.Sprite Sprite(int layer, int sprite) => new(_sprite, layer, sprite);
-
-            /// <summary>
-            /// Resolves (creating on first use) the generated OsbClient layer by
-            /// name, optionally assigning the osu! layer used on first creation.
-            /// </summary>
-            public Client.Runtime.Layer GetLayer(string name, OsbLayer? osbLayer = null)
-            {
-                ArgumentException.ThrowIfNullOrEmpty(name);
-                int handle = osbLayer is null ? _generator.GetLayer(name) : _generator.GetLayer(name, osbLayer);
-                return BindLayer(handle);
-            }
-
-            /// <summary>Resolves a layer by index with an optional osu! layer filter.</summary>
-            public Client.Runtime.Layer GetLayer(int index, OsbLayer? osbLayer = null)
-            {
-                int handle = osbLayer is null ? _generator.GetLayer(index) : _generator.GetLayer(index, osbLayer);
-                return BindLayer(handle);
-            }
-
-            /// <summary>Resolves a layer by name or index using options.</summary>
-            public Client.Runtime.Layer GetLayer(LayerHandleOptions options) =>
-                options.Index is { } index
-                    ? GetLayer(index, options.OsbLayer)
-                    : GetLayer(options.Name ?? string.Empty, options.OsbLayer);
-
-            /// <summary>Resolves a standard osu! layer.</summary>
-            public Client.Runtime.Layer GetLayer(OsbLayer layer) => GetLayer(layer.ToString());
-
-            /// <summary>Reads FFT magnitudes from the runtime's loaded audio.</summary>
-            public FftResult GetFft(double time, int magnitudes = 64, Easing easing = Easing.None, double cutoff = 0) =>
-                _audio.GetFft(time, magnitudes, cutoff, easing);
-
-            /// <summary>Starts a transaction: changes can be rolled back or committed.</summary>
-            public void BeginTransaction() => TransactionOp("Generator.beginTransaction");
-
-            /// <summary>Accepts the most recent transaction.</summary>
-            public bool CommitTransaction() =>
-                TransactionOp("Generator.commitTransaction")["value"]!.Value<bool>();
-
-            /// <summary>Restores the storyboard to the most recent transaction's start.</summary>
-            public bool RollbackTransaction() =>
-                TransactionOp("Generator.rollbackTransaction")["value"]!.Value<bool>();
-
-            private JObject TransactionOp(string op)
-            {
-                var response = JObject.Parse(_native.Exec($"{{\"op\":\"{op}\"}}"));
-                if (response["error"] is { } error)
-                {
-                    throw new InvalidOperationException(error.Value<string>());
-                }
-                return response;
-            }
-
-            /// <summary>Whether <see cref="Dispose"/> has released this runtime.</summary>
-            public bool IsDisposed => _disposed;
-
-            /// <summary>Releases the native runtime.</summary>
-            public void Dispose()
-            {
-                if (_disposed)
-                {
-                    return;
-                }
-                _native.Dispose();
-                _disposed = true;
-                GC.SuppressFinalize(this);
-            }
-
-            /// <summary>Frees the native runtime if <see cref="Dispose"/> was not called.</summary>
-            ~Runtime() => Dispose();
-        }
-
         /// <summary>Global options for the runtime initialized by <see cref="CreateStoryboard(Action{Runtime})"/>.</summary>
         public sealed class StoryboardOptions
         {
@@ -202,14 +53,14 @@ public static partial class osb
         /// Creates a runtime, runs <paramref name="callback"/> with it and always
         /// disposes the runtime afterwards, including when the callback throws.
         /// </summary>
-        public static void CreateStoryboard(Action<Runtime> callback) =>
+        public static void CreateStoryboard(Action<Client.Runtime.Generator> callback) =>
             CreateStoryboard(new StoryboardOptions(), callback);
 
         /// <summary>
         /// Creates a runtime, runs <paramref name="callback"/> with it and always
         /// disposes the runtime afterwards, returning the callback's result.
         /// </summary>
-        public static T CreateStoryboard<T>(Func<Runtime, T> callback) =>
+        public static T CreateStoryboard<T>(Func<Client.Runtime.Generator, T> callback) =>
             CreateStoryboard(new StoryboardOptions(), callback);
 
         /// <summary>
@@ -217,11 +68,11 @@ public static partial class osb
         /// <paramref name="callback"/> with it and always disposes the runtime
         /// afterwards, including when the callback throws.
         /// </summary>
-        public static void CreateStoryboard(StoryboardOptions options, Action<Runtime> callback)
+        public static void CreateStoryboard(StoryboardOptions options, Action<Client.Runtime.Generator> callback)
         {
             ArgumentNullException.ThrowIfNull(options);
             ArgumentNullException.ThrowIfNull(callback);
-            Runtime sb = new(options.Width, options.Height);
+            Client.Runtime.Generator sb = new(options.Width, options.Height);
             try
             {
                 callback(sb);
@@ -240,11 +91,11 @@ public static partial class osb
         /// <paramref name="callback"/> with it and always disposes the runtime
         /// afterwards, returning the callback's result.
         /// </summary>
-        public static T CreateStoryboard<T>(StoryboardOptions options, Func<Runtime, T> callback)
+        public static T CreateStoryboard<T>(StoryboardOptions options, Func<Client.Runtime.Generator, T> callback)
         {
             ArgumentNullException.ThrowIfNull(options);
             ArgumentNullException.ThrowIfNull(callback);
-            Runtime sb = new(options.Width, options.Height);
+            Client.Runtime.Generator sb = new(options.Width, options.Height);
             try
             {
                 return callback(sb);

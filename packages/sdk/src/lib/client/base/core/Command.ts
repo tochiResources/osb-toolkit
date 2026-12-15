@@ -1,0 +1,884 @@
+import type { Configuration } from '../../../runtime';
+import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
+import type { CommandAPI } from '../../../api/CommandAPI';
+import type { Easing } from '../../../models/Easing';
+import type { StoryboardCommand } from '../../../models/StoryboardCommand';
+import type { StoryboardCommandKind } from '../../../models/StoryboardCommandKind';
+import type { CommandAlignCommandsOptions, CommandApplyBezierOptions, CommandApplyEasingOptions, CommandDuplicateCommandsOptions, CommandFilterCommandsOptions, CommandFlattenCommandsOptions, CommandMapCommandsOptions, CommandMergeCommandsOptions, CommandQuantizeCommandsOptions, CommandRandomizeCommandsOptions, CommandRemoveCommandsOptions, CommandReverseCommandsOptions, CommandScaleCommandsOptions, CommandSelectCommandsOptions, CommandSetEasingOptions, CommandShiftCommandsOptions, CommandSplitCommandsOptions, HelperOptions } from '../../options';
+import { isCommandAlignCommandsOptions, isCommandApplyBezierOptions, isCommandApplyEasingOptions, isCommandDuplicateCommandsOptions, isCommandFilterCommandsOptions, isCommandFlattenCommandsOptions, isCommandMapCommandsOptions, isCommandMergeCommandsOptions, isCommandQuantizeCommandsOptions, isCommandRandomizeCommandsOptions, isCommandRemoveCommandsOptions, isCommandReverseCommandsOptions, isCommandScaleCommandsOptions, isCommandSelectCommandsOptions, isCommandSetEasingOptions, isCommandShiftCommandsOptions, isCommandSplitCommandsOptions, isHelperOptions } from '../../options';
+
+/**
+ * The abstract osbClient `Command` base client.
+ */
+export abstract class Command implements Disposable {
+    /** Creates a new `Command` base client. */
+    constructor(
+        protected readonly configuration: Configuration,
+        protected readonly api: CommandAPI
+    ) {}
+
+    /** Releases this client's native bridge, if it owns one. */
+    dispose(): void {
+        disposeClient(this);
+    }
+
+    /** Whether this client has been disposed. */
+    get isDisposed(): boolean {
+        return isClientDisposed(this);
+    }
+
+    /**
+     * Snap command times to a beat grid and quantize scalar values to a step.
+     *
+     * @param commands The input commands.
+     *
+     * @returns The command list aligned to the beat grid and value step
+     */
+    async alignCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Snap command times to a beat grid and quantize scalar values to a step.
+     *
+     * @param commands The input commands.
+     * @param beat The beat duration.
+     *
+     * @returns The command list aligned to the beat grid and value step
+     */
+    async alignCommands(commands: StoryboardCommand[], beat: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Snap command times to a beat grid and quantize scalar values to a step.
+     *
+     * @param commands The input commands.
+     * @param beat The beat duration.
+     * @param offset The alignment offset.
+     *
+     * @returns The command list aligned to the beat grid and value step
+     */
+    async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Snap command times to a beat grid and quantize scalar values to a step.
+     *
+     * @param commands The input commands.
+     * @param beat The beat duration.
+     * @param offset The alignment offset.
+     * @param subdivision The alignment subdivision.
+     *
+     * @returns The command list aligned to the beat grid and value step
+     */
+    async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Snap command times to a beat grid and quantize scalar values to a step.
+     *
+     * @param commands The input commands.
+     * @param beat The beat duration.
+     * @param offset The alignment offset.
+     * @param subdivision The alignment subdivision.
+     * @param valueStep The value quantization step.
+     *
+     * @returns The command list aligned to the beat grid and value step
+     */
+    async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null, valueStep: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Snap command times to a beat grid and quantize scalar values to a step.
+     *
+     * @param options Snap command times to a beat grid and quantize scalar values to a step.
+     *
+     * @returns The command list aligned to the beat grid and value step
+     */
+    async alignCommands(options: CommandAlignCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Snap command times to a beat grid and quantize scalar values to a step.
+     *
+     * @param options Snap command times to a beat grid and quantize scalar values to a step.
+     *
+     * @returns The command list aligned to the beat grid and value step
+     */
+    async alignCommands(optionsOrCommands?: CommandAlignCommandsOptions | StoryboardCommand[], beat?: number | null, offset?: number | null, subdivision?: number | null, valueStep?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandAlignCommandsOptions = isCommandAlignCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, beat: beat, offset: offset, subdivision: subdivision, valueStep: valueStep } as CommandAlignCommandsOptions);
+        return (await this.api.alignCommands(options)).value;
+    }
+
+    /**
+     * Re-ease command spans using a cubic-bezier control curve.
+     *
+     * @param commands The input commands.
+     * @param kind The command kind.
+     * @param x1 The cubic-bezier x1 control point.
+     * @param x2 The cubic-bezier x2 control point.
+     * @param y1 The cubic-bezier y1 control point.
+     * @param y2 The cubic-bezier y2 control point.
+     *
+     * @returns The command list re-eased with the cubic-bezier curve
+     */
+    async applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number): Promise<StoryboardCommand[]>;
+    /**
+     * Re-ease command spans using a cubic-bezier control curve.
+     *
+     * @param commands The input commands.
+     * @param kind The command kind.
+     * @param x1 The cubic-bezier x1 control point.
+     * @param x2 The cubic-bezier x2 control point.
+     * @param y1 The cubic-bezier y1 control point.
+     * @param y2 The cubic-bezier y2 control point.
+     * @param samples The sample count.
+     *
+     * @returns The command list re-eased with the cubic-bezier curve
+     */
+    async applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number, samples: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Re-ease command spans using a cubic-bezier control curve.
+     *
+     * @param options Re-ease command spans using a cubic-bezier control curve.
+     *
+     * @returns The command list re-eased with the cubic-bezier curve
+     */
+    async applyBezier(options: CommandApplyBezierOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Re-ease command spans using a cubic-bezier control curve.
+     *
+     * @param options Re-ease command spans using a cubic-bezier control curve.
+     *
+     * @returns The command list re-eased with the cubic-bezier curve
+     */
+    async applyBezier(optionsOrCommands?: CommandApplyBezierOptions | StoryboardCommand[], kind?: StoryboardCommandKind, x1?: number, x2?: number, y1?: number, y2?: number, samples?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandApplyBezierOptions = isCommandApplyBezierOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, kind: kind, x1: x1, x2: x2, y1: y1, y2: y2, samples: samples } as CommandApplyBezierOptions);
+        return (await this.api.applyBezier(options)).value;
+    }
+
+    /**
+     * Re-ease command spans using the requested easing function.
+     *
+     * @param commands The input commands.
+     * @param easing The easing function.
+     * @param kind The command kind.
+     *
+     * @returns The command list re-eased across the requested spans
+     */
+    async applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind): Promise<StoryboardCommand[]>;
+    /**
+     * Re-ease command spans using the requested easing function.
+     *
+     * @param commands The input commands.
+     * @param easing The easing function.
+     * @param kind The command kind.
+     * @param samples The sample count.
+     *
+     * @returns The command list re-eased across the requested spans
+     */
+    async applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind, samples: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Re-ease command spans using the requested easing function.
+     *
+     * @param options Re-ease command spans using the requested easing function.
+     *
+     * @returns The command list re-eased across the requested spans
+     */
+    async applyEasing(options: CommandApplyEasingOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Re-ease command spans using the requested easing function.
+     *
+     * @param options Re-ease command spans using the requested easing function.
+     *
+     * @returns The command list re-eased across the requested spans
+     */
+    async applyEasing(optionsOrCommands?: CommandApplyEasingOptions | StoryboardCommand[], easing?: Easing, kind?: StoryboardCommandKind, samples?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandApplyEasingOptions = isCommandApplyEasingOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, easing: easing, kind: kind, samples: samples } as CommandApplyEasingOptions);
+        return (await this.api.applyEasing(options)).value;
+    }
+
+    /**
+     * Dispatch a raw storyboard command helper by name.
+     *
+     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
+     *
+     * @returns The transformed command list
+     */
+    async call(name: string): Promise<StoryboardCommand[]>;
+    /**
+     * Dispatch a raw storyboard command helper by name.
+     *
+     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
+     * @param input The helper's input (a keyframe channel, a command list, or its parameters).
+     *
+     * @returns The transformed command list
+     */
+    async call(name: string, input: unknown): Promise<StoryboardCommand[]>;
+    /**
+     * Dispatch a raw storyboard command helper by name.
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The transformed command list
+     */
+    async call(options: HelperOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Dispatch a raw storyboard command helper by name.
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The transformed command list
+     */
+    async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<StoryboardCommand[]> {
+        const options: HelperOptions = isHelperOptions(optionsOrName)
+            ? optionsOrName
+            : ({ name: optionsOrName, input: input } as HelperOptions);
+        return (await this.api.call(options)).value;
+    }
+
+    /**
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
+     *
+     * @param commands The input commands.
+     *
+     * @returns The command list with duplicated copies appended
+     */
+    async duplicateCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
+     *
+     * @param commands The input commands.
+     * @param count The duplication count.
+     *
+     * @returns The command list with duplicated copies appended
+     */
+    async duplicateCommands(commands: StoryboardCommand[], count: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
+     *
+     * @param commands The input commands.
+     * @param count The duplication count.
+     * @param offset The duplication time offset.
+     *
+     * @returns The command list with duplicated copies appended
+     */
+    async duplicateCommands(commands: StoryboardCommand[], count: number | null, offset: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
+     *
+     * @param options Clone a command set several times, shifting each copy by an offset in milliseconds.
+     *
+     * @returns The command list with duplicated copies appended
+     */
+    async duplicateCommands(options: CommandDuplicateCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
+     *
+     * @param options Clone a command set several times, shifting each copy by an offset in milliseconds.
+     *
+     * @returns The command list with duplicated copies appended
+     */
+    async duplicateCommands(optionsOrCommands?: CommandDuplicateCommandsOptions | StoryboardCommand[], count?: number | null, offset?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandDuplicateCommandsOptions = isCommandDuplicateCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, count: count, offset: offset } as CommandDuplicateCommandsOptions);
+        return (await this.api.duplicateCommands(options)).value;
+    }
+
+    /**
+     * Keep only commands matching the kind or time range.
+     *
+     * @param commands The input commands.
+     *
+     * @returns The command list after filtering matches
+     */
+    async filterCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Keep only commands matching the kind or time range.
+     *
+     * @param commands The input commands.
+     * @param end The range end.
+     *
+     * @returns The command list after filtering matches
+     */
+    async filterCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Keep only commands matching the kind or time range.
+     *
+     * @param commands The input commands.
+     * @param end The range end.
+     * @param kind A command kind filter.
+     *
+     * @returns The command list after filtering matches
+     */
+    async filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
+    /**
+     * Keep only commands matching the kind or time range.
+     *
+     * @param commands The input commands.
+     * @param end The range end.
+     * @param kind A command kind filter.
+     * @param start The range start.
+     *
+     * @returns The command list after filtering matches
+     */
+    async filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Keep only commands matching the kind or time range.
+     *
+     * @param options Keep only commands matching the kind or time range.
+     *
+     * @returns The command list after filtering matches
+     */
+    async filterCommands(options: CommandFilterCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Keep only commands matching the kind or time range.
+     *
+     * @param options Keep only commands matching the kind or time range.
+     *
+     * @returns The command list after filtering matches
+     */
+    async filterCommands(optionsOrCommands?: CommandFilterCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandFilterCommandsOptions = isCommandFilterCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, end: end, kind: kind, start: start } as CommandFilterCommandsOptions);
+        return (await this.api.filterCommands(options)).value;
+    }
+
+    /**
+     * Collapse commands to a single constant span using the chosen flatten mode.
+     *
+     * @param commands The input commands.
+     *
+     * @returns The commands flattened to a constant value or mode
+     */
+    async flattenCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Collapse commands to a single constant span using the chosen flatten mode.
+     *
+     * @param commands The input commands.
+     * @param kind A command kind filter.
+     *
+     * @returns The commands flattened to a constant value or mode
+     */
+    async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
+    /**
+     * Collapse commands to a single constant span using the chosen flatten mode.
+     *
+     * @param commands The input commands.
+     * @param kind A command kind filter.
+     * @param mode The flatten mode.
+     *
+     * @returns The commands flattened to a constant value or mode
+     */
+    async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null): Promise<StoryboardCommand[]>;
+    /**
+     * Collapse commands to a single constant span using the chosen flatten mode.
+     *
+     * @param commands The input commands.
+     * @param kind A command kind filter.
+     * @param mode The flatten mode.
+     * @param value The constant value when `mode` is `value`.
+     *
+     * @returns The commands flattened to a constant value or mode
+     */
+    async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null, value: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Collapse commands to a single constant span using the chosen flatten mode.
+     *
+     * @param options Collapse commands to a single constant span using the chosen flatten mode.
+     *
+     * @returns The commands flattened to a constant value or mode
+     */
+    async flattenCommands(options: CommandFlattenCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Collapse commands to a single constant span using the chosen flatten mode.
+     *
+     * @param options Collapse commands to a single constant span using the chosen flatten mode.
+     *
+     * @returns The commands flattened to a constant value or mode
+     */
+    async flattenCommands(optionsOrCommands?: CommandFlattenCommandsOptions | StoryboardCommand[], kind?: StoryboardCommandKind | null, mode?: string | null, value?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandFlattenCommandsOptions = isCommandFlattenCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, kind: kind, mode: mode, value: value } as CommandFlattenCommandsOptions);
+        return (await this.api.flattenCommands(options)).value;
+    }
+
+    /**
+     * Map scalar command values through a scale and offset transform.
+     *
+     * @param commands The input commands.
+     *
+     * @returns The command list with scalar values mapped
+     */
+    async mapCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Map scalar command values through a scale and offset transform.
+     *
+     * @param commands The input commands.
+     * @param valueOffset The value offset.
+     *
+     * @returns The command list with scalar values mapped
+     */
+    async mapCommands(commands: StoryboardCommand[], valueOffset: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Map scalar command values through a scale and offset transform.
+     *
+     * @param commands The input commands.
+     * @param valueOffset The value offset.
+     * @param valueScale The value scale.
+     *
+     * @returns The command list with scalar values mapped
+     */
+    async mapCommands(commands: StoryboardCommand[], valueOffset: number | null, valueScale: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Map scalar command values through a scale and offset transform.
+     *
+     * @param options Map scalar command values through a scale and offset transform.
+     *
+     * @returns The command list with scalar values mapped
+     */
+    async mapCommands(options: CommandMapCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Map scalar command values through a scale and offset transform.
+     *
+     * @param options Map scalar command values through a scale and offset transform.
+     *
+     * @returns The command list with scalar values mapped
+     */
+    async mapCommands(optionsOrCommands?: CommandMapCommandsOptions | StoryboardCommand[], valueOffset?: number | null, valueScale?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandMapCommandsOptions = isCommandMapCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, valueOffset: valueOffset, valueScale: valueScale } as CommandMapCommandsOptions);
+        return (await this.api.mapCommands(options)).value;
+    }
+
+    /**
+     * Merge adjacent continuous commands of the same kind within a tolerance.
+     *
+     * @param commands The input commands.
+     *
+     * @returns The command list with adjacent compatible commands merged
+     */
+    async mergeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Merge adjacent continuous commands of the same kind within a tolerance.
+     *
+     * @param commands The input commands.
+     * @param tolerance The merge tolerance.
+     *
+     * @returns The command list with adjacent compatible commands merged
+     */
+    async mergeCommands(commands: StoryboardCommand[], tolerance: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Merge adjacent continuous commands of the same kind within a tolerance.
+     *
+     * @param options Merge adjacent continuous commands of the same kind within a tolerance.
+     *
+     * @returns The command list with adjacent compatible commands merged
+     */
+    async mergeCommands(options: CommandMergeCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Merge adjacent continuous commands of the same kind within a tolerance.
+     *
+     * @param options Merge adjacent continuous commands of the same kind within a tolerance.
+     *
+     * @returns The command list with adjacent compatible commands merged
+     */
+    async mergeCommands(optionsOrCommands?: CommandMergeCommandsOptions | StoryboardCommand[], tolerance?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandMergeCommandsOptions = isCommandMergeCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, tolerance: tolerance } as CommandMergeCommandsOptions);
+        return (await this.api.mergeCommands(options)).value;
+    }
+
+    /**
+     * Round command times and scalar values to the requested steps.
+     *
+     * @param commands The input commands.
+     *
+     * @returns The command list quantized in time and value
+     */
+    async quantizeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Round command times and scalar values to the requested steps.
+     *
+     * @param commands The input commands.
+     * @param timeStep The time quantization step.
+     *
+     * @returns The command list quantized in time and value
+     */
+    async quantizeCommands(commands: StoryboardCommand[], timeStep: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Round command times and scalar values to the requested steps.
+     *
+     * @param commands The input commands.
+     * @param timeStep The time quantization step.
+     * @param valueStep The value quantization step.
+     *
+     * @returns The command list quantized in time and value
+     */
+    async quantizeCommands(commands: StoryboardCommand[], timeStep: number | null, valueStep: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Round command times and scalar values to the requested steps.
+     *
+     * @param options Round command times and scalar values to the requested steps.
+     *
+     * @returns The command list quantized in time and value
+     */
+    async quantizeCommands(options: CommandQuantizeCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Round command times and scalar values to the requested steps.
+     *
+     * @param options Round command times and scalar values to the requested steps.
+     *
+     * @returns The command list quantized in time and value
+     */
+    async quantizeCommands(optionsOrCommands?: CommandQuantizeCommandsOptions | StoryboardCommand[], timeStep?: number | null, valueStep?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandQuantizeCommandsOptions = isCommandQuantizeCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, timeStep: timeStep, valueStep: valueStep } as CommandQuantizeCommandsOptions);
+        return (await this.api.quantizeCommands(options)).value;
+    }
+
+    /**
+     * Add seeded jitter to command endpoint values within a range.
+     *
+     * @param commands The input commands.
+     *
+     * @returns The command list with seeded value jitter applied
+     */
+    async randomizeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Add seeded jitter to command endpoint values within a range.
+     *
+     * @param commands The input commands.
+     * @param max The randomization maximum.
+     *
+     * @returns The command list with seeded value jitter applied
+     */
+    async randomizeCommands(commands: StoryboardCommand[], max: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Add seeded jitter to command endpoint values within a range.
+     *
+     * @param commands The input commands.
+     * @param max The randomization maximum.
+     * @param min The randomization minimum.
+     *
+     * @returns The command list with seeded value jitter applied
+     */
+    async randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Add seeded jitter to command endpoint values within a range.
+     *
+     * @param commands The input commands.
+     * @param max The randomization maximum.
+     * @param min The randomization minimum.
+     * @param seed The deterministic randomization seed.
+     *
+     * @returns The command list with seeded value jitter applied
+     */
+    async randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null, seed: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Add seeded jitter to command endpoint values within a range.
+     *
+     * @param options Add seeded jitter to command endpoint values within a range.
+     *
+     * @returns The command list with seeded value jitter applied
+     */
+    async randomizeCommands(options: CommandRandomizeCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Add seeded jitter to command endpoint values within a range.
+     *
+     * @param options Add seeded jitter to command endpoint values within a range.
+     *
+     * @returns The command list with seeded value jitter applied
+     */
+    async randomizeCommands(optionsOrCommands?: CommandRandomizeCommandsOptions | StoryboardCommand[], max?: number | null, min?: number | null, seed?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandRandomizeCommandsOptions = isCommandRandomizeCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, max: max, min: min, seed: seed } as CommandRandomizeCommandsOptions);
+        return (await this.api.randomizeCommands(options)).value;
+    }
+
+    /**
+     * Remove commands matching the kind or time range.
+     *
+     * @param commands The input commands.
+     *
+     * @returns The command list with matching commands removed
+     */
+    async removeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Remove commands matching the kind or time range.
+     *
+     * @param commands The input commands.
+     * @param end The range end.
+     *
+     * @returns The command list with matching commands removed
+     */
+    async removeCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Remove commands matching the kind or time range.
+     *
+     * @param commands The input commands.
+     * @param end The range end.
+     * @param kind A command kind filter.
+     *
+     * @returns The command list with matching commands removed
+     */
+    async removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
+    /**
+     * Remove commands matching the kind or time range.
+     *
+     * @param commands The input commands.
+     * @param end The range end.
+     * @param kind A command kind filter.
+     * @param start The range start.
+     *
+     * @returns The command list with matching commands removed
+     */
+    async removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Remove commands matching the kind or time range.
+     *
+     * @param options Remove commands matching the kind or time range.
+     *
+     * @returns The command list with matching commands removed
+     */
+    async removeCommands(options: CommandRemoveCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Remove commands matching the kind or time range.
+     *
+     * @param options Remove commands matching the kind or time range.
+     *
+     * @returns The command list with matching commands removed
+     */
+    async removeCommands(optionsOrCommands?: CommandRemoveCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandRemoveCommandsOptions = isCommandRemoveCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, end: end, kind: kind, start: start } as CommandRemoveCommandsOptions);
+        return (await this.api.removeCommands(options)).value;
+    }
+
+    /**
+     * Reverse command order and values in time about a span.
+     *
+     * @param commands The input commands.
+     * @param end The range end.
+     * @param start The range start.
+     *
+     * @returns The reversed command list
+     */
+    async reverseCommands(commands: StoryboardCommand[], end: number, start: number): Promise<StoryboardCommand[]>;
+    /**
+     * Reverse command order and values in time about a span.
+     *
+     * @param options Reverse command order and values in time about a span.
+     *
+     * @returns The reversed command list
+     */
+    async reverseCommands(options: CommandReverseCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Reverse command order and values in time about a span.
+     *
+     * @param options Reverse command order and values in time about a span.
+     *
+     * @returns The reversed command list
+     */
+    async reverseCommands(optionsOrCommands?: CommandReverseCommandsOptions | StoryboardCommand[], end?: number, start?: number): Promise<StoryboardCommand[]> {
+        const options: CommandReverseCommandsOptions = isCommandReverseCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, end: end, start: start } as CommandReverseCommandsOptions);
+        return (await this.api.reverseCommands(options)).value;
+    }
+
+    /**
+     * Scale command times about an anchor by a factor.
+     *
+     * @param commands The input commands.
+     * @param factor The scaling factor.
+     *
+     * @returns The commands with times scaled around the anchor
+     */
+    async scaleCommands(commands: StoryboardCommand[], factor: number): Promise<StoryboardCommand[]>;
+    /**
+     * Scale command times about an anchor by a factor.
+     *
+     * @param commands The input commands.
+     * @param factor The scaling factor.
+     * @param anchor The scaling anchor time.
+     *
+     * @returns The commands with times scaled around the anchor
+     */
+    async scaleCommands(commands: StoryboardCommand[], factor: number, anchor: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Scale command times about an anchor by a factor.
+     *
+     * @param options Scale command times about an anchor by a factor.
+     *
+     * @returns The commands with times scaled around the anchor
+     */
+    async scaleCommands(options: CommandScaleCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Scale command times about an anchor by a factor.
+     *
+     * @param options Scale command times about an anchor by a factor.
+     *
+     * @returns The commands with times scaled around the anchor
+     */
+    async scaleCommands(optionsOrCommands?: CommandScaleCommandsOptions | StoryboardCommand[], factor?: number, anchor?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandScaleCommandsOptions = isCommandScaleCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, factor: factor, anchor: anchor } as CommandScaleCommandsOptions);
+        return (await this.api.scaleCommands(options)).value;
+    }
+
+    /**
+     * Select commands matching a kind and/or time range without mutating the input.
+     *
+     * @param commands The input commands.
+     *
+     * @returns The commands matching the kind and time filter
+     */
+    async selectCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Select commands matching a kind and/or time range without mutating the input.
+     *
+     * @param commands The input commands.
+     * @param end The range end.
+     *
+     * @returns The commands matching the kind and time filter
+     */
+    async selectCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Select commands matching a kind and/or time range without mutating the input.
+     *
+     * @param commands The input commands.
+     * @param end The range end.
+     * @param kind A command kind filter.
+     *
+     * @returns The commands matching the kind and time filter
+     */
+    async selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
+    /**
+     * Select commands matching a kind and/or time range without mutating the input.
+     *
+     * @param commands The input commands.
+     * @param end The range end.
+     * @param kind A command kind filter.
+     * @param start The range start.
+     *
+     * @returns The commands matching the kind and time filter
+     */
+    async selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
+    /**
+     * Select commands matching a kind and/or time range without mutating the input.
+     *
+     * @param options Select commands matching a kind and/or time range without mutating the input.
+     *
+     * @returns The commands matching the kind and time filter
+     */
+    async selectCommands(options: CommandSelectCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Select commands matching a kind and/or time range without mutating the input.
+     *
+     * @param options Select commands matching a kind and/or time range without mutating the input.
+     *
+     * @returns The commands matching the kind and time filter
+     */
+    async selectCommands(optionsOrCommands?: CommandSelectCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
+        const options: CommandSelectCommandsOptions = isCommandSelectCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, end: end, kind: kind, start: start } as CommandSelectCommandsOptions);
+        return (await this.api.selectCommands(options)).value;
+    }
+
+    /**
+     * Set the easing function on every command in the set.
+     *
+     * @param commands The input commands.
+     * @param easing The easing function.
+     *
+     * @returns The command list with the easing updated
+     */
+    async setEasing(commands: StoryboardCommand[], easing: Easing): Promise<StoryboardCommand[]>;
+    /**
+     * Set the easing function on every command in the set.
+     *
+     * @param options Set the easing function on every command in the set.
+     *
+     * @returns The command list with the easing updated
+     */
+    async setEasing(options: CommandSetEasingOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Set the easing function on every command in the set.
+     *
+     * @param options Set the easing function on every command in the set.
+     *
+     * @returns The command list with the easing updated
+     */
+    async setEasing(optionsOrCommands?: CommandSetEasingOptions | StoryboardCommand[], easing?: Easing): Promise<StoryboardCommand[]> {
+        const options: CommandSetEasingOptions = isCommandSetEasingOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, easing: easing } as CommandSetEasingOptions);
+        return (await this.api.setEasing(options)).value;
+    }
+
+    /**
+     * Shift every command's start and end time by a delta in milliseconds.
+     *
+     * @param commands The input commands.
+     * @param delta The shift delta.
+     *
+     * @returns The commands with start and end times shifted
+     */
+    async shiftCommands(commands: StoryboardCommand[], delta: number): Promise<StoryboardCommand[]>;
+    /**
+     * Shift every command's start and end time by a delta in milliseconds.
+     *
+     * @param options Shift every command's start and end time by a delta in milliseconds.
+     *
+     * @returns The commands with start and end times shifted
+     */
+    async shiftCommands(options: CommandShiftCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Shift every command's start and end time by a delta in milliseconds.
+     *
+     * @param options Shift every command's start and end time by a delta in milliseconds.
+     *
+     * @returns The commands with start and end times shifted
+     */
+    async shiftCommands(optionsOrCommands?: CommandShiftCommandsOptions | StoryboardCommand[], delta?: number): Promise<StoryboardCommand[]> {
+        const options: CommandShiftCommandsOptions = isCommandShiftCommandsOptions(optionsOrCommands)
+            ? optionsOrCommands
+            : ({ commands: optionsOrCommands, delta: delta } as CommandShiftCommandsOptions);
+        return (await this.api.shiftCommands(options)).value;
+    }
+
+    /**
+     * Split commands spanning a time into two linear pieces.
+     *
+     * @param at The split time.
+     * @param commands The input commands.
+     *
+     * @returns The command list split at the requested time
+     */
+    async splitCommands(at: number, commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    /**
+     * Split commands spanning a time into two linear pieces.
+     *
+     * @param options Split commands spanning a time into two linear pieces.
+     *
+     * @returns The command list split at the requested time
+     */
+    async splitCommands(options: CommandSplitCommandsOptions): Promise<StoryboardCommand[]>;
+    /**
+     * Split commands spanning a time into two linear pieces.
+     *
+     * @param options Split commands spanning a time into two linear pieces.
+     *
+     * @returns The command list split at the requested time
+     */
+    async splitCommands(optionsOrAt?: CommandSplitCommandsOptions | number, commands?: StoryboardCommand[]): Promise<StoryboardCommand[]> {
+        const options: CommandSplitCommandsOptions = isCommandSplitCommandsOptions(optionsOrAt)
+            ? optionsOrAt
+            : ({ at: optionsOrAt, commands: commands } as CommandSplitCommandsOptions);
+        return (await this.api.splitCommands(options)).value;
+    }
+}

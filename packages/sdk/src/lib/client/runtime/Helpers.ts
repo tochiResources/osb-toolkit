@@ -1,138 +1,29 @@
+import type { Configuration } from '../../runtime';
+import {
+    registerClientLifecycle,
+    resolveClientConfiguration,
+    type Disposable,
+} from '../../bridge';
 import { HelpersAPI } from '../../api/HelpersAPI';
-import type { StoryboardCommand } from '../../models/StoryboardCommand';
-import type { HelperOptions } from '../options';
-import { isHelperOptions } from '../options';
+import { Helpers as HelpersBase } from '../base/runtime/Helpers';
 
 /**
  * The osbClient `Helpers` client.
  */
-export class Helpers {
+export class Helpers extends HelpersBase implements Disposable {
     /**
      * Creates a new `Helpers` client.
      */
-    constructor(private readonly api: HelpersAPI) {}
+    constructor(configuration?: Configuration) {
+        const resolved = resolveClientConfiguration(configuration);
+        super(resolved.configuration, new HelpersAPI(resolved.configuration));
+        registerClientLifecycle(this, resolved.dispose);
+    }
 
     /**
      * Returns whether `value` is a `Helpers` instance.
      */
     static instanceOf(value: unknown): value is Helpers {
         return value instanceof Helpers;
-    }
-
-    /**
-     * Dispatch a shared motion-graphics helper by name with a raw input object.
-     *
-     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
-     *
-     * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
-     */
-    async call(name: string): Promise<unknown>;
-    /**
-     * Dispatch a shared motion-graphics helper by name with a raw input object.
-     *
-     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
-     * @param input The helper's input (a keyframe channel, a command list, or its parameters).
-     *
-     * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
-     */
-    async call(name: string, input: unknown): Promise<unknown>;
-    /**
-     * Dispatch a shared motion-graphics helper by name with a raw input object.
-     *
-     * @param options A motion-graphics helper call: a helper `name` plus its input.
-     *
-     * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
-     */
-    async call(options: HelperOptions): Promise<unknown>;
-    /**
-     * Dispatch a shared motion-graphics helper by name with a raw input object.
-     *
-     * @param options A motion-graphics helper call: a helper `name` plus its input.
-     *
-     * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
-     */
-    async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
-        const options: HelperOptions = isHelperOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.call(options)).value;
-    }
-
-    /**
-     * Dispatch a storyboard command helper such as select, shift or merge by name.
-     *
-     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
-     *
-     * @returns The transformed command list
-     */
-    async commands(name: string): Promise<StoryboardCommand[]>;
-    /**
-     * Dispatch a storyboard command helper such as select, shift or merge by name.
-     *
-     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
-     * @param input The helper's input (a keyframe channel, a command list, or its parameters).
-     *
-     * @returns The transformed command list
-     */
-    async commands(name: string, input: unknown): Promise<StoryboardCommand[]>;
-    /**
-     * Dispatch a storyboard command helper such as select, shift or merge by name.
-     *
-     * @param options A motion-graphics helper call: a helper `name` plus its input.
-     *
-     * @returns The transformed command list
-     */
-    async commands(options: HelperOptions): Promise<StoryboardCommand[]>;
-    /**
-     * Dispatch a storyboard command helper such as select, shift or merge by name.
-     *
-     * @param options A motion-graphics helper call: a helper `name` plus its input.
-     *
-     * @returns The transformed command list
-     */
-    async commands(optionsOrName?: HelperOptions | string, input?: unknown): Promise<StoryboardCommand[]> {
-        const options: HelperOptions = isHelperOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.commands(options)).value;
-    }
-
-    /**
-     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
-     *
-     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
-     *
-     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
-     */
-    async keyframes(name: string): Promise<unknown>;
-    /**
-     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
-     *
-     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
-     * @param input The helper's input (a keyframe channel, a command list, or its parameters).
-     *
-     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
-     */
-    async keyframes(name: string, input: unknown): Promise<unknown>;
-    /**
-     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
-     *
-     * @param options A motion-graphics helper call: a helper `name` plus its input.
-     *
-     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
-     */
-    async keyframes(options: HelperOptions): Promise<unknown>;
-    /**
-     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
-     *
-     * @param options A motion-graphics helper call: a helper `name` plus its input.
-     *
-     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
-     */
-    async keyframes(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
-        const options: HelperOptions = isHelperOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.keyframes(options)).value;
     }
 }

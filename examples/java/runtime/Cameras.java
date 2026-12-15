@@ -22,7 +22,7 @@ public final class Cameras {
     public static void main(String[] args) throws Exception {
         ApiClient client = Examples.statelessClient();
 
-        var camera2d = new moe.tochi.osbtk.client.runtime.Camera2d(new Camera2dAPI(client));
+        var camera2d = new moe.tochi.osbtk.client.runtime.Camera2d(client);
         Camera2dInput camera2dValue = camera2d.create();
         Camera2dInput cameraInput =
                 new Camera2dInput()
@@ -56,7 +56,7 @@ public final class Cameras {
                                                                 .value(List.of(0.0, 0.0)))));
         Camera2dState camera2dState = camera2d.stateAt(cameraInput, 0.0);
 
-        var camera3d = new moe.tochi.osbtk.client.runtime.Camera3d(new Camera3dAPI(client));
+        var camera3d = new moe.tochi.osbtk.client.runtime.Camera3d(client);
         Camera3dInput camera3dValue = camera3d.create();
         Camera3dState camera3dState = camera3d.stateAt(camera3dValue, 0.0);
         Vector4 screen =

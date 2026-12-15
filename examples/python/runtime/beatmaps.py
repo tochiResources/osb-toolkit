@@ -1,4 +1,4 @@
-"""Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.
+"""Generator beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.
 
 Run from the repository root:
     python examples/python/runtime/beatmaps.py
@@ -13,7 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import OSU, attempt, create_temp_root, remove_tree, write_text
 
-from osbtk import Runtime, STATELESS, StoryboardOptions, create_storyboard
+from osbtk import Generator, StoryboardOptions, create_storyboard
+from osbtk.libraries._client import STATELESS
 from osbtk.api.beatmap_api import BeatmapAPI
 from osbtk.api.control_point_api import ControlPointAPI
 from osbtk.client import Beatmap as BeatmapClient, ControlPoint as ControlPointClient
@@ -36,8 +37,8 @@ def main() -> None:
     osu_path = root / "map.osu"
     write_text(osu_path, OSU)
 
-    def author(sb: Runtime) -> None:
-        generator = sb.generator
+    def author(sb: Generator) -> None:
+        generator = sb
         loaded = generator.load_beatmap(TextOptions(text=OSU))
         loaded_file = attempt(
             "Generator.loadBeatmapFile",
@@ -57,7 +58,7 @@ def main() -> None:
         timing_point_at = generator.timing_point_at(TimeOptions(time=1000))
         control_point_at = generator.control_point_at(TimeOptions(time=1000))
 
-        beatmap_client = BeatmapClient(BeatmapAPI(STATELESS))
+        beatmap_client = BeatmapClient(STATELESS)
         beatmap_info = beatmap_client.info(BeatmapValueOptions(beatmap=beatmap))
         beatmap_difficulty = beatmap_client.difficulty_range(
             DifficultyRangeOptions(difficulty=5, max=10, mid=6, min=4)
@@ -95,7 +96,7 @@ def main() -> None:
             )
         )
 
-        control_point_client = ControlPointClient(ControlPointAPI(STATELESS))
+        control_point_client = ControlPointClient(STATELESS)
         control_point = beatmap.timing_points[0]
         cp_bpm = control_point_client.bpm(
             ControlPointValueOptions(controlPoint=control_point)

@@ -233,19 +233,28 @@ def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any
   writeFileSync(join(dir, 'options.py'), text, 'utf8');
 }
 
-function pythonResult(tag: string, name: string, op: Operation): string {
+function pythonResult(
+  tag: string,
+  name: string,
+  op: Operation,
+  clientType: (name: string) => string = name => name
+): string {
   const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
-      return 'Sprite';
+      return clientType('Sprite');
     case 'animation':
-      return 'Animation';
+      return clientType('Animation');
     case 'sample':
-      return 'Sample';
+      return clientType('Sample');
     case 'layerObject':
-      return 'Layer';
+    case 'layerClient':
+      return clientType('Layer');
     case 'groupObject':
-      return 'Group';
+    case 'groupClient':
+      return clientType('Group');
+    case 'spriteClient':
+      return clientType('Sprite');
     case 'void':
       return 'None';
     case 'bool':
@@ -300,7 +309,7 @@ function pythonRequest(tag: string, source: string, options: boolean, contract: 
 function pythonSpriteExtras(): string {
   const scalar = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
         """Adds a \`${kind}\` command to the sprite."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -311,7 +320,7 @@ function pythonSpriteExtras(): string {
         self.command(CommandOptions(kind="${kind}", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))`;
   const vector = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
         """Adds a \`${kind}\` command to the sprite."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -375,12 +384,13 @@ const pythonGeneratorGetterNames = new Set([
 function pythonGeneratorGetterMethod(
   tag: string,
   op: Operation,
-  option: OptionModel | undefined
+  option: OptionModel | undefined,
+  clientType: (name: string) => string = name => name
 ): string | undefined {
   if (tag !== 'Generator' || !option) return undefined;
   if (op.name !== 'getLayer' && !pythonGeneratorGetterNames.has(op.name)) return undefined;
   const method = snake(op.name);
-  const result = pythonResult(tag, op.name, op);
+  const result = pythonResult(tag, op.name, op, clientType);
   const doc = (params: { name: string; description: string }[]) =>
     pythonMethodDoc(tag, op, option, params);
   if (op.name === 'getLayer') {
@@ -433,7 +443,7 @@ ${doc([{ name: 'options', description: optionsDescription(option) }])}        if
                 if len(args) > 1 and args[1] is not None:
                     values.setdefault("osbLayer", args[1])
             options = ${option.name}(**values)
-        return self._api.${method}(LayerHandleRequest(**to_kwargs(options))).layer`;
+        return self._create_layer_client(self._api.${method}(LayerHandleRequest(**to_kwargs(options))).layer)`;
   }
   const params = ['index: int', 'name: str', `options: ${option.name}`];
   const docs = [
@@ -463,7 +473,12 @@ ${doc([{ name: 'options', description: optionsDescription(option) }])}        if
                 elif first is not None:
                     values.setdefault("name", first)
             options = ${option.name}(**values)
-        return self._api.${method}(GeneratorObjectRequest(**to_kwargs(options)))`;
+        ${
+          op.name === 'getSprite'
+            ? `handle = self._api.get_sprite(GeneratorObjectRequest(**to_kwargs(options)))
+        return self._create_sprite_client(handle.layer, handle.sprite)`
+            : `return self._api.${method}(GeneratorObjectRequest(**to_kwargs(options)))`
+        }`;
 }
 
 function emitPython(contract: Contract): void {
@@ -471,16 +486,48 @@ function emitPython(contract: Contract): void {
   clear(dir);
   emitPythonOptions(dir, contract);
   const sections: Record<string, string[]> = { runtime: [], core: [], libraries: [] };
+  const runtimeBound = new Set([
+    'Generator',
+    'Audio',
+    'Layer',
+    'Group',
+    'Sprite',
+    'Animation',
+    'Sample',
+  ]);
   for (const [tag, operations] of [...contract.operations].sort()) {
     const className = clientName(tag);
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
     const isSample = tag === 'Sample';
-    const bound = isLayer || isSprite || isAnimation || isSample;
     const section = sectionOf(tag);
     const outDir = join(dir, section);
+    const baseOutDir = join(dir, '_base', section);
     mkdirSync(outDir, { recursive: true });
+    mkdirSync(baseOutDir, { recursive: true });
+    const baseClientRefs = new Set<string>();
+    const addClientRef = (name: string) => baseClientRefs.add(name);
+    if (tag === 'Generator') {
+      addClientRef('Layer');
+      addClientRef('Group');
+      addClientRef('Sprite');
+    }
+    if (isLayer) {
+      addClientRef('Sprite');
+      addClientRef('Animation');
+      addClientRef('Sample');
+      addClientRef('Group');
+    }
+    if (isSample) addClientRef('Sample');
+    for (const op of operations) {
+      const info = osbClientResultInfo(tag, op);
+      if (info.kind === 'sprite' || info.kind === 'spriteClient') addClientRef('Sprite');
+      if (info.kind === 'animation') addClientRef('Animation');
+      if (info.kind === 'sample') addClientRef('Sample');
+      if (info.kind === 'layerObject' || info.kind === 'layerClient') addClientRef('Layer');
+      if (info.kind === 'groupObject' || info.kind === 'groupClient') addClientRef('Group');
+    }
     const models = new Set<string>();
     const optionNames = new Set<string>();
     let hasOverload = false;
@@ -497,47 +544,50 @@ function emitPython(contract: Contract): void {
       const option = optionFor(contract, op);
       if (option) {
         if (option.properties.length > 0) optionNames.add(option.name);
-        if (option.properties.length > 0) {
-          hasOverload = true;
-        }
+        if (option.properties.length > 0) hasOverload = true;
         for (const property of option.properties) {
           for (const ref of property.refs) models.add(ref);
         }
       }
     }
     const hasCommand = operations.some(op => op.name === 'command');
-    const imports = [
+    const clientType = (name: string) => `${name}Client`;
+    const baseImports = [
       'from __future__ import annotations',
       '',
-      `from ...api.${snake(tag)}_api import ${tag}API`,
-      ...[...models].sort().map(type => `from ...models.${snake(type)} import ${type}`),
-      ...(isLayer
-        ? [
-            'from ...api.animation_api import AnimationAPI',
-            'from ...api.sample_api import SampleAPI',
-            'from ...api.sprite_api import SpriteAPI',
-            'from .animation import Animation',
-            'from .sample import Sample',
-            'from .sprite import Sprite',
-            ...(tag === 'Layer'
-              ? ['from ...api.group_api import GroupAPI', 'from .group import Group']
-              : []),
-          ]
-        : isAnimation
-          ? ['from ...api.sprite_api import SpriteAPI', 'from .sprite import Sprite']
-          : []),
+      'from abc import ABC, abstractmethod',
+      '',
+      `from ....api.${snake(tag)}_api import ${tag}API`,
+      ...(isAnimation
+        ? ['from ....api.sprite_api import SpriteAPI', 'from .sprite import Sprite']
+        : []),
+      ...[...models].sort().map(type => `from ....models.${snake(type)} import ${type}`),
+      'from ....client_support import Disposable',
       ...(optionNames.size || hasCommand
         ? [
-            `from ..options import ${(hasCommand ? [...optionNames, 'normalize_command_easing'] : [...optionNames]).filter(Boolean).sort().join(', ')}, to_kwargs`,
+            `from ...options import ${(hasCommand ? [...optionNames, 'normalize_command_easing'] : [...optionNames]).filter(Boolean).sort().join(', ')}, to_kwargs`,
           ]
         : []),
       'from typing import Any, Dict, List, Optional',
       ...(hasOverload ? ['from typing import overload'] : []),
+      ...(baseClientRefs.size
+        ? [
+            'from typing import TYPE_CHECKING',
+            '',
+            'if TYPE_CHECKING:',
+            ...[...baseClientRefs]
+              .sort()
+              .map(
+                name =>
+                  `    from ...${sectionOf(name)}.${snake(name)} import ${name} as ${name}Client`
+              ),
+          ]
+        : []),
     ];
-    const methods = operations
+    const baseMethods = operations
       .map(op => {
         const option = optionFor(contract, op);
-        const getter = pythonGeneratorGetterMethod(tag, op, option);
+        const getter = pythonGeneratorGetterMethod(tag, op, option, clientType);
         if (getter) return getter;
         const hasOptions = (option?.properties.length ?? 0) > 0;
         let args = '';
@@ -549,28 +599,33 @@ function emitPython(contract: Contract): void {
           args = hasOptions ? `, options: ${option.name}` : '';
           call = pythonRequest(tag, option.source, hasOptions, contract);
         }
-        const result = pythonResult(tag, op.name, op);
+        const result = pythonResult(tag, op.name, op, clientType);
         const name = snake(op.name);
         const apiField = isAnimation ? 'self._animation_api' : 'self._api';
         let body: string;
         if (isLayer && op.name === 'createSprite') {
-          body = `        handle = self._api.${name}(${call})\n        return Sprite(self._sprites, handle.layer, handle.sprite)`;
+          body = `        handle = self._api.${name}(${call})\n        return self._create_sprite_client(handle.layer, handle.sprite)`;
         } else if (isLayer && op.name === 'createAnimation') {
-          body = `        handle = self._api.${name}(${call})\n        return Animation(self._animations, self._sprites, handle.layer, handle.sprite)`;
+          body = `        handle = self._api.${name}(${call})\n        return self._create_animation_client(handle.layer, handle.sprite)`;
         } else if (isLayer && op.name === 'createSample') {
-          body = `        handle = self._api.${name}(${call})\n        return Sample(self._samples, handle.layer, handle.sample)`;
+          body = `        handle = self._api.${name}(${call})\n        return self._create_sample_client(handle.layer, handle.sample)`;
         } else if (isLayer && op.name === 'createGroup') {
-          const groupApi = tag === 'Layer' ? 'GroupAPI(self._api.api_client)' : 'self._api';
-          body = `        handle = self._api.${name}(${call})\n        return Group(${groupApi}, self._sprites, handle.layer, self._animations, self._samples)`;
+          body = `        handle = self._api.${name}(${call})\n        return self._create_group_client(handle.layer)`;
         } else if (isSample && op.name === 'create') {
-          body = `        handle = self._api.${name}(${call})\n        return Sample(self._api, handle.layer, handle.sample)`;
+          body = `        handle = self._api.${name}(${call})\n        return self._create_sample_client(handle.layer, handle.sample)`;
         } else {
           const info = osbClientResultInfo(tag, op);
           const commandPrelude =
             op.name === 'command' && option
               ? `        options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)\n`
               : '';
-          if (info.kind === 'void') {
+          if (info.kind === 'groupClient' || info.kind === 'groupObject') {
+            body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_group_client(handle.layer)`;
+          } else if (info.kind === 'layerClient' || info.kind === 'layerObject') {
+            body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_layer_client(handle.layer)`;
+          } else if (info.kind === 'spriteClient') {
+            body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_sprite_client(handle.layer, handle.sprite)`;
+          } else if (info.kind === 'void') {
             body = `${commandPrelude}        ${apiField}.${name}(${call})`;
           } else if (info.property) {
             body = `${commandPrelude}        return ${apiField}.${name}(${call}).${snake(info.property)}`;
@@ -624,18 +679,118 @@ function emitPython(contract: Contract): void {
         return `${signatures.join('\n\n')}\n\n    def ${name}(self, *args: object, **kwargs: object) -> ${result}:\n${pythonMethodDoc(tag, op, option, docParams)}        options = args[0] if args and isinstance(args[0], ${option.name}) else ${option.name}(*args, **kwargs)\n${body}`;
       })
       .join('\n\n');
-    const constructor = isLayer
-      ? `    def __init__(self, api: ${tag}API, sprites: SpriteAPI, handle: int, animations: Optional[AnimationAPI] = None, samples: Optional[SampleAPI] = None) -> None:\n        """Binds this client to a ${tag === 'Group' ? 'group' : 'layer'} handle."""\n        self._api = api\n        self._sprites = sprites\n        self._handle = handle\n        self._animations = animations if animations is not None else AnimationAPI(api.api_client)\n        self._samples = samples if samples is not None else SampleAPI(api.api_client)`
-      : isAnimation
-        ? `    def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to an animation handle."""\n        super().__init__(sprites, layer, sprite)\n        self._animation_api = api`
+    let baseConstructor: string;
+    if (isLayer) {
+      baseConstructor = `    def __init__(self, api: ${tag}API, handle: int) -> None:\n        """Binds this client to a ${tag === 'Group' ? 'group' : 'layer'} handle."""\n        self._api = api\n        self._handle = handle\n        self._client_closed = False\n        self._client_lease = None`;
+    } else if (isAnimation) {
+      baseConstructor = `    def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to an animation handle."""\n        super().__init__(sprites, layer, sprite)\n        self._animation_api = api`;
+    } else if (isSample) {
+      baseConstructor = `    def __init__(self, api: SampleAPI, layer: int = 0, sample: int = 0) -> None:\n        """Binds this client to a sample handle."""\n        self._api = api\n        self._layer = layer\n        self._sample = sample\n        self._client_closed = False\n        self._client_lease = None`;
+    } else if (isSprite) {
+      baseConstructor = `    def __init__(self, api: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to a layer/sprite handle pair."""\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite\n        self._client_closed = False\n        self._client_lease = None`;
+    } else {
+      baseConstructor = `    def __init__(self, api: ${tag}API) -> None:\n        """Binds this client to its generated API client."""\n        self._api = api\n        self._client_closed = False\n        self._client_lease = None`;
+    }
+    const baseHooks: string[] = [];
+    if (tag === 'Generator') {
+      baseHooks.push(
+        '    @abstractmethod\n    def _create_layer_client(self, handle: int) -> LayerClient:\n        """Creates the public layer client for a layer handle."""',
+        '    @abstractmethod\n    def _create_group_client(self, handle: int) -> GroupClient:\n        """Creates the public group client for a layer handle."""',
+        '    @abstractmethod\n    def _create_sprite_client(self, layer: int, sprite: int) -> SpriteClient:\n        """Creates the public sprite client for a layer/sprite handle pair."""'
+      );
+    } else if (isLayer) {
+      baseHooks.push(
+        '    @abstractmethod\n    def _create_sprite_client(self, layer: int, sprite: int) -> SpriteClient:\n        """Creates the public sprite client for a layer/sprite handle pair."""',
+        '    @abstractmethod\n    def _create_animation_client(self, layer: int, sprite: int) -> AnimationClient:\n        """Creates the public animation client for a layer/sprite handle pair."""',
+        '    @abstractmethod\n    def _create_sample_client(self, layer: int, sample: int) -> SampleClient:\n        """Creates the public sample client for a layer/sample handle pair."""',
+        '    @abstractmethod\n    def _create_group_client(self, handle: int) -> GroupClient:\n        """Creates the public group client for a child group handle."""'
+      );
+    } else if (isSample) {
+      baseHooks.push(
+        '    @abstractmethod\n    def _create_sample_client(self, layer: int, sample: int) -> SampleClient:\n        """Creates the public sample client for a layer/sample handle pair."""'
+      );
+    }
+    const propertyAccessors = isSprite
+      ? `\n    @property\n    def layer(self) -> int:\n        """The sprite's layer handle."""\n        return self._layer\n\n    @property\n    def sprite(self) -> int:\n        """The sprite's index within its layer."""\n        return self._sprite`
+      : isLayer
+        ? `\n    @property\n    def handle(self) -> int:\n        """The ${tag === 'Group' ? 'group' : 'layer'} handle."""\n        return self._handle`
         : isSample
-          ? `    def __init__(self, api: SampleAPI, layer: int = 0, sample: int = 0) -> None:\n        """Binds this client to a sample handle."""\n        self._api = api\n        self._layer = layer\n        self._sample = sample`
-          : bound
-            ? `    def __init__(self, api: ${tag}API, layer: int, sprite: int) -> None:\n        """Binds this client to a layer/sprite handle pair."""\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite`
-            : `    def __init__(self, api: ${tag}API) -> None:\n        """Binds this client to its generated API client."""\n        self._api = api`;
-    const inheritance = isAnimation ? '(Sprite)' : '';
-    const text = `${imports.join('\n')}\n\n\nclass ${className}${inheritance}:\n    """The osb_client \`${className}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${className}\` client."""\n        return isinstance(value, ${className})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : tag === 'Group' ? `\n\n${pythonGroupExtras()}` : ''}\n`;
-    writeFileSync(join(outDir, `${snake(className)}.py`), text, 'utf8');
+          ? `\n    @property\n    def layer(self) -> int:\n        """The sample's layer handle."""\n        return self._layer\n\n    @property\n    def sample(self) -> int:\n        """The sample's index within its layer."""\n        return self._sample`
+          : '';
+    const baseInheritance = isAnimation ? '(Sprite)' : '(Disposable, ABC)';
+    const baseText = `${baseImports.join('\n')}\n\n\nclass ${className}${baseInheritance}:\n    """The osb_client \`${className}\` abstract base client."""\n\n${baseConstructor}${propertyAccessors}\n\n    def close(self) -> None:\n        """Releases this client's native bridge, if it owns one."""\n        if self._client_closed:\n            return\n        self._client_closed = True\n        lease = getattr(self, "_client_lease", None)\n        if lease is not None:\n            lease.close()\n\n    def dispose(self) -> None:\n        """Disposes this client. Alias for :meth:\`close\`."""\n        self.close()\n\n    @property\n    def closed(self) -> bool:\n        """Whether this client has been closed."""\n        return self._client_closed\n\n    def __enter__(self) -> "${className}":\n        """Enters the client context."""\n        return self\n\n    def __exit__(self, *_: object) -> None:\n        """Closes the client on context exit."""\n        self.close()\n\n    @abstractmethod\n    def _client_kind(self) -> str:\n        """The concrete superset client kind."""\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${baseMethods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : tag === 'Group' ? `\n\n${pythonGroupExtras()}` : ''}\n`;
+    writeFileSync(join(baseOutDir, `${snake(className)}.py`), baseText, 'utf8');
+
+    // ---------------------------------------------------------------------
+    // Public configurable/disposable superset class.
+    // ---------------------------------------------------------------------
+    const publicImports = [
+      'from __future__ import annotations',
+      '',
+      `from ...api.${snake(tag)}_api import ${tag}API`,
+      ...(isAnimation
+        ? [
+            'from ...api.animation_api import AnimationAPI',
+            'from ...api.sprite_api import SpriteAPI',
+          ]
+        : []),
+      'from ...api_client import ApiClient',
+      'from ...client_support import ClientSessions',
+      'from typing import Any, Optional',
+      `from .._base.${section}.${snake(className)} import ${className} as ${className}Base`,
+      ...(isAnimation ? ['from .sprite import Sprite'] : []),
+      ...[...baseClientRefs]
+        .sort()
+        .filter(name => name !== tag)
+        .map(name => `from .${snake(name)} import ${name}`),
+    ];
+    const dedupedPublicImports = [...new Set(publicImports)];
+    let publicConstructor: string;
+    if (tag === 'Generator') {
+      publicConstructor = `    def __init__(self, client_or_width: Any = None, height: float = 480.0, *, api_client: Optional[ApiClient] = None) -> None:\n        """Creates a new \`Generator\` client."""\n        if isinstance(client_or_width, (int, float)) and not isinstance(client_or_width, bool):\n            width = float(client_or_width)\n            height = float(height)\n        elif client_or_width is not None:\n            api_client = client_or_width\n            width = 640.0\n            height = 480.0\n        else:\n            width = 640.0\n            height = float(height)\n        lease = ClientSessions.runtime(api_client, width, height)\n        super().__init__(GeneratorAPI(lease.api_client))\n        self._configuration = lease.api_client\n        self._client_lease = lease`;
+    } else if (runtimeBound.has(tag)) {
+      const params = isLayer
+        ? 'api_client: Optional[ApiClient] = None, handle: int = 0'
+        : isAnimation || isSprite
+          ? 'api_client: Optional[ApiClient] = None, layer: int = 0, sprite: int = 0'
+          : isSample
+            ? 'api_client: Optional[ApiClient] = None, layer: int = 0, sample: int = 0'
+            : 'api_client: Optional[ApiClient] = None';
+      const initCall = isAnimation
+        ? `AnimationBase.__init__(self, AnimationAPI(lease.api_client), SpriteAPI(lease.api_client), layer, sprite)`
+        : isSprite
+          ? `super().__init__(SpriteAPI(lease.api_client), layer, sprite)`
+          : isSample
+            ? `super().__init__(SampleAPI(lease.api_client), layer, sample)`
+            : isLayer
+              ? `super().__init__(${tag}API(lease.api_client), handle)`
+              : `super().__init__(${tag}API(lease.api_client))`;
+      publicConstructor = `    def __init__(self, ${params}) -> None:\n        """Creates a new \`${className}\` client."""\n        lease = ClientSessions.runtime(api_client)\n        ${initCall}\n        self._configuration = lease.api_client\n        self._client_lease = lease`;
+    } else {
+      publicConstructor = `    def __init__(self, api_client: Optional[ApiClient] = None) -> None:\n        """Creates a new \`${className}\` client."""\n        lease = ClientSessions.stateless(api_client)\n        super().__init__(${tag}API(lease.api_client))\n        self._configuration = lease.api_client\n        self._client_lease = lease`;
+    }
+    const publicHooks: string[] = [];
+    if (tag === 'Generator') {
+      publicHooks.push(
+        '    def _create_layer_client(self, handle: int) -> Layer:\n        """Creates the public layer client for a layer handle."""\n        return Layer(self._configuration, handle)',
+        '    def _create_group_client(self, handle: int) -> Group:\n        """Creates the public group client for a layer handle."""\n        return Group(self._configuration, handle)',
+        '    def _create_sprite_client(self, layer: int, sprite: int) -> Sprite:\n        """Creates the public sprite client for a layer/sprite handle pair."""\n        return Sprite(self._configuration, layer, sprite)'
+      );
+    } else if (isLayer) {
+      publicHooks.push(
+        '    def _create_sprite_client(self, layer: int, sprite: int) -> Sprite:\n        """Creates the public sprite client for a layer/sprite handle pair."""\n        return Sprite(self._configuration, layer, sprite)',
+        '    def _create_animation_client(self, layer: int, sprite: int) -> Animation:\n        """Creates the public animation client for a layer/sprite handle pair."""\n        return Animation(self._configuration, layer, sprite)',
+        '    def _create_sample_client(self, layer: int, sample: int) -> Sample:\n        """Creates the public sample client for a layer/sample handle pair."""\n        return Sample(self._configuration, layer, sample)',
+        '    def _create_group_client(self, handle: int) -> Group:\n        """Creates the public group client for a child group handle."""\n        return Group(self._configuration, handle)'
+      );
+    } else if (isSample) {
+      publicHooks.push(
+        '    def _create_sample_client(self, layer: int, sample: int) -> Sample:\n        """Creates the public sample client for a layer/sample handle pair."""\n        return Sample(self._configuration, layer, sample)'
+      );
+    }
+    const publicInheritance = isAnimation ? '(Sprite, AnimationBase)' : `(${className}Base)`;
+    const publicText = `${dedupedPublicImports.join('\n')}\n\n\nclass ${className}${publicInheritance}:\n    """The osb_client \`${className}\` client."""\n\n${publicConstructor}\n\n    def _client_kind(self) -> str:\n        """The concrete superset client kind."""\n        return "${tag}"\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${className}\` client."""\n        return isinstance(value, ${isSprite ? 'SpriteBase' : className})\n${publicHooks.length ? `\n${publicHooks.join('\n\n')}\n` : ''}\n`;
+    writeFileSync(join(outDir, `${snake(className)}.py`), publicText, 'utf8');
     sections[section].push(className);
   }
   for (const [section, tags] of Object.entries(sections)) {

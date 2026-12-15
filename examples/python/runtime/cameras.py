@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import attempt
 
-from osbtk import STATELESS
+from osbtk.libraries._client import STATELESS
 from osbtk.api.camera2d_api import Camera2dAPI
 from osbtk.api.camera3d_api import Camera3dAPI
 from osbtk.client import Camera2d, Camera3d
@@ -28,7 +28,7 @@ from osbtk.models import Camera2dInput, Vector3
 
 
 def main() -> None:
-    camera2d = Camera2d(Camera2dAPI(STATELESS))
+    camera2d = Camera2d(STATELESS)
     camera2d_value = camera2d.create()
     camera2d_state = camera2d.state_at(
         Camera2dStateOptions(
@@ -42,7 +42,7 @@ def main() -> None:
         )
     )
 
-    camera3d = Camera3d(Camera3dAPI(STATELESS))
+    camera3d = Camera3d(STATELESS)
     camera3d_value = camera3d.create()
     camera3d_state = camera3d.state_at(
         Camera3dStateOptions(camera=camera3d_value, time=0)

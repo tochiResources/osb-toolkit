@@ -20,7 +20,7 @@ from osbtk.models import GlyphAtlasInput, GlyphInput
 
 
 def main() -> None:
-    text_client = Text(TextAPI(STATELESS))
+    text_client = Text(STATELESS)
     atlas = GlyphAtlasInput(
         line_height=16,
         glyphs={

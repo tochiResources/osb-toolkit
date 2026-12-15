@@ -1,91 +1,28 @@
 from __future__ import annotations
 
 from ...api.image_api import ImageAPI
-from ...models.image_info import ImageInfo
-from ...models.image_options import ImageOptions
-from ...models.image_process_request import ImageProcessRequest
-from ...models.path_request import PathRequest
-from ..options import ImageProcessOptions, PathOptions, to_kwargs
-from typing import Any, Dict, List, Optional
-from typing import overload
+from ...api_client import ApiClient
+from ...client_support import ClientSessions
+from typing import Any, Optional
+from .._base.libraries.image import Image as ImageBase
 
 
-class Image:
+class Image(ImageBase):
     """The osb_client `Image` client."""
 
-    def __init__(self, api: ImageAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
+    def __init__(self, api_client: Optional[ApiClient] = None) -> None:
+        """Creates a new `Image` client."""
+        lease = ClientSessions.stateless(api_client)
+        super().__init__(ImageAPI(lease.api_client))
+        self._configuration = lease.api_client
+        self._client_lease = lease
+
+    def _client_kind(self) -> str:
+        """The concrete superset client kind."""
+        return "Image"
 
     @staticmethod
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Image` client."""
         return isinstance(value, Image)
 
-    @overload
-    def info(self, path: str) -> ImageInfo:
-        """Read an image's dimensions and format metadata from a file path.
-
-        Args:
-            path: The input file path.
-
-        Returns:
-            The image's metadata
-        """
-        ...
-
-    @overload
-    def info(self, options: PathOptions) -> ImageInfo:
-        """Read an image's dimensions and format metadata from a file path.
-
-        Args:
-            options: A request carrying a single file path.
-
-        Returns:
-            The image's metadata
-        """
-        ...
-
-    def info(self, *args: object, **kwargs: object) -> ImageInfo:
-        """Read an image's dimensions and format metadata from a file path.
-
-        Returns:
-            The image's metadata
-        """
-        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return self._api.info(PathRequest(**to_kwargs(options)))
-
-    @overload
-    def process(self, options: ImageOptions, output: str, path: str) -> ImageInfo:
-        """Apply image filters, transforms and effects and write the result to an output path.
-
-        Args:
-            options: The processing options.
-            output: The output file path (its extension selects the format).
-            path: The input file path.
-
-        Returns:
-            The processed image's metadata
-        """
-        ...
-
-    @overload
-    def process(self, options: ImageProcessOptions) -> ImageInfo:
-        """Apply image filters, transforms and effects and write the result to an output path.
-
-        Args:
-            options: An image processing request: read `path`, apply `options`, write `output`.
-
-        Returns:
-            The processed image's metadata
-        """
-        ...
-
-    def process(self, *args: object, **kwargs: object) -> ImageInfo:
-        """Apply image filters, transforms and effects and write the result to an output path.
-
-        Returns:
-            The processed image's metadata
-        """
-        options = args[0] if args and isinstance(args[0], ImageProcessOptions) else ImageProcessOptions(*args, **kwargs)
-        return self._api.process(ImageProcessRequest(**to_kwargs(options)))

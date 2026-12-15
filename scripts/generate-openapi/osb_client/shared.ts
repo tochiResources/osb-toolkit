@@ -256,6 +256,9 @@ export type ResultKind =
   | 'sample'
   | 'layerObject'
   | 'groupObject'
+  | 'layerClient'
+  | 'spriteClient'
+  | 'groupClient'
   | 'numberArray'
   | 'model'
   | 'modelArray'
@@ -317,6 +320,9 @@ const resultAdapters: Record<string, ResultAdapter> = {
 
 export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
   const layerBound = tag === 'Layer' || tag === 'Group';
+  if (tag === 'Generator' && op.name === 'getLayer') return { kind: 'layerClient' };
+  if (tag === 'Generator' && op.name === 'getSprite') return { kind: 'spriteClient' };
+  if (tag === 'Generator' && op.name === 'createGroup') return { kind: 'groupClient' };
   if (layerBound && op.name === 'createSprite') return { kind: 'sprite' };
   if (layerBound && op.name === 'createAnimation') return { kind: 'animation' };
   if (layerBound && op.name === 'createSample') return { kind: 'sample' };

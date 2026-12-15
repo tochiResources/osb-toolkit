@@ -33,6 +33,7 @@ export function generateGo(): void {
       'bridge.go',
       'sdk.go',
       'sdk_test.go',
+      'session.go',
     ]);
     const isHandWritten = (file: string) => goKeep.has(file) || file.startsWith('library_');
     for (const file of readdirSync(targets.go)) {

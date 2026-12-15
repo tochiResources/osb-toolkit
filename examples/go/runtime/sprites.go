@@ -12,15 +12,16 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
-		foreground, err := sb.GetLayer("Foreground")
+		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}

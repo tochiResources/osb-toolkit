@@ -28,7 +28,7 @@ public final class Easing {
     public static void main(String[] args) throws Exception {
         var easing =
                 new moe.tochi.osbtk.client.core.Easing(
-                        new EasingAPI(Examples.statelessClient()));
+                        Examples.statelessClient());
         var inQuad = moe.tochi.osbtk.model.Easing.IN_QUAD;
         var outQuad = moe.tochi.osbtk.model.Easing.OUT_QUAD;
 

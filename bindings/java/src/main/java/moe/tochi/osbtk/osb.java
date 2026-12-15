@@ -118,22 +118,19 @@ public final class osb {
      * origin math.
      */
     public static final moe.tochi.osbtk.client.core.Core Core =
-            new moe.tochi.osbtk.client.core.Core(
-                    new moe.tochi.osbtk.api.CoreAPI(statelessClient()));
+            new moe.tochi.osbtk.client.core.Core(statelessClient());
 
     /** The curve library: length, sampling, tangents and intersections. */
     public static final moe.tochi.osbtk.client.core.Curve Curve =
-            new moe.tochi.osbtk.client.core.Curve(
-                    new moe.tochi.osbtk.api.CurveAPI(statelessClient()));
+            new moe.tochi.osbtk.client.core.Curve(statelessClient());
 
     /** The parsing library: `.osu`/`.osb` parsing and simplification. */
     public static final moe.tochi.osbtk.client.core.Parsing Parsing =
-            new moe.tochi.osbtk.client.core.Parsing(
-                    new moe.tochi.osbtk.api.ParsingAPI(statelessClient()));
+            new moe.tochi.osbtk.client.core.Parsing(statelessClient());
 
     /** The OsbClient generated {@code Helpers} client; the hand-written {@link Helpers} facade stays available. */
     public static final moe.tochi.osbtk.client.runtime.Helpers HelpersClient =
-            new moe.tochi.osbtk.client.runtime.Helpers(new HelpersAPI(statelessClient()));
+            new moe.tochi.osbtk.client.runtime.Helpers(statelessClient());
 
     /**
      * The shared motion-graphics helpers: one {@code helper} op namespaced
@@ -668,10 +665,10 @@ public final class osb {
                 StoryboardOptions options, StoryboardAction action) throws Exception {
             java.util.Objects.requireNonNull(options, "options");
             java.util.Objects.requireNonNull(action, "action");
-            Runtime sb = new Runtime(options.width, options.height);
+            moe.tochi.osbtk.client.runtime.Generator sb = new moe.tochi.osbtk.client.runtime.Generator(options.width, options.height);
             try {
                 action.accept(sb);
-                return sb.generator().storyboard();
+                return sb.storyboard();
             } finally {
                 if (options.dispose) {
                     sb.close();
@@ -873,8 +870,7 @@ public final class osb {
     /** The audio library: FFT. */
     public static final class Audio {
         private static final moe.tochi.osbtk.client.runtime.Audio CLIENT =
-                new moe.tochi.osbtk.client.runtime.Audio(
-                        new moe.tochi.osbtk.api.AudioAPI(statelessClient()));
+                new moe.tochi.osbtk.client.runtime.Audio(statelessClient());
 
         private Audio() {}
 
@@ -892,8 +888,7 @@ public final class osb {
     /** The 2D scene library: bake a scene into a storyboard. */
     public static final class Scene2d {
         private static final moe.tochi.osbtk.client.runtime.Scene2d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Scene2d(
-                        new moe.tochi.osbtk.api.Scene2dAPI(statelessClient()));
+                new moe.tochi.osbtk.client.runtime.Scene2d(statelessClient());
 
         private Scene2d() {}
 
@@ -924,8 +919,7 @@ public final class osb {
     /** The 2D line value library. */
     public static final class Line2d {
         private static final moe.tochi.osbtk.client.runtime.Line2d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Line2d(
-                        new moe.tochi.osbtk.api.Line2dAPI(statelessClient()));
+                new moe.tochi.osbtk.client.runtime.Line2d(statelessClient());
 
         private Line2d() {}
 
@@ -959,8 +953,7 @@ public final class osb {
     /** The 2D triangle value library. */
     public static final class Triangle2d {
         private static final moe.tochi.osbtk.client.runtime.Triangle2d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Triangle2d(
-                        new moe.tochi.osbtk.api.Triangle2dAPI(statelessClient()));
+                new moe.tochi.osbtk.client.runtime.Triangle2d(statelessClient());
 
         private Triangle2d() {}
 
@@ -994,8 +987,7 @@ public final class osb {
     /** The 2D mesh value library. */
     public static final class Mesh2d {
         private static final moe.tochi.osbtk.client.runtime.Mesh2d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Mesh2d(
-                        new moe.tochi.osbtk.api.Mesh2dAPI(statelessClient()));
+                new moe.tochi.osbtk.client.runtime.Mesh2d(statelessClient());
 
         private Mesh2d() {}
 
@@ -1017,8 +1009,7 @@ public final class osb {
     /** The 3D scene library: generate 2D command spans from a scene. */
     public static final class Scene3d {
         private static final moe.tochi.osbtk.client.runtime.Scene3d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Scene3d(
-                        new moe.tochi.osbtk.api.Scene3dAPI(statelessClient()));
+                new moe.tochi.osbtk.client.runtime.Scene3d(statelessClient());
 
         private Scene3d() {}
 
@@ -1348,8 +1339,7 @@ public final class osb {
     /** The diagnostics library: storyboard and mapset analysis. */
     public static final class Diagnostics {
         private static final moe.tochi.osbtk.client.libraries.Diagnostics CLIENT =
-                new moe.tochi.osbtk.client.libraries.Diagnostics(
-                        new moe.tochi.osbtk.api.DiagnosticsAPI(statelessClient()));
+                new moe.tochi.osbtk.client.libraries.Diagnostics(statelessClient());
 
         private Diagnostics() {}
 
@@ -1367,8 +1357,7 @@ public final class osb {
     /** The optimization library: storyboard optimization and `.osb` round-trip. */
     public static final class Optimize {
         private static final moe.tochi.osbtk.client.libraries.Optimize CLIENT =
-                new moe.tochi.osbtk.client.libraries.Optimize(
-                        new moe.tochi.osbtk.api.OptimizeAPI(statelessClient()));
+                new moe.tochi.osbtk.client.libraries.Optimize(statelessClient());
 
         private Optimize() {}
 
@@ -1382,8 +1371,7 @@ public final class osb {
     /** The image library: decode/encode and processing. */
     public static final class Image {
         private static final moe.tochi.osbtk.client.libraries.Image CLIENT =
-                new moe.tochi.osbtk.client.libraries.Image(
-                        new moe.tochi.osbtk.api.ImageAPI(statelessClient()));
+                new moe.tochi.osbtk.client.libraries.Image(statelessClient());
 
         private Image() {}
 
@@ -1402,8 +1390,7 @@ public final class osb {
     /** The image-generation library: draw primitive shapes. */
     public static final class ImageGen {
         private static final moe.tochi.osbtk.client.libraries.ImageGen CLIENT =
-                new moe.tochi.osbtk.client.libraries.ImageGen(
-                        new moe.tochi.osbtk.api.ImageGenAPI(statelessClient()));
+                new moe.tochi.osbtk.client.libraries.ImageGen(statelessClient());
 
         private ImageGen() {}
 
@@ -1428,8 +1415,7 @@ public final class osb {
     /** The media library: probing, frame extraction/encoding and audio. */
     public static final class Media {
         private static final moe.tochi.osbtk.client.libraries.Media CLIENT =
-                new moe.tochi.osbtk.client.libraries.Media(
-                        new moe.tochi.osbtk.api.MediaAPI(statelessClient()));
+                new moe.tochi.osbtk.client.libraries.Media(statelessClient());
 
         private Media() {}
 
@@ -1475,789 +1461,212 @@ public final class osb {
 
     /**
      * A storyboard generator (the {@code StoryboardObjectGenerator} equivalent).
-     * Subclass it and override {@link #generate()}.
+     * Subclass it and override {@link #generate()}. It is backed by a live
+     * superset {@link moe.tochi.osbtk.client.runtime.Generator}.
      */
     public abstract static class Generator implements AutoCloseable {
-        /** The live storyboard runtime. */
-        public final Runtime sb;
+        private final moe.tochi.osbtk.client.runtime.Generator client;
 
         protected Generator() {
             this(640.0, 480.0);
         }
 
         protected Generator(double width, double height) {
-            this.sb = new Runtime(width, height);
+            this.client = new moe.tochi.osbtk.client.runtime.Generator(width, height);
+        }
+
+        protected Generator(ApiClient apiClient) {
+            this.client = new moe.tochi.osbtk.client.runtime.Generator(apiClient);
+        }
+
+        /** The live client surface. */
+        protected final moe.tochi.osbtk.client.runtime.Generator client() {
+            return client;
         }
 
         /** {@code CreateSprite}. */
-        public Handle createSprite(String layer, String path, OsbOrigin origin) throws ApiException {
-            return sb.layerApi()
-                    .createSprite(new CreateSpriteRequest().layer(layer).path(path).origin(origin));
+        public moe.tochi.osbtk.client.runtime.Sprite createSprite(
+                String layer, String path, OsbOrigin origin) throws ApiException {
+            return getLayer(layer).createSprite(path, origin);
         }
 
         /** {@code CreateSample}. */
         public void createSample(String layer, String path, double time, double volume)
                 throws ApiException {
-            sb.layerApi()
-                    .createSample(
-                            new CreateSampleRequest().layer(layer).path(path).time(time).volume(volume));
+            getLayer(layer).createSample(path, time, volume);
         }
 
         /** {@code GetBeatmap}. */
         public Beatmap getBeatmap() throws ApiException {
-            return sb.generator().beatmap();
+            return client.beatmap();
         }
 
         /** {@code GetFft}. */
         public FftResult getFft(double time, int magnitudes) throws ApiException {
-            return sb.audio().getFft(time, magnitudes);
+            return client.getFft(
+                    moe.tochi.osbtk.client.GetFftOptions.builder()
+                            .time(time)
+                            .magnitudes(magnitudes)
+                            .build());
         }
 
         /** {@code GetTimingPointAt}. */
         public ControlPoint getTimingPointAt(double time) throws ApiException {
-            return sb.generator().timingPointAt(time);
+            return client.timingPointAt(
+                    moe.tochi.osbtk.client.TimeOptions.builder().time(time).build());
         }
 
         /** The number of sprites on the storyboard. */
         public int spriteCount() throws ApiException {
-            return sb.generator().spriteCount();
+            return client.spriteCount();
         }
 
         /** The built storyboard model, so {@code generate()}'s result can be read back. */
         public moe.tochi.osbtk.model.Storyboard storyboard() throws ApiException {
-            return sb.generator().storyboard();
-        }
-
-
-        /** Frees the underlying runtime. */
-        @Override
-        public void close() {
-            sb.close();
-        }
-
-        /** {@code GetLayer}: a layer that creates sprites/animations/samples. */
-        public Layer getLayer(String name) throws ApiException {
-            return getLayer(LayerHandleOptions.builder().name(name).build());
-        }
-
-        /** {@code GetLayer}: creates a layer on first use with the given osu! layer assignment. */
-        public Layer getLayer(String name, OsbLayer osbLayer) throws ApiException {
-            return getLayer(LayerHandleOptions.builder().name(name).osbLayer(osbLayer).build());
-        }
-
-        /** {@code GetLayer}: resolves a layer by index. */
-        public Layer getLayer(int index) throws ApiException {
-            return getLayer(LayerHandleOptions.builder().index(index).build());
-        }
-
-        /** {@code GetLayer}: resolves a layer by index constrained to an osu! layer. */
-        public Layer getLayer(int index, OsbLayer osbLayer) throws ApiException {
-            return getLayer(LayerHandleOptions.builder().index(index).osbLayer(osbLayer).build());
-        }
-
-        /** {@code GetLayer}: resolves a layer by name or index using options. */
-        public Layer getLayer(LayerHandleOptions options) throws ApiException {
-            int handle =
-                    options.index != null
-                            ? (options.osbLayer == null
-                                    ? sb.generator().getLayer(options.index)
-                                    : sb.generator().getLayer(options.index, options.osbLayer))
-                            : (options.osbLayer == null
-                                    ? sb.generator().getLayer(options.name)
-                                    : sb.generator().getLayer(options.name, options.osbLayer));
-            return new Layer(sb.layerApi(), sb.sprite(), options.name == null ? "" : options.name, handle);
-        }
-
-        private GeneratorObjectOptions objectOptions(int index, String name) {
-            return index >= 0
-                    ? GeneratorObjectOptions.builder().index(index).build()
-                    : GeneratorObjectOptions.builder().name(name).build();
-        }
-
-        /** Finds a storyboard sprite by global index. */
-        public Sprite getSprite(int index) throws ApiException {
-            Handle handle = sb.generator().getSprite(index);
-            return new Sprite(sb.sprite(), handle.getLayer(), handle.getSprite());
-        }
-
-        /** Finds a storyboard sprite by name. */
-        public Sprite getSprite(String name) throws ApiException {
-            Handle handle = sb.generator().getSprite(name);
-            return new Sprite(sb.sprite(), handle.getLayer(), handle.getSprite());
-        }
-
-        /** Finds a storyboard sprite by options. */
-        public Sprite getSprite(GeneratorObjectOptions options) throws ApiException {
-            Handle handle = sb.generator().getSprite(options);
-            return new Sprite(sb.sprite(), handle.getLayer(), handle.getSprite());
-        }
-
-        /** Finds a generated line node by index. */
-        public Node3dInput getLine(int index) throws ApiException {
-            return sb.generator().getLine(index);
-        }
-
-        /** Finds a generated line node by name. */
-        public Node3dInput getLine(String name) throws ApiException {
-            return sb.generator().getLine(name);
-        }
-
-        /** Finds a generated line node by options. */
-        public Node3dInput getLine(GeneratorObjectOptions options) throws ApiException {
-            return sb.generator().getLine(options);
-        }
-
-        /** Finds a generated triangle node by index. */
-        public Node3dInput getTriangle(int index) throws ApiException {
-            return sb.generator().getTriangle(index);
-        }
-
-        /** Finds a generated triangle node by name. */
-        public Node3dInput getTriangle(String name) throws ApiException {
-            return sb.generator().getTriangle(name);
-        }
-
-        /** Finds a generated triangle node by options. */
-        public Node3dInput getTriangle(GeneratorObjectOptions options) throws ApiException {
-            return sb.generator().getTriangle(options);
-        }
-
-        /** Finds a generated mesh node by index. */
-        public Node3dInput getMesh(int index) throws ApiException {
-            return sb.generator().getMesh(index);
-        }
-
-        /** Finds a generated mesh node by name. */
-        public Node3dInput getMesh(String name) throws ApiException {
-            return sb.generator().getMesh(name);
-        }
-
-        /** Finds a generated mesh node by options. */
-        public Node3dInput getMesh(GeneratorObjectOptions options) throws ApiException {
-            return sb.generator().getMesh(options);
-        }
-
-        /** Finds a generator scene by index. */
-        public SceneInput getScene(int index) throws ApiException {
-            return sb.generator().getScene(index);
-        }
-
-        /** Finds a generator scene by name. */
-        public SceneInput getScene(String name) throws ApiException {
-            return sb.generator().getScene(name);
-        }
-
-        /** Finds a generator scene by options. */
-        public SceneInput getScene(GeneratorObjectOptions options) throws ApiException {
-            return sb.generator().getScene(options);
-        }
-
-        /** Finds a generator or scene camera by index. */
-        public SceneCameraValue getCamera(int index) throws ApiException {
-            return sb.generator().getCamera(index);
-        }
-
-        /** Finds a generator or scene camera by name. */
-        public SceneCameraValue getCamera(String name) throws ApiException {
-            return sb.generator().getCamera(name);
-        }
-
-        /** Finds a generator or scene camera by options. */
-        public SceneCameraValue getCamera(GeneratorObjectOptions options) throws ApiException {
-            return sb.generator().getCamera(options);
+            return client.storyboard();
         }
 
         /** The loaded audio duration in milliseconds. */
         public double audioDuration() throws ApiException {
-            return sb.generator().audioDuration();
+            return client.audioDuration();
+        }
+
+        /** Whether the generator has been closed. */
+        public boolean isClosed() {
+            return client.isClosed();
+        }
+
+        /** Frees the underlying runtime. */
+        @Override
+        public void close() {
+            client.close();
+        }
+
+        /** {@code GetLayer}: a layer that creates sprites/animations/samples. */
+        public moe.tochi.osbtk.client.runtime.Layer getLayer(String name) throws ApiException {
+            return client.getLayer(name);
+        }
+
+        /** {@code GetLayer}: creates a layer on first use with the given osu! layer assignment. */
+        public moe.tochi.osbtk.client.runtime.Layer getLayer(String name, OsbLayer osbLayer)
+                throws ApiException {
+            return client.getLayer(name, osbLayer);
+        }
+
+        /** {@code GetLayer}: resolves a layer by index. */
+        public moe.tochi.osbtk.client.runtime.Layer getLayer(int index) throws ApiException {
+            return client.getLayer(index);
+        }
+
+        /** {@code GetLayer}: resolves a layer by index constrained to an osu! layer. */
+        public moe.tochi.osbtk.client.runtime.Layer getLayer(int index, OsbLayer osbLayer)
+                throws ApiException {
+            return client.getLayer(index, osbLayer);
+        }
+
+        /** {@code GetLayer}: resolves a layer by name or index using options. */
+        public moe.tochi.osbtk.client.runtime.Layer getLayer(LayerHandleOptions options)
+                throws ApiException {
+            return client.getLayer(options);
+        }
+
+        /** {@code GetLayer}: resolves a standard osu! layer. */
+        public moe.tochi.osbtk.client.runtime.Layer getLayer(OsbLayer layer) throws ApiException {
+            return client.getLayer(layer.toString());
+        }
+
+        /** Finds a storyboard sprite by global index. */
+        public moe.tochi.osbtk.client.runtime.Sprite getSprite(int index) throws ApiException {
+            return client.getSprite(index);
+        }
+
+        /** Finds a storyboard sprite by name. */
+        public moe.tochi.osbtk.client.runtime.Sprite getSprite(String name) throws ApiException {
+            return client.getSprite(name);
+        }
+
+        /** Finds a storyboard sprite by options. */
+        public moe.tochi.osbtk.client.runtime.Sprite getSprite(GeneratorObjectOptions options)
+                throws ApiException {
+            return client.getSprite(options);
+        }
+
+        /** Finds a generated line node by index. */
+        public Node3dInput getLine(int index) throws ApiException {
+            return client.getLine(index);
+        }
+
+        /** Finds a generated line node by name. */
+        public Node3dInput getLine(String name) throws ApiException {
+            return client.getLine(name);
+        }
+
+        /** Finds a generated line node by options. */
+        public Node3dInput getLine(GeneratorObjectOptions options) throws ApiException {
+            return client.getLine(options);
+        }
+
+        /** Finds a generated triangle node by index. */
+        public Node3dInput getTriangle(int index) throws ApiException {
+            return client.getTriangle(index);
+        }
+
+        /** Finds a generated triangle node by name. */
+        public Node3dInput getTriangle(String name) throws ApiException {
+            return client.getTriangle(name);
+        }
+
+        /** Finds a generated triangle node by options. */
+        public Node3dInput getTriangle(GeneratorObjectOptions options) throws ApiException {
+            return client.getTriangle(options);
+        }
+
+        /** Finds a generated mesh node by index. */
+        public Node3dInput getMesh(int index) throws ApiException {
+            return client.getMesh(index);
+        }
+
+        /** Finds a generated mesh node by name. */
+        public Node3dInput getMesh(String name) throws ApiException {
+            return client.getMesh(name);
+        }
+
+        /** Finds a generated mesh node by options. */
+        public Node3dInput getMesh(GeneratorObjectOptions options) throws ApiException {
+            return client.getMesh(options);
+        }
+
+        /** Finds a generator scene by index. */
+        public SceneInput getScene(int index) throws ApiException {
+            return client.getScene(index);
+        }
+
+        /** Finds a generator scene by name. */
+        public SceneInput getScene(String name) throws ApiException {
+            return client.getScene(name);
+        }
+
+        /** Finds a generator scene by options. */
+        public SceneInput getScene(GeneratorObjectOptions options) throws ApiException {
+            return client.getScene(options);
+        }
+
+        /** Finds a generator or scene camera by index. */
+        public SceneCameraValue getCamera(int index) throws ApiException {
+            return client.getCamera(index);
+        }
+
+        /** Finds a generator or scene camera by name. */
+        public SceneCameraValue getCamera(String name) throws ApiException {
+            return client.getCamera(name);
+        }
+
+        /** Finds a generator or scene camera by options. */
+        public SceneCameraValue getCamera(GeneratorObjectOptions options) throws ApiException {
+            return client.getCamera(options);
         }
 
         /** {@code Generate}: build the storyboard. */
         public abstract void generate() throws ApiException;
-    }
-
-    /** A storyboard layer or group container. The handle is implicit. */
-    public static final class Layer {
-        private final moe.tochi.osbtk.api.LayerAPI api;
-        private final moe.tochi.osbtk.api.SpriteAPI sprites;
-
-        /** The layer name/identifier. */
-        public final String name;
-
-        /** The layer or group handle. */
-        public final int handle;
-
-        Layer(moe.tochi.osbtk.api.LayerAPI api, moe.tochi.osbtk.api.SpriteAPI sprites, String name, int handle) {
-            this.api = api;
-            this.sprites = sprites;
-            this.name = name;
-            this.handle = handle;
-        }
-
-        /** {@code CreateSprite}. */
-        public Sprite createSprite(String texturePath, OsbOrigin origin) throws ApiException {
-            Handle handle =
-                    api.createSprite(
-                            new CreateSpriteRequest()
-                                    .layerHandle(this.handle)
-                                    .path(texturePath)
-                                    .origin(origin));
-            return new Sprite(sprites, handle.getLayer(), handle.getSprite());
-        }
-
-        /** {@code CreateAnimation}. */
-        public Sprite createAnimation(CreateAnimationRequest request) throws ApiException {
-            Handle handle = api.createAnimation(request);
-            return new Sprite(sprites, handle.getLayer(), handle.getSprite());
-        }
-
-        /** {@code CreateSample}. */
-        public Layer createSample(String samplePath, double time, double volume) throws ApiException {
-            api.createSample(
-                    new CreateSampleRequest()
-                            .layerHandle(this.handle)
-                            .path(samplePath)
-                            .time(time)
-                            .volume(volume));
-            return this;
-        }
-
-        /** {@code CreateGroup}: a group nested in this layer or group. */
-        public Layer createGroup() throws ApiException {
-            LayerHandle handle = api.createGroup(new GroupRequest().layer(this.handle));
-            return new Layer(api, sprites, "", handle.getLayer());
-        }
-
-        /** {@code ReverseDepth}. */
-        public Layer setReverseDepth(boolean value) throws ApiException {
-            api.reverseDepth(
-                    new GroupReverseDepthRequest().layer(this.handle).value(value));
-            return this;
-        }
-
-        /** {@code AddIndex}. */
-        public Layer addIndex(double index) throws ApiException {
-            api.addIndex(new GroupAddIndexRequest().layer(this.handle).index(index));
-            return this;
-        }
-
-        /** {@code Indexes}/{@code LowestIndex}/{@code HighestIndex}. */
-        public GroupIndexesResult indexes() throws ApiException {
-            return api.indexes(new GroupRequest().layer(this.handle));
-        }
-
-        /** {@code ChangePosition}. */
-        public Layer changePosition(OsbLayer osbLayer) throws ApiException {
-            api.changePosition(
-                    new GroupChangePositionRequest().layer(this.handle).osbLayer(osbLayer));
-            return this;
-        }
-
-        /** {@code MoveToTop}. */
-        public Layer moveToTop() throws ApiException {
-            api.moveToTop(new GroupRequest().layer(this.handle));
-            return this;
-        }
-
-        /** {@code MoveToBottom}. */
-        public Layer moveToBottom() throws ApiException {
-            api.moveToBottom(new GroupRequest().layer(this.handle));
-            return this;
-        }
-
-        /** {@code Flush}. */
-        public GroupFlushResult flush() throws ApiException {
-            return api.flush(new GroupRequest().layer(this.handle));
-        }
-
-        /** {@code Discard}. */
-        public GroupDiscardResult discard() throws ApiException {
-            return api.discard(new GroupRequest().layer(this.handle));
-        }
-
-        /** {@code DiscardSprite}. */
-        public Layer discardSprite(Sprite sprite) throws ApiException {
-            api.discardSprite(new HandleRequest().layer(sprite.layer).sprite(sprite.sprite));
-            return this;
-        }
-    }
-
-    /** A storyboard sprite ({@code OsbSprite}). */
-    public static final class Sprite {
-        private final moe.tochi.osbtk.api.SpriteAPI api;
-
-        /** The layer handle. */
-        public final int layer;
-
-        /** The sprite handle. */
-        public final int sprite;
-
-        Sprite(moe.tochi.osbtk.api.SpriteAPI api, int layer, int sprite) {
-            this.api = api;
-            this.layer = layer;
-            this.sprite = sprite;
-        }
-
-        /** The sprite's initial state and metadata. */
-        public SpriteInfo info() throws ApiException {
-            return api.info(new HandleRequest().layer(layer).sprite(sprite));
-        }
-
-        /** {@code Move}. */
-        public Sprite move(
-                double startTime, double endTime, Vector2 start, Vector2 end, Easing easing)
-                throws ApiException {
-            return add("move", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Move} (easing-first). */
-        public Sprite move(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
-                throws ApiException {
-            return add("move", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Move} with a cubic-bezier easing. */
-        public Sprite move(CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
-                throws ApiException {
-            return add("move", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Move} from [x1, y1, x2, y2] cubic-bezier control points. */
-        public Sprite move(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end)
-                throws ApiException {
-            return move(cubicBezierPoints(easing), startTime, endTime, start, end);
-        }
-
-        /** {@code Move} (instant). */
-        public Sprite move(double time, Vector2 position) throws ApiException {
-            return add("move", time, time, Easing.NONE, position, position, null);
-        }
-
-        /** {@code Scale}. */
-        public Sprite scale(
-                double startTime, double endTime, double start, double end, Easing easing)
-                throws ApiException {
-            return add("scale", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Scale} (easing-first). */
-        public Sprite scale(Easing easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return add("scale", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Scale} with a cubic-bezier easing. */
-        public Sprite scale(CubicBezierEasing easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return add("scale", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Scale} from [x1, y1, x2, y2] cubic-bezier control points. */
-        public Sprite scale(double[] easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return scale(cubicBezierPoints(easing), startTime, endTime, start, end);
-        }
-
-        /** {@code Scale} (instant). */
-        public Sprite scale(double time, double scale) throws ApiException {
-            return add("scale", time, time, Easing.NONE, scale, scale, null);
-        }
-
-        /** {@code Rotate} (radians). */
-        public Sprite rotate(
-                double startTime, double endTime, double start, double end, Easing easing)
-                throws ApiException {
-            return add("rotate", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Rotate} (easing-first). */
-        public Sprite rotate(Easing easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return add("rotate", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Rotate} with a cubic-bezier easing. */
-        public Sprite rotate(CubicBezierEasing easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return add("rotate", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Rotate} from [x1, y1, x2, y2] cubic-bezier control points. */
-        public Sprite rotate(double[] easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return rotate(cubicBezierPoints(easing), startTime, endTime, start, end);
-        }
-
-        /** {@code Rotate} (instant). */
-        public Sprite rotate(double time, double rotation) throws ApiException {
-            return add("rotate", time, time, Easing.NONE, rotation, rotation, null);
-        }
-
-        /** {@code Fade}. */
-        public Sprite fade(
-                double startTime, double endTime, double start, double end, Easing easing)
-                throws ApiException {
-            return add("fade", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Fade} (easing-first). */
-        public Sprite fade(Easing easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return add("fade", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Fade} with a cubic-bezier easing. */
-        public Sprite fade(CubicBezierEasing easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return add("fade", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Fade} from [x1, y1, x2, y2] cubic-bezier control points. */
-        public Sprite fade(double[] easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return fade(cubicBezierPoints(easing), startTime, endTime, start, end);
-        }
-
-        /** {@code Fade} (instant). */
-        public Sprite fade(double time, double opacity) throws ApiException {
-            return add("fade", time, time, Easing.NONE, opacity, opacity, null);
-        }
-
-        /** {@code Color}. */
-        public Sprite color(
-                double startTime, double endTime, Color4 start, Color4 end, Easing easing)
-                throws ApiException {
-            return add("color", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Color} (easing-first). */
-        public Sprite color(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
-                throws ApiException {
-            return add("color", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Color} with a cubic-bezier easing. */
-        public Sprite color(CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end)
-                throws ApiException {
-            return add("color", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Color} from [x1, y1, x2, y2] cubic-bezier control points. */
-        public Sprite color(double[] easing, double startTime, double endTime, Color4 start, Color4 end)
-                throws ApiException {
-            return color(cubicBezierPoints(easing), startTime, endTime, start, end);
-        }
-
-        /** {@code Color} (instant). */
-        public Sprite color(double time, Color4 color) throws ApiException {
-            return add("color", time, time, Easing.NONE, color, color, null);
-        }
-
-        /** {@code MoveX}. */
-        public Sprite moveX(
-                double startTime, double endTime, double start, double end, Easing easing)
-                throws ApiException {
-            return add("moveX", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code MoveX} (easing-first). */
-        public Sprite moveX(Easing easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return add("moveX", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code MoveX} with a cubic-bezier easing. */
-        public Sprite moveX(CubicBezierEasing easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return add("moveX", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code MoveX} from [x1, y1, x2, y2] cubic-bezier control points. */
-        public Sprite moveX(double[] easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return moveX(cubicBezierPoints(easing), startTime, endTime, start, end);
-        }
-
-        /** {@code MoveX} (instant). */
-        public Sprite moveX(double time, double x) throws ApiException {
-            return add("moveX", time, time, Easing.NONE, x, x, null);
-        }
-
-        /** {@code MoveY}. */
-        public Sprite moveY(
-                double startTime, double endTime, double start, double end, Easing easing)
-                throws ApiException {
-            return add("moveY", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code MoveY} (easing-first). */
-        public Sprite moveY(Easing easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return add("moveY", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code MoveY} with a cubic-bezier easing. */
-        public Sprite moveY(CubicBezierEasing easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return add("moveY", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code MoveY} from [x1, y1, x2, y2] cubic-bezier control points. */
-        public Sprite moveY(double[] easing, double startTime, double endTime, double start, double end)
-                throws ApiException {
-            return moveY(cubicBezierPoints(easing), startTime, endTime, start, end);
-        }
-
-        /** {@code MoveY} (instant). */
-        public Sprite moveY(double time, double y) throws ApiException {
-            return add("moveY", time, time, Easing.NONE, y, y, null);
-        }
-
-        /** {@code ScaleVec}. */
-        public Sprite scaleVec(
-                double startTime, double endTime, Vector2 start, Vector2 end, Easing easing)
-                throws ApiException {
-            return add("scaleVec", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code ScaleVec} (easing-first). */
-        public Sprite scaleVec(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
-                throws ApiException {
-            return add("scaleVec", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code ScaleVec} with a cubic-bezier easing. */
-        public Sprite scaleVec(CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
-                throws ApiException {
-            return add("scaleVec", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code ScaleVec} from [x1, y1, x2, y2] cubic-bezier control points. */
-        public Sprite scaleVec(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end)
-                throws ApiException {
-            return scaleVec(cubicBezierPoints(easing), startTime, endTime, start, end);
-        }
-
-        /** {@code ScaleVec} (instant). */
-        public Sprite scaleVec(double time, Vector2 scale) throws ApiException {
-            return add("scaleVec", time, time, Easing.NONE, scale, scale, null);
-        }
-
-        /** {@code ColorHsb}. */
-        public Sprite colorHsb(
-                double startTime, double endTime, Color4 start, Color4 end, Easing easing)
-                throws ApiException {
-            return add("colorHsb", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code ColorHsb} (easing-first). */
-        public Sprite colorHsb(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
-                throws ApiException {
-            return add("colorHsb", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code ColorHsb} with a cubic-bezier easing. */
-        public Sprite colorHsb(CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end)
-                throws ApiException {
-            return add("colorHsb", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code ColorHsb} from [x1, y1, x2, y2] cubic-bezier control points. */
-        public Sprite colorHsb(double[] easing, double startTime, double endTime, Color4 start, Color4 end)
-                throws ApiException {
-            return colorHsb(cubicBezierPoints(easing), startTime, endTime, start, end);
-        }
-
-        /** {@code ColorHsb} (instant). */
-        public Sprite colorHsb(double time, Color4 color) throws ApiException {
-            return add("colorHsb", time, time, Easing.NONE, color, color, null);
-        }
-
-        /** {@code FlipH}. */
-        public Sprite flipH(double startTime, double endTime) throws ApiException {
-            return add("flipH", startTime, endTime, Easing.NONE, 1, 1, null);
-        }
-
-        /** {@code FlipH} (instant). */
-        public Sprite flipH(double time) throws ApiException {
-            return add("flipH", time, time, Easing.NONE, 1, 1, null);
-        }
-
-        /** {@code FlipV}. */
-        public Sprite flipV(double startTime, double endTime) throws ApiException {
-            return add("flipV", startTime, endTime, Easing.NONE, 1, 1, null);
-        }
-
-        /** {@code FlipV} (instant). */
-        public Sprite flipV(double time) throws ApiException {
-            return add("flipV", time, time, Easing.NONE, 1, 1, null);
-        }
-
-        /** {@code Additive}. */
-        public Sprite additive(double startTime, double endTime) throws ApiException {
-            return add("additive", startTime, endTime, Easing.NONE, 1, 1, null);
-        }
-
-        /** {@code Additive} (instant). */
-        public Sprite additive(double time) throws ApiException {
-            return add("additive", time, time, Easing.NONE, 1, 1, null);
-        }
-
-        /** {@code Parameter}. */
-        public Sprite parameter(
-                ParameterType parameter,
-                double startTime,
-                double endTime,
-                double start,
-                double end,
-                Easing easing)
-                throws ApiException {
-            return add("parameter", startTime, endTime, easing, start, end, parameter);
-        }
-
-        /** {@code Parameter} with a cubic-bezier easing. */
-        public Sprite parameter(
-                ParameterType parameter,
-                CubicBezierEasing easing,
-                double startTime,
-                double endTime,
-                double start,
-                double end)
-                throws ApiException {
-            return add("parameter", startTime, endTime, easing, start, end, parameter);
-        }
-
-        /** {@code Parameter} from [x1, y1, x2, y2] cubic-bezier control points. */
-        public Sprite parameter(
-                ParameterType parameter,
-                double[] easing,
-                double startTime,
-                double endTime,
-                double start,
-                double end)
-                throws ApiException {
-            return parameter(parameter, cubicBezierPoints(easing), startTime, endTime, start, end);
-        }
-
-        /**
-         * {@code Anchor}: an animatable origin offset in texture pixels, added to
-         * the sprite's enum origin.
-         */
-        public Sprite anchor(
-                double startTime, double endTime, Vector2 start, Vector2 end, Easing easing)
-                throws ApiException {
-            return add("anchor", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Anchor} with a cubic-bezier easing. */
-        public Sprite anchor(
-                CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
-                throws ApiException {
-            return add("anchor", startTime, endTime, easing, start, end, null);
-        }
-
-        /** {@code Anchor} (instant). */
-        public Sprite anchor(double time, Vector2 point) throws ApiException {
-            return add("anchor", time, time, Easing.NONE, point, point, null);
-        }
-
-        /** Sets a constant origin offset. */
-        public Sprite setAnchor(Vector2 point) throws ApiException {
-            return add("anchor", 0, 0, Easing.NONE, point, point, null);
-        }
-
-        /** The sampled origin offset at a time ({@code AnchorAt}). */
-        public Vector2 anchorAt(double time) throws ApiException {
-            return stateAt(time).getAnchor();
-        }
-
-        /** {@code StartLoopGroup}. */
-        public Sprite startLoopGroup(double startTime, double count) throws ApiException {
-            api.startLoopGroup(
-                    new StartLoopGroupRequest()
-                            .layer(layer)
-                            .sprite(sprite)
-                            .startTime(startTime)
-                            .count(count));
-            return this;
-        }
-
-        /** {@code EndGroup}. */
-        public Sprite endGroup() throws ApiException {
-            api.endGroup(new HandleRequest().layer(layer).sprite(sprite));
-            return this;
-        }
-
-        /** The sampled position at a time. */
-        public Vector2 positionAt(double time) throws ApiException {
-            return stateAt(time).getPosition();
-        }
-
-        /** The sampled opacity at a time. */
-        public double opacityAt(double time) throws ApiException {
-            return stateAt(time).getOpacity();
-        }
-
-        private SpriteState stateAt(double time) throws ApiException {
-            return api.stateAt(new SpriteTimeRequest().layer(layer).sprite(sprite).time(time));
-        }
-
-        private static CubicBezierEasing cubicBezierPoints(double[] points) {
-            if (points == null || points.length != 4) {
-                throw new IllegalArgumentException("Cubic-bezier easing needs four control points");
-            }
-            return new CubicBezierEasing()
-                    .x1(points[0])
-                    .y1(points[1])
-                    .x2(points[2])
-                    .y2(points[3]);
-        }
-
-        private Sprite add(
-                String kind,
-                double startTime,
-                double endTime,
-                Easing easing,
-                Object start,
-                Object end,
-                ParameterType parameter)
-                throws ApiException {
-            api.command(
-                    new CommandRequest()
-                            .kind(kind)
-                            .layer(layer)
-                            .sprite(sprite)
-                            .startTime(startTime)
-                            .endTime(endTime)
-                            .easing(easing)
-                            .start(start)
-                            .end(end)
-                            .parameter(parameter));
-            return this;
-        }
-
-        private Sprite add(
-                String kind,
-                double startTime,
-                double endTime,
-                CubicBezierEasing easing,
-                Object start,
-                Object end,
-                ParameterType parameter)
-                throws ApiException {
-            api.command(
-                    new CommandRequest()
-                            .kind(kind)
-                            .layer(layer)
-                            .sprite(sprite)
-                            .startTime(startTime)
-                            .endTime(endTime)
-                            .easing(Easing.NONE)
-                            .cubicBezier(easing)
-                            .start(start)
-                            .end(end)
-                            .parameter(parameter));
-            return this;
-        }
     }
 }

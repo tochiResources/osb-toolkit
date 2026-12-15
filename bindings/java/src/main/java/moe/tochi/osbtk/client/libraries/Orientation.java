@@ -1,27 +1,33 @@
 package moe.tochi.osbtk.client.libraries;
 
+import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.OrientationAPI;
-import moe.tochi.osbtk.model.OrientationResolveRequest;
-import moe.tochi.osbtk.model.ProjectionContextInput;
-import moe.tochi.osbtk.model.ResolvedSpriteOutput;
-import moe.tochi.osbtk.model.SpriteOrientationInput;
-import moe.tochi.osbtk.client.OrientationResolveOptions;
 import java.util.List;
 
 /**
  * The OsbClient `Orientation` client.
  */
-public final class Orientation {
-    private final OrientationAPI api;
+public class Orientation extends moe.tochi.osbtk.client.base.libraries.Orientation implements AutoCloseable {
+    /**
+     * Creates a new `Orientation` client.
+     */
+    public Orientation() {
+        this(ClientSessions.stateless(null));
+    }
 
     /**
-     * Creates a Orientation OsbClient.
-     *
-     * @param api the Orientation API
+     * Creates a new `Orientation` client using the given API client.
      */
-    public Orientation(OrientationAPI api) {
-        this.api = api;
+    public Orientation(ApiClient apiClient) {
+        this(ClientSessions.stateless(apiClient));
+    }
+
+    private Orientation(ClientLease lease) {
+        super(new OrientationAPI(lease.apiClient()));
+        initializeClient(lease);
     }
 
     /**
@@ -34,28 +40,4 @@ public final class Orientation {
         return value instanceof Orientation;
     }
 
-    /**
-     * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-     *
-     * @param context The projected sprite context.
-     * @param orientation The orientation algorithm.
-     *
-     * @return The resolved screen rotation and scale
-     */
-    public moe.tochi.osbtk.model.ResolvedSpriteOutput resolve(ProjectionContextInput context, SpriteOrientationInput orientation) throws ApiException {
-        return resolve(OrientationResolveOptions.builder().context(context).orientation(orientation).build());
-    }
-
-    /**
-     * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-     *
-     * @param options Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-     *
-     * @return The resolved screen rotation and scale
-     */
-    public moe.tochi.osbtk.model.ResolvedSpriteOutput resolve(OrientationResolveOptions options) throws ApiException {
-        return api.resolve(new OrientationResolveRequest()
-            .context(options.context)
-            .orientation(options.orientation));
-    }
 }

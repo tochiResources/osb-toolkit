@@ -1065,14 +1065,17 @@ function cppResultType(tag: string, op: Operation): string {
   const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
+    case 'spriteClient':
       return 'Sprite';
     case 'animation':
       return 'Animation';
     case 'sample':
       return 'Sample';
     case 'layerObject':
+    case 'layerClient':
       return 'Layer';
     case 'groupObject':
+    case 'groupClient':
       return 'Group';
     case 'void':
       return 'void';
@@ -1300,8 +1303,8 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         'if (!options.layer.empty()) body += ",\\"layer\\":" + sdk::detail::quote(options.layer);',
         'body += "}";',
         'sdk::Json handle = sb_->exec("Layer.createAnimation", body);',
-        'return Animation(*sb_, static_cast<int>(handle.at("layer").number()),',
-        '                 static_cast<int>(handle.at("sprite").number()));',
+        'return create_animation_client(static_cast<int>(handle.at("layer").number()),',
+        '                               static_cast<int>(handle.at("sprite").number()));',
       ].join('\n');
     case 'Layer.createSample':
       return [
@@ -1312,14 +1315,14 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         'if (!options.layer.empty()) body += ",\\"layer\\":" + sdk::detail::quote(options.layer);',
         'body += "}";',
         'sdk::Json handle = sb_->exec("Layer.createSample", body);',
-        'return Sample(*sb_, static_cast<int>(handle.at("layer").number()),',
-        '              static_cast<int>(handle.at("sample").number()));',
+        'return create_sample_client(static_cast<int>(handle.at("layer").number()),',
+        '                            static_cast<int>(handle.at("sample").number()));',
       ].join('\n');
     case 'Layer.createGroup':
       return [
         'sdk::Json handle = sb_->exec("Layer.createGroup",',
         '    "{\\"layer\\":" + std::to_string(handle_) + "}");',
-        'return Group(*sb_, static_cast<int>(handle.at("layer").number()));',
+        'return create_group_client(static_cast<int>(handle.at("layer").number()));',
       ].join('\n');
     case 'Layer.createSprite':
       return [
@@ -1330,8 +1333,8 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         'if (!options.layer.empty()) body += ",\\"layer\\":" + sdk::detail::quote(options.layer);',
         'body += "}";',
         'sdk::Json handle = sb_->exec("Layer.createSprite", body);',
-        'return Sprite(*sb_, static_cast<int>(handle.at("layer").number()),',
-        '              static_cast<int>(handle.at("sprite").number()));',
+        'return create_sprite_client(static_cast<int>(handle.at("layer").number()),',
+        '                            static_cast<int>(handle.at("sprite").number()));',
       ].join('\n');
     case 'Layer.discard':
       return 'return static_cast<int>(sb_->exec("Layer.discard", "{\\"layer\\":" + std::to_string(handle_) + "}").at("layerCount").number());';
@@ -1391,51 +1394,49 @@ function cppRuntimeBody(tag: string, op: Operation): string {
   }
 }
 
-function cppConstructor(tag: string): string {
-  switch (tag) {
-    case 'Core':
-      return '    /// Binds the client to a stateless library.\n    explicit Core(const Library& library) : library_(&library), impl_(library) {}';
-    case 'Parsing':
-      return '    /// Binds the client to a stateless library.\n    explicit Parsing(const Library& library) : library_(&library), impl_(library), curve_(library) {}';
-    case 'Audio':
-      return [
-        '    /// Binds the client to a stateless library.\n    explicit Audio(const Library& library) : library_(&library) {}',
-        '    /// Binds the client to a stateless library and a live runtime.\n    Audio(const Library& library, sdk::Runtime& sb) : library_(&library), sb_(&sb) {}',
-      ].join('\n');
-    case 'Helpers':
-      return '    /// Binds the client to a stateless library.\n    explicit Helpers(const Library& library) : library_(&library), impl_(library) {}';
-    case 'Scene2d':
-      return '    /// Binds the client to a stateless library.\n    explicit Scene2d(const Library& library) : library_(&library) {}';
-    case 'Scene3d':
-      return '    /// Binds the client to a stateless library.\n    explicit Scene3d(const Library& library) : library_(&library) {}';
-    default:
-      if (cppLegacyOsbClientTags.has(tag)) {
-        return `    /// Binds the client to a stateless library.\n    explicit ${cppClassName(tag)}(const Library& library) : library_(&library), impl_(library) {}`;
-      }
-      return `    /// Binds the client to a stateless library.\n    explicit ${cppClassName(tag)}(const Library& library) : library_(&library) {}`;
-  }
-}
-
-function cppPrivateMembers(tag: string): string {
+function cppBaseFields(tag: string): string {
   switch (tag) {
     case 'Core':
       return '    const Library* library_;\n    sdk::Client impl_;';
     case 'Parsing':
       return '    const Library* library_;\n    sdk::Storyboarding impl_;\n    sdk::Curve curve_;';
     case 'Audio':
-      return '    const Library* library_;\n    sdk::Runtime* sb_ = nullptr;';
+      return '    const Library* library_;\n    std::shared_ptr<RuntimeBridge> bridge_;\n    sdk::Runtime* sb_ = nullptr;';
     case 'Helpers':
       return '    const Library* library_;\n    sdk::Scene3d::Helpers impl_;';
     case 'ImageGen':
       return '    const Library* library_;\n    sdk::ImageGen impl_;';
     case 'Scene2d':
-      return '    const Library* library_;';
     case 'Scene3d':
       return '    const Library* library_;';
     default:
       if (cppLegacyOsbClientTags.has(tag))
         return `    const Library* library_;\n    sdk::${tag} impl_;`;
       return '    const Library* library_;';
+  }
+}
+
+function cppBaseConstructor(tag: string): string {
+  switch (tag) {
+    case 'Core':
+      return '    explicit CoreBase(const Library& library) : library_(&library), impl_(library) {}';
+    case 'Audio':
+      return '    explicit AudioBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge = nullptr) : library_(&library), bridge_(std::move(bridge)), sb_(bridge_ ? &bridge_->runtime : nullptr) {}';
+    case 'Parsing':
+      return '    explicit ParsingBase(const Library& library) : library_(&library), impl_(library), curve_(library) {}';
+    case 'Helpers':
+      return '    explicit HelpersBase(const Library& library) : library_(&library), impl_(library) {}';
+    case 'ImageGen':
+      return '    explicit ImageGenBase(const Library& library) : library_(&library), impl_(library) {}';
+    case 'Scene2d':
+      return '    explicit Scene2dBase(const Library& library) : library_(&library) {}';
+    case 'Scene3d':
+      return '    explicit Scene3dBase(const Library& library) : library_(&library) {}';
+    default:
+      if (cppLegacyOsbClientTags.has(tag)) {
+        return `    explicit ${tag}Base(const Library& library) : library_(&library), impl_(library) {}`;
+      }
+      return `    explicit ${tag}Base(const Library& library) : library_(&library) {}`;
   }
 }
 
@@ -1512,45 +1513,64 @@ function genericRuntimeBody(tag: string, op: Operation, option: OptionModel | un
       : base;
   const callExpression = `sb_->exec("${tag}.${op.name}", ${body})`;
   const info = osbClientResultInfo(tag, op);
-  if (info.kind === 'sprite') {
+  if (info.kind === 'sprite' || info.kind === 'spriteClient') {
     return [
       `sdk::Json handle = ${callExpression};`,
-      'return Sprite(*sb_, static_cast<int>(handle.at("layer").number()),',
-      '              static_cast<int>(handle.at("sprite").number()));',
+      'return create_sprite_client(static_cast<int>(handle.at("layer").number()),',
+      '                            static_cast<int>(handle.at("sprite").number()));',
     ].join('\n');
   }
   if (info.kind === 'animation') {
     return [
       `sdk::Json handle = ${callExpression};`,
-      'return Animation(*sb_, static_cast<int>(handle.at("layer").number()),',
-      '                 static_cast<int>(handle.at("sprite").number()));',
+      'return create_animation_client(static_cast<int>(handle.at("layer").number()),',
+      '                               static_cast<int>(handle.at("sprite").number()));',
     ].join('\n');
   }
   if (info.kind === 'sample') {
     return [
       `sdk::Json handle = ${callExpression};`,
-      'return Sample(*sb_, static_cast<int>(handle.at("layer").number()),',
-      '              static_cast<int>(handle.at("sample").number()));',
+      'return create_sample_client(static_cast<int>(handle.at("layer").number()),',
+      '                            static_cast<int>(handle.at("sample").number()));',
     ].join('\n');
   }
-  if (info.kind === 'groupObject' || info.kind === 'layerObject') {
-    const className = info.kind === 'groupObject' ? 'Group' : 'Layer';
+  if (info.kind === 'groupObject' || info.kind === 'groupClient') {
     return [
       `sdk::Json handle = ${callExpression};`,
-      `return ${className}(*sb_, static_cast<int>(handle.at("layer").number()));`,
+      'return create_group_client(static_cast<int>(handle.at("layer").number()));',
+    ].join('\n');
+  }
+  if (info.kind === 'layerObject' || info.kind === 'layerClient') {
+    return [
+      `sdk::Json handle = ${callExpression};`,
+      'return create_layer_client(static_cast<int>(handle.at("layer").number()));',
     ].join('\n');
   }
   return genericResult(tag, op, callExpression);
 }
 
-function cppMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
+interface CppMethodInfo {
+  result: string;
+  name: string;
+  params: string;
+  isConst: boolean;
+  doc: string;
+  body: string;
+}
+
+function cppMethodInfo(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined,
+  runtime: boolean
+): CppMethodInfo {
   const result = cppResultType(tag, op);
   const name = cppIdentifier(snake(op.name));
   let body: string;
   try {
-    body = cppBody(tag, op);
+    body = runtime ? cppRuntimeBody(tag, op) : cppBody(tag, op);
   } catch {
-    body = genericOsbClientBody(tag, op, option);
+    body = runtime ? genericRuntimeBody(tag, op, option) : genericOsbClientBody(tag, op, option);
   }
   const doc = op.description
     ? `${op.description
@@ -1558,255 +1578,375 @@ function cppMethod(tag: string, op: Operation, option: OptionModel | undefined):
         .map(line => `    /// ${line.trimEnd()}`)
         .join('\n')}\n`
     : `    /// ${oneLine(operationSummary(tag, op, option))}\n`;
-  if ((option?.properties.length ?? 0) === 0) {
-    return `${doc}    ${result} ${name}() const {\n${indent(body, 8)}\n    }`;
+  let params = '';
+  if (runtime && (tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest') {
+    params = 'int sprite';
+  } else if ((option?.properties.length ?? 0) > 0) {
+    params = `const ${option!.name}& options`;
   }
-  return `${doc}    ${result} ${name}(const ${option!.name}& options) const {\n${indent(body, 8)}\n    }`;
+  return { result, name, params, isConst: !runtime, doc, body };
 }
 
-function emitClass(tag: string, operations: Operation[], contract: Contract): string {
-  const className = cppClassName(tag);
-  const methods = operations.map(op => cppMethod(tag, op, optionFor(contract, op))).join('\n\n');
-  const doc =
-    tag === 'Core'
-      ? '/// The osb_client non-runtime `Core` client: version, parsers, easing and math.\n'
-      : `/// The osb_client \`${tag}\` client.\n`;
-  return `${doc}class ${className} {\npublic:\n${cppConstructor(tag)}\n\n${methods}\n\nprivate:\n${cppPrivateMembers(tag)}\n};`;
-}
-
-function cppRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
-  const result = cppResultType(tag, op);
-  const name = cppIdentifier(snake(op.name));
-  let body: string;
-  try {
-    body = cppRuntimeBody(tag, op);
-  } catch {
-    body = genericRuntimeBody(tag, op, option);
-  }
-  const doc = op.description
-    ? `${op.description
-        .split('\n')
-        .map(line => `    /// ${line.trimEnd()}`)
-        .join('\n')}\n`
-    : `    /// ${oneLine(operationSummary(tag, op, option))}\n`;
-  if ((tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest') {
-    return `${doc}    ${result} ${name}(int sprite) {\n${indent(body, 8)}\n    }`;
-  }
-  if ((option?.properties.length ?? 0) === 0) {
-    return `${doc}    ${result} ${name}() {\n${indent(body, 8)}\n    }`;
-  }
-  return `${doc}    ${result} ${name}(const ${option!.name}& options) {\n${indent(body, 8)}\n    }`;
-}
-
-function emitRuntimeClass(tag: string, operations: Operation[], contract: Contract): string {
-  const className = cppClassName(tag);
-  const methods = operations
-    .map(op => cppRuntimeMethod(tag, op, optionFor(contract, op)))
-    .join('\n\n');
-  const doc = `/// The osb_client \`${className}\` client bound to a live runtime.\n`;
-  let constructor: string;
-  let members: string;
-  let inheritance = '';
-  let access = 'private:';
+function cppRuntimeHooks(tag: string): string {
   switch (tag) {
     case 'Generator':
-      constructor =
-        '    /// Binds the generator client to a stateless library and a live runtime.\n    explicit Generator(const Library& library, sdk::Runtime& sb)\n        : library_(&library), sb_(&sb) {}\n\n    /// Binds the generator client to a live runtime only.\n    explicit Generator(sdk::Runtime& sb) : library_(nullptr), sb_(&sb) {}';
-      members = '    const Library* library_ = nullptr;\n    sdk::Runtime* sb_;';
-      break;
-    case 'Sprite':
-      constructor =
-        '    /// Binds the sprite client to a runtime and a layer/sprite handle pair.\n    Sprite(sdk::Runtime& sb, int layer, int sprite)\n        : sb_(&sb), layer_(layer), sprite_(sprite) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sprite handle index.\n    int sprite() const { return sprite_; }';
-      members = '    sdk::Runtime* sb_;\n    int layer_;\n    int sprite_;';
-      access = 'protected:';
-      break;
-    case 'Animation':
-      inheritance = ' : public Sprite';
-      constructor = '    /// Inherits the sprite constructors.\n    using Sprite::Sprite;';
-      members = '';
-      break;
-    case 'Sample':
-      constructor =
-        '    /// Binds the sample client to a runtime and a layer/sample handle pair.\n    Sample(sdk::Runtime& sb, int layer = 0, int sample = 0)\n        : sb_(&sb), layer_(layer), sample_(sample) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sample handle index.\n    int sample() const { return sample_; }';
-      members = '    sdk::Runtime* sb_;\n    int layer_;\n    int sample_;';
-      break;
+      return [
+        '    /// Creates the public layer client for a layer handle.',
+        '    virtual Layer create_layer_client(int handle) = 0;',
+        '    /// Creates the public group client for a layer handle.',
+        '    virtual Group create_group_client(int handle) = 0;',
+        '    /// Creates the public sprite client for a layer/sprite handle pair.',
+        '    virtual Sprite create_sprite_client(int layer, int sprite) = 0;',
+      ].join('\n');
     case 'Layer':
-      constructor =
-        '    /// Binds the layer client to a runtime and a layer handle.\n    Layer(sdk::Runtime& sb, int handle) : sb_(&sb), handle_(handle) {}';
-      members = '    sdk::Runtime* sb_;\n    int handle_;';
-      break;
     case 'Group':
-      constructor =
-        '    /// Binds the group client to a runtime and a group handle.\n    Group(sdk::Runtime& sb, int handle) : sb_(&sb), handle_(handle) {}';
-      members = '    sdk::Runtime* sb_;\n    int handle_;';
-      break;
+      return [
+        '    /// Creates the public sprite client for a layer/sprite handle pair.',
+        '    virtual Sprite create_sprite_client(int layer, int sprite) = 0;',
+        '    /// Creates the public animation client for a layer/sprite handle pair.',
+        '    virtual Animation create_animation_client(int layer, int sprite) = 0;',
+        '    /// Creates the public sample client for a layer/sample handle pair.',
+        '    virtual Sample create_sample_client(int layer, int sample) = 0;',
+        '    /// Creates the public group client for a child group handle.',
+        '    virtual Group create_group_client(int handle) = 0;',
+      ].join('\n');
+    case 'Sample':
+      return [
+        '    /// Creates the public sample client for a layer/sample handle pair.',
+        '    virtual Sample create_sample_client(int layer, int sample) = 0;',
+      ].join('\n');
     default:
-      constructor =
-        '    /// Binds the client to a runtime.\n    explicit ' +
-        tag +
-        '(sdk::Runtime& sb) : sb_(&sb) {}';
-      members = '    sdk::Runtime* sb_;';
-      break;
+      return '';
   }
-  const memberSection = members ? `\n\n${access}\n${members}` : '';
-  const getterOverloads =
-    tag === 'Generator'
-      ? `
-
-    /// Resolve or create a layer by name.
-    int get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
-        LayerHandleOptions options;
-        options.name = name;
-        options.osb_layer = osb_layer;
-        return get_layer(options);
-    }
-
-    /// Resolve a layer by index with an optional osu! layer filter.
-    int get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
-        LayerHandleOptions options;
-        options.index = index;
-        options.osb_layer = osb_layer;
-        return get_layer(options);
-    }
-
-    /// Find a storyboard sprite by global index.
-    Json get_sprite(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_sprite(options);
-    }
-
-    /// Find a storyboard sprite by name.
-    Json get_sprite(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_sprite(options);
-    }
-
-    /// Find a generated line node by index.
-    Json get_line(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_line(options);
-    }
-
-    /// Find a generated line node by name.
-    Json get_line(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_line(options);
-    }
-
-    /// Find a generated triangle node by index.
-    Json get_triangle(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_triangle(options);
-    }
-
-    /// Find a generated triangle node by name.
-    Json get_triangle(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_triangle(options);
-    }
-
-    /// Find a generated mesh node by index.
-    Json get_mesh(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_mesh(options);
-    }
-
-    /// Find a generated mesh node by name.
-    Json get_mesh(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_mesh(options);
-    }
-
-    /// Find a generator scene by index.
-    Json get_scene(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_scene(options);
-    }
-
-    /// Find a generator scene by name.
-    Json get_scene(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_scene(options);
-    }
-
-    /// Find a generator or scene camera by index.
-    Json get_camera(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_camera(options);
-    }
-
-    /// Find a generator or scene camera by name.
-    Json get_camera(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_camera(options);
-    }`
-      : '';
-  return `${doc}class ${className}${inheritance} {\npublic:\n${constructor}\n\n${methods}${getterOverloads}${memberSection}\n};`;
 }
 
-function emitRuntime(): string {
-  return `/// A live storyboard runtime: the osb_client entry point for the handle-bound clients.
-class Runtime {
+function emitBaseClass(
+  tag: string,
+  operations: Operation[],
+  contract: Contract,
+  runtime: boolean
+): string {
+  const methods = operations
+    .map(op => {
+      const info = cppMethodInfo(tag, op, optionFor(contract, op), runtime);
+      return `${info.doc}    ${info.result} ${info.name}(${info.params})${info.isConst ? ' const' : ''};`;
+    })
+    .join('\n\n');
+  const hooks = runtime ? cppRuntimeHooks(tag) : '';
+  const overloadDecls =
+    tag === 'Generator'
+      ? `
+    /// The audio client bound to this generator's live runtime.
+    Audio audio() const;
+    /// The underlying low-level runtime for raw requests and transactions.
+    sdk::Runtime& native() const { return *sb_; }
+    /// Resolve or create a layer by name.
+    Layer get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
+    /// Resolve a layer by index with an optional osu! layer filter.
+    Layer get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
+    /// Find a storyboard sprite by global index.
+    Sprite get_sprite(int index);
+    /// Find a storyboard sprite by name.
+    Sprite get_sprite(const std::string& name);
+    /// Find a generated line node by index.
+    Json get_line(int index);
+    /// Find a generated line node by name.
+    Json get_line(const std::string& name);
+    /// Find a generated triangle node by index.
+    Json get_triangle(int index);
+    /// Find a generated triangle node by name.
+    Json get_triangle(const std::string& name);
+    /// Find a generated mesh node by index.
+    Json get_mesh(int index);
+    /// Find a generated mesh node by name.
+    Json get_mesh(const std::string& name);
+    /// Find a generator scene by index.
+    Json get_scene(int index);
+    /// Find a generator scene by name.
+    Json get_scene(const std::string& name);
+    /// Find a generator or scene camera by index.
+    Json get_camera(int index);
+    /// Find a generator or scene camera by name.
+    Json get_camera(const std::string& name);`
+      : '';
+  const accessors =
+    tag === 'Sprite' || tag === 'Animation'
+      ? `    /// The layer handle index.
+    int layer() const { return layer_; }
+    /// The sprite handle index.
+    int sprite() const { return sprite_; }`
+      : tag === 'Sample'
+        ? `    /// The layer handle index.
+    int layer() const { return layer_; }
+    /// The sample handle index.
+    int sample() const { return sample_; }`
+        : tag === 'Layer' || tag === 'Group'
+          ? `    /// The layer or group handle index.
+    int handle() const { return handle_; }`
+          : '';
+  if (!runtime) {
+    return `/// The abstract osb_client \`${tag}\` base client.
+class ${tag}Base {
 public:
-    /// Creates a live runtime with the given storyboard resolution.
-    explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
-        : library_(&library), native_(library, width, height) {}
+    /// Destroys the base client.
+    virtual ~${tag}Base() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
+${methods}
 
-    /// The osb_client generator client bound to this runtime.
-    Generator generator() { return Generator(*library_, native_); }
-
-    /// The osb_client audio client bound to this runtime.
-    Audio audio() { return Audio(*library_, native_); }
-
-    /// Resolves (creating on first use) a layer by name.
-    Layer get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
-        std::string body = "{\\"name\\":" + sdk::detail::quote(name);
-        if (osb_layer) body += ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(*osb_layer));
-        body += "}";
-        int handle = static_cast<int>(native_.exec("Generator.getLayer", body).at("layer").number());
-        return Layer(native_, handle);
-    }
-
-    /// Resolves a layer by index with an optional osu! layer filter.
-    Layer get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
-        std::string body = "{\\"index\\":" + std::to_string(index);
-        if (osb_layer) body += ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(*osb_layer));
-        body += "}";
-        int handle = static_cast<int>(native_.exec("Generator.getLayer", body).at("layer").number());
-        return Layer(native_, handle);
-    }
-
-    /// Binds an existing group handle.
-    Group group(int handle) { return Group(native_, handle); }
-
-    /// Binds an existing layer/sprite handle pair.
-    Sprite sprite(int layer, int sprite) { return Sprite(native_, layer, sprite); }
-
-    /// Binds an existing layer/sprite handle pair as an animation client.
-    Animation animation(int layer, int sprite) { return Animation(native_, layer, sprite); }
-
-    /// Binds an existing layer/sample handle pair.
-    Sample sample(int layer, int sample) { return Sample(native_, layer, sample); }
-
-    /// The underlying hand-written runtime.
-    sdk::Runtime& native() { return native_; }
-
-private:
-    const Library* library_;
-    sdk::Runtime native_;
+protected:
+${cppBaseConstructor(tag)}
+${cppBaseFields(tag)}
 };`;
+  }
+  let constructor: string;
+  let fields: string;
+  switch (tag) {
+    case 'Sprite':
+      constructor = `    SpriteBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sprite)
+        : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime), layer_(layer), sprite_(sprite) {}`;
+      fields =
+        '    const Library* library_;\n    std::shared_ptr<RuntimeBridge> bridge_;\n    sdk::Runtime* sb_;\n    int layer_;\n    int sprite_;';
+      break;
+    case 'Animation':
+      constructor = `    AnimationBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sprite)
+        : SpriteBase(library, std::move(bridge), layer, sprite) {}`;
+      fields = '';
+      break;
+    case 'Sample':
+      constructor = `    SampleBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sample)
+        : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime), layer_(layer), sample_(sample) {}`;
+      fields =
+        '    const Library* library_;\n    std::shared_ptr<RuntimeBridge> bridge_;\n    sdk::Runtime* sb_;\n    int layer_;\n    int sample_;';
+      break;
+    case 'Generator':
+      constructor = `    GeneratorBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge)
+        : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime) {}`;
+      fields =
+        '    const Library* library_;\n    std::shared_ptr<RuntimeBridge> bridge_;\n    sdk::Runtime* sb_;';
+      break;
+    default:
+      constructor = `    ${tag}Base(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int handle)
+        : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime), handle_(handle) {}`;
+      fields =
+        '    const Library* library_;\n    std::shared_ptr<RuntimeBridge> bridge_;\n    sdk::Runtime* sb_;\n    int handle_;';
+      break;
+  }
+  const inheritance = tag === 'Animation' ? ' : public SpriteBase' : '';
+  return `/// The abstract osb_client \`${tag}\` base client.
+class ${tag}Base${inheritance} {
+public:
+    /// Destroys the base client.
+    virtual ~${tag}Base() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native runtime bridge when owned.
+    virtual void dispose() {
+        bridge_.reset();
+        sb_ = nullptr;
+    }${accessors ? `\n${accessors}\n` : ''}
+${hooks ? `\n${hooks}\n` : ''}
+${methods}${overloadDecls}
+
+protected:
+${constructor}
+${fields}
+};`;
+}
+
+function emitPublicClass(tag: string, runtime: boolean): string {
+  if (!runtime) {
+    const statelessCtor =
+      tag === 'Audio'
+        ? `    /// Binds the audio client to a stateless library.
+    explicit Audio(const Library& library) : detail::AudioBase(library) {}
+    /// Binds the audio client to a library and shared runtime bridge.
+    Audio(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge)
+        : detail::AudioBase(library, std::move(bridge)) {}`
+        : `    /// Binds the client to a stateless library.
+    explicit ${tag}(const Library& library) : detail::${tag}Base(library) {}`;
+    return `/// The osb_client \`${tag}\` client.
+class ${tag} : public detail::${tag}Base {
+public:
+${statelessCtor}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};`;
+  }
+  let ctor: string;
+  switch (tag) {
+    case 'Generator':
+      ctor = `    /// Creates a generator client bound to a live native runtime.
+    explicit Generator(const Library& library, double width = 640.0, double height = 480.0)
+        : detail::GeneratorBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height)) {}`;
+      break;
+    case 'Sprite':
+    case 'Animation':
+      ctor = `    /// Creates a ${tag.toLowerCase()} client bound to a live native runtime.
+    explicit ${tag}(const Library& library, int layer = 0, int sprite = 0, double width = 640.0, double height = 480.0)
+        : detail::${tag}Base(library, std::make_shared<detail::RuntimeBridge>(library, width, height), layer, sprite) {}
+    /// Creates a ${tag.toLowerCase()} client sharing a live runtime bridge.
+    ${tag}(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int layer, int sprite)
+        : detail::${tag}Base(library, std::move(bridge), layer, sprite) {}`;
+      break;
+    case 'Sample':
+      ctor = `    /// Creates a sample client bound to a live native runtime.
+    explicit Sample(const Library& library, int layer = 0, int sample = 0, double width = 640.0, double height = 480.0)
+        : detail::SampleBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), layer, sample) {}
+    /// Creates a sample client sharing a live runtime bridge.
+    Sample(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int layer, int sample)
+        : detail::SampleBase(library, std::move(bridge), layer, sample) {}`;
+      break;
+    default:
+      ctor = `    /// Creates a ${tag.toLowerCase()} client bound to a live native runtime.
+    explicit ${tag}(const Library& library, int handle = 0, double width = 640.0, double height = 480.0)
+        : detail::${tag}Base(library, std::make_shared<detail::RuntimeBridge>(library, width, height), handle) {}
+    /// Creates a ${tag.toLowerCase()} client sharing a live runtime bridge.
+    ${tag}(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int handle)
+        : detail::${tag}Base(library, std::move(bridge), handle) {}`;
+      break;
+  }
+  let hooks = '';
+  switch (tag) {
+    case 'Generator':
+      hooks = `    /// Creates the public layer client for a layer handle.
+    Layer create_layer_client(int handle) override { return Layer(*library_, bridge_, handle); }
+    /// Creates the public group client for a layer handle.
+    Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }
+    /// Creates the public sprite client for a layer/sprite handle pair.
+    Sprite create_sprite_client(int layer, int sprite) override { return Sprite(*library_, bridge_, layer, sprite); }`;
+      break;
+    case 'Layer':
+    case 'Group':
+      hooks = `    /// Creates the public sprite client for a layer/sprite handle pair.
+    Sprite create_sprite_client(int layer, int sprite) override { return Sprite(*library_, bridge_, layer, sprite); }
+    /// Creates the public animation client for a layer/sprite handle pair.
+    Animation create_animation_client(int layer, int sprite) override { return Animation(*library_, bridge_, layer, sprite); }
+    /// Creates the public sample client for a layer/sample handle pair.
+    Sample create_sample_client(int layer, int sample) override { return Sample(*library_, bridge_, layer, sample); }
+    /// Creates the public group client for a child group handle.
+    Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }`;
+      break;
+    case 'Sample':
+      hooks = `    /// Creates the public sample client for a layer/sample handle pair.
+    Sample create_sample_client(int layer, int sample) override { return Sample(*library_, bridge_, layer, sample); }`;
+      break;
+  }
+  return `/// The osb_client \`${tag}\` client.
+class ${tag} : public detail::${tag}Base {
+public:
+${ctor}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+${hooks ? `\n${hooks}` : ''}
+};`;
+}
+
+function emitBaseDefinitions(
+  tag: string,
+  operations: Operation[],
+  contract: Contract,
+  runtime: boolean
+): string {
+  const methods = operations
+    .map(op => {
+      const info = cppMethodInfo(tag, op, optionFor(contract, op), runtime);
+      return `inline ${info.result} ${tag}Base::${info.name}(${info.params})${info.isConst ? ' const' : ''} {\n${indent(info.body, 4)}\n}`;
+    })
+    .join('\n\n');
+  if (tag !== 'Generator') return methods;
+  const overloads = `inline Audio GeneratorBase::audio() const {
+    return Audio(*library_, bridge_);
+}
+
+inline Layer GeneratorBase::get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer) {
+    LayerHandleOptions options;
+    options.name = name;
+    options.osb_layer = osb_layer;
+    return get_layer(options);
+}
+
+inline Layer GeneratorBase::get_layer(int index, std::optional<sdk::OsbLayer> osb_layer) {
+    LayerHandleOptions options;
+    options.index = index;
+    options.osb_layer = osb_layer;
+    return get_layer(options);
+}
+
+inline Sprite GeneratorBase::get_sprite(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_sprite(options);
+}
+
+inline Sprite GeneratorBase::get_sprite(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_sprite(options);
+}
+
+inline Json GeneratorBase::get_line(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_line(options);
+}
+
+inline Json GeneratorBase::get_line(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_line(options);
+}
+
+inline Json GeneratorBase::get_triangle(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_triangle(options);
+}
+
+inline Json GeneratorBase::get_triangle(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_triangle(options);
+}
+
+inline Json GeneratorBase::get_mesh(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_mesh(options);
+}
+
+inline Json GeneratorBase::get_mesh(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_mesh(options);
+}
+
+inline Json GeneratorBase::get_scene(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_scene(options);
+}
+
+inline Json GeneratorBase::get_scene(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_scene(options);
+}
+
+inline Json GeneratorBase::get_camera(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_camera(options);
+}
+
+inline Json GeneratorBase::get_camera(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_camera(options);
+}`;
+  return `${methods}\n\n${overloads}`;
 }
 
 /** Writes the generated osb_client C++ clients and `<X>Options` types. */
@@ -1888,12 +2028,28 @@ export function emitCppOsbClient(): void {
     ),
   ].join('\n\n');
 
-  const classText = [
-    ...cppOsbClientTags.map(tag => emitClass(tag, contract.operations.get(tag) ?? [], contract)),
-    ...['Generator', 'Sprite', 'Animation', 'Sample', 'Group', 'Layer'].map(tag =>
-      emitRuntimeClass(tag, contract.operations.get(tag) ?? [], contract)
-    ),
+  const runtimeOrder = ['Sprite', 'Animation', 'Sample', 'Group', 'Layer', 'Generator'];
+  const allTags = [
+    ...cppOsbClientTags.map(tag => ({ tag, runtime: false })),
+    ...runtimeOrder.map(tag => ({ tag, runtime: true })),
+  ];
+  const forwardDecls = ['Audio', ...runtimeOrder]
+    .map(tag => `/// Forward declaration of the public \`${tag}\` client.\nclass ${tag};`)
+    .join('\n');
+  const baseText = allTags
+    .map(({ tag, runtime }) =>
+      emitBaseClass(tag, contract.operations.get(tag) ?? [], contract, runtime)
+    )
+    .join('\n\n');
+  const publicClassText = [
+    ...cppOsbClientTags.map(tag => emitPublicClass(tag, false)),
+    ...runtimeOrder.map(tag => emitPublicClass(tag, true)),
   ].join('\n\n');
+  const baseDefinitionText = allTags
+    .map(({ tag, runtime }) =>
+      emitBaseDefinitions(tag, contract.operations.get(tag) ?? [], contract, runtime)
+    )
+    .join('\n\n');
 
   const composition = cppOsbClientTags
     .map((tag, index) => `${index === 0 ? '' : '          '}${cppFieldName(tag)}(library)`)
@@ -1914,6 +2070,7 @@ export function emitCppOsbClient(): void {
 // classes are bound to a live \`Runtime\`; the stateless classes wrap
 // \`osbtk_sdk.hpp\`.
 
+#include <memory>
 #include <optional>
 #include <string>
 #include <utility>
@@ -2013,6 +2170,14 @@ inline sdk::PointList parse_points(const Json& value) {
     return list;
 }
 
+/// Owns one native storyboard runtime shared by generated runtime clients.
+struct RuntimeBridge {
+    /// The owned low-level runtime.
+    sdk::Runtime runtime;
+    /// Creates a runtime with the given resolution.
+    RuntimeBridge(const Library& library, double width, double height) : runtime(library, width, height) {}
+};
+
 } // namespace detail
 
 ${modelText}
@@ -2023,19 +2188,27 @@ ${serializerDecls}
 
 ${serializerText}
 
-${classText}
-
-${emitRuntime()}
+${forwardDecls}
 
 namespace detail {
 
-/// Owns a storyboard runtime for one callback scope.
+${baseText}
+
+} // namespace detail
+
+${publicClassText}
+
+namespace detail {
+
+${baseDefinitionText}
+
+/// Owns a generator runtime for one callback scope.
 struct StoryboardRuntimeGuard {
-    /// The runtime to manage.
-    Runtime* runtime;
-    /// Whether to delete the runtime on scope exit.
+    /// The generator to manage.
+    Generator* runtime;
+    /// Whether to delete the generator on scope exit.
     bool dispose;
-    /// Deletes the runtime when dispose is true.
+    /// Deletes the generator when dispose is true.
     ~StoryboardRuntimeGuard() {
         if (dispose) {
             delete runtime;
@@ -2050,9 +2223,9 @@ struct StoryboardRuntimeGuard {
 /// \`callback\` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
-    -> decltype(callback(std::declval<Runtime&>())) {
+    -> decltype(callback(std::declval<Generator&>())) {
     detail::StoryboardRuntimeGuard guard{
-        new Runtime(library, options.width, options.height),
+        new Generator(library, options.width, options.height),
         options.dispose,
     };
     return callback(*guard.runtime);
@@ -2062,7 +2235,7 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
 /// afterwards, including when \`callback\` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, Callback&& callback)
-    -> decltype(callback(std::declval<Runtime&>())) {
+    -> decltype(callback(std::declval<Generator&>())) {
     return create_storyboard(library, sdk::StoryboardOptions{}, std::forward<Callback>(callback));
 }
 

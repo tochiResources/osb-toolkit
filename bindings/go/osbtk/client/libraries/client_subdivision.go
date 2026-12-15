@@ -1,36 +1,30 @@
 package libraries
 
 import (
-	"context"
-	"net/http"
-
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
 // Subdivision is the OsbClient high-level client.
 type Subdivision struct {
-	api *osbtk.SubdivisionService
+	*subdivisionBase
 }
 
-// NewSubdivision creates a Subdivision OsbClient.
-func NewSubdivision(api *osbtk.SubdivisionService) *Subdivision {
-	return &Subdivision{api: api}
+func newSubdivisionFromSession(session *osbtk.ClientSession, owns bool) *Subdivision {
+	return &Subdivision{subdivisionBase: newSubdivisionBase(session.API.SubdivisionAPI, session, owns)}
+}
+
+// NewSubdivision creates a Subdivision client bound to the stateless native bridge.
+func NewSubdivision(configuration *osbtk.Configuration) *Subdivision {
+	return NewSubdivisionWithSession(osbtk.NewStatelessSession(configuration), true)
+}
+
+// NewSubdivisionWithSession creates a Subdivision client sharing an existing bridge session.
+func NewSubdivisionWithSession(session *osbtk.ClientSession, owns bool) *Subdivision {
+	return newSubdivisionFromSession(session, owns)
 }
 
 // IsSubdivision reports whether `value` is a `*Subdivision` client.
 func IsSubdivision(value any) bool {
 	_, ok := value.(*Subdivision)
 	return ok
-}
-
-// Sprite: Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-//
-// ctx: The request context.
-// options: Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-//
-// returns: The subdivision cells
-func (c *Subdivision) Sprite(ctx context.Context, options osbClient.SubdivisionOptions) (*osbtk.SubdivisionResult, *http.Response, error) {
-	body := osbtk.NewSubdivisionRequest(options.Anchor, options.BitmapSize, options.Context, options.Projection)
-	return c.api.Sprite(ctx).SubdivisionRequest(*body).Execute()
 }

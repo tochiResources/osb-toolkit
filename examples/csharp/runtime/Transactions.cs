@@ -26,10 +26,10 @@ public static class Transactions
                 foreground.CreateSprite("sb/committed.png", OsbOrigin.Centre);
                 bool committed = sb.CommitTransaction();
 
-                sb.Generator.BeginTransaction();
-                bool generatorRolledBack = sb.Generator.RollbackTransaction();
-                sb.Generator.BeginTransaction();
-                bool generatorCommitted = sb.Generator.CommitTransaction();
+                sb.BeginTransaction();
+                bool generatorRolledBack = sb.RollbackTransaction();
+                sb.BeginTransaction();
+                bool generatorCommitted = sb.CommitTransaction();
 
                 ExampleHelpers.Print(
                     new { rolledBack, committed, generatorRolledBack, generatorCommitted }

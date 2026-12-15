@@ -20,7 +20,7 @@ from osbtk.models import OsbOrigin, Vector2, Vector3
 
 
 def main() -> None:
-    origin = Origin(OriginAPI(STATELESS))
+    origin = Origin(STATELESS)
     results = {
         "call": origin.call(
             HelperOptions(

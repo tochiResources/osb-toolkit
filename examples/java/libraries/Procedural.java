@@ -26,10 +26,10 @@ public final class Procedural {
             Path shapeOutput = root.resolve("shape.png");
             var procedural =
                     new moe.tochi.osbtk.client.libraries.Procedural(
-                            new ProceduralAPI(Examples.statelessClient()));
+                            Examples.statelessClient());
             var imageGen =
                     new moe.tochi.osbtk.client.libraries.ImageGen(
-                            new ImageGenAPI(Examples.statelessClient()));
+                            Examples.statelessClient());
 
             Object proceduralResult =
                     Examples.attempt(

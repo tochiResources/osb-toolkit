@@ -38,33 +38,33 @@ public final class Beatmaps {
             osb.Storyboarding.createStoryboard(
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
                     sb -> {
-                        LoadBeatmapResult loaded = sb.generator().loadBeatmap(Examples.OSU);
+                        LoadBeatmapResult loaded = sb.loadBeatmap(Examples.OSU);
                         Object loadedFile =
                                 Examples.attempt(
                                         "Generator.loadBeatmapFile",
-                                        () -> sb.generator().loadBeatmapFile(osuPath.toString()));
-                        double beatmapCount = sb.generator().beatmapCount();
-                        BeatmapsResult beatmaps = sb.generator().beatmaps();
-                        boolean selected = sb.generator().selectBeatmap("Normal");
-                        Beatmap beatmap = sb.generator().getBeatmap("Normal");
-                        Beatmap activeBeatmap = sb.generator().beatmap();
-                        HitObjectsResult hitObjects = sb.generator().hitObjects();
-                        ControlPointsResult controlPoints = sb.generator().controlPoints();
-                        TimingPointsResult timingPoints = sb.generator().timingPoints();
+                                        () -> sb.loadBeatmapFile(osuPath.toString()));
+                        double beatmapCount = sb.beatmapCount();
+                        BeatmapsResult beatmaps = sb.beatmaps();
+                        boolean selected = sb.selectBeatmap("Normal");
+                        Beatmap beatmap = sb.getBeatmap("Normal");
+                        Beatmap activeBeatmap = sb.beatmap();
+                        HitObjectsResult hitObjects = sb.hitObjects();
+                        ControlPointsResult controlPoints = sb.controlPoints();
+                        TimingPointsResult timingPoints = sb.timingPoints();
                         TimingTicksResult timingTicks =
-                                sb.generator()
+                                sb
                                         .timingTicks(
                                                 TimingTickSpanOptions.builder()
                                                         .startTime(0.0)
                                                         .endTime(2000.0)
                                                         .snapDivisor(4)
                                                         .build());
-                        ControlPoint timingPointAt = sb.generator().timingPointAt(1000.0);
-                        ControlPoint controlPointAt = sb.generator().controlPointAt(1000.0);
+                        ControlPoint timingPointAt = sb.timingPointAt(1000.0);
+                        ControlPoint controlPointAt = sb.controlPointAt(1000.0);
 
                         ApiClient client = Examples.statelessClient();
                         var beatmapClient =
-                                new moe.tochi.osbtk.client.runtime.Beatmap(new BeatmapAPI(client));
+                                new moe.tochi.osbtk.client.runtime.Beatmap(client);
                         Beatmap beatmapInfo =
                                 beatmapClient.info(BeatmapValueOptions.builder().beatmap(beatmap).build());
                         double beatmapDifficulty =
@@ -101,7 +101,7 @@ public final class Beatmaps {
 
                         var controlPointClient =
                                 new moe.tochi.osbtk.client.runtime.ControlPoint(
-                                        new ControlPointAPI(client));
+                                        client);
                         ControlPoint controlPoint = beatmap.getTimingPoints().get(0);
                         ControlPointValueOptions cpOptions =
                                 ControlPointValueOptions.builder().controlPoint(controlPoint).build();

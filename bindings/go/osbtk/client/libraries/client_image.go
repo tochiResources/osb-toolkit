@@ -1,47 +1,30 @@
 package libraries
 
 import (
-	"context"
-	"net/http"
-
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
 // Image is the OsbClient high-level client.
 type Image struct {
-	api *osbtk.ImageService
+	*imageBase
 }
 
-// NewImage creates a Image OsbClient.
-func NewImage(api *osbtk.ImageService) *Image {
-	return &Image{api: api}
+func newImageFromSession(session *osbtk.ClientSession, owns bool) *Image {
+	return &Image{imageBase: newImageBase(session.API.ImageAPI, session, owns)}
+}
+
+// NewImage creates a Image client bound to the stateless native bridge.
+func NewImage(configuration *osbtk.Configuration) *Image {
+	return NewImageWithSession(osbtk.NewStatelessSession(configuration), true)
+}
+
+// NewImageWithSession creates a Image client sharing an existing bridge session.
+func NewImageWithSession(session *osbtk.ClientSession, owns bool) *Image {
+	return newImageFromSession(session, owns)
 }
 
 // IsImage reports whether `value` is a `*Image` client.
 func IsImage(value any) bool {
 	_, ok := value.(*Image)
 	return ok
-}
-
-// Info: Read an image's dimensions and format metadata from a file path.
-//
-// ctx: The request context.
-// options: A request carrying a single file path.
-//
-// returns: The image's metadata
-func (c *Image) Info(ctx context.Context, options osbClient.PathOptions) (*osbtk.ImageInfo, *http.Response, error) {
-	body := osbtk.NewPathRequest(options.Path)
-	return c.api.Info(ctx).PathRequest(*body).Execute()
-}
-
-// Process: Apply image filters, transforms and effects and write the result to an output path.
-//
-// ctx: The request context.
-// options: An image processing request: read `path`, apply `options`, write `output`.
-//
-// returns: The processed image's metadata
-func (c *Image) Process(ctx context.Context, options osbClient.ImageProcessOptions) (*osbtk.ImageInfo, *http.Response, error) {
-	body := osbtk.NewImageProcessRequest(options.Options, options.Output, options.Path)
-	return c.api.Process(ctx).ImageProcessRequest(*body).Execute()
 }

@@ -41,7 +41,7 @@ from osbtk.models import OsbLayer, OsbOrigin, SceneKind
 
 
 def main() -> None:
-    generator = GeneratorClient(GeneratorAPI(STATELESS))
+    generator = GeneratorClient(STATELESS)
     sprite2d = generator.create_sprite(
         GeneratorSpriteCreateOptions(
             dimension=SceneKind.SCENE2D,
@@ -49,21 +49,21 @@ def main() -> None:
             origin=OsbOrigin.CENTRE,
         )
     ).node2d
-    triangle2d = Triangle2d(Triangle2dAPI(STATELESS)).create(
+    triangle2d = Triangle2d(STATELESS).create(
         Triangle2dCreateOptions(
             texturePath="sb/tri.png",
             origin=OsbOrigin.TOPLEFT,
             bitmapSize=[100, 100],
         )
     )
-    line2d = Line2d(Line2dAPI(STATELESS)).create(
+    line2d = Line2d(STATELESS).create(
         Line2dCreateOptions(
             texturePath="sb/line.png",
             origin=OsbOrigin.CENTRELEFT,
             bitmapSize=[100, 100],
         )
     )
-    mesh2d = Mesh2d(Mesh2dAPI(STATELESS)).create(
+    mesh2d = Mesh2d(STATELESS).create(
         Mesh2dCreateOptions(
             texturePath="sb/mesh.png",
             origin=OsbOrigin.TOPLEFT,
@@ -71,7 +71,7 @@ def main() -> None:
         )
     )
 
-    node2d_client = Node2d(Node2dAPI(STATELESS))
+    node2d_client = Node2d(STATELESS)
     node2d = node2d_client.create(
         Node2dCreateOptions(layer=OsbLayer.FOREGROUND, name="root")
     )
@@ -81,7 +81,7 @@ def main() -> None:
     node2d_range = node2d_client.time_range(
         Node2dTimeRangeOptions(node=node2d_with_child)
     )
-    object2d = Object2d(Object2dAPI(STATELESS))
+    object2d = Object2d(STATELESS)
     object2d_with_child = object2d.add_child(
         Node2dAddChildOptions(child=sprite2d, node=node2d)
     )

@@ -1,35 +1,11 @@
 import * as native from '@tochii/osb-toolkit-native';
 
 import { nativeConfiguration } from '../interceptor';
-import {
-  AudioAPI,
-  Configuration,
-  DiagnosticsAPI,
-  GeneratorAPI,
-  HelpersAPI,
-  ImageAPI,
-  ImageGenAPI,
-  Line2dAPI,
-  MediaAPI,
-  Mesh2dAPI,
-  Object2dAPI,
-  Object3dAPI,
-  OptimizeAPI,
-  OrientationAPI,
-  LoopAPI,
-  ProceduralAPI,
-  Scene2dAPI,
-  Scene3dAPI,
-  SubdivisionAPI,
-  TextAPI,
-  TimelineContextAPI,
-  Triangle2dAPI,
-  WorldAPI,
-} from '../lib';
+import { Configuration, HelpersAPI } from '../lib';
 import {
   Audio,
   Diagnostics,
-  Generator as GeneratorClient,
+  Generator,
   Image,
   ImageGen,
   Line2d,
@@ -52,58 +28,59 @@ import {
 import { createHelpers, type Helpers } from './helpers';
 import { createIO, type IO } from './io';
 
-// The runtime SDK: the osbClient generated clients plus the conveniences OpenAPI
-// cannot express (the effect `Generator`/`Runtime` lifetime scope, the typed
-// helper namespaces and the file-operations bridge). The osbClient clients are the
-// primary surface; the `interceptor` remains the only transport seam.
+// The runtime SDK: the osbClient generated superset clients plus the
+// conveniences OpenAPI cannot express (the effect `EffectGenerator`, the typed
+// helper namespaces and the file-operations bridge). The osbClient clients are
+// configurable and disposable; the `interceptor` remains the only transport
+// seam.
 export {
+  Generator as GeneratorClient,
   Audio,
+  Camera2d,
+  Camera3d,
   Diagnostics,
+  Generator,
   Image,
   ImageGen,
   Line2d,
+  Line3d,
   Media,
   Mesh2d,
-  Optimize,
-  Orientation,
-  Loop,
-  Scene2d,
-  Scene3d,
-  TimelineContext,
-  Triangle2d,
-  World,
-  Layer,
-  Sprite,
-  Procedural,
-  Subdivision,
-  Text,
-} from '../lib/client';
-export {
-  Animation,
-  Beatmap as BeatmapClient,
-  Camera2d,
-  Camera3d,
-  ControlPoint as ControlPointClient,
-  Line3d,
   Mesh3d,
   Node2d,
   Node3d,
   Object2d,
   Object3d,
-  Sample,
+  Optimize,
+  Orientation,
+  Loop,
+  Procedural,
+  Scene2d,
+  Scene3d,
+  Subdivision,
+  Text,
+  TimelineContext,
+  Triangle2d,
   Triangle3d,
-} from '../lib/client/runtime';
-export { Generator as GeneratorClient, Helpers as HelpersClient } from '../lib/client';
+  World,
+  Layer,
+  Group,
+  Sprite,
+  Animation,
+  Sample,
+  Beatmap as BeatmapClient,
+  ControlPoint as ControlPointClient,
+  Helpers as HelpersClient,
+} from '../lib/client';
 export * from '../lib/client/options';
 export * from '../lib/models';
 export type { FetchAPI } from '../lib/runtime';
+export type { Disposable } from '../lib/bridge';
 
 export {
   createStoryboard,
-  Generator,
-  Runtime,
+  EffectGenerator,
   run,
-  type Disposable,
   type StoryboardCallback,
   type StoryboardOptions,
 } from './generator';
@@ -112,15 +89,15 @@ export * from './io';
 
 /**
  * The runtime SDK: the storyboarding runtime and the non-core libraries, each a
- * osbClient generated client (or a convenience over one).
+ * generated osbClient superset client (or a convenience over one).
  */
 export interface Client {
   /** The native runtime version string. */
   version(): string;
   /** The shared motion-graphics helper namespaces. */
   helpers: Helpers;
-  /** The generated osbClient Generator value/factory client. */
-  generator: GeneratorClient;
+  /** The generated osbClient Generator client. */
+  generator: Generator;
   /** The audio library: FFT and the loaded audio. */
   audio: Audio;
   /** The diagnostics library: storyboard and mapset analysis. */
@@ -174,27 +151,27 @@ export function createClient(configuration: Configuration = nativeConfiguration(
   return {
     version: (): string => native.version(),
     helpers: createHelpers(new HelpersAPI(configuration)),
-    generator: new GeneratorClient(new GeneratorAPI(configuration)),
-    audio: new Audio(new AudioAPI(configuration)),
-    diagnostics: new Diagnostics(new DiagnosticsAPI(configuration)),
-    optimize: new Optimize(new OptimizeAPI(configuration)),
-    orientation: new Orientation(new OrientationAPI(configuration)),
-    loop: new Loop(new LoopAPI(configuration)),
-    image: new Image(new ImageAPI(configuration)),
-    imageGen: new ImageGen(new ImageGenAPI(configuration)),
-    media: new Media(new MediaAPI(configuration)),
-    scene2d: new Scene2d(new Scene2dAPI(configuration)),
-    line2d: new Line2d(new Line2dAPI(configuration)),
-    triangle2d: new Triangle2d(new Triangle2dAPI(configuration)),
-    mesh2d: new Mesh2d(new Mesh2dAPI(configuration)),
-    scene3d: new Scene3d(new Scene3dAPI(configuration)),
-    world: new World(new WorldAPI(configuration)),
-    timelineContext: new TimelineContext(new TimelineContextAPI(configuration)),
-    object2d: new Object2d(new Object2dAPI(configuration)),
-    object3d: new Object3d(new Object3dAPI(configuration)),
-    subdivision: new Subdivision(new SubdivisionAPI(configuration)),
-    procedural: new Procedural(new ProceduralAPI(configuration)),
-    text: new Text(new TextAPI(configuration)),
+    generator: new Generator(configuration),
+    audio: new Audio(configuration),
+    diagnostics: new Diagnostics(configuration),
+    optimize: new Optimize(configuration),
+    orientation: new Orientation(configuration),
+    loop: new Loop(configuration),
+    image: new Image(configuration),
+    imageGen: new ImageGen(configuration),
+    media: new Media(configuration),
+    scene2d: new Scene2d(configuration),
+    line2d: new Line2d(configuration),
+    triangle2d: new Triangle2d(configuration),
+    mesh2d: new Mesh2d(configuration),
+    scene3d: new Scene3d(configuration),
+    world: new World(configuration),
+    timelineContext: new TimelineContext(configuration),
+    object2d: new Object2d(configuration),
+    object3d: new Object3d(configuration),
+    subdivision: new Subdivision(configuration),
+    procedural: new Procedural(configuration),
+    text: new Text(configuration),
     io: createIO(),
   };
 }

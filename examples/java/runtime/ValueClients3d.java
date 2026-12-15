@@ -48,7 +48,7 @@ public final class ValueClients3d {
     public static void main(String[] args) throws Exception {
         ApiClient client = Examples.statelessClient();
 
-        var generator = new moe.tochi.osbtk.client.runtime.Generator(new GeneratorAPI(client));
+        var generator = new moe.tochi.osbtk.client.runtime.Generator(client);
         Node3dInput sprite3d =
                 generator.createSprite(
                                 GeneratorSpriteCreateOptions.builder()
@@ -58,9 +58,9 @@ public final class ValueClients3d {
                                         .build())
                         .getNode3d();
         Node3dInput triangle3d =
-                new moe.tochi.osbtk.client.runtime.Triangle3d(new Triangle3dAPI(client))
+                new moe.tochi.osbtk.client.runtime.Triangle3d(client)
                         .create("sb/tri3d.png");
-        var line3d = new moe.tochi.osbtk.client.runtime.Line3d(new Line3dAPI(client));
+        var line3d = new moe.tochi.osbtk.client.runtime.Line3d(client);
         Node3dInput line3dNode =
                 line3d.create(
                         Line3dCreateOptions.builder().texturePath("sb/body3d.png").build());
@@ -75,11 +75,11 @@ public final class ValueClients3d {
                                 .orientedCaps(true)
                                 .build());
         Node3dInput mesh3d =
-                new moe.tochi.osbtk.client.runtime.Mesh3d(new Mesh3dAPI(client))
+                new moe.tochi.osbtk.client.runtime.Mesh3d(client)
                         .create(Mesh3dCreateOptions.builder().name("mesh").build());
 
         var node3dClient =
-                new moe.tochi.osbtk.client.runtime.Node3d(new Node3dAPI(client));
+                new moe.tochi.osbtk.client.runtime.Node3d(client);
         Node3dInput node3d =
                 node3dClient.create(
                         Node3dCreateOptions.builder()
@@ -91,7 +91,7 @@ public final class ValueClients3d {
                         Node3dAddChildOptions.builder().child(sprite3d).node(node3d).build());
         moe.tochi.osbtk.model.TimeRangeResult node3dRange =
                 node3dClient.timeRange(node3dWithChild);
-        var object3d = new moe.tochi.osbtk.client.runtime.Object3d(new Object3dAPI(client));
+        var object3d = new moe.tochi.osbtk.client.runtime.Object3d(client);
         Node3dInput object3dWithChild =
                 object3d.addChild(
                         Node3dAddChildOptions.builder().child(sprite3d).node(node3d).build());

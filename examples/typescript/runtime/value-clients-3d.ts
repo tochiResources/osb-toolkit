@@ -14,14 +14,6 @@ import {
   Triangle3d,
   nativeConfiguration,
 } from '@tochii/osb-sdk-js';
-import {
-  GeneratorAPI,
-  Line3dAPI,
-  Mesh3dAPI,
-  Node3dAPI,
-  Object3dAPI,
-  Triangle3dAPI,
-} from '@tochii/osb-sdk-js/lib';
 
 import { attempt } from '../shared/helpers';
 
@@ -29,16 +21,16 @@ async function main(): Promise<void> {
   const configuration = nativeConfiguration();
 
   const sprite3d = (
-    await new GeneratorClient(new GeneratorAPI(configuration)).createSprite({
+    await new GeneratorClient(configuration).createSprite({
       dimension: SceneKind.Scene3d,
       texturePath: 'sb/3d.png',
       origin3d: 4,
     })
   ).node3d!;
-  const triangle3d = await new Triangle3d(new Triangle3dAPI(configuration)).create({
+  const triangle3d = await new Triangle3d(configuration).create({
     texturePath: 'sb/tri3d.png',
   });
-  const line3d = new Line3d(new Line3dAPI(configuration));
+  const line3d = new Line3d(configuration);
   const line3dNode = await line3d.create({ texturePath: 'sb/body3d.png' });
   const line3dEx = await line3d.createEx({
     texturePath: 'sb/body3d.png',
@@ -48,13 +40,13 @@ async function main(): Promise<void> {
     endThickness: 3,
     orientedCaps: true,
   });
-  const mesh3d = await new Mesh3d(new Mesh3dAPI(configuration)).create({ name: 'mesh' });
+  const mesh3d = await new Mesh3d(configuration).create({ name: 'mesh' });
 
-  const node3dClient = new Node3d(new Node3dAPI(configuration));
+  const node3dClient = new Node3d(configuration);
   const node3d = await node3dClient.create({ name: 'root3d', layer: OsbLayer.Foreground });
   const node3dWithChild = await node3dClient.addChild({ child: sprite3d, node: node3d });
   const node3dRange = await node3dClient.timeRange({ node: node3dWithChild });
-  const object3d = new Object3d(new Object3dAPI(configuration));
+  const object3d = new Object3d(configuration);
   const object3dWithChild = await object3d.addChild({ child: sprite3d, node: node3d });
   const object3dState = await object3d.stateAt({ node: object3dWithChild, time: 0 });
   const flipped = await object3d.rotationFlip({ state: object3dState, flip: true });

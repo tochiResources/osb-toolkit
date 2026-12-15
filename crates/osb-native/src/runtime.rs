@@ -306,7 +306,10 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Audio.audioDuration" => to_json(&AudioDurationResult {
             audio_duration: runtime.context.audio_duration(),
         }),
-        other => error_json(&format!("unknown runtime op: {other}")),
+        other => match crate::exec::exec(request) {
+            response if !response.contains("unknown op") => response,
+            _ => error_json(&format!("unknown runtime op: {other}")),
+        },
     }
 }
 

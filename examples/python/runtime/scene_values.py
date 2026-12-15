@@ -37,7 +37,7 @@ from osbtk.models import (
 
 
 def main() -> None:
-    generator = GeneratorClient(GeneratorAPI(STATELESS))
+    generator = GeneratorClient(STATELESS)
     sprite = generator.create_sprite(
         GeneratorSpriteCreateOptions(
             dimension=SceneKind.SCENE2D,

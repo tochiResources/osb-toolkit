@@ -30,8 +30,8 @@ public static class SimpleStoryboard
                 SimpleEffect.Generate(sb);
 
                 // Inspect the live model and helper-created handles.
-                StoryboardModel storyboard = sb.Storyboard;
-                int spriteCount = sb.SpriteCount;
+                StoryboardModel storyboard = sb.Storyboard();
+                int spriteCount = sb.SpriteCount();
                 DiagnosticReport report = Diagnostics.DiagnoseStoryboard(storyboard);
 
                 // Lossless `.osb` export from the live model.
@@ -51,8 +51,8 @@ public static class SimpleStoryboard
                 // Round-trip `.osu` text through the parser/exporter, and load it
                 // into the live generator context.
                 Beatmap beatmap = Parsing.ParseOsu(ExampleHelpers.Osu);
-                LoadBeatmapResult loaded = sb.Generator.LoadBeatmap(ExampleHelpers.Osu);
-                double beatmapCount = sb.Generator.BeatmapCount();
+                LoadBeatmapResult loaded = sb.LoadBeatmap(ExampleHelpers.Osu);
+                double beatmapCount = sb.BeatmapCount();
 
                 // Write the generated `.osb` with the host filesystem.
                 string outputPath = Path.Combine(
@@ -86,7 +86,7 @@ public static class SimpleStoryboard
 
     private static class SimpleEffect
     {
-        public static void Generate(Storyboarding.Runtime sb)
+        public static void Generate(tochiRes.osbTK.Client.Runtime.Generator sb)
         {
             Layer background = sb.GetLayer("Background");
             Sprite backdrop = background.CreateSprite(

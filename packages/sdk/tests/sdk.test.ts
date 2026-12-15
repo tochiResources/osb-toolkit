@@ -24,6 +24,7 @@ import {
   CurveKind,
   CubicBezierEasing,
   Easing,
+  EffectGenerator,
   Generator,
   Layer as OsbClientLayer,
   Line3d,
@@ -35,7 +36,6 @@ import {
   osb,
   Parsing,
   ResponseError,
-  Runtime,
   Sample,
   SceneKind,
   Sprite as OsbClientSprite,
@@ -43,7 +43,6 @@ import {
   type Timeline,
   type TimelineClip,
 } from '../src/index';
-import { BeatmapAPI, Camera3dAPI, Line3dAPI, Object3dAPI } from '../src/lib';
 
 const OSU =
   'osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n[TimingPoints]\n0,500,4,2,1,100,1,0\n[HitObjects]\n256,192,1000,1,0\n';
@@ -117,7 +116,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('drives the storyboard through the osbClient runtime client', async () => {
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
       const layer = await sb.getLayer('Foreground');
       const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
@@ -130,13 +129,13 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('scopes a runtime with createStoryboard and disposes it automatically', async () => {
-    let captured: Runtime | undefined;
+    let captured: Generator | undefined;
     const storyboard = await createStoryboard(async sb => {
       captured = sb;
-      expect(sb).toBeInstanceOf(Runtime);
+      expect(sb).toBeInstanceOf(Generator);
       const layer = await sb.getLayer('Foreground');
       await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
-      return sb.generator.storyboard();
+      return sb.storyboard();
     });
     expect(
       storyboard.layers.find(layer => layer.identifier === 'Foreground')?.sprites
@@ -155,20 +154,19 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('keeps the runtime alive when createStoryboard dispose is false', async () => {
-    let kept: Runtime | undefined;
+    let kept: Generator | undefined;
     await createStoryboard({ width: 640, height: 480, dispose: false }, async sb => {
       kept = sb;
       await (await sb.getLayer('Foreground')).createSprite('sb/kept.png', OsbOrigin.Centre);
     });
     expect(kept?.isDisposed).toBe(false);
     expect(
-      (await kept!.generator.storyboard()).layers.find(layer => layer.identifier === 'Foreground')
-        ?.sprites
+      (await kept!.storyboard()).layers.find(layer => layer.identifier === 'Foreground')?.sprites
     ).toHaveLength(1);
     kept!.dispose();
     expect(kept?.isDisposed).toBe(true);
 
-    let rejected: Runtime | undefined;
+    let rejected: Generator | undefined;
     await expect(
       createStoryboard({ dispose: false }, async sb => {
         rejected = sb;
@@ -182,7 +180,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('disposes the runtime when a createStoryboard callback throws or rejects', async () => {
-    let syncRuntime: Runtime | undefined;
+    let syncRuntime: Generator | undefined;
     await expect(
       createStoryboard(sb => {
         syncRuntime = sb;
@@ -191,7 +189,7 @@ describe('@tochii/osb-sdk-js', () => {
     ).rejects.toThrow('sync failure');
     expect(syncRuntime?.isDisposed).toBe(true);
 
-    let asyncRuntime: Runtime | undefined;
+    let asyncRuntime: Generator | undefined;
     await expect(
       createStoryboard({ width: 640, height: 480 }, async sb => {
         asyncRuntime = sb;
@@ -203,7 +201,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('accepts inline and amplified cubic-bezier command easings', async () => {
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
       const layer = await sb.getLayer('Foreground');
       const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
@@ -224,39 +222,39 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('resolves layers by name or index through generator getLayer', async () => {
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
       const lyrics = await sb.getLayer('Lyrics', OsbLayer.Overlay);
       await lyrics.createSprite('sb/lyrics.png', OsbOrigin.Centre);
-      const storyboard = await sb.generator.storyboard();
+      const storyboard = await sb.storyboard();
       const created = storyboard.layers.find(layer => layer.identifier === 'Lyrics');
       expect(created?.osbLayer).toBe(OsbLayer.Overlay);
       expect(created?.sprites).toHaveLength(1);
 
-      const again = await sb.generator.getLayer({ name: 'Lyrics', osbLayer: OsbLayer.Pass });
-      expect(again).toBe(await sb.generator.getLayer('Lyrics'));
-      const unchanged = await sb.generator.storyboard();
+      const again = await sb.getLayer({ name: 'Lyrics', osbLayer: OsbLayer.Pass });
+      expect(again.handle).toBe((await sb.getLayer('Lyrics')).handle);
+      const unchanged = await sb.storyboard();
       expect(unchanged.layers.find(layer => layer.identifier === 'Lyrics')?.osbLayer).toBe(
         OsbLayer.Overlay
       );
 
-      const hudHandle = await sb.generator.getLayer({ name: 'Hud', osbLayer: OsbLayer.Pass });
-      const hudAgain = await sb.generator.getLayer({ name: 'Hud', osbLayer: OsbLayer.Fail });
-      expect(hudAgain).toBe(hudHandle);
-      const updated = await sb.generator.storyboard();
+      const hudHandle = await sb.getLayer({ name: 'Hud', osbLayer: OsbLayer.Pass });
+      const hudAgain = await sb.getLayer({ name: 'Hud', osbLayer: OsbLayer.Fail });
+      expect(hudAgain.handle).toBe(hudHandle.handle);
+      const updated = await sb.storyboard();
       expect(updated.layers.find(layer => layer.identifier === 'Hud')?.osbLayer).toBe(
         OsbLayer.Pass
       );
 
-      expect(await sb.generator.getLayer(0)).toBe(await sb.generator.getLayer('Background'));
-      expect(await sb.generator.getLayer(0, OsbLayer.Foreground)).toBe(
-        await sb.generator.getLayer('Foreground')
+      expect((await sb.getLayer(0)).handle).toBe((await sb.getLayer('Background')).handle);
+      expect((await sb.getLayer(0, OsbLayer.Foreground)).handle).toBe(
+        (await sb.getLayer('Foreground')).handle
       );
-      expect(typeof (await sb.generator.getLayer('Background'))).toBe('number');
+      expect(OsbClientLayer.instanceOf(await sb.getLayer('Background'))).toBe(true);
 
       const foregroundByIndex = await sb.getLayer(0, OsbLayer.Foreground);
       await foregroundByIndex.createSprite('sb/indexed.png', OsbOrigin.Centre);
-      const withSprite = await sb.generator.storyboard();
+      const withSprite = await sb.storyboard();
       expect(
         withSprite.layers
           .find(layer => layer.identifier === 'Foreground')
@@ -265,35 +263,35 @@ describe('@tochii/osb-sdk-js', () => {
 
       const dot = await foregroundByIndex.createSprite('sb/named.png', OsbOrigin.Centre);
       await dot.setName('named-dot');
-      const found = await sb.generator.getSprite('named-dot');
-      expect(found.layer).toBe(await sb.generator.getLayer('Foreground'));
+      const found = await sb.getSprite('named-dot');
+      expect(found.layer).toBe((await sb.getLayer('Foreground')).handle);
       expect(found.sprite).toBe(1);
-      expect(await sb.generator.getSprite(0)).toMatchObject({ layer: found.layer, sprite: 0 });
+      expect(await sb.getSprite(0)).toMatchObject({ layer: found.layer, sprite: 0 });
     } finally {
       sb.dispose();
     }
   });
 
   it('rolls back and commits runtime transactions', async () => {
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
-      sb.beginTransaction();
+      await sb.beginTransaction();
       await (await sb.getLayer('Foreground')).createSprite('sb/temporary.png', OsbOrigin.Centre);
-      expect(await sb.generator.spriteCount()).toBe(1);
-      expect(sb.rollbackTransaction()).toBe(true);
-      expect(await sb.generator.spriteCount()).toBe(0);
+      expect(await sb.spriteCount()).toBe(1);
+      expect(await sb.rollbackTransaction()).toBe(true);
+      expect(await sb.spriteCount()).toBe(0);
 
-      sb.beginTransaction();
+      await sb.beginTransaction();
       await (await sb.getLayer('Foreground')).createSprite('sb/kept.png', OsbOrigin.Centre);
-      expect(sb.commitTransaction()).toBe(true);
-      expect(await sb.generator.spriteCount()).toBe(1);
+      expect(await sb.commitTransaction()).toBe(true);
+      expect(await sb.spriteCount()).toBe(1);
     } finally {
       sb.dispose();
     }
   });
 
   it('exposes the typed sprite command helpers', async () => {
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
       const layer = await sb.getLayer('Foreground');
       const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
@@ -333,7 +331,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('returns typed animation and sample handles with listings and helpers', async () => {
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
       const layer = await sb.getLayer('Pass');
       const animation = await layer.createAnimation({
@@ -368,7 +366,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('edits sprite commands, stats, bounds and initial state', async () => {
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
       const layer = await sb.getLayer('Foreground');
       const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, { x: 320, y: 240 });
@@ -438,9 +436,9 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('exposes generator context random, fft and authoring helpers', async () => {
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
-      const configured = await sb.generator.configureContext({
+      const configured = await sb.configureContext({
         name: 'Effect',
         baseName: 'base',
         storyboardFolder: 'sb',
@@ -453,16 +451,16 @@ describe('@tochii/osb-sdk-js', () => {
       expect(configured.multithreaded).toBe(true);
       expect(configured.randomSeed).toBe(42);
 
-      expect((await sb.generator.seed(99)).seed).toBe(99);
-      expect((await sb.generator.randomSeed()).seed).toBe(99);
-      const firstInt = (await sb.generator.randomInt({ min: 0, max: 1000 })).value;
-      await sb.generator.seed(99);
-      const secondInt = (await sb.generator.randomInt({ min: 0, max: 1000 })).value;
+      expect((await sb.seed(99)).seed).toBe(99);
+      expect((await sb.randomSeed()).seed).toBe(99);
+      const firstInt = (await sb.randomInt({ min: 0, max: 1000 })).value;
+      await sb.seed(99);
+      const secondInt = (await sb.randomInt({ min: 0, max: 1000 })).value;
       expect(secondInt).toBe(firstInt);
 
-      expect(await sb.generator.getFftFrequency({ customFrequency: 1000 })).toBe(1000);
-      expect(await sb.audio.getFftFrequency({ customFrequency: 2000 })).toBe(2000);
-      const fft = await sb.generator.getFft({
+      expect(await sb.getFftFrequency({ customFrequency: 1000 })).toBe(1000);
+      expect(await sb.getFftFrequency({ customFrequency: 2000 })).toBe(2000);
+      const fft = await sb.getFft({
         time: 0,
         magnitudes: 4,
         floatingPointValues: 16,
@@ -470,14 +468,14 @@ describe('@tochii/osb-sdk-js', () => {
       });
       expect(fft.magnitudes).toHaveLength(8);
 
-      await sb.generator.addDependency('dep.txt');
-      expect(await sb.generator.isWatched('dep.txt')).toBe(true);
-      await sb.generator.log('one');
-      await sb.generator.log({ text: 'two' });
-      expect(await sb.generator.logText()).toBe('one\ntwo\n');
-      await sb.generator.setLog({ text: 'reset' });
-      expect(await sb.generator.logText()).toBe('reset\n');
-      const info = await sb.generator.contextInfo();
+      await sb.addDependency('dep.txt');
+      expect(await sb.isWatched('dep.txt')).toBe(true);
+      await sb.log('one');
+      await sb.log({ text: 'two' });
+      expect(await sb.logText()).toBe('one\ntwo\n');
+      await sb.setLog({ text: 'reset' });
+      expect(await sb.logText()).toBe('reset\n');
+      const info = await sb.contextInfo();
       expect(info.dependencies).toContain('dep.txt');
       expect(info.log).toBe('reset\n');
     } finally {
@@ -556,7 +554,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('accepts options objects for the handle-bound osbClient', async () => {
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
       const layer = await sb.getLayer('Foreground');
       expect(OsbClientLayer.instanceOf(layer)).toBe(true);
@@ -720,7 +718,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('exports a rich authored storyboard through optimizeStoryboard and round-trips', async () => {
-    class Rich extends Generator {
+    class Rich extends EffectGenerator {
       async generate(): Promise<void> {
         const background = await this.getLayer('Background');
         const bg = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
@@ -832,10 +830,10 @@ describe('@tochii/osb-sdk-js', () => {
       expect(flat.stats.loopsFlattened).toBeGreaterThan(0);
       expect(flat.stats.triggersFlattened).toBeGreaterThan(0);
 
-      const sb = new Runtime();
+      const sb = new Generator();
       try {
-        await sb.generator.importOsb(result.osb);
-        const reimported = await sb.generator.storyboard();
+        await sb.importOsb(result.osb);
+        const reimported = await sb.storyboard();
         const again = await osb.optimize.optimizeStoryboard({}, reimported);
         expect(again.osb).toBe(result.osb);
       } finally {
@@ -981,7 +979,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('runs a generator-backed effect', async () => {
-    class Pulse extends Generator {
+    class Pulse extends EffectGenerator {
       async generate(): Promise<void> {
         await this.createSprite('Foreground', 'sb/dot.png', OsbOrigin.Centre);
       }
@@ -996,7 +994,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('reads back the built storyboard', async () => {
-    class Effect extends Generator {
+    class Effect extends EffectGenerator {
       async generate(): Promise<void> {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
@@ -1016,7 +1014,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('authors a sprite through the layer/sprite facade', async () => {
-    class Effect extends Generator {
+    class Effect extends EffectGenerator {
       async generate(): Promise<void> {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
@@ -1038,7 +1036,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('animates and samples a sprite anchor', async () => {
-    class Effect extends Generator {
+    class Effect extends EffectGenerator {
       async generate(): Promise<void> {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
@@ -1057,7 +1055,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('nests groups through the object facade', async () => {
-    class Effect extends Generator {
+    class Effect extends EffectGenerator {
       async generate(): Promise<void> {
         const group = await this.getLayer('Group');
         await group.createSprite('sb/group.png', OsbOrigin.Centre);
@@ -1083,7 +1081,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('applies group transforms to descendant sprites', async () => {
-    class Effect extends Generator {
+    class Effect extends EffectGenerator {
       async generate(): Promise<void> {
         const foreground = await this.getLayer('Foreground');
         const group = await foreground.createGroup();
@@ -1747,7 +1745,7 @@ describe('@tochii/osb-sdk-js', () => {
     expect(beatmap.breaks).toHaveLength(1);
     expect(beatmap.timingPoints[0]?.volume).toBe(100);
 
-    const client = new BeatmapClient(new BeatmapAPI(nativeConfiguration()));
+    const client = new BeatmapClient(nativeConfiguration());
     expect(await client.difficultyRange({ difficulty: 5, max: 10, mid: 6, min: 4 })).toBeCloseTo(
       6,
       6
@@ -1763,29 +1761,28 @@ describe('@tochii/osb-sdk-js', () => {
         .length
     ).toBeGreaterThanOrEqual(5);
 
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
-      const loaded = await sb.generator.loadBeatmap({ text: rich });
+      const loaded = await sb.loadBeatmap({ text: rich });
       expect(loaded.hitObjects).toBe(1);
-      expect(await sb.generator.beatmapCount()).toBe(1);
-      expect((await sb.generator.beatmaps()).count).toBe(1);
-      expect((await sb.generator.getBeatmap('Hard')).id).toBe(42);
-      expect((await sb.generator.hitObjects()).hitObjects).toHaveLength(1);
-      expect((await sb.generator.controlPoints()).controlPoints).toHaveLength(2);
-      expect((await sb.generator.timingPoints()).timingPoints).toHaveLength(1);
+      expect(await sb.beatmapCount()).toBe(1);
+      expect((await sb.beatmaps()).count).toBe(1);
+      expect((await sb.getBeatmap('Hard')).id).toBe(42);
+      expect((await sb.hitObjects()).hitObjects).toHaveLength(1);
+      expect((await sb.controlPoints()).controlPoints).toHaveLength(2);
+      expect((await sb.timingPoints()).timingPoints).toHaveLength(1);
       expect(
-        (await sb.generator.timingTicks({ startTime: 0, endTime: 1000, snapDivisor: 4 })).ticks
-          .length
+        (await sb.timingTicks({ startTime: 0, endTime: 1000, snapDivisor: 4 })).ticks.length
       ).toBeGreaterThanOrEqual(5);
-      expect(await sb.generator.selectBeatmap('Hard')).toBe(true);
-      expect(await sb.generator.selectBeatmap('Insane')).toBe(false);
+      expect(await sb.selectBeatmap('Hard')).toBe(true);
+      expect(await sb.selectBeatmap('Insane')).toBe(false);
     } finally {
       sb.dispose();
     }
   });
 
   it('supports 3D rotation, Line3dEx and camera/state helpers', async () => {
-    const camera = new Camera3d(new Camera3dAPI(nativeConfiguration()));
+    const camera = new Camera3d(nativeConfiguration());
     const state = await camera.stateAt({
       camera: {
         position: [{ time: 0, value: [0, 0, 5] }],
@@ -1805,7 +1802,7 @@ describe('@tochii/osb-sdk-js', () => {
     expect(await camera.linearizeZ({ camera: state, z: 0.5 })).toBeCloseTo(expectedLinear, 6);
     expect(await camera.opacityAt({ camera: state, distance: 5 })).toBeCloseTo(1, 6);
 
-    const line = new Line3d(new Line3dAPI(nativeConfiguration()));
+    const line = new Line3d(nativeConfiguration());
     const extended = await line.createEx({
       texturePath: 'sb/body.png',
       edgeSprite: 'sb/edge.png',
@@ -1818,7 +1815,7 @@ describe('@tochii/osb-sdk-js', () => {
     expect(extended.edgeSprite).toBe('sb/edge.png');
     expect(extended.endThickness?.[0]?.value).toBe(3);
 
-    const object3d = new Object3d(new Object3dAPI(nativeConfiguration()));
+    const object3d = new Object3d(nativeConfiguration());
     const objectState = await object3d.stateAt({
       node: {
         sprite: 'sb/dot.png',
@@ -1840,7 +1837,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('supports writer/export settings, command-count splitting and writeOsb', async () => {
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
       const layer = await sb.getLayer('Foreground');
       const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
@@ -1940,20 +1937,20 @@ describe('@tochii/osb-sdk-js', () => {
     const activeMap = await osb.timelineContext.activeBeatmap({ timeline });
     expect(activeMap.beatmap?.version).toBe('Hard');
 
-    const sb = new Runtime();
+    const sb = new Generator();
     try {
-      await sb.generator.createWorld({ name: 'live' });
-      await sb.generator.createScene(SceneKind.Scene2d);
-      await sb.generator.createScene(SceneKind.Scene2d);
-      expect((await sb.generator.scenes()).count).toBe(2);
-      await sb.generator.createTimeline({ name: 'live-context' });
-      await sb.generator.assignMapset({
+      await sb.createWorld({ name: 'live' });
+      await sb.createScene(SceneKind.Scene2d);
+      await sb.createScene(SceneKind.Scene2d);
+      expect((await sb.scenes()).count).toBe(2);
+      await sb.createTimeline({ name: 'live-context' });
+      await sb.assignMapset({
         mapset: { name: 'set', beatmaps: [easy, hard] },
       });
-      expect(await sb.generator.selectDifficulty({ difficulty: 'Hard' })).toBe(true);
-      expect(await sb.generator.bpmAt({ time: 0 })).toBeCloseTo(150, 6);
-      expect((await sb.generator.activeContext({ time: 0 })).activeDifficulty).toBe('Hard');
-      expect((await sb.generator.beatmap()).version).toBe('Hard');
+      expect(await sb.selectDifficulty({ difficulty: 'Hard' })).toBe(true);
+      expect(await sb.bpmAt({ time: 0 })).toBeCloseTo(150, 6);
+      expect((await sb.activeContext({ time: 0 })).activeDifficulty).toBe('Hard');
+      expect((await sb.beatmap()).version).toBe('Hard');
     } finally {
       sb.dispose();
     }

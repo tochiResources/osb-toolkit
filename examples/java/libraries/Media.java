@@ -29,10 +29,10 @@ public final class Media {
             Path audioPath = root.resolve("extracted.wav");
             var media =
                     new moe.tochi.osbtk.client.libraries.Media(
-                            new MediaAPI(Examples.statelessClient()));
+                            Examples.statelessClient());
             var imageGen =
                     new moe.tochi.osbtk.client.libraries.ImageGen(
-                            new ImageGenAPI(Examples.statelessClient()));
+                            Examples.statelessClient());
 
             Object rendered =
                     Examples.attempt(

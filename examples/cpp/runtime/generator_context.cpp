@@ -13,8 +13,8 @@ int main() {
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
-            [&](osbtk::osb_client::Runtime& sb) {
-                auto generator = sb.generator();
+            [&](osbtk::osb_client::Generator& sb) {
+                auto& generator = sb;
 
                 osbtk::osb_client::GeneratorContextOptions context_options;
                 context_options.name = "ExampleEffect";

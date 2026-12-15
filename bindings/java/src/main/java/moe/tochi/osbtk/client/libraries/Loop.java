@@ -1,26 +1,33 @@
 package moe.tochi.osbtk.client.libraries;
 
+import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.LoopAPI;
-import moe.tochi.osbtk.model.LoopDetectRequest;
-import moe.tochi.osbtk.model.LoopDetectResult;
-import moe.tochi.osbtk.model.LoopSampleInput;
-import moe.tochi.osbtk.client.LoopDetectOptions;
 import java.util.List;
 
 /**
  * The OsbClient `Loop` client.
  */
-public final class Loop {
-    private final LoopAPI api;
+public class Loop extends moe.tochi.osbtk.client.base.libraries.Loop implements AutoCloseable {
+    /**
+     * Creates a new `Loop` client.
+     */
+    public Loop() {
+        this(ClientSessions.stateless(null));
+    }
 
     /**
-     * Creates a Loop OsbClient.
-     *
-     * @param api the Loop API
+     * Creates a new `Loop` client using the given API client.
      */
-    public Loop(LoopAPI api) {
-        this.api = api;
+    public Loop(ApiClient apiClient) {
+        this(ClientSessions.stateless(apiClient));
+    }
+
+    private Loop(ClientLease lease) {
+        super(new LoopAPI(lease.apiClient()));
+        initializeClient(lease);
     }
 
     /**
@@ -33,32 +40,4 @@ public final class Loop {
         return value instanceof Loop;
     }
 
-    /**
-     * Detect a repeating loop period in a channel or sample sequence.
-     *
-     * @param maxPeriod Maximum candidate period.
-     * @param minPeriod Minimum candidate period.
-     * @param samples The sampled signal.
-     * @param tolerance Maximum allowed mismatch.
-     *
-     * @return The detected loop period, if any
-     */
-    public moe.tochi.osbtk.model.LoopDetectResult detect(Double maxPeriod, Double minPeriod, List<LoopSampleInput> samples, Double tolerance) throws ApiException {
-        return detect(LoopDetectOptions.builder().maxPeriod(maxPeriod).minPeriod(minPeriod).samples(samples).tolerance(tolerance).build());
-    }
-
-    /**
-     * Detect a repeating loop period in a channel or sample sequence.
-     *
-     * @param options Detect a repeating loop period in a channel or sample sequence.
-     *
-     * @return The detected loop period, if any
-     */
-    public moe.tochi.osbtk.model.LoopDetectResult detect(LoopDetectOptions options) throws ApiException {
-        return api.detect(new LoopDetectRequest()
-            .maxPeriod(options.maxPeriod)
-            .minPeriod(options.minPeriod)
-            .samples(options.samples)
-            .tolerance(options.tolerance));
-    }
 }

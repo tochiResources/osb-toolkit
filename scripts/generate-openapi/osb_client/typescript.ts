@@ -119,19 +119,27 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
   writeFileSync(join(dir, 'options.ts'), text, 'utf8');
 }
 
-export function tsResultType(tag: string, op: Operation): string {
+export function tsResultType(
+  tag: string,
+  op: Operation,
+  clientType: (name: string) => string = name => name
+): string {
   const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
-      return 'Sprite';
+      return clientType('Sprite');
     case 'animation':
-      return 'Animation';
+      return clientType('Animation');
     case 'sample':
-      return 'Sample';
+      return clientType('Sample');
     case 'layerObject':
-      return 'Layer';
+    case 'layerClient':
+      return clientType('Layer');
     case 'groupObject':
-      return 'Group';
+    case 'groupClient':
+      return clientType('Group');
+    case 'spriteClient':
+      return clientType('Sprite');
     case 'void':
       return 'void';
     case 'bool':
@@ -251,11 +259,12 @@ const generatorGetterNames = new Set([
 function tsGeneratorGetterMethod(
   tag: string,
   op: Operation,
-  option: OptionModel | undefined
+  option: OptionModel | undefined,
+  clientType: (name: string) => string = name => name
 ): string | undefined {
   if (tag !== 'Generator' || !option) return undefined;
   if (op.name !== 'getLayer' && !generatorGetterNames.has(op.name)) return undefined;
-  const result = tsResultType(tag, op);
+  const result = tsResultType(tag, op, clientType);
   if (op.name === 'getLayer') {
     const options = 'LayerHandleOptions';
     const signatures = [
@@ -289,7 +298,8 @@ ${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(opt
                 : typeof optionsOrName === 'number'
                   ? { index: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
                   : (optionsOrName ?? {});
-        return (await this.api.getLayer(options)).layer;
+        const handle = await this.api.getLayer(options);
+        return this.createLayerClient(handle.layer);
     }`;
   }
   const options = option.name;
@@ -301,6 +311,11 @@ ${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(opt
     tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }]) +
       `    async ${op.name}(options: ${options}): Promise<${result}>;`,
   ];
+  const getterBody =
+    op.name === 'getSprite'
+      ? `const handle = await this.api.getSprite(options);
+        return this.createSpriteClient(handle.layer, handle.sprite);`
+      : `return this.api.${op.name}(options);`;
   return `${signatures.join('\n')}
 ${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    async ${op.name}(optionsOrIndex?: ${options} | number | string): Promise<${result}> {
         const options: ${options} =
@@ -309,15 +324,20 @@ ${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(opt
                 : typeof optionsOrIndex === 'string'
                   ? { name: optionsOrIndex }
                   : (optionsOrIndex ?? {});
-        return this.api.${op.name}(options);
+        ${getterBody}
     }`;
 }
 
-function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
-  const getter = tsGeneratorGetterMethod(tag, op, option);
+function tsMethod(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined,
+  clientType: (name: string) => string = name => name
+): string {
+  const getter = tsGeneratorGetterMethod(tag, op, option, clientType);
   if (getter) return getter;
   const apiMethod = tsApiMethodName(op.name);
-  const result = tsResultType(tag, op);
+  const result = tsResultType(tag, op, clientType);
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const isLayer = tag === 'Layer' || tag === 'Group';
   const isSprite = tag === 'Sprite';
@@ -369,18 +389,19 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
 
   const info = osbClientResultInfo(tag, op);
   if (info.kind === 'sprite') {
-    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Sprite(this.spriteApi, handle.layer ?? this.handle, handle.sprite ?? 0);`;
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSpriteClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sprite ?? ${isLayer ? '0' : 'this.sprite'});`;
   } else if (info.kind === 'animation') {
-    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Animation(this.animationApi, this.spriteApi, handle.layer ?? this.handle, handle.sprite ?? 0);`;
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createAnimationClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sprite ?? ${isLayer ? '0' : 'this.sprite'});`;
   } else if (info.kind === 'sample') {
-    statement = isLayer
-      ? `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Sample(this.sampleApi, handle.layer ?? this.handle, handle.sample ?? 0);`
-      : `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Sample(this.api, handle.layer ?? this.layer, handle.sample ?? this.sample);`;
-  } else if (info.kind === 'layerObject') {
-    statement = `        const handle = await ${clientApi}.createGroup(${call});\n        return new Layer(this.api, this.spriteApi, this.animationApi, this.sampleApi, handle.layer ?? this.handle);`;
-  } else if (info.kind === 'groupObject') {
-    const groupApi = tag === 'Layer' ? 'new GroupAPI((this.api as any).configuration)' : 'this.api';
-    statement = `        const handle = await ${clientApi}.createGroup(${call});\n        return new Group(${groupApi}, this.spriteApi, this.animationApi, this.sampleApi, handle.layer ?? this.handle);`;
+    statement = isSample
+      ? `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSampleClient(handle.layer ?? this.layer, handle.sample ?? this.sample);`
+      : `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSampleClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sample ?? ${isLayer ? '0' : 'this.sample'});`;
+  } else if (info.kind === 'layerObject' || info.kind === 'layerClient') {
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createLayerClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
+  } else if (info.kind === 'groupObject' || info.kind === 'groupClient') {
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createGroupClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
+  } else if (info.kind === 'spriteClient') {
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSpriteClient(handle.layer, handle.sprite);`;
   } else if (info.kind === 'void') {
     statement = `        await ${clientApi}.${apiMethod}(${call});`;
   } else if (info.property) {
@@ -593,14 +614,41 @@ function emitTypeScript(contract: Contract): void {
   clear(dir);
   emitTypeScriptOptions(dir, contract);
   const sections: Record<string, string[]> = { runtime: [], core: [], libraries: [] };
+  const runtimeBound = new Set([
+    'Generator',
+    'Audio',
+    'Layer',
+    'Group',
+    'Sprite',
+    'Animation',
+    'Sample',
+  ]);
   for (const [tag, operations] of [...contract.operations].sort()) {
     const className = clientName(tag);
     const section = sectionOf(tag);
     const outDir = join(dir, section);
+    const baseOutDir = join(dir, 'base', section);
     mkdirSync(outDir, { recursive: true });
+    mkdirSync(baseOutDir, { recursive: true });
     const isLayer = tag === 'Layer' || tag === 'Group';
-    const bound = isLayer || tag === 'Sprite' || tag === 'Animation' || tag === 'Sample';
+    const isSprite = tag === 'Sprite';
+    const isAnimation = tag === 'Animation';
+    const isSample = tag === 'Sample';
     const results = new Set<string>();
+    const baseClientRefs = new Set<string>();
+    const addClientRef = (name: string) => baseClientRefs.add(name);
+    if (tag === 'Generator') {
+      addClientRef('Layer');
+      addClientRef('Group');
+      addClientRef('Sprite');
+    }
+    if (isLayer) {
+      addClientRef('Sprite');
+      addClientRef('Animation');
+      addClientRef('Sample');
+      addClientRef('Group');
+    }
+    if (isSample) addClientRef('Sample');
     for (const op of operations) {
       const info = osbClientResultInfo(tag, op);
       if (
@@ -610,6 +658,11 @@ function emitTypeScript(contract: Contract): void {
         results.add(info.raw);
       }
       if (info.kind === 'point') results.add('Vector2');
+      if (info.kind === 'sprite' || info.kind === 'spriteClient') addClientRef('Sprite');
+      if (info.kind === 'animation') addClientRef('Animation');
+      if (info.kind === 'sample') addClientRef('Sample');
+      if (info.kind === 'layerObject' || info.kind === 'layerClient') addClientRef('Layer');
+      if (info.kind === 'groupObject' || info.kind === 'groupClient') addClientRef('Group');
       const option = optionFor(contract, op);
       if (option) {
         for (const property of option.properties) {
@@ -624,38 +677,35 @@ function emitTypeScript(contract: Contract): void {
       const info = osbClientResultInfo(tag, op);
       return info.kind === 'raw' && info.raw === tag;
     });
-    const imports = [
-      `import { ${tag}API } from '../../api/${tag}API';`,
+
+    // ---------------------------------------------------------------------
+    // Abstract generated base/subset class (not exported from public barrels).
+    // ---------------------------------------------------------------------
+    const baseImports = [
+      `import type { Configuration } from '../../../runtime';`,
+      `import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';`,
+      `import type { ${tag}API } from '../../../api/${tag}API';`,
       ...[...results]
         .sort()
         .flatMap(type =>
           type === tag
             ? returnsOwnModel
-              ? [`import type { ${type} as ${type}Model } from '../../models/${type}';`]
+              ? [`import type { ${type} as ${type}Model } from '../../../models/${type}';`]
               : []
-            : [`import type { ${type} } from '../../models/${type}';`]
+            : [`import type { ${type} } from '../../../models/${type}';`]
         ),
-      ...(isLayer
+      ...[...baseClientRefs]
+        .sort()
+        .map(
+          name =>
+            `import type { ${name} as ${name}Client } from '../../${sectionOf(name)}/${name}';`
+        ),
+      ...(isAnimation
         ? [
-            `import type { AnimationAPI } from '../../api/AnimationAPI';`,
-            `import type { SampleAPI } from '../../api/SampleAPI';`,
-            `import type { SpriteAPI } from '../../api/SpriteAPI';`,
-            `import { Animation } from './Animation';`,
-            `import { Sample } from './Sample';`,
+            `import type { SpriteAPI } from '../../../api/SpriteAPI';`,
             `import { Sprite } from './Sprite';`,
-            ...(tag === 'Layer'
-              ? [
-                  `import { GroupAPI } from '../../api/GroupAPI';`,
-                  `import { Group } from './Group';`,
-                ]
-              : []),
           ]
-        : tag === 'Animation'
-          ? [
-              `import type { SpriteAPI } from '../../api/SpriteAPI';`,
-              `import { Sprite } from './Sprite';`,
-            ]
-          : []),
+        : []),
     ];
     const options = new Set<string>();
     const guards = new Set<string>();
@@ -671,36 +721,154 @@ function emitTypeScript(contract: Contract): void {
       }
     }
     if (options.size) {
-      imports.push(`import type { ${[...options].sort().join(', ')} } from '../options';`);
+      baseImports.push(`import type { ${[...options].sort().join(', ')} } from '../../options';`);
     }
     if (guards.size) {
-      imports.push(`import { ${[...guards].sort().join(', ')} } from '../options';`);
+      baseImports.push(`import { ${[...guards].sort().join(', ')} } from '../../options';`);
     }
     if (tag === 'Sprite' || tag === 'Group') {
-      imports.push(`import type { CommandEasing, CubicBezierEasingInput } from '../options';`);
-      imports.push(`import { isCommandEasing, normalizeCommandEasing } from '../options';`);
+      baseImports.push(
+        `import type { CommandEasing, CubicBezierEasingInput } from '../../options';`
+      );
+      baseImports.push(`import { isCommandEasing, normalizeCommandEasing } from '../../options';`);
     }
-    const methods = operations.map(op => tsMethod(tag, op, optionFor(contract, op))).join('\n\n');
+    const clientType = (name: string) => `${name}Client`;
+    const methods = operations
+      .map(op => tsMethod(tag, op, optionFor(contract, op), clientType))
+      .join('\n\n');
     const extras =
       tag === 'Sprite'
         ? `\n\n${tsSpriteExtras()}`
         : tag === 'Group'
           ? `\n\n${tsSpriteExtras().replaceAll('sprite', 'group').replaceAll('Sprite', 'Group')}`
           : '';
-    const constructor = isLayer
-      ? `    constructor(\n        private readonly api: ${tag}API,\n        private readonly spriteApi: SpriteAPI,\n        private readonly animationApi: AnimationAPI,\n        private readonly sampleApi: SampleAPI,\n        private readonly handle: number\n    ) {}`
-      : tag === 'Animation'
-        ? `    constructor(\n        private readonly animationApi: AnimationAPI,\n        sprites: SpriteAPI,\n        layer: number,\n        sprite: number\n    ) {\n        super(sprites, layer, sprite);\n    }`
-        : tag === 'Sample'
-          ? `    constructor(\n        private readonly api: SampleAPI,\n        private readonly layer = 0,\n        private readonly sample = 0\n    ) {}`
-          : bound
-            ? `    constructor(\n        private readonly api: ${tag}API,\n        protected readonly layer: number,\n        protected readonly sprite: number\n    ) {}`
-            : `    constructor(private readonly api: ${tag}API) {}`;
-    const inheritance = tag === 'Animation' ? ' extends Sprite' : '';
+    let constructor: string;
+    if (isLayer) {
+      constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: ${tag}API,\n        readonly handle: number\n    ) {}`;
+    } else if (isAnimation) {
+      constructor = `    private readonly animationApi: AnimationAPI;\n\n    /** Creates a new \`${className}\` base client. */\n    constructor(\n        configuration: Configuration,\n        animationApi: AnimationAPI,\n        sprites: SpriteAPI,\n        layer: number,\n        sprite: number\n    ) {\n        super(configuration, sprites, layer, sprite);\n        this.animationApi = animationApi;\n    }`;
+    } else if (isSample) {
+      constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: SampleAPI,\n        readonly layer = 0,\n        readonly sample = 0\n    ) {}`;
+    } else if (isSprite) {
+      constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: SpriteAPI,\n        readonly layer: number,\n        readonly sprite: number\n    ) {}`;
+    } else {
+      constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: ${tag}API\n    ) {}`;
+    }
+    const baseHooks: string[] = [];
+    if (tag === 'Generator') {
+      baseHooks.push(
+        '    /** Creates the public layer client for a layer handle. */\n    protected abstract createLayerClient(handle: number): LayerClient;',
+        '    /** Creates the public group client for a layer handle. */\n    protected abstract createGroupClient(handle: number): GroupClient;',
+        '    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): SpriteClient;'
+      );
+    } else if (isLayer) {
+      baseHooks.push(
+        '    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): SpriteClient;',
+        '    /** Creates the public animation client for a layer/sprite handle pair. */\n    protected abstract createAnimationClient(layer: number, sprite: number): AnimationClient;',
+        '    /** Creates the public sample client for a layer/sample handle pair. */\n    protected abstract createSampleClient(layer: number, sample: number): SampleClient;',
+        '    /** Creates the public group client for a child group handle. */\n    protected abstract createGroupClient(handle: number): GroupClient;'
+      );
+    } else if (isSample) {
+      baseHooks.push(
+        '    /** Creates the public sample client for a layer/sample handle pair. */\n    protected abstract createSampleClient(layer: number, sample: number): SampleClient;'
+      );
+    }
+    const baseInheritance = isAnimation ? ' extends Sprite' : '';
+    const baseDoc = jsdoc(`The abstract osbClient \`${className}\` base client.`);
+    const baseText = `${baseImports.join('\n')}\n\n${baseDoc}export abstract class ${className}${baseInheritance} implements Disposable {\n    /** Creates a new \`${className}\` base client. */\n${constructor}\n\n    /** Releases this client's native bridge, if it owns one. */\n    dispose(): void {\n        disposeClient(this);\n    }\n\n    /** Whether this client has been disposed. */\n    get isDisposed(): boolean {\n        return isClientDisposed(this);\n    }\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${methods}${extras}\n}\n`;
+    writeFileSync(join(baseOutDir, `${className}.ts`), baseText, 'utf8');
+
+    // ---------------------------------------------------------------------
+    // Public configurable/disposable superset class.
+    // ---------------------------------------------------------------------
+    const usesRuntimeConfiguration = tag === 'Generator' || runtimeBound.has(tag);
+    const publicImports = [
+      `import type { Configuration } from '../../runtime';`,
+      `import {\n    registerClientLifecycle,\n    ${usesRuntimeConfiguration ? 'resolveRuntimeConfiguration' : 'resolveClientConfiguration'},\n    type Disposable,\n} from '../../bridge';`,
+      `import { ${tag}API } from '../../api/${tag}API';`,
+      ...(isAnimation
+        ? [
+            `import { AnimationAPI } from '../../api/AnimationAPI';`,
+            `import { SpriteAPI } from '../../api/SpriteAPI';`,
+          ]
+        : []),
+      `import { ${className} as ${className}Base } from '../base/${section}/${className}';`,
+      ...[...baseClientRefs]
+        .sort()
+        .filter(name => name !== tag)
+        .map(name => `import { ${name} } from './${name}';`),
+    ];
+    // Deduplicate imports (Generator imports the same classes it references as hooks).
+    const dedupedPublicImports = [...new Set(publicImports)];
+    const classDoc = jsdoc(`The osbClient \`${className}\` client.`);
     const constructorDoc = jsdoc(`Creates a new \`${className}\` client.`, '    ');
     const instanceDoc = jsdoc(`Returns whether \`value\` is a \`${className}\` instance.`, '    ');
-    const text = `${imports.join('\n')}\n\n${jsdoc(`The osbClient \`${className}\` client.`)}export class ${className}${inheritance} {\n${constructorDoc}${constructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${className};\n    }\n\n${methods}${extras}\n}\n`;
-    writeFileSync(join(outDir, `${className}.ts`), text, 'utf8');
+    let publicConstructor: string;
+    if (tag === 'Generator') {
+      publicConstructor = `    constructor(configurationOrWidth?: Configuration | number, height = 480) {
+        const configuration = typeof configurationOrWidth === 'number' ? undefined : configurationOrWidth;
+        const resolved = resolveRuntimeConfiguration(
+            configuration,
+            typeof configurationOrWidth === 'number' ? configurationOrWidth : 640,
+            height
+        );
+        super(resolved.configuration, new ${tag}API(resolved.configuration));
+        registerClientLifecycle(this, resolved.dispose);
+    }`;
+    } else if (runtimeBound.has(tag)) {
+      const resolvedCall = `resolveRuntimeConfiguration(configuration)`;
+      const args = isLayer
+        ? `resolved.configuration, new ${tag}API(resolved.configuration), handle`
+        : isAnimation
+          ? `resolved.configuration, new AnimationAPI(resolved.configuration), new SpriteAPI(resolved.configuration), layer, sprite`
+          : isSprite
+            ? `resolved.configuration, new SpriteAPI(resolved.configuration), layer, sprite`
+            : isSample
+              ? `resolved.configuration, new SampleAPI(resolved.configuration), layer, sample`
+              : `resolved.configuration, new ${tag}API(resolved.configuration)`;
+      const params = isLayer
+        ? 'configuration?: Configuration, handle = 0'
+        : isAnimation || isSprite
+          ? 'configuration?: Configuration, layer = 0, sprite = 0'
+          : isSample
+            ? 'configuration?: Configuration, layer = 0, sample = 0'
+            : 'configuration?: Configuration';
+      publicConstructor = `    constructor(${params}) {
+        const resolved = ${resolvedCall};
+        super(${args});
+        registerClientLifecycle(this, resolved.dispose);
+    }`;
+    } else {
+      publicConstructor = `    constructor(configuration?: Configuration) {
+        const resolved = resolveClientConfiguration(configuration);
+        super(resolved.configuration, new ${tag}API(resolved.configuration));
+        registerClientLifecycle(this, resolved.dispose);
+    }`;
+    }
+    const publicHooks: string[] = [];
+    if (tag === 'Generator') {
+      publicHooks.push(
+        `    protected createLayerClient(handle: number): Layer {\n        return new Layer(this.configuration, handle);\n    }`,
+        `    protected createGroupClient(handle: number): Group {\n        return new Group(this.configuration, handle);\n    }`,
+        `    protected createSpriteClient(layer: number, sprite: number): Sprite {\n        return new Sprite(this.configuration, layer, sprite);\n    }`
+      );
+    } else if (isLayer) {
+      publicHooks.push(
+        `    protected createSpriteClient(layer: number, sprite: number): Sprite {\n        return new Sprite(this.configuration, layer, sprite);\n    }`,
+        `    protected createAnimationClient(layer: number, sprite: number): Animation {\n        return new Animation(this.configuration, layer, sprite);\n    }`,
+        `    protected createSampleClient(layer: number, sample: number): Sample {\n        return new Sample(this.configuration, layer, sample);\n    }`,
+        `    protected createGroupClient(handle: number): Group {\n        return new Group(this.configuration, handle);\n    }`
+      );
+    } else if (isSample) {
+      publicHooks.push(
+        `    protected createSampleClient(layer: number, sample: number): Sample {\n        return new Sample(this.configuration, layer, sample);\n    }`
+      );
+    }
+    const spriteHasInstance = isSprite
+      ? `\n\n    /** Whether \`value\` is a sprite or animation client. */\n    static [Symbol.hasInstance](value: unknown): boolean {\n        return value instanceof SpriteBase;\n    }`
+      : '';
+    const publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export class ${className} extends ${className}Base implements Disposable {\n${constructorDoc}${publicConstructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${isSprite ? 'SpriteBase' : className};\n    }${spriteHasInstance}${publicHooks.length ? `\n\n${publicHooks.join('\n\n')}` : ''}\n}\n`;
+    writeFileSync(join(outDir, `${className}.ts`), publicText, 'utf8');
     sections[section].push(className);
   }
   for (const [section, tags] of Object.entries(sections)) {

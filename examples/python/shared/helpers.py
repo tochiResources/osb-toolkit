@@ -15,7 +15,8 @@ _BINDINGS_PYTHON = _ROOT / "bindings" / "python"
 if str(_BINDINGS_PYTHON) not in sys.path:
     sys.path.insert(0, str(_BINDINGS_PYTHON))
 
-from osbtk import Runtime, STATELESS
+from osbtk import Generator
+from osbtk.libraries._client import STATELESS
 from osbtk.client import Layer as LayerClient
 from osbtk.models import (
     Camera3dState,
@@ -124,7 +125,6 @@ def write_wav(path: Path) -> None:
     path.write_bytes(header + bytes(pcm))
 
 
-def sb_layer(sb: Runtime, name: str) -> LayerClient:
-    """Returns the handle-bound generated Layer client for a layer name."""
-    handle = sb.generator.get_layer(name)
-    return LayerClient(sb._layer, sb.sprite, handle)
+def sb_layer(sb: Generator, name: str):
+    """Returns the generated Layer client for a layer name."""
+    return sb.get_layer(name)

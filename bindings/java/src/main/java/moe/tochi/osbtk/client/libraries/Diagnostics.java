@@ -1,31 +1,33 @@
 package moe.tochi.osbtk.client.libraries;
 
+import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.DiagnosticsAPI;
-import moe.tochi.osbtk.model.Beatmap;
-import moe.tochi.osbtk.model.DiagnoseBeatmapRequest;
-import moe.tochi.osbtk.model.DiagnoseStoryboardRequest;
-import moe.tochi.osbtk.model.DiagnosticReport;
-import moe.tochi.osbtk.model.Storyboard;
-import moe.tochi.osbtk.model.TextRequest;
-import moe.tochi.osbtk.client.DiagnoseBeatmapOptions;
-import moe.tochi.osbtk.client.DiagnoseStoryboardOptions;
-import moe.tochi.osbtk.client.TextOptions;
 import java.util.List;
 
 /**
  * The OsbClient `Diagnostics` client.
  */
-public final class Diagnostics {
-    private final DiagnosticsAPI api;
+public class Diagnostics extends moe.tochi.osbtk.client.base.libraries.Diagnostics implements AutoCloseable {
+    /**
+     * Creates a new `Diagnostics` client.
+     */
+    public Diagnostics() {
+        this(ClientSessions.stateless(null));
+    }
 
     /**
-     * Creates a Diagnostics OsbClient.
-     *
-     * @param api the Diagnostics API
+     * Creates a new `Diagnostics` client using the given API client.
      */
-    public Diagnostics(DiagnosticsAPI api) {
-        this.api = api;
+    public Diagnostics(ApiClient apiClient) {
+        this(ClientSessions.stateless(apiClient));
+    }
+
+    private Diagnostics(ClientLease lease) {
+        super(new DiagnosticsAPI(lease.apiClient()));
+        initializeClient(lease);
     }
 
     /**
@@ -38,95 +40,4 @@ public final class Diagnostics {
         return value instanceof Diagnostics;
     }
 
-    /**
-     * Diagnose a beatmap model for timing, structure and metadata issues.
-     *
-     * @param beatmap The beatmap model.
-     *
-     * @return Diagnostics for the beatmap model
-     */
-    public moe.tochi.osbtk.model.DiagnosticReport diagnoseBeatmap(Beatmap beatmap) throws ApiException {
-        return diagnoseBeatmap(DiagnoseBeatmapOptions.builder().beatmap(beatmap).build());
-    }
-
-    /**
-     * Diagnose a beatmap model for timing, structure and metadata issues.
-     *
-     * @param options A diagnostics request for the beatmap model.
-     *
-     * @return Diagnostics for the beatmap model
-     */
-    public moe.tochi.osbtk.model.DiagnosticReport diagnoseBeatmap(DiagnoseBeatmapOptions options) throws ApiException {
-        return api.diagnoseBeatmap(new DiagnoseBeatmapRequest()
-            .beatmap(options.beatmap));
-    }
-
-    /**
-     * Diagnose .osb storyboard text for parse and authoring issues.
-     *
-     * @param text The text payload.
-     *
-     * @return Diagnostics for an `.osb` storyboard
-     */
-    public moe.tochi.osbtk.model.DiagnosticReport diagnoseOsb(String text) throws ApiException {
-        return diagnoseOsb(TextOptions.builder().text(text).build());
-    }
-
-    /**
-     * Diagnose .osb storyboard text for parse and authoring issues.
-     *
-     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
-     *
-     * @return Diagnostics for an `.osb` storyboard
-     */
-    public moe.tochi.osbtk.model.DiagnosticReport diagnoseOsb(TextOptions options) throws ApiException {
-        return api.diagnoseOsb(new TextRequest()
-            .text(options.text));
-    }
-
-    /**
-     * Diagnose .osu beatmap text for timing and structure issues.
-     *
-     * @param text The text payload.
-     *
-     * @return Diagnostics for an `.osu` beatmap
-     */
-    public moe.tochi.osbtk.model.DiagnosticReport diagnoseOsu(String text) throws ApiException {
-        return diagnoseOsu(TextOptions.builder().text(text).build());
-    }
-
-    /**
-     * Diagnose .osu beatmap text for timing and structure issues.
-     *
-     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
-     *
-     * @return Diagnostics for an `.osu` beatmap
-     */
-    public moe.tochi.osbtk.model.DiagnosticReport diagnoseOsu(TextOptions options) throws ApiException {
-        return api.diagnoseOsu(new TextRequest()
-            .text(options.text));
-    }
-
-    /**
-     * Diagnose a storyboard model for command, timing and overlap issues.
-     *
-     * @param storyboard The storyboard model.
-     *
-     * @return Diagnostics for the storyboard model
-     */
-    public moe.tochi.osbtk.model.DiagnosticReport diagnoseStoryboard(Storyboard storyboard) throws ApiException {
-        return diagnoseStoryboard(DiagnoseStoryboardOptions.builder().storyboard(storyboard).build());
-    }
-
-    /**
-     * Diagnose a storyboard model for command, timing and overlap issues.
-     *
-     * @param options A diagnostics request for the storyboard model.
-     *
-     * @return Diagnostics for the storyboard model
-     */
-    public moe.tochi.osbtk.model.DiagnosticReport diagnoseStoryboard(DiagnoseStoryboardOptions options) throws ApiException {
-        return api.diagnoseStoryboard(new DiagnoseStoryboardRequest()
-            .storyboard(options.storyboard));
-    }
 }

@@ -34,7 +34,7 @@ public final class GeneratorContext {
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
                     sb -> {
                         GeneratorContextInfo context =
-                                sb.generator()
+                                sb
                                         .configureContext(
                                                 GeneratorContextOptions.builder()
                                                         .name("ExampleEffect")
@@ -45,33 +45,33 @@ public final class GeneratorContext {
                                                         .projectPath(root.toString())
                                                         .mapsetPath(root.toString())
                                                         .build());
-                        GeneratorContextInfo info = sb.generator().contextInfo();
-                        sb.generator().log("runtime example");
-                        sb.generator().log(TextOptions.builder().text("second line").build());
-                        String logText = sb.generator().logText();
-                        sb.generator().setLog("reset");
-                        sb.generator().addDependency("dep.txt");
-                        boolean watched = sb.generator().isWatched("dep.txt");
-                        SeedResult seeded = sb.generator().seed(123L);
-                        SeedResult seed = sb.generator().randomSeed();
+                        GeneratorContextInfo info = sb.contextInfo();
+                        sb.log("runtime example");
+                        sb.log(TextOptions.builder().text("second line").build());
+                        String logText = sb.logText();
+                        sb.setLog("reset");
+                        sb.addDependency("dep.txt");
+                        boolean watched = sb.isWatched("dep.txt");
+                        SeedResult seeded = sb.seed(123L);
+                        SeedResult seed = sb.randomSeed();
                         double random =
-                                sb.generator()
+                                sb
                                         .random(RandomOptions.builder().max(10.0).min(0.0).build());
                         IntResult randomInt =
-                                sb.generator()
+                                sb
                                         .randomInt(RandomIntOptions.builder().max(10L).min(0L).build());
                         Object audioDuration =
                                 Examples.attempt(
                                         "Generator.loadAudio",
-                                        () -> sb.generator().loadAudio(wavPath.toString()));
+                                        () -> sb.loadAudio(wavPath.toString()));
                         FftResult fft =
-                                sb.generator()
+                                sb
                                         .getFft(GetFftOptions.builder().time(0.0).magnitudes(4).build());
                         Object fftFrequency =
                                 Examples.attempt(
                                         "Generator.getFftFrequency",
                                         () ->
-                                                sb.generator()
+                                                sb
                                                         .getFftFrequency(
                                                                 FftFrequencyOptions.builder()
                                                                         .customFrequency(800.0)
@@ -79,7 +79,7 @@ public final class GeneratorContext {
                         Object projectText =
                                 Examples.attempt(
                                         "Generator.readProjectFile",
-                                        () -> sb.generator().readProjectFile(projectFile.toString()));
+                                        () -> sb.readProjectFile(projectFile.toString()));
 
                         System.out.println(
                                 Examples.map(

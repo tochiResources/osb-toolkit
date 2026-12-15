@@ -1,24 +1,30 @@
 #nullable disable
+using System;
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
+using Mesh3dBase = global::tochiRes.osbTK.Client.Base.Runtime.Mesh3d;
 
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
 /// The OsbClient `Mesh3d` client.
 /// </summary>
-public sealed class Mesh3d
+public class Mesh3d : Mesh3dBase, IDisposable
 {
-    private readonly Mesh3dAPI api;
-
     /// <summary>
     /// Creates a new `Mesh3d` client.
     /// </summary>
-    public Mesh3d(Mesh3dAPI api)
+    public Mesh3d(Configuration configuration = null)
+        : this(ClientSessions.Stateless(configuration))
     {
-        this.api = api;
+    }
+
+    private Mesh3d(ClientLease lease)
+        : base(new Mesh3dAPI(lease.Transport, lease.Transport, lease.Configuration))
+    {
+        InitializeClient(lease.Configuration, lease);
     }
 
     /// <summary>
@@ -26,25 +32,5 @@ public sealed class Mesh3d
     /// </summary>
     public static bool InstanceOf(object value) => value is Mesh3d;
 
-    /// <summary>
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    /// </summary>
-    /// <returns>A new 3D mesh node</returns>
-    public Model.Node3dInput Create() =>
-        this.Create(new Mesh3dCreateOptions {  });
 
-    /// <summary>
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    /// </summary>
-    /// <param name="Name">A label for debugging.</param>
-    /// <returns>A new 3D mesh node</returns>
-    public Model.Node3dInput Create(string Name) =>
-        this.Create(new Mesh3dCreateOptions { Name = Name });
-
-    /// <summary>
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    /// </summary>
-    /// <param name="options">Create a 3D mesh node with optional name, texture, origin and bitmap size.</param>
-    /// <returns>A new 3D mesh node</returns>
-    public Model.Node3dInput Create(Mesh3dCreateOptions options) => api.Create(new Model.Mesh3dCreateRequest(options.Name));
 }

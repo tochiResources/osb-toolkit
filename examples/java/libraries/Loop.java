@@ -15,7 +15,7 @@ public final class Loop {
 
     public static void main(String[] args) throws Exception {
         var loop =
-                new moe.tochi.osbtk.client.libraries.Loop(new LoopAPI(Examples.statelessClient()));
+                new moe.tochi.osbtk.client.libraries.Loop(Examples.statelessClient());
         List<LoopSampleInput> samples =
                 List.of(
                         new LoopSampleInput().time(0.0).value(0.0),

@@ -31,7 +31,7 @@ const unwrappedResults: Record<string, string> = {
   VersionResult: '`string`',
   OptionalPointResult: '`Vector2 | null`',
   HelperResult: '`unknown`',
-  LayerHandle: '`number` (the layer index)',
+  LayerHandle: '`Layer`',
   Handle: '`Sprite`',
 };
 
@@ -138,12 +138,15 @@ struct per request and one client per tag.
 - Stateless tags (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Helpers\`, \`Image\`,
   \`ImageGen\`, \`Media\`, \`Optimize\`, \`Scene3d\`) are fields on
   \`osb_client::Client\`.
-- The handle-bound \`Generator\`, \`Layer\`, \`Group\` and \`Sprite\` clients live behind
-  \`osb_client::Runtime\`, which owns the hand-written \`Runtime\`.
-- \`Audio::fft\` works without a runtime; \`Runtime::audio()\` binds the same
-  client to a runtime for \`get_fft\` and \`audio_duration\`.
+- The runtime-bound superset \`Generator\` owns the live runtime directly (it
+  can also be created with \`Generator::new(width, height)\` or
+  \`Generator::default()\`). Its factory methods return the concrete
+  \`Layer\`, \`Group\`, \`Sprite\`, \`Animation\` and \`Sample\` clients, which share
+  the generator's runtime.
+- \`Audio::fft\` works without a runtime; \`Generator::audio()\` binds the same
+  client to the generator's runtime for \`get_fft\` and \`audio_duration\`.
 - \`osb_client::create_storyboard\` / \`create_storyboard_with\` run a callback with
-  a live runtime and drop it afterwards unless \`dispose: false\` is set on
+  a live \`Generator\` and drop it afterwards unless \`dispose: false\` is set on
   \`StoryboardOptions\`, including on errors and panics.
 
 \`\`\`rust
@@ -151,7 +154,11 @@ use osb_sdk::osb_client::*;
 use osb_sdk::models;
 
 let storyboard = osb_sdk::osb_client::create_storyboard(|sb| {
-    let mut layer = sb.get_layer("Foreground")?;
+    let mut layer = sb.get_layer(LayerHandleOptions {
+        name: Some("Foreground".to_string()),
+        index: None,
+        osb_layer: None,
+    })?;
     let mut sprite = layer.create_sprite(CreateSpriteOptions {
         path: "sb/dot.png".to_string(),
         origin: models::OsbOrigin::Centre,
@@ -166,10 +173,13 @@ let storyboard = osb_sdk::osb_client::create_storyboard(|sb| {
         start: Some(serde_json::json!({ "x": 0.0, "y": 0.0 })),
         end: Some(serde_json::json!({ "x": 100.0, "y": 0.0 })),
         parameter: None,
+        start_value: None,
+        end_value: None,
+        cubic_bezier: None,
     })?;
     drop(sprite);
     drop(layer);
-    sb.generator().storyboard()
+    sb.storyboard()
 })?;
 \`\`\`
 `;
@@ -177,25 +187,28 @@ let storyboard = osb_sdk::osb_client::create_storyboard(|sb| {
 const cppDoc = `# C++ osb_client header
 
 \`bindings/cpp/osbtk_osb_client.hpp\` is generated from the contract alongside
-\`osbtk_sdk.hpp\`. It contains the \`<X>Options\` structs and one class per tag.
+\`osbtk_sdk.hpp\`. It contains the \`<X>Options\` structs, abstract \`detail::<X>Base\`
+clients and the public concrete \`<X>\` superset clients.
 
 - Stateless clients (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Optimize\`, \`Image\`,
   \`ImageGen\`, \`Media\`, \`Scene3d\`, \`Helpers\`) are members of
   \`osbtk::osb_client::Client\`.
-- \`osbtk::osb_client::Runtime\` owns an \`sdk::Runtime\` and exposes \`generator()\`,
-  \`audio()\`, \`get_layer(name|index)\` and \`sprite(layer, sprite)\`.
+- \`osbtk::osb_client::Generator\` owns a live runtime bridge and exposes the
+  generator operations directly. \`get_layer\`/\`get_sprite\` return concrete
+  \`Layer\`/\`Sprite\` clients, and its factory-created \`Layer\`, \`Group\`,
+  \`Sprite\`, \`Animation\` and \`Sample\` clients share its runtime bridge.
 - Complex request options are typed structs (\`ImageOptions\`, \`Shape\`,
   \`RgbaColor\`, \`ExtractFramesOptions\`, ...). Only the contract's free-form
   values stay JSON strings (command \`start_json\`/\`end_json\`, helper
   \`input_json\` and the \`Scene3d.generate\` scene \`input_json\`).
 - Optional fields are \`std::optional\` where the contract makes them optional.
-- \`osbtk::osb_client::create_storyboard\` runs a callback with a live runtime and
-  destroys it afterwards unless \`dispose: false\` is set on the options,
-  including when the callback throws.
+- \`osbtk::osb_client::create_storyboard\` runs a callback with a live
+  \`Generator&\` and destroys it afterwards unless \`dispose: false\` is set on the
+  options, including when the callback throws.
 
 \`\`\`cpp
 osbtk::Library library(path);
-osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::Runtime& sb) {
+osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::Generator& sb) {
     osbtk::osb_client::Layer layer = sb.get_layer("Foreground");
     osbtk::osb_client::Sprite sprite =
         layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});

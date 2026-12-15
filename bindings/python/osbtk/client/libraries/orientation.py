@@ -1,57 +1,28 @@
 from __future__ import annotations
 
 from ...api.orientation_api import OrientationAPI
-from ...models.orientation_resolve_request import OrientationResolveRequest
-from ...models.projection_context_input import ProjectionContextInput
-from ...models.resolved_sprite_output import ResolvedSpriteOutput
-from ...models.sprite_orientation_input import SpriteOrientationInput
-from ..options import OrientationResolveOptions, to_kwargs
-from typing import Any, Dict, List, Optional
-from typing import overload
+from ...api_client import ApiClient
+from ...client_support import ClientSessions
+from typing import Any, Optional
+from .._base.libraries.orientation import Orientation as OrientationBase
 
 
-class Orientation:
+class Orientation(OrientationBase):
     """The osb_client `Orientation` client."""
 
-    def __init__(self, api: OrientationAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
+    def __init__(self, api_client: Optional[ApiClient] = None) -> None:
+        """Creates a new `Orientation` client."""
+        lease = ClientSessions.stateless(api_client)
+        super().__init__(OrientationAPI(lease.api_client))
+        self._configuration = lease.api_client
+        self._client_lease = lease
+
+    def _client_kind(self) -> str:
+        """The concrete superset client kind."""
+        return "Orientation"
 
     @staticmethod
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Orientation` client."""
         return isinstance(value, Orientation)
 
-    @overload
-    def resolve(self, context: ProjectionContextInput, orientation: SpriteOrientationInput) -> ResolvedSpriteOutput:
-        """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-
-        Args:
-            context: The projected sprite context.
-            orientation: The orientation algorithm.
-
-        Returns:
-            The resolved screen rotation and scale
-        """
-        ...
-
-    @overload
-    def resolve(self, options: OrientationResolveOptions) -> ResolvedSpriteOutput:
-        """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-
-        Args:
-            options: Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-
-        Returns:
-            The resolved screen rotation and scale
-        """
-        ...
-
-    def resolve(self, *args: object, **kwargs: object) -> ResolvedSpriteOutput:
-        """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-
-        Returns:
-            The resolved screen rotation and scale
-        """
-        options = args[0] if args and isinstance(args[0], OrientationResolveOptions) else OrientationResolveOptions(*args, **kwargs)
-        return self._api.resolve(OrientationResolveRequest(**to_kwargs(options)))

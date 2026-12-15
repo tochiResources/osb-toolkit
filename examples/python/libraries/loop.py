@@ -20,7 +20,7 @@ from osbtk.models import LoopSampleInput
 
 
 def main() -> None:
-    loop = Loop(LoopAPI(STATELESS))
+    loop = Loop(STATELESS)
     result = loop.detect(
         LoopDetectOptions(
             samples=[

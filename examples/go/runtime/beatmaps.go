@@ -13,6 +13,7 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
@@ -26,64 +27,64 @@ func main() {
 		panic(err)
 	}
 
-	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
 		client, err := clientkit.New()
 		if err != nil {
 			panic(err)
 		}
 
-		loaded, _, err := sb.Generator.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
+		loaded, _, err := sb.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
 		if err != nil {
 			panic(err)
 		}
 		loadedFile := shared.Attempt("Generator.loadBeatmapFile", func() (*osbtk.LoadBeatmapResult, error) {
-			value, _, err := sb.Generator.LoadBeatmapFile(ctx, options.PathOptions{Path: osuPath})
+			value, _, err := sb.LoadBeatmapFile(ctx, options.PathOptions{Path: osuPath})
 			return value, err
 		})
-		beatmapCount, _, err := sb.Generator.BeatmapCount(ctx)
+		beatmapCount, _, err := sb.BeatmapCount(ctx)
 		if err != nil {
 			panic(err)
 		}
-		beatmaps, _, err := sb.Generator.Beatmaps(ctx)
+		beatmaps, _, err := sb.Beatmaps(ctx)
 		if err != nil {
 			panic(err)
 		}
-		selected, _, err := sb.Generator.SelectBeatmap(ctx, options.BeatmapNameOptions{Name: "Normal"})
+		selected, _, err := sb.SelectBeatmap(ctx, options.BeatmapNameOptions{Name: "Normal"})
 		if err != nil {
 			panic(err)
 		}
-		beatmap, _, err := sb.Generator.GetBeatmap(ctx, options.BeatmapNameOptions{Name: "Normal"})
+		beatmap, _, err := sb.GetBeatmap(ctx, options.BeatmapNameOptions{Name: "Normal"})
 		if err != nil {
 			panic(err)
 		}
-		activeBeatmap, _, err := sb.Generator.Beatmap(ctx)
+		activeBeatmap, _, err := sb.Beatmap(ctx)
 		if err != nil {
 			panic(err)
 		}
-		hitObjects, _, err := sb.Generator.HitObjects(ctx)
+		hitObjects, _, err := sb.HitObjects(ctx)
 		if err != nil {
 			panic(err)
 		}
-		controlPoints, _, err := sb.Generator.ControlPoints(ctx)
+		controlPoints, _, err := sb.ControlPoints(ctx)
 		if err != nil {
 			panic(err)
 		}
-		timingPoints, _, err := sb.Generator.TimingPoints(ctx)
+		timingPoints, _, err := sb.TimingPoints(ctx)
 		if err != nil {
 			panic(err)
 		}
-		timingTicks, _, err := sb.Generator.TimingTicks(ctx, options.TimingTickSpanOptions{
+		timingTicks, _, err := sb.TimingTicks(ctx, options.TimingTickSpanOptions{
 			StartTime: 0, EndTime: 2000, SnapDivisor: 4,
 		})
 		if err != nil {
 			panic(err)
 		}
-		timingPointAt, _, err := sb.Generator.TimingPointAt(ctx, options.TimeOptions{Time: 1000})
+		timingPointAt, _, err := sb.TimingPointAt(ctx, options.TimeOptions{Time: 1000})
 		if err != nil {
 			panic(err)
 		}
-		controlPointAt, _, err := sb.Generator.ControlPointAt(ctx, options.TimeOptions{Time: 1000})
+		controlPointAt, _, err := sb.ControlPointAt(ctx, options.TimeOptions{Time: 1000})
 		if err != nil {
 			panic(err)
 		}

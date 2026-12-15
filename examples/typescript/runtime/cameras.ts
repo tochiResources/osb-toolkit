@@ -4,12 +4,11 @@
 //   yarn tsx examples/typescript/runtime/cameras.ts
 
 import { Camera2d, Camera3d, nativeConfiguration } from '@tochii/osb-sdk-js';
-import { Camera2dAPI, Camera3dAPI } from '@tochii/osb-sdk-js/lib';
 
 async function main(): Promise<void> {
   const configuration = nativeConfiguration();
 
-  const camera2d = new Camera2d(new Camera2dAPI(configuration));
+  const camera2d = new Camera2d(configuration);
   const camera2dValue = await camera2d.create();
   const camera2dState = await camera2d.stateAt({
     camera: {
@@ -21,7 +20,7 @@ async function main(): Promise<void> {
     time: 0,
   });
 
-  const camera3d = new Camera3d(new Camera3dAPI(configuration));
+  const camera3d = new Camera3d(configuration);
   const camera3dValue = await camera3d.create();
   const camera3dState = await camera3d.stateAt({ camera: camera3dValue, time: 0 });
   const screen = await camera3d.toScreenSpace({

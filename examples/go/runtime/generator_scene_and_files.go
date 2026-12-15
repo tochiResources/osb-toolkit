@@ -13,6 +13,7 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
@@ -29,85 +30,85 @@ func main() {
 		panic(err)
 	}
 
-	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
-		generated, _, err := sb.Generator.Generate(ctx)
+		generated, _, err := sb.Generate(ctx)
 		if err != nil {
 			panic(err)
 		}
-		layerHandle, _, err := sb.Generator.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+		layerHandle, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
-		groupHandle, _, err := sb.Generator.CreateGroup(ctx, options.GeneratorGroupOptions{
-			Parent: osbtk.LayerHandle{Layer: layerHandle},
+		groupHandle, _, err := sb.CreateGroup(ctx, options.GeneratorGroupOptions{
+			Parent: osbtk.LayerHandle{Layer: layerHandle.Handle()},
 		})
 		if err != nil {
 			panic(err)
 		}
 		overlay := osbtk.OSBLAYER_OVERLAY
-		createdLayer, _, err := sb.Generator.GetLayer(ctx, options.LayerHandleOptions{
+		createdLayer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{
 			Name:     shared.Ptr("Lyrics"),
 			OsbLayer: &overlay,
 		})
 		if err != nil {
 			panic(err)
 		}
-		gotLayer, _, err := sb.Generator.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Lyrics")})
+		gotLayer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Lyrics")})
 		if err != nil {
 			panic(err)
 		}
-		imported, _, err := sb.Generator.ImportOsb(ctx, options.TextOptions{
+		imported, _, err := sb.ImportOsb(ctx, options.TextOptions{
 			Text: "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n",
 		})
 		if err != nil {
 			panic(err)
 		}
-		storyboard, _, err := sb.Generator.Storyboard(ctx)
+		storyboard, _, err := sb.Storyboard(ctx)
 		if err != nil {
 			panic(err)
 		}
-		spriteCount, _, err := sb.Generator.SpriteCount(ctx)
+		spriteCount, _, err := sb.SpriteCount(ctx)
 		if err != nil {
 			panic(err)
 		}
-		audioDuration, _, err := sb.Generator.AudioDuration(ctx)
+		audioDuration, _, err := sb.AudioDuration(ctx)
 		if err != nil {
 			panic(err)
 		}
-		generatorFftFrequency, _, err := sb.Generator.GetFftFrequency(ctx, options.FftFrequencyOptions{
+		generatorFftFrequency, _, err := sb.GetFftFrequency(ctx, options.FftFrequencyOptions{
 			CustomFrequency: shared.Ptr(1000.0),
 		})
 		if err != nil {
 			panic(err)
 		}
 		mapset := shared.Attempt("Generator.loadMapset", func() (*osbtk.BeatmapsResult, error) {
-			value, _, err := sb.Generator.LoadMapset(ctx, options.PathOptions{Path: root})
+			value, _, err := sb.LoadMapset(ctx, options.PathOptions{Path: root})
 			return value, err
 		})
 		mapsetFile := shared.Attempt("Generator.readMapsetFile", func() (string, error) {
-			value, _, err := sb.Generator.ReadMapsetFile(ctx, options.PathOptions{Path: "map.osu"})
+			value, _, err := sb.ReadMapsetFile(ctx, options.PathOptions{Path: "map.osu"})
 			return value, err
 		})
 		mapsetBitmap := shared.Attempt("Generator.getMapsetBitmap", func() (*osbtk.BitmapInfo, error) {
-			value, _, err := sb.Generator.GetMapsetBitmap(ctx, options.PathOptions{Path: "bg.png"})
+			value, _, err := sb.GetMapsetBitmap(ctx, options.PathOptions{Path: "bg.png"})
 			return value, err
 		})
 		projectBitmap := shared.Attempt("Generator.getProjectBitmap", func() (*osbtk.BitmapInfo, error) {
-			value, _, err := sb.Generator.GetProjectBitmap(ctx, options.PathOptions{Path: projectFile})
+			value, _, err := sb.GetProjectBitmap(ctx, options.PathOptions{Path: projectFile})
 			return value, err
 		})
 		anyBitmap := shared.Attempt("Generator.getBitmap", func() (*osbtk.BitmapInfo, error) {
-			value, _, err := sb.Generator.GetBitmap(ctx, options.PathOptions{Path: projectFile})
+			value, _, err := sb.GetBitmap(ctx, options.PathOptions{Path: projectFile})
 			return value, err
 		})
 
 		shared.Print(map[string]any{
 			"generated":             len(generated.Layers),
-			"groupHandle":           groupHandle,
-			"layerHandle":           layerHandle,
-			"createdLayer":          createdLayer,
-			"gotLayer":              gotLayer,
+			"groupHandle":           groupHandle.Handle(),
+			"layerHandle":           layerHandle.Handle(),
+			"createdLayer":          createdLayer.Handle(),
+			"gotLayer":              gotLayer.Handle(),
 			"imported":              imported,
 			"storyboard":            len(storyboard.Layers),
 			"spriteCount":           spriteCount,

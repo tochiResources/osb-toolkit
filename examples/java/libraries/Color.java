@@ -46,7 +46,7 @@ public final class Color {
 
     public static void main(String[] args) throws Exception {
         var color =
-                new moe.tochi.osbtk.client.core.Color(new ColorAPI(Examples.statelessClient()));
+                new moe.tochi.osbtk.client.core.Color(Examples.statelessClient());
         Color4 rgb = Examples.rgb();
         Channel2d channel = Examples.colorChannel();
         List<ColorStopInput> stops =

@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import OSU, attempt, create_temp_root, remove_tree, write_text
 
-from osbtk import Runtime, StoryboardOptions, create_storyboard
+from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.client.options import (
     FftFrequencyOptions,
     GeneratorContextOptions,
@@ -31,8 +31,8 @@ def main() -> None:
     project_file = root / "project.txt"
     write_text(project_file, "project metadata")
 
-    def author(sb: Runtime) -> None:
-        generator = sb.generator
+    def author(sb: Generator) -> None:
+        generator = sb
         generator.configure_context(
             GeneratorContextOptions(
                 projectPath=str(root),
@@ -41,14 +41,14 @@ def main() -> None:
             )
         )
         generated = generator.generate()
-        layer_handle = generator.get_layer("Foreground")
+        layer_handle = generator.get_layer("Foreground").handle
         group_handle = generator.create_group(
             GeneratorGroupOptions(parent=LayerHandle(layer=layer_handle))
-        )
+        ).handle
         created_layer = generator.get_layer(
             LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.OVERLAY)
-        )
-        got_layer = generator.get_layer(created_layer)
+        ).handle
+        got_layer = generator.get_layer(created_layer).handle
         imported = generator.import_osb(
             TextOptions(
                 text='[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n'

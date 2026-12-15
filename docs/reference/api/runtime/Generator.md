@@ -280,8 +280,8 @@ Create a 2D or 3D camera reference value for use in a scene.
 Create an anonymous nested child group beneath the specified parent layer or group.
 
 ```ts
-createGroup(parent: LayerHandle): number
-createGroup(options: GeneratorGroupOptions): number
+createGroup(parent: LayerHandle): Group
+createGroup(options: GeneratorGroupOptions): Group
 ```
 
 **Options — `GeneratorGroupOptions`**
@@ -604,11 +604,11 @@ Query the FFT frequency for an audio path or custom override.
 Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 
 ```ts
-getLayer(name: string): number
-getLayer(name: string, osbLayer: OsbLayer | null): number
-getLayer(index: number): number
-getLayer(index: number, osbLayer: OsbLayer | null): number
-getLayer(options: LayerHandleOptions): number
+getLayer(name: string): Layer
+getLayer(name: string, osbLayer: OsbLayer | null): Layer
+getLayer(index: number): Layer
+getLayer(index: number, osbLayer: OsbLayer | null): Layer
+getLayer(options: LayerHandleOptions): Layer
 ```
 
 **Options — `LayerHandleOptions`**
@@ -721,9 +721,9 @@ Locate a generator layer, sprite, node, scene or camera by index or name.
 Find a storyboard sprite by global index or name across all layers.
 
 ```ts
-getSprite(index: number): Handle
-getSprite(name: string): Handle
-getSprite(options: GeneratorObjectOptions): Handle
+getSprite(index: number): Sprite
+getSprite(name: string): Sprite
+getSprite(options: GeneratorObjectOptions): Sprite
 ```
 
 **Options — `GeneratorObjectOptions`**

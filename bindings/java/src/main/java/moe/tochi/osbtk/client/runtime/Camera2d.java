@@ -1,26 +1,33 @@
 package moe.tochi.osbtk.client.runtime;
 
+import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Camera2dAPI;
-import moe.tochi.osbtk.model.Camera2dInput;
-import moe.tochi.osbtk.model.Camera2dState;
-import moe.tochi.osbtk.model.Camera2dStateRequest;
-import moe.tochi.osbtk.client.Camera2dStateOptions;
 import java.util.List;
 
 /**
  * The OsbClient `Camera2d` client.
  */
-public final class Camera2d {
-    private final Camera2dAPI api;
+public class Camera2d extends moe.tochi.osbtk.client.base.runtime.Camera2d implements AutoCloseable {
+    /**
+     * Creates a new `Camera2d` client.
+     */
+    public Camera2d() {
+        this(ClientSessions.stateless(null));
+    }
 
     /**
-     * Creates a Camera2d OsbClient.
-     *
-     * @param api the Camera2d API
+     * Creates a new `Camera2d` client using the given API client.
      */
-    public Camera2d(Camera2dAPI api) {
-        this.api = api;
+    public Camera2d(ApiClient apiClient) {
+        this(ClientSessions.stateless(apiClient));
+    }
+
+    private Camera2d(ClientLease lease) {
+        super(new Camera2dAPI(lease.apiClient()));
+        initializeClient(lease);
     }
 
     /**
@@ -33,37 +40,4 @@ public final class Camera2d {
         return value instanceof Camera2d;
     }
 
-    /**
-     * Create an empty 2D camera value to keyframe in a scene.
-     *
-     * @return A new 2D camera value
-     */
-    public moe.tochi.osbtk.model.Camera2dInput create() throws ApiException {
-        return api.create();
-    }
-
-    /**
-     * Sample a 2D camera's position, zoom and rotation at a time.
-     *
-     * @param camera The camera to sample.
-     * @param time The sample time in milliseconds.
-     *
-     * @return The sampled 2D camera
-     */
-    public moe.tochi.osbtk.model.Camera2dState stateAt(Camera2dInput camera, Double time) throws ApiException {
-        return stateAt(Camera2dStateOptions.builder().camera(camera).time(time).build());
-    }
-
-    /**
-     * Sample a 2D camera's position, zoom and rotation at a time.
-     *
-     * @param options A request to sample a 2D camera.
-     *
-     * @return The sampled 2D camera
-     */
-    public moe.tochi.osbtk.model.Camera2dState stateAt(Camera2dStateOptions options) throws ApiException {
-        return api.stateAt(new Camera2dStateRequest()
-            .camera(options.camera)
-            .time(options.time));
-    }
 }

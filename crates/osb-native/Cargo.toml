@@ -1,6 +1,6 @@
 [package]
 name = "osb-native"
-description = "C ABI (cdylib) exposing the osbTK 3D bake for C# P/Invoke and other native consumers (M14i)."
+description = "C ABI (cdylib) exposing the osbTK sdk for C# P/Invoke and other native consumers."
 version = "0.1.0"
 edition = "2021"
 license = "MIT"

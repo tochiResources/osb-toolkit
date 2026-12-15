@@ -21,11 +21,11 @@ public final class Scene3d {
     public static void main(String[] args) throws Exception {
         var scene3d =
                 new moe.tochi.osbtk.client.runtime.Scene3d(
-                        new Scene3dAPI(Examples.statelessClient()));
+                        Examples.statelessClient());
         Node3dInput node = scene3d.createNode(OsbLayer.FOREGROUND, "root3d");
         var generator =
                 new moe.tochi.osbtk.client.runtime.Generator(
-                        new GeneratorAPI(Examples.statelessClient()));
+                        Examples.statelessClient());
         Node3dInput sprite =
                 generator.createSprite(
                                 GeneratorSpriteCreateOptions.builder()

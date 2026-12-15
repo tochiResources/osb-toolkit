@@ -3,18 +3,16 @@
 // Package clientkit composes the generated OsbClient clients over the native
 // bridge. The root osbtk package cannot import its own client subpackages (they
 // import the generated models from the root), so this subpackage is the
-// composed OsbClient surface: one Client for the stateless libraries and one
-// Runtime that resolves handle-bound Layer/Sprite values.
+// composed OsbClient surface: one Client for the stateless libraries and a
+// scoped CreateStoryboard helper around the generated runtime Generator.
 package clientkit
 
 import (
-	"context"
 	"errors"
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	core "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/core"
 	libraries "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/libraries"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 )
 
@@ -115,55 +113,52 @@ type Client struct {
 
 // New builds the stateless client over the native bridge.
 func New() (*Client, error) {
-	api, err := osbtk.Client()
-	if err != nil {
-		return nil, err
-	}
+	session := osbtk.NewStatelessSession(nil)
 	return &Client{
-		API:             api,
-		Core:            core.NewCore(api.CoreAPI),
-		Color:           core.NewColor(api.ColorAPI),
-		Command:         core.NewCommand(api.CommandAPI),
-		Curve:           core.NewCurve(api.CurveAPI),
-		Easing:          core.NewEasing(api.EasingAPI),
-		Keyframe:        core.NewKeyframe(api.KeyframeAPI),
-		Origin:          core.NewOrigin(api.OriginAPI),
-		Parsing:         core.NewParsing(api.ParsingAPI),
-		Timeline:        core.NewTimeline(api.TimelineAPI),
-		Animation:       osbClientRuntime.NewAnimation(api.AnimationAPI, 0, 0),
-		Audio:           osbClientRuntime.NewAudio(api.AudioAPI),
-		Beatmap:         osbClientRuntime.NewBeatmap(api.BeatmapAPI),
-		Camera2d:        osbClientRuntime.NewCamera2d(api.Camera2dAPI),
-		Camera3d:        osbClientRuntime.NewCamera3d(api.Camera3dAPI),
-		ControlPoint:    osbClientRuntime.NewControlPoint(api.ControlPointAPI),
-		Generator:       osbClientRuntime.NewGenerator(api.GeneratorAPI),
-		Group:           osbClientRuntime.NewGroup(api.GroupAPI, api.SpriteAPI, 0),
-		Helpers:         osbClientRuntime.NewHelpers(api.HelpersAPI),
-		Line2d:          osbClientRuntime.NewLine2d(api.Line2dAPI),
-		Line3d:          osbClientRuntime.NewLine3d(api.Line3dAPI),
-		Mesh2d:          osbClientRuntime.NewMesh2d(api.Mesh2dAPI),
-		Mesh3d:          osbClientRuntime.NewMesh3d(api.Mesh3dAPI),
-		Node2d:          osbClientRuntime.NewNode2d(api.Node2dAPI),
-		Node3d:          osbClientRuntime.NewNode3d(api.Node3dAPI),
-		Object2d:        osbClientRuntime.NewObject2d(api.Object2dAPI),
-		Object3d:        osbClientRuntime.NewObject3d(api.Object3dAPI),
-		Sample:          osbClientRuntime.NewSample(api.SampleAPI),
-		Scene2d:         osbClientRuntime.NewScene2d(api.Scene2dAPI),
-		Scene3d:         osbClientRuntime.NewScene3d(api.Scene3dAPI),
-		TimelineContext: osbClientRuntime.NewTimelineContext(api.TimelineContextAPI),
-		Triangle2d:      osbClientRuntime.NewTriangle2d(api.Triangle2dAPI),
-		Triangle3d:      osbClientRuntime.NewTriangle3d(api.Triangle3dAPI),
-		World:           osbClientRuntime.NewWorld(api.WorldAPI),
-		Diagnostics:     libraries.NewDiagnostics(api.DiagnosticsAPI),
-		Image:           libraries.NewImage(api.ImageAPI),
-		ImageGen:        libraries.NewImageGen(api.ImageGenAPI),
-		Loop:            libraries.NewLoop(api.LoopAPI),
-		Media:           libraries.NewMedia(api.MediaAPI),
-		Optimize:        libraries.NewOptimize(api.OptimizeAPI),
-		Orientation:     libraries.NewOrientation(api.OrientationAPI),
-		Procedural:      libraries.NewProcedural(api.ProceduralAPI),
-		Subdivision:     libraries.NewSubdivision(api.SubdivisionAPI),
-		Text:            libraries.NewText(api.TextAPI),
+		API: session.API,
+		Core: core.NewCoreWithSession(session, false),
+		Color: core.NewColorWithSession(session, false),
+		Command: core.NewCommandWithSession(session, false),
+		Curve: core.NewCurveWithSession(session, false),
+		Easing: core.NewEasingWithSession(session, false),
+		Keyframe: core.NewKeyframeWithSession(session, false),
+		Origin: core.NewOriginWithSession(session, false),
+		Parsing: core.NewParsingWithSession(session, false),
+		Timeline: core.NewTimelineWithSession(session, false),
+		Animation: osbClientRuntime.NewAnimationWithSession(session, 0, 0, false),
+		Audio: osbClientRuntime.NewAudioWithSession(session, false),
+		Beatmap: osbClientRuntime.NewBeatmapWithSession(session, false),
+		Camera2d: osbClientRuntime.NewCamera2dWithSession(session, false),
+		Camera3d: osbClientRuntime.NewCamera3dWithSession(session, false),
+		ControlPoint: osbClientRuntime.NewControlPointWithSession(session, false),
+		Generator: osbClientRuntime.NewGeneratorWithSession(session, false),
+		Group: osbClientRuntime.NewGroupWithSession(session, 0, false),
+		Helpers: osbClientRuntime.NewHelpersWithSession(session, false),
+		Line2d: osbClientRuntime.NewLine2dWithSession(session, false),
+		Line3d: osbClientRuntime.NewLine3dWithSession(session, false),
+		Mesh2d: osbClientRuntime.NewMesh2dWithSession(session, false),
+		Mesh3d: osbClientRuntime.NewMesh3dWithSession(session, false),
+		Node2d: osbClientRuntime.NewNode2dWithSession(session, false),
+		Node3d: osbClientRuntime.NewNode3dWithSession(session, false),
+		Object2d: osbClientRuntime.NewObject2dWithSession(session, false),
+		Object3d: osbClientRuntime.NewObject3dWithSession(session, false),
+		Sample: osbClientRuntime.NewSampleWithSession(session, 0, 0, false),
+		Scene2d: osbClientRuntime.NewScene2dWithSession(session, false),
+		Scene3d: osbClientRuntime.NewScene3dWithSession(session, false),
+		TimelineContext: osbClientRuntime.NewTimelineContextWithSession(session, false),
+		Triangle2d: osbClientRuntime.NewTriangle2dWithSession(session, false),
+		Triangle3d: osbClientRuntime.NewTriangle3dWithSession(session, false),
+		World: osbClientRuntime.NewWorldWithSession(session, false),
+		Diagnostics: libraries.NewDiagnosticsWithSession(session, false),
+		Image: libraries.NewImageWithSession(session, false),
+		ImageGen: libraries.NewImageGenWithSession(session, false),
+		Loop: libraries.NewLoopWithSession(session, false),
+		Media: libraries.NewMediaWithSession(session, false),
+		Optimize: libraries.NewOptimizeWithSession(session, false),
+		Orientation: libraries.NewOrientationWithSession(session, false),
+		Procedural: libraries.NewProceduralWithSession(session, false),
+		Subdivision: libraries.NewSubdivisionWithSession(session, false),
+		Text: libraries.NewTextWithSession(session, false),
 	}, nil
 }
 
@@ -177,14 +172,14 @@ type StoryboardOptions = osbtk.StoryboardOptions
 
 // CreateStoryboard creates a runtime, runs callback with it and closes the
 // runtime afterwards, including when callback returns an error or panics.
-func CreateStoryboard(callback func(*Runtime) error) error {
+func CreateStoryboard(callback func(*osbClientRuntime.Generator) error) error {
 	return CreateStoryboardWithOptions(osbtk.DefaultStoryboardOptions(), callback)
 }
 
 // CreateStoryboardWithOptions creates a runtime with options, runs callback
 // with it and closes the runtime afterwards unless options.Dispose is false,
 // including when callback returns an error or panics.
-func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*Runtime) error) error {
+func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*osbClientRuntime.Generator) error) error {
 	if callback == nil {
 		return errors.New("osbtk: createStoryboard requires a callback")
 	}
@@ -196,7 +191,7 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*Runti
 	if height == 0 {
 		height = 480
 	}
-	instance, err := NewRuntime(width, height)
+	instance, err := osbClientRuntime.NewGenerator(nil, width, height)
 	if err != nil {
 		return err
 	}
@@ -204,80 +199,4 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*Runti
 		defer instance.Close()
 	}
 	return callback(instance)
-}
-
-// Runtime is a live storyboard runtime with the OsbClient generator/audio clients
-// and helpers that bind Layer/Sprite handles.
-type Runtime struct {
-	// Runtime is the underlying native runtime.
-	*osbtk.Runtime
-
-	// Audio is the runtime-bound Audio OsbClient.
-	Audio *osbClientRuntime.Audio
-	// Generator is the runtime-bound Generator OsbClient.
-	Generator *osbClientRuntime.Generator
-
-	layers     *osbtk.LayerService
-	groups     *osbtk.GroupService
-	sprites    *osbtk.SpriteService
-	animations *osbtk.AnimationService
-	samples    *osbtk.SampleService
-}
-
-var _ Disposable = (*Runtime)(nil)
-
-// NewRuntime creates a runtime of the given storyboard resolution.
-func NewRuntime(width, height float64) (*Runtime, error) {
-	instance, err := osbtk.NewRuntime(width, height)
-	if err != nil {
-		return nil, err
-	}
-	return &Runtime{
-		Runtime:    instance,
-		Audio:      osbClientRuntime.NewAudio(instance.Audio()),
-		Generator:  osbClientRuntime.NewGenerator(instance.Generator()),
-		layers:     instance.LayerAPI(),
-		groups:     instance.Group(),
-		sprites:    instance.Sprite(),
-		animations: instance.Animation(),
-		samples:    instance.Sample(),
-	}, nil
-}
-
-// GetLayer resolves (creating on first use) a layer by name or looks one up by
-// index, binding its handle to the OsbClient layer facade.
-func (r *Runtime) GetLayer(value any, osbLayer ...osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
-	options := osbClient.LayerHandleOptions{}
-	switch typed := value.(type) {
-	case string:
-		if typed == "" {
-			return nil, errors.New("osbtk: layer name is required")
-		}
-		options.Name = &typed
-	case int:
-		index := int32(typed)
-		options.Index = &index
-	case int32:
-		options.Index = &typed
-	default:
-		return nil, errors.New("osbtk: layer name or index is required")
-	}
-	if len(osbLayer) > 0 {
-		options.OsbLayer = &osbLayer[0]
-	}
-	handle, _, err := r.Generator.GetLayer(context.Background(), options)
-	if err != nil {
-		return nil, err
-	}
-	return osbClientRuntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
-}
-
-// Group binds an existing group handle.
-func (r *Runtime) Group(handle int32) *osbClientRuntime.Group {
-	return osbClientRuntime.NewGroupWithServices(r.groups, r.sprites, handle, r.animations, r.samples)
-}
-
-// Sprite binds an existing layer/sprite handle pair.
-func (r *Runtime) Sprite(layer, sprite int32) *osbClientRuntime.Sprite {
-	return osbClientRuntime.NewSprite(r.sprites, layer, sprite)
 }

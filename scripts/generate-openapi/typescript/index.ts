@@ -1,5 +1,6 @@
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -30,9 +31,12 @@ export function generateTypeScript(): void {
         'npmName=@tochii/osb-sdk-js,npmVersion=0.1.0,supportsES6=true,typescriptThreePlus=true,useSingleRequestParameter=false,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
     });
 
+    const bridgePath = join(targets.typescript, 'bridge.ts');
+    const bridgeSource = existsSync(bridgePath) ? readFileSync(bridgePath, 'utf8') : undefined;
     rmSync(targets.typescript, { recursive: true, force: true });
     mkdirSync(targets.typescript, { recursive: true });
     cpSync(join(out, 'src'), targets.typescript, { recursive: true });
+    if (bridgeSource !== undefined) writeFileSync(bridgePath, bridgeSource, 'utf8');
     // The generator names each operation's parameter interface after the
     // method alone (`InfoRequest`), which collides when two classes share a
     // method name (e.g. `Image.info` and `Media.info`). The generator has

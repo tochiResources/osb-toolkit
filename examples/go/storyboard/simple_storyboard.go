@@ -24,7 +24,7 @@ import (
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
 		client, err := clientkit.New()
 		if err != nil {
@@ -37,7 +37,7 @@ func main() {
 			}
 		}
 
-		background, err := sb.GetLayer("Background")
+		background, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Background")})
 		if err != nil {
 			panic(err)
 		}
@@ -65,7 +65,7 @@ func main() {
 			EndValue:   shared.Ptr(shared.VectorCommandValue(320, 235)),
 		})
 
-		foreground, err := sb.GetLayer("Foreground")
+		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
@@ -166,7 +166,7 @@ func main() {
 			panic(err)
 		}
 
-		group, err := sb.GetLayer("Group")
+		group, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Group")})
 		if err != nil {
 			panic(err)
 		}
@@ -208,11 +208,11 @@ func main() {
 			CubicBezier: osbtk.NewCubicBezierEasing(0.42, 0, 0.58, 1),
 		})
 
-		storyboard, _, err := sb.Generator.Storyboard(ctx)
+		storyboard, _, err := sb.Storyboard(ctx)
 		if err != nil {
 			panic(err)
 		}
-		spriteCount, _, err := sb.Generator.SpriteCount(ctx)
+		spriteCount, _, err := sb.SpriteCount(ctx)
 		if err != nil {
 			panic(err)
 		}
@@ -243,11 +243,11 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		loaded, _, err := sb.Generator.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
+		loaded, _, err := sb.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
 		if err != nil {
 			panic(err)
 		}
-		beatmapCount, _, err := sb.Generator.BeatmapCount(ctx)
+		beatmapCount, _, err := sb.BeatmapCount(ctx)
 		if err != nil {
 			panic(err)
 		}

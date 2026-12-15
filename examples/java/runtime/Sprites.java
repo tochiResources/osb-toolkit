@@ -21,7 +21,6 @@ import moe.tochi.osbtk.model.SpriteCommandStats;
 import moe.tochi.osbtk.model.SpriteCommandsResult;
 import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.SpriteState;
-import moe.tochi.osbtk.model.StartTriggerGroupRequest;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import moe.tochi.osbtk.model.TimeRangeResult;
 import moe.tochi.osbtk.model.Vector2;
@@ -36,10 +35,7 @@ public final class Sprites {
                 StoryboardOptions.builder().width(640.0).height(480.0).build(),
                 sb -> {
                     Layer foreground =
-                            new Layer(
-                                    sb.layerApi(),
-                                    sb.sprite(),
-                                    sb.generator().getLayer("Foreground"));
+                            sb.getLayer("Foreground");
                     Sprite sprite =
                             foreground.createSprite(
                                     "sb/dot.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(240.0));
@@ -91,15 +87,7 @@ public final class Sprites {
                     sprite.startLoopGroup(1000.0, 2.0);
                     sprite.fade(0.0, 1.0);
                     sprite.endGroup();
-                    sb.sprite()
-                            .startTriggerGroup(
-                                    new StartTriggerGroupRequest()
-                                            .name("Passing")
-                                            .startTime(1000.0)
-                                            .endTime(2000.0)
-                                            .group(1)
-                                            .layer(baseInfo.getLayer())
-                                            .sprite(baseInfo.getSprite()));
+                    sprite.startTriggerGroup("Passing", 1000.0, 2000.0, 1);
                     sprite.fade(0.0, 1.0);
                     sprite.endGroup();
 

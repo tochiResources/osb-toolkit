@@ -29,10 +29,10 @@ public final class Scene2d {
     public static void main(String[] args) throws Exception {
         ApiClient client = Examples.statelessClient();
         var scene2d =
-                new moe.tochi.osbtk.client.runtime.Scene2d(new Scene2dAPI(client));
+                new moe.tochi.osbtk.client.runtime.Scene2d(client);
         Node2dInput root = scene2d.createNode(OsbLayer.FOREGROUND, "root");
         var generator =
-                new moe.tochi.osbtk.client.runtime.Generator(new GeneratorAPI(client));
+                new moe.tochi.osbtk.client.runtime.Generator(client);
         Node2dInput sprite =
                 generator.createSprite(
                                 GeneratorSpriteCreateOptions.builder()
@@ -43,7 +43,7 @@ public final class Scene2d {
                         .getNode2d();
         Camera2dInput camera = scene2d.createCamera();
         Node2dInput line =
-                new moe.tochi.osbtk.client.runtime.Line2d(new Line2dAPI(client))
+                new moe.tochi.osbtk.client.runtime.Line2d(client)
                         .create(
                                 Line2dCreateOptions.builder()
                                         .texturePath("sb/line.png")
@@ -51,7 +51,7 @@ public final class Scene2d {
                                         .bitmapSize(List.of(100.0, 100.0))
                                         .build());
         Node2dInput triangle =
-                new moe.tochi.osbtk.client.runtime.Triangle2d(new Triangle2dAPI(client))
+                new moe.tochi.osbtk.client.runtime.Triangle2d(client)
                         .create(
                                 Triangle2dCreateOptions.builder()
                                         .texturePath("sb/tri.png")
@@ -59,7 +59,7 @@ public final class Scene2d {
                                         .bitmapSize(List.of(100.0, 100.0))
                                         .build());
         Node2dInput mesh =
-                new moe.tochi.osbtk.client.runtime.Mesh2d(new Mesh2dAPI(client))
+                new moe.tochi.osbtk.client.runtime.Mesh2d(client)
                         .create(
                                 Mesh2dCreateOptions.builder()
                                         .texturePath("sb/mesh.png")

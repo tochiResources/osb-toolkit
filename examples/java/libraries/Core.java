@@ -18,7 +18,7 @@ public final class Core {
 
     public static void main(String[] args) throws Exception {
         var core =
-                new moe.tochi.osbtk.client.core.Core(new CoreAPI(Examples.statelessClient()));
+                new moe.tochi.osbtk.client.core.Core(Examples.statelessClient());
         String version = core.version();
         double eased = core.applyEasing(Easing.IN_QUAD, 0.5);
         double customEased =

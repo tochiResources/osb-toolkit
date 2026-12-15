@@ -12,7 +12,6 @@ import {
   nativeConfiguration,
   osb,
 } from '@tochii/osb-sdk-js';
-import { BeatmapAPI, ControlPointAPI } from '@tochii/osb-sdk-js/lib';
 
 import { OSU, attempt, createTempRoot } from '../shared/helpers';
 
@@ -22,28 +21,28 @@ async function main(): Promise<void> {
   osb.io.writeText(osuPath, OSU);
   try {
     await createStoryboard({ width: 640, height: 480 }, async sb => {
-      const loaded = await sb.generator.loadBeatmap({ text: OSU });
+      const loaded = await sb.loadBeatmap({ text: OSU });
       const loadedFile = await attempt('Generator.loadBeatmapFile', () =>
-        sb.generator.loadBeatmapFile(osuPath)
+        sb.loadBeatmapFile(osuPath)
       );
-      const beatmapCount = await sb.generator.beatmapCount();
-      const beatmaps = await sb.generator.beatmaps();
-      const selected = await sb.generator.selectBeatmap('Normal');
-      const beatmap = await sb.generator.getBeatmap('Normal');
-      const activeBeatmap = await sb.generator.beatmap();
-      const hitObjects = await sb.generator.hitObjects();
-      const controlPoints = await sb.generator.controlPoints();
-      const timingPoints = await sb.generator.timingPoints();
-      const timingTicks = await sb.generator.timingTicks({
+      const beatmapCount = await sb.beatmapCount();
+      const beatmaps = await sb.beatmaps();
+      const selected = await sb.selectBeatmap('Normal');
+      const beatmap = await sb.getBeatmap('Normal');
+      const activeBeatmap = await sb.beatmap();
+      const hitObjects = await sb.hitObjects();
+      const controlPoints = await sb.controlPoints();
+      const timingPoints = await sb.timingPoints();
+      const timingTicks = await sb.timingTicks({
         startTime: 0,
         endTime: 2000,
         snapDivisor: 4,
       });
-      const timingPointAt = await sb.generator.timingPointAt(1000);
-      const controlPointAt = await sb.generator.controlPointAt(1000);
+      const timingPointAt = await sb.timingPointAt(1000);
+      const controlPointAt = await sb.controlPointAt(1000);
 
       const configuration = nativeConfiguration();
-      const beatmapClient = new BeatmapClient(new BeatmapAPI(configuration));
+      const beatmapClient = new BeatmapClient(configuration);
       const beatmapInfo = await beatmapClient.info({ beatmap });
       const beatmapDifficulty = await beatmapClient.difficultyRange({
         difficulty: 5,
@@ -66,7 +65,7 @@ async function main(): Promise<void> {
         snapDivisor: 4,
       });
 
-      const controlPointClient = new ControlPointClient(new ControlPointAPI(configuration));
+      const controlPointClient = new ControlPointClient(configuration);
       const controlPoint = beatmap.timingPoints[0]!;
       const cpBpm = await controlPointClient.bpm({ controlPoint });
       const cpInherited = await controlPointClient.isInherited({ controlPoint });

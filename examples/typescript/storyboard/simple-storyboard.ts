@@ -14,14 +14,14 @@ import {
   OsbLoopType,
   OsbOrigin,
   Parsing,
-  type Runtime,
+  type Generator,
   createStoryboard,
   osb,
 } from '@tochii/osb-sdk-js';
 
 import { OSU } from '../shared/helpers';
 
-async function author(sb: Runtime): Promise<void> {
+async function author(sb: Generator): Promise<void> {
   const background = await sb.getLayer('Background');
   const backdrop = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
     x: 320,
@@ -93,8 +93,8 @@ async function main(): Promise<void> {
     await author(sb);
 
     // Inspect the live model and helper-created handles.
-    const storyboard = await sb.generator.storyboard();
-    const spriteCount = await sb.generator.spriteCount();
+    const storyboard = await sb.storyboard();
+    const spriteCount = await sb.spriteCount();
     const report = await osb.diagnostics.diagnoseStoryboard(storyboard);
 
     // Lossless `.osb` export from the live model.
@@ -108,8 +108,8 @@ async function main(): Promise<void> {
     // Round-trip `.osu` text through the parser/exporter, and load it into the
     // live generator context.
     const beatmap = await Parsing.parseOsu({ text: OSU });
-    const loaded = await sb.generator.loadBeatmap({ text: OSU });
-    const beatmapCount = await sb.generator.beatmapCount();
+    const loaded = await sb.loadBeatmap({ text: OSU });
+    const beatmapCount = await sb.beatmapCount();
 
     // Write the generated `.osb` with the toolkit IO surface.
     const outputPath = join(tmpdir(), 'osbtk-simple-storyboard.osb');

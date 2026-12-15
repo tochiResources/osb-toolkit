@@ -1,16 +1,5 @@
 import { nativeConfiguration } from '../interceptor';
-import {
-  ColorAPI,
-  CommandAPI,
-  Configuration,
-  CoreAPI,
-  CurveAPI,
-  EasingAPI,
-  KeyframeAPI,
-  OriginAPI,
-  ParsingAPI,
-  TimelineAPI,
-} from '../lib';
+import { Configuration } from '../lib';
 import {
   Color as ColorClient,
   Command as CommandClient,
@@ -44,17 +33,17 @@ export type { FetchAPI } from '../lib/runtime';
 
 /** Builds the `Core` surface over a transport (defaults to the native bridge). */
 export function createCore(configuration: Configuration = nativeConfiguration()): CoreClient {
-  return new CoreClient(new CoreAPI(configuration));
+  return new CoreClient(configuration);
 }
 
 /** Builds the `Curve` surface over a transport (defaults to the native bridge). */
 export function createCurve(configuration: Configuration = nativeConfiguration()): CurveClient {
-  return new CurveClient(new CurveAPI(configuration));
+  return new CurveClient(configuration);
 }
 
 /** Builds the `Parsing` surface over a transport (defaults to the native bridge). */
 export function createParsing(configuration: Configuration = nativeConfiguration()): ParsingClient {
-  return new ParsingClient(new ParsingAPI(configuration));
+  return new ParsingClient(configuration);
 }
 
 /** The default `Core` surface, bound to the stateless native bridge. */
@@ -67,34 +56,34 @@ export const Curve: CurveClient = createCurve();
 export function createKeyframe(
   configuration: Configuration = nativeConfiguration()
 ): KeyframeClient {
-  return new KeyframeClient(new KeyframeAPI(configuration));
+  return new KeyframeClient(configuration);
 }
 
 /** Builds the timeline helper surface. */
 export function createTimeline(
   configuration: Configuration = nativeConfiguration()
 ): TimelineClient {
-  return new TimelineClient(new TimelineAPI(configuration));
+  return new TimelineClient(configuration);
 }
 
 /** Builds the color helper surface. */
 export function createColor(configuration: Configuration = nativeConfiguration()): ColorClient {
-  return new ColorClient(new ColorAPI(configuration));
+  return new ColorClient(configuration);
 }
 
 /** Builds the command helper surface. */
 export function createCommand(configuration: Configuration = nativeConfiguration()): CommandClient {
-  return new CommandClient(new CommandAPI(configuration));
+  return new CommandClient(configuration);
 }
 
 /** Builds the origin helper surface. */
 export function createOrigin(configuration: Configuration = nativeConfiguration()): OriginClient {
-  return new OriginClient(new OriginAPI(configuration));
+  return new OriginClient(configuration);
 }
 
 /** Builds the easing helper surface. */
 export function createEasing(configuration: Configuration = nativeConfiguration()): EasingClient {
-  return new EasingClient(new EasingAPI(configuration));
+  return new EasingClient(configuration);
 }
 
 /** The default `Parsing` surface, bound to the stateless native bridge. */

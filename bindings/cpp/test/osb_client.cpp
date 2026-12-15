@@ -81,37 +81,36 @@ int main() {
         return fail("client origin");
     }
 
-    osbtk::osb_client::Runtime sb(lib);
-    osbtk::osb_client::Generator generator = sb.generator();
+    osbtk::osb_client::Generator generator(lib);
     if (generator.sprite_count() != 0) {
         return fail("client runtime initial sprite count");
     }
     osbtk::osb_client::Layer lyrics =
-        sb.get_layer("Lyrics", osbtk::sdk::OsbLayer::Overlay);
-    if (sb.generator().storyboard().at("layers").array().back().at("identifier").string() !=
+        generator.get_layer("Lyrics", osbtk::sdk::OsbLayer::Overlay);
+    if (generator.storyboard().at("layers").array().back().at("identifier").string() !=
             "Lyrics" ||
-        sb.generator().storyboard().at("layers").array().back().at("osbLayer").string() !=
+        generator.storyboard().at("layers").array().back().at("osbLayer").string() !=
             "Overlay") {
         return fail("client layer osb assignment");
     }
-    osbtk::osb_client::Layer lyrics_again = sb.get_layer("Lyrics");
+    osbtk::osb_client::Layer lyrics_again = generator.get_layer("Lyrics");
     (void)lyrics_again;
-    if (sb.generator().get_layer(0) != sb.generator().get_layer("Background") ||
-        sb.generator().get_layer(0, osbtk::sdk::OsbLayer::Foreground) !=
-            sb.generator().get_layer("Foreground")) {
+    if (generator.get_layer(0).handle() != generator.get_layer("Background").handle() ||
+        generator.get_layer(0, osbtk::sdk::OsbLayer::Foreground).handle() !=
+            generator.get_layer("Foreground").handle()) {
         return fail("client layer index lookup");
     }
     osbtk::osb_client::LayerHandleOptions hud_options;
     hud_options.name = "Hud";
     hud_options.osb_layer = osbtk::sdk::OsbLayer::Pass;
-    int hud = sb.generator().get_layer(hud_options);
+    int hud = generator.get_layer(hud_options).handle();
     hud_options.osb_layer = osbtk::sdk::OsbLayer::Fail;
-    if (sb.generator().get_layer(hud_options) != hud ||
-        sb.generator().storyboard().at("layers").array().back().at("osbLayer").string() !=
+    if (generator.get_layer(hud_options).handle() != hud ||
+        generator.storyboard().at("layers").array().back().at("osbLayer").string() !=
             "Pass") {
         return fail("client first-use layer assignment");
     }
-    osbtk::osb_client::Layer layer = sb.get_layer("Foreground");
+    osbtk::osb_client::Layer layer = generator.get_layer("Foreground");
     osbtk::osb_client::Sprite sprite =
         layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
     osbtk::osb_client::CommandOptions move_command;

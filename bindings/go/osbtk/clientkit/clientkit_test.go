@@ -26,10 +26,10 @@ func newClient(t *testing.T) *clientkit.Client {
 
 func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	ctx := context.Background()
-	var captured *clientkit.Runtime
-	err := clientkit.CreateStoryboard(func(instance *clientkit.Runtime) error {
+	var captured *osbClientRuntime.Generator
+	err := clientkit.CreateStoryboard(func(instance *osbClientRuntime.Generator) error {
 		captured = instance
-		layer, err := instance.GetLayer("Foreground")
+		layer, _, err := instance.GetLayer(ctx, osbClient.LayerHandleOptions{Name: stringPtr("Foreground")})
 		if err != nil {
 			return err
 		}
@@ -42,14 +42,14 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if captured == nil || !captured.IsClosed() {
+	if captured == nil || !captured.Closed() {
 		t.Fatal("runtime was not closed after clientkit.CreateStoryboard")
 	}
 
-	var custom *clientkit.Runtime
+	var custom *osbClientRuntime.Generator
 	err = clientkit.CreateStoryboardWithOptions(
 		clientkit.StoryboardOptions{Width: 800, Height: 600},
-		func(instance *clientkit.Runtime) error {
+		func(instance *osbClientRuntime.Generator) error {
 			custom = instance
 			return nil
 		},
@@ -57,28 +57,28 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if custom == nil || !custom.IsClosed() {
+	if custom == nil || !custom.Closed() {
 		t.Fatal("runtime was not closed after CreateStoryboardWithOptions")
 	}
 
-	var throwing *clientkit.Runtime
+	var throwing *osbClientRuntime.Generator
 	sentinel := errors.New("callback failure")
-	err = clientkit.CreateStoryboard(func(instance *clientkit.Runtime) error {
+	err = clientkit.CreateStoryboard(func(instance *osbClientRuntime.Generator) error {
 		throwing = instance
 		return sentinel
 	})
 	if !errors.Is(err, sentinel) {
 		t.Fatalf("callback error: %v", err)
 	}
-	if throwing == nil || !throwing.IsClosed() {
+	if throwing == nil || !throwing.Closed() {
 		t.Fatal("runtime was not closed after callback error")
 	}
 
 	keepDispose := false
-	var kept *clientkit.Runtime
+	var kept *osbClientRuntime.Generator
 	err = clientkit.CreateStoryboardWithOptions(
 		clientkit.StoryboardOptions{Width: 640, Height: 480, Dispose: &keepDispose},
-		func(instance *clientkit.Runtime) error {
+		func(instance *osbClientRuntime.Generator) error {
 			kept = instance
 			var disposable clientkit.Disposable = instance
 			_ = disposable
@@ -88,18 +88,18 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if kept == nil || kept.IsClosed() {
+	if kept == nil || kept.Closed() {
 		t.Fatal("runtime was closed despite Dispose=false")
 	}
 	kept.Close()
-	if !kept.IsClosed() {
+	if !kept.Closed() {
 		t.Fatal("runtime was not closed manually")
 	}
 
-	var keptOnError *clientkit.Runtime
+	var keptOnError *osbClientRuntime.Generator
 	err = clientkit.CreateStoryboardWithOptions(
 		clientkit.StoryboardOptions{Dispose: &keepDispose},
-		func(instance *clientkit.Runtime) error {
+		func(instance *osbClientRuntime.Generator) error {
 			keptOnError = instance
 			return sentinel
 		},
@@ -107,7 +107,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	if !errors.Is(err, sentinel) {
 		t.Fatalf("keep callback error: %v", err)
 	}
-	if keptOnError == nil || keptOnError.IsClosed() {
+	if keptOnError == nil || keptOnError.Closed() {
 		t.Fatal("runtime was closed on error despite Dispose=false")
 	}
 	keptOnError.Close()
@@ -412,14 +412,14 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 
 func TestResolvesLayersThroughGetLayer(t *testing.T) {
 	ctx := context.Background()
-	sb, err := clientkit.NewRuntime(640, 480)
+	sb, err := osbClientRuntime.NewGenerator(nil, 640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer sb.Close()
 
 	overlay := osbtk.OSBLAYER_OVERLAY
-	layer, err := sb.GetLayer("Lyrics", overlay)
+	layer, _, err := sb.GetLayer(ctx, osbClient.LayerHandleOptions{Name: stringPtr("Lyrics"), OsbLayer: &overlay})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -429,7 +429,7 @@ func TestResolvesLayersThroughGetLayer(t *testing.T) {
 	); err != nil {
 		t.Fatal(err)
 	}
-	storyboard, _, err := sb.Generator.Storyboard(ctx)
+	storyboard, _, err := sb.Storyboard(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -445,7 +445,7 @@ func TestResolvesLayersThroughGetLayer(t *testing.T) {
 	}
 
 	pass := osbtk.OSBLAYER_PASS
-	hud, _, err := sb.Generator.GetLayer(
+	hud, _, err := sb.GetLayer(
 		ctx,
 		osbClient.LayerHandleOptions{Name: stringPtr("Hud"), OsbLayer: &pass},
 	)
@@ -453,17 +453,17 @@ func TestResolvesLayersThroughGetLayer(t *testing.T) {
 		t.Fatal(err)
 	}
 	fail := osbtk.OSBLAYER_FAIL
-	hudAgain, _, err := sb.Generator.GetLayer(
+	hudAgain, _, err := sb.GetLayer(
 		ctx,
 		osbClient.LayerHandleOptions{Name: stringPtr("Hud"), OsbLayer: &fail},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if hud != hudAgain {
-		t.Fatalf("layer handles: %d vs %d", hud, hudAgain)
+	if hud.Handle() != hudAgain.Handle() {
+		t.Fatalf("layer handles: %d vs %d", hud.Handle(), hudAgain.Handle())
 	}
-	storyboard, _, err = sb.Generator.Storyboard(ctx)
+	storyboard, _, err = sb.Storyboard(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -477,36 +477,36 @@ func TestResolvesLayersThroughGetLayer(t *testing.T) {
 	if hudLayer == nil || hudLayer.OsbLayer != osbtk.OSBLAYER_PASS {
 		t.Fatalf("resolved layer: %+v", hudLayer)
 	}
-	background, _, err := sb.Generator.GetLayer(ctx, osbClient.LayerHandleOptions{Index: int32Ptr(0)})
+	background, _, err := sb.GetLayer(ctx, osbClient.LayerHandleOptions{Index: int32Ptr(0)})
 	if err != nil {
 		t.Fatal(err)
 	}
-	backgroundByName, _, err := sb.Generator.GetLayer(
+	backgroundByName, _, err := sb.GetLayer(
 		ctx,
 		osbClient.LayerHandleOptions{Name: stringPtr("Background")},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if background != backgroundByName {
-		t.Fatalf("index lookup: %d vs %d", background, backgroundByName)
+	if background.Handle() != backgroundByName.Handle() {
+		t.Fatalf("index lookup: %d vs %d", background.Handle(), backgroundByName.Handle())
 	}
-	foreground, _, err := sb.Generator.GetLayer(
+	foreground, _, err := sb.GetLayer(
 		ctx,
 		osbClient.LayerHandleOptions{Index: int32Ptr(0), OsbLayer: &[]osbtk.OsbLayer{osbtk.OSBLAYER_FOREGROUND}[0]},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	foregroundByName, _, err := sb.Generator.GetLayer(
+	foregroundByName, _, err := sb.GetLayer(
 		ctx,
 		osbClient.LayerHandleOptions{Name: stringPtr("Foreground")},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if foreground != foregroundByName {
-		t.Fatalf("filtered index lookup: %d vs %d", foreground, foregroundByName)
+	if foreground.Handle() != foregroundByName.Handle() {
+		t.Fatalf("filtered index lookup: %d vs %d", foreground.Handle(), foregroundByName.Handle())
 	}
 }
 
@@ -515,13 +515,13 @@ func int32Ptr(value int32) *int32    { return &value }
 
 func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	ctx := context.Background()
-	sb, err := clientkit.NewRuntime(640, 480)
+	sb, err := osbClientRuntime.NewGenerator(nil, 640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer sb.Close()
 
-	layer, err := sb.GetLayer("Foreground")
+	layer, _, err := sb.GetLayer(ctx, osbClient.LayerHandleOptions{Name: stringPtr("Foreground")})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -625,21 +625,21 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 
 func TestTypedInt64RandomAndReservedOperations(t *testing.T) {
 	ctx := context.Background()
-	sb, err := clientkit.NewRuntime(640, 480)
+	sb, err := osbClientRuntime.NewGenerator(nil, 640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer sb.Close()
 
 	const seed int64 = 1234567890123
-	applied, _, err := sb.Generator.Seed(ctx, osbClient.RandomSeedOptions{Seed: seed})
+	applied, _, err := sb.Seed(ctx, osbClient.RandomSeedOptions{Seed: seed})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if applied.Seed != seed {
 		t.Fatalf("seed: %d", applied.Seed)
 	}
-	current, _, err := sb.Generator.RandomSeed(ctx)
+	current, _, err := sb.RandomSeed(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -647,7 +647,7 @@ func TestTypedInt64RandomAndReservedOperations(t *testing.T) {
 		t.Fatalf("current seed: %d", current.Seed)
 	}
 	const minimum int64 = 1 << 40
-	random, _, err := sb.Generator.RandomInt(
+	random, _, err := sb.RandomInt(
 		ctx,
 		osbClient.RandomIntOptions{Min: minimum, Max: minimum + 10},
 	)

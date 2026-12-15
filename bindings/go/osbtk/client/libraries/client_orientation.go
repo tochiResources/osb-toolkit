@@ -1,36 +1,30 @@
 package libraries
 
 import (
-	"context"
-	"net/http"
-
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
 // Orientation is the OsbClient high-level client.
 type Orientation struct {
-	api *osbtk.OrientationService
+	*orientationBase
 }
 
-// NewOrientation creates a Orientation OsbClient.
-func NewOrientation(api *osbtk.OrientationService) *Orientation {
-	return &Orientation{api: api}
+func newOrientationFromSession(session *osbtk.ClientSession, owns bool) *Orientation {
+	return &Orientation{orientationBase: newOrientationBase(session.API.OrientationAPI, session, owns)}
+}
+
+// NewOrientation creates a Orientation client bound to the stateless native bridge.
+func NewOrientation(configuration *osbtk.Configuration) *Orientation {
+	return NewOrientationWithSession(osbtk.NewStatelessSession(configuration), true)
+}
+
+// NewOrientationWithSession creates a Orientation client sharing an existing bridge session.
+func NewOrientationWithSession(session *osbtk.ClientSession, owns bool) *Orientation {
+	return newOrientationFromSession(session, owns)
 }
 
 // IsOrientation reports whether `value` is a `*Orientation` client.
 func IsOrientation(value any) bool {
 	_, ok := value.(*Orientation)
 	return ok
-}
-
-// Resolve: Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-//
-// ctx: The request context.
-// options: Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-//
-// returns: The resolved screen rotation and scale
-func (c *Orientation) Resolve(ctx context.Context, options osbClient.OrientationResolveOptions) (*osbtk.ResolvedSpriteOutput, *http.Response, error) {
-	body := osbtk.NewOrientationResolveRequest(options.Context, options.Orientation)
-	return c.api.Resolve(ctx).OrientationResolveRequest(*body).Execute()
 }

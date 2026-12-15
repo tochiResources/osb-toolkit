@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import OSU, create_temp_root, remove_tree, sb_layer, write_text
 
-from osbtk import Runtime, StoryboardOptions, create_storyboard, osb
+from osbtk import Generator, StoryboardOptions, create_storyboard, osb
 from osbtk.client.options import (
     CommandOptions,
     CreateAnimationOptions,
@@ -32,7 +32,7 @@ from osbtk.client.options import (
 from osbtk.models import CubicBezierEasing, Easing, OsbLoopType, OsbOrigin, Vector2
 
 
-def author(sb: Runtime) -> None:
+def author(sb: Generator) -> None:
     background = sb_layer(sb, "Background")
     backdrop = background.create_sprite(
         CreateSpriteOptions(
@@ -130,12 +130,12 @@ def main() -> None:
     root = create_temp_root("simple-storyboard")
     try:
 
-        def run(sb: Runtime) -> None:
+        def run(sb: Generator) -> None:
             author(sb)
 
             # Inspect the live model and handles.
-            storyboard = sb.generator.storyboard()
-            sprite_count = sb.generator.sprite_count()
+            storyboard = sb.storyboard()
+            sprite_count = sb.sprite_count()
             report = osb.diagnostics.diagnose_storyboard(
                 DiagnoseStoryboardOptions(storyboard=storyboard)
             )
@@ -155,8 +155,8 @@ def main() -> None:
             # Round-trip `.osu` text through the parser/exporter, and load it
             # into the live generator context.
             beatmap = osb.parsing.parse_osu(TextOptions(text=OSU))
-            loaded = sb.generator.load_beatmap(TextOptions(text=OSU))
-            beatmap_count = sb.generator.beatmap_count()
+            loaded = sb.load_beatmap(TextOptions(text=OSU))
+            beatmap_count = sb.beatmap_count()
 
             # Write the generated `.osb` with the standard library (the Python
             # SDK does not expose an IO facade).

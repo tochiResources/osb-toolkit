@@ -1,24 +1,30 @@
 #nullable disable
+using System;
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
+using TextBase = global::tochiRes.osbTK.Client.Base.Libraries.Text;
 
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
 /// The OsbClient `Text` client.
 /// </summary>
-public sealed class Text
+public class Text : TextBase, IDisposable
 {
-    private readonly TextAPI api;
-
     /// <summary>
     /// Creates a new `Text` client.
     /// </summary>
-    public Text(TextAPI api)
+    public Text(Configuration configuration = null)
+        : this(ClientSessions.Stateless(configuration))
     {
-        this.api = api;
+    }
+
+    private Text(ClientLease lease)
+        : base(new TextAPI(lease.Transport, lease.Transport, lease.Configuration))
+    {
+        InitializeClient(lease.Configuration, lease);
     }
 
     /// <summary>
@@ -26,55 +32,5 @@ public sealed class Text
     /// </summary>
     public static bool InstanceOf(object value) => value is Text;
 
-    /// <summary>
-    /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
-    /// </summary>
-    /// <param name="Atlas">The glyph atlas.</param>
-    /// <param name="Text">The text.</param>
-    /// <returns>The laid-out glyphs</returns>
-    public Model.TextLayoutResult Layout(Model.GlyphAtlasInput Atlas, string Text) =>
-        this.Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text });
 
-    /// <summary>
-    /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
-    /// </summary>
-    /// <param name="Atlas">The glyph atlas.</param>
-    /// <param name="Text">The text.</param>
-    /// <param name="LayoutOptions">The layout options.</param>
-    /// <returns>The laid-out glyphs</returns>
-    public Model.TextLayoutResult Layout(Model.GlyphAtlasInput Atlas, string Text, Model.TextOptionsInput LayoutOptions) =>
-        this.Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
-
-    /// <summary>
-    /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
-    /// </summary>
-    /// <param name="options">A text layout/plane request.</param>
-    /// <returns>The laid-out glyphs</returns>
-    public Model.TextLayoutResult Layout(TextLayoutOptions options) => api.Layout(new Model.TextLayoutRequest(options.Atlas, options.LayoutOptions, options.Text));
-
-    /// <summary>
-    /// Create a 3D text node ready to add to a scene from laid-out glyphs.
-    /// </summary>
-    /// <param name="Atlas">The glyph atlas.</param>
-    /// <param name="Text">The text.</param>
-    /// <returns>A text node ready for a scene</returns>
-    public Model.Node3dInput Plane(Model.GlyphAtlasInput Atlas, string Text) =>
-        this.Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text });
-
-    /// <summary>
-    /// Create a 3D text node ready to add to a scene from laid-out glyphs.
-    /// </summary>
-    /// <param name="Atlas">The glyph atlas.</param>
-    /// <param name="Text">The text.</param>
-    /// <param name="LayoutOptions">The layout options.</param>
-    /// <returns>A text node ready for a scene</returns>
-    public Model.Node3dInput Plane(Model.GlyphAtlasInput Atlas, string Text, Model.TextOptionsInput LayoutOptions) =>
-        this.Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
-
-    /// <summary>
-    /// Create a 3D text node ready to add to a scene from laid-out glyphs.
-    /// </summary>
-    /// <param name="options">A text layout/plane request.</param>
-    /// <returns>A text node ready for a scene</returns>
-    public Model.Node3dInput Plane(TextLayoutOptions options) => api.Plane(new Model.TextLayoutRequest(options.Atlas, options.LayoutOptions, options.Text));
 }

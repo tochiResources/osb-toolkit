@@ -20,7 +20,7 @@ from osbtk.models import Color4, ColorStopInput
 
 
 def main() -> None:
-    color_client = ColorClient(ColorAPI(STATELESS))
+    color_client = ColorClient(STATELESS)
     color = Color4(**RGB)
     channel = {
         "keys": [

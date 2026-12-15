@@ -367,13 +367,16 @@ fn bakes_a_typed_2d_scene() {
 
 #[test]
 fn drives_the_osb_client_runtime_clients() {
-    let mut sb = Runtime::new(640.0, 480.0);
-    {
-        let mut generator = sb.generator();
-        assert_eq!(generator.sprite_count().unwrap(), 0);
-    }
-    {
-        let mut layer = sb.get_layer("Foreground").unwrap();
+    let mut generator = Generator::new(640.0, 480.0);
+    assert_eq!(generator.sprite_count().unwrap(), 0);
+    let layer_index = {
+        let mut layer = generator
+            .get_layer(LayerHandleOptions {
+                name: Some("Foreground".to_string()),
+                index: None,
+                osb_layer: None,
+            })
+            .unwrap();
         let layer_index = layer.handle().layer;
         let sprite_index = {
             let mut sprite = layer
@@ -406,9 +409,17 @@ fn drives_the_osb_client_runtime_clients() {
             sprite.sprite()
         };
         assert!(layer.discard_sprite(sprite_index).unwrap());
-    }
+        layer_index
+    };
+    let _ = layer_index;
     {
-        let mut layer = sb.get_layer("Foreground").unwrap();
+        let mut layer = generator
+            .get_layer(LayerHandleOptions {
+                name: Some("Foreground".to_string()),
+                index: None,
+                osb_layer: None,
+            })
+            .unwrap();
         let _animation = layer
             .create_animation(CreateAnimationOptions {
                 path: "sb/anim.png".to_string(),
@@ -430,30 +441,32 @@ fn drives_the_osb_client_runtime_clients() {
             })
             .unwrap();
     }
-    let mut generator = sb.generator();
     assert_eq!(generator.sprite_count().unwrap(), 2);
     assert!(!generator.storyboard().unwrap().layers.is_empty());
 }
 
 #[test]
 fn resolves_layers_through_get_layer() {
-    let mut sb = Runtime::new(640.0, 480.0);
+    let mut generator = Generator::new(640.0, 480.0);
     let created = {
-        let mut generator = sb.generator();
         let created = generator
             .get_layer(LayerHandleOptions {
                 name: Some("Lyrics".to_string()),
                 index: None,
                 osb_layer: Some(models::OsbLayer::Overlay),
             })
-            .unwrap();
+            .unwrap()
+            .handle()
+            .layer;
         let again = generator
             .get_layer(LayerHandleOptions {
                 name: Some("Lyrics".to_string()),
                 index: None,
                 osb_layer: Some(models::OsbLayer::Pass),
             })
-            .unwrap();
+            .unwrap()
+            .handle()
+            .layer;
         assert_eq!(created, again);
         let hud = generator
             .get_layer(LayerHandleOptions {
@@ -461,14 +474,18 @@ fn resolves_layers_through_get_layer() {
                 index: None,
                 osb_layer: Some(models::OsbLayer::Pass),
             })
-            .unwrap();
+            .unwrap()
+            .handle()
+            .layer;
         let hud_again = generator
             .get_layer(LayerHandleOptions {
                 name: Some("Hud".to_string()),
                 index: None,
                 osb_layer: Some(models::OsbLayer::Fail),
             })
-            .unwrap();
+            .unwrap()
+            .handle()
+            .layer;
         assert_eq!(hud, hud_again);
         let background = generator
             .get_layer(LayerHandleOptions {
@@ -476,14 +493,18 @@ fn resolves_layers_through_get_layer() {
                 index: Some(0),
                 osb_layer: None,
             })
-            .unwrap();
+            .unwrap()
+            .handle()
+            .layer;
         let background_by_name = generator
             .get_layer(LayerHandleOptions {
                 name: Some("Background".to_string()),
                 index: None,
                 osb_layer: None,
             })
-            .unwrap();
+            .unwrap()
+            .handle()
+            .layer;
         assert_eq!(background, background_by_name);
         let foreground = generator
             .get_layer(LayerHandleOptions {
@@ -491,19 +512,23 @@ fn resolves_layers_through_get_layer() {
                 index: Some(0),
                 osb_layer: Some(models::OsbLayer::Foreground),
             })
-            .unwrap();
+            .unwrap()
+            .handle()
+            .layer;
         let foreground_by_name = generator
             .get_layer(LayerHandleOptions {
                 name: Some("Foreground".to_string()),
                 index: None,
                 osb_layer: None,
             })
-            .unwrap();
+            .unwrap()
+            .handle()
+            .layer;
         assert_eq!(foreground, foreground_by_name);
         created
     };
 
-    let storyboard = sb.generator().storyboard().unwrap();
+    let storyboard = generator.storyboard().unwrap();
     let lyrics = storyboard
         .layers
         .iter()

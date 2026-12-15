@@ -7,6 +7,7 @@
 // classes are bound to a live `Runtime`; the stateless classes wrap
 // `osbtk_sdk.hpp`.
 
+#include <memory>
 #include <optional>
 #include <string>
 #include <utility>
@@ -105,6 +106,14 @@ inline sdk::PointList parse_points(const Json& value) {
     }
     return list;
 }
+
+/// Owns one native storyboard runtime shared by generated runtime clients.
+struct RuntimeBridge {
+    /// The owned low-level runtime.
+    sdk::Runtime runtime;
+    /// Creates a runtime with the given resolution.
+    RuntimeBridge(const Library& library, double width, double height) : runtime(library, width, height) {}
+};
 
 } // namespace detail
 
@@ -8908,2651 +8917,4122 @@ inline std::string request_json(const TimeOptions& value) {
     return body;
 }
 
-/// The osb_client non-runtime `Core` client: version, parsers, easing and math.
-class Core {
-public:
-    /// Binds the client to a stateless library.
-    explicit Core(const Library& library) : library_(&library), impl_(library) {}
+/// Forward declaration of the public `Audio` client.
+class Audio;
+/// Forward declaration of the public `Sprite` client.
+class Sprite;
+/// Forward declaration of the public `Animation` client.
+class Animation;
+/// Forward declaration of the public `Sample` client.
+class Sample;
+/// Forward declaration of the public `Group` client.
+class Group;
+/// Forward declaration of the public `Layer` client.
+class Layer;
+/// Forward declaration of the public `Generator` client.
+class Generator;
 
+namespace detail {
+
+/// The abstract osb_client `Core` base client.
+class CoreBase {
+public:
+    /// Destroys the base client.
+    virtual ~CoreBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Evaluate a named easing function at a normalized time in 0..1.
-    double apply_easing(const ApplyEasingOptions& options) const {
-        return impl_.apply_easing(options.easing, options.t);
-    }
+    double apply_easing(const ApplyEasingOptions& options) const;
 
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-    double easing_value(const EasingValueOptions& options) const {
-        std::string body = "{\"t\":" + sdk::detail::number(options.t);
-        if (options.cubic_bezier) {
-            body += ",\"cubicBezier\":" + sdk::cubic_bezier_json(*options.cubic_bezier);
-        } else {
-            body += ",\"easing\":" + sdk::detail::quote(options.easing);
-        }
-        body += "}";
-        return detail::call(*library_, "Core.easingValue", body).at("value").number();
-    }
+    double easing_value(const EasingValueOptions& options) const;
 
     /// Return the anchor offset vector for an osu! origin at the given image size.
-    sdk::Vector2 get_origin_vector(const GetOriginVectorOptions& options) const {
-        return impl_.get_origin_vector(options.origin, options.width, options.height);
-    }
+    sdk::Vector2 get_origin_vector(const GetOriginVectorOptions& options) const;
 
     /// Check whether a rotated sprite's bounds intersect the screen.
-    bool in_screen_bounds(const InScreenBoundsOptions& options) const {
-        return impl_.in_screen_bounds(options.position, options.size, options.rotation, options.origin);
-    }
+    bool in_screen_bounds(const InScreenBoundsOptions& options) const;
 
     /// Evaluate a scalar or vector math operation through the stateless math surface.
-    Json math(const MathOptions& options) const {
-        return detail::call(*library_, "Core.math", request_json(options));
-    }
+    Json math(const MathOptions& options) const;
 
     /// Return the native osbTK engine version string.
-    std::string version() const {
-        return impl_.version();
-    }
+    std::string version() const;
 
-private:
+protected:
+    explicit CoreBase(const Library& library) : library_(&library), impl_(library) {}
     const Library* library_;
     sdk::Client impl_;
 };
 
-/// The osb_client `Curve` client.
-class Curve {
+/// The abstract osb_client `Curve` base client.
+class CurveBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Curve(const Library& library) : library_(&library), impl_(library) {}
-
+    /// Destroys the base client.
+    virtual ~CurveBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Sample points along a circular arc defined by center, radius and sweep angle.
-    sdk::PointList arc(const ArcOptions& options) const {
-        return impl_.arc(options.center, options.radius, options.start_angle, options.sweep_angle, options.count);
-    }
+    sdk::PointList arc(const ArcOptions& options) const;
 
     /// Combine two closed contours with a boolean polygon operation.
-    Json boolean(const BooleanOptions& options) const {
-        return impl_.boolean(options.subject, options.clip, options.operation);
-    }
+    Json boolean(const BooleanOptions& options) const;
 
     /// Return the axis-aligned bounding box of a curve or polyline.
-    sdk::Box2 bounding_box(const CurveOptions& options) const {
-        return impl_.bounding_box(options.curve);
-    }
+    sdk::Box2 bounding_box(const CurveOptions& options) const;
 
     /// Return the signed curvature of the curve at parameter t.
-    double curvature(const CurvePointOptions& options) const {
-        return impl_.curvature(options.curve, options.t);
-    }
+    double curvature(const CurvePointOptions& options) const;
 
     /// Return the shortest distance from a point to the curve.
-    double distance_to(const CurveDistanceOptions& options) const {
-        return impl_.distance_to(options.curve, options.point);
-    }
+    double distance_to(const CurveDistanceOptions& options) const;
 
     /// Sample points around an ellipse defined by center and radii.
-    sdk::PointList ellipse(const EllipseOptions& options) const {
-        return impl_.ellipse(options.center, options.radius_x, options.radius_y, options.count);
-    }
+    sdk::PointList ellipse(const EllipseOptions& options) const;
 
     /// Fit cubic Bezier segments to a polyline within a tolerance.
-    Json fit(const FitOptions& options) const {
-        return impl_.fit(options.points, options.tolerance);
-    }
+    Json fit(const FitOptions& options) const;
 
     /// Flatten a curve into a polyline of points.
-    sdk::PointList flatten(const CurveOptions& options) const {
-        return detail::parse_points(detail::call(*library_, "Curve.flatten", request_json(options)));
-    }
+    sdk::PointList flatten(const CurveOptions& options) const;
 
     /// Return the arc length of the curve.
-    double length(const CurveOptions& options) const {
-        return impl_.length(options.curve);
-    }
+    double length(const CurveOptions& options) const;
 
     /// Return the intersection of two line segments, or null when they do not cross.
-    Json line_intersect(const LineIntersectOptions& options) const {
-        return impl_.line_intersect(options.a1, options.a2, options.b1, options.b2);
-    }
+    Json line_intersect(const LineIntersectOptions& options) const;
 
     /// Return the unit normal vector at parameter t.
-    sdk::Vector2 normal(const CurvePointOptions& options) const {
-        return impl_.normal(options.curve, options.t);
-    }
+    sdk::Vector2 normal(const CurvePointOptions& options) const;
 
     /// Offset a curve along its normal by a distance.
-    sdk::PointList offset(const CurveOffsetOptions& options) const {
-        return impl_.offset(options.curve, options.distance);
-    }
+    sdk::PointList offset(const CurveOffsetOptions& options) const;
 
     /// Evaluate the curve at t parametrically or by arc length.
-    sdk::Vector2 point(const CurvePointOptions& options) const {
-        return impl_.point(options.curve, options.t, options.by_arc_length);
-    }
+    sdk::Vector2 point(const CurvePointOptions& options) const;
 
     /// Sample evenly spaced points along the curve.
-    sdk::PointList sample(const CurveSampleOptions& options) const {
-        return impl_.sample(options.curve, options.count, options.by_arc_length);
-    }
+    sdk::PointList sample(const CurveSampleOptions& options) const;
 
     /// Build the closed outline of a stroked polyline with the given width.
-    sdk::PointList stroke(const StrokeOptions& options) const {
-        return impl_.stroke(options.points, options.width, options.closed);
-    }
+    sdk::PointList stroke(const StrokeOptions& options) const;
 
     /// Return the unit tangent vector at parameter t.
-    sdk::Vector2 tangent(const CurvePointOptions& options) const {
-        return impl_.tangent(options.curve, options.t);
-    }
+    sdk::Vector2 tangent(const CurvePointOptions& options) const;
 
-private:
+protected:
+    explicit CurveBase(const Library& library) : library_(&library), impl_(library) {}
     const Library* library_;
     sdk::Curve impl_;
 };
 
-/// The osb_client `Parsing` client.
-class Parsing {
+/// The abstract osb_client `Parsing` base client.
+class ParsingBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Parsing(const Library& library) : library_(&library), impl_(library), curve_(library) {}
-
+    /// Destroys the base client.
+    virtual ~ParsingBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Serialize a beatmap model back to .osu text.
-    Json export_osu(const ExportOsuOptions& options) const {
-        return impl_.export_osu(request_json(options));
-    }
+    Json export_osu(const ExportOsuOptions& options) const;
 
     /// Pack the listed files into an .osz archive and return its manifest.
-    Json export_osz(const OszExportOptions& options) const {
-        return impl_.export_osz(request_json(options));
-    }
+    Json export_osz(const OszExportOptions& options) const;
 
     /// Extract an .osz archive into a directory and return its manifest.
-    Json import_osz(const OszImportOptions& options) const {
-        return impl_.import_osz(request_json(options));
-    }
+    Json import_osz(const OszImportOptions& options) const;
 
     /// Parse .osb storyboard text into a sprite-count summary.
-    Json parse_osb(const TextOptions& options) const {
-        return impl_.parse_osb(options.text);
-    }
+    Json parse_osb(const TextOptions& options) const;
 
     /// Parse .osu beatmap text into the typed beatmap model.
-    sdk::Beatmap parse_osu(const TextOptions& options) const {
-        return impl_.parse_beatmap(options.text);
-    }
+    sdk::Beatmap parse_osu(const TextOptions& options) const;
 
     /// Parse a .osu beatmap file into the typed beatmap model.
-    sdk::Beatmap parse_osu_file(const PathOptions& options) const {
-        return sdk::parse_beatmap_json(detail::call(*library_, "Parsing.parseOsuFile", request_json(options)));
-    }
+    sdk::Beatmap parse_osu_file(const PathOptions& options) const;
 
     /// Simplify a polyline with Douglas-Peucker tolerance.
-    sdk::PointList simplify(const SimplifyOptions& options) const {
-        return curve_.simplify(options.points, options.tolerance);
-    }
+    sdk::PointList simplify(const SimplifyOptions& options) const;
 
-private:
+protected:
+    explicit ParsingBase(const Library& library) : library_(&library), impl_(library), curve_(library) {}
     const Library* library_;
     sdk::Storyboarding impl_;
     sdk::Curve curve_;
 };
 
-/// The osb_client `Keyframe` client.
-class Keyframe {
+/// The abstract osb_client `Keyframe` base client.
+class KeyframeBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Keyframe(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~KeyframeBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Snap keyframe times to a beat grid with optional offset and subdivision.
-    Json align_keyframes(const KeyframeAlignKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.alignKeyframes", request_json(options)).at("value");
-    }
+    Json align_keyframes(const KeyframeAlignKeyframesOptions& options) const;
 
     /// Dispatch a raw keyframe helper by name.
-    Json call(const HelperOptions& options) const {
-        return detail::call(*library_, "Keyframe.call", request_json(options)).at("value");
-    }
+    Json call(const HelperOptions& options) const;
 
     /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    Json ease_keyframes(const KeyframeEaseKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.easeKeyframes", request_json(options)).at("value");
-    }
+    Json ease_keyframes(const KeyframeEaseKeyframesOptions& options) const;
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
-    Json flatten(const KeyframeFlattenOptions& options) const {
-        return detail::call(*library_, "Keyframe.flatten", request_json(options)).at("value");
-    }
+    Json flatten(const KeyframeFlattenOptions& options) const;
 
     /// Repeat a keyframe channel several times, optionally ping-ponging copies.
-    Json loop_keyframes(const KeyframeLoopKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.loopKeyframes", request_json(options)).at("value");
-    }
+    Json loop_keyframes(const KeyframeLoopKeyframesOptions& options) const;
 
     /// Blend a second keyframe channel into the first by the requested amount.
-    Json merge_keyframes(const KeyframeMergeKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.mergeKeyframes", request_json(options)).at("value");
-    }
+    Json merge_keyframes(const KeyframeMergeKeyframesOptions& options) const;
 
     /// Reflect keyframe values about a pivot value.
-    Json mirror(const KeyframeMirrorOptions& options) const {
-        return detail::call(*library_, "Keyframe.mirror", request_json(options)).at("value");
-    }
+    Json mirror(const KeyframeMirrorOptions& options) const;
 
     /// Offset keyframe values by a scalar delta or a delta channel.
-    Json offset_keyframes(const KeyframeOffsetKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.offsetKeyframes", request_json(options)).at("value");
-    }
+    Json offset_keyframes(const KeyframeOffsetKeyframesOptions& options) const;
 
     /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-    Json pulse(const KeyframePulseOptions& options) const {
-        return detail::call(*library_, "Keyframe.pulse", request_json(options)).at("value");
-    }
+    Json pulse(const KeyframePulseOptions& options) const;
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    Json randomize(const KeyframeRandomizeOptions& options) const {
-        return detail::call(*library_, "Keyframe.randomize", request_json(options)).at("value");
-    }
+    Json randomize(const KeyframeRandomizeOptions& options) const;
 
     /// Repeat a keyframe channel several times across a time span.
-    Json repeat_keyframes(const KeyframeRepeatKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.repeatKeyframes", request_json(options)).at("value");
-    }
+    Json repeat_keyframes(const KeyframeRepeatKeyframesOptions& options) const;
 
     /// Resample a keyframe channel to a fixed time step or sample count.
-    Json resample_keyframes(const KeyframeResampleKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.resampleKeyframes", request_json(options)).at("value");
-    }
+    Json resample_keyframes(const KeyframeResampleKeyframesOptions& options) const;
 
     /// Reverse keyframe timing within a time range while preserving values.
-    Json reverse_keyframes(const KeyframeReverseKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.reverseKeyframes", request_json(options)).at("value");
-    }
+    Json reverse_keyframes(const KeyframeReverseKeyframesOptions& options) const;
 
     /// Multiply keyframe values by a scaling factor.
-    Json scale_keyframes(const KeyframeScaleKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.scaleKeyframes", request_json(options)).at("value");
-    }
+    Json scale_keyframes(const KeyframeScaleKeyframesOptions& options) const;
 
     /// Generate seeded scattered 3D points around a center with a spread.
-    Json scatter(const KeyframeScatterOptions& options) const {
-        return detail::call(*library_, "Keyframe.scatter", request_json(options)).at("value");
-    }
+    Json scatter(const KeyframeScatterOptions& options) const;
 
     /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
-    Json simplify_keyframes(const KeyframeSimplifyKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.simplifyKeyframes", request_json(options)).at("value");
-    }
+    Json simplify_keyframes(const KeyframeSimplifyKeyframesOptions& options) const;
 
     /// Smooth keyframe values with a moving-average window.
-    Json smooth_keyframes(const KeyframeSmoothKeyframesOptions& options) const {
-        return detail::call(*library_, "Keyframe.smoothKeyframes", request_json(options)).at("value");
-    }
+    Json smooth_keyframes(const KeyframeSmoothKeyframesOptions& options) const;
 
     /// Return the stagger offset for an element index and step.
-    double stagger(const KeyframeStaggerOptions& options) const {
-        return detail::call(*library_, "Keyframe.stagger", request_json(options)).at("value").number();
-    }
+    double stagger(const KeyframeStaggerOptions& options) const;
 
-private:
+protected:
+    explicit KeyframeBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Timeline` client.
-class Timeline {
+/// The abstract osb_client `Timeline` base client.
+class TimelineBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Timeline(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~TimelineBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Add a keyframe channel clip to a timeline at a start time.
-    Json add(const TimelineAddOptions& options) const {
-        return detail::call(*library_, "Timeline.add", request_json(options)).at("value");
-    }
+    Json add(const TimelineAddOptions& options) const;
 
     /// Return every clip in a timeline tree in shared time coordinates.
-    Json all_clips(const TimelineAllClipsOptions& options) const {
-        return detail::call(*library_, "Timeline.allClips", request_json(options)).at("value");
-    }
+    Json all_clips(const TimelineAllClipsOptions& options) const;
 
     /// Dispatch a raw timeline helper by name.
-    Json call(const HelperOptions& options) const {
-        return detail::call(*library_, "Timeline.call", request_json(options)).at("value");
-    }
+    Json call(const HelperOptions& options) const;
 
     /// Return the number of direct child timelines.
-    double child_count(const TimelineChildCountOptions& options) const {
-        return detail::call(*library_, "Timeline.childCount", request_json(options)).at("value").number();
-    }
+    double child_count(const TimelineChildCountOptions& options) const;
 
     /// Return the total number of clips across a timeline tree.
-    double clip_count(const TimelineClipCountOptions& options) const {
-        return detail::call(*library_, "Timeline.clipCount", request_json(options)).at("value").number();
-    }
+    double clip_count(const TimelineClipCountOptions& options) const;
 
     /// Return a timeline tree's latest clip end time.
-    double duration(const TimelineDurationOptions& options) const {
-        return detail::call(*library_, "Timeline.duration", request_json(options)).at("value").number();
-    }
+    double duration(const TimelineDurationOptions& options) const;
 
     /// Flatten a timeline tree and resolve every clip to absolute time.
-    Json flush(const TimelineFlushOptions& options) const {
-        return detail::call(*library_, "Timeline.flush", request_json(options)).at("value");
-    }
+    Json flush(const TimelineFlushOptions& options) const;
 
     /// Add a child timeline group and return the updated timeline.
-    Json group(const TimelineGroupOptions& options) const {
-        return detail::call(*library_, "Timeline.group", request_json(options)).at("value");
-    }
+    Json group(const TimelineGroupOptions& options) const;
 
     /// Overlay another timeline's clips and children onto a timeline.
-    Json merge(const TimelineMergeOptions& options) const {
-        return detail::call(*library_, "Timeline.merge", request_json(options)).at("value");
-    }
+    Json merge(const TimelineMergeOptions& options) const;
 
     /// Create an empty timeline model.
-    Json new_() const {
-        return detail::call(*library_, "Timeline.new", "{}").at("value");
-    }
+    Json new_() const;
 
     /// Tile a timeline several times, optionally ping-ponging alternate copies.
-    Json repeat(const TimelineRepeatOptions& options) const {
-        return detail::call(*library_, "Timeline.repeat", request_json(options)).at("value");
-    }
+    Json repeat(const TimelineRepeatOptions& options) const;
 
     /// Reverse a timeline in time about a start and end time.
-    Json reverse(const TimelineReverseOptions& options) const {
-        return detail::call(*library_, "Timeline.reverse", request_json(options)).at("value");
-    }
+    Json reverse(const TimelineReverseOptions& options) const;
 
     /// Scale a timeline in time about an anchor by a factor.
-    Json scale(const TimelineScaleOptions& options) const {
-        return detail::call(*library_, "Timeline.scale", request_json(options)).at("value");
-    }
+    Json scale(const TimelineScaleOptions& options) const;
 
     /// Shift a timeline and its children by a delta in milliseconds.
-    Json shift(const TimelineShiftOptions& options) const {
-        return detail::call(*library_, "Timeline.shift", request_json(options)).at("value");
-    }
+    Json shift(const TimelineShiftOptions& options) const;
 
     /// Extract a sub-timeline over a time range and rebase it to zero.
-    Json slice(const TimelineSliceOptions& options) const {
-        return detail::call(*library_, "Timeline.slice", request_json(options)).at("value");
-    }
+    Json slice(const TimelineSliceOptions& options) const;
 
     /// Offset each clip in a timeline by an index times a step.
-    Json stagger(const TimelineStaggerOptions& options) const {
-        return detail::call(*library_, "Timeline.stagger", request_json(options)).at("value");
-    }
+    Json stagger(const TimelineStaggerOptions& options) const;
 
     /// Return a timeline's occupied start and end time, or null when empty.
-    Json time_range(const TimelineTimeRangeOptions& options) const {
-        return detail::call(*library_, "Timeline.timeRange", request_json(options)).at("value");
-    }
+    Json time_range(const TimelineTimeRangeOptions& options) const;
 
-private:
+protected:
+    explicit TimelineBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Color` client.
-class Color {
+/// The abstract osb_client `Color` base client.
+class ColorBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Color(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~ColorBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Rotate a color's HSL hue by the given angle in degrees.
-    Json adjust_hue(const ColorAdjustHueOptions& options) const {
-        return detail::call(*library_, "Color.adjustHue", request_json(options)).at("value");
-    }
+    Json adjust_hue(const ColorAdjustHueOptions& options) const;
 
     /// Apply a named color operation to a single color.
-    Json apply(const ColorApplyOptions& options) const {
-        return detail::call(*library_, "Color.apply", request_json(options)).at("value");
-    }
+    Json apply(const ColorApplyOptions& options) const;
 
     /// Apply a named color operation to every keyframe in a color channel.
-    Json apply_channel(const ColorApplyChannelOptions& options) const {
-        return detail::call(*library_, "Color.applyChannel", request_json(options)).at("value");
-    }
+    Json apply_channel(const ColorApplyChannelOptions& options) const;
 
     /// Dispatch a raw color helper by name.
-    Json call(const HelperOptions& options) const {
-        return detail::call(*library_, "Color.call", request_json(options)).at("value");
-    }
+    Json call(const HelperOptions& options) const;
 
     /// Return the color with its HSL hue rotated by 180 degrees.
-    Json complement(const ColorComplementOptions& options) const {
-        return detail::call(*library_, "Color.complement", request_json(options)).at("value");
-    }
+    Json complement(const ColorComplementOptions& options) const;
 
     /// Reduce a color's HSL lightness by the given amount.
-    Json darken(const ColorDarkenOptions& options) const {
-        return detail::call(*library_, "Color.darken", request_json(options)).at("value");
-    }
+    Json darken(const ColorDarkenOptions& options) const;
 
     /// Reduce a color's HSL saturation by the given amount.
-    Json desaturate(const ColorDesaturateOptions& options) const {
-        return detail::call(*library_, "Color.desaturate", request_json(options)).at("value");
-    }
+    Json desaturate(const ColorDesaturateOptions& options) const;
 
     /// Set a color's alpha channel to the given alpha value.
-    Json fade(const ColorFadeOptions& options) const {
-        return detail::call(*library_, "Color.fade", request_json(options)).at("value");
-    }
+    Json fade(const ColorFadeOptions& options) const;
 
     /// Raise a color's alpha channel by the given amount.
-    Json fade_in(const ColorFadeInOptions& options) const {
-        return detail::call(*library_, "Color.fadeIn", request_json(options)).at("value");
-    }
+    Json fade_in(const ColorFadeInOptions& options) const;
 
     /// Lower a color's alpha channel by the given amount.
-    Json fade_out(const ColorFadeOutOptions& options) const {
-        return detail::call(*library_, "Color.fadeOut", request_json(options)).at("value");
-    }
+    Json fade_out(const ColorFadeOutOptions& options) const;
 
     /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-    Json from_space(const ColorFromSpaceOptions& options) const {
-        return detail::call(*library_, "Color.fromSpace", request_json(options)).at("value");
-    }
+    Json from_space(const ColorFromSpaceOptions& options) const;
 
     /// Sample a multi-stop gradient at a normalized time in the chosen color space.
-    Json gradient(const ColorGradientOptions& options) const {
-        return detail::call(*library_, "Color.gradient", request_json(options)).at("value");
-    }
+    Json gradient(const ColorGradientOptions& options) const;
 
     /// Build a color keyframe channel by sampling a gradient across a time range.
-    Json gradient_channel(const ColorGradientChannelOptions& options) const {
-        return detail::call(*library_, "Color.gradientChannel", request_json(options)).at("value");
-    }
+    Json gradient_channel(const ColorGradientChannelOptions& options) const;
 
     /// Drop HSL saturation to zero while preserving lightness and alpha.
-    Json grayscale(const ColorGrayscaleOptions& options) const {
-        return detail::call(*library_, "Color.grayscale", request_json(options)).at("value");
-    }
+    Json grayscale(const ColorGrayscaleOptions& options) const;
 
     /// Invert RGB channels while keeping alpha unchanged.
-    Json invert(const ColorInvertOptions& options) const {
-        return detail::call(*library_, "Color.invert", request_json(options)).at("value");
-    }
+    Json invert(const ColorInvertOptions& options) const;
 
     /// Raise a color's HSL lightness by the given amount.
-    Json lighten(const ColorLightenOptions& options) const {
-        return detail::call(*library_, "Color.lighten", request_json(options)).at("value");
-    }
+    Json lighten(const ColorLightenOptions& options) const;
 
     /// Blend two colors using a weighted mix that accounts for alpha.
-    Json mix(const ColorMixOptions& options) const {
-        return detail::call(*library_, "Color.mix", request_json(options)).at("value");
-    }
+    Json mix(const ColorMixOptions& options) const;
 
     /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-    Json offset(const ColorOffsetOptions& options) const {
-        return detail::call(*library_, "Color.offset", request_json(options)).at("value");
-    }
+    Json offset(const ColorOffsetOptions& options) const;
 
     /// Offset every keyframe in a color channel by a per-component delta.
-    Json offset_channel(const ColorOffsetChannelOptions& options) const {
-        return detail::call(*library_, "Color.offsetChannel", request_json(options)).at("value");
-    }
+    Json offset_channel(const ColorOffsetChannelOptions& options) const;
 
     /// Increase a color's alpha channel by the given amount.
-    Json opacify(const ColorOpacifyOptions& options) const {
-        return detail::call(*library_, "Color.opacify", request_json(options)).at("value");
-    }
+    Json opacify(const ColorOpacifyOptions& options) const;
 
     /// Jitter a color's components within seeded per-component ranges in the chosen space.
-    Json randomize(const ColorRandomizeOptions& options) const {
-        return detail::call(*library_, "Color.randomize", request_json(options)).at("value");
-    }
+    Json randomize(const ColorRandomizeOptions& options) const;
 
     /// Jitter every keyframe of a color channel within seeded per-component ranges.
-    Json randomize_channel(const ColorRandomizeChannelOptions& options) const {
-        return detail::call(*library_, "Color.randomizeChannel", request_json(options)).at("value");
-    }
+    Json randomize_channel(const ColorRandomizeChannelOptions& options) const;
 
     /// Rotate a color's HSL hue by the given angle in degrees.
-    Json rotate_hue(const ColorRotateHueOptions& options) const {
-        return detail::call(*library_, "Color.rotateHue", request_json(options)).at("value");
-    }
+    Json rotate_hue(const ColorRotateHueOptions& options) const;
 
     /// Raise a color's HSL saturation by the given amount.
-    Json saturate(const ColorSaturateOptions& options) const {
-        return detail::call(*library_, "Color.saturate", request_json(options)).at("value");
-    }
+    Json saturate(const ColorSaturateOptions& options) const;
 
     /// Multiply a color's components by a per-component factor in the chosen color space.
-    Json scale(const ColorScaleOptions& options) const {
-        return detail::call(*library_, "Color.scale", request_json(options)).at("value");
-    }
+    Json scale(const ColorScaleOptions& options) const;
 
     /// Multiply every keyframe of a color channel by a per-component factor.
-    Json scale_channel(const ColorScaleChannelOptions& options) const {
-        return detail::call(*library_, "Color.scaleChannel", request_json(options)).at("value");
-    }
+    Json scale_channel(const ColorScaleChannelOptions& options) const;
 
     /// Replace one component of a color in the chosen color space.
-    Json set_component(const ColorSetComponentOptions& options) const {
-        return detail::call(*library_, "Color.setComponent", request_json(options)).at("value");
-    }
+    Json set_component(const ColorSetComponentOptions& options) const;
 
     /// Mix a color toward black by the given weight.
-    Json shade(const ColorShadeOptions& options) const {
-        return detail::call(*library_, "Color.shade", request_json(options)).at("value");
-    }
+    Json shade(const ColorShadeOptions& options) const;
 
     /// Mix a color toward white by the given weight.
-    Json tint(const ColorTintOptions& options) const {
-        return detail::call(*library_, "Color.tint", request_json(options)).at("value");
-    }
+    Json tint(const ColorTintOptions& options) const;
 
     /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
-    Json to_space(const ColorToSpaceOptions& options) const {
-        return detail::call(*library_, "Color.toSpace", request_json(options)).at("value");
-    }
+    Json to_space(const ColorToSpaceOptions& options) const;
 
     /// Decrease a color's alpha channel by the given amount.
-    Json transparentize(const ColorTransparentizeOptions& options) const {
-        return detail::call(*library_, "Color.transparentize", request_json(options)).at("value");
-    }
+    Json transparentize(const ColorTransparentizeOptions& options) const;
 
     /// Return a color with its alpha channel set to the given value.
-    Json with_alpha(const ColorWithAlphaOptions& options) const {
-        return detail::call(*library_, "Color.withAlpha", request_json(options)).at("value");
-    }
+    Json with_alpha(const ColorWithAlphaOptions& options) const;
 
-private:
+protected:
+    explicit ColorBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Command` client.
-class Command {
+/// The abstract osb_client `Command` base client.
+class CommandBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Command(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~CommandBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Snap command times to a beat grid and quantize scalar values to a step.
-    Json align_commands(const CommandAlignCommandsOptions& options) const {
-        return detail::call(*library_, "Command.alignCommands", request_json(options)).at("value");
-    }
+    Json align_commands(const CommandAlignCommandsOptions& options) const;
 
     /// Re-ease command spans using a cubic-bezier control curve.
-    Json apply_bezier(const CommandApplyBezierOptions& options) const {
-        return detail::call(*library_, "Command.applyBezier", request_json(options)).at("value");
-    }
+    Json apply_bezier(const CommandApplyBezierOptions& options) const;
 
     /// Re-ease command spans using the requested easing function.
-    Json apply_easing(const CommandApplyEasingOptions& options) const {
-        return detail::call(*library_, "Command.applyEasing", request_json(options)).at("value");
-    }
+    Json apply_easing(const CommandApplyEasingOptions& options) const;
 
     /// Dispatch a raw storyboard command helper by name.
-    Json call(const HelperOptions& options) const {
-        return detail::call(*library_, "Command.call", request_json(options)).at("value");
-    }
+    Json call(const HelperOptions& options) const;
 
     /// Clone a command set several times, shifting each copy by an offset in milliseconds.
-    Json duplicate_commands(const CommandDuplicateCommandsOptions& options) const {
-        return detail::call(*library_, "Command.duplicateCommands", request_json(options)).at("value");
-    }
+    Json duplicate_commands(const CommandDuplicateCommandsOptions& options) const;
 
     /// Keep only commands matching the kind or time range.
-    Json filter_commands(const CommandFilterCommandsOptions& options) const {
-        return detail::call(*library_, "Command.filterCommands", request_json(options)).at("value");
-    }
+    Json filter_commands(const CommandFilterCommandsOptions& options) const;
 
     /// Collapse commands to a single constant span using the chosen flatten mode.
-    Json flatten_commands(const CommandFlattenCommandsOptions& options) const {
-        return detail::call(*library_, "Command.flattenCommands", request_json(options)).at("value");
-    }
+    Json flatten_commands(const CommandFlattenCommandsOptions& options) const;
 
     /// Map scalar command values through a scale and offset transform.
-    Json map_commands(const CommandMapCommandsOptions& options) const {
-        return detail::call(*library_, "Command.mapCommands", request_json(options)).at("value");
-    }
+    Json map_commands(const CommandMapCommandsOptions& options) const;
 
     /// Merge adjacent continuous commands of the same kind within a tolerance.
-    Json merge_commands(const CommandMergeCommandsOptions& options) const {
-        return detail::call(*library_, "Command.mergeCommands", request_json(options)).at("value");
-    }
+    Json merge_commands(const CommandMergeCommandsOptions& options) const;
 
     /// Round command times and scalar values to the requested steps.
-    Json quantize_commands(const CommandQuantizeCommandsOptions& options) const {
-        return detail::call(*library_, "Command.quantizeCommands", request_json(options)).at("value");
-    }
+    Json quantize_commands(const CommandQuantizeCommandsOptions& options) const;
 
     /// Add seeded jitter to command endpoint values within a range.
-    Json randomize_commands(const CommandRandomizeCommandsOptions& options) const {
-        return detail::call(*library_, "Command.randomizeCommands", request_json(options)).at("value");
-    }
+    Json randomize_commands(const CommandRandomizeCommandsOptions& options) const;
 
     /// Remove commands matching the kind or time range.
-    Json remove_commands(const CommandRemoveCommandsOptions& options) const {
-        return detail::call(*library_, "Command.removeCommands", request_json(options)).at("value");
-    }
+    Json remove_commands(const CommandRemoveCommandsOptions& options) const;
 
     /// Reverse command order and values in time about a span.
-    Json reverse_commands(const CommandReverseCommandsOptions& options) const {
-        return detail::call(*library_, "Command.reverseCommands", request_json(options)).at("value");
-    }
+    Json reverse_commands(const CommandReverseCommandsOptions& options) const;
 
     /// Scale command times about an anchor by a factor.
-    Json scale_commands(const CommandScaleCommandsOptions& options) const {
-        return detail::call(*library_, "Command.scaleCommands", request_json(options)).at("value");
-    }
+    Json scale_commands(const CommandScaleCommandsOptions& options) const;
 
     /// Select commands matching a kind and/or time range without mutating the input.
-    Json select_commands(const CommandSelectCommandsOptions& options) const {
-        return detail::call(*library_, "Command.selectCommands", request_json(options)).at("value");
-    }
+    Json select_commands(const CommandSelectCommandsOptions& options) const;
 
     /// Set the easing function on every command in the set.
-    Json set_easing(const CommandSetEasingOptions& options) const {
-        return detail::call(*library_, "Command.setEasing", request_json(options)).at("value");
-    }
+    Json set_easing(const CommandSetEasingOptions& options) const;
 
     /// Shift every command's start and end time by a delta in milliseconds.
-    Json shift_commands(const CommandShiftCommandsOptions& options) const {
-        return detail::call(*library_, "Command.shiftCommands", request_json(options)).at("value");
-    }
+    Json shift_commands(const CommandShiftCommandsOptions& options) const;
 
     /// Split commands spanning a time into two linear pieces.
-    Json split_commands(const CommandSplitCommandsOptions& options) const {
-        return detail::call(*library_, "Command.splitCommands", request_json(options)).at("value");
-    }
+    Json split_commands(const CommandSplitCommandsOptions& options) const;
 
-private:
+protected:
+    explicit CommandBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Origin` client.
-class Origin {
+/// The abstract osb_client `Origin` base client.
+class OriginBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Origin(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~OriginBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Dispatch a raw origin helper by name.
-    Json call(const HelperOptions& options) const {
-        return detail::call(*library_, "Origin.call", request_json(options)).at("value");
-    }
+    Json call(const HelperOptions& options) const;
 
     /// Return an anchor origin's offset vector for an image size.
-    sdk::Vector2 get_origin_vector(const OriginGetOriginVectorOptions& options) const {
-        return sdk::parse_vec2(detail::call(*library_, "Origin.getOriginVector", request_json(options)).at("value"));
-    }
+    sdk::Vector2 get_origin_vector(const OriginGetOriginVectorOptions& options) const;
 
     /// Check whether a rotated sprite's bounds intersect the screen.
-    bool in_screen_bounds(const OriginInScreenBoundsOptions& options) const {
-        return detail::call(*library_, "Origin.inScreenBounds", request_json(options)).at("value").boolean();
-    }
+    bool in_screen_bounds(const OriginInScreenBoundsOptions& options) const;
 
     /// Resolve a 2D anchor point relative to an image size and origin.
-    sdk::Vector2 resolve_anchor(const OriginResolveAnchorOptions& options) const {
-        return sdk::parse_vec2(detail::call(*library_, "Origin.resolveAnchor", request_json(options)).at("value"));
-    }
+    sdk::Vector2 resolve_anchor(const OriginResolveAnchorOptions& options) const;
 
     /// Resolve a 3D anchor point relative to an image size and origin.
-    Json resolve_anchor3d(const OriginResolveAnchor3dOptions& options) const {
-        return detail::call(*library_, "Origin.resolveAnchor3d", request_json(options)).at("value");
-    }
+    Json resolve_anchor3d(const OriginResolveAnchor3dOptions& options) const;
 
-private:
+protected:
+    explicit OriginBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Easing` client.
-class Easing {
+/// The abstract osb_client `Easing` base client.
+class EasingBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Easing(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~EasingBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
-    double amplify_bezier(const EasingAmplifyBezierOptions& options) const {
-        return detail::call(*library_, "Easing.amplifyBezier", request_json(options)).at("value").number();
-    }
+    double amplify_bezier(const EasingAmplifyBezierOptions& options) const;
 
     /// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
-    double amplify_easing(const EasingAmplifyEasingOptions& options) const {
-        return detail::call(*library_, "Easing.amplifyEasing", request_json(options)).at("value").number();
-    }
+    double amplify_easing(const EasingAmplifyEasingOptions& options) const;
 
     /// Evaluate a cubic-bezier easing curve at normalized time t.
-    double bezier_value(const EasingBezierValueOptions& options) const {
-        return detail::call(*library_, "Easing.bezierValue", request_json(options)).at("value").number();
-    }
+    double bezier_value(const EasingBezierValueOptions& options) const;
 
     /// Blend the outputs of two easing functions by an amount in 0..1.
-    double blend_easing(const EasingBlendEasingOptions& options) const {
-        return detail::call(*library_, "Easing.blendEasing", request_json(options)).at("value").number();
-    }
+    double blend_easing(const EasingBlendEasingOptions& options) const;
 
     /// Dispatch a raw easing helper by name.
-    Json call(const HelperOptions& options) const {
-        return detail::call(*library_, "Easing.call", request_json(options)).at("value");
-    }
+    Json call(const HelperOptions& options) const;
 
     /// Compose two easing functions as outer(inner(t)).
-    double compose_easing(const EasingComposeEasingOptions& options) const {
-        return detail::call(*library_, "Easing.composeEasing", request_json(options)).at("value").number();
-    }
+    double compose_easing(const EasingComposeEasingOptions& options) const;
 
     /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
-    double mirror_easing(const EasingMirrorEasingOptions& options) const {
-        return detail::call(*library_, "Easing.mirrorEasing", request_json(options)).at("value").number();
-    }
+    double mirror_easing(const EasingMirrorEasingOptions& options) const;
 
     /// Run an easing forward over the first half and backward over the second.
-    double ping_pong_easing(const EasingPingPongEasingOptions& options) const {
-        return detail::call(*library_, "Easing.pingPongEasing", request_json(options)).at("value").number();
-    }
+    double ping_pong_easing(const EasingPingPongEasingOptions& options) const;
 
     /// Evaluate a piecewise easing remap defined by segments.
-    double remap_easing(const EasingRemapEasingOptions& options) const {
-        return detail::call(*library_, "Easing.remapEasing", request_json(options)).at("value").number();
-    }
+    double remap_easing(const EasingRemapEasingOptions& options) const;
 
     /// Tile an easing function a number of times across normalized time.
-    double repeat_easing(const EasingRepeatEasingOptions& options) const {
-        return detail::call(*library_, "Easing.repeatEasing", request_json(options)).at("value").number();
-    }
+    double repeat_easing(const EasingRepeatEasingOptions& options) const;
 
     /// Time-reverse an easing function while keeping the endpoints fixed.
-    double reverse_easing(const EasingReverseEasingOptions& options) const {
-        return detail::call(*library_, "Easing.reverseEasing", request_json(options)).at("value").number();
-    }
+    double reverse_easing(const EasingReverseEasingOptions& options) const;
 
     /// Sample a cubic-bezier easing curve into a list of values.
-    Json sample_bezier(const EasingSampleBezierOptions& options) const {
-        return detail::call(*library_, "Easing.sampleBezier", request_json(options)).at("value");
-    }
+    Json sample_bezier(const EasingSampleBezierOptions& options) const;
 
     /// Sample a named easing function into a list of evenly spaced values.
-    Json sample_easing(const EasingSampleEasingOptions& options) const {
-        return detail::call(*library_, "Easing.sampleEasing", request_json(options)).at("value");
-    }
+    Json sample_easing(const EasingSampleEasingOptions& options) const;
 
     /// Return the stagger offset for an element index and step.
-    double stagger_easing(const EasingStaggerEasingOptions& options) const {
-        return detail::call(*library_, "Easing.staggerEasing", request_json(options)).at("value").number();
-    }
+    double stagger_easing(const EasingStaggerEasingOptions& options) const;
 
     /// Evaluate an easing over a subrange by remapping normalized time before applying it.
-    double stretch_easing(const EasingStretchEasingOptions& options) const {
-        return detail::call(*library_, "Easing.stretchEasing", request_json(options)).at("value").number();
-    }
+    double stretch_easing(const EasingStretchEasingOptions& options) const;
 
-private:
+protected:
+    explicit EasingBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Audio` client.
-class Audio {
+/// The abstract osb_client `Audio` base client.
+class AudioBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Audio(const Library& library) : library_(&library) {}
-    /// Binds the client to a stateless library and a live runtime.
-    Audio(const Library& library, sdk::Runtime& sb) : library_(&library), sb_(&sb) {}
-
+    /// Destroys the base client.
+    virtual ~AudioBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Return the duration of the runtime's loaded audio in milliseconds.
-    double audio_duration() const {
-        if (sb_ == nullptr) {
-            throw std::runtime_error("osbtk: Audio.audioDuration needs a runtime");
-        }
-        return sb_->exec("Audio.audioDuration", "{}").at("audioDuration").number();
-    }
+    double audio_duration() const;
 
     /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-    Json fft(const FftOptions& options) const {
-        return detail::call(*library_, "Audio.fft",
-            "{\"path\":" + sdk::detail::quote(options.path) +
-            ",\"time\":" + sdk::detail::number(options.time) +
-            ",\"magnitudes\":" + std::to_string(options.magnitudes) + "}");
-    }
+    Json fft(const FftOptions& options) const;
 
     /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-    Json get_fft(const GetFftOptions& options) const {
-        if (sb_ == nullptr) {
-            throw std::runtime_error("osbtk: Audio.getFft needs a runtime");
-        }
-        std::string body = "{\"time\":" + sdk::detail::number(options.time)
-            + ",\"magnitudes\":" + std::to_string(options.magnitudes)
-            + ",\"cutoff\":" + sdk::detail::number(options.cutoff)
-            + ",\"easing\":" + sdk::detail::quote(options.easing) + "}";
-        return sb_->exec("Audio.getFft", body);
-    }
+    Json get_fft(const GetFftOptions& options) const;
 
     /// Return the dominant or custom FFT frequency in hertz.
-    double get_fft_frequency(const FftFrequencyOptions& options) const {
-        return detail::call_runtime(sb_, "Audio.getFftFrequency", request_json(options)).at("value").number();
-    }
+    double get_fft_frequency(const FftFrequencyOptions& options) const;
 
-private:
+protected:
+    explicit AudioBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge = nullptr) : library_(&library), bridge_(std::move(bridge)), sb_(bridge_ ? &bridge_->runtime : nullptr) {}
     const Library* library_;
+    std::shared_ptr<RuntimeBridge> bridge_;
     sdk::Runtime* sb_ = nullptr;
 };
 
-/// The osb_client `Beatmap` client.
-class Beatmap {
+/// The abstract osb_client `Beatmap` base client.
+class BeatmapBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Beatmap(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~BeatmapBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Return the beat duration in milliseconds from the timing point active at a time.
-    double beat_duration_at(const BeatmapTimeOptions& options) const {
-        return detail::call(*library_, "Beatmap.beatDurationAt", request_json(options)).at("value").number();
-    }
+    double beat_duration_at(const BeatmapTimeOptions& options) const;
 
     /// Return the beats per minute from the timing point active at a time.
-    double bpm_at(const BeatmapTimeOptions& options) const {
-        return detail::call(*library_, "Beatmap.bpmAt", request_json(options)).at("value").number();
-    }
+    double bpm_at(const BeatmapTimeOptions& options) const;
 
     /// Return the control point active at a time, or no result when none applies.
-    Json control_point_at(const BeatmapTimeOptions& options) const {
-        return detail::call(*library_, "Beatmap.controlPointAt", request_json(options));
-    }
+    Json control_point_at(const BeatmapTimeOptions& options) const;
 
     /// Return every timing and inherited control point in playback order.
-    Json control_points(const BeatmapValueOptions& options) const {
-        return detail::call(*library_, "Beatmap.controlPoints", request_json(options));
-    }
+    Json control_points(const BeatmapValueOptions& options) const;
 
     /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
-    double difficulty_range(const DifficultyRangeOptions& options) const {
-        return detail::call(*library_, "Beatmap.difficultyRange", request_json(options)).at("value").number();
-    }
+    double difficulty_range(const DifficultyRangeOptions& options) const;
 
     /// Return the number of hit objects in the beatmap.
-    double hit_object_count(const BeatmapValueOptions& options) const {
-        return detail::call(*library_, "Beatmap.hitObjectCount", request_json(options)).at("value").number();
-    }
+    double hit_object_count(const BeatmapValueOptions& options) const;
 
     /// Return the beatmap's hit objects with their geometry, timing and sample data.
-    Json hit_objects(const BeatmapValueOptions& options) const {
-        return detail::call(*library_, "Beatmap.hitObjects", request_json(options));
-    }
+    Json hit_objects(const BeatmapValueOptions& options) const;
 
     /// Return the beatmap's metadata, timing points and hit objects.
-    sdk::Beatmap info(const BeatmapValueOptions& options) const {
-        return sdk::parse_beatmap_json(detail::call(*library_, "Beatmap.info", request_json(options)));
-    }
+    sdk::Beatmap info(const BeatmapValueOptions& options) const;
 
     /// Return the red (uninherited) timing point active at a time.
-    Json timing_point_at(const BeatmapTimeOptions& options) const {
-        return detail::call(*library_, "Beatmap.timingPointAt", request_json(options));
-    }
+    Json timing_point_at(const BeatmapTimeOptions& options) const;
 
     /// Return all red timing points in the beatmap.
-    Json timing_points(const BeatmapValueOptions& options) const {
-        return detail::call(*library_, "Beatmap.timingPoints", request_json(options));
-    }
+    Json timing_points(const BeatmapValueOptions& options) const;
 
     /// Generate snap ticks across a time range using the beatmap's timing points.
-    Json timing_ticks(const TimingTickOptions& options) const {
-        return detail::call(*library_, "Beatmap.timingTicks", request_json(options));
-    }
+    Json timing_ticks(const TimingTickOptions& options) const;
 
-private:
+protected:
+    explicit BeatmapBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Camera2d` client.
-class Camera2d {
+/// The abstract osb_client `Camera2d` base client.
+class Camera2dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Camera2d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Camera2dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Create an empty 2D camera value to keyframe in a scene.
-    Json create() const {
-        return detail::call(*library_, "Camera2d.create", "{}");
-    }
+    Json create() const;
 
     /// Sample a 2D camera's position, zoom and rotation at a time.
-    Json state_at(const Camera2dStateOptions& options) const {
-        return detail::call(*library_, "Camera2d.stateAt", request_json(options));
-    }
+    Json state_at(const Camera2dStateOptions& options) const;
 
-private:
+protected:
+    explicit Camera2dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Camera3d` client.
-class Camera3d {
+/// The abstract osb_client `Camera3d` base client.
+class Camera3dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Camera3d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Camera3dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Create an empty 3D camera value of the requested kind.
-    Json create(const Camera3dCreateOptions& options) const {
-        return detail::call(*library_, "Camera3d.create", request_json(options));
-    }
+    Json create(const Camera3dCreateOptions& options) const;
 
     /// Linearize a normalized device depth value through the camera's clip planes.
-    double linearize_z(const Camera3dLinearizeZOptions& options) const {
-        return detail::call(*library_, "Camera3d.linearizeZ", request_json(options)).at("value").number();
-    }
+    double linearize_z(const Camera3dLinearizeZOptions& options) const;
 
     /// Evaluate the camera's near/far distance fade opacity at a depth.
-    double opacity_at(const Camera3dOpacityAtOptions& options) const {
-        return detail::call(*library_, "Camera3d.opacityAt", request_json(options)).at("value").number();
-    }
+    double opacity_at(const Camera3dOpacityAtOptions& options) const;
 
     /// Sample a 3D camera's projection and view state at a time.
-    Json state_at(const Camera3dStateOptions& options) const {
-        return detail::call(*library_, "Camera3d.stateAt", request_json(options));
-    }
+    Json state_at(const Camera3dStateOptions& options) const;
 
     /// Project a 3D point through the camera into screen-space x, y, depth and w.
-    Json to_screen_space(const Camera3dToScreenSpaceOptions& options) const {
-        return detail::call(*library_, "Camera3d.toScreenSpace", request_json(options));
-    }
+    Json to_screen_space(const Camera3dToScreenSpaceOptions& options) const;
 
-private:
+protected:
+    explicit Camera3dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `ControlPoint` client.
-class ControlPoint {
+/// The abstract osb_client `ControlPoint` base client.
+class ControlPointBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit ControlPoint(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~ControlPointBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Return the control point's effective beats per minute.
-    double bpm(const ControlPointValueOptions& options) const {
-        return detail::call(*library_, "ControlPoint.bpm", request_json(options)).at("value").number();
-    }
+    double bpm(const ControlPointValueOptions& options) const;
 
     /// Return whether the control point is inherited rather than a red timing point.
-    bool is_inherited(const ControlPointValueOptions& options) const {
-        return detail::call(*library_, "ControlPoint.isInherited", request_json(options)).at("value").boolean();
-    }
+    bool is_inherited(const ControlPointValueOptions& options) const;
 
-private:
+protected:
+    explicit ControlPointBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Diagnostics` client.
-class Diagnostics {
+/// The abstract osb_client `Diagnostics` base client.
+class DiagnosticsBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Diagnostics(const Library& library) : library_(&library), impl_(library) {}
-
+    /// Destroys the base client.
+    virtual ~DiagnosticsBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Diagnose a beatmap model for timing, structure and metadata issues.
-    Json diagnose_beatmap(const DiagnoseBeatmapOptions& options) const {
-        return detail::call(*library_, "Diagnostics.diagnoseBeatmap", request_json(options));
-    }
+    Json diagnose_beatmap(const DiagnoseBeatmapOptions& options) const;
 
     /// Diagnose .osb storyboard text for parse and authoring issues.
-    Json diagnose_osb(const TextOptions& options) const {
-        return impl_.diagnose_osb(options.text);
-    }
+    Json diagnose_osb(const TextOptions& options) const;
 
     /// Diagnose .osu beatmap text for timing and structure issues.
-    Json diagnose_osu(const TextOptions& options) const {
-        return impl_.diagnose_osu(options.text);
-    }
+    Json diagnose_osu(const TextOptions& options) const;
 
     /// Diagnose a storyboard model for command, timing and overlap issues.
-    Json diagnose_storyboard(const DiagnoseStoryboardOptions& options) const {
-        return detail::call(*library_, "Diagnostics.diagnoseStoryboard", request_json(options));
-    }
+    Json diagnose_storyboard(const DiagnoseStoryboardOptions& options) const;
 
-private:
+protected:
+    explicit DiagnosticsBase(const Library& library) : library_(&library), impl_(library) {}
     const Library* library_;
     sdk::Diagnostics impl_;
 };
 
-/// The osb_client `Optimize` client.
-class Optimize {
+/// The abstract osb_client `Optimize` base client.
+class OptimizeBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Optimize(const Library& library) : library_(&library), impl_(library) {}
-
+    /// Destroys the base client.
+    virtual ~OptimizeBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Re-export .osb storyboard text using the requested writer settings.
-    std::string export_osb(const ExportOsbOptions& options) const {
-        return detail::call(*library_, "Optimize.exportOsb", request_json(options)).at("value").string();
-    }
+    std::string export_osb(const ExportOsbOptions& options) const;
 
     /// Export a storyboard model to .osb text using the requested writer settings.
-    std::string export_storyboard(const ExportStoryboardOptions& options) const {
-        return detail::call(*library_, "Optimize.exportStoryboard", request_json(options)).at("value").string();
-    }
+    std::string export_storyboard(const ExportStoryboardOptions& options) const;
 
     /// Optimize .osb storyboard text and return the rewritten text with statistics.
-    Json optimize_osb(const OptimizeOptions& options) const {
-        std::string optimize = "{\"deduplicate\":" + std::string(options.deduplicate ? "true" : "false");
-        if (options.remove_redundant) optimize += ",\"removeRedundant\":true";
-        if (options.merge_adjacent) optimize += ",\"mergeAdjacent\":true";
-        if (options.split_threshold) optimize += ",\"splitThreshold\":" + sdk::detail::number(*options.split_threshold);
-        if (options.flatten_loops) optimize += ",\"flattenLoops\":true";
-        if (options.flatten_triggers) optimize += ",\"flattenTriggers\":true";
-        if (options.deduplicate_sprites) optimize += ",\"deduplicateSprites\":true";
-        if (options.sort_sprites) optimize += ",\"sortSprites\":true";
-        optimize += "}";
-        return impl_.optimize_osb_with_options(options.text, optimize);
-    }
+    Json optimize_osb(const OptimizeOptions& options) const;
 
     /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
-    Json optimize_osu(const OptimizeOsuOptions& options) const {
-        return impl_.optimize_osu(options.text);
-    }
+    Json optimize_osu(const OptimizeOsuOptions& options) const;
 
     /// Optimize a storyboard model and return the rewritten .osb text with statistics.
-    Json optimize_storyboard(const OptimizeStoryboardOptions& options) const {
-        return impl_.optimize_storyboard(options.storyboard_json, options.options_json);
-    }
+    Json optimize_storyboard(const OptimizeStoryboardOptions& options) const;
 
-private:
+protected:
+    explicit OptimizeBase(const Library& library) : library_(&library), impl_(library) {}
     const Library* library_;
     sdk::Optimize impl_;
 };
 
-/// The osb_client `Image` client.
-class Image {
+/// The abstract osb_client `Image` base client.
+class ImageBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Image(const Library& library) : library_(&library), impl_(library) {}
-
+    /// Destroys the base client.
+    virtual ~ImageBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Read an image's dimensions and format metadata from a file path.
-    Json info(const PathOptions& options) const {
-        return impl_.info(options.path);
-    }
+    Json info(const PathOptions& options) const;
 
     /// Apply image filters, transforms and effects and write the result to an output path.
-    Json process(const ImageProcessOptions& options) const {
-        return impl_.process(options.path, options.output, json(options.options));
-    }
+    Json process(const ImageProcessOptions& options) const;
 
-private:
+protected:
+    explicit ImageBase(const Library& library) : library_(&library), impl_(library) {}
     const Library* library_;
     sdk::Image impl_;
 };
 
-/// The osb_client `ImageGen` client.
-class ImageGen {
+/// The abstract osb_client `ImageGen` base client.
+class ImageGenBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit ImageGen(const Library& library) : library_(&library), impl_(library) {}
-
+    /// Destroys the base client.
+    virtual ~ImageGenBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Pack frame images into a sprite atlas and return its frames and output metadata.
-    Json pack_atlas(const AtlasOptions& options) const {
-        return impl_.pack_atlas(request_json(options));
-    }
+    Json pack_atlas(const AtlasOptions& options) const;
 
     /// Render vector shapes into an image and return its dimensions and metadata.
-    Json render_shapes(const RenderShapesOptions& options) const {
-        return impl_.render_shapes(request_json(options));
-    }
+    Json render_shapes(const RenderShapesOptions& options) const;
 
-private:
+protected:
+    explicit ImageGenBase(const Library& library) : library_(&library), impl_(library) {}
     const Library* library_;
     sdk::ImageGen impl_;
 };
 
-/// The osb_client `Media` client.
-class Media {
+/// The abstract osb_client `Media` base client.
+class MediaBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Media(const Library& library) : library_(&library), impl_(library) {}
-
+    /// Destroys the base client.
+    virtual ~MediaBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Encode an image sequence into a video file and return its media metadata.
-    Json encode_video(const EncodeVideoOptions& options) const {
-        return impl_.encode_video(request_json(options));
-    }
+    Json encode_video(const EncodeVideoOptions& options) const;
 
     /// Render storyboard text or a model into a video file and return its media metadata.
-    Json export_storyboard(const StoryboardVideoOptions& options) const {
-        return impl_.export_storyboard(request_json(options));
-    }
+    Json export_storyboard(const StoryboardVideoOptions& options) const;
 
     /// Extract the audio track from a media file to the requested output path.
-    void extract_audio(const ExtractAudioOptions& options) const {
-        impl_.extract_audio(options.input, options.output);
-    }
+    void extract_audio(const ExtractAudioOptions& options) const;
 
     /// Extract image frames from a video file and return the frame count.
-    Json extract_frames(const ExtractFramesOptions& options) const {
-        return impl_.extract_frames(request_json(options));
-    }
+    Json extract_frames(const ExtractFramesOptions& options) const;
 
     /// Read a media file's container, stream and duration metadata.
-    Json info(const PathOptions& options) const {
-        return impl_.info(options.path);
-    }
+    Json info(const PathOptions& options) const;
 
-private:
+protected:
+    explicit MediaBase(const Library& library) : library_(&library), impl_(library) {}
     const Library* library_;
     sdk::Media impl_;
 };
 
-/// The osb_client `Loop` client.
-class Loop {
+/// The abstract osb_client `Loop` base client.
+class LoopBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Loop(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~LoopBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Detect a repeating loop period in a channel or sample sequence.
-    Json detect(const LoopDetectOptions& options) const {
-        return detail::call(*library_, "Loop.detect", request_json(options));
-    }
+    Json detect(const LoopDetectOptions& options) const;
 
-private:
+protected:
+    explicit LoopBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Orientation` client.
-class Orientation {
+/// The abstract osb_client `Orientation` base client.
+class OrientationBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Orientation(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~OrientationBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-    Json resolve(const OrientationResolveOptions& options) const {
-        return detail::call(*library_, "Orientation.resolve", request_json(options));
-    }
+    Json resolve(const OrientationResolveOptions& options) const;
 
-private:
+protected:
+    explicit OrientationBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Procedural` client.
-class Procedural {
+/// The abstract osb_client `Procedural` base client.
+class ProceduralBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Procedural(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~ProceduralBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Generate procedural sprite resources and return the manifest of written files.
-    Json generate(const SpriteGenerateOptions& options) const {
-        return detail::call(*library_, "Procedural.generate", request_json(options));
-    }
+    Json generate(const SpriteGenerateOptions& options) const;
 
-private:
+protected:
+    explicit ProceduralBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Subdivision` client.
-class Subdivision {
+/// The abstract osb_client `Subdivision` base client.
+class SubdivisionBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Subdivision(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~SubdivisionBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-    Json sprite(const SubdivisionOptions& options) const {
-        return detail::call(*library_, "Subdivision.sprite", request_json(options));
-    }
+    Json sprite(const SubdivisionOptions& options) const;
 
-private:
+protected:
+    explicit SubdivisionBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Text` client.
-class Text {
+/// The abstract osb_client `Text` base client.
+class TextBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Text(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~TextBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
-    Json layout(const TextLayoutOptions& options) const {
-        return detail::call(*library_, "Text.layout", request_json(options));
-    }
+    Json layout(const TextLayoutOptions& options) const;
 
     /// Create a 3D text node ready to add to a scene from laid-out glyphs.
-    Json plane(const TextLayoutOptions& options) const {
-        return detail::call(*library_, "Text.plane", request_json(options));
-    }
+    Json plane(const TextLayoutOptions& options) const;
 
-private:
+protected:
+    explicit TextBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Scene2d` client.
-class Scene2d {
+/// The abstract osb_client `Scene2d` base client.
+class Scene2dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Scene2d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Scene2dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Select a 2D scene's active camera: the active-command camera with the largest index.
-    Json active_camera(const Scene2dActiveCameraOptions& options) const {
-        return detail::call(*library_, "Scene2d.activeCamera", request_json(options));
-    }
+    Json active_camera(const Scene2dActiveCameraOptions& options) const;
 
     /// Add a 2D camera node to a scene and return the updated scene.
-    Json add_camera(const Scene2dAddCameraOptions& options) const {
-        return detail::call(*library_, "Scene2d.addCamera", request_json(options));
-    }
+    Json add_camera(const Scene2dAddCameraOptions& options) const;
 
     /// Append a child node to a 2D scene and return the updated scene.
-    Json add_child(const Scene2dAddChildOptions& options) const {
-        return detail::call(*library_, "Scene2d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
-    }
+    Json add_child(const Scene2dAddChildOptions& options) const;
 
     /// Add a timeline context to a 2D scene and return the updated scene.
-    Json add_timeline(const Scene2dAddTimelineOptions& options) const {
-        return detail::call(*library_, "Scene2d.addTimeline", request_json(options));
-    }
+    Json add_timeline(const Scene2dAddTimelineOptions& options) const;
 
     /// Create an empty 2D camera value for a 2D scene.
-    Json create_camera() const {
-        return detail::call(*library_, "Scene2d.createCamera", "{}");
-    }
+    Json create_camera() const;
 
     /// Create a 2D group node for a scene with an optional layer and name.
-    Json create_node(const Scene2dCreateNodeOptions& options) const {
-        return detail::call(*library_, "Scene2d.createNode", "{\"layer\":" + sdk::detail::quote(sdk::to_string(options.layer)) + ",\"name\":" + sdk::detail::quote(options.name) + "}");
-    }
+    Json create_node(const Scene2dCreateNodeOptions& options) const;
 
     /// Bake a 2D scene of animated nodes into a storyboard model.
-    Json generate(const Scene2dGenerateOptions& options) const {
-        return detail::call(*library_, "Scene2d.generate", "{\"input\":" + options.input_json + "}");
-    }
+    Json generate(const Scene2dGenerateOptions& options) const;
 
     /// Return the 2D scene's keyframed time span.
-    Json time_range(const Scene2dTimeRangeOptions& options) const {
-        return detail::call(*library_, "Scene2d.timeRange", "{\"scene\":" + options.scene_json + "}");
-    }
+    Json time_range(const Scene2dTimeRangeOptions& options) const;
 
-private:
+protected:
+    explicit Scene2dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Scene3d` client.
-class Scene3d {
+/// The abstract osb_client `Scene3d` base client.
+class Scene3dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Scene3d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Scene3dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Select a 3D scene's active camera: the active-command camera with the largest index.
-    Json active_camera(const Scene3dActiveCameraOptions& options) const {
-        return detail::call(*library_, "Scene3d.activeCamera", request_json(options));
-    }
+    Json active_camera(const Scene3dActiveCameraOptions& options) const;
 
     /// Add a 3D camera node to a scene and return the updated scene.
-    Json add_camera(const Scene3dAddCameraOptions& options) const {
-        return detail::call(*library_, "Scene3d.addCamera", request_json(options));
-    }
+    Json add_camera(const Scene3dAddCameraOptions& options) const;
 
     /// Append a child node to a 3D scene and return the updated scene.
-    Json add_child(const Scene3dAddChildOptions& options) const {
-        return detail::call(*library_, "Scene3d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
-    }
+    Json add_child(const Scene3dAddChildOptions& options) const;
 
     /// Add a timeline context to a 3D scene and return the updated scene.
-    Json add_timeline(const Scene3dAddTimelineOptions& options) const {
-        return detail::call(*library_, "Scene3d.addTimeline", request_json(options));
-    }
+    Json add_timeline(const Scene3dAddTimelineOptions& options) const;
 
     /// Create an empty 3D camera value of the requested kind.
-    Json create_camera(const Camera3dCreateOptions& options) const {
-        return detail::call(*library_, "Scene3d.createCamera", request_json(options));
-    }
+    Json create_camera(const Camera3dCreateOptions& options) const;
 
     /// Create a 3D line node for a scene with optional thickness and bitmap size.
-    Json create_line(const Line3dCreateOptions& options) const {
-        return detail::call(*library_, "Scene3d.createLine", request_json(options));
-    }
+    Json create_line(const Line3dCreateOptions& options) const;
 
     /// Create a 3D mesh node for a scene with optional texture and bitmap size.
-    Json create_mesh(const Mesh3dCreateOptions& options) const {
-        return detail::call(*library_, "Scene3d.createMesh", request_json(options));
-    }
+    Json create_mesh(const Mesh3dCreateOptions& options) const;
 
     /// Create an empty 3D group node for a scene with optional layer and name.
-    Json create_node(const Node3dCreateOptions& options) const {
-        return detail::call(*library_, "Scene3d.createNode", "{}");
-    }
+    Json create_node(const Node3dCreateOptions& options) const;
 
     /// Create a 3D triangle node for a scene with a texture path and optional origin.
-    Json create_triangle(const Triangle3dCreateOptions& options) const {
-        return detail::call(*library_, "Scene3d.createTriangle", request_json(options));
-    }
+    Json create_triangle(const Triangle3dCreateOptions& options) const;
 
     /// Bake a 3D scene into a storyboard model with resolved command spans.
-    Json generate(const Scene3dGenerateOptions& options) const {
-        return detail::call(*library_, "Scene3d.generate", "{\"input\":" + options.input_json + "}");
-    }
+    Json generate(const Scene3dGenerateOptions& options) const;
 
     /// Return the 3D scene's keyframed time span.
-    Json time_range(const Scene3dTimeRangeOptions& options) const {
-        return detail::call(*library_, "Scene3d.timeRange", "{\"scene\":" + options.scene_json + "}");
-    }
+    Json time_range(const Scene3dTimeRangeOptions& options) const;
 
-private:
+protected:
+    explicit Scene3dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Line2d` client.
-class Line2d {
+/// The abstract osb_client `Line2d` base client.
+class Line2dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Line2d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Line2dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    Json create(const Line2dCreateOptions& options) const {
-        return detail::call(*library_, "Line2d.create", request_json(options));
-    }
+    Json create(const Line2dCreateOptions& options) const;
 
-private:
+protected:
+    explicit Line2dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Line3d` client.
-class Line3d {
+/// The abstract osb_client `Line3d` base client.
+class Line3dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Line3d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Line3dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    Json create(const Line3dCreateOptions& options) const {
-        return detail::call(*library_, "Line3d.create", request_json(options));
-    }
+    Json create(const Line3dCreateOptions& options) const;
 
     /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    Json create_ex(const Line3dExCreateOptions& options) const {
-        return detail::call(*library_, "Line3d.createEx", request_json(options));
-    }
+    Json create_ex(const Line3dExCreateOptions& options) const;
 
-private:
+protected:
+    explicit Line3dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Mesh2d` client.
-class Mesh2d {
+/// The abstract osb_client `Mesh2d` base client.
+class Mesh2dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Mesh2d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Mesh2dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    Json create(const Mesh2dCreateOptions& options) const {
-        return detail::call(*library_, "Mesh2d.create", request_json(options));
-    }
+    Json create(const Mesh2dCreateOptions& options) const;
 
-private:
+protected:
+    explicit Mesh2dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Mesh3d` client.
-class Mesh3d {
+/// The abstract osb_client `Mesh3d` base client.
+class Mesh3dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Mesh3d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Mesh3dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    Json create(const Mesh3dCreateOptions& options) const {
-        return detail::call(*library_, "Mesh3d.create", request_json(options));
-    }
+    Json create(const Mesh3dCreateOptions& options) const;
 
-private:
+protected:
+    explicit Mesh3dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Node2d` client.
-class Node2d {
+/// The abstract osb_client `Node2d` base client.
+class Node2dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Node2d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Node2dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Append a child node to a 2D group node and return the updated node.
-    Json add_child(const Node2dAddChildOptions& options) const {
-        return detail::call(*library_, "Node2d.addChild", request_json(options));
-    }
+    Json add_child(const Node2dAddChildOptions& options) const;
 
     /// Create an empty 2D group node with an optional name and layer.
-    Json create(const Node2dCreateOptions& options) const {
-        return detail::call(*library_, "Node2d.create", request_json(options));
-    }
+    Json create(const Node2dCreateOptions& options) const;
 
     /// Return the 2D node subtree's keyframed time span.
-    Json time_range(const Node2dTimeRangeOptions& options) const {
-        return detail::call(*library_, "Node2d.timeRange", request_json(options));
-    }
+    Json time_range(const Node2dTimeRangeOptions& options) const;
 
-private:
+protected:
+    explicit Node2dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Node3d` client.
-class Node3d {
+/// The abstract osb_client `Node3d` base client.
+class Node3dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Node3d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Node3dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Append a child node to a 3D group node and return the updated node.
-    Json add_child(const Node3dAddChildOptions& options) const {
-        return detail::call(*library_, "Node3d.addChild", request_json(options));
-    }
+    Json add_child(const Node3dAddChildOptions& options) const;
 
     /// Create an empty 3D group node with an optional name and layer.
-    Json create(const Node3dCreateOptions& options) const {
-        return detail::call(*library_, "Node3d.create", request_json(options));
-    }
+    Json create(const Node3dCreateOptions& options) const;
 
     /// Return the 3D node subtree's keyframed time span.
-    Json time_range(const Node3dTimeRangeOptions& options) const {
-        return detail::call(*library_, "Node3d.timeRange", request_json(options));
-    }
+    Json time_range(const Node3dTimeRangeOptions& options) const;
 
-private:
+protected:
+    explicit Node3dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Object2d` client.
-class Object2d {
+/// The abstract osb_client `Object2d` base client.
+class Object2dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Object2d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Object2dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Append a child to a 2D object node and return the updated node.
-    Json add_child(const Node2dAddChildOptions& options) const {
-        return detail::call(*library_, "Object2d.addChild", request_json(options));
-    }
+    Json add_child(const Node2dAddChildOptions& options) const;
 
     /// Sample a 2D object node's transform, opacity and color state at a time.
-    Json state_at(const Object2dStateOptions& options) const {
-        return detail::call(*library_, "Object2d.stateAt", request_json(options));
-    }
+    Json state_at(const Object2dStateOptions& options) const;
 
-private:
+protected:
+    explicit Object2dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Object3d` client.
-class Object3d {
+/// The abstract osb_client `Object3d` base client.
+class Object3dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Object3d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Object3dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Append a child to a 3D object node and return the updated node.
-    Json add_child(const Node3dAddChildOptions& options) const {
-        return detail::call(*library_, "Object3d.addChild", request_json(options));
-    }
+    Json add_child(const Node3dAddChildOptions& options) const;
 
     /// Parse a glTF binary or text mesh into a 3D mesh node.
-    Json parse_gltf(const ParseBytesOptions& options) const {
-        return detail::call(*library_, "Object3d.parseGltf", request_json(options));
-    }
+    Json parse_gltf(const ParseBytesOptions& options) const;
 
     /// Parse Wavefront OBJ text into a 3D mesh node.
-    Json parse_obj(const ParseObjOptions& options) const {
-        return detail::call(*library_, "Object3d.parseObj", request_json(options));
-    }
+    Json parse_obj(const ParseObjOptions& options) const;
 
     /// Parse binary or text STL mesh data into a 3D mesh node.
-    Json parse_stl(const ParseBytesOptions& options) const {
-        return detail::call(*library_, "Object3d.parseStl", request_json(options));
-    }
+    Json parse_stl(const ParseBytesOptions& options) const;
 
     /// Apply a rotation-flip operation to a sampled 3D object state.
-    Json rotation_flip(const Object3dRotationFlipOptions& options) const {
-        return detail::call(*library_, "Object3d.rotationFlip", request_json(options));
-    }
+    Json rotation_flip(const Object3dRotationFlipOptions& options) const;
 
     /// Sample a 3D object node's world transform, opacity and depth state at a time.
-    Json state_at(const Object3dStateOptions& options) const {
-        return detail::call(*library_, "Object3d.stateAt", request_json(options));
-    }
+    Json state_at(const Object3dStateOptions& options) const;
 
-private:
+protected:
+    explicit Object3dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Triangle2d` client.
-class Triangle2d {
+/// The abstract osb_client `Triangle2d` base client.
+class Triangle2dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Triangle2d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Triangle2dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Create a 2D triangle node with optional texture, origin and bitmap size.
-    Json create(const Triangle2dCreateOptions& options) const {
-        return detail::call(*library_, "Triangle2d.create", request_json(options));
-    }
+    Json create(const Triangle2dCreateOptions& options) const;
 
-private:
+protected:
+    explicit Triangle2dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Triangle3d` client.
-class Triangle3d {
+/// The abstract osb_client `Triangle3d` base client.
+class Triangle3dBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Triangle3d(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~Triangle3dBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Create a 3D triangle node with optional texture, origin and bitmap size.
-    Json create(const Triangle3dCreateOptions& options) const {
-        return detail::call(*library_, "Triangle3d.create", request_json(options));
-    }
+    Json create(const Triangle3dCreateOptions& options) const;
 
-private:
+protected:
+    explicit Triangle3dBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `World` client.
-class World {
+/// The abstract osb_client `World` base client.
+class WorldBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit World(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~WorldBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Select the active world camera: the active-command camera with the largest index.
-    Json active_camera(const WorldTimeOptions& options) const {
-        return detail::call(*library_, "World.activeCamera", request_json(options));
-    }
+    Json active_camera(const WorldTimeOptions& options) const;
 
     /// Select the active world scene: the active-command scene with the largest index.
-    Json active_scene(const WorldTimeOptions& options) const {
-        return detail::call(*library_, "World.activeScene", request_json(options));
-    }
+    Json active_scene(const WorldTimeOptions& options) const;
 
     /// Select the active world timeline: the active-command timeline with the largest index.
-    Json active_timeline(const WorldTimeOptions& options) const {
-        return detail::call(*library_, "World.activeTimeline", request_json(options));
-    }
+    Json active_timeline(const WorldTimeOptions& options) const;
 
     /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
-    Json add_camera(const WorldAddCameraOptions& options) const {
-        return detail::call(*library_, "World.addCamera", request_json(options));
-    }
+    Json add_camera(const WorldAddCameraOptions& options) const;
 
     /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
-    Json add_scene(const WorldAddSceneOptions& options) const {
-        return detail::call(*library_, "World.addScene", request_json(options));
-    }
+    Json add_scene(const WorldAddSceneOptions& options) const;
 
     /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
-    Json add_timeline(const WorldAddTimelineOptions& options) const {
-        return detail::call(*library_, "World.addTimeline", request_json(options));
-    }
+    Json add_timeline(const WorldAddTimelineOptions& options) const;
 
     /// Create an empty world value with its default 10x-50x scene-space configuration.
-    Json create(const WorldCreateOptions& options) const {
-        return detail::call(*library_, "World.create", request_json(options));
-    }
+    Json create(const WorldCreateOptions& options) const;
 
     /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    Json dof_at(const WorldDistanceOptions& options) const {
-        return detail::call(*library_, "World.dofAt", request_json(options));
-    }
+    Json dof_at(const WorldDistanceOptions& options) const;
 
     /// Bake a world's active scenes and cameras through its world space into a storyboard model.
-    Json generate(const WorldGenerateOptions& options) const {
-        return detail::call(*library_, "World.generate", request_json(options));
-    }
+    Json generate(const WorldGenerateOptions& options) const;
 
     /// Select the world-space LOD level for a distance in world units.
-    Json lod_at(const WorldDistanceOptions& options) const {
-        return detail::call(*library_, "World.lodAt", request_json(options));
-    }
+    Json lod_at(const WorldDistanceOptions& options) const;
 
     /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
-    Json space(const WorldOptions& options) const {
-        return detail::call(*library_, "World.space", request_json(options));
-    }
+    Json space(const WorldOptions& options) const;
 
     /// Return the keyframed time span across a world's scenes, cameras and timelines.
-    Json time_range(const WorldOptions& options) const {
-        return detail::call(*library_, "World.timeRange", request_json(options));
-    }
+    Json time_range(const WorldOptions& options) const;
 
-private:
+protected:
+    explicit WorldBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `TimelineContext` client.
-class TimelineContext {
+/// The abstract osb_client `TimelineContext` base client.
+class TimelineContextBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit TimelineContext(const Library& library) : library_(&library) {}
-
+    /// Destroys the base client.
+    virtual ~TimelineContextBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
-    Json active_beatmap(const TimelineContextOptions& options) const {
-        return detail::call(*library_, "TimelineContext.activeBeatmap", request_json(options));
-    }
+    Json active_beatmap(const TimelineContextOptions& options) const;
 
     /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-    Json add_camera(const TimelineContextAddCameraOptions& options) const {
-        return detail::call(*library_, "TimelineContext.addCamera", request_json(options));
-    }
+    Json add_camera(const TimelineContextAddCameraOptions& options) const;
 
     /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
-    Json add_scene(const TimelineContextAddSceneOptions& options) const {
-        return detail::call(*library_, "TimelineContext.addScene", request_json(options));
-    }
+    Json add_scene(const TimelineContextAddSceneOptions& options) const;
 
     /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
-    Json assign_difficulty(const TimelineContextAssignDifficultyOptions& options) const {
-        return detail::call(*library_, "TimelineContext.assignDifficulty", request_json(options));
-    }
+    Json assign_difficulty(const TimelineContextAssignDifficultyOptions& options) const;
 
     /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
-    Json assign_mapset(const TimelineContextAssignMapsetOptions& options) const {
-        return detail::call(*library_, "TimelineContext.assignMapset", request_json(options));
-    }
+    Json assign_mapset(const TimelineContextAssignMapsetOptions& options) const;
 
     /// Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
-    Json context_info(const TimelineContextTimeOptions& options) const {
-        return detail::call(*library_, "TimelineContext.contextInfo", request_json(options));
-    }
+    Json context_info(const TimelineContextTimeOptions& options) const;
 
     /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
-    Json create(const TimelineContextCreateOptions& options) const {
-        return detail::call(*library_, "TimelineContext.create", request_json(options));
-    }
+    Json create(const TimelineContextCreateOptions& options) const;
 
     /// Switch a timeline's active .osu difficulty by name.
-    Json select_difficulty(const TimelineContextSelectDifficultyOptions& options) const {
-        return detail::call(*library_, "TimelineContext.selectDifficulty", request_json(options));
-    }
+    Json select_difficulty(const TimelineContextSelectDifficultyOptions& options) const;
 
     /// Switch a timeline's active mapset by name.
-    Json select_mapset(const TimelineContextSelectMapsetOptions& options) const {
-        return detail::call(*library_, "TimelineContext.selectMapset", request_json(options));
-    }
+    Json select_mapset(const TimelineContextSelectMapsetOptions& options) const;
 
-private:
+protected:
+    explicit TimelineContextBase(const Library& library) : library_(&library) {}
     const Library* library_;
 };
 
-/// The osb_client `Helpers` client.
-class Helpers {
+/// The abstract osb_client `Helpers` base client.
+class HelpersBase {
 public:
-    /// Binds the client to a stateless library.
-    explicit Helpers(const Library& library) : library_(&library), impl_(library) {}
-
+    /// Destroys the base client.
+    virtual ~HelpersBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native bridge.
+    void dispose() {}
     /// Dispatch a shared motion-graphics helper by name with a raw input object.
-    Json call(const HelperOptions& options) const {
-        return impl_.call(options.name, options.input_json);
-    }
+    Json call(const HelperOptions& options) const;
 
     /// Dispatch a storyboard command helper such as select, shift or merge by name.
-    Json commands(const HelperOptions& options) const {
-        return detail::call(*library_, "Helpers.commands",
-            "{\"name\":" + sdk::detail::quote(options.name) +
-            ",\"input\":" + options.input_json + "}");
-    }
+    Json commands(const HelperOptions& options) const;
 
     /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
-    Json keyframes(const HelperOptions& options) const {
-        return detail::call(*library_, "Helpers.keyframes",
-            "{\"name\":" + sdk::detail::quote(options.name) +
-            ",\"input\":" + options.input_json + "}");
-    }
+    Json keyframes(const HelperOptions& options) const;
 
-private:
+protected:
+    explicit HelpersBase(const Library& library) : library_(&library), impl_(library) {}
     const Library* library_;
     sdk::Scene3d::Helpers impl_;
 };
 
-/// The osb_client `Generator` client bound to a live runtime.
-class Generator {
+/// The abstract osb_client `Sprite` base client.
+class SpriteBase {
 public:
-    /// Binds the generator client to a stateless library and a live runtime.
-    explicit Generator(const Library& library, sdk::Runtime& sb)
-        : library_(&library), sb_(&sb) {}
-
-    /// Binds the generator client to a live runtime only.
-    explicit Generator(sdk::Runtime& sb) : library_(nullptr), sb_(&sb) {}
-
-    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
-    Json active_context(const GeneratorTimelineInfoOptions& options) {
-        return sb_->exec("Generator.activeContext", detail::merge_json("{}", request_json(options)));
+    /// Destroys the base client.
+    virtual ~SpriteBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native runtime bridge when owned.
+    virtual void dispose() {
+        bridge_.reset();
+        sb_ = nullptr;
     }
-
-    /// Select the active timeline at a time: the active-command timeline with the largest index.
-    Json active_timeline(const GeneratorTimelineInfoOptions& options) {
-        return sb_->exec("Generator.activeTimeline", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Register a project-relative path as a generator dependency for host watching.
-    void add_dependency(const PathOptions& options) {
-        sb_->exec("Generator.addDependency", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-    Json assign_difficulty(const GeneratorAssignDifficultyOptions& options) {
-        return sb_->exec("Generator.assignDifficulty", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
-    Json assign_mapset(const GeneratorAssignMapsetOptions& options) {
-        return sb_->exec("Generator.assignMapset", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Return the duration of the runtime's loaded audio in milliseconds.
-    double audio_duration() {
-        return sb_->exec("Generator.audioDuration", "{}").at("audioDuration").number();
-    }
-
-    /// Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
-    double beat_duration_at(const TimeOptions& options) {
-        return sb_->exec("Generator.beatDurationAt", detail::merge_json("{}", request_json(options))).at("value").number();
-    }
-
-    /// Return the currently selected beatmap, or null when none is loaded.
-    sdk::Beatmap beatmap() {
-        return sdk::parse_beatmap_json(sb_->exec("Generator.beatmap", "{}"));
-    }
-
-    /// Return the number of beatmaps loaded into the generator context.
-    double beatmap_count() {
-        return sb_->exec("Generator.beatmapCount", "{}").at("value").number();
-    }
-
-    /// Return every beatmap loaded into the generator context.
-    Json beatmaps() {
-        return sb_->exec("Generator.beatmaps", "{}");
-    }
-
-    /// Snapshot the current storyboard so later changes can be rolled back.
-    void begin_transaction() {
-        sb_->exec("Generator.beginTransaction", "{}");
-    }
-
-    /// Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
-    double bpm_at(const TimeOptions& options) {
-        return sb_->exec("Generator.bpmAt", detail::merge_json("{}", request_json(options))).at("value").number();
-    }
-
-    /// Accept the most recent transaction snapshot and keep its changes.
-    bool commit_transaction() {
-        return sb_->exec("Generator.commitTransaction", "{}").at("value").boolean();
-    }
-
-    /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(const GeneratorContextOptions& options) {
-        return sb_->exec("Generator.configureContext", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Return the generator context metadata, log and tracked dependencies.
-    Json context_info() {
-        return sb_->exec("Generator.contextInfo", "{}");
-    }
-
-    /// Return the control point active in the loaded beatmap at a time.
-    Json control_point_at(const TimeOptions& options) {
-        return sb_->exec("Generator.controlPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
-    }
-
-    /// Return all control points from the loaded beatmap.
-    Json control_points() {
-        return sb_->exec("Generator.controlPoints", "{}");
-    }
-
-    /// Create a 2D or 3D camera reference value for use in a scene.
-    Json create_camera(const GeneratorCameraCreateOptions& options) {
-        return sb_->exec("Generator.createCamera", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Create an anonymous nested child group beneath the specified parent layer or group.
-    int create_group(const GeneratorGroupOptions& options) {
-        return static_cast<int>(sb_->exec("Generator.createGroup", detail::merge_json("{}", request_json(options))).at("layer").number());
-    }
-
-    /// Create a 3D line node referencing a line texture and optional thickness metadata.
-    Json create_line(const Line3dCreateOptions& options) {
-        return sb_->exec("Generator.createLine", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-    Json create_mesh(const Mesh3dCreateOptions& options) {
-        return sb_->exec("Generator.createMesh", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Create a 2D or 3D scene node value of the requested dimension.
-    Json create_node(const GeneratorNodeCreateOptions& options) {
-        return sb_->exec("Generator.createNode", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Create an empty 2D or 3D scene value for building a baked storyboard.
-    Json create_scene(const SceneCreateOptions& options) {
-        return sb_->exec("Generator.createScene", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Create a 2D or 3D sprite node value of the requested dimension.
-    Json create_sprite(const GeneratorSpriteCreateOptions& options) {
-        return sb_->exec("Generator.createSprite", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Create a timeline context and append it to the runtime's world when one exists.
-    Json create_timeline(const GeneratorTimelineCreateOptions& options) {
-        return sb_->exec("Generator.createTimeline", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Create a 3D triangle node referencing a triangle texture.
-    Json create_triangle(const Triangle3dCreateOptions& options) {
-        return sb_->exec("Generator.createTriangle", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    Json create_world(const WorldCreateOptions& options) {
-        return sb_->exec("Generator.createWorld", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Build and return the storyboard model authored through the generator runtime.
-    Json generate() {
-        return sb_->exec("Generator.generate", "{}");
-    }
-
-    /// Bake a 2D or 3D scene into a storyboard model.
-    Json generate_scene(const SceneGenerateOptions& options) {
-        return sb_->exec("Generator.generateScene", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Return a loaded beatmap by difficulty name, or null when it is missing.
-    sdk::Beatmap get_beatmap(const BeatmapNameOptions& options) {
-        return sdk::parse_beatmap_json(sb_->exec("Generator.getBeatmap", detail::merge_json("{}", request_json(options))));
-    }
-
-    /// Read image dimensions and metadata from an arbitrary file path.
-    Json get_bitmap(const PathOptions& options) {
-        return sb_->exec("Generator.getBitmap", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Find a generator or scene camera by index or name.
-    Json get_camera(const GeneratorObjectOptions& options) {
-        return sb_->exec("Generator.getCamera", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-    Json get_fft(const GetFftOptions& options) {
-        return sb_->exec("Generator.getFft", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Return the dominant or custom FFT frequency for the loaded audio.
-    double get_fft_frequency(const FftFrequencyOptions& options) {
-        return sb_->exec("Generator.getFftFrequency", detail::merge_json("{}", request_json(options))).at("value").number();
-    }
-
-    /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
-    int get_layer(const LayerHandleOptions& options) {
-        return static_cast<int>(sb_->exec("Generator.getLayer", detail::merge_json("{}", request_json(options))).at("layer").number());
-    }
-
-    /// Find a created or scene-contained line node by index or name.
-    Json get_line(const GeneratorObjectOptions& options) {
-        return sb_->exec("Generator.getLine", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Read image dimensions from a path relative to the mapset root.
-    Json get_mapset_bitmap(const PathOptions& options) {
-        return sb_->exec("Generator.getMapsetBitmap", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Find a created or scene-contained mesh node by index or name.
-    Json get_mesh(const GeneratorObjectOptions& options) {
-        return sb_->exec("Generator.getMesh", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Read image dimensions from a path relative to the project root.
-    Json get_project_bitmap(const PathOptions& options) {
-        return sb_->exec("Generator.getProjectBitmap", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Find a generator scene by index or name.
-    Json get_scene(const GeneratorObjectOptions& options) {
-        return sb_->exec("Generator.getScene", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Find a storyboard sprite by global index or name across all layers.
-    Json get_sprite(const GeneratorObjectOptions& options) {
-        return sb_->exec("Generator.getSprite", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Find a created or scene-contained triangle node by index or name.
-    Json get_triangle(const GeneratorObjectOptions& options) {
-        return sb_->exec("Generator.getTriangle", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Return the hit objects from the loaded beatmap.
-    Json hit_objects() {
-        return sb_->exec("Generator.hitObjects", "{}");
-    }
-
-    /// Import .osb storyboard text into the active storyboard and return its sprite count.
-    int import_osb(const TextOptions& options) {
-        return static_cast<int>(sb_->exec("Generator.importOsb", "{\"text\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());
-    }
-
-    /// Return whether a path is registered as a generator dependency.
-    bool is_watched(const PathOptions& options) {
-        return sb_->exec("Generator.isWatched", detail::merge_json("{}", request_json(options))).at("value").boolean();
-    }
-
-    /// Load a WAV audio file into the generator context and return its duration.
-    double load_audio(const PathOptions& options) {
-        return sb_->exec("Generator.loadAudio", detail::merge_json("{}", request_json(options))).at("audioDuration").number();
-    }
-
-    /// Parse .osu text and make it the active beatmap.
-    Json load_beatmap(const TextOptions& options) {
-        return sb_->exec("Generator.loadBeatmap", "{\"text\":" + sdk::detail::quote(options.text) + "}");
-    }
-
-    /// Parse a .osu file and make it the active beatmap.
-    Json load_beatmap_file(const PathOptions& options) {
-        return sb_->exec("Generator.loadBeatmapFile", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Load every .osu file from a mapset directory into the context.
-    Json load_mapset(const PathOptions& options) {
-        return sb_->exec("Generator.loadMapset", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Append a line to the generator log.
-    void log(const TextOptions& options) {
-        sb_->exec("Generator.log", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Return the accumulated generator log text.
-    std::string log_text() {
-        return sb_->exec("Generator.logText", "{}").at("value").string();
-    }
-
-    /// Return a deterministic random number in the requested range.
-    double random(const RandomOptions& options) {
-        return sb_->exec("Generator.random", "{\"max\":" + sdk::detail::number(options.max) + ",\"min\":" + sdk::detail::number(options.min) + "}").at("value").number();
-    }
-
-    /// Return a deterministic random 64-bit integer in the requested range.
-    Json random_int(const RandomIntOptions& options) {
-        return sb_->exec("Generator.randomInt", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Return the current deterministic RNG seed.
-    Json random_seed() {
-        return sb_->exec("Generator.randomSeed", "{}");
-    }
-
-    /// Read a text file relative to the mapset root.
-    std::string read_mapset_file(const PathOptions& options) {
-        return sb_->exec("Generator.readMapsetFile", detail::merge_json("{}", request_json(options))).at("value").string();
-    }
-
-    /// Read a text file relative to the project root.
-    std::string read_project_file(const PathOptions& options) {
-        return sb_->exec("Generator.readProjectFile", detail::merge_json("{}", request_json(options))).at("value").string();
-    }
-
-    /// Restore the storyboard to the most recent transaction snapshot.
-    bool rollback_transaction() {
-        return sb_->exec("Generator.rollbackTransaction", "{}").at("value").boolean();
-    }
-
-    /// Return the scenes created in the runtime and their count.
-    Json scenes() {
-        return sb_->exec("Generator.scenes", "{}");
-    }
-
-    /// Set the generator's deterministic RNG seed and return it.
-    Json seed(const RandomSeedOptions& options) {
-        return sb_->exec("Generator.seed", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Select a loaded beatmap by difficulty name and report whether it exists.
-    bool select_beatmap(const BeatmapNameOptions& options) {
-        return sb_->exec("Generator.selectBeatmap", detail::merge_json("{}", request_json(options))).at("value").boolean();
-    }
-
-    /// Switch the active .osu difficulty of a runtime timeline context by name.
-    bool select_difficulty(const GeneratorSelectDifficultyOptions& options) {
-        return sb_->exec("Generator.selectDifficulty", detail::merge_json("{}", request_json(options))).at("value").boolean();
-    }
-
-    /// Switch the active mapset of a runtime timeline context by name.
-    bool select_mapset(const GeneratorSelectMapsetOptions& options) {
-        return sb_->exec("Generator.selectMapset", detail::merge_json("{}", request_json(options))).at("value").boolean();
-    }
-
-    /// Select the active timeline context by index or name for generator context queries.
-    bool select_timeline(const GeneratorTimelineSelectOptions& options) {
-        return sb_->exec("Generator.selectTimeline", detail::merge_json("{}", request_json(options))).at("value").boolean();
-    }
-
-    /// Replace the generator log text.
-    void set_log(const TextOptions& options) {
-        sb_->exec("Generator.setLog", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Return the number of sprites in the generated storyboard.
-    int sprite_count() {
-        return static_cast<int>(sb_->exec("Generator.spriteCount", "{}").at("spriteCount").number());
-    }
-
-    /// Return the current storyboard model built by the generator.
-    Json storyboard() {
-        return sb_->exec("Generator.storyboard", "{}");
-    }
-
-    /// Return the red timing point active in the loaded beatmap at a time.
-    Json timing_point_at(const TimeOptions& options) {
-        return sb_->exec("Generator.timingPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
-    }
-
-    /// Return the red timing points from the loaded beatmap.
-    Json timing_points() {
-        return sb_->exec("Generator.timingPoints", "{}");
-    }
-
-    /// Generate timing ticks over a span using the loaded beatmap.
-    Json timing_ticks(const TimingTickSpanOptions& options) {
-        return sb_->exec("Generator.timingTicks", detail::merge_json("{}", request_json(options)));
-    }
-
-    /// Return the runtime's single world, or null when no world has been created yet.
-    Json world() {
-        return sb_->exec("Generator.world", "{}");
-    }
-
-    /// Resolve or create a layer by name.
-    int get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
-        LayerHandleOptions options;
-        options.name = name;
-        options.osb_layer = osb_layer;
-        return get_layer(options);
-    }
-
-    /// Resolve a layer by index with an optional osu! layer filter.
-    int get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
-        LayerHandleOptions options;
-        options.index = index;
-        options.osb_layer = osb_layer;
-        return get_layer(options);
-    }
-
-    /// Find a storyboard sprite by global index.
-    Json get_sprite(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_sprite(options);
-    }
-
-    /// Find a storyboard sprite by name.
-    Json get_sprite(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_sprite(options);
-    }
-
-    /// Find a generated line node by index.
-    Json get_line(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_line(options);
-    }
-
-    /// Find a generated line node by name.
-    Json get_line(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_line(options);
-    }
-
-    /// Find a generated triangle node by index.
-    Json get_triangle(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_triangle(options);
-    }
-
-    /// Find a generated triangle node by name.
-    Json get_triangle(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_triangle(options);
-    }
-
-    /// Find a generated mesh node by index.
-    Json get_mesh(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_mesh(options);
-    }
-
-    /// Find a generated mesh node by name.
-    Json get_mesh(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_mesh(options);
-    }
-
-    /// Find a generator scene by index.
-    Json get_scene(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_scene(options);
-    }
-
-    /// Find a generator scene by name.
-    Json get_scene(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_scene(options);
-    }
-
-    /// Find a generator or scene camera by index.
-    Json get_camera(int index) {
-        GeneratorObjectOptions options;
-        options.index = index;
-        return get_camera(options);
-    }
-
-    /// Find a generator or scene camera by name.
-    Json get_camera(const std::string& name) {
-        GeneratorObjectOptions options;
-        options.name = name;
-        return get_camera(options);
-    }
-
-private:
-    const Library* library_ = nullptr;
-    sdk::Runtime* sb_;
-};
-
-/// The osb_client `Sprite` client bound to a live runtime.
-class Sprite {
-public:
-    /// Binds the sprite client to a runtime and a layer/sprite handle pair.
-    Sprite(sdk::Runtime& sb, int layer, int sprite)
-        : sb_(&sb), layer_(layer), sprite_(sprite) {}
-
     /// The layer handle index.
     int layer() const { return layer_; }
     /// The sprite handle index.
     int sprite() const { return sprite_; }
 
+
     /// Remove all commands from the sprite and report whether any were cleared.
-    bool clear_all_commands(const SpriteClearOptions& options) {
-        return sb_->exec("Sprite.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
-    }
+    bool clear_all_commands(const SpriteClearOptions& options);
 
     /// Clear sprite commands matching a kind, time range or selector.
-    bool clear_commands(const SpriteClearCommandsOptions& options) {
-        return sb_->exec("Sprite.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
-    }
+    bool clear_commands(const SpriteClearCommandsOptions& options);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(const CommandOptions& options) {
-        std::string body = "{\"kind\":" + sdk::detail::quote(options.kind)
-            + ",\"layer\":" + std::to_string(layer_)
-            + ",\"sprite\":" + std::to_string(sprite_)
-            + ",\"startTime\":" + sdk::detail::number(options.start_time)
-            + ",\"endTime\":" + sdk::detail::number(options.end_time)
-            + ",\"easing\":" + sdk::detail::quote(options.easing);
-        if (options.cubic_bezier) body += ",\"cubicBezier\":" + sdk::cubic_bezier_json(*options.cubic_bezier);
-        if (!options.start_json.empty()) body += ",\"start\":" + options.start_json;
-        if (!options.end_json.empty()) body += ",\"end\":" + options.end_json;
-        if (!options.parameter.empty()) body += ",\"parameter\":" + sdk::detail::quote(options.parameter);
-        body += "}";
-        sb_->exec("Sprite.command", body);
-    }
+    void command(const CommandOptions& options);
 
     /// Return command counts, costs, bounds and diagnostics for the sprite.
-    Json command_stats() {
-        return sb_->exec("Sprite.commandStats", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
-    }
+    Json command_stats();
 
     /// Return the sprite's top-level commands, loop groups and trigger groups.
-    Json commands() {
-        return sb_->exec("Sprite.commands", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
-    }
+    Json commands();
 
     /// Close the most recent loop or trigger command group on the sprite.
-    void end_group() {
-        sb_->exec("Sprite.endGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
-    }
+    void end_group();
 
     /// Check whether the sprite's sampled bounds intersect the screen at a time.
-    bool in_screen_bounds(const SpriteBoundsOptions& options) {
-        return sb_->exec("Sprite.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
-    }
+    bool in_screen_bounds(const SpriteBoundsOptions& options);
 
     /// Return the sprite's identifier, texture, origin and initial state.
-    Json info() {
-        return sb_->exec("Sprite.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
-    }
+    Json info();
 
     /// Return whether any sprite command is active at the requested time.
-    bool is_active(const SpriteTimeOptions& options) {
-        return sb_->exec("Sprite.isActive", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
-    }
+    bool is_active(const SpriteTimeOptions& options);
 
     /// Set whether the sprite is excluded from storyboard output.
-    void set_exclude(const SpriteExcludeOptions& options) {
-        sb_->exec("Sprite.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
-    }
+    void set_exclude(const SpriteExcludeOptions& options);
 
     /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(const SpriteInitialStateOptions& options) {
-        return sb_->exec("Sprite.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
-    }
+    Json set_initial_state(const SpriteInitialStateOptions& options);
 
     /// Set the sprite's display name.
-    void set_name(const SpriteNameOptions& options) {
-        sb_->exec("Sprite.setName", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
-    }
+    void set_name(const SpriteNameOptions& options);
 
     /// Start a loop command group on the sprite with a count and start time.
-    void start_loop_group(const StartLoopGroupOptions& options) {
-        sb_->exec("Sprite.startLoopGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"count\":" + sdk::detail::number(options.count) + "}");
-    }
+    void start_loop_group(const StartLoopGroupOptions& options);
 
     /// Start a trigger command group on the sprite with a name, time span and group id.
-    void start_trigger_group(const StartTriggerGroupOptions& options) {
-        sb_->exec("Sprite.startTriggerGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"name\":" + sdk::detail::quote(options.name) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"endTime\":" + sdk::detail::number(options.end_time) + ",\"group\":" + std::to_string(options.group) + "}");
-    }
+    void start_trigger_group(const StartTriggerGroupOptions& options);
 
     /// Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
-    sdk::SpriteState state_at(const SpriteTimeOptions& options) {
-        return sdk::parse_state(sb_->exec("Sprite.stateAt", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"time\":" + sdk::detail::number(options.time) + "}"));
-    }
+    sdk::SpriteState state_at(const SpriteTimeOptions& options);
 
     /// Return the sprite's effective command time span.
-    Json time_range() {
-        return sb_->exec("Sprite.timeRange", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
-    }
+    Json time_range();
 
     /// Write the sprite as .osb text using optional writer settings.
-    std::string write_osb(const SpriteWriteOsbOptions& options) {
-        return sb_->exec("Sprite.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
-    }
+    std::string write_osb(const SpriteWriteOsbOptions& options);
 
 protected:
+    SpriteBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sprite)
+        : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime), layer_(layer), sprite_(sprite) {}
+    const Library* library_;
+    std::shared_ptr<RuntimeBridge> bridge_;
     sdk::Runtime* sb_;
     int layer_;
     int sprite_;
 };
 
-/// The osb_client `Animation` client bound to a live runtime.
-class Animation : public Sprite {
+/// The abstract osb_client `Animation` base client.
+class AnimationBase : public SpriteBase {
 public:
-    /// Inherits the sprite constructors.
-    using Sprite::Sprite;
+    /// Destroys the base client.
+    virtual ~AnimationBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native runtime bridge when owned.
+    virtual void dispose() {
+        bridge_.reset();
+        sb_ = nullptr;
+    }
+    /// The layer handle index.
+    int layer() const { return layer_; }
+    /// The sprite handle index.
+    int sprite() const { return sprite_; }
+
 
     /// Return the effective end time of the animation sprite in milliseconds.
-    double end_time() {
-        return sb_->exec("Animation.endTime", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
-    }
+    double end_time();
 
     /// Return the frame index active at the requested time.
-    Json frame_at(const SpriteTimeOptions& options) {
-        return sb_->exec("Animation.frameAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
-    }
+    Json frame_at(const SpriteTimeOptions& options);
 
     /// Return the animation sprite's initial state and frame metadata.
-    Json info() {
-        return sb_->exec("Animation.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
-    }
+    Json info();
 
     /// Return the duration of one complete animation loop in milliseconds.
-    double loop_duration() {
-        return sb_->exec("Animation.loopDuration", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
-    }
+    double loop_duration();
 
     /// Return the frame-numbered texture path active at the requested time.
-    std::string texture_path_at(const SpriteTimeOptions& options) {
-        return sb_->exec("Animation.texturePathAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
-    }
+    std::string texture_path_at(const SpriteTimeOptions& options);
+
+protected:
+    AnimationBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sprite)
+        : SpriteBase(library, std::move(bridge), layer, sprite) {}
+
 };
 
-/// The osb_client `Sample` client bound to a live runtime.
-class Sample {
+/// The abstract osb_client `Sample` base client.
+class SampleBase {
 public:
-    /// Binds the sample client to a runtime and a layer/sample handle pair.
-    Sample(sdk::Runtime& sb, int layer = 0, int sample = 0)
-        : sb_(&sb), layer_(layer), sample_(sample) {}
-
+    /// Destroys the base client.
+    virtual ~SampleBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native runtime bridge when owned.
+    virtual void dispose() {
+        bridge_.reset();
+        sb_ = nullptr;
+    }
     /// The layer handle index.
     int layer() const { return layer_; }
     /// The sample handle index.
     int sample() const { return sample_; }
 
+
+    /// Creates the public sample client for a layer/sample handle pair.
+    virtual Sample create_sample_client(int layer, int sample) = 0;
+
     /// Create a sound sample on a target layer and return its handle.
-    Sample create(const CreateSampleOptions& options) {
-        sdk::Json handle = sb_->exec("Sample.create", detail::merge_json("{}", request_json(options)));
-        return Sample(*sb_, static_cast<int>(handle.at("layer").number()),
-                      static_cast<int>(handle.at("sample").number()));
-    }
+    Sample create(const CreateSampleOptions& options);
 
     /// Return a sample's path, time, volume and exclusion state.
-    Json info() {
-        return sb_->exec("Sample.info", "{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}");
-    }
+    Json info();
 
     /// Set whether a sample is excluded from storyboard output.
-    void set_exclude(const SampleExcludeOptions& options) {
-        sb_->exec("Sample.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options)));
-    }
+    void set_exclude(const SampleExcludeOptions& options);
 
     /// Write a sample as its .osb line with optional export settings.
-    std::string write_osb(const SampleWriteOsbOptions& options) {
-        return sb_->exec("Sample.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options))).at("value").string();
-    }
+    std::string write_osb(const SampleWriteOsbOptions& options);
 
-private:
+protected:
+    SampleBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sample)
+        : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime), layer_(layer), sample_(sample) {}
+    const Library* library_;
+    std::shared_ptr<RuntimeBridge> bridge_;
     sdk::Runtime* sb_;
     int layer_;
     int sample_;
 };
 
-/// The osb_client `Group` client bound to a live runtime.
-class Group {
+/// The abstract osb_client `Group` base client.
+class GroupBase {
 public:
-    /// Binds the group client to a runtime and a group handle.
-    Group(sdk::Runtime& sb, int handle) : sb_(&sb), handle_(handle) {}
+    /// Destroys the base client.
+    virtual ~GroupBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native runtime bridge when owned.
+    virtual void dispose() {
+        bridge_.reset();
+        sb_ = nullptr;
+    }
+    /// The layer or group handle index.
+    int handle() const { return handle_; }
+
+
+    /// Creates the public sprite client for a layer/sprite handle pair.
+    virtual Sprite create_sprite_client(int layer, int sprite) = 0;
+    /// Creates the public animation client for a layer/sprite handle pair.
+    virtual Animation create_animation_client(int layer, int sprite) = 0;
+    /// Creates the public sample client for a layer/sample handle pair.
+    virtual Sample create_sample_client(int layer, int sample) = 0;
+    /// Creates the public group client for a child group handle.
+    virtual Group create_group_client(int handle) = 0;
 
     /// Record a depth index on the group for ordering diagnostics and exports.
-    void add_index(const GroupAddIndexOptions& options) {
-        sb_->exec("Group.addIndex", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
-    }
+    void add_index(const GroupAddIndexOptions& options);
 
     /// Move the group to a different standard osu! layer.
-    void change_position(const GroupChangePositionOptions& options) {
-        sb_->exec("Group.changePosition", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
-    }
+    void change_position(const GroupChangePositionOptions& options);
 
     /// Remove all transform commands from the group and report whether any were cleared.
-    bool clear_all_commands(const GroupClearOptions& options) {
-        return sb_->exec("Group.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
-    }
+    bool clear_all_commands(const GroupClearOptions& options);
 
     /// Clear group transform commands matching a kind or time range.
-    bool clear_commands(const GroupClearCommandsOptions& options) {
-        return sb_->exec("Group.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
-    }
+    bool clear_commands(const GroupClearCommandsOptions& options);
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(const GroupCommandOptions& options) {
-        std::string body = "{\"kind\":" + sdk::detail::quote(options.kind)
-            + ",\"layer\":" + std::to_string(handle_)
-            + ",\"startTime\":" + sdk::detail::number(options.start_time)
-            + ",\"endTime\":" + sdk::detail::number(options.end_time)
-            + ",\"easing\":" + sdk::detail::quote(options.easing);
-        if (options.cubic_bezier) body += ",\"cubicBezier\":" + sdk::cubic_bezier_json(*options.cubic_bezier);
-        if (!options.start_json.empty()) body += ",\"start\":" + options.start_json;
-        if (!options.end_json.empty()) body += ",\"end\":" + options.end_json;
-        if (!options.parameter.empty()) body += ",\"parameter\":" + sdk::detail::quote(options.parameter);
-        body += "}";
-        sb_->exec("Group.command", body);
-    }
+    void command(const GroupCommandOptions& options);
 
     /// Return command counts, costs, bounds and diagnostics for the group transform.
-    Json command_stats() {
-        return sb_->exec("Group.commandStats", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    Json command_stats();
 
     /// Return the group's transform commands, loops and triggers.
-    Json commands() {
-        return sb_->exec("Group.commands", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    Json commands();
 
     /// Create an animation sprite inside this group and return its layer/sprite handle.
-    Animation create_animation(const CreateAnimationOptions& options) {
-        sdk::Json handle = sb_->exec("Group.createAnimation", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
-        return Animation(*sb_, static_cast<int>(handle.at("layer").number()),
-                         static_cast<int>(handle.at("sprite").number()));
-    }
+    Animation create_animation(const CreateAnimationOptions& options);
 
     /// Create a nested child group inside this group and return its handle.
-    Group create_group() {
-        sdk::Json handle = sb_->exec("Group.createGroup", "{\"layer\":" + std::to_string(handle_) + "}");
-        return Group(*sb_, static_cast<int>(handle.at("layer").number()));
-    }
+    Group create_group();
 
     /// Create a sound sample inside this group and return its layer/sample handle.
-    Sample create_sample(const CreateSampleOptions& options) {
-        sdk::Json handle = sb_->exec("Group.createSample", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
-        return Sample(*sb_, static_cast<int>(handle.at("layer").number()),
-                      static_cast<int>(handle.at("sample").number()));
-    }
+    Sample create_sample(const CreateSampleOptions& options);
 
     /// Create a sprite inside this group and return its layer/sprite handle.
-    Sprite create_sprite(const CreateSpriteOptions& options) {
-        sdk::Json handle = sb_->exec("Group.createSprite", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
-        return Sprite(*sb_, static_cast<int>(handle.at("layer").number()),
-                      static_cast<int>(handle.at("sprite").number()));
-    }
+    Sprite create_sprite(const CreateSpriteOptions& options);
 
     /// Discard the group and its contents from the storyboard, returning the top-level layer count.
-    int discard() {
-        return static_cast<int>(sb_->exec("Group.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
-    }
+    int discard();
 
     /// Exclude a direct child sprite of the group from output and report whether it existed.
-    bool discard_sprite(int sprite) {
-        return sb_->exec("Group.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
-    }
+    bool discard_sprite(int sprite);
 
     /// Flush zero-duration sprites from the group and return the removed count.
-    int flush() {
-        return static_cast<int>(sb_->exec("Group.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
-    }
+    int flush();
 
     /// Check whether the group's sampled bounds intersect the screen at a time.
-    bool in_screen_bounds(const GroupBoundsOptions& options) {
-        return sb_->exec("Group.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
-    }
+    bool in_screen_bounds(const GroupBoundsOptions& options);
 
     /// Return the group's recorded depth indexes with their lowest and highest bounds.
-    Json indexes() {
-        return sb_->exec("Group.indexes", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    Json indexes();
 
     /// Return whether any group transform command is active at the requested time.
-    bool is_active(const GroupTimeOptions& options) {
-        return sb_->exec("Group.isActive", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
-    }
+    bool is_active(const GroupTimeOptions& options);
 
     /// Move the group first among its siblings so it draws below them.
-    void move_to_bottom() {
-        sb_->exec("Group.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    void move_to_bottom();
 
     /// Move the group last among its siblings so it draws above them.
-    void move_to_top() {
-        sb_->exec("Group.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    void move_to_top();
 
     /// Set whether the group's children are emitted in reverse depth order.
-    void reverse_depth(const GroupReverseDepthOptions& options) {
-        sb_->exec("Group.reverseDepth", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
-    }
+    void reverse_depth(const GroupReverseDepthOptions& options);
 
     /// Return the sound samples directly attached to this group.
-    Json samples() {
-        return sb_->exec("Group.samples", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    Json samples();
 
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-    sdk::SpriteState set_initial_state(const GroupInitialStateOptions& options) {
-        return sdk::parse_state(sb_->exec("Group.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
-    }
+    sdk::SpriteState set_initial_state(const GroupInitialStateOptions& options);
 
     /// Return the sprites directly attached to this group.
-    Json sprites() {
-        return sb_->exec("Group.sprites", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    Json sprites();
 
     /// Sample the group's transform state at a time.
-    sdk::SpriteState state_at(const GroupTimeOptions& options) {
-        return sdk::parse_state(sb_->exec("Group.stateAt", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
-    }
+    sdk::SpriteState state_at(const GroupTimeOptions& options);
 
     /// Return the group's transform command time span.
-    Json time_range() {
-        return sb_->exec("Group.timeRange", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    Json time_range();
 
-private:
+protected:
+    GroupBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int handle)
+        : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime), handle_(handle) {}
+    const Library* library_;
+    std::shared_ptr<RuntimeBridge> bridge_;
     sdk::Runtime* sb_;
     int handle_;
 };
 
-/// The osb_client `Layer` client bound to a live runtime.
-class Layer {
+/// The abstract osb_client `Layer` base client.
+class LayerBase {
 public:
-    /// Binds the layer client to a runtime and a layer handle.
-    Layer(sdk::Runtime& sb, int handle) : sb_(&sb), handle_(handle) {}
+    /// Destroys the base client.
+    virtual ~LayerBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native runtime bridge when owned.
+    virtual void dispose() {
+        bridge_.reset();
+        sb_ = nullptr;
+    }
+    /// The layer or group handle index.
+    int handle() const { return handle_; }
+
+
+    /// Creates the public sprite client for a layer/sprite handle pair.
+    virtual Sprite create_sprite_client(int layer, int sprite) = 0;
+    /// Creates the public animation client for a layer/sprite handle pair.
+    virtual Animation create_animation_client(int layer, int sprite) = 0;
+    /// Creates the public sample client for a layer/sample handle pair.
+    virtual Sample create_sample_client(int layer, int sample) = 0;
+    /// Creates the public group client for a child group handle.
+    virtual Group create_group_client(int handle) = 0;
 
     /// Record a depth index on the layer or group for ordering diagnostics and exports.
-    void add_index(const GroupAddIndexOptions& options) {
-        sb_->exec("Layer.addIndex", "{\"layer\":" + std::to_string(handle_) + ",\"index\":" + sdk::detail::number(options.index) + "}");
-    }
+    void add_index(const GroupAddIndexOptions& options);
 
     /// Move the layer or group to a different standard osu! layer.
-    void change_position(const GroupChangePositionOptions& options) {
-        sb_->exec("Layer.changePosition", "{\"layer\":" + std::to_string(handle_) + ",\"osbLayer\":" + sdk::detail::quote(sdk::to_string(options.osb_layer)) + "}");
-    }
+    void change_position(const GroupChangePositionOptions& options);
 
     /// Create an animation sprite on a layer or group and return its layer/sprite handle.
-    Animation create_animation(const CreateAnimationOptions& options) {
-        std::string body = "{\"layerHandle\":" + std::to_string(handle_)
-            + ",\"path\":" + sdk::detail::quote(options.path)
-            + ",\"frames\":" + std::to_string(options.frames)
-            + ",\"frameDelay\":" + sdk::detail::number(options.frame_delay)
-            + ",\"loopType\":" + sdk::detail::quote(sdk::to_string(options.loop_type))
-            + ",\"origin\":" + sdk::detail::quote(sdk::to_string(options.origin))
-            + ",\"position\":" + detail::vec(options.position);
-        if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
-        body += "}";
-        sdk::Json handle = sb_->exec("Layer.createAnimation", body);
-        return Animation(*sb_, static_cast<int>(handle.at("layer").number()),
-                         static_cast<int>(handle.at("sprite").number()));
-    }
+    Animation create_animation(const CreateAnimationOptions& options);
 
     /// Create a nested child group under this layer or group and return its handle.
-    Group create_group() {
-        sdk::Json handle = sb_->exec("Layer.createGroup",
-            "{\"layer\":" + std::to_string(handle_) + "}");
-        return Group(*sb_, static_cast<int>(handle.at("layer").number()));
-    }
+    Group create_group();
 
     /// Create a sound sample on a layer or group and return its layer/sample handle.
-    Sample create_sample(const CreateSampleOptions& options) {
-        std::string body = "{\"layerHandle\":" + std::to_string(handle_)
-            + ",\"path\":" + sdk::detail::quote(options.path)
-            + ",\"time\":" + sdk::detail::number(options.time)
-            + ",\"volume\":" + sdk::detail::number(options.volume);
-        if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
-        body += "}";
-        sdk::Json handle = sb_->exec("Layer.createSample", body);
-        return Sample(*sb_, static_cast<int>(handle.at("layer").number()),
-                      static_cast<int>(handle.at("sample").number()));
-    }
+    Sample create_sample(const CreateSampleOptions& options);
 
     /// Create a sprite on a layer or group and return its layer/sprite handle.
-    Sprite create_sprite(const CreateSpriteOptions& options) {
-        std::string body = "{\"layerHandle\":" + std::to_string(handle_)
-            + ",\"path\":" + sdk::detail::quote(options.path)
-            + ",\"origin\":" + sdk::detail::quote(sdk::to_string(options.origin));
-        if (options.position) body += ",\"position\":" + detail::vec(*options.position);
-        if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
-        body += "}";
-        sdk::Json handle = sb_->exec("Layer.createSprite", body);
-        return Sprite(*sb_, static_cast<int>(handle.at("layer").number()),
-                      static_cast<int>(handle.at("sprite").number()));
-    }
+    Sprite create_sprite(const CreateSpriteOptions& options);
 
     /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
-    int discard() {
-        return static_cast<int>(sb_->exec("Layer.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
-    }
+    int discard();
 
     /// Exclude a sprite from storyboard output and report whether it existed.
-    bool discard_sprite(int sprite) {
-        return sb_->exec("Layer.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
-    }
+    bool discard_sprite(int sprite);
 
     /// Flush zero-duration sprites from the layer or group and return the removed count.
-    int flush() {
-        return static_cast<int>(sb_->exec("Layer.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
-    }
+    int flush();
 
     /// Return the layer or group's recorded depth indexes with their lowest and highest bounds.
-    Json indexes() {
-        return sb_->exec("Layer.indexes", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    Json indexes();
 
     /// Move the layer or group first among its siblings so it draws below them.
-    void move_to_bottom() {
-        sb_->exec("Layer.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    void move_to_bottom();
 
     /// Move the layer or group last among its siblings so it draws above them.
-    void move_to_top() {
-        sb_->exec("Layer.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    void move_to_top();
 
     /// Set whether the layer or group emits its children in reverse depth order.
-    void reverse_depth(const GroupReverseDepthOptions& options) {
-        sb_->exec("Layer.reverseDepth", "{\"layer\":" + std::to_string(handle_) + ",\"value\":" + (options.value ? "true" : "false") + "}");
-    }
+    void reverse_depth(const GroupReverseDepthOptions& options);
 
     /// Return the sound samples attached to the layer or group.
-    Json samples() {
-        return sb_->exec("Layer.samples", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    Json samples();
 
     /// Return the sprites attached to the layer or group.
-    Json sprites() {
-        return sb_->exec("Layer.sprites", "{\"layer\":" + std::to_string(handle_) + "}");
-    }
+    Json sprites();
 
-private:
+protected:
+    LayerBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int handle)
+        : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime), handle_(handle) {}
+    const Library* library_;
+    std::shared_ptr<RuntimeBridge> bridge_;
     sdk::Runtime* sb_;
     int handle_;
 };
 
-/// A live storyboard runtime: the osb_client entry point for the handle-bound clients.
-class Runtime {
+/// The abstract osb_client `Generator` base client.
+class GeneratorBase {
 public:
-    /// Creates a live runtime with the given storyboard resolution.
-    explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
-        : library_(&library), native_(library, width, height) {}
-
-    /// The osb_client generator client bound to this runtime.
-    Generator generator() { return Generator(*library_, native_); }
-
-    /// The osb_client audio client bound to this runtime.
-    Audio audio() { return Audio(*library_, native_); }
-
-    /// Resolves (creating on first use) a layer by name.
-    Layer get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
-        std::string body = "{\"name\":" + sdk::detail::quote(name);
-        if (osb_layer) body += ",\"osbLayer\":" + sdk::detail::quote(sdk::to_string(*osb_layer));
-        body += "}";
-        int handle = static_cast<int>(native_.exec("Generator.getLayer", body).at("layer").number());
-        return Layer(native_, handle);
+    /// Destroys the base client.
+    virtual ~GeneratorBase() = default;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Releases this client's native runtime bridge when owned.
+    virtual void dispose() {
+        bridge_.reset();
+        sb_ = nullptr;
     }
 
-    /// Resolves a layer by index with an optional osu! layer filter.
-    Layer get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
-        std::string body = "{\"index\":" + std::to_string(index);
-        if (osb_layer) body += ",\"osbLayer\":" + sdk::detail::quote(sdk::to_string(*osb_layer));
-        body += "}";
-        int handle = static_cast<int>(native_.exec("Generator.getLayer", body).at("layer").number());
-        return Layer(native_, handle);
-    }
+    /// Creates the public layer client for a layer handle.
+    virtual Layer create_layer_client(int handle) = 0;
+    /// Creates the public group client for a layer handle.
+    virtual Group create_group_client(int handle) = 0;
+    /// Creates the public sprite client for a layer/sprite handle pair.
+    virtual Sprite create_sprite_client(int layer, int sprite) = 0;
 
-    /// Binds an existing group handle.
-    Group group(int handle) { return Group(native_, handle); }
+    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+    Json active_context(const GeneratorTimelineInfoOptions& options);
 
-    /// Binds an existing layer/sprite handle pair.
-    Sprite sprite(int layer, int sprite) { return Sprite(native_, layer, sprite); }
+    /// Select the active timeline at a time: the active-command timeline with the largest index.
+    Json active_timeline(const GeneratorTimelineInfoOptions& options);
 
-    /// Binds an existing layer/sprite handle pair as an animation client.
-    Animation animation(int layer, int sprite) { return Animation(native_, layer, sprite); }
+    /// Register a project-relative path as a generator dependency for host watching.
+    void add_dependency(const PathOptions& options);
 
-    /// Binds an existing layer/sample handle pair.
-    Sample sample(int layer, int sample) { return Sample(native_, layer, sample); }
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    Json assign_difficulty(const GeneratorAssignDifficultyOptions& options);
 
-    /// The underlying hand-written runtime.
-    sdk::Runtime& native() { return native_; }
+    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+    Json assign_mapset(const GeneratorAssignMapsetOptions& options);
 
-private:
+    /// Return the duration of the runtime's loaded audio in milliseconds.
+    double audio_duration();
+
+    /// Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+    double beat_duration_at(const TimeOptions& options);
+
+    /// Return the currently selected beatmap, or null when none is loaded.
+    sdk::Beatmap beatmap();
+
+    /// Return the number of beatmaps loaded into the generator context.
+    double beatmap_count();
+
+    /// Return every beatmap loaded into the generator context.
+    Json beatmaps();
+
+    /// Snapshot the current storyboard so later changes can be rolled back.
+    void begin_transaction();
+
+    /// Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+    double bpm_at(const TimeOptions& options);
+
+    /// Accept the most recent transaction snapshot and keep its changes.
+    bool commit_transaction();
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context(const GeneratorContextOptions& options);
+
+    /// Return the generator context metadata, log and tracked dependencies.
+    Json context_info();
+
+    /// Return the control point active in the loaded beatmap at a time.
+    Json control_point_at(const TimeOptions& options);
+
+    /// Return all control points from the loaded beatmap.
+    Json control_points();
+
+    /// Create a 2D or 3D camera reference value for use in a scene.
+    Json create_camera(const GeneratorCameraCreateOptions& options);
+
+    /// Create an anonymous nested child group beneath the specified parent layer or group.
+    Group create_group(const GeneratorGroupOptions& options);
+
+    /// Create a 3D line node referencing a line texture and optional thickness metadata.
+    Json create_line(const Line3dCreateOptions& options);
+
+    /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
+    Json create_mesh(const Mesh3dCreateOptions& options);
+
+    /// Create a 2D or 3D scene node value of the requested dimension.
+    Json create_node(const GeneratorNodeCreateOptions& options);
+
+    /// Create an empty 2D or 3D scene value for building a baked storyboard.
+    Json create_scene(const SceneCreateOptions& options);
+
+    /// Create a 2D or 3D sprite node value of the requested dimension.
+    Json create_sprite(const GeneratorSpriteCreateOptions& options);
+
+    /// Create a timeline context and append it to the runtime's world when one exists.
+    Json create_timeline(const GeneratorTimelineCreateOptions& options);
+
+    /// Create a 3D triangle node referencing a triangle texture.
+    Json create_triangle(const Triangle3dCreateOptions& options);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(const WorldCreateOptions& options);
+
+    /// Build and return the storyboard model authored through the generator runtime.
+    Json generate();
+
+    /// Bake a 2D or 3D scene into a storyboard model.
+    Json generate_scene(const SceneGenerateOptions& options);
+
+    /// Return a loaded beatmap by difficulty name, or null when it is missing.
+    sdk::Beatmap get_beatmap(const BeatmapNameOptions& options);
+
+    /// Read image dimensions and metadata from an arbitrary file path.
+    Json get_bitmap(const PathOptions& options);
+
+    /// Find a generator or scene camera by index or name.
+    Json get_camera(const GeneratorObjectOptions& options);
+
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    Json get_fft(const GetFftOptions& options);
+
+    /// Return the dominant or custom FFT frequency for the loaded audio.
+    double get_fft_frequency(const FftFrequencyOptions& options);
+
+    /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+    Layer get_layer(const LayerHandleOptions& options);
+
+    /// Find a created or scene-contained line node by index or name.
+    Json get_line(const GeneratorObjectOptions& options);
+
+    /// Read image dimensions from a path relative to the mapset root.
+    Json get_mapset_bitmap(const PathOptions& options);
+
+    /// Find a created or scene-contained mesh node by index or name.
+    Json get_mesh(const GeneratorObjectOptions& options);
+
+    /// Read image dimensions from a path relative to the project root.
+    Json get_project_bitmap(const PathOptions& options);
+
+    /// Find a generator scene by index or name.
+    Json get_scene(const GeneratorObjectOptions& options);
+
+    /// Find a storyboard sprite by global index or name across all layers.
+    Sprite get_sprite(const GeneratorObjectOptions& options);
+
+    /// Find a created or scene-contained triangle node by index or name.
+    Json get_triangle(const GeneratorObjectOptions& options);
+
+    /// Return the hit objects from the loaded beatmap.
+    Json hit_objects();
+
+    /// Import .osb storyboard text into the active storyboard and return its sprite count.
+    int import_osb(const TextOptions& options);
+
+    /// Return whether a path is registered as a generator dependency.
+    bool is_watched(const PathOptions& options);
+
+    /// Load a WAV audio file into the generator context and return its duration.
+    double load_audio(const PathOptions& options);
+
+    /// Parse .osu text and make it the active beatmap.
+    Json load_beatmap(const TextOptions& options);
+
+    /// Parse a .osu file and make it the active beatmap.
+    Json load_beatmap_file(const PathOptions& options);
+
+    /// Load every .osu file from a mapset directory into the context.
+    Json load_mapset(const PathOptions& options);
+
+    /// Append a line to the generator log.
+    void log(const TextOptions& options);
+
+    /// Return the accumulated generator log text.
+    std::string log_text();
+
+    /// Return a deterministic random number in the requested range.
+    double random(const RandomOptions& options);
+
+    /// Return a deterministic random 64-bit integer in the requested range.
+    Json random_int(const RandomIntOptions& options);
+
+    /// Return the current deterministic RNG seed.
+    Json random_seed();
+
+    /// Read a text file relative to the mapset root.
+    std::string read_mapset_file(const PathOptions& options);
+
+    /// Read a text file relative to the project root.
+    std::string read_project_file(const PathOptions& options);
+
+    /// Restore the storyboard to the most recent transaction snapshot.
+    bool rollback_transaction();
+
+    /// Return the scenes created in the runtime and their count.
+    Json scenes();
+
+    /// Set the generator's deterministic RNG seed and return it.
+    Json seed(const RandomSeedOptions& options);
+
+    /// Select a loaded beatmap by difficulty name and report whether it exists.
+    bool select_beatmap(const BeatmapNameOptions& options);
+
+    /// Switch the active .osu difficulty of a runtime timeline context by name.
+    bool select_difficulty(const GeneratorSelectDifficultyOptions& options);
+
+    /// Switch the active mapset of a runtime timeline context by name.
+    bool select_mapset(const GeneratorSelectMapsetOptions& options);
+
+    /// Select the active timeline context by index or name for generator context queries.
+    bool select_timeline(const GeneratorTimelineSelectOptions& options);
+
+    /// Replace the generator log text.
+    void set_log(const TextOptions& options);
+
+    /// Return the number of sprites in the generated storyboard.
+    int sprite_count();
+
+    /// Return the current storyboard model built by the generator.
+    Json storyboard();
+
+    /// Return the red timing point active in the loaded beatmap at a time.
+    Json timing_point_at(const TimeOptions& options);
+
+    /// Return the red timing points from the loaded beatmap.
+    Json timing_points();
+
+    /// Generate timing ticks over a span using the loaded beatmap.
+    Json timing_ticks(const TimingTickSpanOptions& options);
+
+    /// Return the runtime's single world, or null when no world has been created yet.
+    Json world();
+    /// The audio client bound to this generator's live runtime.
+    Audio audio() const;
+    /// The underlying low-level runtime for raw requests and transactions.
+    sdk::Runtime& native() const { return *sb_; }
+    /// Resolve or create a layer by name.
+    Layer get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
+    /// Resolve a layer by index with an optional osu! layer filter.
+    Layer get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
+    /// Find a storyboard sprite by global index.
+    Sprite get_sprite(int index);
+    /// Find a storyboard sprite by name.
+    Sprite get_sprite(const std::string& name);
+    /// Find a generated line node by index.
+    Json get_line(int index);
+    /// Find a generated line node by name.
+    Json get_line(const std::string& name);
+    /// Find a generated triangle node by index.
+    Json get_triangle(int index);
+    /// Find a generated triangle node by name.
+    Json get_triangle(const std::string& name);
+    /// Find a generated mesh node by index.
+    Json get_mesh(int index);
+    /// Find a generated mesh node by name.
+    Json get_mesh(const std::string& name);
+    /// Find a generator scene by index.
+    Json get_scene(int index);
+    /// Find a generator scene by name.
+    Json get_scene(const std::string& name);
+    /// Find a generator or scene camera by index.
+    Json get_camera(int index);
+    /// Find a generator or scene camera by name.
+    Json get_camera(const std::string& name);
+
+protected:
+    GeneratorBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge)
+        : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime) {}
     const Library* library_;
-    sdk::Runtime native_;
+    std::shared_ptr<RuntimeBridge> bridge_;
+    sdk::Runtime* sb_;
+};
+
+} // namespace detail
+
+/// The osb_client `Core` client.
+class Core : public detail::CoreBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Core(const Library& library) : detail::CoreBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Curve` client.
+class Curve : public detail::CurveBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Curve(const Library& library) : detail::CurveBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Parsing` client.
+class Parsing : public detail::ParsingBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Parsing(const Library& library) : detail::ParsingBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Keyframe` client.
+class Keyframe : public detail::KeyframeBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Keyframe(const Library& library) : detail::KeyframeBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Timeline` client.
+class Timeline : public detail::TimelineBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Timeline(const Library& library) : detail::TimelineBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Color` client.
+class Color : public detail::ColorBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Color(const Library& library) : detail::ColorBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Command` client.
+class Command : public detail::CommandBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Command(const Library& library) : detail::CommandBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Origin` client.
+class Origin : public detail::OriginBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Origin(const Library& library) : detail::OriginBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Easing` client.
+class Easing : public detail::EasingBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Easing(const Library& library) : detail::EasingBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Audio` client.
+class Audio : public detail::AudioBase {
+public:
+    /// Binds the audio client to a stateless library.
+    explicit Audio(const Library& library) : detail::AudioBase(library) {}
+    /// Binds the audio client to a library and shared runtime bridge.
+    Audio(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge)
+        : detail::AudioBase(library, std::move(bridge)) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Beatmap` client.
+class Beatmap : public detail::BeatmapBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Beatmap(const Library& library) : detail::BeatmapBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Camera2d` client.
+class Camera2d : public detail::Camera2dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Camera2d(const Library& library) : detail::Camera2dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Camera3d` client.
+class Camera3d : public detail::Camera3dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Camera3d(const Library& library) : detail::Camera3dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `ControlPoint` client.
+class ControlPoint : public detail::ControlPointBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit ControlPoint(const Library& library) : detail::ControlPointBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Diagnostics` client.
+class Diagnostics : public detail::DiagnosticsBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Diagnostics(const Library& library) : detail::DiagnosticsBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Optimize` client.
+class Optimize : public detail::OptimizeBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Optimize(const Library& library) : detail::OptimizeBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Image` client.
+class Image : public detail::ImageBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Image(const Library& library) : detail::ImageBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `ImageGen` client.
+class ImageGen : public detail::ImageGenBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit ImageGen(const Library& library) : detail::ImageGenBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Media` client.
+class Media : public detail::MediaBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Media(const Library& library) : detail::MediaBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Loop` client.
+class Loop : public detail::LoopBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Loop(const Library& library) : detail::LoopBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Orientation` client.
+class Orientation : public detail::OrientationBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Orientation(const Library& library) : detail::OrientationBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Procedural` client.
+class Procedural : public detail::ProceduralBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Procedural(const Library& library) : detail::ProceduralBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Subdivision` client.
+class Subdivision : public detail::SubdivisionBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Subdivision(const Library& library) : detail::SubdivisionBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Text` client.
+class Text : public detail::TextBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Text(const Library& library) : detail::TextBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Scene2d` client.
+class Scene2d : public detail::Scene2dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Scene2d(const Library& library) : detail::Scene2dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Scene3d` client.
+class Scene3d : public detail::Scene3dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Scene3d(const Library& library) : detail::Scene3dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Line2d` client.
+class Line2d : public detail::Line2dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Line2d(const Library& library) : detail::Line2dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Line3d` client.
+class Line3d : public detail::Line3dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Line3d(const Library& library) : detail::Line3dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Mesh2d` client.
+class Mesh2d : public detail::Mesh2dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Mesh2d(const Library& library) : detail::Mesh2dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Mesh3d` client.
+class Mesh3d : public detail::Mesh3dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Mesh3d(const Library& library) : detail::Mesh3dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Node2d` client.
+class Node2d : public detail::Node2dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Node2d(const Library& library) : detail::Node2dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Node3d` client.
+class Node3d : public detail::Node3dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Node3d(const Library& library) : detail::Node3dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Object2d` client.
+class Object2d : public detail::Object2dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Object2d(const Library& library) : detail::Object2dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Object3d` client.
+class Object3d : public detail::Object3dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Object3d(const Library& library) : detail::Object3dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Triangle2d` client.
+class Triangle2d : public detail::Triangle2dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Triangle2d(const Library& library) : detail::Triangle2dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Triangle3d` client.
+class Triangle3d : public detail::Triangle3dBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Triangle3d(const Library& library) : detail::Triangle3dBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `World` client.
+class World : public detail::WorldBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit World(const Library& library) : detail::WorldBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `TimelineContext` client.
+class TimelineContext : public detail::TimelineContextBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit TimelineContext(const Library& library) : detail::TimelineContextBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Helpers` client.
+class Helpers : public detail::HelpersBase {
+public:
+    /// Binds the client to a stateless library.
+    explicit Helpers(const Library& library) : detail::HelpersBase(library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Sprite` client.
+class Sprite : public detail::SpriteBase {
+public:
+    /// Creates a sprite client bound to a live native runtime.
+    explicit Sprite(const Library& library, int layer = 0, int sprite = 0, double width = 640.0, double height = 480.0)
+        : detail::SpriteBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), layer, sprite) {}
+    /// Creates a sprite client sharing a live runtime bridge.
+    Sprite(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int layer, int sprite)
+        : detail::SpriteBase(library, std::move(bridge), layer, sprite) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+
+};
+
+/// The osb_client `Animation` client.
+class Animation : public detail::AnimationBase {
+public:
+    /// Creates a animation client bound to a live native runtime.
+    explicit Animation(const Library& library, int layer = 0, int sprite = 0, double width = 640.0, double height = 480.0)
+        : detail::AnimationBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), layer, sprite) {}
+    /// Creates a animation client sharing a live runtime bridge.
+    Animation(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int layer, int sprite)
+        : detail::AnimationBase(library, std::move(bridge), layer, sprite) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+
+};
+
+/// The osb_client `Sample` client.
+class Sample : public detail::SampleBase {
+public:
+    /// Creates a sample client bound to a live native runtime.
+    explicit Sample(const Library& library, int layer = 0, int sample = 0, double width = 640.0, double height = 480.0)
+        : detail::SampleBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), layer, sample) {}
+    /// Creates a sample client sharing a live runtime bridge.
+    Sample(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int layer, int sample)
+        : detail::SampleBase(library, std::move(bridge), layer, sample) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+
+    /// Creates the public sample client for a layer/sample handle pair.
+    Sample create_sample_client(int layer, int sample) override { return Sample(*library_, bridge_, layer, sample); }
+};
+
+/// The osb_client `Group` client.
+class Group : public detail::GroupBase {
+public:
+    /// Creates a group client bound to a live native runtime.
+    explicit Group(const Library& library, int handle = 0, double width = 640.0, double height = 480.0)
+        : detail::GroupBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), handle) {}
+    /// Creates a group client sharing a live runtime bridge.
+    Group(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int handle)
+        : detail::GroupBase(library, std::move(bridge), handle) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+
+    /// Creates the public sprite client for a layer/sprite handle pair.
+    Sprite create_sprite_client(int layer, int sprite) override { return Sprite(*library_, bridge_, layer, sprite); }
+    /// Creates the public animation client for a layer/sprite handle pair.
+    Animation create_animation_client(int layer, int sprite) override { return Animation(*library_, bridge_, layer, sprite); }
+    /// Creates the public sample client for a layer/sample handle pair.
+    Sample create_sample_client(int layer, int sample) override { return Sample(*library_, bridge_, layer, sample); }
+    /// Creates the public group client for a child group handle.
+    Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }
+};
+
+/// The osb_client `Layer` client.
+class Layer : public detail::LayerBase {
+public:
+    /// Creates a layer client bound to a live native runtime.
+    explicit Layer(const Library& library, int handle = 0, double width = 640.0, double height = 480.0)
+        : detail::LayerBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), handle) {}
+    /// Creates a layer client sharing a live runtime bridge.
+    Layer(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int handle)
+        : detail::LayerBase(library, std::move(bridge), handle) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+
+    /// Creates the public sprite client for a layer/sprite handle pair.
+    Sprite create_sprite_client(int layer, int sprite) override { return Sprite(*library_, bridge_, layer, sprite); }
+    /// Creates the public animation client for a layer/sprite handle pair.
+    Animation create_animation_client(int layer, int sprite) override { return Animation(*library_, bridge_, layer, sprite); }
+    /// Creates the public sample client for a layer/sample handle pair.
+    Sample create_sample_client(int layer, int sample) override { return Sample(*library_, bridge_, layer, sample); }
+    /// Creates the public group client for a child group handle.
+    Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }
+};
+
+/// The osb_client `Generator` client.
+class Generator : public detail::GeneratorBase {
+public:
+    /// Creates a generator client bound to a live native runtime.
+    explicit Generator(const Library& library, double width = 640.0, double height = 480.0)
+        : detail::GeneratorBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height)) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+
+    /// Creates the public layer client for a layer handle.
+    Layer create_layer_client(int handle) override { return Layer(*library_, bridge_, handle); }
+    /// Creates the public group client for a layer handle.
+    Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }
+    /// Creates the public sprite client for a layer/sprite handle pair.
+    Sprite create_sprite_client(int layer, int sprite) override { return Sprite(*library_, bridge_, layer, sprite); }
 };
 
 namespace detail {
 
-/// Owns a storyboard runtime for one callback scope.
+inline double CoreBase::apply_easing(const ApplyEasingOptions& options) const {
+    return impl_.apply_easing(options.easing, options.t);
+}
+
+inline double CoreBase::easing_value(const EasingValueOptions& options) const {
+    std::string body = "{\"t\":" + sdk::detail::number(options.t);
+    if (options.cubic_bezier) {
+        body += ",\"cubicBezier\":" + sdk::cubic_bezier_json(*options.cubic_bezier);
+    } else {
+        body += ",\"easing\":" + sdk::detail::quote(options.easing);
+    }
+    body += "}";
+    return detail::call(*library_, "Core.easingValue", body).at("value").number();
+}
+
+inline sdk::Vector2 CoreBase::get_origin_vector(const GetOriginVectorOptions& options) const {
+    return impl_.get_origin_vector(options.origin, options.width, options.height);
+}
+
+inline bool CoreBase::in_screen_bounds(const InScreenBoundsOptions& options) const {
+    return impl_.in_screen_bounds(options.position, options.size, options.rotation, options.origin);
+}
+
+inline Json CoreBase::math(const MathOptions& options) const {
+    return detail::call(*library_, "Core.math", request_json(options));
+}
+
+inline std::string CoreBase::version() const {
+    return impl_.version();
+}
+
+inline sdk::PointList CurveBase::arc(const ArcOptions& options) const {
+    return impl_.arc(options.center, options.radius, options.start_angle, options.sweep_angle, options.count);
+}
+
+inline Json CurveBase::boolean(const BooleanOptions& options) const {
+    return impl_.boolean(options.subject, options.clip, options.operation);
+}
+
+inline sdk::Box2 CurveBase::bounding_box(const CurveOptions& options) const {
+    return impl_.bounding_box(options.curve);
+}
+
+inline double CurveBase::curvature(const CurvePointOptions& options) const {
+    return impl_.curvature(options.curve, options.t);
+}
+
+inline double CurveBase::distance_to(const CurveDistanceOptions& options) const {
+    return impl_.distance_to(options.curve, options.point);
+}
+
+inline sdk::PointList CurveBase::ellipse(const EllipseOptions& options) const {
+    return impl_.ellipse(options.center, options.radius_x, options.radius_y, options.count);
+}
+
+inline Json CurveBase::fit(const FitOptions& options) const {
+    return impl_.fit(options.points, options.tolerance);
+}
+
+inline sdk::PointList CurveBase::flatten(const CurveOptions& options) const {
+    return detail::parse_points(detail::call(*library_, "Curve.flatten", request_json(options)));
+}
+
+inline double CurveBase::length(const CurveOptions& options) const {
+    return impl_.length(options.curve);
+}
+
+inline Json CurveBase::line_intersect(const LineIntersectOptions& options) const {
+    return impl_.line_intersect(options.a1, options.a2, options.b1, options.b2);
+}
+
+inline sdk::Vector2 CurveBase::normal(const CurvePointOptions& options) const {
+    return impl_.normal(options.curve, options.t);
+}
+
+inline sdk::PointList CurveBase::offset(const CurveOffsetOptions& options) const {
+    return impl_.offset(options.curve, options.distance);
+}
+
+inline sdk::Vector2 CurveBase::point(const CurvePointOptions& options) const {
+    return impl_.point(options.curve, options.t, options.by_arc_length);
+}
+
+inline sdk::PointList CurveBase::sample(const CurveSampleOptions& options) const {
+    return impl_.sample(options.curve, options.count, options.by_arc_length);
+}
+
+inline sdk::PointList CurveBase::stroke(const StrokeOptions& options) const {
+    return impl_.stroke(options.points, options.width, options.closed);
+}
+
+inline sdk::Vector2 CurveBase::tangent(const CurvePointOptions& options) const {
+    return impl_.tangent(options.curve, options.t);
+}
+
+inline Json ParsingBase::export_osu(const ExportOsuOptions& options) const {
+    return impl_.export_osu(request_json(options));
+}
+
+inline Json ParsingBase::export_osz(const OszExportOptions& options) const {
+    return impl_.export_osz(request_json(options));
+}
+
+inline Json ParsingBase::import_osz(const OszImportOptions& options) const {
+    return impl_.import_osz(request_json(options));
+}
+
+inline Json ParsingBase::parse_osb(const TextOptions& options) const {
+    return impl_.parse_osb(options.text);
+}
+
+inline sdk::Beatmap ParsingBase::parse_osu(const TextOptions& options) const {
+    return impl_.parse_beatmap(options.text);
+}
+
+inline sdk::Beatmap ParsingBase::parse_osu_file(const PathOptions& options) const {
+    return sdk::parse_beatmap_json(detail::call(*library_, "Parsing.parseOsuFile", request_json(options)));
+}
+
+inline sdk::PointList ParsingBase::simplify(const SimplifyOptions& options) const {
+    return curve_.simplify(options.points, options.tolerance);
+}
+
+inline Json KeyframeBase::align_keyframes(const KeyframeAlignKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.alignKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::call(const HelperOptions& options) const {
+    return detail::call(*library_, "Keyframe.call", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::ease_keyframes(const KeyframeEaseKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.easeKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::flatten(const KeyframeFlattenOptions& options) const {
+    return detail::call(*library_, "Keyframe.flatten", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::loop_keyframes(const KeyframeLoopKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.loopKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::merge_keyframes(const KeyframeMergeKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.mergeKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::mirror(const KeyframeMirrorOptions& options) const {
+    return detail::call(*library_, "Keyframe.mirror", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::offset_keyframes(const KeyframeOffsetKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.offsetKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::pulse(const KeyframePulseOptions& options) const {
+    return detail::call(*library_, "Keyframe.pulse", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::randomize(const KeyframeRandomizeOptions& options) const {
+    return detail::call(*library_, "Keyframe.randomize", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::repeat_keyframes(const KeyframeRepeatKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.repeatKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::resample_keyframes(const KeyframeResampleKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.resampleKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::reverse_keyframes(const KeyframeReverseKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.reverseKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::scale_keyframes(const KeyframeScaleKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.scaleKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::scatter(const KeyframeScatterOptions& options) const {
+    return detail::call(*library_, "Keyframe.scatter", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::simplify_keyframes(const KeyframeSimplifyKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.simplifyKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::smooth_keyframes(const KeyframeSmoothKeyframesOptions& options) const {
+    return detail::call(*library_, "Keyframe.smoothKeyframes", request_json(options)).at("value");
+}
+
+inline double KeyframeBase::stagger(const KeyframeStaggerOptions& options) const {
+    return detail::call(*library_, "Keyframe.stagger", request_json(options)).at("value").number();
+}
+
+inline Json TimelineBase::add(const TimelineAddOptions& options) const {
+    return detail::call(*library_, "Timeline.add", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::all_clips(const TimelineAllClipsOptions& options) const {
+    return detail::call(*library_, "Timeline.allClips", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::call(const HelperOptions& options) const {
+    return detail::call(*library_, "Timeline.call", request_json(options)).at("value");
+}
+
+inline double TimelineBase::child_count(const TimelineChildCountOptions& options) const {
+    return detail::call(*library_, "Timeline.childCount", request_json(options)).at("value").number();
+}
+
+inline double TimelineBase::clip_count(const TimelineClipCountOptions& options) const {
+    return detail::call(*library_, "Timeline.clipCount", request_json(options)).at("value").number();
+}
+
+inline double TimelineBase::duration(const TimelineDurationOptions& options) const {
+    return detail::call(*library_, "Timeline.duration", request_json(options)).at("value").number();
+}
+
+inline Json TimelineBase::flush(const TimelineFlushOptions& options) const {
+    return detail::call(*library_, "Timeline.flush", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::group(const TimelineGroupOptions& options) const {
+    return detail::call(*library_, "Timeline.group", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::merge(const TimelineMergeOptions& options) const {
+    return detail::call(*library_, "Timeline.merge", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::new_() const {
+    return detail::call(*library_, "Timeline.new", "{}").at("value");
+}
+
+inline Json TimelineBase::repeat(const TimelineRepeatOptions& options) const {
+    return detail::call(*library_, "Timeline.repeat", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::reverse(const TimelineReverseOptions& options) const {
+    return detail::call(*library_, "Timeline.reverse", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::scale(const TimelineScaleOptions& options) const {
+    return detail::call(*library_, "Timeline.scale", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::shift(const TimelineShiftOptions& options) const {
+    return detail::call(*library_, "Timeline.shift", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::slice(const TimelineSliceOptions& options) const {
+    return detail::call(*library_, "Timeline.slice", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::stagger(const TimelineStaggerOptions& options) const {
+    return detail::call(*library_, "Timeline.stagger", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::time_range(const TimelineTimeRangeOptions& options) const {
+    return detail::call(*library_, "Timeline.timeRange", request_json(options)).at("value");
+}
+
+inline Json ColorBase::adjust_hue(const ColorAdjustHueOptions& options) const {
+    return detail::call(*library_, "Color.adjustHue", request_json(options)).at("value");
+}
+
+inline Json ColorBase::apply(const ColorApplyOptions& options) const {
+    return detail::call(*library_, "Color.apply", request_json(options)).at("value");
+}
+
+inline Json ColorBase::apply_channel(const ColorApplyChannelOptions& options) const {
+    return detail::call(*library_, "Color.applyChannel", request_json(options)).at("value");
+}
+
+inline Json ColorBase::call(const HelperOptions& options) const {
+    return detail::call(*library_, "Color.call", request_json(options)).at("value");
+}
+
+inline Json ColorBase::complement(const ColorComplementOptions& options) const {
+    return detail::call(*library_, "Color.complement", request_json(options)).at("value");
+}
+
+inline Json ColorBase::darken(const ColorDarkenOptions& options) const {
+    return detail::call(*library_, "Color.darken", request_json(options)).at("value");
+}
+
+inline Json ColorBase::desaturate(const ColorDesaturateOptions& options) const {
+    return detail::call(*library_, "Color.desaturate", request_json(options)).at("value");
+}
+
+inline Json ColorBase::fade(const ColorFadeOptions& options) const {
+    return detail::call(*library_, "Color.fade", request_json(options)).at("value");
+}
+
+inline Json ColorBase::fade_in(const ColorFadeInOptions& options) const {
+    return detail::call(*library_, "Color.fadeIn", request_json(options)).at("value");
+}
+
+inline Json ColorBase::fade_out(const ColorFadeOutOptions& options) const {
+    return detail::call(*library_, "Color.fadeOut", request_json(options)).at("value");
+}
+
+inline Json ColorBase::from_space(const ColorFromSpaceOptions& options) const {
+    return detail::call(*library_, "Color.fromSpace", request_json(options)).at("value");
+}
+
+inline Json ColorBase::gradient(const ColorGradientOptions& options) const {
+    return detail::call(*library_, "Color.gradient", request_json(options)).at("value");
+}
+
+inline Json ColorBase::gradient_channel(const ColorGradientChannelOptions& options) const {
+    return detail::call(*library_, "Color.gradientChannel", request_json(options)).at("value");
+}
+
+inline Json ColorBase::grayscale(const ColorGrayscaleOptions& options) const {
+    return detail::call(*library_, "Color.grayscale", request_json(options)).at("value");
+}
+
+inline Json ColorBase::invert(const ColorInvertOptions& options) const {
+    return detail::call(*library_, "Color.invert", request_json(options)).at("value");
+}
+
+inline Json ColorBase::lighten(const ColorLightenOptions& options) const {
+    return detail::call(*library_, "Color.lighten", request_json(options)).at("value");
+}
+
+inline Json ColorBase::mix(const ColorMixOptions& options) const {
+    return detail::call(*library_, "Color.mix", request_json(options)).at("value");
+}
+
+inline Json ColorBase::offset(const ColorOffsetOptions& options) const {
+    return detail::call(*library_, "Color.offset", request_json(options)).at("value");
+}
+
+inline Json ColorBase::offset_channel(const ColorOffsetChannelOptions& options) const {
+    return detail::call(*library_, "Color.offsetChannel", request_json(options)).at("value");
+}
+
+inline Json ColorBase::opacify(const ColorOpacifyOptions& options) const {
+    return detail::call(*library_, "Color.opacify", request_json(options)).at("value");
+}
+
+inline Json ColorBase::randomize(const ColorRandomizeOptions& options) const {
+    return detail::call(*library_, "Color.randomize", request_json(options)).at("value");
+}
+
+inline Json ColorBase::randomize_channel(const ColorRandomizeChannelOptions& options) const {
+    return detail::call(*library_, "Color.randomizeChannel", request_json(options)).at("value");
+}
+
+inline Json ColorBase::rotate_hue(const ColorRotateHueOptions& options) const {
+    return detail::call(*library_, "Color.rotateHue", request_json(options)).at("value");
+}
+
+inline Json ColorBase::saturate(const ColorSaturateOptions& options) const {
+    return detail::call(*library_, "Color.saturate", request_json(options)).at("value");
+}
+
+inline Json ColorBase::scale(const ColorScaleOptions& options) const {
+    return detail::call(*library_, "Color.scale", request_json(options)).at("value");
+}
+
+inline Json ColorBase::scale_channel(const ColorScaleChannelOptions& options) const {
+    return detail::call(*library_, "Color.scaleChannel", request_json(options)).at("value");
+}
+
+inline Json ColorBase::set_component(const ColorSetComponentOptions& options) const {
+    return detail::call(*library_, "Color.setComponent", request_json(options)).at("value");
+}
+
+inline Json ColorBase::shade(const ColorShadeOptions& options) const {
+    return detail::call(*library_, "Color.shade", request_json(options)).at("value");
+}
+
+inline Json ColorBase::tint(const ColorTintOptions& options) const {
+    return detail::call(*library_, "Color.tint", request_json(options)).at("value");
+}
+
+inline Json ColorBase::to_space(const ColorToSpaceOptions& options) const {
+    return detail::call(*library_, "Color.toSpace", request_json(options)).at("value");
+}
+
+inline Json ColorBase::transparentize(const ColorTransparentizeOptions& options) const {
+    return detail::call(*library_, "Color.transparentize", request_json(options)).at("value");
+}
+
+inline Json ColorBase::with_alpha(const ColorWithAlphaOptions& options) const {
+    return detail::call(*library_, "Color.withAlpha", request_json(options)).at("value");
+}
+
+inline Json CommandBase::align_commands(const CommandAlignCommandsOptions& options) const {
+    return detail::call(*library_, "Command.alignCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::apply_bezier(const CommandApplyBezierOptions& options) const {
+    return detail::call(*library_, "Command.applyBezier", request_json(options)).at("value");
+}
+
+inline Json CommandBase::apply_easing(const CommandApplyEasingOptions& options) const {
+    return detail::call(*library_, "Command.applyEasing", request_json(options)).at("value");
+}
+
+inline Json CommandBase::call(const HelperOptions& options) const {
+    return detail::call(*library_, "Command.call", request_json(options)).at("value");
+}
+
+inline Json CommandBase::duplicate_commands(const CommandDuplicateCommandsOptions& options) const {
+    return detail::call(*library_, "Command.duplicateCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::filter_commands(const CommandFilterCommandsOptions& options) const {
+    return detail::call(*library_, "Command.filterCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::flatten_commands(const CommandFlattenCommandsOptions& options) const {
+    return detail::call(*library_, "Command.flattenCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::map_commands(const CommandMapCommandsOptions& options) const {
+    return detail::call(*library_, "Command.mapCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::merge_commands(const CommandMergeCommandsOptions& options) const {
+    return detail::call(*library_, "Command.mergeCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::quantize_commands(const CommandQuantizeCommandsOptions& options) const {
+    return detail::call(*library_, "Command.quantizeCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::randomize_commands(const CommandRandomizeCommandsOptions& options) const {
+    return detail::call(*library_, "Command.randomizeCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::remove_commands(const CommandRemoveCommandsOptions& options) const {
+    return detail::call(*library_, "Command.removeCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::reverse_commands(const CommandReverseCommandsOptions& options) const {
+    return detail::call(*library_, "Command.reverseCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::scale_commands(const CommandScaleCommandsOptions& options) const {
+    return detail::call(*library_, "Command.scaleCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::select_commands(const CommandSelectCommandsOptions& options) const {
+    return detail::call(*library_, "Command.selectCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::set_easing(const CommandSetEasingOptions& options) const {
+    return detail::call(*library_, "Command.setEasing", request_json(options)).at("value");
+}
+
+inline Json CommandBase::shift_commands(const CommandShiftCommandsOptions& options) const {
+    return detail::call(*library_, "Command.shiftCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::split_commands(const CommandSplitCommandsOptions& options) const {
+    return detail::call(*library_, "Command.splitCommands", request_json(options)).at("value");
+}
+
+inline Json OriginBase::call(const HelperOptions& options) const {
+    return detail::call(*library_, "Origin.call", request_json(options)).at("value");
+}
+
+inline sdk::Vector2 OriginBase::get_origin_vector(const OriginGetOriginVectorOptions& options) const {
+    return sdk::parse_vec2(detail::call(*library_, "Origin.getOriginVector", request_json(options)).at("value"));
+}
+
+inline bool OriginBase::in_screen_bounds(const OriginInScreenBoundsOptions& options) const {
+    return detail::call(*library_, "Origin.inScreenBounds", request_json(options)).at("value").boolean();
+}
+
+inline sdk::Vector2 OriginBase::resolve_anchor(const OriginResolveAnchorOptions& options) const {
+    return sdk::parse_vec2(detail::call(*library_, "Origin.resolveAnchor", request_json(options)).at("value"));
+}
+
+inline Json OriginBase::resolve_anchor3d(const OriginResolveAnchor3dOptions& options) const {
+    return detail::call(*library_, "Origin.resolveAnchor3d", request_json(options)).at("value");
+}
+
+inline double EasingBase::amplify_bezier(const EasingAmplifyBezierOptions& options) const {
+    return detail::call(*library_, "Easing.amplifyBezier", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::amplify_easing(const EasingAmplifyEasingOptions& options) const {
+    return detail::call(*library_, "Easing.amplifyEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::bezier_value(const EasingBezierValueOptions& options) const {
+    return detail::call(*library_, "Easing.bezierValue", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::blend_easing(const EasingBlendEasingOptions& options) const {
+    return detail::call(*library_, "Easing.blendEasing", request_json(options)).at("value").number();
+}
+
+inline Json EasingBase::call(const HelperOptions& options) const {
+    return detail::call(*library_, "Easing.call", request_json(options)).at("value");
+}
+
+inline double EasingBase::compose_easing(const EasingComposeEasingOptions& options) const {
+    return detail::call(*library_, "Easing.composeEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::mirror_easing(const EasingMirrorEasingOptions& options) const {
+    return detail::call(*library_, "Easing.mirrorEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::ping_pong_easing(const EasingPingPongEasingOptions& options) const {
+    return detail::call(*library_, "Easing.pingPongEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::remap_easing(const EasingRemapEasingOptions& options) const {
+    return detail::call(*library_, "Easing.remapEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::repeat_easing(const EasingRepeatEasingOptions& options) const {
+    return detail::call(*library_, "Easing.repeatEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::reverse_easing(const EasingReverseEasingOptions& options) const {
+    return detail::call(*library_, "Easing.reverseEasing", request_json(options)).at("value").number();
+}
+
+inline Json EasingBase::sample_bezier(const EasingSampleBezierOptions& options) const {
+    return detail::call(*library_, "Easing.sampleBezier", request_json(options)).at("value");
+}
+
+inline Json EasingBase::sample_easing(const EasingSampleEasingOptions& options) const {
+    return detail::call(*library_, "Easing.sampleEasing", request_json(options)).at("value");
+}
+
+inline double EasingBase::stagger_easing(const EasingStaggerEasingOptions& options) const {
+    return detail::call(*library_, "Easing.staggerEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::stretch_easing(const EasingStretchEasingOptions& options) const {
+    return detail::call(*library_, "Easing.stretchEasing", request_json(options)).at("value").number();
+}
+
+inline double AudioBase::audio_duration() const {
+    if (sb_ == nullptr) {
+        throw std::runtime_error("osbtk: Audio.audioDuration needs a runtime");
+    }
+    return sb_->exec("Audio.audioDuration", "{}").at("audioDuration").number();
+}
+
+inline Json AudioBase::fft(const FftOptions& options) const {
+    return detail::call(*library_, "Audio.fft",
+        "{\"path\":" + sdk::detail::quote(options.path) +
+        ",\"time\":" + sdk::detail::number(options.time) +
+        ",\"magnitudes\":" + std::to_string(options.magnitudes) + "}");
+}
+
+inline Json AudioBase::get_fft(const GetFftOptions& options) const {
+    if (sb_ == nullptr) {
+        throw std::runtime_error("osbtk: Audio.getFft needs a runtime");
+    }
+    std::string body = "{\"time\":" + sdk::detail::number(options.time)
+        + ",\"magnitudes\":" + std::to_string(options.magnitudes)
+        + ",\"cutoff\":" + sdk::detail::number(options.cutoff)
+        + ",\"easing\":" + sdk::detail::quote(options.easing) + "}";
+    return sb_->exec("Audio.getFft", body);
+}
+
+inline double AudioBase::get_fft_frequency(const FftFrequencyOptions& options) const {
+    return detail::call_runtime(sb_, "Audio.getFftFrequency", request_json(options)).at("value").number();
+}
+
+inline double BeatmapBase::beat_duration_at(const BeatmapTimeOptions& options) const {
+    return detail::call(*library_, "Beatmap.beatDurationAt", request_json(options)).at("value").number();
+}
+
+inline double BeatmapBase::bpm_at(const BeatmapTimeOptions& options) const {
+    return detail::call(*library_, "Beatmap.bpmAt", request_json(options)).at("value").number();
+}
+
+inline Json BeatmapBase::control_point_at(const BeatmapTimeOptions& options) const {
+    return detail::call(*library_, "Beatmap.controlPointAt", request_json(options));
+}
+
+inline Json BeatmapBase::control_points(const BeatmapValueOptions& options) const {
+    return detail::call(*library_, "Beatmap.controlPoints", request_json(options));
+}
+
+inline double BeatmapBase::difficulty_range(const DifficultyRangeOptions& options) const {
+    return detail::call(*library_, "Beatmap.difficultyRange", request_json(options)).at("value").number();
+}
+
+inline double BeatmapBase::hit_object_count(const BeatmapValueOptions& options) const {
+    return detail::call(*library_, "Beatmap.hitObjectCount", request_json(options)).at("value").number();
+}
+
+inline Json BeatmapBase::hit_objects(const BeatmapValueOptions& options) const {
+    return detail::call(*library_, "Beatmap.hitObjects", request_json(options));
+}
+
+inline sdk::Beatmap BeatmapBase::info(const BeatmapValueOptions& options) const {
+    return sdk::parse_beatmap_json(detail::call(*library_, "Beatmap.info", request_json(options)));
+}
+
+inline Json BeatmapBase::timing_point_at(const BeatmapTimeOptions& options) const {
+    return detail::call(*library_, "Beatmap.timingPointAt", request_json(options));
+}
+
+inline Json BeatmapBase::timing_points(const BeatmapValueOptions& options) const {
+    return detail::call(*library_, "Beatmap.timingPoints", request_json(options));
+}
+
+inline Json BeatmapBase::timing_ticks(const TimingTickOptions& options) const {
+    return detail::call(*library_, "Beatmap.timingTicks", request_json(options));
+}
+
+inline Json Camera2dBase::create() const {
+    return detail::call(*library_, "Camera2d.create", "{}");
+}
+
+inline Json Camera2dBase::state_at(const Camera2dStateOptions& options) const {
+    return detail::call(*library_, "Camera2d.stateAt", request_json(options));
+}
+
+inline Json Camera3dBase::create(const Camera3dCreateOptions& options) const {
+    return detail::call(*library_, "Camera3d.create", request_json(options));
+}
+
+inline double Camera3dBase::linearize_z(const Camera3dLinearizeZOptions& options) const {
+    return detail::call(*library_, "Camera3d.linearizeZ", request_json(options)).at("value").number();
+}
+
+inline double Camera3dBase::opacity_at(const Camera3dOpacityAtOptions& options) const {
+    return detail::call(*library_, "Camera3d.opacityAt", request_json(options)).at("value").number();
+}
+
+inline Json Camera3dBase::state_at(const Camera3dStateOptions& options) const {
+    return detail::call(*library_, "Camera3d.stateAt", request_json(options));
+}
+
+inline Json Camera3dBase::to_screen_space(const Camera3dToScreenSpaceOptions& options) const {
+    return detail::call(*library_, "Camera3d.toScreenSpace", request_json(options));
+}
+
+inline double ControlPointBase::bpm(const ControlPointValueOptions& options) const {
+    return detail::call(*library_, "ControlPoint.bpm", request_json(options)).at("value").number();
+}
+
+inline bool ControlPointBase::is_inherited(const ControlPointValueOptions& options) const {
+    return detail::call(*library_, "ControlPoint.isInherited", request_json(options)).at("value").boolean();
+}
+
+inline Json DiagnosticsBase::diagnose_beatmap(const DiagnoseBeatmapOptions& options) const {
+    return detail::call(*library_, "Diagnostics.diagnoseBeatmap", request_json(options));
+}
+
+inline Json DiagnosticsBase::diagnose_osb(const TextOptions& options) const {
+    return impl_.diagnose_osb(options.text);
+}
+
+inline Json DiagnosticsBase::diagnose_osu(const TextOptions& options) const {
+    return impl_.diagnose_osu(options.text);
+}
+
+inline Json DiagnosticsBase::diagnose_storyboard(const DiagnoseStoryboardOptions& options) const {
+    return detail::call(*library_, "Diagnostics.diagnoseStoryboard", request_json(options));
+}
+
+inline std::string OptimizeBase::export_osb(const ExportOsbOptions& options) const {
+    return detail::call(*library_, "Optimize.exportOsb", request_json(options)).at("value").string();
+}
+
+inline std::string OptimizeBase::export_storyboard(const ExportStoryboardOptions& options) const {
+    return detail::call(*library_, "Optimize.exportStoryboard", request_json(options)).at("value").string();
+}
+
+inline Json OptimizeBase::optimize_osb(const OptimizeOptions& options) const {
+    std::string optimize = "{\"deduplicate\":" + std::string(options.deduplicate ? "true" : "false");
+    if (options.remove_redundant) optimize += ",\"removeRedundant\":true";
+    if (options.merge_adjacent) optimize += ",\"mergeAdjacent\":true";
+    if (options.split_threshold) optimize += ",\"splitThreshold\":" + sdk::detail::number(*options.split_threshold);
+    if (options.flatten_loops) optimize += ",\"flattenLoops\":true";
+    if (options.flatten_triggers) optimize += ",\"flattenTriggers\":true";
+    if (options.deduplicate_sprites) optimize += ",\"deduplicateSprites\":true";
+    if (options.sort_sprites) optimize += ",\"sortSprites\":true";
+    optimize += "}";
+    return impl_.optimize_osb_with_options(options.text, optimize);
+}
+
+inline Json OptimizeBase::optimize_osu(const OptimizeOsuOptions& options) const {
+    return impl_.optimize_osu(options.text);
+}
+
+inline Json OptimizeBase::optimize_storyboard(const OptimizeStoryboardOptions& options) const {
+    return impl_.optimize_storyboard(options.storyboard_json, options.options_json);
+}
+
+inline Json ImageBase::info(const PathOptions& options) const {
+    return impl_.info(options.path);
+}
+
+inline Json ImageBase::process(const ImageProcessOptions& options) const {
+    return impl_.process(options.path, options.output, json(options.options));
+}
+
+inline Json ImageGenBase::pack_atlas(const AtlasOptions& options) const {
+    return impl_.pack_atlas(request_json(options));
+}
+
+inline Json ImageGenBase::render_shapes(const RenderShapesOptions& options) const {
+    return impl_.render_shapes(request_json(options));
+}
+
+inline Json MediaBase::encode_video(const EncodeVideoOptions& options) const {
+    return impl_.encode_video(request_json(options));
+}
+
+inline Json MediaBase::export_storyboard(const StoryboardVideoOptions& options) const {
+    return impl_.export_storyboard(request_json(options));
+}
+
+inline void MediaBase::extract_audio(const ExtractAudioOptions& options) const {
+    impl_.extract_audio(options.input, options.output);
+}
+
+inline Json MediaBase::extract_frames(const ExtractFramesOptions& options) const {
+    return impl_.extract_frames(request_json(options));
+}
+
+inline Json MediaBase::info(const PathOptions& options) const {
+    return impl_.info(options.path);
+}
+
+inline Json LoopBase::detect(const LoopDetectOptions& options) const {
+    return detail::call(*library_, "Loop.detect", request_json(options));
+}
+
+inline Json OrientationBase::resolve(const OrientationResolveOptions& options) const {
+    return detail::call(*library_, "Orientation.resolve", request_json(options));
+}
+
+inline Json ProceduralBase::generate(const SpriteGenerateOptions& options) const {
+    return detail::call(*library_, "Procedural.generate", request_json(options));
+}
+
+inline Json SubdivisionBase::sprite(const SubdivisionOptions& options) const {
+    return detail::call(*library_, "Subdivision.sprite", request_json(options));
+}
+
+inline Json TextBase::layout(const TextLayoutOptions& options) const {
+    return detail::call(*library_, "Text.layout", request_json(options));
+}
+
+inline Json TextBase::plane(const TextLayoutOptions& options) const {
+    return detail::call(*library_, "Text.plane", request_json(options));
+}
+
+inline Json Scene2dBase::active_camera(const Scene2dActiveCameraOptions& options) const {
+    return detail::call(*library_, "Scene2d.activeCamera", request_json(options));
+}
+
+inline Json Scene2dBase::add_camera(const Scene2dAddCameraOptions& options) const {
+    return detail::call(*library_, "Scene2d.addCamera", request_json(options));
+}
+
+inline Json Scene2dBase::add_child(const Scene2dAddChildOptions& options) const {
+    return detail::call(*library_, "Scene2d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
+}
+
+inline Json Scene2dBase::add_timeline(const Scene2dAddTimelineOptions& options) const {
+    return detail::call(*library_, "Scene2d.addTimeline", request_json(options));
+}
+
+inline Json Scene2dBase::create_camera() const {
+    return detail::call(*library_, "Scene2d.createCamera", "{}");
+}
+
+inline Json Scene2dBase::create_node(const Scene2dCreateNodeOptions& options) const {
+    return detail::call(*library_, "Scene2d.createNode", "{\"layer\":" + sdk::detail::quote(sdk::to_string(options.layer)) + ",\"name\":" + sdk::detail::quote(options.name) + "}");
+}
+
+inline Json Scene2dBase::generate(const Scene2dGenerateOptions& options) const {
+    return detail::call(*library_, "Scene2d.generate", "{\"input\":" + options.input_json + "}");
+}
+
+inline Json Scene2dBase::time_range(const Scene2dTimeRangeOptions& options) const {
+    return detail::call(*library_, "Scene2d.timeRange", "{\"scene\":" + options.scene_json + "}");
+}
+
+inline Json Scene3dBase::active_camera(const Scene3dActiveCameraOptions& options) const {
+    return detail::call(*library_, "Scene3d.activeCamera", request_json(options));
+}
+
+inline Json Scene3dBase::add_camera(const Scene3dAddCameraOptions& options) const {
+    return detail::call(*library_, "Scene3d.addCamera", request_json(options));
+}
+
+inline Json Scene3dBase::add_child(const Scene3dAddChildOptions& options) const {
+    return detail::call(*library_, "Scene3d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
+}
+
+inline Json Scene3dBase::add_timeline(const Scene3dAddTimelineOptions& options) const {
+    return detail::call(*library_, "Scene3d.addTimeline", request_json(options));
+}
+
+inline Json Scene3dBase::create_camera(const Camera3dCreateOptions& options) const {
+    return detail::call(*library_, "Scene3d.createCamera", request_json(options));
+}
+
+inline Json Scene3dBase::create_line(const Line3dCreateOptions& options) const {
+    return detail::call(*library_, "Scene3d.createLine", request_json(options));
+}
+
+inline Json Scene3dBase::create_mesh(const Mesh3dCreateOptions& options) const {
+    return detail::call(*library_, "Scene3d.createMesh", request_json(options));
+}
+
+inline Json Scene3dBase::create_node(const Node3dCreateOptions& options) const {
+    return detail::call(*library_, "Scene3d.createNode", "{}");
+}
+
+inline Json Scene3dBase::create_triangle(const Triangle3dCreateOptions& options) const {
+    return detail::call(*library_, "Scene3d.createTriangle", request_json(options));
+}
+
+inline Json Scene3dBase::generate(const Scene3dGenerateOptions& options) const {
+    return detail::call(*library_, "Scene3d.generate", "{\"input\":" + options.input_json + "}");
+}
+
+inline Json Scene3dBase::time_range(const Scene3dTimeRangeOptions& options) const {
+    return detail::call(*library_, "Scene3d.timeRange", "{\"scene\":" + options.scene_json + "}");
+}
+
+inline Json Line2dBase::create(const Line2dCreateOptions& options) const {
+    return detail::call(*library_, "Line2d.create", request_json(options));
+}
+
+inline Json Line3dBase::create(const Line3dCreateOptions& options) const {
+    return detail::call(*library_, "Line3d.create", request_json(options));
+}
+
+inline Json Line3dBase::create_ex(const Line3dExCreateOptions& options) const {
+    return detail::call(*library_, "Line3d.createEx", request_json(options));
+}
+
+inline Json Mesh2dBase::create(const Mesh2dCreateOptions& options) const {
+    return detail::call(*library_, "Mesh2d.create", request_json(options));
+}
+
+inline Json Mesh3dBase::create(const Mesh3dCreateOptions& options) const {
+    return detail::call(*library_, "Mesh3d.create", request_json(options));
+}
+
+inline Json Node2dBase::add_child(const Node2dAddChildOptions& options) const {
+    return detail::call(*library_, "Node2d.addChild", request_json(options));
+}
+
+inline Json Node2dBase::create(const Node2dCreateOptions& options) const {
+    return detail::call(*library_, "Node2d.create", request_json(options));
+}
+
+inline Json Node2dBase::time_range(const Node2dTimeRangeOptions& options) const {
+    return detail::call(*library_, "Node2d.timeRange", request_json(options));
+}
+
+inline Json Node3dBase::add_child(const Node3dAddChildOptions& options) const {
+    return detail::call(*library_, "Node3d.addChild", request_json(options));
+}
+
+inline Json Node3dBase::create(const Node3dCreateOptions& options) const {
+    return detail::call(*library_, "Node3d.create", request_json(options));
+}
+
+inline Json Node3dBase::time_range(const Node3dTimeRangeOptions& options) const {
+    return detail::call(*library_, "Node3d.timeRange", request_json(options));
+}
+
+inline Json Object2dBase::add_child(const Node2dAddChildOptions& options) const {
+    return detail::call(*library_, "Object2d.addChild", request_json(options));
+}
+
+inline Json Object2dBase::state_at(const Object2dStateOptions& options) const {
+    return detail::call(*library_, "Object2d.stateAt", request_json(options));
+}
+
+inline Json Object3dBase::add_child(const Node3dAddChildOptions& options) const {
+    return detail::call(*library_, "Object3d.addChild", request_json(options));
+}
+
+inline Json Object3dBase::parse_gltf(const ParseBytesOptions& options) const {
+    return detail::call(*library_, "Object3d.parseGltf", request_json(options));
+}
+
+inline Json Object3dBase::parse_obj(const ParseObjOptions& options) const {
+    return detail::call(*library_, "Object3d.parseObj", request_json(options));
+}
+
+inline Json Object3dBase::parse_stl(const ParseBytesOptions& options) const {
+    return detail::call(*library_, "Object3d.parseStl", request_json(options));
+}
+
+inline Json Object3dBase::rotation_flip(const Object3dRotationFlipOptions& options) const {
+    return detail::call(*library_, "Object3d.rotationFlip", request_json(options));
+}
+
+inline Json Object3dBase::state_at(const Object3dStateOptions& options) const {
+    return detail::call(*library_, "Object3d.stateAt", request_json(options));
+}
+
+inline Json Triangle2dBase::create(const Triangle2dCreateOptions& options) const {
+    return detail::call(*library_, "Triangle2d.create", request_json(options));
+}
+
+inline Json Triangle3dBase::create(const Triangle3dCreateOptions& options) const {
+    return detail::call(*library_, "Triangle3d.create", request_json(options));
+}
+
+inline Json WorldBase::active_camera(const WorldTimeOptions& options) const {
+    return detail::call(*library_, "World.activeCamera", request_json(options));
+}
+
+inline Json WorldBase::active_scene(const WorldTimeOptions& options) const {
+    return detail::call(*library_, "World.activeScene", request_json(options));
+}
+
+inline Json WorldBase::active_timeline(const WorldTimeOptions& options) const {
+    return detail::call(*library_, "World.activeTimeline", request_json(options));
+}
+
+inline Json WorldBase::add_camera(const WorldAddCameraOptions& options) const {
+    return detail::call(*library_, "World.addCamera", request_json(options));
+}
+
+inline Json WorldBase::add_scene(const WorldAddSceneOptions& options) const {
+    return detail::call(*library_, "World.addScene", request_json(options));
+}
+
+inline Json WorldBase::add_timeline(const WorldAddTimelineOptions& options) const {
+    return detail::call(*library_, "World.addTimeline", request_json(options));
+}
+
+inline Json WorldBase::create(const WorldCreateOptions& options) const {
+    return detail::call(*library_, "World.create", request_json(options));
+}
+
+inline Json WorldBase::dof_at(const WorldDistanceOptions& options) const {
+    return detail::call(*library_, "World.dofAt", request_json(options));
+}
+
+inline Json WorldBase::generate(const WorldGenerateOptions& options) const {
+    return detail::call(*library_, "World.generate", request_json(options));
+}
+
+inline Json WorldBase::lod_at(const WorldDistanceOptions& options) const {
+    return detail::call(*library_, "World.lodAt", request_json(options));
+}
+
+inline Json WorldBase::space(const WorldOptions& options) const {
+    return detail::call(*library_, "World.space", request_json(options));
+}
+
+inline Json WorldBase::time_range(const WorldOptions& options) const {
+    return detail::call(*library_, "World.timeRange", request_json(options));
+}
+
+inline Json TimelineContextBase::active_beatmap(const TimelineContextOptions& options) const {
+    return detail::call(*library_, "TimelineContext.activeBeatmap", request_json(options));
+}
+
+inline Json TimelineContextBase::add_camera(const TimelineContextAddCameraOptions& options) const {
+    return detail::call(*library_, "TimelineContext.addCamera", request_json(options));
+}
+
+inline Json TimelineContextBase::add_scene(const TimelineContextAddSceneOptions& options) const {
+    return detail::call(*library_, "TimelineContext.addScene", request_json(options));
+}
+
+inline Json TimelineContextBase::assign_difficulty(const TimelineContextAssignDifficultyOptions& options) const {
+    return detail::call(*library_, "TimelineContext.assignDifficulty", request_json(options));
+}
+
+inline Json TimelineContextBase::assign_mapset(const TimelineContextAssignMapsetOptions& options) const {
+    return detail::call(*library_, "TimelineContext.assignMapset", request_json(options));
+}
+
+inline Json TimelineContextBase::context_info(const TimelineContextTimeOptions& options) const {
+    return detail::call(*library_, "TimelineContext.contextInfo", request_json(options));
+}
+
+inline Json TimelineContextBase::create(const TimelineContextCreateOptions& options) const {
+    return detail::call(*library_, "TimelineContext.create", request_json(options));
+}
+
+inline Json TimelineContextBase::select_difficulty(const TimelineContextSelectDifficultyOptions& options) const {
+    return detail::call(*library_, "TimelineContext.selectDifficulty", request_json(options));
+}
+
+inline Json TimelineContextBase::select_mapset(const TimelineContextSelectMapsetOptions& options) const {
+    return detail::call(*library_, "TimelineContext.selectMapset", request_json(options));
+}
+
+inline Json HelpersBase::call(const HelperOptions& options) const {
+    return impl_.call(options.name, options.input_json);
+}
+
+inline Json HelpersBase::commands(const HelperOptions& options) const {
+    return detail::call(*library_, "Helpers.commands",
+        "{\"name\":" + sdk::detail::quote(options.name) +
+        ",\"input\":" + options.input_json + "}");
+}
+
+inline Json HelpersBase::keyframes(const HelperOptions& options) const {
+    return detail::call(*library_, "Helpers.keyframes",
+        "{\"name\":" + sdk::detail::quote(options.name) +
+        ",\"input\":" + options.input_json + "}");
+}
+
+inline bool SpriteBase::clear_all_commands(const SpriteClearOptions& options) {
+    return sb_->exec("Sprite.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+}
+
+inline bool SpriteBase::clear_commands(const SpriteClearCommandsOptions& options) {
+    return sb_->exec("Sprite.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+}
+
+inline void SpriteBase::command(const CommandOptions& options) {
+    std::string body = "{\"kind\":" + sdk::detail::quote(options.kind)
+        + ",\"layer\":" + std::to_string(layer_)
+        + ",\"sprite\":" + std::to_string(sprite_)
+        + ",\"startTime\":" + sdk::detail::number(options.start_time)
+        + ",\"endTime\":" + sdk::detail::number(options.end_time)
+        + ",\"easing\":" + sdk::detail::quote(options.easing);
+    if (options.cubic_bezier) body += ",\"cubicBezier\":" + sdk::cubic_bezier_json(*options.cubic_bezier);
+    if (!options.start_json.empty()) body += ",\"start\":" + options.start_json;
+    if (!options.end_json.empty()) body += ",\"end\":" + options.end_json;
+    if (!options.parameter.empty()) body += ",\"parameter\":" + sdk::detail::quote(options.parameter);
+    body += "}";
+    sb_->exec("Sprite.command", body);
+}
+
+inline Json SpriteBase::command_stats() {
+    return sb_->exec("Sprite.commandStats", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+}
+
+inline Json SpriteBase::commands() {
+    return sb_->exec("Sprite.commands", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+}
+
+inline void SpriteBase::end_group() {
+    sb_->exec("Sprite.endGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+}
+
+inline bool SpriteBase::in_screen_bounds(const SpriteBoundsOptions& options) {
+    return sb_->exec("Sprite.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+}
+
+inline Json SpriteBase::info() {
+    return sb_->exec("Sprite.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+}
+
+inline bool SpriteBase::is_active(const SpriteTimeOptions& options) {
+    return sb_->exec("Sprite.isActive", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+}
+
+inline void SpriteBase::set_exclude(const SpriteExcludeOptions& options) {
+    sb_->exec("Sprite.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+}
+
+inline Json SpriteBase::set_initial_state(const SpriteInitialStateOptions& options) {
+    return sb_->exec("Sprite.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+}
+
+inline void SpriteBase::set_name(const SpriteNameOptions& options) {
+    sb_->exec("Sprite.setName", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+}
+
+inline void SpriteBase::start_loop_group(const StartLoopGroupOptions& options) {
+    sb_->exec("Sprite.startLoopGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"count\":" + sdk::detail::number(options.count) + "}");
+}
+
+inline void SpriteBase::start_trigger_group(const StartTriggerGroupOptions& options) {
+    sb_->exec("Sprite.startTriggerGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"name\":" + sdk::detail::quote(options.name) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"endTime\":" + sdk::detail::number(options.end_time) + ",\"group\":" + std::to_string(options.group) + "}");
+}
+
+inline sdk::SpriteState SpriteBase::state_at(const SpriteTimeOptions& options) {
+    return sdk::parse_state(sb_->exec("Sprite.stateAt", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"time\":" + sdk::detail::number(options.time) + "}"));
+}
+
+inline Json SpriteBase::time_range() {
+    return sb_->exec("Sprite.timeRange", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+}
+
+inline std::string SpriteBase::write_osb(const SpriteWriteOsbOptions& options) {
+    return sb_->exec("Sprite.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
+}
+
+inline double AnimationBase::end_time() {
+    return sb_->exec("Animation.endTime", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
+}
+
+inline Json AnimationBase::frame_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Animation.frameAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+}
+
+inline Json AnimationBase::info() {
+    return sb_->exec("Animation.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+}
+
+inline double AnimationBase::loop_duration() {
+    return sb_->exec("Animation.loopDuration", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
+}
+
+inline std::string AnimationBase::texture_path_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Animation.texturePathAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
+}
+
+inline Sample SampleBase::create(const CreateSampleOptions& options) {
+    sdk::Json handle = sb_->exec("Sample.create", detail::merge_json("{}", request_json(options)));
+    return create_sample_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sample").number()));
+}
+
+inline Json SampleBase::info() {
+    return sb_->exec("Sample.info", "{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}");
+}
+
+inline void SampleBase::set_exclude(const SampleExcludeOptions& options) {
+    sb_->exec("Sample.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options)));
+}
+
+inline std::string SampleBase::write_osb(const SampleWriteOsbOptions& options) {
+    return sb_->exec("Sample.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options))).at("value").string();
+}
+
+inline void GroupBase::add_index(const GroupAddIndexOptions& options) {
+    sb_->exec("Group.addIndex", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+}
+
+inline void GroupBase::change_position(const GroupChangePositionOptions& options) {
+    sb_->exec("Group.changePosition", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+}
+
+inline bool GroupBase::clear_all_commands(const GroupClearOptions& options) {
+    return sb_->exec("Group.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
+}
+
+inline bool GroupBase::clear_commands(const GroupClearCommandsOptions& options) {
+    return sb_->exec("Group.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
+}
+
+inline void GroupBase::command(const GroupCommandOptions& options) {
+    std::string body = "{\"kind\":" + sdk::detail::quote(options.kind)
+        + ",\"layer\":" + std::to_string(handle_)
+        + ",\"startTime\":" + sdk::detail::number(options.start_time)
+        + ",\"endTime\":" + sdk::detail::number(options.end_time)
+        + ",\"easing\":" + sdk::detail::quote(options.easing);
+    if (options.cubic_bezier) body += ",\"cubicBezier\":" + sdk::cubic_bezier_json(*options.cubic_bezier);
+    if (!options.start_json.empty()) body += ",\"start\":" + options.start_json;
+    if (!options.end_json.empty()) body += ",\"end\":" + options.end_json;
+    if (!options.parameter.empty()) body += ",\"parameter\":" + sdk::detail::quote(options.parameter);
+    body += "}";
+    sb_->exec("Group.command", body);
+}
+
+inline Json GroupBase::command_stats() {
+    return sb_->exec("Group.commandStats", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline Json GroupBase::commands() {
+    return sb_->exec("Group.commands", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline Animation GroupBase::create_animation(const CreateAnimationOptions& options) {
+    sdk::Json handle = sb_->exec("Group.createAnimation", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_animation_client(static_cast<int>(handle.at("layer").number()),
+                                   static_cast<int>(handle.at("sprite").number()));
+}
+
+inline Group GroupBase::create_group() {
+    sdk::Json handle = sb_->exec("Group.createGroup", "{\"layer\":" + std::to_string(handle_) + "}");
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
+}
+
+inline Sample GroupBase::create_sample(const CreateSampleOptions& options) {
+    sdk::Json handle = sb_->exec("Group.createSample", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_sample_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sample").number()));
+}
+
+inline Sprite GroupBase::create_sprite(const CreateSpriteOptions& options) {
+    sdk::Json handle = sb_->exec("Group.createSprite", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sprite").number()));
+}
+
+inline int GroupBase::discard() {
+    return static_cast<int>(sb_->exec("Group.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
+}
+
+inline bool GroupBase::discard_sprite(int sprite) {
+    return sb_->exec("Group.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
+}
+
+inline int GroupBase::flush() {
+    return static_cast<int>(sb_->exec("Group.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
+}
+
+inline bool GroupBase::in_screen_bounds(const GroupBoundsOptions& options) {
+    return sb_->exec("Group.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
+}
+
+inline Json GroupBase::indexes() {
+    return sb_->exec("Group.indexes", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline bool GroupBase::is_active(const GroupTimeOptions& options) {
+    return sb_->exec("Group.isActive", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
+}
+
+inline void GroupBase::move_to_bottom() {
+    sb_->exec("Group.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline void GroupBase::move_to_top() {
+    sb_->exec("Group.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline void GroupBase::reverse_depth(const GroupReverseDepthOptions& options) {
+    sb_->exec("Group.reverseDepth", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+}
+
+inline Json GroupBase::samples() {
+    return sb_->exec("Group.samples", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline sdk::SpriteState GroupBase::set_initial_state(const GroupInitialStateOptions& options) {
+    return sdk::parse_state(sb_->exec("Group.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
+}
+
+inline Json GroupBase::sprites() {
+    return sb_->exec("Group.sprites", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline sdk::SpriteState GroupBase::state_at(const GroupTimeOptions& options) {
+    return sdk::parse_state(sb_->exec("Group.stateAt", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
+}
+
+inline Json GroupBase::time_range() {
+    return sb_->exec("Group.timeRange", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline void LayerBase::add_index(const GroupAddIndexOptions& options) {
+    sb_->exec("Layer.addIndex", "{\"layer\":" + std::to_string(handle_) + ",\"index\":" + sdk::detail::number(options.index) + "}");
+}
+
+inline void LayerBase::change_position(const GroupChangePositionOptions& options) {
+    sb_->exec("Layer.changePosition", "{\"layer\":" + std::to_string(handle_) + ",\"osbLayer\":" + sdk::detail::quote(sdk::to_string(options.osb_layer)) + "}");
+}
+
+inline Animation LayerBase::create_animation(const CreateAnimationOptions& options) {
+    std::string body = "{\"layerHandle\":" + std::to_string(handle_)
+        + ",\"path\":" + sdk::detail::quote(options.path)
+        + ",\"frames\":" + std::to_string(options.frames)
+        + ",\"frameDelay\":" + sdk::detail::number(options.frame_delay)
+        + ",\"loopType\":" + sdk::detail::quote(sdk::to_string(options.loop_type))
+        + ",\"origin\":" + sdk::detail::quote(sdk::to_string(options.origin))
+        + ",\"position\":" + detail::vec(options.position);
+    if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
+    body += "}";
+    sdk::Json handle = sb_->exec("Layer.createAnimation", body);
+    return create_animation_client(static_cast<int>(handle.at("layer").number()),
+                                   static_cast<int>(handle.at("sprite").number()));
+}
+
+inline Group LayerBase::create_group() {
+    sdk::Json handle = sb_->exec("Layer.createGroup",
+        "{\"layer\":" + std::to_string(handle_) + "}");
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
+}
+
+inline Sample LayerBase::create_sample(const CreateSampleOptions& options) {
+    std::string body = "{\"layerHandle\":" + std::to_string(handle_)
+        + ",\"path\":" + sdk::detail::quote(options.path)
+        + ",\"time\":" + sdk::detail::number(options.time)
+        + ",\"volume\":" + sdk::detail::number(options.volume);
+    if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
+    body += "}";
+    sdk::Json handle = sb_->exec("Layer.createSample", body);
+    return create_sample_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sample").number()));
+}
+
+inline Sprite LayerBase::create_sprite(const CreateSpriteOptions& options) {
+    std::string body = "{\"layerHandle\":" + std::to_string(handle_)
+        + ",\"path\":" + sdk::detail::quote(options.path)
+        + ",\"origin\":" + sdk::detail::quote(sdk::to_string(options.origin));
+    if (options.position) body += ",\"position\":" + detail::vec(*options.position);
+    if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
+    body += "}";
+    sdk::Json handle = sb_->exec("Layer.createSprite", body);
+    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sprite").number()));
+}
+
+inline int LayerBase::discard() {
+    return static_cast<int>(sb_->exec("Layer.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
+}
+
+inline bool LayerBase::discard_sprite(int sprite) {
+    return sb_->exec("Layer.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
+}
+
+inline int LayerBase::flush() {
+    return static_cast<int>(sb_->exec("Layer.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
+}
+
+inline Json LayerBase::indexes() {
+    return sb_->exec("Layer.indexes", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline void LayerBase::move_to_bottom() {
+    sb_->exec("Layer.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline void LayerBase::move_to_top() {
+    sb_->exec("Layer.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline void LayerBase::reverse_depth(const GroupReverseDepthOptions& options) {
+    sb_->exec("Layer.reverseDepth", "{\"layer\":" + std::to_string(handle_) + ",\"value\":" + (options.value ? "true" : "false") + "}");
+}
+
+inline Json LayerBase::samples() {
+    return sb_->exec("Layer.samples", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline Json LayerBase::sprites() {
+    return sb_->exec("Layer.sprites", "{\"layer\":" + std::to_string(handle_) + "}");
+}
+
+inline Json GeneratorBase::active_context(const GeneratorTimelineInfoOptions& options) {
+    return sb_->exec("Generator.activeContext", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::active_timeline(const GeneratorTimelineInfoOptions& options) {
+    return sb_->exec("Generator.activeTimeline", detail::merge_json("{}", request_json(options)));
+}
+
+inline void GeneratorBase::add_dependency(const PathOptions& options) {
+    sb_->exec("Generator.addDependency", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::assign_difficulty(const GeneratorAssignDifficultyOptions& options) {
+    return sb_->exec("Generator.assignDifficulty", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::assign_mapset(const GeneratorAssignMapsetOptions& options) {
+    return sb_->exec("Generator.assignMapset", detail::merge_json("{}", request_json(options)));
+}
+
+inline double GeneratorBase::audio_duration() {
+    return sb_->exec("Generator.audioDuration", "{}").at("audioDuration").number();
+}
+
+inline double GeneratorBase::beat_duration_at(const TimeOptions& options) {
+    return sb_->exec("Generator.beatDurationAt", detail::merge_json("{}", request_json(options))).at("value").number();
+}
+
+inline sdk::Beatmap GeneratorBase::beatmap() {
+    return sdk::parse_beatmap_json(sb_->exec("Generator.beatmap", "{}"));
+}
+
+inline double GeneratorBase::beatmap_count() {
+    return sb_->exec("Generator.beatmapCount", "{}").at("value").number();
+}
+
+inline Json GeneratorBase::beatmaps() {
+    return sb_->exec("Generator.beatmaps", "{}");
+}
+
+inline void GeneratorBase::begin_transaction() {
+    sb_->exec("Generator.beginTransaction", "{}");
+}
+
+inline double GeneratorBase::bpm_at(const TimeOptions& options) {
+    return sb_->exec("Generator.bpmAt", detail::merge_json("{}", request_json(options))).at("value").number();
+}
+
+inline bool GeneratorBase::commit_transaction() {
+    return sb_->exec("Generator.commitTransaction", "{}").at("value").boolean();
+}
+
+inline Json GeneratorBase::configure_context(const GeneratorContextOptions& options) {
+    return sb_->exec("Generator.configureContext", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::context_info() {
+    return sb_->exec("Generator.contextInfo", "{}");
+}
+
+inline Json GeneratorBase::control_point_at(const TimeOptions& options) {
+    return sb_->exec("Generator.controlPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
+}
+
+inline Json GeneratorBase::control_points() {
+    return sb_->exec("Generator.controlPoints", "{}");
+}
+
+inline Json GeneratorBase::create_camera(const GeneratorCameraCreateOptions& options) {
+    return sb_->exec("Generator.createCamera", detail::merge_json("{}", request_json(options)));
+}
+
+inline Group GeneratorBase::create_group(const GeneratorGroupOptions& options) {
+    sdk::Json handle = sb_->exec("Generator.createGroup", detail::merge_json("{}", request_json(options)));
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
+}
+
+inline Json GeneratorBase::create_line(const Line3dCreateOptions& options) {
+    return sb_->exec("Generator.createLine", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_mesh(const Mesh3dCreateOptions& options) {
+    return sb_->exec("Generator.createMesh", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_node(const GeneratorNodeCreateOptions& options) {
+    return sb_->exec("Generator.createNode", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_scene(const SceneCreateOptions& options) {
+    return sb_->exec("Generator.createScene", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_sprite(const GeneratorSpriteCreateOptions& options) {
+    return sb_->exec("Generator.createSprite", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_timeline(const GeneratorTimelineCreateOptions& options) {
+    return sb_->exec("Generator.createTimeline", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_triangle(const Triangle3dCreateOptions& options) {
+    return sb_->exec("Generator.createTriangle", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_world(const WorldCreateOptions& options) {
+    return sb_->exec("Generator.createWorld", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::generate() {
+    return sb_->exec("Generator.generate", "{}");
+}
+
+inline Json GeneratorBase::generate_scene(const SceneGenerateOptions& options) {
+    return sb_->exec("Generator.generateScene", detail::merge_json("{}", request_json(options)));
+}
+
+inline sdk::Beatmap GeneratorBase::get_beatmap(const BeatmapNameOptions& options) {
+    return sdk::parse_beatmap_json(sb_->exec("Generator.getBeatmap", detail::merge_json("{}", request_json(options))));
+}
+
+inline Json GeneratorBase::get_bitmap(const PathOptions& options) {
+    return sb_->exec("Generator.getBitmap", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::get_camera(const GeneratorObjectOptions& options) {
+    return sb_->exec("Generator.getCamera", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::get_fft(const GetFftOptions& options) {
+    return sb_->exec("Generator.getFft", detail::merge_json("{}", request_json(options)));
+}
+
+inline double GeneratorBase::get_fft_frequency(const FftFrequencyOptions& options) {
+    return sb_->exec("Generator.getFftFrequency", detail::merge_json("{}", request_json(options))).at("value").number();
+}
+
+inline Layer GeneratorBase::get_layer(const LayerHandleOptions& options) {
+    sdk::Json handle = sb_->exec("Generator.getLayer", detail::merge_json("{}", request_json(options)));
+    return create_layer_client(static_cast<int>(handle.at("layer").number()));
+}
+
+inline Json GeneratorBase::get_line(const GeneratorObjectOptions& options) {
+    return sb_->exec("Generator.getLine", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::get_mapset_bitmap(const PathOptions& options) {
+    return sb_->exec("Generator.getMapsetBitmap", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::get_mesh(const GeneratorObjectOptions& options) {
+    return sb_->exec("Generator.getMesh", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::get_project_bitmap(const PathOptions& options) {
+    return sb_->exec("Generator.getProjectBitmap", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::get_scene(const GeneratorObjectOptions& options) {
+    return sb_->exec("Generator.getScene", detail::merge_json("{}", request_json(options)));
+}
+
+inline Sprite GeneratorBase::get_sprite(const GeneratorObjectOptions& options) {
+    sdk::Json handle = sb_->exec("Generator.getSprite", detail::merge_json("{}", request_json(options)));
+    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sprite").number()));
+}
+
+inline Json GeneratorBase::get_triangle(const GeneratorObjectOptions& options) {
+    return sb_->exec("Generator.getTriangle", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::hit_objects() {
+    return sb_->exec("Generator.hitObjects", "{}");
+}
+
+inline int GeneratorBase::import_osb(const TextOptions& options) {
+    return static_cast<int>(sb_->exec("Generator.importOsb", "{\"text\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());
+}
+
+inline bool GeneratorBase::is_watched(const PathOptions& options) {
+    return sb_->exec("Generator.isWatched", detail::merge_json("{}", request_json(options))).at("value").boolean();
+}
+
+inline double GeneratorBase::load_audio(const PathOptions& options) {
+    return sb_->exec("Generator.loadAudio", detail::merge_json("{}", request_json(options))).at("audioDuration").number();
+}
+
+inline Json GeneratorBase::load_beatmap(const TextOptions& options) {
+    return sb_->exec("Generator.loadBeatmap", "{\"text\":" + sdk::detail::quote(options.text) + "}");
+}
+
+inline Json GeneratorBase::load_beatmap_file(const PathOptions& options) {
+    return sb_->exec("Generator.loadBeatmapFile", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::load_mapset(const PathOptions& options) {
+    return sb_->exec("Generator.loadMapset", detail::merge_json("{}", request_json(options)));
+}
+
+inline void GeneratorBase::log(const TextOptions& options) {
+    sb_->exec("Generator.log", detail::merge_json("{}", request_json(options)));
+}
+
+inline std::string GeneratorBase::log_text() {
+    return sb_->exec("Generator.logText", "{}").at("value").string();
+}
+
+inline double GeneratorBase::random(const RandomOptions& options) {
+    return sb_->exec("Generator.random", "{\"max\":" + sdk::detail::number(options.max) + ",\"min\":" + sdk::detail::number(options.min) + "}").at("value").number();
+}
+
+inline Json GeneratorBase::random_int(const RandomIntOptions& options) {
+    return sb_->exec("Generator.randomInt", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::random_seed() {
+    return sb_->exec("Generator.randomSeed", "{}");
+}
+
+inline std::string GeneratorBase::read_mapset_file(const PathOptions& options) {
+    return sb_->exec("Generator.readMapsetFile", detail::merge_json("{}", request_json(options))).at("value").string();
+}
+
+inline std::string GeneratorBase::read_project_file(const PathOptions& options) {
+    return sb_->exec("Generator.readProjectFile", detail::merge_json("{}", request_json(options))).at("value").string();
+}
+
+inline bool GeneratorBase::rollback_transaction() {
+    return sb_->exec("Generator.rollbackTransaction", "{}").at("value").boolean();
+}
+
+inline Json GeneratorBase::scenes() {
+    return sb_->exec("Generator.scenes", "{}");
+}
+
+inline Json GeneratorBase::seed(const RandomSeedOptions& options) {
+    return sb_->exec("Generator.seed", detail::merge_json("{}", request_json(options)));
+}
+
+inline bool GeneratorBase::select_beatmap(const BeatmapNameOptions& options) {
+    return sb_->exec("Generator.selectBeatmap", detail::merge_json("{}", request_json(options))).at("value").boolean();
+}
+
+inline bool GeneratorBase::select_difficulty(const GeneratorSelectDifficultyOptions& options) {
+    return sb_->exec("Generator.selectDifficulty", detail::merge_json("{}", request_json(options))).at("value").boolean();
+}
+
+inline bool GeneratorBase::select_mapset(const GeneratorSelectMapsetOptions& options) {
+    return sb_->exec("Generator.selectMapset", detail::merge_json("{}", request_json(options))).at("value").boolean();
+}
+
+inline bool GeneratorBase::select_timeline(const GeneratorTimelineSelectOptions& options) {
+    return sb_->exec("Generator.selectTimeline", detail::merge_json("{}", request_json(options))).at("value").boolean();
+}
+
+inline void GeneratorBase::set_log(const TextOptions& options) {
+    sb_->exec("Generator.setLog", detail::merge_json("{}", request_json(options)));
+}
+
+inline int GeneratorBase::sprite_count() {
+    return static_cast<int>(sb_->exec("Generator.spriteCount", "{}").at("spriteCount").number());
+}
+
+inline Json GeneratorBase::storyboard() {
+    return sb_->exec("Generator.storyboard", "{}");
+}
+
+inline Json GeneratorBase::timing_point_at(const TimeOptions& options) {
+    return sb_->exec("Generator.timingPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
+}
+
+inline Json GeneratorBase::timing_points() {
+    return sb_->exec("Generator.timingPoints", "{}");
+}
+
+inline Json GeneratorBase::timing_ticks(const TimingTickSpanOptions& options) {
+    return sb_->exec("Generator.timingTicks", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::world() {
+    return sb_->exec("Generator.world", "{}");
+}
+
+inline Audio GeneratorBase::audio() const {
+    return Audio(*library_, bridge_);
+}
+
+inline Layer GeneratorBase::get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer) {
+    LayerHandleOptions options;
+    options.name = name;
+    options.osb_layer = osb_layer;
+    return get_layer(options);
+}
+
+inline Layer GeneratorBase::get_layer(int index, std::optional<sdk::OsbLayer> osb_layer) {
+    LayerHandleOptions options;
+    options.index = index;
+    options.osb_layer = osb_layer;
+    return get_layer(options);
+}
+
+inline Sprite GeneratorBase::get_sprite(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_sprite(options);
+}
+
+inline Sprite GeneratorBase::get_sprite(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_sprite(options);
+}
+
+inline Json GeneratorBase::get_line(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_line(options);
+}
+
+inline Json GeneratorBase::get_line(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_line(options);
+}
+
+inline Json GeneratorBase::get_triangle(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_triangle(options);
+}
+
+inline Json GeneratorBase::get_triangle(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_triangle(options);
+}
+
+inline Json GeneratorBase::get_mesh(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_mesh(options);
+}
+
+inline Json GeneratorBase::get_mesh(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_mesh(options);
+}
+
+inline Json GeneratorBase::get_scene(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_scene(options);
+}
+
+inline Json GeneratorBase::get_scene(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_scene(options);
+}
+
+inline Json GeneratorBase::get_camera(int index) {
+    GeneratorObjectOptions options;
+    options.index = index;
+    return get_camera(options);
+}
+
+inline Json GeneratorBase::get_camera(const std::string& name) {
+    GeneratorObjectOptions options;
+    options.name = name;
+    return get_camera(options);
+}
+
+/// Owns a generator runtime for one callback scope.
 struct StoryboardRuntimeGuard {
-    /// The runtime to manage.
-    Runtime* runtime;
-    /// Whether to delete the runtime on scope exit.
+    /// The generator to manage.
+    Generator* runtime;
+    /// Whether to delete the generator on scope exit.
     bool dispose;
-    /// Deletes the runtime when dispose is true.
+    /// Deletes the generator when dispose is true.
     ~StoryboardRuntimeGuard() {
         if (dispose) {
             delete runtime;
@@ -11567,9 +13047,9 @@ struct StoryboardRuntimeGuard {
 /// `callback` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
-    -> decltype(callback(std::declval<Runtime&>())) {
+    -> decltype(callback(std::declval<Generator&>())) {
     detail::StoryboardRuntimeGuard guard{
-        new Runtime(library, options.width, options.height),
+        new Generator(library, options.width, options.height),
         options.dispose,
     };
     return callback(*guard.runtime);
@@ -11579,7 +13059,7 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
 /// afterwards, including when `callback` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, Callback&& callback)
-    -> decltype(callback(std::declval<Runtime&>())) {
+    -> decltype(callback(std::declval<Generator&>())) {
     return create_storyboard(library, sdk::StoryboardOptions{}, std::forward<Callback>(callback));
 }
 

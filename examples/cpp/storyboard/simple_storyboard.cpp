@@ -21,7 +21,7 @@ std::string point_json(Vector2 point) {
            osbtk::sdk::detail::number(point.y) + "}";
 }
 
-void fade(Sprite& sprite, const std::string& easing, double start, double end, double from,
+void fade(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, double from,
           double to) {
     CommandOptions command;
     command.kind = "fade";
@@ -33,7 +33,7 @@ void fade(Sprite& sprite, const std::string& easing, double start, double end, d
     sprite.command(command);
 }
 
-void scale(Sprite& sprite, const std::string& easing, double start, double end, double from,
+void scale(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, double from,
            double to) {
     CommandOptions command;
     command.kind = "scale";
@@ -45,7 +45,7 @@ void scale(Sprite& sprite, const std::string& easing, double start, double end, 
     sprite.command(command);
 }
 
-void move(Sprite& sprite, const std::string& easing, double start, double end, Vector2 from,
+void move(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, Vector2 from,
           Vector2 to) {
     CommandOptions command;
     command.kind = "move";
@@ -57,7 +57,7 @@ void move(Sprite& sprite, const std::string& easing, double start, double end, V
     sprite.command(command);
 }
 
-void anchor(Sprite& sprite, const std::string& easing, double start, double end, Vector2 from,
+void anchor(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, Vector2 from,
             Vector2 to) {
     CommandOptions command;
     command.kind = "anchor";
@@ -69,7 +69,7 @@ void anchor(Sprite& sprite, const std::string& easing, double start, double end,
     sprite.command(command);
 }
 
-void scale_vec(Sprite& sprite, double time, Vector2 value) {
+void scale_vec(osbtk::osb_client::detail::SpriteBase& sprite, double time, Vector2 value) {
     CommandOptions command;
     command.kind = "scaleVec";
     command.start_time = time;
@@ -82,17 +82,11 @@ void scale_vec(Sprite& sprite, double time, Vector2 value) {
 
 }  // namespace
 
-class SimpleStoryboard : public osbtk::sdk::Generator {
+class SimpleStoryboard {
 public:
-    using Generator::Generator;
-
-    void generate() override {
-        osbtk::osb_client::Generator generator(sb());
-
+    static void generate(osbtk::osb_client::Generator& generator) {
         auto layer_for = [&](const std::string& name) {
-            osbtk::osb_client::LayerHandleOptions options;
-            options.name = name;
-            return Layer(sb(), generator.get_layer(options));
+            return generator.get_layer(name);
         };
 
         Layer background = layer_for("Background");
@@ -188,7 +182,7 @@ public:
         Sprite accent = child.create_sprite(accent_options);
         // `Sprite.command` has no cubic-bezier field; the raw runtime request
         // adds `cubicBezier` alongside the standard move command fields.
-        sb().exec(
+        generator.native().exec(
             "Sprite.command",
             "{\"kind\":\"move\",\"layer\":" + std::to_string(accent.layer()) +
                 ",\"sprite\":" + std::to_string(accent.sprite()) +
@@ -201,12 +195,12 @@ public:
 int main() {
     try {
         examples::Library lib(examples::find_library());
-        SimpleStoryboard effect(lib);
-        effect.generate();
+        osbtk::osb_client::Generator generator(lib);
+        SimpleStoryboard::generate(generator);
 
         // Inspect the live model and helper-created handles.
-        const osbtk::sdk::Json storyboard = effect.storyboard();
-        const int sprite_count = effect.sprite_count();
+        const osbtk::sdk::Json storyboard = generator.storyboard();
+        const int sprite_count = generator.sprite_count();
 
         osbtk::osb_client::Client client(lib);
         const osbtk::sdk::Json report =
@@ -227,7 +221,6 @@ int main() {
         osu_text.text = examples::OSU;
         const osbtk::sdk::Beatmap beatmap = client.parsing.parse_osu(osu_text);
 
-        osbtk::osb_client::Generator generator(effect.sb());
         const osbtk::sdk::Json loaded = generator.load_beatmap(osu_text);
         const double beatmap_count = generator.beatmap_count();
 

@@ -1,144 +1,28 @@
 from __future__ import annotations
 
 from ...api.image_gen_api import ImageGenAPI
-from ...models.atlas_request import AtlasRequest
-from ...models.atlas_result import AtlasResult
-from ...models.image_info import ImageInfo
-from ...models.render_shapes_request import RenderShapesRequest
-from ...models.rgba_color import RgbaColor
-from ...models.shape import Shape
-from ..options import AtlasOptions, RenderShapesOptions, to_kwargs
-from typing import Any, Dict, List, Optional
-from typing import overload
+from ...api_client import ApiClient
+from ...client_support import ClientSessions
+from typing import Any, Optional
+from .._base.libraries.image_gen import ImageGen as ImageGenBase
 
 
-class ImageGen:
+class ImageGen(ImageGenBase):
     """The osb_client `ImageGen` client."""
 
-    def __init__(self, api: ImageGenAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
+    def __init__(self, api_client: Optional[ApiClient] = None) -> None:
+        """Creates a new `ImageGen` client."""
+        lease = ClientSessions.stateless(api_client)
+        super().__init__(ImageGenAPI(lease.api_client))
+        self._configuration = lease.api_client
+        self._client_lease = lease
+
+    def _client_kind(self) -> str:
+        """The concrete superset client kind."""
+        return "ImageGen"
 
     @staticmethod
     def instance_of(value: object) -> bool:
         """Whether `value` is a `ImageGen` client."""
         return isinstance(value, ImageGen)
 
-    @overload
-    def pack_atlas(self, maxWidth: int, output: str, paths: List[str]) -> AtlasResult:
-        """Pack frame images into a sprite atlas and return its frames and output metadata.
-
-        Args:
-            maxWidth: The maximum atlas width in pixels.
-            output: The atlas output path.
-            paths: The frame image paths.
-
-        Returns:
-            The packed atlas
-        """
-        ...
-
-    @overload
-    def pack_atlas(self, maxWidth: int, output: str, paths: List[str], padding: Optional[int]) -> AtlasResult:
-        """Pack frame images into a sprite atlas and return its frames and output metadata.
-
-        Args:
-            maxWidth: The maximum atlas width in pixels.
-            output: The atlas output path.
-            paths: The frame image paths.
-            padding: The padding between frames in pixels (default `0`).
-
-        Returns:
-            The packed atlas
-        """
-        ...
-
-    @overload
-    def pack_atlas(self, options: AtlasOptions) -> AtlasResult:
-        """Pack frame images into a sprite atlas and return its frames and output metadata.
-
-        Args:
-            options: A sprite-atlas packing request.
-
-        Returns:
-            The packed atlas
-        """
-        ...
-
-    def pack_atlas(self, *args: object, **kwargs: object) -> AtlasResult:
-        """Pack frame images into a sprite atlas and return its frames and output metadata.
-
-        Returns:
-            The packed atlas
-        """
-        options = args[0] if args and isinstance(args[0], AtlasOptions) else AtlasOptions(*args, **kwargs)
-        return self._api.pack_atlas(AtlasRequest(**to_kwargs(options)))
-
-    @overload
-    def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str) -> ImageInfo:
-        """Render vector shapes into an image and return its dimensions and metadata.
-
-        Args:
-            width: The canvas width in pixels.
-            height: The canvas height in pixels.
-            shapes: The shapes to draw, in order.
-            output: The output file path (its extension selects the format).
-
-        Returns:
-            The rendered image's metadata
-        """
-        ...
-
-    @overload
-    def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor]) -> ImageInfo:
-        """Render vector shapes into an image and return its dimensions and metadata.
-
-        Args:
-            width: The canvas width in pixels.
-            height: The canvas height in pixels.
-            shapes: The shapes to draw, in order.
-            output: The output file path (its extension selects the format).
-            background: The background colour (default transparent).
-
-        Returns:
-            The rendered image's metadata
-        """
-        ...
-
-    @overload
-    def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor], supersample: Optional[int]) -> ImageInfo:
-        """Render vector shapes into an image and return its dimensions and metadata.
-
-        Args:
-            width: The canvas width in pixels.
-            height: The canvas height in pixels.
-            shapes: The shapes to draw, in order.
-            output: The output file path (its extension selects the format).
-            background: The background colour (default transparent).
-            supersample: Render at `n`x and downsample for anti-aliasing (default `1`).
-
-        Returns:
-            The rendered image's metadata
-        """
-        ...
-
-    @overload
-    def render_shapes(self, options: RenderShapesOptions) -> ImageInfo:
-        """Render vector shapes into an image and return its dimensions and metadata.
-
-        Args:
-            options: A shape-rendering request: a canvas, a background and a shape list.
-
-        Returns:
-            The rendered image's metadata
-        """
-        ...
-
-    def render_shapes(self, *args: object, **kwargs: object) -> ImageInfo:
-        """Render vector shapes into an image and return its dimensions and metadata.
-
-        Returns:
-            The rendered image's metadata
-        """
-        options = args[0] if args and isinstance(args[0], RenderShapesOptions) else RenderShapesOptions(*args, **kwargs)
-        return self._api.render_shapes(RenderShapesRequest(**to_kwargs(options)))

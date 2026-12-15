@@ -1,64 +1,30 @@
 package runtime
 
 import (
-	"context"
-	"net/http"
-
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
 // Node3d is the OsbClient high-level client.
 type Node3d struct {
-	api *osbtk.Node3dService
+	*node3dBase
 }
 
-// NewNode3d creates a Node3d OsbClient.
-func NewNode3d(api *osbtk.Node3dService) *Node3d {
-	return &Node3d{api: api}
+func newNode3dFromSession(session *osbtk.ClientSession, owns bool) *Node3d {
+	return &Node3d{node3dBase: newNode3dBase(session.API.Node3dAPI, session, owns)}
+}
+
+// NewNode3d creates a Node3d client bound to the stateless native bridge.
+func NewNode3d(configuration *osbtk.Configuration) *Node3d {
+	return NewNode3dWithSession(osbtk.NewStatelessSession(configuration), true)
+}
+
+// NewNode3dWithSession creates a Node3d client sharing an existing bridge session.
+func NewNode3dWithSession(session *osbtk.ClientSession, owns bool) *Node3d {
+	return newNode3dFromSession(session, owns)
 }
 
 // IsNode3d reports whether `value` is a `*Node3d` client.
 func IsNode3d(value any) bool {
 	_, ok := value.(*Node3d)
 	return ok
-}
-
-// AddChild: Append a child node to a 3D group node and return the updated node.
-//
-// ctx: The request context.
-// options: Append a child node to a 3D group node and return the updated node.
-//
-// returns: The updated 3D node
-func (c *Node3d) AddChild(ctx context.Context, options osbClient.Node3dAddChildOptions) (*osbtk.Node3dInput, *http.Response, error) {
-	body := osbtk.NewNode3dAddChildRequest(options.Child, options.Node)
-	return c.api.AddChild(ctx).Node3dAddChildRequest(*body).Execute()
-}
-
-// Create: Create an empty 3D group node with an optional name and layer.
-//
-// ctx: The request context.
-// options: A `Node3d.create` request: an empty group node.
-//
-// returns: An empty 3D group node
-func (c *Node3d) Create(ctx context.Context, options osbClient.Node3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
-	body := osbtk.NewNode3dCreateRequest()
-	if options.Layer != nil {
-		body.SetLayer(*options.Layer)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	return c.api.Create(ctx).Node3dCreateRequest(*body).Execute()
-}
-
-// TimeRange: Return the 3D node subtree's keyframed time span.
-//
-// ctx: The request context.
-// options: Return the 3D node subtree's keyframed time span.
-//
-// returns: The node's keyframed span
-func (c *Node3d) TimeRange(ctx context.Context, options osbClient.Node3dTimeRangeOptions) (*osbtk.TimeRangeResult, *http.Response, error) {
-	body := osbtk.NewNode3dTimeRangeRequest(options.Node)
-	return c.api.TimeRange(ctx).Node3dTimeRangeRequest(*body).Execute()
 }

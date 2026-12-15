@@ -28,20 +28,20 @@ public static class Beatmaps
                 new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
                 sb =>
                 {
-                    LoadBeatmapResult loaded = sb.Generator.LoadBeatmap(ExampleHelpers.Osu);
+                    LoadBeatmapResult loaded = sb.LoadBeatmap(ExampleHelpers.Osu);
                     object loadedFile = ExampleHelpers.Attempt(
                         "Generator.loadBeatmapFile",
-                        () => sb.Generator.LoadBeatmapFile(osuPath)
+                        () => sb.LoadBeatmapFile(osuPath)
                     );
-                    double beatmapCount = sb.Generator.BeatmapCount();
-                    BeatmapsResult beatmaps = sb.Generator.Beatmaps();
-                    bool selected = sb.Generator.SelectBeatmap("Normal");
-                    BeatmapModel beatmap = sb.Generator.GetBeatmap("Normal");
-                    BeatmapModel activeBeatmap = sb.Beatmap!;
-                    HitObjectsResult hitObjects = sb.Generator.HitObjects();
-                    ControlPointsResult controlPoints = sb.Generator.ControlPoints();
-                    TimingPointsResult timingPoints = sb.Generator.TimingPoints();
-                    TimingTicksResult timingTicks = sb.Generator.TimingTicks(
+                    double beatmapCount = sb.BeatmapCount();
+                    BeatmapsResult beatmaps = sb.Beatmaps();
+                    bool selected = sb.SelectBeatmap("Normal");
+                    BeatmapModel beatmap = sb.GetBeatmap("Normal");
+                    BeatmapModel activeBeatmap = sb.Beatmap()!;
+                    HitObjectsResult hitObjects = sb.HitObjects();
+                    ControlPointsResult controlPoints = sb.ControlPoints();
+                    TimingPointsResult timingPoints = sb.TimingPoints();
+                    TimingTicksResult timingTicks = sb.TimingTicks(
                         new TimingTickSpanOptions
                         {
                             StartTime = 0,
@@ -49,8 +49,8 @@ public static class Beatmaps
                             SnapDivisor = 4,
                         }
                     );
-                    ControlPointModel timingPointAt = sb.Generator.TimingPointAt(1000);
-                    ControlPointModel? controlPointAt = sb.Generator.ControlPointAt(1000);
+                    ControlPointModel timingPointAt = sb.TimingPointAt(1000);
+                    ControlPointModel? controlPointAt = sb.ControlPointAt(1000);
 
                     BeatmapClient beatmapClient = osb.BeatmapClient;
                     BeatmapModel beatmapInfo = beatmapClient.Info(beatmap);

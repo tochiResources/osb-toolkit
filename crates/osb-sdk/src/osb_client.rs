@@ -1,9 +1,9 @@
 //! The osb_client high-level Rust clients: one class per contract tag with
 //! `<X>Options` inputs, mirroring the generated osb_client clients in the other SDKs.
 //!
-//! The stateless classes wrap `crate::Client`; [`Runtime`] owns a live
-//! [`crate::Runtime`] and exposes the handle-bound `Generator`, `Layer`, `Group` and
-//! `Sprite` clients.
+//! The stateless classes wrap `crate::Client`; the superset [`Generator`] owns a
+//! live runtime and exposes the handle-bound `Layer`, `Group`, `Sprite`,
+//! `Animation` and `Sample` clients.
 
 use serde_json::{json, Value};
 
@@ -296,6 +296,13 @@ pub struct FitOptions {
     pub points: Vec<models::Vector2>,
     /// The maximum allowed deviation.
     pub tolerance: f64,
+}
+
+/// Create an anonymous nested child group beneath the specified parent layer or group.
+#[derive(Clone, Debug)]
+pub struct GeneratorGroupOptions {
+    /// The parent layer or group handle.
+    pub parent: models::LayerHandle,
 }
 
 /// Locate a generator layer, sprite, node, scene or camera by index or name.
@@ -626,6 +633,20 @@ pub struct RenderShapesOptions {
     pub supersample: Option<i32>,
 }
 
+/// Set a sample's excluded flag.
+#[derive(Clone, Debug)]
+pub struct SampleExcludeOptions {
+    /// Whether the sample is excluded from output.
+    pub exclude: bool,
+}
+
+/// Write one sample to its `.osb` text line with writer settings.
+#[derive(Clone, Debug)]
+pub struct SampleWriteOsbOptions {
+    /// Optional writer/export settings.
+    pub export_settings: Option<models::ExportSettingsInput>,
+}
+
 /// A `Scene2d.addChild` request: append a node to a scene's root.
 #[derive(Clone, Debug)]
 pub struct Scene2dAddChildOptions {
@@ -824,6 +845,12 @@ impl Core {
     }
 }
 
+impl crate::Disposable for Core {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 /// The osb_client `Curve` client.
 pub struct Curve;
 
@@ -930,6 +957,12 @@ impl Curve {
     }
 }
 
+impl crate::Disposable for Curve {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 /// The osb_client `Parsing` client.
 pub struct Parsing;
 
@@ -965,6 +998,12 @@ impl Parsing {
     }
 }
 
+impl crate::Disposable for Parsing {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 /// The osb_client `Diagnostics` client.
 pub struct Diagnostics;
 
@@ -977,6 +1016,12 @@ impl Diagnostics {
     /// Diagnose .osu beatmap text for timing and structure issues.
     pub fn diagnose_osu(&self, options: TextOptions) -> Result<models::DiagnosticReport, Error> {
         crate::Client::diagnose_osu(&options.text)
+    }
+}
+
+impl crate::Disposable for Diagnostics {
+    fn dispose(self) {
+        let _ = self;
     }
 }
 
@@ -1003,6 +1048,12 @@ impl Helpers {
     }
 }
 
+impl crate::Disposable for Helpers {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 /// The osb_client `Image` client.
 pub struct Image;
 
@@ -1015,6 +1066,12 @@ impl Image {
     /// Apply image filters, transforms and effects and write the result to an output path.
     pub fn process(&self, options: ImageProcessOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::image_process(&options.path, &options.output, options.options)
+    }
+}
+
+impl crate::Disposable for Image {
+    fn dispose(self) {
+        let _ = self;
     }
 }
 
@@ -1042,6 +1099,12 @@ impl ImageGen {
             supersample: options.supersample.map(Some),
             width: options.width,
         })
+    }
+}
+
+impl crate::Disposable for ImageGen {
+    fn dispose(self) {
+        let _ = self;
     }
 }
 
@@ -1112,6 +1175,12 @@ impl Media {
     }
 }
 
+impl crate::Disposable for Media {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 /// The osb_client `Optimize` client.
 pub struct Optimize;
 
@@ -1135,6 +1204,12 @@ impl Optimize {
         options: OptimizeStoryboardOptions,
     ) -> Result<models::OptimizeResult, Error> {
         crate::Client::optimize_storyboard(options.storyboard, options.options)
+    }
+}
+
+impl crate::Disposable for Optimize {
+    fn dispose(self) {
+        let _ = self;
     }
 }
 
@@ -1180,6 +1255,12 @@ impl Scene2d {
     }
 }
 
+impl crate::Disposable for Scene2d {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 /// The osb_client `Scene3d` client.
 pub struct Scene3d;
 
@@ -1222,6 +1303,12 @@ impl Scene3d {
     }
 }
 
+impl crate::Disposable for Scene3d {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 /// The osb_client `Line2d` client.
 pub struct Line2d;
 
@@ -1233,6 +1320,12 @@ impl Line2d {
             origin: options.origin.map(Some),
             bitmap_size: options.bitmap_size.map(Some),
         })
+    }
+}
+
+impl crate::Disposable for Line2d {
+    fn dispose(self) {
+        let _ = self;
     }
 }
 
@@ -1250,6 +1343,12 @@ impl Triangle2d {
     }
 }
 
+impl crate::Disposable for Triangle2d {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 /// The osb_client `Mesh2d` client.
 pub struct Mesh2d;
 
@@ -1262,6 +1361,12 @@ impl Mesh2d {
             origin: options.origin.map(Some),
             bitmap_size: options.bitmap_size.map(Some),
         })
+    }
+}
+
+impl crate::Disposable for Mesh2d {
+    fn dispose(self) {
+        let _ = self;
     }
 }
 
@@ -1331,12 +1436,38 @@ impl<'a> Audio<'a> {
     }
 }
 
-/// The osb_client `Generator` client bound to a live runtime.
-pub struct Generator<'a> {
-    sb: &'a mut crate::Runtime,
+impl crate::Disposable for Audio<'_> {
+    fn dispose(self) {
+        let _ = self;
+    }
 }
 
-impl<'a> Generator<'a> {
+/// The osb_client `Generator` client owning a live storyboard runtime.
+pub struct Generator {
+    sb: crate::Runtime,
+}
+
+impl Default for Generator {
+    fn default() -> Self {
+        Self::new(640.0, 480.0)
+    }
+}
+
+impl Generator {
+    /// Creates a generator runtime with the given storyboard resolution.
+    pub fn new(width: f64, height: f64) -> Self {
+        Generator {
+            sb: crate::Runtime::new(width as f32, height as f32),
+        }
+    }
+
+    /// The audio client bound to this generator's live runtime.
+    pub fn audio(&mut self) -> Audio<'_> {
+        Audio {
+            sb: Some(&mut self.sb),
+        }
+    }
+
     /// Return the duration of the runtime's loaded audio in milliseconds.
     pub fn audio_duration(&mut self) -> Result<f64, Error> {
         let result: models::AudioDurationResult =
@@ -1358,6 +1489,17 @@ impl<'a> Generator<'a> {
             .exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))
     }
 
+    /// Create an anonymous nested child group beneath the specified parent layer or group.
+    pub fn create_group(&mut self, options: GeneratorGroupOptions) -> Result<Group<'_>, Error> {
+        let result: models::LayerHandle = self
+            .sb
+            .exec(json!({ "op": "Generator.createGroup", "parent": options.parent }))?;
+        Ok(Group {
+            sb: &mut self.sb,
+            handle: result,
+        })
+    }
+
     /// Find a generator or scene camera by index or name.
     pub fn get_camera(
         &mut self,
@@ -1374,7 +1516,7 @@ impl<'a> Generator<'a> {
     }
 
     /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
-    pub fn get_layer(&mut self, options: LayerHandleOptions) -> Result<i32, Error> {
+    pub fn get_layer(&mut self, options: LayerHandleOptions) -> Result<Layer<'_>, Error> {
         let mut request = json!({ "op": "Generator.getLayer" });
         if let Some(name) = options.name {
             request["name"] = json!(name);
@@ -1386,7 +1528,10 @@ impl<'a> Generator<'a> {
             request["osbLayer"] = json!(osb_layer);
         }
         let result: models::LayerHandle = self.sb.exec(request)?;
-        Ok(result.layer)
+        Ok(Layer {
+            sb: &mut self.sb,
+            handle: result,
+        })
     }
 
     /// Find a created or scene-contained line node by index or name.
@@ -1435,7 +1580,7 @@ impl<'a> Generator<'a> {
     }
 
     /// Find a storyboard sprite by global index or name across all layers.
-    pub fn get_sprite(&mut self, options: GeneratorObjectOptions) -> Result<models::Handle, Error> {
+    pub fn get_sprite(&mut self, options: GeneratorObjectOptions) -> Result<Sprite<'_>, Error> {
         let mut request = json!({ "op": "Generator.getSprite" });
         if let Some(index) = options.index {
             request["index"] = json!(index);
@@ -1443,7 +1588,11 @@ impl<'a> Generator<'a> {
         if let Some(name) = options.name {
             request["name"] = json!(name);
         }
-        self.sb.exec(request)
+        let handle: models::Handle = self.sb.exec(request)?;
+        Ok(Sprite {
+            sb: &mut self.sb,
+            handle,
+        })
     }
 
     /// Find a created or scene-contained triangle node by index or name.
@@ -1505,6 +1654,18 @@ impl<'a> Generator<'a> {
     }
 }
 
+impl crate::Disposable for Generator {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
+impl Drop for Generator {
+    fn drop(&mut self) {
+        let _ = &mut self.sb;
+    }
+}
+
 /// The osb_client `Layer` client bound to a live runtime.
 pub struct Layer<'a> {
     sb: &'a mut crate::Runtime,
@@ -1535,7 +1696,7 @@ impl<'a> Layer<'a> {
     pub fn create_animation(
         &mut self,
         options: CreateAnimationOptions,
-    ) -> Result<Sprite<'_>, Error> {
+    ) -> Result<Animation<'_>, Error> {
         let handle: models::Handle = self.sb.exec(json!({
             "op": "Layer.createAnimation",
             "layerHandle": self.handle.layer,
@@ -1546,7 +1707,7 @@ impl<'a> Layer<'a> {
             "origin": options.origin,
             "position": options.position,
         }))?;
-        Ok(Sprite {
+        Ok(Animation {
             sb: &mut *self.sb,
             handle,
         })
@@ -1564,7 +1725,7 @@ impl<'a> Layer<'a> {
     }
 
     /// Create a sound sample on a layer or group and return its layer/sample handle.
-    pub fn create_sample(&mut self, options: CreateSampleOptions) -> Result<(), Error> {
+    pub fn create_sample(&mut self, options: CreateSampleOptions) -> Result<Sample<'_>, Error> {
         let mut request = json!({
             "op": "Layer.createSample",
             "layerHandle": self.handle.layer,
@@ -1575,8 +1736,12 @@ impl<'a> Layer<'a> {
         if let Some(layer) = options.layer {
             request["layer"] = json!(layer);
         }
-        let _handle: models::SampleHandle = self.sb.exec(request)?;
-        Ok(())
+        let handle: models::SampleHandle = self.sb.exec(request)?;
+        Ok(Sample {
+            sb: &mut *self.sb,
+            layer: handle.layer,
+            sample: handle.sample,
+        })
     }
 
     /// Create a sprite on a layer or group and return its layer/sprite handle.
@@ -1650,6 +1815,12 @@ impl<'a> Layer<'a> {
     pub fn reverse_depth(&mut self, options: GroupReverseDepthOptions) -> Result<(), Error> {
         let _: models::OkResult = self.sb.exec(json!({ "op": "Layer.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;
         Ok(())
+    }
+}
+
+impl crate::Disposable for Layer<'_> {
+    fn dispose(self) {
+        let _ = self;
     }
 }
 
@@ -1753,7 +1924,7 @@ impl<'a> Group<'a> {
     pub fn create_animation(
         &mut self,
         options: CreateAnimationOptions,
-    ) -> Result<Sprite<'_>, Error> {
+    ) -> Result<Animation<'_>, Error> {
         let handle: models::Handle = self.sb.exec(json!({
             "op": "Group.createAnimation",
             "layerHandle": self.handle.layer,
@@ -1764,7 +1935,7 @@ impl<'a> Group<'a> {
             "origin": options.origin,
             "position": options.position,
         }))?;
-        Ok(Sprite {
+        Ok(Animation {
             sb: &mut *self.sb,
             handle,
         })
@@ -1782,7 +1953,7 @@ impl<'a> Group<'a> {
     }
 
     /// Create a sound sample inside this group and return its layer/sample handle.
-    pub fn create_sample(&mut self, options: CreateSampleOptions) -> Result<(), Error> {
+    pub fn create_sample(&mut self, options: CreateSampleOptions) -> Result<Sample<'_>, Error> {
         let handle: models::SampleHandle = self.sb.exec(json!({
             "op": "Group.createSample",
             "layerHandle": self.handle.layer,
@@ -1790,8 +1961,11 @@ impl<'a> Group<'a> {
             "time": options.time,
             "volume": options.volume.unwrap_or(100.0),
         }))?;
-        let _ = handle;
-        Ok(())
+        Ok(Sample {
+            sb: &mut *self.sb,
+            layer: handle.layer,
+            sample: handle.sample,
+        })
     }
 
     /// Create a sprite inside this group and return its layer/sprite handle.
@@ -1952,6 +2126,12 @@ impl<'a> Group<'a> {
     }
 }
 
+impl crate::Disposable for Group<'_> {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 /// The osb_client `Sprite` client bound to a live runtime.
 pub struct Sprite<'a> {
     sb: &'a mut crate::Runtime,
@@ -2022,81 +2202,129 @@ impl<'a> Sprite<'a> {
     }
 }
 
-/// A live storyboard sb: the osb_client entry point for the handle-bound clients.
-pub struct Runtime {
-    inner: crate::Runtime,
-}
-
-impl Default for Runtime {
-    fn default() -> Self {
-        Self::new(640.0, 480.0)
+impl crate::Disposable for Sprite<'_> {
+    fn dispose(self) {
+        let _ = self;
     }
 }
 
-impl Runtime {
-    /// Creates a runtime of the given storyboard resolution.
-    pub fn new(width: f64, height: f64) -> Self {
-        Runtime {
-            inner: crate::Runtime::new(width as f32, height as f32),
-        }
+/// The osb_client `Animation` client bound to a live runtime.
+pub struct Animation<'a> {
+    sb: &'a mut crate::Runtime,
+    handle: models::Handle,
+}
+
+impl<'a> Animation<'a> {
+    /// The animation's layer handle.
+    pub fn layer(&self) -> i32 {
+        self.handle.layer
     }
 
-    /// The osb_client generator client bound to this runtime.
-    pub fn generator(&mut self) -> Generator<'_> {
-        Generator {
-            sb: &mut self.inner,
-        }
+    /// The animation's index within its layer.
+    pub fn sprite(&self) -> i32 {
+        self.handle.sprite
     }
 
-    /// The osb_client audio client bound to this runtime.
-    pub fn audio(&mut self) -> Audio<'_> {
-        Audio {
-            sb: Some(&mut self.inner),
-        }
+    /// Return the effective end time of the animation sprite in milliseconds.
+    pub fn end_time(&mut self) -> Result<f64, Error> {
+        let result: models::ScalarResult = self.sb.exec(json!({ "op": "Animation.endTime", "layer": self.handle.layer, "sprite": self.handle.sprite }))?;
+        Ok(result.value)
     }
 
-    /// Resolves (or creates) a layer by name or index and binds its handle.
-    pub fn get_layer<L: crate::IntoLayerLookup>(&mut self, key: L) -> Result<Layer<'_>, Error> {
-        let handle = self.inner.get_layer(key)?;
-        Ok(Layer {
-            sb: &mut self.inner,
-            handle,
-        })
-    }
-
-    /// Resolves (or creates) a layer by name or index with an optional osu!
-    /// layer assignment or filter, and binds its handle.
-    pub fn get_layer_with_osb_layer<L: crate::IntoLayerLookup>(
+    /// Return the frame index active at the requested time.
+    pub fn frame_at(
         &mut self,
-        key: L,
-        osb_layer: Option<models::OsbLayer>,
-    ) -> Result<Layer<'_>, Error> {
-        let handle = self.inner.get_layer_with_osb_layer(key, osb_layer)?;
-        Ok(Layer {
-            sb: &mut self.inner,
-            handle,
+        options: SpriteTimeOptions,
+    ) -> Result<models::FrameIndexResult, Error> {
+        self.sb.exec(json!({ "op": "Animation.frameAt", "layer": self.handle.layer, "sprite": self.handle.sprite, "time": options.time }))
+    }
+
+    /// Return the animation sprite's initial state and frame metadata.
+    pub fn info(&mut self) -> Result<models::SpriteInfo, Error> {
+        self.sb.exec(json!({ "op": "Animation.info", "layer": self.handle.layer, "sprite": self.handle.sprite }))
+    }
+
+    /// Return the duration of one complete animation loop in milliseconds.
+    pub fn loop_duration(&mut self) -> Result<f64, Error> {
+        let result: models::ScalarResult = self.sb.exec(json!({ "op": "Animation.loopDuration", "layer": self.handle.layer, "sprite": self.handle.sprite }))?;
+        Ok(result.value)
+    }
+
+    /// Return the frame-numbered texture path active at the requested time.
+    pub fn texture_path_at(&mut self, options: SpriteTimeOptions) -> Result<String, Error> {
+        let result: models::StringResult = self.sb.exec(json!({ "op": "Animation.texturePathAt", "layer": self.handle.layer, "sprite": self.handle.sprite, "time": options.time }))?;
+        Ok(result.value)
+    }
+}
+
+impl crate::Disposable for Animation<'_> {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
+/// The osb_client `Sample` client bound to a live runtime.
+pub struct Sample<'a> {
+    sb: &'a mut crate::Runtime,
+    layer: i32,
+    sample: i32,
+}
+
+impl<'a> Sample<'a> {
+    /// The sample's layer handle.
+    pub fn layer(&self) -> i32 {
+        self.layer
+    }
+
+    /// The sample's index within its layer.
+    pub fn sample(&self) -> i32 {
+        self.sample
+    }
+
+    /// Create a sound sample on a target layer and return its handle.
+    pub fn create(&mut self, options: CreateSampleOptions) -> Result<Sample<'_>, Error> {
+        let mut request = json!({ "op": "Sample.create", "path": options.path, "time": options.time, "volume": options.volume.unwrap_or(100.0) });
+        if let Some(layer) = options.layer {
+            request["layer"] = json!(layer);
+        }
+        let handle: models::SampleHandle = self.sb.exec(request)?;
+        Ok(Sample {
+            sb: &mut *self.sb,
+            layer: handle.layer,
+            sample: handle.sample,
         })
     }
 
-    /// Binds an existing group handle.
-    pub fn group(&mut self, handle: i32) -> Group<'_> {
-        Group {
-            sb: &mut self.inner,
-            handle: models::LayerHandle { layer: handle },
-        }
+    /// Return a sample's path, time, volume and exclusion state.
+    pub fn info(&mut self) -> Result<models::SampleInfo, Error> {
+        self.sb
+            .exec(json!({ "op": "Sample.info", "layer": self.layer, "sample": self.sample }))
     }
 
-    /// Binds an existing layer/sprite pair.
-    pub fn sprite(&mut self, layer: i32, sprite: i32) -> Sprite<'_> {
-        Sprite {
-            sb: &mut self.inner,
-            handle: models::Handle { layer, sprite },
-        }
+    /// Set whether a sample is excluded from storyboard output.
+    pub fn set_exclude(&mut self, options: SampleExcludeOptions) -> Result<(), Error> {
+        let _: models::OkResult = self.sb.exec(json!({ "op": "Sample.setExclude", "layer": self.layer, "sample": self.sample, "exclude": options.exclude }))?;
+        Ok(())
+    }
+
+    /// Write a sample as its .osb line with optional export settings.
+    pub fn write_osb(&mut self, options: SampleWriteOsbOptions) -> Result<String, Error> {
+        let _ = &options;
+        let result: models::StringResult = self
+            .sb
+            .exec(json!({ "op": "Sample.writeOsb", "layer": self.layer, "sample": self.sample }))?;
+        Ok(result.value)
+    }
+}
+
+impl crate::Disposable for Sample<'_> {
+    fn dispose(self) {
+        let _ = self;
     }
 }
 
 struct StoryboardRuntimeGuard {
-    runtime: Option<Runtime>,
+    runtime: Option<Generator>,
     dispose: bool,
 }
 
@@ -2112,17 +2340,17 @@ impl Drop for StoryboardRuntimeGuard {
     }
 }
 
-/// Creates an osb_client runtime, runs `callback` with it and drops the runtime
+/// Creates an osb_client generator, runs `callback` with it and drops the runtime
 /// afterwards, including when the callback returns an error or panics.
 pub fn create_storyboard<T, E, F>(callback: F) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut Runtime) -> Result<T, E>,
+    F: FnOnce(&mut Generator) -> Result<T, E>,
 {
     create_storyboard_with(crate::StoryboardOptions::default(), callback)
 }
 
-/// Creates an osb_client runtime with `options`, runs `callback` with it and
+/// Creates an osb_client generator with `options`, runs `callback` with it and
 /// drops the runtime afterwards unless `options.dispose` is false, including
 /// when the callback returns an error or panics.
 pub fn create_storyboard_with<T, E, F>(
@@ -2131,13 +2359,13 @@ pub fn create_storyboard_with<T, E, F>(
 ) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut Runtime) -> Result<T, E>,
+    F: FnOnce(&mut Generator) -> Result<T, E>,
 {
     let mut guard = StoryboardRuntimeGuard {
-        runtime: Some(Runtime::new(options.width, options.height)),
+        runtime: Some(Generator::new(options.width, options.height)),
         dispose: options.dispose,
     };
-    callback(guard.runtime.as_mut().expect("osb_client runtime"))
+    callback(guard.runtime.as_mut().expect("osb_client generator"))
 }
 
 fn helper(op: &str, options: HelperOptions) -> Result<Value, Error> {

@@ -6,6 +6,7 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 )
 
@@ -132,13 +133,14 @@ func TestComposedHelpersAcceptStructuredInput(t *testing.T) {
 }
 
 func TestComposedRuntimeBindsLayers(t *testing.T) {
-	sb, err := clientkit.NewRuntime(640, 480)
+	sb, err := osbClientRuntime.NewGenerator(nil, 640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer sb.Close()
 
-	layer, err := sb.GetLayer("Foreground")
+	foreground := "Foreground"
+	layer, _, err := sb.GetLayer(context.Background(), osbClient.LayerHandleOptions{Name: &foreground})
 	if err != nil {
 		t.Fatal(err)
 	}

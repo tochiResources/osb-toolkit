@@ -1,82 +1,28 @@
 from __future__ import annotations
 
 from ...api.triangle2d_api import Triangle2dAPI
-from ...models.node2d_input import Node2dInput
-from ...models.osb_origin import OsbOrigin
-from ...models.triangle2d_create_request import Triangle2dCreateRequest
-from ..options import Triangle2dCreateOptions, to_kwargs
-from typing import Any, Dict, List, Optional
-from typing import overload
+from ...api_client import ApiClient
+from ...client_support import ClientSessions
+from typing import Any, Optional
+from .._base.runtime.triangle2d import Triangle2d as Triangle2dBase
 
 
-class Triangle2d:
+class Triangle2d(Triangle2dBase):
     """The osb_client `Triangle2d` client."""
 
-    def __init__(self, api: Triangle2dAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
+    def __init__(self, api_client: Optional[ApiClient] = None) -> None:
+        """Creates a new `Triangle2d` client."""
+        lease = ClientSessions.stateless(api_client)
+        super().__init__(Triangle2dAPI(lease.api_client))
+        self._configuration = lease.api_client
+        self._client_lease = lease
+
+    def _client_kind(self) -> str:
+        """The concrete superset client kind."""
+        return "Triangle2d"
 
     @staticmethod
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Triangle2d` client."""
         return isinstance(value, Triangle2d)
 
-    @overload
-    def create(self, texturePath: str) -> Node2dInput:
-        """Create a 2D triangle node with optional texture, origin and bitmap size.
-
-        Args:
-            texturePath: The triangle texture path.
-
-        Returns:
-            A new 2D triangle node
-        """
-        ...
-
-    @overload
-    def create(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node2dInput:
-        """Create a 2D triangle node with optional texture, origin and bitmap size.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            A new 2D triangle node
-        """
-        ...
-
-    @overload
-    def create(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Node2dInput:
-        """Create a 2D triangle node with optional texture, origin and bitmap size.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-            origin: The triangle anchor origin.
-
-        Returns:
-            A new 2D triangle node
-        """
-        ...
-
-    @overload
-    def create(self, options: Triangle2dCreateOptions) -> Node2dInput:
-        """Create a 2D triangle node with optional texture, origin and bitmap size.
-
-        Args:
-            options: Create a 2D triangle node with optional texture, origin and bitmap size.
-
-        Returns:
-            A new 2D triangle node
-        """
-        ...
-
-    def create(self, *args: object, **kwargs: object) -> Node2dInput:
-        """Create a 2D triangle node with optional texture, origin and bitmap size.
-
-        Returns:
-            A new 2D triangle node
-        """
-        options = args[0] if args and isinstance(args[0], Triangle2dCreateOptions) else Triangle2dCreateOptions(*args, **kwargs)
-        return self._api.create(Triangle2dCreateRequest(**to_kwargs(options)))

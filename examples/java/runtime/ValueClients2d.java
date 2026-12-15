@@ -31,7 +31,7 @@ public final class ValueClients2d {
     public static void main(String[] args) throws Exception {
         ApiClient client = Examples.statelessClient();
 
-        var generator = new moe.tochi.osbtk.client.runtime.Generator(new GeneratorAPI(client));
+        var generator = new moe.tochi.osbtk.client.runtime.Generator(client);
         Node2dInput sprite2d =
                 generator.createSprite(
                                 GeneratorSpriteCreateOptions.builder()
@@ -41,7 +41,7 @@ public final class ValueClients2d {
                                         .build())
                         .getNode2d();
         Node2dInput triangle2d =
-                new moe.tochi.osbtk.client.runtime.Triangle2d(new Triangle2dAPI(client))
+                new moe.tochi.osbtk.client.runtime.Triangle2d(client)
                         .create(
                                 Triangle2dCreateOptions.builder()
                                         .texturePath("sb/tri.png")
@@ -49,7 +49,7 @@ public final class ValueClients2d {
                                         .bitmapSize(List.of(100.0, 100.0))
                                         .build());
         Node2dInput line2d =
-                new moe.tochi.osbtk.client.runtime.Line2d(new Line2dAPI(client))
+                new moe.tochi.osbtk.client.runtime.Line2d(client)
                         .create(
                                 Line2dCreateOptions.builder()
                                         .texturePath("sb/line.png")
@@ -57,7 +57,7 @@ public final class ValueClients2d {
                                         .bitmapSize(List.of(100.0, 100.0))
                                         .build());
         Node2dInput mesh2d =
-                new moe.tochi.osbtk.client.runtime.Mesh2d(new Mesh2dAPI(client))
+                new moe.tochi.osbtk.client.runtime.Mesh2d(client)
                         .create(
                                 Mesh2dCreateOptions.builder()
                                         .texturePath("sb/mesh.png")
@@ -66,7 +66,7 @@ public final class ValueClients2d {
                                         .build());
 
         var node2dClient =
-                new moe.tochi.osbtk.client.runtime.Node2d(new Node2dAPI(client));
+                new moe.tochi.osbtk.client.runtime.Node2d(client);
         Node2dInput node2d =
                 node2dClient.create(
                         Node2dCreateOptions.builder()
@@ -78,7 +78,7 @@ public final class ValueClients2d {
                         Node2dAddChildOptions.builder().child(sprite2d).node(node2d).build());
         moe.tochi.osbtk.model.TimeRangeResult node2dRange =
                 node2dClient.timeRange(node2dWithChild);
-        var object2d = new moe.tochi.osbtk.client.runtime.Object2d(new Object2dAPI(client));
+        var object2d = new moe.tochi.osbtk.client.runtime.Object2d(client);
         Node2dInput object2dWithChild =
                 object2d.addChild(
                         Node2dAddChildOptions.builder().child(sprite2d).node(node2d).build());

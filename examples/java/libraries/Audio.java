@@ -19,7 +19,7 @@ public final class Audio {
             Examples.writeWav(wavPath);
             var audio =
                     new moe.tochi.osbtk.client.runtime.Audio(
-                            new AudioAPI(Examples.statelessClient()));
+                            Examples.statelessClient());
 
             Object audioFft =
                     Examples.attempt(

@@ -29,7 +29,7 @@ public final class Timeline {
     public static void main(String[] args) throws Exception {
         var timelineClient =
                 new moe.tochi.osbtk.client.core.Timeline(
-                        new TimelineAPI(Examples.statelessClient()));
+                        Examples.statelessClient());
         Channel2d channel = Examples.channel();
         TimelineTree timeline = Examples.timeline();
 

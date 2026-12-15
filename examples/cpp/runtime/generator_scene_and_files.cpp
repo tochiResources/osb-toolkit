@@ -12,24 +12,24 @@ int main() {
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
-            [&](osbtk::osb_client::Runtime& sb) {
-                auto generator = sb.generator();
+            [&](osbtk::osb_client::Generator& sb) {
+                auto& generator = sb;
 
                 const osbtk::sdk::Json generated = generator.generate();
 
                 osbtk::osb_client::LayerHandleOptions foreground_options;
                 foreground_options.name = "Foreground";
-                const int layer_handle = generator.get_layer(foreground_options);
+                const int layer_handle = generator.get_layer(foreground_options).handle();
 
                 osbtk::osb_client::GeneratorGroupOptions group_options;
                 group_options.parent.layer = layer_handle;
-                const int group_handle = generator.create_group(group_options);
+                const int group_handle = generator.create_group(group_options).handle();
 
                 osbtk::osb_client::LayerHandleOptions lyrics_options;
                 lyrics_options.name = "Lyrics";
                 lyrics_options.osb_layer = osbtk::sdk::OsbLayer::Overlay;
-                const int created_layer = generator.get_layer(lyrics_options);
-                const int got_layer = generator.get_layer(created_layer);
+                const int created_layer = generator.get_layer(lyrics_options).handle();
+                const int got_layer = generator.get_layer(created_layer).handle();
 
                 osbtk::osb_client::TextOptions import_text;
                 import_text.text =

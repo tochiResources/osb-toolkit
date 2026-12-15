@@ -12,20 +12,21 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(sb *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
-		foreground, err := sb.GetLayer("Foreground")
+		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
 
-		if err := sb.BeginTransaction(); err != nil {
+		if _, err := sb.BeginTransaction(ctx); err != nil {
 			panic(err)
 		}
 		if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
@@ -33,12 +34,12 @@ func main() {
 		}); err != nil {
 			panic(err)
 		}
-		rolledBack, err := sb.RollbackTransaction()
+		rolledBack, _, err := sb.RollbackTransaction(ctx)
 		if err != nil {
 			panic(err)
 		}
 
-		if err := sb.BeginTransaction(); err != nil {
+		if _, err := sb.BeginTransaction(ctx); err != nil {
 			panic(err)
 		}
 		if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
@@ -46,22 +47,22 @@ func main() {
 		}); err != nil {
 			panic(err)
 		}
-		committed, err := sb.CommitTransaction()
+		committed, _, err := sb.CommitTransaction(ctx)
 		if err != nil {
 			panic(err)
 		}
 
-		if _, err := sb.Generator.BeginTransaction(ctx); err != nil {
+		if _, err := sb.BeginTransaction(ctx); err != nil {
 			panic(err)
 		}
-		generatorRolledBack, _, err := sb.Generator.RollbackTransaction(ctx)
+		generatorRolledBack, _, err := sb.RollbackTransaction(ctx)
 		if err != nil {
 			panic(err)
 		}
-		if _, err := sb.Generator.BeginTransaction(ctx); err != nil {
+		if _, err := sb.BeginTransaction(ctx); err != nil {
 			panic(err)
 		}
-		generatorCommitted, _, err := sb.Generator.CommitTransaction(ctx)
+		generatorCommitted, _, err := sb.CommitTransaction(ctx)
 		if err != nil {
 			panic(err)
 		}

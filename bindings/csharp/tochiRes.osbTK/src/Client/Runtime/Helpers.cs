@@ -1,24 +1,30 @@
 #nullable disable
+using System;
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
+using HelpersBase = global::tochiRes.osbTK.Client.Base.Runtime.Helpers;
 
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
 /// The OsbClient `Helpers` client.
 /// </summary>
-public sealed class Helpers
+public class Helpers : HelpersBase, IDisposable
 {
-    private readonly HelpersAPI api;
-
     /// <summary>
     /// Creates a new `Helpers` client.
     /// </summary>
-    public Helpers(HelpersAPI api)
+    public Helpers(Configuration configuration = null)
+        : this(ClientSessions.Stateless(configuration))
     {
-        this.api = api;
+    }
+
+    private Helpers(ClientLease lease)
+        : base(new HelpersAPI(lease.Transport, lease.Transport, lease.Configuration))
+    {
+        InitializeClient(lease.Configuration, lease);
     }
 
     /// <summary>
@@ -26,75 +32,5 @@ public sealed class Helpers
     /// </summary>
     public static bool InstanceOf(object value) => value is Helpers;
 
-    /// <summary>
-    /// Dispatch a shared motion-graphics helper by name with a raw input object.
-    /// </summary>
-    /// <param name="Name">The helper name, e.g. `flatten`, `orbit`, `selectCommands`.</param>
-    /// <returns>The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper</returns>
-    public object Call(string Name) =>
-        this.Call(new HelperOptions { Name = Name });
 
-    /// <summary>
-    /// Dispatch a shared motion-graphics helper by name with a raw input object.
-    /// </summary>
-    /// <param name="Name">The helper name, e.g. `flatten`, `orbit`, `selectCommands`.</param>
-    /// <param name="Input">The helper's input (a keyframe channel, a command list, or its parameters).</param>
-    /// <returns>The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper</returns>
-    public object Call(string Name, object Input) =>
-        this.Call(new HelperOptions { Name = Name, Input = Input });
-
-    /// <summary>
-    /// Dispatch a shared motion-graphics helper by name with a raw input object.
-    /// </summary>
-    /// <param name="options">A motion-graphics helper call: a helper `name` plus its input.</param>
-    /// <returns>The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper</returns>
-    public object Call(HelperOptions options) => api.Call(new Model.HelperRequest(options.Input, options.Name)).Value;
-
-    /// <summary>
-    /// Dispatch a storyboard command helper such as select, shift or merge by name.
-    /// </summary>
-    /// <param name="Name">The helper name, e.g. `flatten`, `orbit`, `selectCommands`.</param>
-    /// <returns>The transformed command list</returns>
-    public List<Model.StoryboardCommand> Commands(string Name) =>
-        this.Commands(new HelperOptions { Name = Name });
-
-    /// <summary>
-    /// Dispatch a storyboard command helper such as select, shift or merge by name.
-    /// </summary>
-    /// <param name="Name">The helper name, e.g. `flatten`, `orbit`, `selectCommands`.</param>
-    /// <param name="Input">The helper's input (a keyframe channel, a command list, or its parameters).</param>
-    /// <returns>The transformed command list</returns>
-    public List<Model.StoryboardCommand> Commands(string Name, object Input) =>
-        this.Commands(new HelperOptions { Name = Name, Input = Input });
-
-    /// <summary>
-    /// Dispatch a storyboard command helper such as select, shift or merge by name.
-    /// </summary>
-    /// <param name="options">A motion-graphics helper call: a helper `name` plus its input.</param>
-    /// <returns>The transformed command list</returns>
-    public List<Model.StoryboardCommand> Commands(HelperOptions options) => api.Commands(new Model.HelperRequest(options.Input, options.Name)).Value;
-
-    /// <summary>
-    /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
-    /// </summary>
-    /// <param name="Name">The helper name, e.g. `flatten`, `orbit`, `selectCommands`.</param>
-    /// <returns>The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper</returns>
-    public object Keyframes(string Name) =>
-        this.Keyframes(new HelperOptions { Name = Name });
-
-    /// <summary>
-    /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
-    /// </summary>
-    /// <param name="Name">The helper name, e.g. `flatten`, `orbit`, `selectCommands`.</param>
-    /// <param name="Input">The helper's input (a keyframe channel, a command list, or its parameters).</param>
-    /// <returns>The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper</returns>
-    public object Keyframes(string Name, object Input) =>
-        this.Keyframes(new HelperOptions { Name = Name, Input = Input });
-
-    /// <summary>
-    /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
-    /// </summary>
-    /// <param name="options">A motion-graphics helper call: a helper `name` plus its input.</param>
-    /// <returns>The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper</returns>
-    public object Keyframes(HelperOptions options) => api.Keyframes(new Model.HelperRequest(options.Input, options.Name)).Value;
 }

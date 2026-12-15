@@ -7,7 +7,7 @@ int main() {
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
-            [&](osbtk::osb_client::Runtime& sb) {
+            [&](osbtk::osb_client::Generator& sb) {
                 auto foreground = sb.get_layer("Foreground");
 
                 osbtk::osb_client::CreateSpriteOptions temporary;
@@ -25,7 +25,7 @@ int main() {
                 foreground.create_sprite(committed_sprite);
                 const bool committed = sb.native().commit_transaction();
 
-                auto generator = sb.generator();
+                auto& generator = sb;
                 generator.begin_transaction();
                 const bool generator_rolled_back = generator.rollback_transaction();
                 generator.begin_transaction();

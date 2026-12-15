@@ -9,8 +9,8 @@ int main() {
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
-            [&](osbtk::osb_client::Runtime& sb) {
-                auto generator = sb.generator();
+            [&](osbtk::osb_client::Generator& sb) {
+                auto& generator = sb;
                 osbtk::osb_client::GeneratorSpriteCreateOptions sprite_options;
                 sprite_options.dimension = "scene3d";
                 sprite_options.texture_path = "sb/3d.png";

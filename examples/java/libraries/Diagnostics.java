@@ -24,7 +24,7 @@ public final class Diagnostics {
     public static void main(String[] args) throws Exception {
         var diagnostics =
                 new moe.tochi.osbtk.client.libraries.Diagnostics(
-                        new DiagnosticsAPI(Examples.statelessClient()));
+                        Examples.statelessClient());
         Beatmap beatmap = osb.Parsing.parseOsu(Examples.OSU);
         Storyboard emptyStoryboard = new Storyboard().layers(List.of());
 

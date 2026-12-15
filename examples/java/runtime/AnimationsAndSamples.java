@@ -27,10 +27,7 @@ public final class AnimationsAndSamples {
                 StoryboardOptions.builder().width(640.0).height(480.0).build(),
                 sb -> {
                     Layer foreground =
-                            new Layer(
-                                    sb.layerApi(),
-                                    sb.sprite(),
-                                    sb.generator().getLayer("Foreground"));
+                            sb.getLayer("Foreground");
 
                     Animation animation =
                             foreground.createAnimation(

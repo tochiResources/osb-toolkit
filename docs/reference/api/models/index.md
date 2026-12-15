@@ -774,5 +774,5 @@ the raw models stay available on the generated API clients.
 | [`VersionResult`](./VersionResult.md) | `string` |
 | [`OptionalPointResult`](./OptionalPointResult.md) | `Vector2 | null` |
 | [`HelperResult`](./HelperResult.md) | `unknown` |
-| [`LayerHandle`](./LayerHandle.md) | `number` (the layer index) |
+| [`LayerHandle`](./LayerHandle.md) | `Layer` |
 | [`Handle`](./Handle.md) | `Sprite` |

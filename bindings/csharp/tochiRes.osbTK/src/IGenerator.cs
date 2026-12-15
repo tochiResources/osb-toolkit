@@ -7,9 +7,6 @@ namespace tochiRes.osbTK;
 /// </summary>
 public interface IGenerator : IDisposable
 {
-    /// <summary>The live storyboard runtime.</summary>
-    osb.Storyboarding.Runtime Sb { get; }
-
     /// <summary>The loaded beatmap.</summary>
     Beatmap? Beatmap { get; }
 
@@ -18,6 +15,9 @@ public interface IGenerator : IDisposable
 
     /// <summary>The built storyboard model.</summary>
     Storyboard Storyboard { get; }
+
+    /// <summary>Whether <see cref="IDisposable.Dispose"/> has released this generator.</summary>
+    bool IsDisposed { get; }
 
     /// <summary>Resolves or creates a layer by name.</summary>
     Client.Runtime.Layer GetLayer(string name, OsbLayer? osbLayer = null);

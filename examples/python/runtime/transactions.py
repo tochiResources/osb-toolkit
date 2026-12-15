@@ -1,4 +1,4 @@
-"""Runtime and generator transaction rollback/commit behavior.
+"""Generator and generator transaction rollback/commit behavior.
 
 Run from the repository root:
     python examples/python/runtime/transactions.py
@@ -13,14 +13,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import sb_layer
 
-from osbtk import Runtime, StoryboardOptions, create_storyboard
+from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.client.options import CreateSpriteOptions
 from osbtk.models import OsbOrigin
 
 
 def main() -> None:
 
-    def author(sb: Runtime) -> None:
+    def author(sb: Generator) -> None:
         foreground = sb_layer(sb, "Foreground")
 
         sb.begin_transaction()
@@ -35,10 +35,10 @@ def main() -> None:
         )
         committed = sb.commit_transaction()
 
-        sb.generator.begin_transaction()
-        generator_rolled_back = sb.generator.rollback_transaction()
-        sb.generator.begin_transaction()
-        generator_committed = sb.generator.commit_transaction()
+        sb.begin_transaction()
+        generator_rolled_back = sb.rollback_transaction()
+        sb.begin_transaction()
+        generator_committed = sb.commit_transaction()
 
         print(
             {

@@ -17,10 +17,10 @@ async function main(): Promise<void> {
     await foreground.createSprite('sb/committed.png', OsbOrigin.Centre);
     const committed = sb.commitTransaction();
 
-    await sb.generator.beginTransaction();
-    const generatorRolledBack = await sb.generator.rollbackTransaction();
-    await sb.generator.beginTransaction();
-    const generatorCommitted = await sb.generator.commitTransaction();
+    await sb.beginTransaction();
+    const generatorRolledBack = await sb.rollbackTransaction();
+    await sb.beginTransaction();
+    const generatorCommitted = await sb.commitTransaction();
 
     console.log({ rolledBack, committed, generatorRolledBack, generatorCommitted });
   });

@@ -14,7 +14,7 @@ public final class Orientation {
     public static void main(String[] args) throws Exception {
         var orientationClient =
                 new moe.tochi.osbtk.client.libraries.Orientation(
-                        new OrientationAPI(Examples.statelessClient()));
+                        Examples.statelessClient());
         SpriteOrientationInput orientation =
                 new SpriteOrientationInput(
                         new SpriteOrientationInputOneOf()

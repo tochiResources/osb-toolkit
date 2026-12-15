@@ -32,7 +32,7 @@ public final class Keyframe {
     public static void main(String[] args) throws Exception {
         var keyframe =
                 new moe.tochi.osbtk.client.core.Keyframe(
-                        new KeyframeAPI(Examples.statelessClient()));
+                        Examples.statelessClient());
         Channel2d channel = Examples.channel();
 
         Map<String, Object> results =

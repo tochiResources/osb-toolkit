@@ -26,44 +26,44 @@ public static class GeneratorSceneAndFiles
                 new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
                 sb =>
                 {
-                    sb.Generator.ConfigureContext(
+                    sb.ConfigureContext(
                         new GeneratorContextOptions { MapsetPath = root, ProjectPath = root }
                     );
-                    StoryboardModel generated = sb.Generator.Generate();
-                    int layerHandle = sb.Generator.GetLayer("Foreground");
-                    int groupHandle = sb.Generator.CreateGroup(
+                    StoryboardModel generated = sb.Generate();
+                    int layerHandle = sb.GetLayer("Foreground").Handle;
+                    int groupHandle = sb.CreateGroup(
                         new GeneratorGroupOptions { Parent = new LayerHandle(layerHandle) }
-                    );
-                    int createdLayer = sb.Generator.GetLayer("Lyrics", OsbLayer.Overlay);
-                    int gotLayer = sb.Generator.GetLayer(createdLayer);
-                    int imported = sb.Generator.ImportOsb(
+                    ).Handle;
+                    int createdLayer = sb.GetLayer("Lyrics", OsbLayer.Overlay).Handle;
+                    int gotLayer = sb.GetLayer(createdLayer).Handle;
+                    int imported = sb.ImportOsb(
                         "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n"
                     );
-                    StoryboardModel storyboard = sb.Generator.Storyboard();
-                    int spriteCount = sb.Generator.SpriteCount();
-                    double audioDuration = sb.Generator.AudioDuration();
-                    double generatorFftFrequency = sb.Generator.GetFftFrequency(
+                    StoryboardModel storyboard = sb.Storyboard();
+                    int spriteCount = sb.SpriteCount();
+                    double audioDuration = sb.AudioDuration();
+                    double generatorFftFrequency = sb.GetFftFrequency(
                         new FftFrequencyOptions { CustomFrequency = 1000 }
                     );
                     object mapset = ExampleHelpers.Attempt(
                         "Generator.loadMapset",
-                        () => sb.Generator.LoadMapset(root)
+                        () => sb.LoadMapset(root)
                     );
                     object mapsetFile = ExampleHelpers.Attempt(
                         "Generator.readMapsetFile",
-                        () => sb.Generator.ReadMapsetFile("map.osu").Length
+                        () => sb.ReadMapsetFile("map.osu").Length
                     );
                     object mapsetBitmap = ExampleHelpers.Attempt(
                         "Generator.getMapsetBitmap",
-                        () => sb.Generator.GetMapsetBitmap("bg.png")
+                        () => sb.GetMapsetBitmap("bg.png")
                     );
                     object projectBitmap = ExampleHelpers.Attempt(
                         "Generator.getProjectBitmap",
-                        () => sb.Generator.GetProjectBitmap(projectFile)
+                        () => sb.GetProjectBitmap(projectFile)
                     );
                     object anyBitmap = ExampleHelpers.Attempt(
                         "Generator.getBitmap",
-                        () => sb.Generator.GetBitmap(projectFile)
+                        () => sb.GetBitmap(projectFile)
                     );
 
                     ExampleHelpers.Print(

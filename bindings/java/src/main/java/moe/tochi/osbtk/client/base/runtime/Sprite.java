@@ -1,0 +1,1216 @@
+package moe.tochi.osbtk.client.base.runtime;
+
+import moe.tochi.osbtk.ApiClient;
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.api.SpriteAPI;
+import moe.tochi.osbtk.model.Box2;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.CommandRequest;
+import moe.tochi.osbtk.model.CommandValue;
+import moe.tochi.osbtk.model.CubicBezierEasing;
+import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.ExportSettingsInput;
+import moe.tochi.osbtk.model.HandleRequest;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.ParameterType;
+import moe.tochi.osbtk.model.SpriteBoundsRequest;
+import moe.tochi.osbtk.model.SpriteClearCommandsRequest;
+import moe.tochi.osbtk.model.SpriteClearRequest;
+import moe.tochi.osbtk.model.SpriteCommandStats;
+import moe.tochi.osbtk.model.SpriteCommandsResult;
+import moe.tochi.osbtk.model.SpriteExcludeRequest;
+import moe.tochi.osbtk.model.SpriteInfo;
+import moe.tochi.osbtk.model.SpriteInitialStateRequest;
+import moe.tochi.osbtk.model.SpriteNameRequest;
+import moe.tochi.osbtk.model.SpriteState;
+import moe.tochi.osbtk.model.SpriteTimeRequest;
+import moe.tochi.osbtk.model.SpriteWriteOsbRequest;
+import moe.tochi.osbtk.model.StartLoopGroupRequest;
+import moe.tochi.osbtk.model.StartTriggerGroupRequest;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import moe.tochi.osbtk.model.TimeRangeResult;
+import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.client.CommandOptions;
+import moe.tochi.osbtk.client.SpriteBoundsOptions;
+import moe.tochi.osbtk.client.SpriteClearCommandsOptions;
+import moe.tochi.osbtk.client.SpriteClearOptions;
+import moe.tochi.osbtk.client.SpriteExcludeOptions;
+import moe.tochi.osbtk.client.SpriteInitialStateOptions;
+import moe.tochi.osbtk.client.SpriteNameOptions;
+import moe.tochi.osbtk.client.SpriteTimeOptions;
+import moe.tochi.osbtk.client.SpriteWriteOsbOptions;
+import moe.tochi.osbtk.client.StartLoopGroupOptions;
+import moe.tochi.osbtk.client.StartTriggerGroupOptions;
+import java.util.List;
+
+/**
+ * The abstract OsbClient `Sprite` base client.
+ */
+public abstract class Sprite implements AutoCloseable {
+    private final SpriteAPI api;
+    private final int layer;
+    private final int sprite;
+
+    /**
+     * Creates a sprite base client bound to a layer/sprite handle pair.
+     *
+     * @param api the sprite API
+     * @param layer the layer handle
+     * @param sprite the sprite handle
+     */
+    protected Sprite(SpriteAPI api, int layer, int sprite) {
+        this.api = api;
+        this.layer = layer;
+        this.sprite = sprite;
+    }
+
+    private ClientLease clientLease;
+    private boolean clientClosed;
+
+    /**
+     * The API client used to construct child clients.
+     */
+    protected ApiClient clientConfiguration;
+
+    /**
+     * Registers the bridge session owned by this client.
+     *
+     * @param lease the client lease
+     */
+    protected void initializeClient(ClientLease lease) {
+        this.clientLease = lease;
+        this.clientConfiguration = lease.apiClient();
+    }
+
+    /**
+     * Whether this client has been closed.
+     *
+     * @return true when closed
+     */
+    public boolean isClosed() {
+        return clientClosed;
+    }
+
+    /**
+     * Releases the native bridge session owned by this client.
+     */
+    @Override
+    public void close() {
+        if (clientClosed) {
+            return;
+        }
+        clientClosed = true;
+        if (clientLease != null) {
+            clientLease.close();
+        }
+    }
+    /**
+     * Returns the layer handle.
+     *
+     * @return the layer handle
+     */
+    public int layer() {
+        return this.layer;
+    }
+
+    /**
+     * Returns the sprite handle.
+     *
+     * @return the sprite handle
+     */
+    public int sprite() {
+        return this.sprite;
+    }
+
+    /**
+     * Remove all commands from the sprite and report whether any were cleared.
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearAllCommands() throws ApiException {
+        return clearAllCommands(SpriteClearOptions.builder().build());
+    }
+
+    /**
+     * Remove all commands from the sprite and report whether any were cleared.
+     *
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearAllCommands(Boolean cleanCut) throws ApiException {
+        return clearAllCommands(SpriteClearOptions.builder().cleanCut(cleanCut).build());
+    }
+
+    /**
+     * Remove all commands from the sprite and report whether any were cleared.
+     *
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearAllCommands(Boolean cleanCut, Double fromTime) throws ApiException {
+        return clearAllCommands(SpriteClearOptions.builder().cleanCut(cleanCut).fromTime(fromTime).build());
+    }
+
+    /**
+     * Remove all commands from the sprite and report whether any were cleared.
+     *
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     * @param toTime The range end in milliseconds (unbounded when omitted).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearAllCommands(Boolean cleanCut, Double fromTime, Double toTime) throws ApiException {
+        return clearAllCommands(SpriteClearOptions.builder().cleanCut(cleanCut).fromTime(fromTime).toTime(toTime).build());
+    }
+
+    /**
+     * Remove all commands from the sprite and report whether any were cleared.
+     *
+     * @param options Clear all commands on a sprite, optionally within a time range.
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearAllCommands(SpriteClearOptions options) throws ApiException {
+        return api.clearAllCommands(new SpriteClearRequest()
+            .cleanCut(options.cleanCut)
+            .fromTime(options.fromTime)
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .toTime(options.toTime)).getValue();
+    }
+
+    /**
+     * Clear sprite commands matching a kind, time range or selector.
+     *
+     * @param kind The command kind to clear.
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearCommands(StoryboardCommandKind kind) throws ApiException {
+        return clearCommands(SpriteClearCommandsOptions.builder().kind(kind).build());
+    }
+
+    /**
+     * Clear sprite commands matching a kind, time range or selector.
+     *
+     * @param kind The command kind to clear.
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearCommands(StoryboardCommandKind kind, Boolean cleanCut) throws ApiException {
+        return clearCommands(SpriteClearCommandsOptions.builder().kind(kind).cleanCut(cleanCut).build());
+    }
+
+    /**
+     * Clear sprite commands matching a kind, time range or selector.
+     *
+     * @param kind The command kind to clear.
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearCommands(StoryboardCommandKind kind, Boolean cleanCut, Double fromTime) throws ApiException {
+        return clearCommands(SpriteClearCommandsOptions.builder().kind(kind).cleanCut(cleanCut).fromTime(fromTime).build());
+    }
+
+    /**
+     * Clear sprite commands matching a kind, time range or selector.
+     *
+     * @param kind The command kind to clear.
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     * @param toTime The range end in milliseconds (unbounded when omitted).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearCommands(StoryboardCommandKind kind, Boolean cleanCut, Double fromTime, Double toTime) throws ApiException {
+        return clearCommands(SpriteClearCommandsOptions.builder().kind(kind).cleanCut(cleanCut).fromTime(fromTime).toTime(toTime).build());
+    }
+
+    /**
+     * Clear sprite commands matching a kind, time range or selector.
+     *
+     * @param options Clear commands of one kind on a sprite, optionally within a time range.
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearCommands(SpriteClearCommandsOptions options) throws ApiException {
+        return api.clearCommands(new SpriteClearCommandsRequest()
+            .cleanCut(options.cleanCut)
+            .fromTime(options.fromTime)
+            .kind(options.kind)
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .toTime(options.toTime)).getValue();
+    }
+
+    /**
+     * Append a typed sprite command such as move, scale, fade or parameter.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing) throws ApiException {
+        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).build());
+    }
+
+    /**
+     * Append a typed sprite command such as move, scale, fade or parameter.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start) throws ApiException {
+        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).build());
+    }
+
+    /**
+     * Append a typed sprite command such as move, scale, fade or parameter.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end) throws ApiException {
+        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).build());
+    }
+
+    /**
+     * Append a typed sprite command such as move, scale, fade or parameter.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The parameter kind for a `parameter` command.
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter) throws ApiException {
+        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).build());
+    }
+
+    /**
+     * Append a typed sprite command such as move, scale, fade or parameter.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier) throws ApiException {
+        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append a typed sprite command such as move, scale, fade or parameter.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     * @param endValue A typed end value (preferred over the legacy raw `end` field).
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue) throws ApiException {
+        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).build());
+    }
+
+    /**
+     * Append a typed sprite command such as move, scale, fade or parameter.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     * @param endValue A typed end value (preferred over the legacy raw `end` field).
+     * @param startValue A typed start value (preferred over the legacy raw `start` field).
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue, CommandValue startValue) throws ApiException {
+        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).startValue(startValue).build());
+    }
+
+    /**
+     * Append a typed sprite command such as move, scale, fade or parameter.
+     *
+     * @param options A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
+     */
+    public void command(CommandOptions options) throws ApiException {
+        api.command(new CommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            .endValue(options.endValue)
+            .kind(options.kind)
+            .layer(this.layer)
+            .parameter(options.parameter)
+            .sprite(this.sprite)
+            .start(options.start)
+            .startTime(options.startTime)
+            .startValue(options.startValue));
+    }
+
+    /**
+     * Return command counts, costs, bounds and diagnostics for the sprite.
+     *
+     * @return The sprite's command counts, costs, bounds and diagnostics
+     */
+    public moe.tochi.osbtk.model.SpriteCommandStats commandStats() throws ApiException {
+        return api.commandStats(new HandleRequest()
+            .layer(this.layer)
+            .sprite(this.sprite));
+    }
+
+    /**
+     * Return the sprite's top-level commands, loop groups and trigger groups.
+     *
+     * @return The sprite's commands, loops and triggers
+     */
+    public moe.tochi.osbtk.model.SpriteCommandsResult commands() throws ApiException {
+        return api.commands(new HandleRequest()
+            .layer(this.layer)
+            .sprite(this.sprite));
+    }
+
+    /**
+     * Close the most recent loop or trigger command group on the sprite.
+     */
+    public void endGroup() throws ApiException {
+        api.endGroup(new HandleRequest()
+            .layer(this.layer)
+            .sprite(this.sprite));
+    }
+
+    /**
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
+     *
+     * @param size The sprite's bitmap size in pixels.
+     * @param time The sample time in milliseconds.
+     *
+     * @return Whether the sprite's sampled bounds intersect the screen
+     */
+    public boolean inScreenBounds(Vector2 size, Double time) throws ApiException {
+        return inScreenBounds(SpriteBoundsOptions.builder().size(size).time(time).build());
+    }
+
+    /**
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
+     *
+     * @param size The sprite's bitmap size in pixels.
+     * @param time The sample time in milliseconds.
+     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
+     *
+     * @return Whether the sprite's sampled bounds intersect the screen
+     */
+    public boolean inScreenBounds(Vector2 size, Double time, Box2 bounds) throws ApiException {
+        return inScreenBounds(SpriteBoundsOptions.builder().size(size).time(time).bounds(bounds).build());
+    }
+
+    /**
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
+     *
+     * @param size The sprite's bitmap size in pixels.
+     * @param time The sample time in milliseconds.
+     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
+     * @param originOffset An additional origin offset in texture pixels.
+     *
+     * @return Whether the sprite's sampled bounds intersect the screen
+     */
+    public boolean inScreenBounds(Vector2 size, Double time, Box2 bounds, Vector2 originOffset) throws ApiException {
+        return inScreenBounds(SpriteBoundsOptions.builder().size(size).time(time).bounds(bounds).originOffset(originOffset).build());
+    }
+
+    /**
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
+     *
+     * @param options An instance screen-bounds query.
+     *
+     * @return Whether the sprite's sampled bounds intersect the screen
+     */
+    public boolean inScreenBounds(SpriteBoundsOptions options) throws ApiException {
+        return api.inScreenBounds(new SpriteBoundsRequest()
+            .bounds(options.bounds)
+            .layer(this.layer)
+            .originOffset(options.originOffset)
+            .size(options.size)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Return the sprite's identifier, texture, origin and initial state.
+     *
+     * @return The sprite's initial state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo info() throws ApiException {
+        return api.info(new HandleRequest()
+            .layer(this.layer)
+            .sprite(this.sprite));
+    }
+
+    /**
+     * Return whether any sprite command is active at the requested time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Whether any command is active at the time
+     */
+    public boolean isActive(Double time) throws ApiException {
+        return isActive(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Return whether any sprite command is active at the requested time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return Whether any command is active at the time
+     */
+    public boolean isActive(SpriteTimeOptions options) throws ApiException {
+        return api.isActive(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Set whether the sprite is excluded from storyboard output.
+     *
+     * @param exclude Whether the sprite is excluded from output.
+     */
+    public void setExclude(Boolean exclude) throws ApiException {
+        setExclude(SpriteExcludeOptions.builder().exclude(exclude).build());
+    }
+
+    /**
+     * Set whether the sprite is excluded from storyboard output.
+     *
+     * @param options Set a sprite's excluded flag.
+     */
+    public void setExclude(SpriteExcludeOptions options) throws ApiException {
+        api.setExclude(new SpriteExcludeRequest()
+            .exclude(options.exclude)
+            .layer(this.layer)
+            .sprite(this.sprite));
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState() throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     * @param exclude The new excluded flag.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).exclude(exclude).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     * @param exclude The new excluded flag.
+     * @param flipH The new initial horizontal-flip flag.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).exclude(exclude).flipH(flipH).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     * @param exclude The new excluded flag.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).exclude(exclude).flipH(flipH).flipV(flipV).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     * @param exclude The new excluded flag.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param name The new sprite name.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).exclude(exclude).flipH(flipH).flipV(flipV).name(name).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     * @param exclude The new excluded flag.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param name The new sprite name.
+     * @param opacity The new initial opacity in `0..=1`.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).exclude(exclude).flipH(flipH).flipV(flipV).name(name).opacity(opacity).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     * @param exclude The new excluded flag.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param name The new sprite name.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param origin The new anchor origin.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity, OsbOrigin origin) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).exclude(exclude).flipH(flipH).flipV(flipV).name(name).opacity(opacity).origin(origin).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     * @param exclude The new excluded flag.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param name The new sprite name.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity, OsbOrigin origin, Vector2 position) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).exclude(exclude).flipH(flipH).flipV(flipV).name(name).opacity(opacity).origin(origin).position(position).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     * @param exclude The new excluded flag.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param name The new sprite name.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
+     * @param rotation The new initial rotation in radians.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).exclude(exclude).flipH(flipH).flipV(flipV).name(name).opacity(opacity).origin(origin).position(position).rotation(rotation).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     * @param exclude The new excluded flag.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param name The new sprite name.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
+     * @param rotation The new initial rotation in radians.
+     * @param scale The new initial scale.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation, Vector2 scale) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).exclude(exclude).flipH(flipH).flipV(flipV).name(name).opacity(opacity).origin(origin).position(position).rotation(rotation).scale(scale).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param color The new initial color.
+     * @param commandSplitThreshold The new command split threshold.
+     * @param exclude The new excluded flag.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param name The new sprite name.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
+     * @param rotation The new initial rotation in radians.
+     * @param scale The new initial scale.
+     * @param texturePath The new texture path.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation, Vector2 scale, String texturePath) throws ApiException {
+        return setInitialState(SpriteInitialStateOptions.builder().additive(additive).color(color).commandSplitThreshold(commandSplitThreshold).exclude(exclude).flipH(flipH).flipV(flipV).name(name).opacity(opacity).origin(origin).position(position).rotation(rotation).scale(scale).texturePath(texturePath).build());
+    }
+
+    /**
+     * Update the sprite's initial texture, origin, position, transform or flags.
+     *
+     * @param options Update a sprite's initial state, name or exclusion flag.
+     *
+     * @return The updated sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteInfo setInitialState(SpriteInitialStateOptions options) throws ApiException {
+        return api.setInitialState(new SpriteInitialStateRequest()
+            .additive(options.additive)
+            .color(options.color)
+            .commandSplitThreshold(options.commandSplitThreshold)
+            .exclude(options.exclude)
+            .flipH(options.flipH)
+            .flipV(options.flipV)
+            .layer(this.layer)
+            .name(options.name)
+            .opacity(options.opacity)
+            .origin(options.origin)
+            .position(options.position)
+            .rotation(options.rotation)
+            .scale(options.scale)
+            .sprite(this.sprite)
+            .texturePath(options.texturePath));
+    }
+
+    /**
+     * Set the sprite's display name.
+     *
+     * @param name The new sprite name.
+     */
+    public void setName(String name) throws ApiException {
+        setName(SpriteNameOptions.builder().name(name).build());
+    }
+
+    /**
+     * Set the sprite's display name.
+     *
+     * @param options Set a sprite's name.
+     */
+    public void setName(SpriteNameOptions options) throws ApiException {
+        api.setName(new SpriteNameRequest()
+            .layer(this.layer)
+            .name(options.name)
+            .sprite(this.sprite));
+    }
+
+    /**
+     * Start a loop command group on the sprite with a count and start time.
+     *
+     * @param startTime The loop start time in milliseconds.
+     * @param count The number of iterations.
+     */
+    public void startLoopGroup(Double startTime, Double count) throws ApiException {
+        startLoopGroup(StartLoopGroupOptions.builder().startTime(startTime).count(count).build());
+    }
+
+    /**
+     * Start a loop command group on the sprite with a count and start time.
+     *
+     * @param options Start a loop group.
+     */
+    public void startLoopGroup(StartLoopGroupOptions options) throws ApiException {
+        api.startLoopGroup(new StartLoopGroupRequest()
+            .count(options.count)
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Start a trigger command group on the sprite with a name, time span and group id.
+     *
+     * @param name The trigger name (matches a hit object).
+     * @param startTime The trigger start time in milliseconds.
+     * @param endTime The trigger end time in milliseconds.
+     * @param group The trigger group index.
+     */
+    public void startTriggerGroup(String name, Double startTime, Double endTime, Integer group) throws ApiException {
+        startTriggerGroup(StartTriggerGroupOptions.builder().name(name).startTime(startTime).endTime(endTime).group(group).build());
+    }
+
+    /**
+     * Start a trigger command group on the sprite with a name, time span and group id.
+     *
+     * @param options Start a trigger group.
+     */
+    public void startTriggerGroup(StartTriggerGroupOptions options) throws ApiException {
+        api.startTriggerGroup(new StartTriggerGroupRequest()
+            .endTime(options.endTime)
+            .group(options.group)
+            .layer(this.layer)
+            .name(options.name)
+            .sprite(this.sprite)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The sampled sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteState stateAt(Double time) throws ApiException {
+        return stateAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The sampled sprite state
+     */
+    public moe.tochi.osbtk.model.SpriteState stateAt(SpriteTimeOptions options) throws ApiException {
+        return api.stateAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time));
+    }
+
+    /**
+     * Return the sprite's effective command time span.
+     *
+     * @return The sprite's command time span
+     */
+    public moe.tochi.osbtk.model.TimeRangeResult timeRange() throws ApiException {
+        return api.timeRange(new HandleRequest()
+            .layer(this.layer)
+            .sprite(this.sprite));
+    }
+
+    /**
+     * Write the sprite as .osb text using optional writer settings.
+     *
+     * @return The sprite's `.osb` text
+     */
+    public String writeOsb() throws ApiException {
+        return writeOsb(SpriteWriteOsbOptions.builder().build());
+    }
+
+    /**
+     * Write the sprite as .osb text using optional writer settings.
+     *
+     * @param exportSettings Optional writer/export settings.
+     *
+     * @return The sprite's `.osb` text
+     */
+    public String writeOsb(ExportSettingsInput exportSettings) throws ApiException {
+        return writeOsb(SpriteWriteOsbOptions.builder().exportSettings(exportSettings).build());
+    }
+
+    /**
+     * Write the sprite as .osb text using optional writer settings.
+     *
+     * @param options Write one sprite to its `.osb` text form with writer settings.
+     *
+     * @return The sprite's `.osb` text
+     */
+    public String writeOsb(SpriteWriteOsbOptions options) throws ApiException {
+        return api.writeOsb(new SpriteWriteOsbRequest()
+            .exportSettings(options.exportSettings)
+            .layer(this.layer)
+            .sprite(this.sprite)).getValue();
+    }
+
+    /** Adds a `moveX` command using an easing and a value range. */
+    public void moveX(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("moveX", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `moveX` command with linear easing. */
+    public void moveX(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveX(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `moveX` at a single time. */
+    public void moveX(Double time, Double value) throws ApiException {
+        moveX(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `moveX` command with a cubic-bezier easing. */
+    public void moveX(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("moveX", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `moveX` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void moveX(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveX(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
+    /** Adds a `moveY` command using an easing and a value range. */
+    public void moveY(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("moveY", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `moveY` command with linear easing. */
+    public void moveY(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveY(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `moveY` at a single time. */
+    public void moveY(Double time, Double value) throws ApiException {
+        moveY(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `moveY` command with a cubic-bezier easing. */
+    public void moveY(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("moveY", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `moveY` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void moveY(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveY(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
+    /** Adds a `scale` command using an easing and a value range. */
+    public void scale(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("scale", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `scale` command with linear easing. */
+    public void scale(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scale(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `scale` at a single time. */
+    public void scale(Double time, Double value) throws ApiException {
+        scale(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `scale` command with a cubic-bezier easing. */
+    public void scale(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("scale", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `scale` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void scale(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scale(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
+    /** Adds a `rotate` command using an easing and a value range. */
+    public void rotate(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("rotate", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `rotate` command with linear easing. */
+    public void rotate(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotate(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `rotate` at a single time. */
+    public void rotate(Double time, Double value) throws ApiException {
+        rotate(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `rotate` command with a cubic-bezier easing. */
+    public void rotate(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("rotate", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `rotate` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void rotate(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotate(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
+    /** Adds a `fade` command using an easing and a value range. */
+    public void fade(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("fade", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `fade` command with linear easing. */
+    public void fade(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        fade(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `fade` at a single time. */
+    public void fade(Double time, Double value) throws ApiException {
+        fade(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `fade` command with a cubic-bezier easing. */
+    public void fade(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("fade", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `fade` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void fade(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        fade(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
+    /** Adds a `move` command using an easing and a vector range. */
+    public void move(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("move", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `move` command with linear easing. */
+    public void move(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        move(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `move` at a single time. */
+    public void move(Double time, Vector2 value) throws ApiException {
+        move(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `move` command with a cubic-bezier easing. */
+    public void move(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("move", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `move` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void move(double[] easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        move(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
+    /** Adds a `scaleVec` command using an easing and a vector range. */
+    public void scaleVec(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("scaleVec", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `scaleVec` command with linear easing. */
+    public void scaleVec(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        scaleVec(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `scaleVec` at a single time. */
+    public void scaleVec(Double time, Vector2 value) throws ApiException {
+        scaleVec(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `scaleVec` command with a cubic-bezier easing. */
+    public void scaleVec(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("scaleVec", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `scaleVec` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void scaleVec(double[] easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        scaleVec(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
+    /** Adds a `anchor` command using an easing and a vector range. */
+    public void anchor(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("anchor", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `anchor` command with linear easing. */
+    public void anchor(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        anchor(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `anchor` at a single time. */
+    public void anchor(Double time, Vector2 value) throws ApiException {
+        anchor(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `anchor` command with a cubic-bezier easing. */
+    public void anchor(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("anchor", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `anchor` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void anchor(double[] easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        anchor(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
+    /** Adds a `color` command using an easing and a color range. */
+    public void color(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("color", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `color` command with linear easing. */
+    public void color(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        color(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `color` at a single time. */
+    public void color(Double time, Color4 value) throws ApiException {
+        color(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `color` command with a cubic-bezier easing. */
+    public void color(CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("color", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `color` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void color(double[] easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        color(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
+    /** Adds a `colorHsb` command using an easing and a color range. */
+    public void colorHsb(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("colorHsb", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `colorHsb` command with linear easing. */
+    public void colorHsb(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        colorHsb(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `colorHsb` at a single time. */
+    public void colorHsb(Double time, Color4 value) throws ApiException {
+        colorHsb(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `colorHsb` command with a cubic-bezier easing. */
+    public void colorHsb(CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("colorHsb", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `colorHsb` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void colorHsb(double[] easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        colorHsb(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
+    /** Adds a `ADDITIVE` parameter command. */
+    public void additive(Double startTime, Double endTime) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.ADDITIVE);
+    }
+
+    /** Sets the `ADDITIVE` parameter at a single time. */
+    public void additive(Double time) throws ApiException {
+        additive(time, time);
+    }
+
+    /** Adds a `FLIP_HORIZONTAL` parameter command. */
+    public void flipH(Double startTime, Double endTime) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.FLIP_HORIZONTAL);
+    }
+
+    /** Sets the `FLIP_HORIZONTAL` parameter at a single time. */
+    public void flipH(Double time) throws ApiException {
+        flipH(time, time);
+    }
+
+    /** Adds a `FLIP_VERTICAL` parameter command. */
+    public void flipV(Double startTime, Double endTime) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.FLIP_VERTICAL);
+    }
+
+    /** Sets the `FLIP_VERTICAL` parameter at a single time. */
+    public void flipV(Double time) throws ApiException {
+        flipV(time, time);
+    }
+
+    /** Adds a `parameter` command with an explicit parameter kind. */
+    public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        command("parameter", startTime, endTime, easing, 1, 1, parameter);
+    }
+
+    /** Adds a `parameter` command with a cubic-bezier easing. */
+    public void parameter(CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, parameter, easing);
+    }
+
+    /** Builds a cubic-bezier easing from `[x1, y1, x2, y2]` control points. */
+    private static CubicBezierEasing cubicBezier(double[] points) {
+        if (points.length != 4) throw new IllegalArgumentException("Cubic-bezier easing needs four control points");
+        return new CubicBezierEasing().x1(points[0]).y1(points[1]).x2(points[2]).y2(points[3]);
+    }
+}

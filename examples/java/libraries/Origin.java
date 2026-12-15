@@ -18,7 +18,7 @@ public final class Origin {
 
     public static void main(String[] args) throws Exception {
         var origin =
-                new moe.tochi.osbtk.client.core.Origin(new OriginAPI(Examples.statelessClient()));
+                new moe.tochi.osbtk.client.core.Origin(Examples.statelessClient());
 
         Map<String, Object> results =
                 Examples.map(

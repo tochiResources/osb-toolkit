@@ -33,17 +33,6 @@ public static partial class osb
         public static ParseOsbResult ParseOsb(string text) => Parsing.ParseOsb(text);
 
         /// <summary>
-        /// A live storyboard runtime, reusing <see cref="Storyboarding.Runtime"/>
-        /// (3D effects drive the same storyboard).
-        /// </summary>
-        public sealed class Runtime : Storyboarding.Runtime
-        {
-            /// <summary>Creates a runtime of the given storyboard resolution.</summary>
-            public Runtime(double width = 640, double height = 480)
-                : base(width, height) { }
-        }
-
-        /// <summary>
         /// The 3D motion-graphics keyframe helpers: pure keyframe-channel
         /// utilities, canonical in `osb_runtime::storyboarding3d::helpers`.
         /// </summary>

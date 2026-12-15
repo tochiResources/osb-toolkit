@@ -17,7 +17,7 @@ public final class Optimize {
     public static void main(String[] args) throws Exception {
         var optimize =
                 new moe.tochi.osbtk.client.libraries.Optimize(
-                        new OptimizeAPI(Examples.statelessClient()));
+                        Examples.statelessClient());
         OptimizeOptionsInput optimizeOptions =
                 new OptimizeOptionsInput()
                         .deduplicate(true)

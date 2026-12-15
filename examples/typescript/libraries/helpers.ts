@@ -12,7 +12,6 @@ import {
   nativeConfiguration,
   osb,
 } from '@tochii/osb-sdk-js';
-import { HelpersAPI } from '@tochii/osb-sdk-js/lib';
 
 import { RGB } from '../shared/helpers';
 
@@ -60,7 +59,7 @@ async function main(): Promise<void> {
     scene3dCall: await osb.helpers.scene3d.orbit({ radius: 10, count: 5 }),
   };
 
-  const helperClient = new HelpersClient(new HelpersAPI(nativeConfiguration()));
+  const helperClient = new HelpersClient(nativeConfiguration());
   const helperService = {
     call: await helperClient.call({
       name: 'easing.stretchEasing',

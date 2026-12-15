@@ -27,10 +27,10 @@ public final class Image {
             Path processedPath = root.resolve("processed.png");
             var image =
                     new moe.tochi.osbtk.client.libraries.Image(
-                            new ImageAPI(Examples.statelessClient()));
+                            Examples.statelessClient());
             var imageGen =
                     new moe.tochi.osbtk.client.libraries.ImageGen(
-                            new ImageGenAPI(Examples.statelessClient()));
+                            Examples.statelessClient());
 
             Object results =
                     Examples.attempt(
