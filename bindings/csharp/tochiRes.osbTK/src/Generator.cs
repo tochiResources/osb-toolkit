@@ -110,6 +110,15 @@ public abstract class Generator : IGenerator
     /// <summary>The built storyboard model.</summary>
     public Storyboard Storyboard => _client.Storyboard();
 
+    /// <summary>Starts a transaction: changes can be rolled back or committed.</summary>
+    public void BeginTransaction() => _client.BeginTransaction();
+
+    /// <summary>Accepts the most recent transaction.</summary>
+    public bool CommitTransaction() => _client.CommitTransaction();
+
+    /// <summary>Restores the storyboard to the most recent transaction's start.</summary>
+    public bool RollbackTransaction() => _client.RollbackTransaction();
+
     /// <summary>Releases the underlying runtime.</summary>
     public void Dispose() => _client.Dispose();
 

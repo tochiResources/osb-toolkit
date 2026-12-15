@@ -749,6 +749,52 @@ describe('stateless and runtime contract classification', () => {
     expect(operations.filter(op => op['x-osbtk-runtime'] === true).length).toBeGreaterThan(100);
   });
 
+  it('preserves transaction operations in generated Generator clients', () => {
+    const expectMethods = (file: string, patterns: RegExp[]) => {
+      const source = readFileSync(join(root, file), 'utf8');
+      for (const pattern of patterns) expect(source).toMatch(pattern);
+    };
+
+    expectMethods('packages/sdk/src/lib/client/base/runtime/Generator.ts', [
+      /async beginTransaction\(/,
+      /async commitTransaction\(/,
+      /async rollbackTransaction\(/,
+    ]);
+    expectMethods('bindings/csharp/tochiRes.osbTK/src/Client/Base/Runtime/Generator.cs', [
+      /public void BeginTransaction\(/,
+      /public bool CommitTransaction\(/,
+      /public bool RollbackTransaction\(/,
+    ]);
+    expectMethods(
+      'bindings/java/src/main/java/moe/tochi/osbtk/client/base/runtime/Generator.java',
+      [
+        /public void beginTransaction\(/,
+        /public boolean commitTransaction\(/,
+        /public boolean rollbackTransaction\(/,
+      ]
+    );
+    expectMethods('bindings/python/osbtk/client/_base/runtime/generator.py', [
+      /def begin_transaction\(/,
+      /def commit_transaction\(/,
+      /def rollback_transaction\(/,
+    ]);
+    expectMethods('bindings/go/osbtk/client/runtime/base_generator.go', [
+      /func \(c \*generatorBase\) BeginTransaction\(/,
+      /func \(c \*generatorBase\) CommitTransaction\(/,
+      /func \(c \*generatorBase\) RollbackTransaction\(/,
+    ]);
+    expectMethods('bindings/cpp/osbtk_osb_client.hpp', [
+      /void begin_transaction\(\);/,
+      /bool commit_transaction\(\);/,
+      /bool rollback_transaction\(\);/,
+    ]);
+    expectMethods('crates/osb-sdk/src/osb_client.rs', [
+      /pub fn begin_transaction\(&mut self\)/,
+      /pub fn commit_transaction\(&mut self\)/,
+      /pub fn rollback_transaction\(&mut self\)/,
+    ]);
+  });
+
   it('generates static stateless superset classes and abstract runtime children', () => {
     const clientRoot = join(root, 'packages/sdk/src/lib/client');
     for (const tag of ['Text', 'Helpers', 'Core', 'Parsing']) {

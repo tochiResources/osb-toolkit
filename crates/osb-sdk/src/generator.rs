@@ -283,6 +283,22 @@ impl Generator {
         &mut self.sb
     }
 
+    /// Starts a transaction: changes can be rolled back or committed.
+    pub fn begin_transaction(&mut self) -> Result<(), Error> {
+        self.sb.begin_transaction()?;
+        Ok(())
+    }
+
+    /// Accepts the most recent transaction.
+    pub fn commit_transaction(&mut self) -> Result<bool, Error> {
+        Ok(self.sb.commit_transaction()?.value)
+    }
+
+    /// Restores the storyboard to the most recent transaction's start.
+    pub fn rollback_transaction(&mut self) -> Result<bool, Error> {
+        Ok(self.sb.rollback_transaction()?.value)
+    }
+
     /// `OsbSprite.GetOriginVector`.
     pub fn get_origin_vector(origin: OsbOrigin, width: f64, height: f64) -> Result<Vector2, Error> {
         crate::Client::get_origin_vector(origin, width, height)

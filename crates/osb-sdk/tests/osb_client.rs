@@ -401,6 +401,53 @@ fn drives_the_osb_client_runtime_clients() {
 }
 
 #[test]
+fn supports_transactions_on_generated_generator() {
+    let mut generator = Generator::new(640.0, 480.0);
+    generator.begin_transaction().unwrap();
+    {
+        let mut layer = generator
+            .get_layer(LayerHandleOptions {
+                name: Some("Foreground".to_string()),
+                index: None,
+                osb_layer: None,
+            })
+            .unwrap();
+        layer
+            .create_sprite(CreateSpriteOptions {
+                path: "sb/temporary.png".to_string(),
+                origin: models::OsbOrigin::Centre,
+                position: None,
+                layer: None,
+            })
+            .unwrap();
+    }
+    assert_eq!(generator.sprite_count().unwrap(), 1);
+    assert!(generator.rollback_transaction().unwrap());
+    assert_eq!(generator.sprite_count().unwrap(), 0);
+
+    generator.begin_transaction().unwrap();
+    {
+        let mut layer = generator
+            .get_layer(LayerHandleOptions {
+                name: Some("Foreground".to_string()),
+                index: None,
+                osb_layer: None,
+            })
+            .unwrap();
+        layer
+            .create_sprite(CreateSpriteOptions {
+                path: "sb/committed.png".to_string(),
+                origin: models::OsbOrigin::Centre,
+                position: None,
+                layer: None,
+            })
+            .unwrap();
+    }
+    assert!(generator.commit_transaction().unwrap());
+    assert_eq!(generator.sprite_count().unwrap(), 1);
+}
+
+#[test]
 fn resolves_layers_through_get_layer() {
     let mut generator = Generator::new(640.0, 480.0);
     let created = {

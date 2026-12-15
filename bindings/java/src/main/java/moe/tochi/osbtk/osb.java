@@ -1492,6 +1492,21 @@ public final class osb {
             return client.audioDuration();
         }
 
+        /** Starts a transaction: changes can be rolled back or committed. */
+        public void beginTransaction() throws ApiException {
+            client.beginTransaction();
+        }
+
+        /** Accepts the most recent transaction. */
+        public boolean commitTransaction() throws ApiException {
+            return client.commitTransaction();
+        }
+
+        /** Restores the storyboard to the most recent transaction's start. */
+        public boolean rollbackTransaction() throws ApiException {
+            return client.rollbackTransaction();
+        }
+
         /** Whether the generator has been closed. */
         public boolean isClosed() {
             return client.isClosed();

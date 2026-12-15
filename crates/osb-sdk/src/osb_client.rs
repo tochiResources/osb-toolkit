@@ -1373,6 +1373,22 @@ impl Generator {
         self.sb.exec(json!({ "op": "Generator.beatmap" }))
     }
 
+    /// Snapshot the current storyboard so later changes can be rolled back.
+    pub fn begin_transaction(&mut self) -> Result<(), Error> {
+        let _: models::OkResult = self
+            .sb
+            .exec(json!({ "op": "Generator.beginTransaction" }))?;
+        Ok(())
+    }
+
+    /// Accept the most recent transaction snapshot and keep its changes.
+    pub fn commit_transaction(&mut self) -> Result<bool, Error> {
+        let result: models::BoolResult = self
+            .sb
+            .exec(json!({ "op": "Generator.commitTransaction" }))?;
+        Ok(result.value)
+    }
+
     /// Return the control point active in the loaded beatmap at a time.
     pub fn control_point_at(
         &mut self,
@@ -1525,6 +1541,14 @@ impl Generator {
         let result: models::RandomResult = self
             .sb
             .exec(json!({ "op": "Generator.random", "max": options.max, "min": options.min }))?;
+        Ok(result.value)
+    }
+
+    /// Restore the storyboard to the most recent transaction snapshot.
+    pub fn rollback_transaction(&mut self) -> Result<bool, Error> {
+        let result: models::BoolResult = self
+            .sb
+            .exec(json!({ "op": "Generator.rollbackTransaction" }))?;
         Ok(result.value)
     }
 

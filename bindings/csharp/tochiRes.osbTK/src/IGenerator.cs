@@ -58,6 +58,15 @@ public interface IGenerator : IDisposable
     /// <summary>The active timing point at a time.</summary>
     ControlPoint TimingPointAt(double time);
 
+    /// <summary>Starts a transaction: changes can be rolled back or committed.</summary>
+    void BeginTransaction();
+
+    /// <summary>Accepts the most recent transaction.</summary>
+    bool CommitTransaction();
+
+    /// <summary>Restores the storyboard to the most recent transaction's start.</summary>
+    bool RollbackTransaction();
+
     /// <summary>Builds the storyboard (the effect entry point).</summary>
     void Generate();
 }

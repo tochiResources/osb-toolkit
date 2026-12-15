@@ -317,6 +317,12 @@ function rustRuntimeBody(tag: string, op: Operation): string {
         'let result: models::AudioDurationResult = self.sb.exec(json!({ "op": "Generator.audioDuration" }))?;',
         'Ok(result.audio_duration)',
       ].join('\n');
+    case 'Generator.beginTransaction':
+      return 'let _: models::OkResult = self.sb.exec(json!({ "op": "Generator.beginTransaction" }))?;\n        Ok(())';
+    case 'Generator.commitTransaction':
+      return 'let result: models::BoolResult = self.sb.exec(json!({ "op": "Generator.commitTransaction" }))?;\n        Ok(result.value)';
+    case 'Generator.rollbackTransaction':
+      return 'let result: models::BoolResult = self.sb.exec(json!({ "op": "Generator.rollbackTransaction" }))?;\n        Ok(result.value)';
     case 'Generator.getCamera':
       return [
         'let mut request = json!({ "op": "Generator.getCamera" });',

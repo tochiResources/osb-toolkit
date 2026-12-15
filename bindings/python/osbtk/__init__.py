@@ -241,6 +241,18 @@ class EffectGenerator(Disposable):
         """The built storyboard model, so ``generate()``'s result can be read back."""
         return self._client.storyboard()
 
+    def begin_transaction(self) -> None:
+        """Starts a transaction: changes can be rolled back or committed."""
+        self._client.begin_transaction()
+
+    def commit_transaction(self) -> bool:
+        """Accepts the most recent transaction."""
+        return self._client.commit_transaction()
+
+    def rollback_transaction(self) -> bool:
+        """Restores the storyboard to the most recent transaction's start."""
+        return self._client.rollback_transaction()
+
     @property
     def closed(self) -> bool:
         """Whether :meth:`close` has released this generator."""
