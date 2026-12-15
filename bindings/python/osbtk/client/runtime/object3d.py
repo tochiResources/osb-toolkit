@@ -44,7 +44,7 @@ class Object3d:
         """Append a child to a 3D object node and return the updated node.
 
         Args:
-            options: A `Node3d.addChild` request.
+            options: Append a child node to a 3D group node and return the updated node.
 
         Returns:
             The updated 3D node

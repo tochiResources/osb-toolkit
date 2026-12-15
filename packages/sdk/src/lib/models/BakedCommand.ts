@@ -35,7 +35,7 @@ import {
  */
 export interface BakedCommand {
     /**
-     * The end value.
+     * The value at the span end time.
      */
     end: BakedValue;
     /**
@@ -47,7 +47,7 @@ export interface BakedCommand {
      */
     kind: CommandKind;
     /**
-     * The start value.
+     * The value at the span start time.
      */
     start: BakedValue;
     /**

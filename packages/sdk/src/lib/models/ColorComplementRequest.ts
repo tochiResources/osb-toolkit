@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.complement` request.
+ * Return the color with its HSL hue rotated by 180 degrees.
  * @export
  * @interface ColorComplementRequest
  */

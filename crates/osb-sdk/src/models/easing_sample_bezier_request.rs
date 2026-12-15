@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingSampleBezierRequest : A `Easing.sampleBezier` request.
+/// EasingSampleBezierRequest : Sample a cubic-bezier easing curve into a list of values.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingSampleBezierRequest {
     /// The sample count (default `8`).
@@ -37,7 +37,7 @@ pub struct EasingSampleBezierRequest {
 }
 
 impl EasingSampleBezierRequest {
-    /// A `Easing.sampleBezier` request.
+    /// Sample a cubic-bezier easing curve into a list of values.
     pub fn new(x1: f64, x2: f64, y1: f64, y2: f64) -> EasingSampleBezierRequest {
         EasingSampleBezierRequest {
             count: None,

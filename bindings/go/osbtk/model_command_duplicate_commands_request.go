@@ -19,7 +19,7 @@ import (
 // checks if the CommandDuplicateCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandDuplicateCommandsRequest{}
 
-// CommandDuplicateCommandsRequest A `Command.duplicateCommands` request.
+// CommandDuplicateCommandsRequest Clone a command set several times, shifting each copy by an offset in milliseconds.
 type CommandDuplicateCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

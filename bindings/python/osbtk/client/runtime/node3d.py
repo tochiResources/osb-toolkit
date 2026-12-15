@@ -42,7 +42,7 @@ class Node3d:
         """Append a child node to a 3D group node and return the updated node.
 
         Args:
-            options: A `Node3d.addChild` request.
+            options: Append a child node to a 3D group node and return the updated node.
 
         Returns:
             The updated 3D node
@@ -72,7 +72,7 @@ class Node3d:
         """Create an empty 3D group node with an optional name and layer.
 
         Args:
-            layer: The `layer` value.
+            layer: The osu! layer this node writes to.
 
         Returns:
             An empty 3D group node
@@ -84,7 +84,7 @@ class Node3d:
         """Create an empty 3D group node with an optional name and layer.
 
         Args:
-            layer: The `layer` value.
+            layer: The osu! layer this node writes to.
             name: A label for debugging.
 
         Returns:
@@ -130,7 +130,7 @@ class Node3d:
         """Return the 3D node subtree's keyframed time span.
 
         Args:
-            options: A `Node3d.timeRange` request.
+            options: Return the 3D node subtree's keyframed time span.
 
         Returns:
             The node's keyframed span

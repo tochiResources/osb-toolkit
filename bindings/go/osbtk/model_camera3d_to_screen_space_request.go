@@ -19,7 +19,7 @@ import (
 // checks if the Camera3dToScreenSpaceRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Camera3dToScreenSpaceRequest{}
 
-// Camera3dToScreenSpaceRequest A `Camera3d.toScreenSpace` request.
+// Camera3dToScreenSpaceRequest Project a 3D point through the camera into screen-space x, y, depth and w.
 type Camera3dToScreenSpaceRequest struct {
 	// The sampled camera state.
 	Camera Camera3dState `json:"camera"`

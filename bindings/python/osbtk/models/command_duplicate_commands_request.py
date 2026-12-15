@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandDuplicateCommandsRequest(BaseModel):
     """
-    A `Command.duplicateCommands` request.
+    Clone a command set several times, shifting each copy by an offset in milliseconds.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The duplication count.")

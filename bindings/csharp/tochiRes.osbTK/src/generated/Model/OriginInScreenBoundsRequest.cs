@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// An &#x60;Origin.inScreenBounds&#x60; request.
+    /// Check whether a rotated sprite&#39;s bounds intersect the screen.
     /// </summary>
     [DataContract(Name = "OriginInScreenBoundsRequest")]
     public partial class OriginInScreenBoundsRequest : IValidatableObject

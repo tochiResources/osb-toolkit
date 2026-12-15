@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorShadeRequest(BaseModel):
     """
-    A `Color.shade` request.
+    Mix a color toward black by the given weight.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")

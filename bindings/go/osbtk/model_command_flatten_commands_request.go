@@ -19,7 +19,7 @@ import (
 // checks if the CommandFlattenCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandFlattenCommandsRequest{}
 
-// CommandFlattenCommandsRequest A `Command.flattenCommands` request.
+// CommandFlattenCommandsRequest Collapse commands to a single constant span using the chosen flatten mode.
 type CommandFlattenCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

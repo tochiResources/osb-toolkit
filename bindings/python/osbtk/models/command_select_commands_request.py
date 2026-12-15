@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandSelectCommandsRequest(BaseModel):
     """
-    A `Command.selectCommands` request.
+    Select commands matching a kind and/or time range without mutating the input.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The range end.")

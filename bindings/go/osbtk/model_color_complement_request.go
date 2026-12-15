@@ -19,7 +19,7 @@ import (
 // checks if the ColorComplementRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorComplementRequest{}
 
-// ColorComplementRequest A `Color.complement` request.
+// ColorComplementRequest Return the color with its HSL hue rotated by 180 degrees.
 type ColorComplementRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

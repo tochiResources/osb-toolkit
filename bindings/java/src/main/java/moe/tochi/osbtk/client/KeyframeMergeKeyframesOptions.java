@@ -6,7 +6,7 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Keyframe.mergeKeyframes` request.
+ * Blend a second keyframe channel into the first by the requested amount.
  */
 public final class KeyframeMergeKeyframesOptions {
     /**
@@ -14,7 +14,7 @@ public final class KeyframeMergeKeyframesOptions {
      */
     public final Double amount;
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     public final Channel2d channel;
     /**
@@ -22,7 +22,7 @@ public final class KeyframeMergeKeyframesOptions {
      */
     public final List<StoryboardCommand> commands;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     public final StoryboardCommandKind kind;
     /**
@@ -66,7 +66,7 @@ public final class KeyframeMergeKeyframesOptions {
         }
 
         /**
-         * The `channel` value.
+         * The keyframe channel to transform.
          */
         public Builder channel(Channel2d value) {
             this.channel = value;
@@ -82,7 +82,7 @@ public final class KeyframeMergeKeyframesOptions {
         }
 
         /**
-         * The `kind` value.
+         * The command kind for command-based transforms.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

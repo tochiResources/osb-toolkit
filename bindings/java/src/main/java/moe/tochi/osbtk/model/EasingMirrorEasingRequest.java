@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Easing.mirrorEasing&#x60; request.
+ * Mirror an easing about t &#x3D; 0.5 while keeping the endpoints fixed.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class EasingMirrorEasingRequest {

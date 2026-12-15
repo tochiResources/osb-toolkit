@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineScaleRequest : A `Timeline.scale` request.
+/// TimelineScaleRequest : Scale a timeline in time about an anchor by a factor.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineScaleRequest {
     /// The scaling anchor time.
@@ -31,7 +31,7 @@ pub struct TimelineScaleRequest {
 }
 
 impl TimelineScaleRequest {
-    /// A `Timeline.scale` request.
+    /// Scale a timeline in time about an anchor by a factor.
     pub fn new(factor: f64, timeline: models::TimelineTree) -> TimelineScaleRequest {
         TimelineScaleRequest {
             anchor: None,

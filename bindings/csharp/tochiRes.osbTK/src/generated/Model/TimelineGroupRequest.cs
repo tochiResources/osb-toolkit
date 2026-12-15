@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.group&#x60; request.
+    /// Add a child timeline group and return the updated timeline.
     /// </summary>
     [DataContract(Name = "TimelineGroupRequest")]
     public partial class TimelineGroupRequest : IValidatableObject

@@ -27,7 +27,7 @@ func IsSubdivision(value any) bool {
 // Sprite: Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 //
 // ctx: The request context.
-// options: A `Subdivision.sprite` request.
+// options: Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 //
 // returns: The subdivision cells
 func (c *Subdivision) Sprite(ctx context.Context, options osbClient.SubdivisionOptions) (*osbtk.SubdivisionResult, *http.Response, error) {

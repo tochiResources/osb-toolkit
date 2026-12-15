@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.flush` request.
+ * Flatten a timeline tree and resolve every clip to absolute time.
  */
 public final class TimelineFlushOptions {
     /**

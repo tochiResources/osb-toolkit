@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.resampleKeyframes` request.
+ * Resample a keyframe channel to a fixed time step or sample count.
  * @export
  * @interface KeyframeResampleKeyframesRequest
  */

@@ -28,7 +28,7 @@ class Vector3Result(BaseModel):
     """
     A single 3D vector value.
     """ # noqa: E501
-    value: Vector3 = Field(description="The vector value.")
+    value: Vector3 = Field(description="The evaluated 3D vector.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

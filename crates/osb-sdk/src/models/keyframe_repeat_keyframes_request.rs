@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeRepeatKeyframesRequest : A `Keyframe.repeatKeyframes` request.
+/// KeyframeRepeatKeyframesRequest : Repeat a keyframe channel several times across a time span.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeRepeatKeyframesRequest {
     /// The keyframe channel to transform.
@@ -73,7 +73,7 @@ pub struct KeyframeRepeatKeyframesRequest {
 }
 
 impl KeyframeRepeatKeyframesRequest {
-    /// A `Keyframe.repeatKeyframes` request.
+    /// Repeat a keyframe channel several times across a time span.
     pub fn new() -> KeyframeRepeatKeyframesRequest {
         KeyframeRepeatKeyframesRequest {
             channel: None,

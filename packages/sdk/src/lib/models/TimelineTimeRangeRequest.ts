@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.timeRange` request.
+ * Return a timeline's occupied start and end time, or null when empty.
  * @export
  * @interface TimelineTimeRangeRequest
  */

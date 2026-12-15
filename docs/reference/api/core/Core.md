@@ -42,8 +42,8 @@ A named-or-custom easing evaluation request.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `t` | `number` | yes | The normalized time in `0.0..=1.0`. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `cubicBezier` | `CubicBezierEasing | null` | no | The `cubicBezier` value. |
+| `easing` | `Easing | null` | no | A named easing (used when `cubicBezier` is absent). |
+| `cubicBezier` | `CubicBezierEasing | null` | no | A CSS-style cubic-bezier easing. |
 
 ### `getOriginVector`
 

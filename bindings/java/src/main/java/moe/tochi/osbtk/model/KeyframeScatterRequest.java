@@ -50,7 +50,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Keyframe.scatter&#x60; request.
+ * Generate seeded scattered 3D points around a center with a spread.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class KeyframeScatterRequest {

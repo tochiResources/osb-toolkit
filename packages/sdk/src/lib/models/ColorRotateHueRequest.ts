@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.rotateHue` request.
+ * Rotate a color's HSL hue by the given angle in degrees.
  * @export
  * @interface ColorRotateHueRequest
  */

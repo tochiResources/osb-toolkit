@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeRandomizeRequest : A `Keyframe.randomize` request.
+/// KeyframeRandomizeRequest : Add seeded jitter to keyframe values within the requested range and step.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeRandomizeRequest {
     /// The channel axis.
@@ -81,7 +81,7 @@ pub struct KeyframeRandomizeRequest {
 }
 
 impl KeyframeRandomizeRequest {
-    /// A `Keyframe.randomize` request.
+    /// Add seeded jitter to keyframe values within the requested range and step.
     pub fn new() -> KeyframeRandomizeRequest {
         KeyframeRandomizeRequest {
             axis: None,

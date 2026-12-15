@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.mix` request.
+ * Blend two colors using a weighted mix that accounts for alpha.
  */
 public final class ColorMixOptions {
     /**

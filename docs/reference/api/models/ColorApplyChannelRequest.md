@@ -13,7 +13,7 @@
 | **op** | **String** | The named color operation. | [default to null] |
 | **other** | [**Color4**](Color4.md) | The second color for &#x60;mix&#x60;. | [optional] [default to null] |
 | **space** | **String** | The color space. | [optional] [default to null] |
-| **value** | **Double** | The component value. | [optional] [default to null] |
+| **value** | **Double** | The numeric component operand applied to each channel keyframe. | [optional] [default to null] |
 | **weight** | **Double** | The mixing weight. | [optional] [default to null] |
 
 

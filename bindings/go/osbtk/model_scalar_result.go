@@ -21,7 +21,7 @@ var _ MappedNullable = &ScalarResult{}
 
 // ScalarResult A single scalar value.
 type ScalarResult struct {
-	// The value.
+	// The resulting scalar.
 	Value float64 `json:"value"`
 }
 

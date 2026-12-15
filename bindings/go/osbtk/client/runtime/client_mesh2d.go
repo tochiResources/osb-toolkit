@@ -27,7 +27,7 @@ func IsMesh2d(value any) bool {
 // Create: Create a 2D mesh node with optional texture, origin and bitmap size.
 //
 // ctx: The request context.
-// options: A `Mesh2d.create` request.
+// options: Create a 2D mesh node with optional texture, origin and bitmap size.
 //
 // returns: A new 2D mesh node
 func (c *Mesh2d) Create(ctx context.Context, options osbClient.Mesh2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {

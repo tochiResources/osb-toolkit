@@ -49,7 +49,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Node2d.create&#x60; request.
+ * Create an empty 2D group node with an optional name and layer.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Node2dCreateRequest {

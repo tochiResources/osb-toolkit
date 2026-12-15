@@ -83,7 +83,7 @@ export class ImageGen {
      * @param height The canvas height in pixels.
      * @param shapes The shapes to draw, in order.
      * @param output The output file path (its extension selects the format).
-     * @param background The `background` value.
+     * @param background The background colour (default transparent).
      *
      * @returns The rendered image's metadata
      */
@@ -95,7 +95,7 @@ export class ImageGen {
      * @param height The canvas height in pixels.
      * @param shapes The shapes to draw, in order.
      * @param output The output file path (its extension selects the format).
-     * @param background The `background` value.
+     * @param background The background colour (default transparent).
      * @param supersample Render at `n`x and downsample for anti-aliasing (default `1`).
      *
      * @returns The rendered image's metadata

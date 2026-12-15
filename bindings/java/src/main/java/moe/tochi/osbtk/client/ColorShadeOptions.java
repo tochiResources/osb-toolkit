@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.shade` request.
+ * Mix a color toward black by the given weight.
  */
 public final class ColorShadeOptions {
     /**

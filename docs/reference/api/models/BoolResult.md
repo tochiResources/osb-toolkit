@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **value** | **Boolean** | The value. | [default to null] |
+| **value** | **Boolean** | The resulting boolean. | [default to null] |
 
 
 

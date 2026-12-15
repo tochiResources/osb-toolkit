@@ -19,7 +19,7 @@ import (
 // checks if the ColorGradientRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorGradientRequest{}
 
-// ColorGradientRequest A `Color.gradient` request.
+// ColorGradientRequest Sample a multi-stop gradient at a normalized time in the chosen color space.
 type ColorGradientRequest struct {
 	// Whether the gradient repeats.
 	Repeat NullableBool `json:"repeat,omitempty"`

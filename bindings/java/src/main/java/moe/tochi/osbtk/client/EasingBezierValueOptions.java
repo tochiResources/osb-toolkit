@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Easing.bezierValue` request.
+ * Evaluate a cubic-bezier easing curve at normalized time t.
  */
 public final class EasingBezierValueOptions {
     /**

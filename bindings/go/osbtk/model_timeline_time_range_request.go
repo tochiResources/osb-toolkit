@@ -19,7 +19,7 @@ import (
 // checks if the TimelineTimeRangeRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineTimeRangeRequest{}
 
-// TimelineTimeRangeRequest A `Timeline.timeRange` request.
+// TimelineTimeRangeRequest Return a timeline's occupied start and end time, or null when empty.
 type TimelineTimeRangeRequest struct {
 	// The timeline tree.
 	Timeline TimelineTree `json:"timeline"`

@@ -19,7 +19,7 @@ import (
 // checks if the Node3dTimeRangeRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Node3dTimeRangeRequest{}
 
-// Node3dTimeRangeRequest A `Node3d.timeRange` request.
+// Node3dTimeRangeRequest Return the 3D node subtree's keyframed time span.
 type Node3dTimeRangeRequest struct {
 	// The node to inspect.
 	Node Node3dInput `json:"node"`

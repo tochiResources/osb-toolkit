@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class LoopDetectRequest(BaseModel):
     """
-    A `Loop.detect` request.
+    Detect a repeating loop period in a channel or sample sequence.
     """ # noqa: E501
     max_period: Union[StrictFloat, StrictInt] = Field(description="Maximum candidate period.", alias="maxPeriod")
     min_period: Union[StrictFloat, StrictInt] = Field(description="Minimum candidate period.", alias="minPeriod")

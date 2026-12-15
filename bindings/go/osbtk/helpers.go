@@ -143,7 +143,7 @@ func (r HelpersAPICommandsRequest) HelperRequest(helperRequest HelperRequest) He
 	return r
 }
 
-func (r HelpersAPICommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r HelpersAPICommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.commandsExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *HelpersService) Commands(ctx context.Context) HelpersAPICommandsRequest
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *HelpersService) commandsExecute(r HelpersAPICommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *HelpersService) commandsExecute(r HelpersAPICommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelpersService.Commands")

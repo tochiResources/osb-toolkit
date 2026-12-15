@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorInvertRequest : A `Color.invert` request.
+/// ColorInvertRequest : Invert RGB channels while keeping alpha unchanged.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorInvertRequest {
     /// The input color.
@@ -20,7 +20,7 @@ pub struct ColorInvertRequest {
 }
 
 impl ColorInvertRequest {
-    /// A `Color.invert` request.
+    /// Invert RGB channels while keeping alpha unchanged.
     pub fn new(color: models::Color4) -> ColorInvertRequest {
         ColorInvertRequest {
             color: Box::new(color),

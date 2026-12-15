@@ -19,7 +19,7 @@ import (
 // checks if the GeneratorNodeCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GeneratorNodeCreateRequest{}
 
-// GeneratorNodeCreateRequest A `Generator.createNode` request.
+// GeneratorNodeCreateRequest Create a 2D or 3D scene node value of the requested dimension.
 type GeneratorNodeCreateRequest struct {
 	// The scene dimension.
 	Dimension SceneKind `json:"dimension"`

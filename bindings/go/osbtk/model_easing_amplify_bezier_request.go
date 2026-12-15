@@ -19,7 +19,7 @@ import (
 // checks if the EasingAmplifyBezierRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingAmplifyBezierRequest{}
 
-// EasingAmplifyBezierRequest A `Easing.amplifyBezier` request.
+// EasingAmplifyBezierRequest Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 type EasingAmplifyBezierRequest struct {
 	// The amplification amount (default `2`).
 	Amount NullableFloat64 `json:"amount,omitempty"`

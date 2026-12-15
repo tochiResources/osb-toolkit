@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Triangle2d.create&#x60; request.
+    /// Create a 2D triangle node with optional texture, origin and bitmap size.
     /// </summary>
     [DataContract(Name = "Triangle2dCreateRequest")]
     public partial class Triangle2dCreateRequest : IValidatableObject

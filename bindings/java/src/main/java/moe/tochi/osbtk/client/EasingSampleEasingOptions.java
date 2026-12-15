@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Easing;
 import java.util.List;
 
 /**
- * A `Easing.sampleEasing` request.
+ * Sample a named easing function into a list of evenly spaced values.
  */
 public final class EasingSampleEasingOptions {
     /**

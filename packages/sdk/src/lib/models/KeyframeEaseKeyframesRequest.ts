@@ -43,7 +43,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.easeKeyframes` request.
+ * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
  * @export
  * @interface KeyframeEaseKeyframesRequest
  */

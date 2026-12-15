@@ -19,7 +19,7 @@ import (
 // checks if the EasingPingPongEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingPingPongEasingRequest{}
 
-// EasingPingPongEasingRequest A `Easing.pingPongEasing` request.
+// EasingPingPongEasingRequest Run an easing forward over the first half and backward over the second.
 type EasingPingPongEasingRequest struct {
 	// The easing function.
 	Easing Easing `json:"easing"`

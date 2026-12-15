@@ -47,7 +47,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * The result of a generic motion-graphics helper call.
+ * A dynamic motion-graphics helper result whose shape depends on the invoked helper.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class HelperResult {
@@ -65,7 +65,7 @@ public class HelperResult {
   }
 
   /**
-   * The result value.
+   * The raw JSON result value returned by the invoked helper.
    * @return value
    */
   @javax.annotation.Nullable

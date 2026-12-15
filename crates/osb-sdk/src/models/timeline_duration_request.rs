@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineDurationRequest : A `Timeline.duration` request.
+/// TimelineDurationRequest : Return a timeline tree's latest clip end time.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineDurationRequest {
     /// The timeline tree.
@@ -20,7 +20,7 @@ pub struct TimelineDurationRequest {
 }
 
 impl TimelineDurationRequest {
-    /// A `Timeline.duration` request.
+    /// Return a timeline tree's latest clip end time.
     pub fn new(timeline: models::TimelineTree) -> TimelineDurationRequest {
         TimelineDurationRequest {
             timeline: Box::new(timeline),

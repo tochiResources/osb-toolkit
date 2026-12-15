@@ -49,7 +49,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * An &#x60;Origin.resolveAnchor&#x60; request.
+ * Resolve a 2D anchor point relative to an image size and origin.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class OriginResolveAnchorRequest {

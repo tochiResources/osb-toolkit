@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// IntResult : A single 64-bit integer value.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct IntResult {
-    /// The value.
+    /// The resulting integer.
     #[serde(rename = "value")]
     pub value: i64,
 }

@@ -4,11 +4,11 @@ import moe.tochi.osbtk.model.Camera3dKind;
 import java.util.List;
 
 /**
- * A `Camera3d.create` request.
+ * Create an empty 3D camera value of the requested kind.
  */
 public final class Camera3dCreateOptions {
     /**
-     * The `kind` value.
+     * The camera projection (default perspective).
      */
     public final Camera3dKind kind;
 
@@ -32,7 +32,7 @@ public final class Camera3dCreateOptions {
         private Camera3dKind kind;
 
         /**
-         * The `kind` value.
+         * The camera projection (default perspective).
          */
         public Builder kind(Camera3dKind value) {
             this.kind = value;

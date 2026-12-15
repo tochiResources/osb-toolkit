@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class Camera3dCreateRequest(BaseModel):
     """
-    A `Camera3d.create` request.
+    Create an empty 3D camera value of the requested kind.
     """ # noqa: E501
     kind: Optional[Camera3dKind] = Field(default=None, description="The camera projection (default perspective).")
     __properties: ClassVar[List[str]] = ["kind"]

@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class Line3dCreateRequest(BaseModel):
     """
-    A `Line3d.create` request.
+    Create a 3D line node referencing a line texture with optional origin and bitmap size.
     """ # noqa: E501
     bitmap_size: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The texture size used for scale conversion.", alias="bitmapSize")
     origin: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The line anchor origin id (`0..8`).")

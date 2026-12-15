@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Easing.pingPongEasing&#x60; request.
+ * Run an easing forward over the first half and backward over the second.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class EasingPingPongEasingRequest {

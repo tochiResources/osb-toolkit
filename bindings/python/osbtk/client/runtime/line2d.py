@@ -53,7 +53,7 @@ class Line2d:
         Args:
             texturePath: The line texture path.
             bitmapSize: The texture size used for scale conversion.
-            origin: The `origin` value.
+            origin: The line anchor origin.
 
         Returns:
             A new 2D line node
@@ -65,7 +65,7 @@ class Line2d:
         """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
-            options: A `Line2d.create` request.
+            options: Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Returns:
             A new 2D line node

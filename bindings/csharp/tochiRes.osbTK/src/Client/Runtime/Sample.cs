@@ -35,7 +35,7 @@ public sealed class Sample
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The created sample handle</returns>
     public Sample Create(string Path, double Time) =>
         this.Create(new CreateSampleOptions { Path = Path, Time = Time });
 
@@ -45,7 +45,7 @@ public sealed class Sample
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The created sample handle</returns>
     public Sample Create(string Path, double Time, double? Volume) =>
         this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
@@ -56,7 +56,7 @@ public sealed class Sample
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The created sample handle</returns>
     public Sample Create(string Path, double Time, double? Volume, string Layer) =>
         this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
@@ -64,7 +64,7 @@ public sealed class Sample
     /// Create a sound sample on a target layer and return its handle.
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The created sample handle</returns>
     public Sample Create(CreateSampleOptions options)
     {
         var handle = api.Create(new Model.CreateSampleRequest(options.Layer, null, options.Path, options.Time, options.Volume));
@@ -103,7 +103,7 @@ public sealed class Sample
     /// <summary>
     /// Write a sample as its .osb line with optional export settings.
     /// </summary>
-    /// <param name="ExportSettings">The `exportSettings` value.</param>
+    /// <param name="ExportSettings">Optional writer/export settings.</param>
     /// <returns>The sample's `.osb` line</returns>
     public string WriteOsb(Model.ExportSettingsInput ExportSettings) =>
         this.WriteOsb(new SampleWriteOsbOptions { ExportSettings = ExportSettings });

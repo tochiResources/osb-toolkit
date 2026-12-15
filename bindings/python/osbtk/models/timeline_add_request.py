@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineAddRequest(BaseModel):
     """
-    A `Timeline.add` request.
+    Add a keyframe channel clip to a timeline at a start time.
     """ # noqa: E501
     channel: Channel2d = Field(description="The channel to add as a clip.")
     start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The clip start time.")

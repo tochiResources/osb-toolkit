@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Node3d.timeRange&#x60; request.
+ * Return the 3D node subtree&#39;s keyframed time span.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Node3dTimeRangeRequest {

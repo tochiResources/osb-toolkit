@@ -19,7 +19,7 @@ import (
 // checks if the KeyframeEaseKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeEaseKeyframesRequest{}
 
-// KeyframeEaseKeyframesRequest A `Keyframe.easeKeyframes` request.
+// KeyframeEaseKeyframesRequest Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 type KeyframeEaseKeyframesRequest struct {
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`

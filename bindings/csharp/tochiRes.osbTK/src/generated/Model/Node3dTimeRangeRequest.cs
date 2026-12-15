@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Node3d.timeRange&#x60; request.
+    /// Return the 3D node subtree&#39;s keyframed time span.
     /// </summary>
     [DataContract(Name = "Node3dTimeRangeRequest")]
     public partial class Node3dTimeRangeRequest : IValidatableObject

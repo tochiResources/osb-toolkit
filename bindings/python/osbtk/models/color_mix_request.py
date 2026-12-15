@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorMixRequest(BaseModel):
     """
-    A `Color.mix` request.
+    Blend two colors using a weighted mix that accounts for alpha.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     other: Color4 = Field(description="The second color.")

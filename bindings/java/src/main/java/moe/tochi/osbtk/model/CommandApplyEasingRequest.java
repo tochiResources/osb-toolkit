@@ -53,7 +53,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Command.applyEasing&#x60; request.
+ * Re-ease command spans using the requested easing function.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class CommandApplyEasingRequest {

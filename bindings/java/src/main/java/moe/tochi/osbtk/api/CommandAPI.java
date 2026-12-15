@@ -46,7 +46,6 @@ import moe.tochi.osbtk.model.CommandSetEasingRequest;
 import moe.tochi.osbtk.model.CommandShiftCommandsRequest;
 import moe.tochi.osbtk.model.CommandSplitCommandsRequest;
 import moe.tochi.osbtk.model.HelperRequest;
-import moe.tochi.osbtk.model.HelperResult;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -101,7 +100,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.alignCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list aligned to the beat grid and value step </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call alignCommandsCall(@javax.annotation.Nonnull CommandAlignCommandsRequest commandAlignCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -170,7 +169,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.alignCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list aligned to the beat grid and value step </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult alignCommands(@javax.annotation.Nonnull CommandAlignCommandsRequest commandAlignCommandsRequest) throws ApiException {
@@ -188,7 +187,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.alignCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list aligned to the beat grid and value step </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _alignCommandsWithHttpInfo(@javax.annotation.Nonnull CommandAlignCommandsRequest commandAlignCommandsRequest) throws ApiException {
@@ -208,7 +207,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.alignCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list aligned to the beat grid and value step </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call alignCommandsAsync(@javax.annotation.Nonnull CommandAlignCommandsRequest commandAlignCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -228,7 +227,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.applyBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list re-eased with the cubic-bezier curve </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call applyBezierCall(@javax.annotation.Nonnull CommandApplyBezierRequest commandApplyBezierRequest, final ApiCallback _callback) throws ApiException {
@@ -297,7 +296,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.applyBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list re-eased with the cubic-bezier curve </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult applyBezier(@javax.annotation.Nonnull CommandApplyBezierRequest commandApplyBezierRequest) throws ApiException {
@@ -315,7 +314,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.applyBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list re-eased with the cubic-bezier curve </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _applyBezierWithHttpInfo(@javax.annotation.Nonnull CommandApplyBezierRequest commandApplyBezierRequest) throws ApiException {
@@ -335,7 +334,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.applyBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list re-eased with the cubic-bezier curve </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call applyBezierAsync(@javax.annotation.Nonnull CommandApplyBezierRequest commandApplyBezierRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -355,7 +354,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.applyEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list re-eased across the requested spans </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call applyEasingCall(@javax.annotation.Nonnull CommandApplyEasingRequest commandApplyEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -424,7 +423,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.applyEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list re-eased across the requested spans </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult applyEasing(@javax.annotation.Nonnull CommandApplyEasingRequest commandApplyEasingRequest) throws ApiException {
@@ -442,7 +441,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.applyEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list re-eased across the requested spans </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _applyEasingWithHttpInfo(@javax.annotation.Nonnull CommandApplyEasingRequest commandApplyEasingRequest) throws ApiException {
@@ -462,7 +461,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.applyEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list re-eased across the requested spans </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call applyEasingAsync(@javax.annotation.Nonnull CommandApplyEasingRequest commandApplyEasingRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -482,7 +481,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The command helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The transformed command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callCall(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback _callback) throws ApiException {
@@ -545,17 +544,17 @@ public class CommandAPI {
      * Dispatch a raw storyboard command helper by name.
      * Dispatch a raw storyboard command helper by name.
      * @param helperRequest  (required)
-     * @return HelperResult
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The command helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The transformed command list </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult call(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _callWithHttpInfo(helperRequest);
+    public CommandListResult call(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _callWithHttpInfo(helperRequest);
         return localVarResp.getData();
     }
 
@@ -563,18 +562,18 @@ public class CommandAPI {
      * Dispatch a raw storyboard command helper by name.
      * Dispatch a raw storyboard command helper by name.
      * @param helperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The command helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The transformed command list </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _callWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
+    protected ApiResponse<CommandListResult> _callWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
         okhttp3.Call localVarCall = callValidateBeforeCall(helperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -589,13 +588,13 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The command helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The transformed command list </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call callAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call callAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = callValidateBeforeCall(helperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -609,7 +608,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.duplicateCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with duplicated copies appended </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call duplicateCommandsCall(@javax.annotation.Nonnull CommandDuplicateCommandsRequest commandDuplicateCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -678,7 +677,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.duplicateCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with duplicated copies appended </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult duplicateCommands(@javax.annotation.Nonnull CommandDuplicateCommandsRequest commandDuplicateCommandsRequest) throws ApiException {
@@ -696,7 +695,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.duplicateCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with duplicated copies appended </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _duplicateCommandsWithHttpInfo(@javax.annotation.Nonnull CommandDuplicateCommandsRequest commandDuplicateCommandsRequest) throws ApiException {
@@ -716,7 +715,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.duplicateCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with duplicated copies appended </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call duplicateCommandsAsync(@javax.annotation.Nonnull CommandDuplicateCommandsRequest commandDuplicateCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -736,7 +735,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.filterCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list after filtering matches </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call filterCommandsCall(@javax.annotation.Nonnull CommandFilterCommandsRequest commandFilterCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -805,7 +804,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.filterCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list after filtering matches </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult filterCommands(@javax.annotation.Nonnull CommandFilterCommandsRequest commandFilterCommandsRequest) throws ApiException {
@@ -823,7 +822,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.filterCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list after filtering matches </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _filterCommandsWithHttpInfo(@javax.annotation.Nonnull CommandFilterCommandsRequest commandFilterCommandsRequest) throws ApiException {
@@ -843,7 +842,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.filterCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list after filtering matches </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call filterCommandsAsync(@javax.annotation.Nonnull CommandFilterCommandsRequest commandFilterCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -863,7 +862,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.flattenCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands flattened to a constant value or mode </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call flattenCommandsCall(@javax.annotation.Nonnull CommandFlattenCommandsRequest commandFlattenCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -932,7 +931,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.flattenCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands flattened to a constant value or mode </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult flattenCommands(@javax.annotation.Nonnull CommandFlattenCommandsRequest commandFlattenCommandsRequest) throws ApiException {
@@ -950,7 +949,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.flattenCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands flattened to a constant value or mode </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _flattenCommandsWithHttpInfo(@javax.annotation.Nonnull CommandFlattenCommandsRequest commandFlattenCommandsRequest) throws ApiException {
@@ -970,7 +969,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.flattenCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands flattened to a constant value or mode </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call flattenCommandsAsync(@javax.annotation.Nonnull CommandFlattenCommandsRequest commandFlattenCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -990,7 +989,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.mapCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with scalar values mapped </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mapCommandsCall(@javax.annotation.Nonnull CommandMapCommandsRequest commandMapCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -1059,7 +1058,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.mapCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with scalar values mapped </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult mapCommands(@javax.annotation.Nonnull CommandMapCommandsRequest commandMapCommandsRequest) throws ApiException {
@@ -1077,7 +1076,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.mapCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with scalar values mapped </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _mapCommandsWithHttpInfo(@javax.annotation.Nonnull CommandMapCommandsRequest commandMapCommandsRequest) throws ApiException {
@@ -1097,7 +1096,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.mapCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with scalar values mapped </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mapCommandsAsync(@javax.annotation.Nonnull CommandMapCommandsRequest commandMapCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -1117,7 +1116,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.mergeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with adjacent compatible commands merged </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mergeCommandsCall(@javax.annotation.Nonnull CommandMergeCommandsRequest commandMergeCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -1186,7 +1185,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.mergeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with adjacent compatible commands merged </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult mergeCommands(@javax.annotation.Nonnull CommandMergeCommandsRequest commandMergeCommandsRequest) throws ApiException {
@@ -1204,7 +1203,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.mergeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with adjacent compatible commands merged </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _mergeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandMergeCommandsRequest commandMergeCommandsRequest) throws ApiException {
@@ -1224,7 +1223,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.mergeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with adjacent compatible commands merged </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mergeCommandsAsync(@javax.annotation.Nonnull CommandMergeCommandsRequest commandMergeCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -1244,7 +1243,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.quantizeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list quantized in time and value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call quantizeCommandsCall(@javax.annotation.Nonnull CommandQuantizeCommandsRequest commandQuantizeCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -1313,7 +1312,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.quantizeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list quantized in time and value </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult quantizeCommands(@javax.annotation.Nonnull CommandQuantizeCommandsRequest commandQuantizeCommandsRequest) throws ApiException {
@@ -1331,7 +1330,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.quantizeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list quantized in time and value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _quantizeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandQuantizeCommandsRequest commandQuantizeCommandsRequest) throws ApiException {
@@ -1351,7 +1350,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.quantizeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list quantized in time and value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call quantizeCommandsAsync(@javax.annotation.Nonnull CommandQuantizeCommandsRequest commandQuantizeCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -1371,7 +1370,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.randomizeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with seeded value jitter applied </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call randomizeCommandsCall(@javax.annotation.Nonnull CommandRandomizeCommandsRequest commandRandomizeCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -1440,7 +1439,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.randomizeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with seeded value jitter applied </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult randomizeCommands(@javax.annotation.Nonnull CommandRandomizeCommandsRequest commandRandomizeCommandsRequest) throws ApiException {
@@ -1458,7 +1457,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.randomizeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with seeded value jitter applied </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _randomizeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandRandomizeCommandsRequest commandRandomizeCommandsRequest) throws ApiException {
@@ -1478,7 +1477,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.randomizeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with seeded value jitter applied </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call randomizeCommandsAsync(@javax.annotation.Nonnull CommandRandomizeCommandsRequest commandRandomizeCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -1498,7 +1497,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.removeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with matching commands removed </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call removeCommandsCall(@javax.annotation.Nonnull CommandRemoveCommandsRequest commandRemoveCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -1567,7 +1566,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.removeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with matching commands removed </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult removeCommands(@javax.annotation.Nonnull CommandRemoveCommandsRequest commandRemoveCommandsRequest) throws ApiException {
@@ -1585,7 +1584,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.removeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with matching commands removed </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _removeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandRemoveCommandsRequest commandRemoveCommandsRequest) throws ApiException {
@@ -1605,7 +1604,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.removeCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with matching commands removed </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call removeCommandsAsync(@javax.annotation.Nonnull CommandRemoveCommandsRequest commandRemoveCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -1625,7 +1624,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.reverseCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The reversed command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call reverseCommandsCall(@javax.annotation.Nonnull CommandReverseCommandsRequest commandReverseCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -1694,7 +1693,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.reverseCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The reversed command list </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult reverseCommands(@javax.annotation.Nonnull CommandReverseCommandsRequest commandReverseCommandsRequest) throws ApiException {
@@ -1712,7 +1711,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.reverseCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The reversed command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _reverseCommandsWithHttpInfo(@javax.annotation.Nonnull CommandReverseCommandsRequest commandReverseCommandsRequest) throws ApiException {
@@ -1732,7 +1731,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.reverseCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The reversed command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call reverseCommandsAsync(@javax.annotation.Nonnull CommandReverseCommandsRequest commandReverseCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -1752,7 +1751,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.scaleCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands with times scaled around the anchor </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scaleCommandsCall(@javax.annotation.Nonnull CommandScaleCommandsRequest commandScaleCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -1821,7 +1820,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.scaleCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands with times scaled around the anchor </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult scaleCommands(@javax.annotation.Nonnull CommandScaleCommandsRequest commandScaleCommandsRequest) throws ApiException {
@@ -1839,7 +1838,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.scaleCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands with times scaled around the anchor </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _scaleCommandsWithHttpInfo(@javax.annotation.Nonnull CommandScaleCommandsRequest commandScaleCommandsRequest) throws ApiException {
@@ -1859,7 +1858,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.scaleCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands with times scaled around the anchor </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scaleCommandsAsync(@javax.annotation.Nonnull CommandScaleCommandsRequest commandScaleCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -1879,7 +1878,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.selectCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands matching the kind and time filter </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call selectCommandsCall(@javax.annotation.Nonnull CommandSelectCommandsRequest commandSelectCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -1948,7 +1947,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.selectCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands matching the kind and time filter </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult selectCommands(@javax.annotation.Nonnull CommandSelectCommandsRequest commandSelectCommandsRequest) throws ApiException {
@@ -1966,7 +1965,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.selectCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands matching the kind and time filter </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _selectCommandsWithHttpInfo(@javax.annotation.Nonnull CommandSelectCommandsRequest commandSelectCommandsRequest) throws ApiException {
@@ -1986,7 +1985,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.selectCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands matching the kind and time filter </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call selectCommandsAsync(@javax.annotation.Nonnull CommandSelectCommandsRequest commandSelectCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -2006,7 +2005,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.setEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with the easing updated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setEasingCall(@javax.annotation.Nonnull CommandSetEasingRequest commandSetEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -2075,7 +2074,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.setEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with the easing updated </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult setEasing(@javax.annotation.Nonnull CommandSetEasingRequest commandSetEasingRequest) throws ApiException {
@@ -2093,7 +2092,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.setEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with the easing updated </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _setEasingWithHttpInfo(@javax.annotation.Nonnull CommandSetEasingRequest commandSetEasingRequest) throws ApiException {
@@ -2113,7 +2112,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.setEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list with the easing updated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setEasingAsync(@javax.annotation.Nonnull CommandSetEasingRequest commandSetEasingRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -2133,7 +2132,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.shiftCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands with start and end times shifted </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call shiftCommandsCall(@javax.annotation.Nonnull CommandShiftCommandsRequest commandShiftCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -2202,7 +2201,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.shiftCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands with start and end times shifted </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult shiftCommands(@javax.annotation.Nonnull CommandShiftCommandsRequest commandShiftCommandsRequest) throws ApiException {
@@ -2220,7 +2219,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.shiftCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands with start and end times shifted </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _shiftCommandsWithHttpInfo(@javax.annotation.Nonnull CommandShiftCommandsRequest commandShiftCommandsRequest) throws ApiException {
@@ -2240,7 +2239,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.shiftCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The commands with start and end times shifted </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call shiftCommandsAsync(@javax.annotation.Nonnull CommandShiftCommandsRequest commandShiftCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
@@ -2260,7 +2259,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.splitCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list split at the requested time </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call splitCommandsCall(@javax.annotation.Nonnull CommandSplitCommandsRequest commandSplitCommandsRequest, final ApiCallback _callback) throws ApiException {
@@ -2329,7 +2328,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.splitCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list split at the requested time </td><td>  -  </td></tr>
      </table>
      */
     public CommandListResult splitCommands(@javax.annotation.Nonnull CommandSplitCommandsRequest commandSplitCommandsRequest) throws ApiException {
@@ -2347,7 +2346,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.splitCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list split at the requested time </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<CommandListResult> _splitCommandsWithHttpInfo(@javax.annotation.Nonnull CommandSplitCommandsRequest commandSplitCommandsRequest) throws ApiException {
@@ -2367,7 +2366,7 @@ public class CommandAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Command.splitCommands helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command list split at the requested time </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call splitCommandsAsync(@javax.annotation.Nonnull CommandSplitCommandsRequest commandSplitCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {

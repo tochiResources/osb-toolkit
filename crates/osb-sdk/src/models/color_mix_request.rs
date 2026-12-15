@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorMixRequest : A `Color.mix` request.
+/// ColorMixRequest : Blend two colors using a weighted mix that accounts for alpha.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorMixRequest {
     /// The input color.
@@ -39,7 +39,7 @@ pub struct ColorMixRequest {
 }
 
 impl ColorMixRequest {
-    /// A `Color.mix` request.
+    /// Blend two colors using a weighted mix that accounts for alpha.
     pub fn new(color: models::Color4, other: models::Color4) -> ColorMixRequest {
         ColorMixRequest {
             color: Box::new(color),

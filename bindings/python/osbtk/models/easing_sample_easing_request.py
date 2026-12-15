@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingSampleEasingRequest(BaseModel):
     """
-    A `Easing.sampleEasing` request.
+    Sample a named easing function into a list of evenly spaced values.
     """ # noqa: E501
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sample count (default `8`).")
     easing: Easing = Field(description="The easing function.")

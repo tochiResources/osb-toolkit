@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Keyframe.pulse&#x60; request.
+    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
     /// </summary>
     [DataContract(Name = "KeyframePulseRequest")]
     public partial class KeyframePulseRequest : IValidatableObject

@@ -78,7 +78,7 @@ pub struct MeshFaceInput {
 pub struct Keyframe1 {
     /// The keyframe time in milliseconds.
     pub time: f64,
-    /// The value.
+    /// The scalar keyframe value.
     pub value: f64,
 }
 
@@ -513,9 +513,9 @@ pub struct BakedCommand {
     pub start_time: f64,
     /// The span end time.
     pub end_time: f64,
-    /// The start value.
+    /// The value at the span start time.
     pub start: BakedValue,
-    /// The end value.
+    /// The value at the span end time.
     pub end: BakedValue,
 }
 

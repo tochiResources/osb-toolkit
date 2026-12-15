@@ -89,12 +89,12 @@ public sealed class BeatmapNameOptions
 }
 
 /// <summary>
-/// A `Beatmap.*` value query.
+/// A timing query against a beatmap model.
 /// </summary>
 public sealed class BeatmapTimeOptions
 {
     /// <summary>
-    /// The beatmap value.
+    /// The beatmap model whose timing is queried.
     /// </summary>
     public Beatmap Beatmap { get; set; }
 
@@ -105,7 +105,7 @@ public sealed class BeatmapTimeOptions
 }
 
 /// <summary>
-/// A value request carrying a beatmap.
+/// A request that carries a beatmap model for property inspection.
 /// </summary>
 public sealed class BeatmapValueOptions
 {
@@ -153,18 +153,18 @@ public sealed class Camera2dStateOptions
 }
 
 /// <summary>
-/// A `Camera3d.create` request.
+/// Create an empty 3D camera value of the requested kind.
 /// </summary>
 public sealed class Camera3dCreateOptions
 {
     /// <summary>
-    /// The `kind` value.
+    /// The camera projection (default perspective).
     /// </summary>
     public Camera3dKind? Kind { get; set; }
 }
 
 /// <summary>
-/// A `Camera3d.linearizeZ` request.
+/// Linearize a normalized device depth value through the camera's clip planes.
 /// </summary>
 public sealed class Camera3dLinearizeZOptions
 {
@@ -180,7 +180,7 @@ public sealed class Camera3dLinearizeZOptions
 }
 
 /// <summary>
-/// A `Camera3d.opacityAt` request.
+/// Evaluate the camera's near/far distance fade opacity at a depth.
 /// </summary>
 public sealed class Camera3dOpacityAtOptions
 {
@@ -212,7 +212,7 @@ public sealed class Camera3dStateOptions
 }
 
 /// <summary>
-/// A `Camera3d.toScreenSpace` request.
+/// Project a 3D point through the camera into screen-space x, y, depth and w.
 /// </summary>
 public sealed class Camera3dToScreenSpaceOptions
 {
@@ -233,7 +233,7 @@ public sealed class Camera3dToScreenSpaceOptions
 }
 
 /// <summary>
-/// A `Color.adjustHue` request.
+/// Rotate a color's HSL hue by the given angle in degrees.
 /// </summary>
 public sealed class ColorAdjustHueOptions
 {
@@ -249,7 +249,7 @@ public sealed class ColorAdjustHueOptions
 }
 
 /// <summary>
-/// A `Color.applyChannel` request.
+/// Apply a named color operation to every keyframe in a color channel.
 /// </summary>
 public sealed class ColorApplyChannelOptions
 {
@@ -284,7 +284,7 @@ public sealed class ColorApplyChannelOptions
     public string Op { get; set; }
 
     /// <summary>
-    /// The `other` value.
+    /// The second color for `mix`.
     /// </summary>
     public Color4 Other { get; set; }
 
@@ -294,7 +294,7 @@ public sealed class ColorApplyChannelOptions
     public string Space { get; set; }
 
     /// <summary>
-    /// The component value.
+    /// The numeric component operand applied to each channel keyframe.
     /// </summary>
     public double? Value { get; set; }
 
@@ -305,7 +305,7 @@ public sealed class ColorApplyChannelOptions
 }
 
 /// <summary>
-/// A `Color.apply` request.
+/// Apply a named color operation to a single color.
 /// </summary>
 public sealed class ColorApplyOptions
 {
@@ -340,7 +340,7 @@ public sealed class ColorApplyOptions
     public string Op { get; set; }
 
     /// <summary>
-    /// The `other` value.
+    /// The second color for `mix`.
     /// </summary>
     public Color4 Other { get; set; }
 
@@ -350,7 +350,7 @@ public sealed class ColorApplyOptions
     public string Space { get; set; }
 
     /// <summary>
-    /// The component value.
+    /// The numeric component operand for the color operation.
     /// </summary>
     public double? Value { get; set; }
 
@@ -361,7 +361,7 @@ public sealed class ColorApplyOptions
 }
 
 /// <summary>
-/// A `Color.complement` request.
+/// Return the color with its HSL hue rotated by 180 degrees.
 /// </summary>
 public sealed class ColorComplementOptions
 {
@@ -372,7 +372,7 @@ public sealed class ColorComplementOptions
 }
 
 /// <summary>
-/// A `Color.darken` request.
+/// Reduce a color's HSL lightness by the given amount.
 /// </summary>
 public sealed class ColorDarkenOptions
 {
@@ -388,7 +388,7 @@ public sealed class ColorDarkenOptions
 }
 
 /// <summary>
-/// A `Color.desaturate` request.
+/// Reduce a color's HSL saturation by the given amount.
 /// </summary>
 public sealed class ColorDesaturateOptions
 {
@@ -404,7 +404,7 @@ public sealed class ColorDesaturateOptions
 }
 
 /// <summary>
-/// A `Color.fadeIn` request.
+/// Raise a color's alpha channel by the given amount.
 /// </summary>
 public sealed class ColorFadeInOptions
 {
@@ -420,7 +420,7 @@ public sealed class ColorFadeInOptions
 }
 
 /// <summary>
-/// A `Color.fadeOut` request.
+/// Lower a color's alpha channel by the given amount.
 /// </summary>
 public sealed class ColorFadeOutOptions
 {
@@ -436,7 +436,7 @@ public sealed class ColorFadeOutOptions
 }
 
 /// <summary>
-/// A `Color.fade` request.
+/// Set a color's alpha channel to the given alpha value.
 /// </summary>
 public sealed class ColorFadeOptions
 {
@@ -452,7 +452,7 @@ public sealed class ColorFadeOptions
 }
 
 /// <summary>
-/// A `Color.fromSpace` request.
+/// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 /// </summary>
 public sealed class ColorFromSpaceOptions
 {
@@ -468,7 +468,7 @@ public sealed class ColorFromSpaceOptions
 }
 
 /// <summary>
-/// A `Color.gradientChannel` request.
+/// Build a color keyframe channel by sampling a gradient across a time range.
 /// </summary>
 public sealed class ColorGradientChannelOptions
 {
@@ -504,7 +504,7 @@ public sealed class ColorGradientChannelOptions
 }
 
 /// <summary>
-/// A `Color.gradient` request.
+/// Sample a multi-stop gradient at a normalized time in the chosen color space.
 /// </summary>
 public sealed class ColorGradientOptions
 {
@@ -530,7 +530,7 @@ public sealed class ColorGradientOptions
 }
 
 /// <summary>
-/// A `Color.grayscale` request.
+/// Drop HSL saturation to zero while preserving lightness and alpha.
 /// </summary>
 public sealed class ColorGrayscaleOptions
 {
@@ -541,7 +541,7 @@ public sealed class ColorGrayscaleOptions
 }
 
 /// <summary>
-/// A `Color.invert` request.
+/// Invert RGB channels while keeping alpha unchanged.
 /// </summary>
 public sealed class ColorInvertOptions
 {
@@ -552,7 +552,7 @@ public sealed class ColorInvertOptions
 }
 
 /// <summary>
-/// A `Color.lighten` request.
+/// Raise a color's HSL lightness by the given amount.
 /// </summary>
 public sealed class ColorLightenOptions
 {
@@ -568,7 +568,7 @@ public sealed class ColorLightenOptions
 }
 
 /// <summary>
-/// A `Color.mix` request.
+/// Blend two colors using a weighted mix that accounts for alpha.
 /// </summary>
 public sealed class ColorMixOptions
 {
@@ -594,7 +594,7 @@ public sealed class ColorMixOptions
 }
 
 /// <summary>
-/// A `Color.offsetChannel` request.
+/// Offset every keyframe in a color channel by a per-component delta.
 /// </summary>
 public sealed class ColorOffsetChannelOptions
 {
@@ -615,7 +615,7 @@ public sealed class ColorOffsetChannelOptions
 }
 
 /// <summary>
-/// A `Color.offset` request.
+/// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 /// </summary>
 public sealed class ColorOffsetOptions
 {
@@ -636,7 +636,7 @@ public sealed class ColorOffsetOptions
 }
 
 /// <summary>
-/// A `Color.opacify` request.
+/// Increase a color's alpha channel by the given amount.
 /// </summary>
 public sealed class ColorOpacifyOptions
 {
@@ -652,7 +652,7 @@ public sealed class ColorOpacifyOptions
 }
 
 /// <summary>
-/// A `Color.randomizeChannel` request.
+/// Jitter every keyframe of a color channel within seeded per-component ranges.
 /// </summary>
 public sealed class ColorRandomizeChannelOptions
 {
@@ -683,7 +683,7 @@ public sealed class ColorRandomizeChannelOptions
 }
 
 /// <summary>
-/// A `Color.randomize` request.
+/// Jitter a color's components within seeded per-component ranges in the chosen space.
 /// </summary>
 public sealed class ColorRandomizeOptions
 {
@@ -714,7 +714,7 @@ public sealed class ColorRandomizeOptions
 }
 
 /// <summary>
-/// A `Color.rotateHue` request.
+/// Rotate a color's HSL hue by the given angle in degrees.
 /// </summary>
 public sealed class ColorRotateHueOptions
 {
@@ -730,7 +730,7 @@ public sealed class ColorRotateHueOptions
 }
 
 /// <summary>
-/// A `Color.saturate` request.
+/// Raise a color's HSL saturation by the given amount.
 /// </summary>
 public sealed class ColorSaturateOptions
 {
@@ -746,7 +746,7 @@ public sealed class ColorSaturateOptions
 }
 
 /// <summary>
-/// A `Color.scaleChannel` request.
+/// Multiply every keyframe of a color channel by a per-component factor.
 /// </summary>
 public sealed class ColorScaleChannelOptions
 {
@@ -767,7 +767,7 @@ public sealed class ColorScaleChannelOptions
 }
 
 /// <summary>
-/// A `Color.scale` request.
+/// Multiply a color's components by a per-component factor in the chosen color space.
 /// </summary>
 public sealed class ColorScaleOptions
 {
@@ -788,7 +788,7 @@ public sealed class ColorScaleOptions
 }
 
 /// <summary>
-/// A `Color.setComponent` request.
+/// Replace one component of a color in the chosen color space.
 /// </summary>
 public sealed class ColorSetComponentOptions
 {
@@ -814,7 +814,7 @@ public sealed class ColorSetComponentOptions
 }
 
 /// <summary>
-/// A `Color.shade` request.
+/// Mix a color toward black by the given weight.
 /// </summary>
 public sealed class ColorShadeOptions
 {
@@ -835,7 +835,7 @@ public sealed class ColorShadeOptions
 }
 
 /// <summary>
-/// A `Color.tint` request.
+/// Mix a color toward white by the given weight.
 /// </summary>
 public sealed class ColorTintOptions
 {
@@ -856,7 +856,7 @@ public sealed class ColorTintOptions
 }
 
 /// <summary>
-/// A `Color.toSpace` request.
+/// Convert a color to an (x, y, z, w) tuple in the chosen color space.
 /// </summary>
 public sealed class ColorToSpaceOptions
 {
@@ -872,7 +872,7 @@ public sealed class ColorToSpaceOptions
 }
 
 /// <summary>
-/// A `Color.transparentize` request.
+/// Decrease a color's alpha channel by the given amount.
 /// </summary>
 public sealed class ColorTransparentizeOptions
 {
@@ -888,7 +888,7 @@ public sealed class ColorTransparentizeOptions
 }
 
 /// <summary>
-/// A `Color.withAlpha` request.
+/// Return a color with its alpha channel set to the given value.
 /// </summary>
 public sealed class ColorWithAlphaOptions
 {
@@ -904,7 +904,7 @@ public sealed class ColorWithAlphaOptions
 }
 
 /// <summary>
-/// A `Command.alignCommands` request.
+/// Snap command times to a beat grid and quantize scalar values to a step.
 /// </summary>
 public sealed class CommandAlignCommandsOptions
 {
@@ -935,7 +935,7 @@ public sealed class CommandAlignCommandsOptions
 }
 
 /// <summary>
-/// A `Command.applyBezier` request.
+/// Re-ease command spans using a cubic-bezier control curve.
 /// </summary>
 public sealed class CommandApplyBezierOptions
 {
@@ -976,7 +976,7 @@ public sealed class CommandApplyBezierOptions
 }
 
 /// <summary>
-/// A `Command.applyEasing` request.
+/// Re-ease command spans using the requested easing function.
 /// </summary>
 public sealed class CommandApplyEasingOptions
 {
@@ -1002,7 +1002,7 @@ public sealed class CommandApplyEasingOptions
 }
 
 /// <summary>
-/// A `Command.duplicateCommands` request.
+/// Clone a command set several times, shifting each copy by an offset in milliseconds.
 /// </summary>
 public sealed class CommandDuplicateCommandsOptions
 {
@@ -1023,7 +1023,7 @@ public sealed class CommandDuplicateCommandsOptions
 }
 
 /// <summary>
-/// A `Command.filterCommands` request.
+/// Keep only commands matching the kind or time range.
 /// </summary>
 public sealed class CommandFilterCommandsOptions
 {
@@ -1038,7 +1038,7 @@ public sealed class CommandFilterCommandsOptions
     public double? End { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// A command kind filter.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -1049,7 +1049,7 @@ public sealed class CommandFilterCommandsOptions
 }
 
 /// <summary>
-/// A `Command.flattenCommands` request.
+/// Collapse commands to a single constant span using the chosen flatten mode.
 /// </summary>
 public sealed class CommandFlattenCommandsOptions
 {
@@ -1059,7 +1059,7 @@ public sealed class CommandFlattenCommandsOptions
     public List<StoryboardCommand> Commands { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// A command kind filter.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -1075,7 +1075,7 @@ public sealed class CommandFlattenCommandsOptions
 }
 
 /// <summary>
-/// A `Command.mapCommands` request.
+/// Map scalar command values through a scale and offset transform.
 /// </summary>
 public sealed class CommandMapCommandsOptions
 {
@@ -1096,7 +1096,7 @@ public sealed class CommandMapCommandsOptions
 }
 
 /// <summary>
-/// A `Command.mergeCommands` request.
+/// Merge adjacent continuous commands of the same kind within a tolerance.
 /// </summary>
 public sealed class CommandMergeCommandsOptions
 {
@@ -1112,7 +1112,7 @@ public sealed class CommandMergeCommandsOptions
 }
 
 /// <summary>
-/// A `Command.quantizeCommands` request.
+/// Round command times and scalar values to the requested steps.
 /// </summary>
 public sealed class CommandQuantizeCommandsOptions
 {
@@ -1133,7 +1133,7 @@ public sealed class CommandQuantizeCommandsOptions
 }
 
 /// <summary>
-/// A `Command.randomizeCommands` request.
+/// Add seeded jitter to command endpoint values within a range.
 /// </summary>
 public sealed class CommandRandomizeCommandsOptions
 {
@@ -1159,7 +1159,7 @@ public sealed class CommandRandomizeCommandsOptions
 }
 
 /// <summary>
-/// A `Command.removeCommands` request.
+/// Remove commands matching the kind or time range.
 /// </summary>
 public sealed class CommandRemoveCommandsOptions
 {
@@ -1174,7 +1174,7 @@ public sealed class CommandRemoveCommandsOptions
     public double? End { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// A command kind filter.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -1191,7 +1191,7 @@ public sealed class CommandRemoveCommandsOptions
 public sealed class CommandOptions
 {
     /// <summary>
-    /// The `cubicBezier` value.
+    /// An optional CSS-style cubic-bezier custom easing.
     /// </summary>
     public CubicBezierEasing CubicBezier { get; set; }
 
@@ -1211,7 +1211,7 @@ public sealed class CommandOptions
     public double EndTime { get; set; }
 
     /// <summary>
-    /// The `endValue` value.
+    /// A typed end value (preferred over the legacy raw `end` field).
     /// </summary>
     public CommandValue EndValue { get; set; }
 
@@ -1223,7 +1223,7 @@ public sealed class CommandOptions
     public string Kind { get; set; }
 
     /// <summary>
-    /// The `parameter` value.
+    /// The parameter kind for a `parameter` command.
     /// </summary>
     public ParameterType? Parameter { get; set; }
 
@@ -1238,13 +1238,13 @@ public sealed class CommandOptions
     public double StartTime { get; set; }
 
     /// <summary>
-    /// The `startValue` value.
+    /// A typed start value (preferred over the legacy raw `start` field).
     /// </summary>
     public CommandValue StartValue { get; set; }
 }
 
 /// <summary>
-/// A `Command.reverseCommands` request.
+/// Reverse command order and values in time about a span.
 /// </summary>
 public sealed class CommandReverseCommandsOptions
 {
@@ -1265,7 +1265,7 @@ public sealed class CommandReverseCommandsOptions
 }
 
 /// <summary>
-/// A `Command.scaleCommands` request.
+/// Scale command times about an anchor by a factor.
 /// </summary>
 public sealed class CommandScaleCommandsOptions
 {
@@ -1286,7 +1286,7 @@ public sealed class CommandScaleCommandsOptions
 }
 
 /// <summary>
-/// A `Command.selectCommands` request.
+/// Select commands matching a kind and/or time range without mutating the input.
 /// </summary>
 public sealed class CommandSelectCommandsOptions
 {
@@ -1301,7 +1301,7 @@ public sealed class CommandSelectCommandsOptions
     public double? End { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// A command kind filter.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -1312,7 +1312,7 @@ public sealed class CommandSelectCommandsOptions
 }
 
 /// <summary>
-/// A `Command.setEasing` request.
+/// Set the easing function on every command in the set.
 /// </summary>
 public sealed class CommandSetEasingOptions
 {
@@ -1328,7 +1328,7 @@ public sealed class CommandSetEasingOptions
 }
 
 /// <summary>
-/// A `Command.shiftCommands` request.
+/// Shift every command's start and end time by a delta in milliseconds.
 /// </summary>
 public sealed class CommandShiftCommandsOptions
 {
@@ -1344,7 +1344,7 @@ public sealed class CommandShiftCommandsOptions
 }
 
 /// <summary>
-/// A `Command.splitCommands` request.
+/// Split commands spanning a time into two linear pieces.
 /// </summary>
 public sealed class CommandSplitCommandsOptions
 {
@@ -1360,12 +1360,12 @@ public sealed class CommandSplitCommandsOptions
 }
 
 /// <summary>
-/// A `ControlPoint.*` value query.
+/// A property query against a control point.
 /// </summary>
 public sealed class ControlPointValueOptions
 {
     /// <summary>
-    /// The control point value.
+    /// The control point whose properties are queried.
     /// </summary>
     public ControlPoint ControlPoint { get; set; }
 }
@@ -1458,7 +1458,7 @@ public sealed class CreateSpriteOptions
     public string Path { get; set; }
 
     /// <summary>
-    /// The `position` value.
+    /// The initial position; omitted means the sprite's default.
     /// </summary>
     public Vector2 Position { get; set; }
 }
@@ -1571,7 +1571,7 @@ public sealed class DiagnoseStoryboardOptions
 }
 
 /// <summary>
-/// A `Beatmap.difficultyRange` request.
+/// Scale a difficulty setting between min, mid and max across difficulty 0..10.
 /// </summary>
 public sealed class DifficultyRangeOptions
 {
@@ -1597,7 +1597,7 @@ public sealed class DifficultyRangeOptions
 }
 
 /// <summary>
-/// A `Easing.amplifyBezier` request.
+/// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 /// </summary>
 public sealed class EasingAmplifyBezierOptions
 {
@@ -1633,7 +1633,7 @@ public sealed class EasingAmplifyBezierOptions
 }
 
 /// <summary>
-/// A `Easing.amplifyEasing` request.
+/// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 /// </summary>
 public sealed class EasingAmplifyEasingOptions
 {
@@ -1654,7 +1654,7 @@ public sealed class EasingAmplifyEasingOptions
 }
 
 /// <summary>
-/// A `Easing.bezierValue` request.
+/// Evaluate a cubic-bezier easing curve at normalized time t.
 /// </summary>
 public sealed class EasingBezierValueOptions
 {
@@ -1685,7 +1685,7 @@ public sealed class EasingBezierValueOptions
 }
 
 /// <summary>
-/// A `Easing.blendEasing` request.
+/// Blend the outputs of two easing functions by an amount in 0..1.
 /// </summary>
 public sealed class EasingBlendEasingOptions
 {
@@ -1711,7 +1711,7 @@ public sealed class EasingBlendEasingOptions
 }
 
 /// <summary>
-/// A `Easing.composeEasing` request.
+/// Compose two easing functions as outer(inner(t)).
 /// </summary>
 public sealed class EasingComposeEasingOptions
 {
@@ -1732,7 +1732,7 @@ public sealed class EasingComposeEasingOptions
 }
 
 /// <summary>
-/// A `Easing.mirrorEasing` request.
+/// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 /// </summary>
 public sealed class EasingMirrorEasingOptions
 {
@@ -1748,7 +1748,7 @@ public sealed class EasingMirrorEasingOptions
 }
 
 /// <summary>
-/// A `Easing.pingPongEasing` request.
+/// Run an easing forward over the first half and backward over the second.
 /// </summary>
 public sealed class EasingPingPongEasingOptions
 {
@@ -1764,7 +1764,7 @@ public sealed class EasingPingPongEasingOptions
 }
 
 /// <summary>
-/// A `Easing.remapEasing` request.
+/// Evaluate a piecewise easing remap defined by segments.
 /// </summary>
 public sealed class EasingRemapEasingOptions
 {
@@ -1780,7 +1780,7 @@ public sealed class EasingRemapEasingOptions
 }
 
 /// <summary>
-/// A `Easing.repeatEasing` request.
+/// Tile an easing function a number of times across normalized time.
 /// </summary>
 public sealed class EasingRepeatEasingOptions
 {
@@ -1801,7 +1801,7 @@ public sealed class EasingRepeatEasingOptions
 }
 
 /// <summary>
-/// A `Easing.reverseEasing` request.
+/// Time-reverse an easing function while keeping the endpoints fixed.
 /// </summary>
 public sealed class EasingReverseEasingOptions
 {
@@ -1817,7 +1817,7 @@ public sealed class EasingReverseEasingOptions
 }
 
 /// <summary>
-/// A `Easing.sampleBezier` request.
+/// Sample a cubic-bezier easing curve into a list of values.
 /// </summary>
 public sealed class EasingSampleBezierOptions
 {
@@ -1848,7 +1848,7 @@ public sealed class EasingSampleBezierOptions
 }
 
 /// <summary>
-/// A `Easing.sampleEasing` request.
+/// Sample a named easing function into a list of evenly spaced values.
 /// </summary>
 public sealed class EasingSampleEasingOptions
 {
@@ -1864,7 +1864,7 @@ public sealed class EasingSampleEasingOptions
 }
 
 /// <summary>
-/// A `Easing.staggerEasing` request.
+/// Return the stagger offset for an element index and step.
 /// </summary>
 public sealed class EasingStaggerEasingOptions
 {
@@ -1880,7 +1880,7 @@ public sealed class EasingStaggerEasingOptions
 }
 
 /// <summary>
-/// A `Easing.stretchEasing` request.
+/// Evaluate an easing over a subrange by remapping normalized time before applying it.
 /// </summary>
 public sealed class EasingStretchEasingOptions
 {
@@ -1911,12 +1911,12 @@ public sealed class EasingStretchEasingOptions
 public sealed class EasingValueOptions
 {
     /// <summary>
-    /// The `cubicBezier` value.
+    /// A CSS-style cubic-bezier easing.
     /// </summary>
     public CubicBezierEasing CubicBezier { get; set; }
 
     /// <summary>
-    /// The `easing` value.
+    /// A named easing (used when `cubicBezier` is absent).
     /// </summary>
     public Easing? Easing { get; set; }
 
@@ -1994,7 +1994,7 @@ public sealed class EncodeVideoOptions
 public sealed class ExportOsbOptions
 {
     /// <summary>
-    /// The `exportSettings` value.
+    /// Optional writer/export settings.
     /// </summary>
     public ExportSettingsInput ExportSettings { get; set; }
 
@@ -2021,7 +2021,7 @@ public sealed class ExportOsuOptions
 public sealed class ExportStoryboardOptions
 {
     /// <summary>
-    /// The `exportSettings` value.
+    /// Optional writer/export settings.
     /// </summary>
     public ExportSettingsInput ExportSettings { get; set; }
 
@@ -2125,7 +2125,7 @@ public sealed class FftOptions
     public double? Cutoff { get; set; }
 
     /// <summary>
-    /// The `easing` value.
+    /// The easing applied across the bins.
     /// </summary>
     public Easing? Easing { get; set; }
 
@@ -2187,7 +2187,7 @@ public sealed class FitOptions
 }
 
 /// <summary>
-/// A `Generator.createCamera` request.
+/// Create a 2D or 3D camera reference value for use in a scene.
 /// </summary>
 public sealed class GeneratorCameraCreateOptions
 {
@@ -2197,7 +2197,7 @@ public sealed class GeneratorCameraCreateOptions
     public SceneKind Dimension { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The 3D projection kind (ignored for 2D cameras).
     /// </summary>
     public Camera3dKind? Kind { get; set; }
 }
@@ -2244,7 +2244,7 @@ public sealed class GeneratorContextOptions
 }
 
 /// <summary>
-/// A `Generator.createGroup` request.
+/// Create an anonymous nested child group beneath the specified parent layer or group.
 /// </summary>
 public sealed class GeneratorGroupOptions
 {
@@ -2255,7 +2255,7 @@ public sealed class GeneratorGroupOptions
 }
 
 /// <summary>
-/// A `Generator.createNode` request.
+/// Create a 2D or 3D scene node value of the requested dimension.
 /// </summary>
 public sealed class GeneratorNodeCreateOptions
 {
@@ -2265,7 +2265,7 @@ public sealed class GeneratorNodeCreateOptions
     public SceneKind Dimension { get; set; }
 
     /// <summary>
-    /// The `layer` value.
+    /// The osu! layer.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -2276,7 +2276,7 @@ public sealed class GeneratorNodeCreateOptions
 }
 
 /// <summary>
-/// A `Generator.createSprite` request.
+/// Create a 2D or 3D sprite node value of the requested dimension.
 /// </summary>
 public sealed class GeneratorSpriteCreateOptions
 {
@@ -2291,7 +2291,7 @@ public sealed class GeneratorSpriteCreateOptions
     public SceneKind Dimension { get; set; }
 
     /// <summary>
-    /// The `origin` value.
+    /// The 2D anchor origin (used for `scene2d`).
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 
@@ -2317,7 +2317,7 @@ public sealed class GetFftOptions
     public double? Cutoff { get; set; }
 
     /// <summary>
-    /// The `easing` value.
+    /// The easing applied across the bins.
     /// </summary>
     public Easing? Easing { get; set; }
 
@@ -2401,12 +2401,12 @@ public sealed class GroupAddIndexOptions
 public sealed class GroupBoundsOptions
 {
     /// <summary>
-    /// The `bounds` value.
+    /// A custom storyboard bounds rectangle (defaults to the widescreen area).
     /// </summary>
     public Box2 Bounds { get; set; }
 
     /// <summary>
-    /// The `originOffset` value.
+    /// An additional origin offset in texture pixels.
     /// </summary>
     public Vector2 OriginOffset { get; set; }
 
@@ -2485,7 +2485,7 @@ public sealed class GroupClearOptions
 public sealed class GroupCommandOptions
 {
     /// <summary>
-    /// The `cubicBezier` value.
+    /// An optional CSS-style cubic-bezier custom easing.
     /// </summary>
     public CubicBezierEasing CubicBezier { get; set; }
 
@@ -2505,7 +2505,7 @@ public sealed class GroupCommandOptions
     public double EndTime { get; set; }
 
     /// <summary>
-    /// The `endValue` value.
+    /// A typed end value (preferred over the legacy raw `end` field).
     /// </summary>
     public CommandValue EndValue { get; set; }
 
@@ -2517,7 +2517,7 @@ public sealed class GroupCommandOptions
     public string Kind { get; set; }
 
     /// <summary>
-    /// The `parameter` value.
+    /// The parameter kind for a `parameter` command.
     /// </summary>
     public ParameterType? Parameter { get; set; }
 
@@ -2532,7 +2532,7 @@ public sealed class GroupCommandOptions
     public double StartTime { get; set; }
 
     /// <summary>
-    /// The `startValue` value.
+    /// A typed start value (preferred over the legacy raw `start` field).
     /// </summary>
     public CommandValue StartValue { get; set; }
 }
@@ -2548,12 +2548,12 @@ public sealed class GroupInitialStateOptions
     public bool? Additive { get; set; }
 
     /// <summary>
-    /// The `anchor` value.
+    /// The new initial origin anchor offset.
     /// </summary>
     public Vector2 Anchor { get; set; }
 
     /// <summary>
-    /// The `color` value.
+    /// The new initial color tint.
     /// </summary>
     public Color4 Color { get; set; }
 
@@ -2573,7 +2573,7 @@ public sealed class GroupInitialStateOptions
     public double? Opacity { get; set; }
 
     /// <summary>
-    /// The `position` value.
+    /// The new initial position.
     /// </summary>
     public Vector2 Position { get; set; }
 
@@ -2583,7 +2583,7 @@ public sealed class GroupInitialStateOptions
     public double? Rotation { get; set; }
 
     /// <summary>
-    /// The `scale` value.
+    /// The new initial scale.
     /// </summary>
     public Vector2 Scale { get; set; }
 }
@@ -2675,7 +2675,7 @@ public sealed class InScreenBoundsOptions
 }
 
 /// <summary>
-/// A `Keyframe.alignKeyframes` request.
+/// Snap keyframe times to a beat grid with optional offset and subdivision.
 /// </summary>
 public sealed class KeyframeAlignKeyframesOptions
 {
@@ -2685,7 +2685,7 @@ public sealed class KeyframeAlignKeyframesOptions
     public double? Beat { get; set; }
 
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -2695,7 +2695,7 @@ public sealed class KeyframeAlignKeyframesOptions
     public List<StoryboardCommand> Commands { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -2711,12 +2711,12 @@ public sealed class KeyframeAlignKeyframesOptions
 }
 
 /// <summary>
-/// A `Keyframe.easeKeyframes` request.
+/// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 /// </summary>
 public sealed class KeyframeEaseKeyframesOptions
 {
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -2731,7 +2731,7 @@ public sealed class KeyframeEaseKeyframesOptions
     public Easing Easing { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -2742,7 +2742,7 @@ public sealed class KeyframeEaseKeyframesOptions
 }
 
 /// <summary>
-/// A `Keyframe.flatten` request.
+/// Collapse a keyframe channel to a constant value using the chosen mode.
 /// </summary>
 public sealed class KeyframeFlattenOptions
 {
@@ -2752,7 +2752,7 @@ public sealed class KeyframeFlattenOptions
     public string Axis { get; set; }
 
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -2762,7 +2762,7 @@ public sealed class KeyframeFlattenOptions
     public List<StoryboardCommand> Commands { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -2778,12 +2778,12 @@ public sealed class KeyframeFlattenOptions
 }
 
 /// <summary>
-/// A `Keyframe.loopKeyframes` request.
+/// Repeat a keyframe channel several times, optionally ping-ponging copies.
 /// </summary>
 public sealed class KeyframeLoopKeyframesOptions
 {
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -2803,7 +2803,7 @@ public sealed class KeyframeLoopKeyframesOptions
     public double? End { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -2819,7 +2819,7 @@ public sealed class KeyframeLoopKeyframesOptions
 }
 
 /// <summary>
-/// A `Keyframe.mergeKeyframes` request.
+/// Blend a second keyframe channel into the first by the requested amount.
 /// </summary>
 public sealed class KeyframeMergeKeyframesOptions
 {
@@ -2829,7 +2829,7 @@ public sealed class KeyframeMergeKeyframesOptions
     public double? Amount { get; set; }
 
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -2839,7 +2839,7 @@ public sealed class KeyframeMergeKeyframesOptions
     public List<StoryboardCommand> Commands { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -2850,7 +2850,7 @@ public sealed class KeyframeMergeKeyframesOptions
 }
 
 /// <summary>
-/// A `Keyframe.mirror` request.
+/// Reflect keyframe values about a pivot value.
 /// </summary>
 public sealed class KeyframeMirrorOptions
 {
@@ -2860,7 +2860,7 @@ public sealed class KeyframeMirrorOptions
     public string Axis { get; set; }
 
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -2870,7 +2870,7 @@ public sealed class KeyframeMirrorOptions
     public List<StoryboardCommand> Commands { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -2881,12 +2881,12 @@ public sealed class KeyframeMirrorOptions
 }
 
 /// <summary>
-/// A `Keyframe.offsetKeyframes` request.
+/// Offset keyframe values by a scalar delta or a delta channel.
 /// </summary>
 public sealed class KeyframeOffsetKeyframesOptions
 {
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -2901,18 +2901,18 @@ public sealed class KeyframeOffsetKeyframesOptions
     public double? Delta { get; set; }
 
     /// <summary>
-    /// The `deltaChannel` value.
+    /// A delta channel for offsetting.
     /// </summary>
     public Channel2d DeltaChannel { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 }
 
 /// <summary>
-/// A `Keyframe.pulse` request.
+/// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 /// </summary>
 public sealed class KeyframePulseOptions
 {
@@ -2948,7 +2948,7 @@ public sealed class KeyframePulseOptions
 }
 
 /// <summary>
-/// A `Keyframe.randomize` request.
+/// Add seeded jitter to keyframe values within the requested range and step.
 /// </summary>
 public sealed class KeyframeRandomizeOptions
 {
@@ -2958,7 +2958,7 @@ public sealed class KeyframeRandomizeOptions
     public string Axis { get; set; }
 
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -2968,7 +2968,7 @@ public sealed class KeyframeRandomizeOptions
     public List<StoryboardCommand> Commands { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -2994,12 +2994,12 @@ public sealed class KeyframeRandomizeOptions
 }
 
 /// <summary>
-/// A `Keyframe.repeatKeyframes` request.
+/// Repeat a keyframe channel several times across a time span.
 /// </summary>
 public sealed class KeyframeRepeatKeyframesOptions
 {
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -3019,7 +3019,7 @@ public sealed class KeyframeRepeatKeyframesOptions
     public double? End { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -3035,12 +3035,12 @@ public sealed class KeyframeRepeatKeyframesOptions
 }
 
 /// <summary>
-/// A `Keyframe.resampleKeyframes` request.
+/// Resample a keyframe channel to a fixed time step or sample count.
 /// </summary>
 public sealed class KeyframeResampleKeyframesOptions
 {
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -3055,7 +3055,7 @@ public sealed class KeyframeResampleKeyframesOptions
     public int? Count { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -3066,12 +3066,12 @@ public sealed class KeyframeResampleKeyframesOptions
 }
 
 /// <summary>
-/// A `Keyframe.reverseKeyframes` request.
+/// Reverse keyframe timing within a time range while preserving values.
 /// </summary>
 public sealed class KeyframeReverseKeyframesOptions
 {
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -3086,7 +3086,7 @@ public sealed class KeyframeReverseKeyframesOptions
     public double? End { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -3097,12 +3097,12 @@ public sealed class KeyframeReverseKeyframesOptions
 }
 
 /// <summary>
-/// A `Keyframe.scaleKeyframes` request.
+/// Multiply keyframe values by a scaling factor.
 /// </summary>
 public sealed class KeyframeScaleKeyframesOptions
 {
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -3117,13 +3117,13 @@ public sealed class KeyframeScaleKeyframesOptions
     public double Factor { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 }
 
 /// <summary>
-/// A `Keyframe.scatter` request.
+/// Generate seeded scattered 3D points around a center with a spread.
 /// </summary>
 public sealed class KeyframeScatterOptions
 {
@@ -3154,12 +3154,12 @@ public sealed class KeyframeScatterOptions
 }
 
 /// <summary>
-/// A `Keyframe.simplifyKeyframes` request.
+/// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 /// </summary>
 public sealed class KeyframeSimplifyKeyframesOptions
 {
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -3174,7 +3174,7 @@ public sealed class KeyframeSimplifyKeyframesOptions
     public int? Decimals { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -3185,12 +3185,12 @@ public sealed class KeyframeSimplifyKeyframesOptions
 }
 
 /// <summary>
-/// A `Keyframe.smoothKeyframes` request.
+/// Smooth keyframe values with a moving-average window.
 /// </summary>
 public sealed class KeyframeSmoothKeyframesOptions
 {
     /// <summary>
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     /// </summary>
     public Channel2d Channel { get; set; }
 
@@ -3200,7 +3200,7 @@ public sealed class KeyframeSmoothKeyframesOptions
     public List<StoryboardCommand> Commands { get; set; }
 
     /// <summary>
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -3211,7 +3211,7 @@ public sealed class KeyframeSmoothKeyframesOptions
 }
 
 /// <summary>
-/// A `Keyframe.stagger` request.
+/// Return the stagger offset for an element index and step.
 /// </summary>
 public sealed class KeyframeStaggerOptions
 {
@@ -3237,13 +3237,15 @@ public sealed class LayerHandleOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The `osbLayer` value.
+    /// The standard osu! layer to assign when creating a custom layer. When
+    /// omitted, standard layer names keep their matching layer and custom
+    /// names default to `Foreground`.
     /// </summary>
     public OsbLayer? OsbLayer { get; set; }
 }
 
 /// <summary>
-/// A `Line2d.create` request.
+/// Create a 2D line node referencing a line texture with optional origin and bitmap size.
 /// </summary>
 public sealed class Line2dCreateOptions
 {
@@ -3253,7 +3255,7 @@ public sealed class Line2dCreateOptions
     public List<double> BitmapSize { get; set; }
 
     /// <summary>
-    /// The `origin` value.
+    /// The line anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 
@@ -3264,7 +3266,7 @@ public sealed class Line2dCreateOptions
 }
 
 /// <summary>
-/// A `Line3d.create` request.
+/// Create a 3D line node referencing a line texture with optional origin and bitmap size.
 /// </summary>
 public sealed class Line3dCreateOptions
 {
@@ -3377,7 +3379,7 @@ public sealed class LineIntersectOptions
 }
 
 /// <summary>
-/// A `Loop.detect` request.
+/// Detect a repeating loop period in a channel or sample sequence.
 /// </summary>
 public sealed class LoopDetectOptions
 {
@@ -3419,7 +3421,7 @@ public sealed class MathOptions
 }
 
 /// <summary>
-/// A `Mesh2d.create` request.
+/// Create a 2D mesh node with optional texture, origin and bitmap size.
 /// </summary>
 public sealed class Mesh2dCreateOptions
 {
@@ -3434,7 +3436,7 @@ public sealed class Mesh2dCreateOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The `origin` value.
+    /// The texture anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 
@@ -3445,7 +3447,7 @@ public sealed class Mesh2dCreateOptions
 }
 
 /// <summary>
-/// A `Mesh3d.create` request.
+/// Create a 3D mesh node with optional name, texture, origin and bitmap size.
 /// </summary>
 public sealed class Mesh3dCreateOptions
 {
@@ -3456,7 +3458,7 @@ public sealed class Mesh3dCreateOptions
 }
 
 /// <summary>
-/// A `Node2d.addChild` request.
+/// Append a child node to a 2D group node and return the updated node.
 /// </summary>
 public sealed class Node2dAddChildOptions
 {
@@ -3472,12 +3474,12 @@ public sealed class Node2dAddChildOptions
 }
 
 /// <summary>
-/// A `Node2d.create` request.
+/// Create an empty 2D group node with an optional name and layer.
 /// </summary>
 public sealed class Node2dCreateOptions
 {
     /// <summary>
-    /// The `layer` value.
+    /// The osu! layer this node writes to.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -3488,7 +3490,7 @@ public sealed class Node2dCreateOptions
 }
 
 /// <summary>
-/// A `Node2d.timeRange` request.
+/// Return the 2D node subtree's keyframed time span.
 /// </summary>
 public sealed class Node2dTimeRangeOptions
 {
@@ -3499,7 +3501,7 @@ public sealed class Node2dTimeRangeOptions
 }
 
 /// <summary>
-/// A `Node3d.addChild` request.
+/// Append a child node to a 3D group node and return the updated node.
 /// </summary>
 public sealed class Node3dAddChildOptions
 {
@@ -3520,7 +3522,7 @@ public sealed class Node3dAddChildOptions
 public sealed class Node3dCreateOptions
 {
     /// <summary>
-    /// The `layer` value.
+    /// The osu! layer this node writes to.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -3531,7 +3533,7 @@ public sealed class Node3dCreateOptions
 }
 
 /// <summary>
-/// A `Node3d.timeRange` request.
+/// Return the 3D node subtree's keyframed time span.
 /// </summary>
 public sealed class Node3dTimeRangeOptions
 {
@@ -3606,7 +3608,7 @@ public sealed class OptimizeOsuOptions
 public sealed class OptimizeOptions
 {
     /// <summary>
-    /// The `exportSettings` value.
+    /// Optional writer/export settings for the optimized `.osb` text.
     /// </summary>
     public ExportSettingsInput ExportSettings { get; set; }
 
@@ -3627,7 +3629,7 @@ public sealed class OptimizeOptions
 public sealed class OptimizeStoryboardOptions
 {
     /// <summary>
-    /// The `exportSettings` value.
+    /// Optional writer/export settings for the optimized `.osb` text.
     /// </summary>
     public ExportSettingsInput ExportSettings { get; set; }
 
@@ -3643,7 +3645,7 @@ public sealed class OptimizeStoryboardOptions
 }
 
 /// <summary>
-/// An `Orientation.resolve` request.
+/// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 /// </summary>
 public sealed class OrientationResolveOptions
 {
@@ -3659,7 +3661,7 @@ public sealed class OrientationResolveOptions
 }
 
 /// <summary>
-/// An `Origin.getOriginVector` request.
+/// Return an anchor origin's offset vector for an image size.
 /// </summary>
 public sealed class OriginGetOriginVectorOptions
 {
@@ -3680,7 +3682,7 @@ public sealed class OriginGetOriginVectorOptions
 }
 
 /// <summary>
-/// An `Origin.inScreenBounds` request.
+/// Check whether a rotated sprite's bounds intersect the screen.
 /// </summary>
 public sealed class OriginInScreenBoundsOptions
 {
@@ -3706,7 +3708,7 @@ public sealed class OriginInScreenBoundsOptions
 }
 
 /// <summary>
-/// An `Origin.resolveAnchor3d` request.
+/// Resolve a 3D anchor point relative to an image size and origin.
 /// </summary>
 public sealed class OriginResolveAnchor3dOptions
 {
@@ -3732,7 +3734,7 @@ public sealed class OriginResolveAnchor3dOptions
 }
 
 /// <summary>
-/// An `Origin.resolveAnchor` request.
+/// Resolve a 2D anchor point relative to an image size and origin.
 /// </summary>
 public sealed class OriginResolveAnchorOptions
 {
@@ -3881,7 +3883,7 @@ public sealed class RandomSeedOptions
 public sealed class RenderShapesOptions
 {
     /// <summary>
-    /// The `background` value.
+    /// The background colour (default transparent).
     /// </summary>
     public RgbaColor Background { get; set; }
 
@@ -3928,7 +3930,7 @@ public sealed class SampleExcludeOptions
 public sealed class SampleWriteOsbOptions
 {
     /// <summary>
-    /// The `exportSettings` value.
+    /// Optional writer/export settings.
     /// </summary>
     public ExportSettingsInput ExportSettings { get; set; }
 }
@@ -3955,7 +3957,7 @@ public sealed class Scene2dAddChildOptions
 public sealed class Scene2dCreateNodeOptions
 {
     /// <summary>
-    /// The `layer` value.
+    /// The osu! layer this node writes to.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -4106,7 +4108,7 @@ public sealed class SimplifyOptions
 }
 
 /// <summary>
-/// A `Sprite3d.create` request.
+/// Create a 3D sprite node with a texture path, origin and optional additive flag.
 /// </summary>
 public sealed class Sprite3dCreateOptions
 {
@@ -4132,12 +4134,12 @@ public sealed class Sprite3dCreateOptions
 public sealed class SpriteBoundsOptions
 {
     /// <summary>
-    /// The `bounds` value.
+    /// A custom storyboard bounds rectangle (defaults to the widescreen area).
     /// </summary>
     public Box2 Bounds { get; set; }
 
     /// <summary>
-    /// The `originOffset` value.
+    /// An additional origin offset in texture pixels.
     /// </summary>
     public Vector2 OriginOffset { get; set; }
 
@@ -4211,7 +4213,7 @@ public sealed class SpriteExcludeOptions
 }
 
 /// <summary>
-/// A `Procedural.generate` request.
+/// Generate procedural sprite resources and return the manifest of written files.
 /// </summary>
 public sealed class SpriteGenerateOptions
 {
@@ -4257,7 +4259,7 @@ public sealed class SpriteInitialStateOptions
     public bool? Additive { get; set; }
 
     /// <summary>
-    /// The `color` value.
+    /// The new initial color.
     /// </summary>
     public Color4 Color { get; set; }
 
@@ -4292,12 +4294,12 @@ public sealed class SpriteInitialStateOptions
     public double? Opacity { get; set; }
 
     /// <summary>
-    /// The `origin` value.
+    /// The new anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 
     /// <summary>
-    /// The `position` value.
+    /// The new initial position.
     /// </summary>
     public Vector2 Position { get; set; }
 
@@ -4307,7 +4309,7 @@ public sealed class SpriteInitialStateOptions
     public double? Rotation { get; set; }
 
     /// <summary>
-    /// The `scale` value.
+    /// The new initial scale.
     /// </summary>
     public Vector2 Scale { get; set; }
 
@@ -4345,7 +4347,7 @@ public sealed class SpriteTimeOptions
 public sealed class SpriteWriteOsbOptions
 {
     /// <summary>
-    /// The `exportSettings` value.
+    /// Optional writer/export settings.
     /// </summary>
     public ExportSettingsInput ExportSettings { get; set; }
 }
@@ -4485,7 +4487,7 @@ public sealed class StrokeOptions
 }
 
 /// <summary>
-/// A `Subdivision.sprite` request.
+/// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 /// </summary>
 public sealed class SubdivisionOptions
 {
@@ -4554,7 +4556,7 @@ public sealed class TimeOptions
 }
 
 /// <summary>
-/// A `Timeline.add` request.
+/// Add a keyframe channel clip to a timeline at a start time.
 /// </summary>
 public sealed class TimelineAddOptions
 {
@@ -4575,7 +4577,7 @@ public sealed class TimelineAddOptions
 }
 
 /// <summary>
-/// A `Timeline.allClips` request.
+/// Return every clip in a timeline tree in shared time coordinates.
 /// </summary>
 public sealed class TimelineAllClipsOptions
 {
@@ -4586,7 +4588,7 @@ public sealed class TimelineAllClipsOptions
 }
 
 /// <summary>
-/// A `Timeline.childCount` request.
+/// Return the number of direct child timelines.
 /// </summary>
 public sealed class TimelineChildCountOptions
 {
@@ -4597,7 +4599,7 @@ public sealed class TimelineChildCountOptions
 }
 
 /// <summary>
-/// A `Timeline.clipCount` request.
+/// Return the total number of clips across a timeline tree.
 /// </summary>
 public sealed class TimelineClipCountOptions
 {
@@ -4608,7 +4610,7 @@ public sealed class TimelineClipCountOptions
 }
 
 /// <summary>
-/// A `Timeline.duration` request.
+/// Return a timeline tree's latest clip end time.
 /// </summary>
 public sealed class TimelineDurationOptions
 {
@@ -4619,7 +4621,7 @@ public sealed class TimelineDurationOptions
 }
 
 /// <summary>
-/// A `Timeline.flush` request.
+/// Flatten a timeline tree and resolve every clip to absolute time.
 /// </summary>
 public sealed class TimelineFlushOptions
 {
@@ -4630,12 +4632,12 @@ public sealed class TimelineFlushOptions
 }
 
 /// <summary>
-/// A `Timeline.group` request.
+/// Add a child timeline group and return the updated timeline.
 /// </summary>
 public sealed class TimelineGroupOptions
 {
     /// <summary>
-    /// The `child` value.
+    /// The child timeline to group.
     /// </summary>
     public TimelineTree Child { get; set; }
 
@@ -4646,7 +4648,7 @@ public sealed class TimelineGroupOptions
 }
 
 /// <summary>
-/// A `Timeline.merge` request.
+/// Overlay another timeline's clips and children onto a timeline.
 /// </summary>
 public sealed class TimelineMergeOptions
 {
@@ -4662,7 +4664,7 @@ public sealed class TimelineMergeOptions
 }
 
 /// <summary>
-/// A `Timeline.repeat` request.
+/// Tile a timeline several times, optionally ping-ponging alternate copies.
 /// </summary>
 public sealed class TimelineRepeatOptions
 {
@@ -4683,7 +4685,7 @@ public sealed class TimelineRepeatOptions
 }
 
 /// <summary>
-/// A `Timeline.reverse` request.
+/// Reverse a timeline in time about a start and end time.
 /// </summary>
 public sealed class TimelineReverseOptions
 {
@@ -4704,7 +4706,7 @@ public sealed class TimelineReverseOptions
 }
 
 /// <summary>
-/// A `Timeline.scale` request.
+/// Scale a timeline in time about an anchor by a factor.
 /// </summary>
 public sealed class TimelineScaleOptions
 {
@@ -4725,7 +4727,7 @@ public sealed class TimelineScaleOptions
 }
 
 /// <summary>
-/// A `Timeline.shift` request.
+/// Shift a timeline and its children by a delta in milliseconds.
 /// </summary>
 public sealed class TimelineShiftOptions
 {
@@ -4741,7 +4743,7 @@ public sealed class TimelineShiftOptions
 }
 
 /// <summary>
-/// A `Timeline.slice` request.
+/// Extract a sub-timeline over a time range and rebase it to zero.
 /// </summary>
 public sealed class TimelineSliceOptions
 {
@@ -4762,7 +4764,7 @@ public sealed class TimelineSliceOptions
 }
 
 /// <summary>
-/// A `Timeline.stagger` request.
+/// Offset each clip in a timeline by an index times a step.
 /// </summary>
 public sealed class TimelineStaggerOptions
 {
@@ -4778,7 +4780,7 @@ public sealed class TimelineStaggerOptions
 }
 
 /// <summary>
-/// A `Timeline.timeRange` request.
+/// Return a timeline's occupied start and end time, or null when empty.
 /// </summary>
 public sealed class TimelineTimeRangeOptions
 {
@@ -4836,7 +4838,7 @@ public sealed class TimingTickSpanOptions
 }
 
 /// <summary>
-/// A `Triangle2d.create` request.
+/// Create a 2D triangle node with optional texture, origin and bitmap size.
 /// </summary>
 public sealed class Triangle2dCreateOptions
 {
@@ -4846,7 +4848,7 @@ public sealed class Triangle2dCreateOptions
     public List<double> BitmapSize { get; set; }
 
     /// <summary>
-    /// The `origin` value.
+    /// The triangle anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 
@@ -4857,7 +4859,7 @@ public sealed class Triangle2dCreateOptions
 }
 
 /// <summary>
-/// A `Triangle3d.create` request.
+/// Create a 3D triangle node with optional texture, origin and bitmap size.
 /// </summary>
 public sealed class Triangle3dCreateOptions
 {

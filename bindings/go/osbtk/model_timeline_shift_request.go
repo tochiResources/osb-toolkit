@@ -19,7 +19,7 @@ import (
 // checks if the TimelineShiftRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineShiftRequest{}
 
-// TimelineShiftRequest A `Timeline.shift` request.
+// TimelineShiftRequest Shift a timeline and its children by a delta in milliseconds.
 type TimelineShiftRequest struct {
 	// The shift delta.
 	Delta float64 `json:"delta"`

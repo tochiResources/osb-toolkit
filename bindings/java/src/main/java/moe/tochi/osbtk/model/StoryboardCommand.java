@@ -138,7 +138,7 @@ public class StoryboardCommand {
   }
 
   /**
-   * The end value.
+   * The value at the command end time.
    * @return end
    */
   @javax.annotation.Nonnull
@@ -195,7 +195,7 @@ public class StoryboardCommand {
   }
 
   /**
-   * The start value.
+   * The value at the command start time.
    * @return start
    */
   @javax.annotation.Nonnull

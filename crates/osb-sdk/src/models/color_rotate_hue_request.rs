@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorRotateHueRequest : A `Color.rotateHue` request.
+/// ColorRotateHueRequest : Rotate a color's HSL hue by the given angle in degrees.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorRotateHueRequest {
     /// The input color.
@@ -23,7 +23,7 @@ pub struct ColorRotateHueRequest {
 }
 
 impl ColorRotateHueRequest {
-    /// A `Color.rotateHue` request.
+    /// Rotate a color's HSL hue by the given angle in degrees.
     pub fn new(color: models::Color4, degrees: f64) -> ColorRotateHueRequest {
         ColorRotateHueRequest {
             color: Box::new(color),

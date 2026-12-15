@@ -28,7 +28,7 @@ class ColorResult(BaseModel):
     """
     A single color value.
     """ # noqa: E501
-    value: Color4 = Field(description="The color value.")
+    value: Color4 = Field(description="The evaluated RGBA color.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

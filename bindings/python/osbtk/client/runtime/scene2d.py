@@ -86,7 +86,7 @@ class Scene2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
-            layer: The `layer` value.
+            layer: The osu! layer this node writes to.
 
         Returns:
             A new group node
@@ -98,7 +98,7 @@ class Scene2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
-            layer: The `layer` value.
+            layer: The osu! layer this node writes to.
             name: A label for debugging.
 
         Returns:

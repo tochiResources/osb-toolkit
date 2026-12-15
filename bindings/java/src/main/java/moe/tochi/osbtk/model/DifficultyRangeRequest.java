@@ -47,7 +47,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Beatmap.difficultyRange&#x60; request.
+ * Scale a difficulty setting between min, mid and max across difficulty 0..10.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class DifficultyRangeRequest {

@@ -33,7 +33,7 @@ export class Node2d {
     /**
      * Append a child node to a 2D group node and return the updated node.
      *
-     * @param options A `Node2d.addChild` request.
+     * @param options Append a child node to a 2D group node and return the updated node.
      *
      * @returns The updated 2D node
      */
@@ -41,7 +41,7 @@ export class Node2d {
     /**
      * Append a child node to a 2D group node and return the updated node.
      *
-     * @param options A `Node2d.addChild` request.
+     * @param options Append a child node to a 2D group node and return the updated node.
      *
      * @returns The updated 2D node
      */
@@ -61,7 +61,7 @@ export class Node2d {
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
-     * @param layer The `layer` value.
+     * @param layer The osu! layer this node writes to.
      *
      * @returns An empty 2D group node
      */
@@ -69,7 +69,7 @@ export class Node2d {
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
-     * @param layer The `layer` value.
+     * @param layer The osu! layer this node writes to.
      * @param name A label for debugging.
      *
      * @returns An empty 2D group node
@@ -78,7 +78,7 @@ export class Node2d {
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
-     * @param options A `Node2d.create` request.
+     * @param options Create an empty 2D group node with an optional name and layer.
      *
      * @returns An empty 2D group node
      */
@@ -86,7 +86,7 @@ export class Node2d {
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
-     * @param options A `Node2d.create` request.
+     * @param options Create an empty 2D group node with an optional name and layer.
      *
      * @returns An empty 2D group node
      */
@@ -108,7 +108,7 @@ export class Node2d {
     /**
      * Return the 2D node subtree's keyframed time span.
      *
-     * @param options A `Node2d.timeRange` request.
+     * @param options Return the 2D node subtree's keyframed time span.
      *
      * @returns The node's keyframed span
      */
@@ -116,7 +116,7 @@ export class Node2d {
     /**
      * Return the 2D node subtree's keyframed time span.
      *
-     * @param options A `Node2d.timeRange` request.
+     * @param options Return the 2D node subtree's keyframed time span.
      *
      * @returns The node's keyframed span
      */

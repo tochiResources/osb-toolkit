@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingBlendEasingRequest : A `Easing.blendEasing` request.
+/// EasingBlendEasingRequest : Blend the outputs of two easing functions by an amount in 0..1.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingBlendEasingRequest {
     /// The first easing.
@@ -34,7 +34,7 @@ pub struct EasingBlendEasingRequest {
 }
 
 impl EasingBlendEasingRequest {
-    /// A `Easing.blendEasing` request.
+    /// Blend the outputs of two easing functions by an amount in 0..1.
     pub fn new(a: models::Easing, b: models::Easing, t: f64) -> EasingBlendEasingRequest {
         EasingBlendEasingRequest {
             a,

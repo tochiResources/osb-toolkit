@@ -46,7 +46,7 @@ class Optimize:
 
         Args:
             text: The `.osb` storyboard text to re-export.
-            exportSettings: The `exportSettings` value.
+            exportSettings: Optional writer/export settings.
 
         Returns:
             The exported `.osb` text
@@ -92,7 +92,7 @@ class Optimize:
 
         Args:
             storyboard: The storyboard model to export.
-            exportSettings: The `exportSettings` value.
+            exportSettings: Optional writer/export settings.
 
         Returns:
             The exported `.osb` text
@@ -140,7 +140,7 @@ class Optimize:
         Args:
             options: The optimization options.
             text: The `.osb` storyboard text.
-            exportSettings: The `exportSettings` value.
+            exportSettings: Optional writer/export settings for the optimized `.osb` text.
 
         Returns:
             The optimized `.osb` text and stats
@@ -221,7 +221,7 @@ class Optimize:
         Args:
             options: The optimization options.
             storyboard: The storyboard model (`Generator.storyboard` shape).
-            exportSettings: The `exportSettings` value.
+            exportSettings: Optional writer/export settings for the optimized `.osb` text.
 
         Returns:
             The optimized `.osb` text and stats

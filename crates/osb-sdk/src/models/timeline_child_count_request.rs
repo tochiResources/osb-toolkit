@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineChildCountRequest : A `Timeline.childCount` request.
+/// TimelineChildCountRequest : Return the number of direct child timelines.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineChildCountRequest {
     /// The timeline tree.
@@ -20,7 +20,7 @@ pub struct TimelineChildCountRequest {
 }
 
 impl TimelineChildCountRequest {
-    /// A `Timeline.childCount` request.
+    /// Return the number of direct child timelines.
     pub fn new(timeline: models::TimelineTree) -> TimelineChildCountRequest {
         TimelineChildCountRequest {
             timeline: Box::new(timeline),

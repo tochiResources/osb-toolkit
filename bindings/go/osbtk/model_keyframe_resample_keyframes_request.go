@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeResampleKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeResampleKeyframesRequest{}
 
-// KeyframeResampleKeyframesRequest A `Keyframe.resampleKeyframes` request.
+// KeyframeResampleKeyframesRequest Resample a keyframe channel to a fixed time step or sample count.
 type KeyframeResampleKeyframesRequest struct {
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`

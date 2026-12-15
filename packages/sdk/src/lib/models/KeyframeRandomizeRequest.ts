@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.randomize` request.
+ * Add seeded jitter to keyframe values within the requested range and step.
  * @export
  * @interface KeyframeRandomizeRequest
  */

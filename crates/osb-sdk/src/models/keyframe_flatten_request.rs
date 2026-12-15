@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeFlattenRequest : A `Keyframe.flatten` request.
+/// KeyframeFlattenRequest : Collapse a keyframe channel to a constant value using the chosen mode.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeFlattenRequest {
     /// The channel axis.
@@ -65,7 +65,7 @@ pub struct KeyframeFlattenRequest {
 }
 
 impl KeyframeFlattenRequest {
-    /// A `Keyframe.flatten` request.
+    /// Collapse a keyframe channel to a constant value using the chosen mode.
     pub fn new() -> KeyframeFlattenRequest {
         KeyframeFlattenRequest {
             axis: None,

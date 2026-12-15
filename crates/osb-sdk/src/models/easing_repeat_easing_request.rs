@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingRepeatEasingRequest : A `Easing.repeatEasing` request.
+/// EasingRepeatEasingRequest : Tile an easing function a number of times across normalized time.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingRepeatEasingRequest {
     /// The repeat count (default `2`).
@@ -31,7 +31,7 @@ pub struct EasingRepeatEasingRequest {
 }
 
 impl EasingRepeatEasingRequest {
-    /// A `Easing.repeatEasing` request.
+    /// Tile an easing function a number of times across normalized time.
     pub fn new(easing: models::Easing, t: f64) -> EasingRepeatEasingRequest {
         EasingRepeatEasingRequest {
             count: None,

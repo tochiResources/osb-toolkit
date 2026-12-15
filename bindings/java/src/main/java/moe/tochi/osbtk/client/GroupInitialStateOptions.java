@@ -13,11 +13,11 @@ public final class GroupInitialStateOptions {
      */
     public final Boolean additive;
     /**
-     * The `anchor` value.
+     * The new initial origin anchor offset.
      */
     public final Vector2 anchor;
     /**
-     * The `color` value.
+     * The new initial color tint.
      */
     public final Color4 color;
     /**
@@ -33,7 +33,7 @@ public final class GroupInitialStateOptions {
      */
     public final Double opacity;
     /**
-     * The `position` value.
+     * The new initial position.
      */
     public final Vector2 position;
     /**
@@ -41,7 +41,7 @@ public final class GroupInitialStateOptions {
      */
     public final Double rotation;
     /**
-     * The `scale` value.
+     * The new initial scale.
      */
     public final Vector2 scale;
 
@@ -89,7 +89,7 @@ public final class GroupInitialStateOptions {
         }
 
         /**
-         * The `anchor` value.
+         * The new initial origin anchor offset.
          */
         public Builder anchor(Vector2 value) {
             this.anchor = value;
@@ -97,7 +97,7 @@ public final class GroupInitialStateOptions {
         }
 
         /**
-         * The `color` value.
+         * The new initial color tint.
          */
         public Builder color(Color4 value) {
             this.color = value;
@@ -129,7 +129,7 @@ public final class GroupInitialStateOptions {
         }
 
         /**
-         * The `position` value.
+         * The new initial position.
          */
         public Builder position(Vector2 value) {
             this.position = value;
@@ -145,7 +145,7 @@ public final class GroupInitialStateOptions {
         }
 
         /**
-         * The `scale` value.
+         * The new initial scale.
          */
         public Builder scale(Vector2 value) {
             this.scale = value;

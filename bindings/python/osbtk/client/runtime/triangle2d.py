@@ -53,7 +53,7 @@ class Triangle2d:
         Args:
             texturePath: The triangle texture path.
             bitmapSize: The texture size used for scale conversion.
-            origin: The `origin` value.
+            origin: The triangle anchor origin.
 
         Returns:
             A new 2D triangle node
@@ -65,7 +65,7 @@ class Triangle2d:
         """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Args:
-            options: A `Triangle2d.create` request.
+            options: Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Returns:
             A new 2D triangle node

@@ -38,7 +38,7 @@ public sealed class Object3d
     /// <summary>
     /// Append a child to a 3D object node and return the updated node.
     /// </summary>
-    /// <param name="options">A `Node3d.addChild` request.</param>
+    /// <param name="options">Append a child node to a 3D group node and return the updated node.</param>
     /// <returns>The updated 3D node</returns>
     public Model.Node3dInput AddChild(Node3dAddChildOptions options) => api.AddChild(new Model.Node3dAddChildRequest(options.Child, options.Node));
 

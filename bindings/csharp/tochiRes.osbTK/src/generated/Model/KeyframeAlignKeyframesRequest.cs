@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Keyframe.alignKeyframes&#x60; request.
+    /// Snap keyframe times to a beat grid with optional offset and subdivision.
     /// </summary>
     [DataContract(Name = "KeyframeAlignKeyframesRequest")]
     public partial class KeyframeAlignKeyframesRequest : IValidatableObject

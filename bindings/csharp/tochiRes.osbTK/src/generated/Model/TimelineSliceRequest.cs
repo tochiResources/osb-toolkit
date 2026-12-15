@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.slice&#x60; request.
+    /// Extract a sub-timeline over a time range and rebase it to zero.
     /// </summary>
     [DataContract(Name = "TimelineSliceRequest")]
     public partial class TimelineSliceRequest : IValidatableObject

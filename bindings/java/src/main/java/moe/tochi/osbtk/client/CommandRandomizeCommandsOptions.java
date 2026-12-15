@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.randomizeCommands` request.
+ * Add seeded jitter to command endpoint values within a range.
  */
 public final class CommandRandomizeCommandsOptions {
     /**

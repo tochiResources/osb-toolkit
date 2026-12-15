@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Mesh3d.create` request.
+ * Create a 3D mesh node with optional name, texture, origin and bitmap size.
  * @export
  * @interface Mesh3dCreateRequest
  */

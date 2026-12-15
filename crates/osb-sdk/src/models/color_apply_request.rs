@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorApplyRequest : A `Color.apply` request.
+/// ColorApplyRequest : Apply a named color operation to a single color.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorApplyRequest {
     /// The target alpha.
@@ -68,7 +68,7 @@ pub struct ColorApplyRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub space: Option<Option<String>>,
-    /// The component value.
+    /// The numeric component operand for the color operation.
     #[serde(
         rename = "value",
         default,
@@ -87,7 +87,7 @@ pub struct ColorApplyRequest {
 }
 
 impl ColorApplyRequest {
-    /// A `Color.apply` request.
+    /// Apply a named color operation to a single color.
     pub fn new(color: models::Color4, op: String) -> ColorApplyRequest {
         ColorApplyRequest {
             alpha: None,

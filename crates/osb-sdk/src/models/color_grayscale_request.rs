@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorGrayscaleRequest : A `Color.grayscale` request.
+/// ColorGrayscaleRequest : Drop HSL saturation to zero while preserving lightness and alpha.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorGrayscaleRequest {
     /// The input color.
@@ -20,7 +20,7 @@ pub struct ColorGrayscaleRequest {
 }
 
 impl ColorGrayscaleRequest {
-    /// A `Color.grayscale` request.
+    /// Drop HSL saturation to zero while preserving lightness and alpha.
     pub fn new(color: models::Color4) -> ColorGrayscaleRequest {
         ColorGrayscaleRequest {
             color: Box::new(color),

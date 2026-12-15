@@ -274,7 +274,7 @@ impl Default for SpriteOrientationInput {
     }
 }
 
-/// An `Orientation.resolve` request.
+/// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OrientationResolveRequest {
@@ -304,7 +304,7 @@ pub struct LoopSampleInput {
     pub value: f64,
 }
 
-/// A `Loop.detect` request.
+/// Detect a repeating loop period in a channel or sample sequence.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct LoopDetectRequest {
@@ -339,7 +339,7 @@ pub struct LoopDetectResult {
     pub detection: Option<LoopDetectionOutput>,
 }
 
-/// A `Subdivision.sprite` request.
+/// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SubdivisionRequest {
@@ -385,7 +385,7 @@ pub struct SubdivisionResult {
     pub cells: Vec<SubSpriteOutput>,
 }
 
-/// A `Procedural.generate` request.
+/// Generate procedural sprite resources and return the manifest of written files.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SpriteGenerateRequest {

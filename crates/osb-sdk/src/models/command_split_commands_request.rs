@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandSplitCommandsRequest : A `Command.splitCommands` request.
+/// CommandSplitCommandsRequest : Split commands spanning a time into two linear pieces.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandSplitCommandsRequest {
     /// The split time.
@@ -23,7 +23,7 @@ pub struct CommandSplitCommandsRequest {
 }
 
 impl CommandSplitCommandsRequest {
-    /// A `Command.splitCommands` request.
+    /// Split commands spanning a time into two linear pieces.
     pub fn new(at: f64, commands: Vec<models::StoryboardCommand>) -> CommandSplitCommandsRequest {
         CommandSplitCommandsRequest { at, commands }
     }

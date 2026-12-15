@@ -19,7 +19,7 @@ import (
 // checks if the ColorTintRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorTintRequest{}
 
-// ColorTintRequest A `Color.tint` request.
+// ColorTintRequest Mix a color toward white by the given weight.
 type ColorTintRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

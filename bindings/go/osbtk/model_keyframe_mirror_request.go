@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeMirrorRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeMirrorRequest{}
 
-// KeyframeMirrorRequest A `Keyframe.mirror` request.
+// KeyframeMirrorRequest Reflect keyframe values about a pivot value.
 type KeyframeMirrorRequest struct {
 	// The channel axis.
 	Axis NullableString `json:"axis,omitempty"`

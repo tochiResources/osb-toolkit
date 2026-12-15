@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeEaseKeyframesRequest : A `Keyframe.easeKeyframes` request.
+/// KeyframeEaseKeyframesRequest : Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeEaseKeyframesRequest {
     /// The keyframe channel to transform.
@@ -52,7 +52,7 @@ pub struct KeyframeEaseKeyframesRequest {
 }
 
 impl KeyframeEaseKeyframesRequest {
-    /// A `Keyframe.easeKeyframes` request.
+    /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
     pub fn new(easing: models::Easing) -> KeyframeEaseKeyframesRequest {
         KeyframeEaseKeyframesRequest {
             channel: None,

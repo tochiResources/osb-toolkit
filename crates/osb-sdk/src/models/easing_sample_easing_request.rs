@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingSampleEasingRequest : A `Easing.sampleEasing` request.
+/// EasingSampleEasingRequest : Sample a named easing function into a list of evenly spaced values.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingSampleEasingRequest {
     /// The sample count (default `8`).
@@ -28,7 +28,7 @@ pub struct EasingSampleEasingRequest {
 }
 
 impl EasingSampleEasingRequest {
-    /// A `Easing.sampleEasing` request.
+    /// Sample a named easing function into a list of evenly spaced values.
     pub fn new(easing: models::Easing) -> EasingSampleEasingRequest {
         EasingSampleEasingRequest {
             count: None,

@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.runtime;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.HelpersAPI;
 import moe.tochi.osbtk.model.HelperRequest;
+import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
@@ -36,7 +37,7 @@ public final class Helpers {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @return The shared motion-graphics helper's result
+     * @return The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
     public Object call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
@@ -48,7 +49,7 @@ public final class Helpers {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @return The shared motion-graphics helper's result
+     * @return The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
     public Object call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
@@ -59,7 +60,7 @@ public final class Helpers {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @return The shared motion-graphics helper's result
+     * @return The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
     public Object call(HelperOptions options) throws ApiException {
         return api.call(new HelperRequest()
@@ -72,9 +73,9 @@ public final class Helpers {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @return The helper's result (a command list or scalar)
+     * @return The transformed command list
      */
-    public Object commands(String name) throws ApiException {
+    public List<moe.tochi.osbtk.model.StoryboardCommand> commands(String name) throws ApiException {
         return commands(HelperOptions.builder().name(name).build());
     }
 
@@ -84,9 +85,9 @@ public final class Helpers {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @return The helper's result (a command list or scalar)
+     * @return The transformed command list
      */
-    public Object commands(String name, Object input) throws ApiException {
+    public List<moe.tochi.osbtk.model.StoryboardCommand> commands(String name, Object input) throws ApiException {
         return commands(HelperOptions.builder().name(name).input(input).build());
     }
 
@@ -95,9 +96,9 @@ public final class Helpers {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @return The helper's result (a command list or scalar)
+     * @return The transformed command list
      */
-    public Object commands(HelperOptions options) throws ApiException {
+    public List<moe.tochi.osbtk.model.StoryboardCommand> commands(HelperOptions options) throws ApiException {
         return api.commands(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
@@ -108,7 +109,7 @@ public final class Helpers {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @return The helper's result (a keyframe channel or vectors)
+     * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     public Object keyframes(String name) throws ApiException {
         return keyframes(HelperOptions.builder().name(name).build());
@@ -120,7 +121,7 @@ public final class Helpers {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @return The helper's result (a keyframe channel or vectors)
+     * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     public Object keyframes(String name, Object input) throws ApiException {
         return keyframes(HelperOptions.builder().name(name).input(input).build());
@@ -131,7 +132,7 @@ public final class Helpers {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @return The helper's result (a keyframe channel or vectors)
+     * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     public Object keyframes(HelperOptions options) throws ApiException {
         return api.keyframes(new HelperRequest()

@@ -47,7 +47,7 @@ class Keyframe:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Returns:
-            The Keyframe.alignKeyframes helper result
+            The aligned keyframe channel or command list
         """
         ...
 
@@ -59,7 +59,7 @@ class Keyframe:
             beat: The alignment beat duration.
 
         Returns:
-            The Keyframe.alignKeyframes helper result
+            The aligned keyframe channel or command list
         """
         ...
 
@@ -69,10 +69,10 @@ class Keyframe:
 
         Args:
             beat: The alignment beat duration.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.alignKeyframes helper result
+            The aligned keyframe channel or command list
         """
         ...
 
@@ -82,11 +82,11 @@ class Keyframe:
 
         Args:
             beat: The alignment beat duration.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.alignKeyframes helper result
+            The aligned keyframe channel or command list
         """
         ...
 
@@ -96,12 +96,12 @@ class Keyframe:
 
         Args:
             beat: The alignment beat duration.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.alignKeyframes helper result
+            The aligned keyframe channel or command list
         """
         ...
 
@@ -111,13 +111,13 @@ class Keyframe:
 
         Args:
             beat: The alignment beat duration.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             offset: The alignment offset.
 
         Returns:
-            The Keyframe.alignKeyframes helper result
+            The aligned keyframe channel or command list
         """
         ...
 
@@ -127,14 +127,14 @@ class Keyframe:
 
         Args:
             beat: The alignment beat duration.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             offset: The alignment offset.
             subdivision: The alignment subdivision.
 
         Returns:
-            The Keyframe.alignKeyframes helper result
+            The aligned keyframe channel or command list
         """
         ...
 
@@ -143,10 +143,10 @@ class Keyframe:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
-            options: A `Keyframe.alignKeyframes` request.
+            options: Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Returns:
-            The Keyframe.alignKeyframes helper result
+            The aligned keyframe channel or command list
         """
         ...
 
@@ -154,7 +154,7 @@ class Keyframe:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Returns:
-            The Keyframe.alignKeyframes helper result
+            The aligned keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeAlignKeyframesOptions) else KeyframeAlignKeyframesOptions(*args, **kwargs)
         return self._api.align_keyframes(KeyframeAlignKeyframesRequest(**to_kwargs(options))).value
@@ -167,7 +167,7 @@ class Keyframe:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
 
         Returns:
-            The keyframe helper result
+            The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         ...
 
@@ -180,7 +180,7 @@ class Keyframe:
             input: The helper's input (a keyframe channel, a command list, or its parameters).
 
         Returns:
-            The keyframe helper result
+            The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         ...
 
@@ -192,7 +192,7 @@ class Keyframe:
             options: A motion-graphics helper call: a helper `name` plus its input.
 
         Returns:
-            The keyframe helper result
+            The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         ...
 
@@ -200,7 +200,7 @@ class Keyframe:
         """Dispatch a raw keyframe helper by name.
 
         Returns:
-            The keyframe helper result
+            The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
         return self._api.call(HelperRequest(**to_kwargs(options))).value
@@ -213,7 +213,7 @@ class Keyframe:
             easing: The easing function.
 
         Returns:
-            The Keyframe.easeKeyframes helper result
+            The re-eased keyframe channel or command list
         """
         ...
 
@@ -223,10 +223,10 @@ class Keyframe:
 
         Args:
             easing: The easing function.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.easeKeyframes helper result
+            The re-eased keyframe channel or command list
         """
         ...
 
@@ -236,11 +236,11 @@ class Keyframe:
 
         Args:
             easing: The easing function.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.easeKeyframes helper result
+            The re-eased keyframe channel or command list
         """
         ...
 
@@ -250,12 +250,12 @@ class Keyframe:
 
         Args:
             easing: The easing function.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.easeKeyframes helper result
+            The re-eased keyframe channel or command list
         """
         ...
 
@@ -265,13 +265,13 @@ class Keyframe:
 
         Args:
             easing: The easing function.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             samples: The sample count.
 
         Returns:
-            The Keyframe.easeKeyframes helper result
+            The re-eased keyframe channel or command list
         """
         ...
 
@@ -280,10 +280,10 @@ class Keyframe:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
-            options: A `Keyframe.easeKeyframes` request.
+            options: Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Returns:
-            The Keyframe.easeKeyframes helper result
+            The re-eased keyframe channel or command list
         """
         ...
 
@@ -291,7 +291,7 @@ class Keyframe:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Returns:
-            The Keyframe.easeKeyframes helper result
+            The re-eased keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeEaseKeyframesOptions) else KeyframeEaseKeyframesOptions(*args, **kwargs)
         return self._api.ease_keyframes(KeyframeEaseKeyframesRequest(**to_kwargs(options))).value
@@ -301,7 +301,7 @@ class Keyframe:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Returns:
-            The Keyframe.flatten helper result
+            The flattened keyframe channel or command list
         """
         ...
 
@@ -313,7 +313,7 @@ class Keyframe:
             axis: The channel axis.
 
         Returns:
-            The Keyframe.flatten helper result
+            The flattened keyframe channel or command list
         """
         ...
 
@@ -323,10 +323,10 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.flatten helper result
+            The flattened keyframe channel or command list
         """
         ...
 
@@ -336,11 +336,11 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.flatten helper result
+            The flattened keyframe channel or command list
         """
         ...
 
@@ -350,12 +350,12 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.flatten helper result
+            The flattened keyframe channel or command list
         """
         ...
 
@@ -365,13 +365,13 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             mode: The flatten mode.
 
         Returns:
-            The Keyframe.flatten helper result
+            The flattened keyframe channel or command list
         """
         ...
 
@@ -381,14 +381,14 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             mode: The flatten mode.
             value: The constant value when `mode` is `value`.
 
         Returns:
-            The Keyframe.flatten helper result
+            The flattened keyframe channel or command list
         """
         ...
 
@@ -397,10 +397,10 @@ class Keyframe:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
-            options: A `Keyframe.flatten` request.
+            options: Collapse a keyframe channel to a constant value using the chosen mode.
 
         Returns:
-            The Keyframe.flatten helper result
+            The flattened keyframe channel or command list
         """
         ...
 
@@ -408,7 +408,7 @@ class Keyframe:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Returns:
-            The Keyframe.flatten helper result
+            The flattened keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeFlattenOptions) else KeyframeFlattenOptions(*args, **kwargs)
         return self._api.flatten(KeyframeFlattenRequest(**to_kwargs(options))).value
@@ -418,7 +418,7 @@ class Keyframe:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Returns:
-            The Keyframe.loopKeyframes helper result
+            The looped keyframe channel or command list
         """
         ...
 
@@ -427,10 +427,10 @@ class Keyframe:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.loopKeyframes helper result
+            The looped keyframe channel or command list
         """
         ...
 
@@ -439,11 +439,11 @@ class Keyframe:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.loopKeyframes helper result
+            The looped keyframe channel or command list
         """
         ...
 
@@ -452,12 +452,12 @@ class Keyframe:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The repeat count.
 
         Returns:
-            The Keyframe.loopKeyframes helper result
+            The looped keyframe channel or command list
         """
         ...
 
@@ -466,13 +466,13 @@ class Keyframe:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The repeat count.
             end: The range end time.
 
         Returns:
-            The Keyframe.loopKeyframes helper result
+            The looped keyframe channel or command list
         """
         ...
 
@@ -481,14 +481,14 @@ class Keyframe:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The repeat count.
             end: The range end time.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.loopKeyframes helper result
+            The looped keyframe channel or command list
         """
         ...
 
@@ -497,15 +497,15 @@ class Keyframe:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The repeat count.
             end: The range end time.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             pingPong: Whether repeats ping-pong.
 
         Returns:
-            The Keyframe.loopKeyframes helper result
+            The looped keyframe channel or command list
         """
         ...
 
@@ -514,16 +514,16 @@ class Keyframe:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The repeat count.
             end: The range end time.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             pingPong: Whether repeats ping-pong.
             start: The range start time.
 
         Returns:
-            The Keyframe.loopKeyframes helper result
+            The looped keyframe channel or command list
         """
         ...
 
@@ -532,10 +532,10 @@ class Keyframe:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
-            options: A `Keyframe.loopKeyframes` request.
+            options: Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Returns:
-            The Keyframe.loopKeyframes helper result
+            The looped keyframe channel or command list
         """
         ...
 
@@ -543,7 +543,7 @@ class Keyframe:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Returns:
-            The Keyframe.loopKeyframes helper result
+            The looped keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeLoopKeyframesOptions) else KeyframeLoopKeyframesOptions(*args, **kwargs)
         return self._api.loop_keyframes(KeyframeLoopKeyframesRequest(**to_kwargs(options))).value
@@ -556,7 +556,7 @@ class Keyframe:
             other: The second keyframe channel.
 
         Returns:
-            The Keyframe.mergeKeyframes helper result
+            The merged keyframe channel or command list
         """
         ...
 
@@ -569,7 +569,7 @@ class Keyframe:
             amount: The merge amount.
 
         Returns:
-            The Keyframe.mergeKeyframes helper result
+            The merged keyframe channel or command list
         """
         ...
 
@@ -580,10 +580,10 @@ class Keyframe:
         Args:
             other: The second keyframe channel.
             amount: The merge amount.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.mergeKeyframes helper result
+            The merged keyframe channel or command list
         """
         ...
 
@@ -594,11 +594,11 @@ class Keyframe:
         Args:
             other: The second keyframe channel.
             amount: The merge amount.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.mergeKeyframes helper result
+            The merged keyframe channel or command list
         """
         ...
 
@@ -609,12 +609,12 @@ class Keyframe:
         Args:
             other: The second keyframe channel.
             amount: The merge amount.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.mergeKeyframes helper result
+            The merged keyframe channel or command list
         """
         ...
 
@@ -623,10 +623,10 @@ class Keyframe:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
-            options: A `Keyframe.mergeKeyframes` request.
+            options: Blend a second keyframe channel into the first by the requested amount.
 
         Returns:
-            The Keyframe.mergeKeyframes helper result
+            The merged keyframe channel or command list
         """
         ...
 
@@ -634,7 +634,7 @@ class Keyframe:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Returns:
-            The Keyframe.mergeKeyframes helper result
+            The merged keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeMergeKeyframesOptions) else KeyframeMergeKeyframesOptions(*args, **kwargs)
         return self._api.merge_keyframes(KeyframeMergeKeyframesRequest(**to_kwargs(options))).value
@@ -644,7 +644,7 @@ class Keyframe:
         """Reflect keyframe values about a pivot value.
 
         Returns:
-            The Keyframe.mirror helper result
+            The mirrored keyframe channel or command list
         """
         ...
 
@@ -656,7 +656,7 @@ class Keyframe:
             axis: The channel axis.
 
         Returns:
-            The Keyframe.mirror helper result
+            The mirrored keyframe channel or command list
         """
         ...
 
@@ -666,10 +666,10 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.mirror helper result
+            The mirrored keyframe channel or command list
         """
         ...
 
@@ -679,11 +679,11 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.mirror helper result
+            The mirrored keyframe channel or command list
         """
         ...
 
@@ -693,12 +693,12 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.mirror helper result
+            The mirrored keyframe channel or command list
         """
         ...
 
@@ -708,13 +708,13 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             pivot: The mirror pivot value.
 
         Returns:
-            The Keyframe.mirror helper result
+            The mirrored keyframe channel or command list
         """
         ...
 
@@ -723,10 +723,10 @@ class Keyframe:
         """Reflect keyframe values about a pivot value.
 
         Args:
-            options: A `Keyframe.mirror` request.
+            options: Reflect keyframe values about a pivot value.
 
         Returns:
-            The Keyframe.mirror helper result
+            The mirrored keyframe channel or command list
         """
         ...
 
@@ -734,7 +734,7 @@ class Keyframe:
         """Reflect keyframe values about a pivot value.
 
         Returns:
-            The Keyframe.mirror helper result
+            The mirrored keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeMirrorOptions) else KeyframeMirrorOptions(*args, **kwargs)
         return self._api.mirror(KeyframeMirrorRequest(**to_kwargs(options))).value
@@ -744,7 +744,7 @@ class Keyframe:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Returns:
-            The Keyframe.offsetKeyframes helper result
+            The offset keyframe channel or command list
         """
         ...
 
@@ -753,10 +753,10 @@ class Keyframe:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.offsetKeyframes helper result
+            The offset keyframe channel or command list
         """
         ...
 
@@ -765,11 +765,11 @@ class Keyframe:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.offsetKeyframes helper result
+            The offset keyframe channel or command list
         """
         ...
 
@@ -778,12 +778,12 @@ class Keyframe:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             delta: The offset delta.
 
         Returns:
-            The Keyframe.offsetKeyframes helper result
+            The offset keyframe channel or command list
         """
         ...
 
@@ -792,13 +792,13 @@ class Keyframe:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             delta: The offset delta.
-            deltaChannel: The `deltaChannel` value.
+            deltaChannel: A delta channel for offsetting.
 
         Returns:
-            The Keyframe.offsetKeyframes helper result
+            The offset keyframe channel or command list
         """
         ...
 
@@ -807,14 +807,14 @@ class Keyframe:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             delta: The offset delta.
-            deltaChannel: The `deltaChannel` value.
-            kind: The `kind` value.
+            deltaChannel: A delta channel for offsetting.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.offsetKeyframes helper result
+            The offset keyframe channel or command list
         """
         ...
 
@@ -823,10 +823,10 @@ class Keyframe:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
-            options: A `Keyframe.offsetKeyframes` request.
+            options: Offset keyframe values by a scalar delta or a delta channel.
 
         Returns:
-            The Keyframe.offsetKeyframes helper result
+            The offset keyframe channel or command list
         """
         ...
 
@@ -834,7 +834,7 @@ class Keyframe:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Returns:
-            The Keyframe.offsetKeyframes helper result
+            The offset keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeOffsetKeyframesOptions) else KeyframeOffsetKeyframesOptions(*args, **kwargs)
         return self._api.offset_keyframes(KeyframeOffsetKeyframesRequest(**to_kwargs(options))).value
@@ -844,7 +844,7 @@ class Keyframe:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Returns:
-            The Keyframe.pulse helper result
+            The generated pulse channel
         """
         ...
 
@@ -856,7 +856,7 @@ class Keyframe:
             amplitude: The pulse amplitude.
 
         Returns:
-            The Keyframe.pulse helper result
+            The generated pulse channel
         """
         ...
 
@@ -869,7 +869,7 @@ class Keyframe:
             base: The pulse base value.
 
         Returns:
-            The Keyframe.pulse helper result
+            The generated pulse channel
         """
         ...
 
@@ -883,7 +883,7 @@ class Keyframe:
             duration: The pulse duration.
 
         Returns:
-            The Keyframe.pulse helper result
+            The generated pulse channel
         """
         ...
 
@@ -898,7 +898,7 @@ class Keyframe:
             frequency: The pulse frequency.
 
         Returns:
-            The Keyframe.pulse helper result
+            The generated pulse channel
         """
         ...
 
@@ -914,7 +914,7 @@ class Keyframe:
             phase: The pulse phase.
 
         Returns:
-            The Keyframe.pulse helper result
+            The generated pulse channel
         """
         ...
 
@@ -931,7 +931,7 @@ class Keyframe:
             step: The sample step.
 
         Returns:
-            The Keyframe.pulse helper result
+            The generated pulse channel
         """
         ...
 
@@ -940,10 +940,10 @@ class Keyframe:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
-            options: A `Keyframe.pulse` request.
+            options: Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Returns:
-            The Keyframe.pulse helper result
+            The generated pulse channel
         """
         ...
 
@@ -951,7 +951,7 @@ class Keyframe:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Returns:
-            The Keyframe.pulse helper result
+            The generated pulse channel
         """
         options = args[0] if args and isinstance(args[0], KeyframePulseOptions) else KeyframePulseOptions(*args, **kwargs)
         return self._api.pulse(KeyframePulseRequest(**to_kwargs(options))).value
@@ -961,7 +961,7 @@ class Keyframe:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         ...
 
@@ -973,7 +973,7 @@ class Keyframe:
             axis: The channel axis.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         ...
 
@@ -983,10 +983,10 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         ...
 
@@ -996,11 +996,11 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         ...
 
@@ -1010,12 +1010,12 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         ...
 
@@ -1025,13 +1025,13 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             max: The randomization maximum.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         ...
 
@@ -1041,14 +1041,14 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             max: The randomization maximum.
             min: The randomization minimum.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         ...
 
@@ -1058,15 +1058,15 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             max: The randomization maximum.
             min: The randomization minimum.
             seed: The deterministic randomization seed.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         ...
 
@@ -1076,16 +1076,16 @@ class Keyframe:
 
         Args:
             axis: The channel axis.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             max: The randomization maximum.
             min: The randomization minimum.
             seed: The deterministic randomization seed.
             step: The sample step.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         ...
 
@@ -1094,10 +1094,10 @@ class Keyframe:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
-            options: A `Keyframe.randomize` request.
+            options: Add seeded jitter to keyframe values within the requested range and step.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         ...
 
@@ -1105,7 +1105,7 @@ class Keyframe:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Returns:
-            The Keyframe.randomize helper result
+            The randomized keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeRandomizeOptions) else KeyframeRandomizeOptions(*args, **kwargs)
         return self._api.randomize(KeyframeRandomizeRequest(**to_kwargs(options))).value
@@ -1115,7 +1115,7 @@ class Keyframe:
         """Repeat a keyframe channel several times across a time span.
 
         Returns:
-            The Keyframe.repeatKeyframes helper result
+            The repeated keyframe channel or command list
         """
         ...
 
@@ -1124,10 +1124,10 @@ class Keyframe:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.repeatKeyframes helper result
+            The repeated keyframe channel or command list
         """
         ...
 
@@ -1136,11 +1136,11 @@ class Keyframe:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.repeatKeyframes helper result
+            The repeated keyframe channel or command list
         """
         ...
 
@@ -1149,12 +1149,12 @@ class Keyframe:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The repeat count.
 
         Returns:
-            The Keyframe.repeatKeyframes helper result
+            The repeated keyframe channel or command list
         """
         ...
 
@@ -1163,13 +1163,13 @@ class Keyframe:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The repeat count.
             end: The range end time.
 
         Returns:
-            The Keyframe.repeatKeyframes helper result
+            The repeated keyframe channel or command list
         """
         ...
 
@@ -1178,14 +1178,14 @@ class Keyframe:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The repeat count.
             end: The range end time.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.repeatKeyframes helper result
+            The repeated keyframe channel or command list
         """
         ...
 
@@ -1194,15 +1194,15 @@ class Keyframe:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The repeat count.
             end: The range end time.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             pingPong: Whether repeats ping-pong.
 
         Returns:
-            The Keyframe.repeatKeyframes helper result
+            The repeated keyframe channel or command list
         """
         ...
 
@@ -1211,16 +1211,16 @@ class Keyframe:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The repeat count.
             end: The range end time.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             pingPong: Whether repeats ping-pong.
             start: The range start time.
 
         Returns:
-            The Keyframe.repeatKeyframes helper result
+            The repeated keyframe channel or command list
         """
         ...
 
@@ -1229,10 +1229,10 @@ class Keyframe:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
-            options: A `Keyframe.repeatKeyframes` request.
+            options: Repeat a keyframe channel several times across a time span.
 
         Returns:
-            The Keyframe.repeatKeyframes helper result
+            The repeated keyframe channel or command list
         """
         ...
 
@@ -1240,7 +1240,7 @@ class Keyframe:
         """Repeat a keyframe channel several times across a time span.
 
         Returns:
-            The Keyframe.repeatKeyframes helper result
+            The repeated keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeRepeatKeyframesOptions) else KeyframeRepeatKeyframesOptions(*args, **kwargs)
         return self._api.repeat_keyframes(KeyframeRepeatKeyframesRequest(**to_kwargs(options))).value
@@ -1250,7 +1250,7 @@ class Keyframe:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Returns:
-            The Keyframe.resampleKeyframes helper result
+            The resampled keyframe channel or command list
         """
         ...
 
@@ -1259,10 +1259,10 @@ class Keyframe:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.resampleKeyframes helper result
+            The resampled keyframe channel or command list
         """
         ...
 
@@ -1271,11 +1271,11 @@ class Keyframe:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.resampleKeyframes helper result
+            The resampled keyframe channel or command list
         """
         ...
 
@@ -1284,12 +1284,12 @@ class Keyframe:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The sample count.
 
         Returns:
-            The Keyframe.resampleKeyframes helper result
+            The resampled keyframe channel or command list
         """
         ...
 
@@ -1298,13 +1298,13 @@ class Keyframe:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The sample count.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.resampleKeyframes helper result
+            The resampled keyframe channel or command list
         """
         ...
 
@@ -1313,14 +1313,14 @@ class Keyframe:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             count: The sample count.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             step: The sample step.
 
         Returns:
-            The Keyframe.resampleKeyframes helper result
+            The resampled keyframe channel or command list
         """
         ...
 
@@ -1329,10 +1329,10 @@ class Keyframe:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
-            options: A `Keyframe.resampleKeyframes` request.
+            options: Resample a keyframe channel to a fixed time step or sample count.
 
         Returns:
-            The Keyframe.resampleKeyframes helper result
+            The resampled keyframe channel or command list
         """
         ...
 
@@ -1340,7 +1340,7 @@ class Keyframe:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Returns:
-            The Keyframe.resampleKeyframes helper result
+            The resampled keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeResampleKeyframesOptions) else KeyframeResampleKeyframesOptions(*args, **kwargs)
         return self._api.resample_keyframes(KeyframeResampleKeyframesRequest(**to_kwargs(options))).value
@@ -1350,7 +1350,7 @@ class Keyframe:
         """Reverse keyframe timing within a time range while preserving values.
 
         Returns:
-            The Keyframe.reverseKeyframes helper result
+            The reversed keyframe channel or command list
         """
         ...
 
@@ -1359,10 +1359,10 @@ class Keyframe:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.reverseKeyframes helper result
+            The reversed keyframe channel or command list
         """
         ...
 
@@ -1371,11 +1371,11 @@ class Keyframe:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.reverseKeyframes helper result
+            The reversed keyframe channel or command list
         """
         ...
 
@@ -1384,12 +1384,12 @@ class Keyframe:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             end: The range end time.
 
         Returns:
-            The Keyframe.reverseKeyframes helper result
+            The reversed keyframe channel or command list
         """
         ...
 
@@ -1398,13 +1398,13 @@ class Keyframe:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             end: The range end time.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.reverseKeyframes helper result
+            The reversed keyframe channel or command list
         """
         ...
 
@@ -1413,14 +1413,14 @@ class Keyframe:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             end: The range end time.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             start: The range start time.
 
         Returns:
-            The Keyframe.reverseKeyframes helper result
+            The reversed keyframe channel or command list
         """
         ...
 
@@ -1429,10 +1429,10 @@ class Keyframe:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
-            options: A `Keyframe.reverseKeyframes` request.
+            options: Reverse keyframe timing within a time range while preserving values.
 
         Returns:
-            The Keyframe.reverseKeyframes helper result
+            The reversed keyframe channel or command list
         """
         ...
 
@@ -1440,7 +1440,7 @@ class Keyframe:
         """Reverse keyframe timing within a time range while preserving values.
 
         Returns:
-            The Keyframe.reverseKeyframes helper result
+            The reversed keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeReverseKeyframesOptions) else KeyframeReverseKeyframesOptions(*args, **kwargs)
         return self._api.reverse_keyframes(KeyframeReverseKeyframesRequest(**to_kwargs(options))).value
@@ -1453,7 +1453,7 @@ class Keyframe:
             factor: The scaling factor.
 
         Returns:
-            The Keyframe.scaleKeyframes helper result
+            The scaled keyframe channel or command list
         """
         ...
 
@@ -1463,10 +1463,10 @@ class Keyframe:
 
         Args:
             factor: The scaling factor.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.scaleKeyframes helper result
+            The scaled keyframe channel or command list
         """
         ...
 
@@ -1476,11 +1476,11 @@ class Keyframe:
 
         Args:
             factor: The scaling factor.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.scaleKeyframes helper result
+            The scaled keyframe channel or command list
         """
         ...
 
@@ -1490,12 +1490,12 @@ class Keyframe:
 
         Args:
             factor: The scaling factor.
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.scaleKeyframes helper result
+            The scaled keyframe channel or command list
         """
         ...
 
@@ -1504,10 +1504,10 @@ class Keyframe:
         """Multiply keyframe values by a scaling factor.
 
         Args:
-            options: A `Keyframe.scaleKeyframes` request.
+            options: Multiply keyframe values by a scaling factor.
 
         Returns:
-            The Keyframe.scaleKeyframes helper result
+            The scaled keyframe channel or command list
         """
         ...
 
@@ -1515,7 +1515,7 @@ class Keyframe:
         """Multiply keyframe values by a scaling factor.
 
         Returns:
-            The Keyframe.scaleKeyframes helper result
+            The scaled keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeScaleKeyframesOptions) else KeyframeScaleKeyframesOptions(*args, **kwargs)
         return self._api.scale_keyframes(KeyframeScaleKeyframesRequest(**to_kwargs(options))).value
@@ -1525,7 +1525,7 @@ class Keyframe:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Returns:
-            The Keyframe.scatter helper result
+            The seeded scattered 3D points
         """
         ...
 
@@ -1537,7 +1537,7 @@ class Keyframe:
             count: The point count.
 
         Returns:
-            The Keyframe.scatter helper result
+            The seeded scattered 3D points
         """
         ...
 
@@ -1550,7 +1550,7 @@ class Keyframe:
             max: The maximum corner.
 
         Returns:
-            The Keyframe.scatter helper result
+            The seeded scattered 3D points
         """
         ...
 
@@ -1564,7 +1564,7 @@ class Keyframe:
             min: The minimum corner.
 
         Returns:
-            The Keyframe.scatter helper result
+            The seeded scattered 3D points
         """
         ...
 
@@ -1579,7 +1579,7 @@ class Keyframe:
             seed: The deterministic randomization seed.
 
         Returns:
-            The Keyframe.scatter helper result
+            The seeded scattered 3D points
         """
         ...
 
@@ -1595,7 +1595,7 @@ class Keyframe:
             spread: The scatter spread.
 
         Returns:
-            The Keyframe.scatter helper result
+            The seeded scattered 3D points
         """
         ...
 
@@ -1604,10 +1604,10 @@ class Keyframe:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
-            options: A `Keyframe.scatter` request.
+            options: Generate seeded scattered 3D points around a center with a spread.
 
         Returns:
-            The Keyframe.scatter helper result
+            The seeded scattered 3D points
         """
         ...
 
@@ -1615,7 +1615,7 @@ class Keyframe:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Returns:
-            The Keyframe.scatter helper result
+            The seeded scattered 3D points
         """
         options = args[0] if args and isinstance(args[0], KeyframeScatterOptions) else KeyframeScatterOptions(*args, **kwargs)
         return self._api.scatter(KeyframeScatterRequest(**to_kwargs(options))).value
@@ -1625,7 +1625,7 @@ class Keyframe:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Returns:
-            The Keyframe.simplifyKeyframes helper result
+            The simplified keyframe channel or command list
         """
         ...
 
@@ -1634,10 +1634,10 @@ class Keyframe:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.simplifyKeyframes helper result
+            The simplified keyframe channel or command list
         """
         ...
 
@@ -1646,11 +1646,11 @@ class Keyframe:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.simplifyKeyframes helper result
+            The simplified keyframe channel or command list
         """
         ...
 
@@ -1659,12 +1659,12 @@ class Keyframe:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             decimals: The decimal precision.
 
         Returns:
-            The Keyframe.simplifyKeyframes helper result
+            The simplified keyframe channel or command list
         """
         ...
 
@@ -1673,13 +1673,13 @@ class Keyframe:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             decimals: The decimal precision.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.simplifyKeyframes helper result
+            The simplified keyframe channel or command list
         """
         ...
 
@@ -1688,14 +1688,14 @@ class Keyframe:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
             decimals: The decimal precision.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             tolerance: The simplification tolerance.
 
         Returns:
-            The Keyframe.simplifyKeyframes helper result
+            The simplified keyframe channel or command list
         """
         ...
 
@@ -1704,10 +1704,10 @@ class Keyframe:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
-            options: A `Keyframe.simplifyKeyframes` request.
+            options: Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Returns:
-            The Keyframe.simplifyKeyframes helper result
+            The simplified keyframe channel or command list
         """
         ...
 
@@ -1715,7 +1715,7 @@ class Keyframe:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Returns:
-            The Keyframe.simplifyKeyframes helper result
+            The simplified keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeSimplifyKeyframesOptions) else KeyframeSimplifyKeyframesOptions(*args, **kwargs)
         return self._api.simplify_keyframes(KeyframeSimplifyKeyframesRequest(**to_kwargs(options))).value
@@ -1725,7 +1725,7 @@ class Keyframe:
         """Smooth keyframe values with a moving-average window.
 
         Returns:
-            The Keyframe.smoothKeyframes helper result
+            The smoothed keyframe channel or command list
         """
         ...
 
@@ -1734,10 +1734,10 @@ class Keyframe:
         """Smooth keyframe values with a moving-average window.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
 
         Returns:
-            The Keyframe.smoothKeyframes helper result
+            The smoothed keyframe channel or command list
         """
         ...
 
@@ -1746,11 +1746,11 @@ class Keyframe:
         """Smooth keyframe values with a moving-average window.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
 
         Returns:
-            The Keyframe.smoothKeyframes helper result
+            The smoothed keyframe channel or command list
         """
         ...
 
@@ -1759,12 +1759,12 @@ class Keyframe:
         """Smooth keyframe values with a moving-average window.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
 
         Returns:
-            The Keyframe.smoothKeyframes helper result
+            The smoothed keyframe channel or command list
         """
         ...
 
@@ -1773,13 +1773,13 @@ class Keyframe:
         """Smooth keyframe values with a moving-average window.
 
         Args:
-            channel: The `channel` value.
+            channel: The keyframe channel to transform.
             commands: A command list to transform through its keyframe channel.
-            kind: The `kind` value.
+            kind: The command kind for command-based transforms.
             window: The smoothing window size.
 
         Returns:
-            The Keyframe.smoothKeyframes helper result
+            The smoothed keyframe channel or command list
         """
         ...
 
@@ -1788,10 +1788,10 @@ class Keyframe:
         """Smooth keyframe values with a moving-average window.
 
         Args:
-            options: A `Keyframe.smoothKeyframes` request.
+            options: Smooth keyframe values with a moving-average window.
 
         Returns:
-            The Keyframe.smoothKeyframes helper result
+            The smoothed keyframe channel or command list
         """
         ...
 
@@ -1799,7 +1799,7 @@ class Keyframe:
         """Smooth keyframe values with a moving-average window.
 
         Returns:
-            The Keyframe.smoothKeyframes helper result
+            The smoothed keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeSmoothKeyframesOptions) else KeyframeSmoothKeyframesOptions(*args, **kwargs)
         return self._api.smooth_keyframes(KeyframeSmoothKeyframesRequest(**to_kwargs(options))).value
@@ -1813,7 +1813,7 @@ class Keyframe:
             step: The stagger step.
 
         Returns:
-            The Keyframe.stagger helper result
+            The stagger offset in milliseconds
         """
         ...
 
@@ -1822,10 +1822,10 @@ class Keyframe:
         """Return the stagger offset for an element index and step.
 
         Args:
-            options: A `Keyframe.stagger` request.
+            options: Return the stagger offset for an element index and step.
 
         Returns:
-            The Keyframe.stagger helper result
+            The stagger offset in milliseconds
         """
         ...
 
@@ -1833,7 +1833,7 @@ class Keyframe:
         """Return the stagger offset for an element index and step.
 
         Returns:
-            The Keyframe.stagger helper result
+            The stagger offset in milliseconds
         """
         options = args[0] if args and isinstance(args[0], KeyframeStaggerOptions) else KeyframeStaggerOptions(*args, **kwargs)
         return self._api.stagger(KeyframeStaggerRequest(**to_kwargs(options))).value

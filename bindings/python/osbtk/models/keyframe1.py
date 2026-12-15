@@ -28,7 +28,7 @@ class Keyframe1(BaseModel):
     A keyframed scalar.
     """ # noqa: E501
     time: Union[StrictFloat, StrictInt] = Field(description="The keyframe time in milliseconds.")
-    value: Union[StrictFloat, StrictInt] = Field(description="The value.")
+    value: Union[StrictFloat, StrictInt] = Field(description="The scalar keyframe value.")
     __properties: ClassVar[List[str]] = ["time", "value"]
 
     model_config = ConfigDict(

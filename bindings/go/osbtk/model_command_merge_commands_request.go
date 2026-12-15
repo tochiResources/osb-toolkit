@@ -19,7 +19,7 @@ import (
 // checks if the CommandMergeCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandMergeCommandsRequest{}
 
-// CommandMergeCommandsRequest A `Command.mergeCommands` request.
+// CommandMergeCommandsRequest Merge adjacent continuous commands of the same kind within a tolerance.
 type CommandMergeCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

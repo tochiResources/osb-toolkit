@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.timeRange&#x60; request.
+    /// Return a timeline&#39;s occupied start and end time, or null when empty.
     /// </summary>
     [DataContract(Name = "TimelineTimeRangeRequest")]
     public partial class TimelineTimeRangeRequest : IValidatableObject

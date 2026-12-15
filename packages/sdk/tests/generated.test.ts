@@ -18,20 +18,38 @@ function filesUnder(dir: string): string[] {
   });
 }
 
+interface OpenApiOperation {
+  operationId: string;
+  description?: string;
+  summary?: string;
+  responses: Record<string, { description?: string }>;
+}
+
+interface OpenApiSchema {
+  description?: string;
+  properties?: Record<
+    string,
+    {
+      description?: string;
+      oneOf?: { description?: string; type?: string }[];
+      anyOf?: { description?: string; type?: string }[];
+      allOf?: { description?: string; type?: string }[];
+    }
+  >;
+}
+
 describe('generated OpenAPI documentation', () => {
   const spec = JSON.parse(
     readFileSync(join(root, 'bindings/openapi/osbtk.openapi.json'), 'utf8')
   ) as {
-    paths: Record<
-      string,
-      { post?: { operationId: string; description?: string; summary?: string } }
-    >;
+    paths: Record<string, { post?: OpenApiOperation }>;
+    components: { schemas: Record<string, OpenApiSchema> };
   };
+  const operations = Object.values(spec.paths)
+    .map(item => item.post)
+    .filter((operation): operation is OpenApiOperation => Boolean(operation));
 
   it('gives every operation a dedicated contextual description', () => {
-    const operations = Object.values(spec.paths)
-      .map(item => item.post)
-      .filter((operation): operation is NonNullable<typeof operation> => Boolean(operation));
     expect(operations).toHaveLength(343);
     const missing = operations
       .filter(operation => !operation.description?.trim())
@@ -51,6 +69,66 @@ describe('generated OpenAPI documentation', () => {
       operation.operationId.startsWith('Group.')
     );
     expect(groupOperations).toHaveLength(25);
+  });
+
+  it('gives every operation a contextual return description', () => {
+    const missing = operations
+      .filter(operation => !operation.responses['200']?.description?.trim())
+      .map(operation => operation.operationId);
+    expect(missing).toEqual([]);
+    const generic = operations
+      .filter(operation =>
+        /(helper result|^Acknowledged$|^The new .* handle$|^The layer handle$)/i.test(
+          operation.responses['200']?.description ?? ''
+        )
+      )
+      .map(operation => `${operation.operationId}: ${operation.responses['200']?.description}`);
+    expect(generic).toEqual([]);
+  });
+
+  it('documents request schemas and properties without generic placeholders', () => {
+    const genericRequests = Object.entries(spec.components.schemas)
+      .filter(
+        ([name, schema]) =>
+          name.endsWith('Request') &&
+          /^An? `[A-Za-z0-9_.]+` request\.?$/.test(schema.description ?? '')
+      )
+      .map(([name]) => name);
+    expect(genericRequests).toEqual([]);
+    const genericProperties: string[] = [];
+    for (const [name, schema] of Object.entries(spec.components.schemas)) {
+      for (const [property, definition] of Object.entries(schema.properties ?? {})) {
+        const description = definition.description ?? '';
+        if (/^The `?[A-Za-z0-9_]+`? value\.$/.test(description)) {
+          genericProperties.push(`${name}.${property}`);
+        }
+      }
+    }
+    expect(genericProperties).toEqual([]);
+  });
+
+  it('documents and types named helper methods instead of unknown placeholders', () => {
+    const easing = readFileSync(join(root, 'packages/sdk/src/lib/client/core/Easing.ts'), 'utf8');
+    expect(easing).not.toContain('EasingHelperOptions');
+    expect(easing).not.toMatch(/@returns The .* helper result/i);
+    expect(easing).not.toMatch(/@param options A `.*` request\./);
+    expect(easing).toContain(
+      'async composeEasing(options: EasingComposeEasingOptions): Promise<number>'
+    );
+    expect(easing).toContain(
+      'async mirrorEasing(options: EasingMirrorEasingOptions): Promise<number>'
+    );
+    expect(easing).toContain(
+      'async pingPongEasing(options: EasingPingPongEasingOptions): Promise<number>'
+    );
+    expect(easing).toContain('@returns The composed easing value');
+    const command = readFileSync(join(root, 'packages/sdk/src/lib/client/core/Command.ts'), 'utf8');
+    expect(command).toContain('async call(options: HelperOptions): Promise<StoryboardCommand[]>');
+    const helpers = readFileSync(
+      join(root, 'packages/sdk/src/lib/client/runtime/Helpers.ts'),
+      'utf8'
+    );
+    expect(helpers).toContain('async commands(name: string): Promise<StoryboardCommand[]>');
   });
 });
 

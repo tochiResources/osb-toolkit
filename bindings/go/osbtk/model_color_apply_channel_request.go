@@ -19,7 +19,7 @@ import (
 // checks if the ColorApplyChannelRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorApplyChannelRequest{}
 
-// ColorApplyChannelRequest A `Color.applyChannel` request.
+// ColorApplyChannelRequest Apply a named color operation to every keyframe in a color channel.
 type ColorApplyChannelRequest struct {
 	// The target alpha.
 	Alpha NullableFloat64 `json:"alpha,omitempty"`
@@ -37,7 +37,7 @@ type ColorApplyChannelRequest struct {
 	Other NullableColor4 `json:"other,omitempty"`
 	// The color space.
 	Space NullableString `json:"space,omitempty"`
-	// The component value.
+	// The numeric component operand applied to each channel keyframe.
 	Value NullableFloat64 `json:"value,omitempty"`
 	// The mixing weight.
 	Weight NullableFloat64 `json:"weight,omitempty"`

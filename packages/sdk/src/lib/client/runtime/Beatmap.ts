@@ -75,7 +75,7 @@ export class Beatmap {
     /**
      * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
-     * @param options A `Beatmap.difficultyRange` request.
+     * @param options Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
      * @returns The scaled difficulty value
      */
@@ -83,7 +83,7 @@ export class Beatmap {
     /**
      * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
-     * @param options A `Beatmap.difficultyRange` request.
+     * @param options Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
      * @returns The scaled difficulty value
      */

@@ -29,7 +29,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.flattenCommands` request.
+ * Collapse commands to a single constant span using the chosen flatten mode.
  * @export
  * @interface CommandFlattenCommandsRequest
  */

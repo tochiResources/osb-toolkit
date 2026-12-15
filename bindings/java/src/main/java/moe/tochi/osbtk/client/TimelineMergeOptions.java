@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.merge` request.
+ * Overlay another timeline's clips and children onto a timeline.
  */
 public final class TimelineMergeOptions {
     /**

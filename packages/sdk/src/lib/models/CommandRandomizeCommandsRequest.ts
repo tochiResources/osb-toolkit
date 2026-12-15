@@ -22,7 +22,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.randomizeCommands` request.
+ * Add seeded jitter to command endpoint values within a range.
  * @export
  * @interface CommandRandomizeCommandsRequest
  */

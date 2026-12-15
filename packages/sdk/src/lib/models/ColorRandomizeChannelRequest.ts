@@ -22,7 +22,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Color.randomizeChannel` request.
+ * Jitter every keyframe of a color channel within seeded per-component ranges.
  * @export
  * @interface ColorRandomizeChannelRequest
  */

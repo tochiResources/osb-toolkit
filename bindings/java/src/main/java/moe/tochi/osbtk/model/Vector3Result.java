@@ -66,7 +66,7 @@ public class Vector3Result {
   }
 
   /**
-   * The vector value.
+   * The evaluated 3D vector.
    * @return value
    */
   @javax.annotation.Nonnull

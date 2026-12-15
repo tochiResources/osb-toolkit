@@ -25,7 +25,7 @@ from pydantic_core import to_jsonable_python
 
 class DifficultyRangeRequest(BaseModel):
     """
-    A `Beatmap.difficultyRange` request.
+    Scale a difficulty setting between min, mid and max across difficulty 0..10.
     """ # noqa: E501
     difficulty: Union[StrictFloat, StrictInt] = Field(description="The difficulty setting value in `0..=10`.")
     max: Union[StrictFloat, StrictInt] = Field(description="The output value at difficulty `10`.")

@@ -19,7 +19,7 @@ import (
 // checks if the EasingMirrorEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingMirrorEasingRequest{}
 
-// EasingMirrorEasingRequest A `Easing.mirrorEasing` request.
+// EasingMirrorEasingRequest Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 type EasingMirrorEasingRequest struct {
 	// The easing function.
 	Easing Easing `json:"easing"`

@@ -19,7 +19,7 @@ import (
 // checks if the TimelineChildCountRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineChildCountRequest{}
 
-// TimelineChildCountRequest A `Timeline.childCount` request.
+// TimelineChildCountRequest Return the number of direct child timelines.
 type TimelineChildCountRequest struct {
 	// The timeline tree.
 	Timeline TimelineTree `json:"timeline"`

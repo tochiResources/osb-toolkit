@@ -17,7 +17,7 @@ resolve(options: OrientationResolveOptions): ResolvedSpriteOutput
 
 **Options — `OrientationResolveOptions`**
 
-An `Orientation.resolve` request.
+Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

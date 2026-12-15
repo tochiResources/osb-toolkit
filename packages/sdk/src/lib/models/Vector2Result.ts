@@ -28,7 +28,7 @@ import {
  */
 export interface Vector2Result {
     /**
-     * The vector value.
+     * The evaluated 2D vector.
      */
     value: Vector2;
 }

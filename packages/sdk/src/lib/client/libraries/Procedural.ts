@@ -38,7 +38,7 @@ export class Procedural {
     /**
      * Generate procedural sprite resources and return the manifest of written files.
      *
-     * @param options A `Procedural.generate` request.
+     * @param options Generate procedural sprite resources and return the manifest of written files.
      *
      * @returns The generated sprite manifest
      */
@@ -46,7 +46,7 @@ export class Procedural {
     /**
      * Generate procedural sprite resources and return the manifest of written files.
      *
-     * @param options A `Procedural.generate` request.
+     * @param options Generate procedural sprite resources and return the manifest of written files.
      *
      * @returns The generated sprite manifest
      */

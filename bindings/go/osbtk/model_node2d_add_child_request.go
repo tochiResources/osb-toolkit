@@ -19,7 +19,7 @@ import (
 // checks if the Node2dAddChildRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Node2dAddChildRequest{}
 
-// Node2dAddChildRequest A `Node2d.addChild` request.
+// Node2dAddChildRequest Append a child node to a 2D group node and return the updated node.
 type Node2dAddChildRequest struct {
 	// The child to append.
 	Child Node2dInput `json:"child"`

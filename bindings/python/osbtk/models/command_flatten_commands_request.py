@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandFlattenCommandsRequest(BaseModel):
     """
-    A `Command.flattenCommands` request.
+    Collapse commands to a single constant span using the chosen flatten mode.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     kind: Optional[StoryboardCommandKind] = Field(default=None, description="A command kind filter.")

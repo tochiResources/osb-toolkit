@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Easing.staggerEasing&#x60; request.
+    /// Return the stagger offset for an element index and step.
     /// </summary>
     [DataContract(Name = "EasingStaggerEasingRequest")]
     public partial class EasingStaggerEasingRequest : IValidatableObject

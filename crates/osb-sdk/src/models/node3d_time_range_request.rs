@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Node3dTimeRangeRequest : A `Node3d.timeRange` request.
+/// Node3dTimeRangeRequest : Return the 3D node subtree's keyframed time span.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node3dTimeRangeRequest {
     /// The node to inspect.
@@ -20,7 +20,7 @@ pub struct Node3dTimeRangeRequest {
 }
 
 impl Node3dTimeRangeRequest {
-    /// A `Node3d.timeRange` request.
+    /// Return the 3D node subtree's keyframed time span.
     pub fn new(node: models::Node3dInput) -> Node3dTimeRangeRequest {
         Node3dTimeRangeRequest {
             node: Box::new(node),

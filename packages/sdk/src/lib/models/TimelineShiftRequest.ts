@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.shift` request.
+ * Shift a timeline and its children by a delta in milliseconds.
  * @export
  * @interface TimelineShiftRequest
  */

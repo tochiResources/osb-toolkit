@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.SpriteOrientationInput;
 import java.util.List;
 
 /**
- * An `Orientation.resolve` request.
+ * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
  */
 public final class OrientationResolveOptions {
     /**

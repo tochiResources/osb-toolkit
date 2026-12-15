@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Generator.createGroup&#x60; request.
+ * Create an anonymous nested child group beneath the specified parent layer or group.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class GeneratorGroupRequest {

@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class OrientationResolveRequest(BaseModel):
     """
-    An `Orientation.resolve` request.
+    Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
     """ # noqa: E501
     context: ProjectionContextInput = Field(description="The projected sprite context.")
     orientation: SpriteOrientationInput = Field(description="The orientation algorithm.")

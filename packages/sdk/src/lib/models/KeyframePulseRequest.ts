@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Keyframe.pulse` request.
+ * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
  * @export
  * @interface KeyframePulseRequest
  */

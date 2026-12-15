@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeLoopKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeLoopKeyframesRequest{}
 
-// KeyframeLoopKeyframesRequest A `Keyframe.loopKeyframes` request.
+// KeyframeLoopKeyframesRequest Repeat a keyframe channel several times, optionally ping-ponging copies.
 type KeyframeLoopKeyframesRequest struct {
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`

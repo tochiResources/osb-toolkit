@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Easing.repeatEasing&#x60; request.
+    /// Tile an easing function a number of times across normalized time.
     /// </summary>
     [DataContract(Name = "EasingRepeatEasingRequest")]
     public partial class EasingRepeatEasingRequest : IValidatableObject

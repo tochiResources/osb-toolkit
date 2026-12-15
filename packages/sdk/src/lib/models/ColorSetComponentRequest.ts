@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.setComponent` request.
+ * Replace one component of a color in the chosen color space.
  * @export
  * @interface ColorSetComponentRequest
  */

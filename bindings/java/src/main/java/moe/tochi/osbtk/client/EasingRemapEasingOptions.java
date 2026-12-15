@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.EasingSegmentInput;
 import java.util.List;
 
 /**
- * A `Easing.remapEasing` request.
+ * Evaluate a piecewise easing remap defined by segments.
  */
 public final class EasingRemapEasingOptions {
     /**

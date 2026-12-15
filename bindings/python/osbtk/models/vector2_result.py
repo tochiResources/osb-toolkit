@@ -28,7 +28,7 @@ class Vector2Result(BaseModel):
     """
     A single 2D vector value.
     """ # noqa: E501
-    value: Vector2 = Field(description="The vector value.")
+    value: Vector2 = Field(description="The evaluated 2D vector.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

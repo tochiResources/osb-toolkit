@@ -188,8 +188,8 @@ public static partial class osb
             public static JToken Call(string name, JObject? input = null)
             {
                 ArgumentNullException.ThrowIfNull(name);
-                HelperResult result = CommandsClient.Commands(new HelperRequest(input ?? new JObject(), name));
-                return result.Value is JToken token ? token : JToken.FromObject(result.Value);
+                CommandListResult result = CommandsClient.Commands(new HelperRequest(input ?? new JObject(), name));
+                return JToken.FromObject(result.Value);
             }
 
             private static List<StoryboardCommand> Commands2(string name, JObject input) =>

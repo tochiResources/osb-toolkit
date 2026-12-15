@@ -19,7 +19,7 @@ import (
 // checks if the ColorInvertRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorInvertRequest{}
 
-// ColorInvertRequest A `Color.invert` request.
+// ColorInvertRequest Invert RGB channels while keeping alpha unchanged.
 type ColorInvertRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

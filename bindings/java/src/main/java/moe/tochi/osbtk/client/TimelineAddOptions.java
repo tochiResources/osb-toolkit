@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.add` request.
+ * Add a keyframe channel clip to a timeline at a start time.
  */
 public final class TimelineAddOptions {
     /**

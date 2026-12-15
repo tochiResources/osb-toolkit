@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingReverseEasingRequest(BaseModel):
     """
-    A `Easing.reverseEasing` request.
+    Time-reverse an easing function while keeping the endpoints fixed.
     """ # noqa: E501
     easing: Easing = Field(description="The easing function.")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")

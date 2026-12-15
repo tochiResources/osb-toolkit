@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.scale` request.
+ * Scale a timeline in time about an anchor by a factor.
  * @export
  * @interface TimelineScaleRequest
  */

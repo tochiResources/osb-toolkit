@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineStaggerRequest(BaseModel):
     """
-    A `Timeline.stagger` request.
+    Offset each clip in a timeline by an index times a step.
     """ # noqa: E501
     step: Union[StrictFloat, StrictInt] = Field(description="The stagger step.")
     timeline: TimelineTree = Field(description="The timeline tree.")

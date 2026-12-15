@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Beatmap.difficultyRange&#x60; request.
+    /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
     /// </summary>
     [DataContract(Name = "DifficultyRangeRequest")]
     public partial class DifficultyRangeRequest : IValidatableObject

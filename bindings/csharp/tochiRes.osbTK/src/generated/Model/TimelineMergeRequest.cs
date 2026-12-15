@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.merge&#x60; request.
+    /// Overlay another timeline&#39;s clips and children onto a timeline.
     /// </summary>
     [DataContract(Name = "TimelineMergeRequest")]
     public partial class TimelineMergeRequest : IValidatableObject

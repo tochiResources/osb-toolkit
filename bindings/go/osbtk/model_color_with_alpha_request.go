@@ -19,7 +19,7 @@ import (
 // checks if the ColorWithAlphaRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorWithAlphaRequest{}
 
-// ColorWithAlphaRequest A `Color.withAlpha` request.
+// ColorWithAlphaRequest Return a color with its alpha channel set to the given value.
 type ColorWithAlphaRequest struct {
 	// The target alpha.
 	Alpha float64 `json:"alpha"`

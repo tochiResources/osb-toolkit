@@ -29,7 +29,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Color.applyChannel` request.
+ * Apply a named color operation to every keyframe in a color channel.
  * @export
  * @interface ColorApplyChannelRequest
  */
@@ -67,7 +67,7 @@ export interface ColorApplyChannelRequest {
      */
     space?: string | null;
     /**
-     * The component value.
+     * The numeric component operand applied to each channel keyframe.
      */
     value?: number | null;
     /**

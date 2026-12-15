@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineFlushRequest(BaseModel):
     """
-    A `Timeline.flush` request.
+    Flatten a timeline tree and resolve every clip to absolute time.
     """ # noqa: E501
     timeline: TimelineTree = Field(description="The timeline tree.")
     __properties: ClassVar[List[str]] = ["timeline"]

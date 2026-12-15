@@ -11,16 +11,16 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// HelperResult : The result of a generic motion-graphics helper call.
+/// HelperResult : A dynamic motion-graphics helper result whose shape depends on the invoked helper.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct HelperResult {
-    /// The result value.
+    /// The raw JSON result value returned by the invoked helper.
     #[serde(rename = "value", deserialize_with = "Option::deserialize")]
     pub value: Option<serde_json::Value>,
 }
 
 impl HelperResult {
-    /// The result of a generic motion-graphics helper call.
+    /// A dynamic motion-graphics helper result whose shape depends on the invoked helper.
     pub fn new(value: Option<serde_json::Value>) -> HelperResult {
         HelperResult { value }
     }

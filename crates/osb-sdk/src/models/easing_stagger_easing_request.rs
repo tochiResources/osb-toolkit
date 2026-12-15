@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingStaggerEasingRequest : A `Easing.staggerEasing` request.
+/// EasingStaggerEasingRequest : Return the stagger offset for an element index and step.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingStaggerEasingRequest {
     /// The stagger index.
@@ -23,7 +23,7 @@ pub struct EasingStaggerEasingRequest {
 }
 
 impl EasingStaggerEasingRequest {
-    /// A `Easing.staggerEasing` request.
+    /// Return the stagger offset for an element index and step.
     pub fn new(index: i32, step: f64) -> EasingStaggerEasingRequest {
         EasingStaggerEasingRequest { index, step }
     }

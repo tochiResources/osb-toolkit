@@ -17,11 +17,11 @@ beatDurationAt(options: BeatmapTimeOptions): number
 
 **Options — `BeatmapTimeOptions`**
 
-A `Beatmap.*` value query.
+A timing query against a beatmap model.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `beatmap` | `Beatmap` | yes | The beatmap value. |
+| `beatmap` | `Beatmap` | yes | The beatmap model whose timing is queried. |
 | `time` | `number` | yes | The query time in milliseconds. |
 
 ### `bpmAt`
@@ -35,11 +35,11 @@ bpmAt(options: BeatmapTimeOptions): number
 
 **Options — `BeatmapTimeOptions`**
 
-A `Beatmap.*` value query.
+A timing query against a beatmap model.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `beatmap` | `Beatmap` | yes | The beatmap value. |
+| `beatmap` | `Beatmap` | yes | The beatmap model whose timing is queried. |
 | `time` | `number` | yes | The query time in milliseconds. |
 
 ### `controlPointAt`
@@ -53,11 +53,11 @@ controlPointAt(options: BeatmapTimeOptions): OptionalControlPointResult
 
 **Options — `BeatmapTimeOptions`**
 
-A `Beatmap.*` value query.
+A timing query against a beatmap model.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `beatmap` | `Beatmap` | yes | The beatmap value. |
+| `beatmap` | `Beatmap` | yes | The beatmap model whose timing is queried. |
 | `time` | `number` | yes | The query time in milliseconds. |
 
 ### `controlPoints`
@@ -71,7 +71,7 @@ controlPoints(options: BeatmapValueOptions): ControlPointsResult
 
 **Options — `BeatmapValueOptions`**
 
-A value request carrying a beatmap.
+A request that carries a beatmap model for property inspection.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ difficultyRange(options: DifficultyRangeOptions): number
 
 **Options — `DifficultyRangeOptions`**
 
-A `Beatmap.difficultyRange` request.
+Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ hitObjectCount(options: BeatmapValueOptions): number
 
 **Options — `BeatmapValueOptions`**
 
-A value request carrying a beatmap.
+A request that carries a beatmap model for property inspection.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ hitObjects(options: BeatmapValueOptions): HitObjectsResult
 
 **Options — `BeatmapValueOptions`**
 
-A value request carrying a beatmap.
+A request that carries a beatmap model for property inspection.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ info(options: BeatmapValueOptions): BeatmapModel
 
 **Options — `BeatmapValueOptions`**
 
-A value request carrying a beatmap.
+A request that carries a beatmap model for property inspection.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -159,11 +159,11 @@ timingPointAt(options: BeatmapTimeOptions): ControlPoint
 
 **Options — `BeatmapTimeOptions`**
 
-A `Beatmap.*` value query.
+A timing query against a beatmap model.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `beatmap` | `Beatmap` | yes | The beatmap value. |
+| `beatmap` | `Beatmap` | yes | The beatmap model whose timing is queried. |
 | `time` | `number` | yes | The query time in milliseconds. |
 
 ### `timingPoints`
@@ -177,7 +177,7 @@ timingPoints(options: BeatmapValueOptions): TimingPointsResult
 
 **Options — `BeatmapValueOptions`**
 
-A value request carrying a beatmap.
+A request that carries a beatmap model for property inspection.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

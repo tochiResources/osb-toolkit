@@ -27,7 +27,7 @@ func IsTriangle3d(value any) bool {
 // Create: Create a 3D triangle node with optional texture, origin and bitmap size.
 //
 // ctx: The request context.
-// options: A `Triangle3d.create` request.
+// options: Create a 3D triangle node with optional texture, origin and bitmap size.
 //
 // returns: A new 3D triangle node
 func (c *Triangle3d) Create(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {

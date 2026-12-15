@@ -27,7 +27,7 @@ class BoolResult(BaseModel):
     """
     A single boolean value.
     """ # noqa: E501
-    value: StrictBool = Field(description="The value.")
+    value: StrictBool = Field(description="The resulting boolean.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

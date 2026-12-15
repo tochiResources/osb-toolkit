@@ -27,7 +27,7 @@ func IsOrientation(value any) bool {
 // Resolve: Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 //
 // ctx: The request context.
-// options: An `Orientation.resolve` request.
+// options: Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 //
 // returns: The resolved screen rotation and scale
 func (c *Orientation) Resolve(ctx context.Context, options osbClient.OrientationResolveOptions) (*osbtk.ResolvedSpriteOutput, *http.Response, error) {

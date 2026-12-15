@@ -17,7 +17,7 @@ addChild(options: Node2dAddChildOptions): Node2dInput
 
 **Options — `Node2dAddChildOptions`**
 
-A `Node2d.addChild` request.
+Append a child node to a 2D group node and return the updated node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -37,11 +37,11 @@ create(options: Node2dCreateOptions): Node2dInput
 
 **Options — `Node2dCreateOptions`**
 
-A `Node2d.create` request.
+Create an empty 2D group node with an optional name and layer.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `layer` | `OsbLayer | null` | no | The `layer` value. |
+| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
 | `name` | `string | null` | no | A label for debugging. |
 
 ### `timeRange`
@@ -55,7 +55,7 @@ timeRange(options: Node2dTimeRangeOptions): TimeRangeResult
 
 **Options — `Node2dTimeRangeOptions`**
 
-A `Node2d.timeRange` request.
+Return the 2D node subtree's keyframed time span.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

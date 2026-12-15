@@ -22,7 +22,7 @@ import {
 } from './Easing';
 
 /**
- * A `Easing.reverseEasing` request.
+ * Time-reverse an easing function while keeping the endpoints fixed.
  * @export
  * @interface EasingReverseEasingRequest
  */

@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Color.fromSpace` request.
+ * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
  * @export
  * @interface ColorFromSpaceRequest
  */

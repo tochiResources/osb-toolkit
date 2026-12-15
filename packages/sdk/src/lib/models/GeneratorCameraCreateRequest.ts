@@ -29,7 +29,7 @@ import {
 } from './Camera3dKind';
 
 /**
- * A `Generator.createCamera` request.
+ * Create a 2D or 3D camera reference value for use in a scene.
  * @export
  * @interface GeneratorCameraCreateRequest
  */

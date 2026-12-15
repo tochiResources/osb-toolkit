@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorOffsetChannelRequest : A `Color.offsetChannel` request.
+/// ColorOffsetChannelRequest : Offset every keyframe in a color channel by a per-component delta.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorOffsetChannelRequest {
     /// The color keyframe channel.
@@ -31,7 +31,7 @@ pub struct ColorOffsetChannelRequest {
 }
 
 impl ColorOffsetChannelRequest {
-    /// A `Color.offsetChannel` request.
+    /// Offset every keyframe in a color channel by a per-component delta.
     pub fn new(channel: models::Channel2d, delta: Vec<f64>) -> ColorOffsetChannelRequest {
         ColorOffsetChannelRequest {
             channel: Box::new(channel),

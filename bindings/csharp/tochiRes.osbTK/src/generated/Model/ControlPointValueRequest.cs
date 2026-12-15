@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;ControlPoint.*&#x60; value query.
+    /// A property query against a control point.
     /// </summary>
     [DataContract(Name = "ControlPointValueRequest")]
     public partial class ControlPointValueRequest : IValidatableObject
@@ -42,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ControlPointValueRequest" /> class.
         /// </summary>
-        /// <param name="controlPoint">The control point value. (required).</param>
+        /// <param name="controlPoint">The control point whose properties are queried. (required).</param>
         public ControlPointValueRequest(ControlPoint controlPoint = default)
         {
             // to ensure "controlPoint" is required (not null)
@@ -54,9 +54,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The control point value.
+        /// The control point whose properties are queried.
         /// </summary>
-        /// <value>The control point value.</value>
+        /// <value>The control point whose properties are queried.</value>
         [DataMember(Name = "controlPoint", IsRequired = true, EmitDefaultValue = true)]
         public ControlPoint ControlPoint { get; set; }
 

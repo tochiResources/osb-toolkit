@@ -36,7 +36,7 @@ export class Subdivision {
     /**
      * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
-     * @param options A `Subdivision.sprite` request.
+     * @param options Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
      * @returns The subdivision cells
      */
@@ -44,7 +44,7 @@ export class Subdivision {
     /**
      * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
-     * @param options A `Subdivision.sprite` request.
+     * @param options Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
      * @returns The subdivision cells
      */

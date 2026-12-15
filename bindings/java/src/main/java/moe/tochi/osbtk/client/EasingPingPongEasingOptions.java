@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Easing;
 import java.util.List;
 
 /**
- * A `Easing.pingPongEasing` request.
+ * Run an easing forward over the first half and backward over the second.
  */
 public final class EasingPingPongEasingOptions {
     /**

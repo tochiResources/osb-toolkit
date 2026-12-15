@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingStretchEasingRequest(BaseModel):
     """
-    A `Easing.stretchEasing` request.
+    Evaluate an easing over a subrange by remapping normalized time before applying it.
     """ # noqa: E501
     easing: Easing = Field(description="The easing function.")
     var_from: Union[StrictFloat, StrictInt] = Field(description="The remap range start.", alias="from")

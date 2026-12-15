@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.apply` request.
+ * Apply a named color operation to a single color.
  * @export
  * @interface ColorApplyRequest
  */
@@ -60,7 +60,7 @@ export interface ColorApplyRequest {
      */
     space?: string | null;
     /**
-     * The component value.
+     * The numeric component operand for the color operation.
      */
     value?: number | null;
     /**

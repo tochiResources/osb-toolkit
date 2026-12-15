@@ -19,7 +19,7 @@ import (
 // checks if the TimelineAllClipsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineAllClipsRequest{}
 
-// TimelineAllClipsRequest A `Timeline.allClips` request.
+// TimelineAllClipsRequest Return every clip in a timeline tree in shared time coordinates.
 type TimelineAllClipsRequest struct {
 	// The timeline tree.
 	Timeline TimelineTree `json:"timeline"`

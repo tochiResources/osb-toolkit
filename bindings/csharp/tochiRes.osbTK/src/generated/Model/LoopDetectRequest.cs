@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Loop.detect&#x60; request.
+    /// Detect a repeating loop period in a channel or sample sequence.
     /// </summary>
     [DataContract(Name = "LoopDetectRequest")]
     public partial class LoopDetectRequest : IValidatableObject

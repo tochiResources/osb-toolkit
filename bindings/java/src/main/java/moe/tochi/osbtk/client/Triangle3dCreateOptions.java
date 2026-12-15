@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Triangle3d.create` request.
+ * Create a 3D triangle node with optional texture, origin and bitmap size.
  */
 public final class Triangle3dCreateOptions {
     /**

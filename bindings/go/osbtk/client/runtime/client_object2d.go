@@ -27,7 +27,7 @@ func IsObject2d(value any) bool {
 // AddChild: Append a child to a 2D object node and return the updated node.
 //
 // ctx: The request context.
-// options: A `Node2d.addChild` request.
+// options: Append a child node to a 2D group node and return the updated node.
 //
 // returns: The updated 2D node
 func (c *Object2d) AddChild(ctx context.Context, options osbClient.Node2dAddChildOptions) (*osbtk.Node2dInput, *http.Response, error) {

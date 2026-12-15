@@ -36,11 +36,11 @@ createCamera(options: Camera3dCreateOptions): Camera3dInput
 
 **Options — `Camera3dCreateOptions`**
 
-A `Camera3d.create` request.
+Create an empty 3D camera value of the requested kind.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | `Camera3dKind | null` | no | The `kind` value. |
+| `kind` | `Camera3dKind | null` | no | The camera projection (default perspective). |
 
 ### `createLine`
 
@@ -55,7 +55,7 @@ createLine(options: Line3dCreateOptions): Node3dInput
 
 **Options — `Line3dCreateOptions`**
 
-A `Line3d.create` request.
+Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ createMesh(options: Mesh3dCreateOptions): Node3dInput
 
 **Options — `Mesh3dCreateOptions`**
 
-A `Mesh3d.create` request.
+Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ A `Node3d.create` request: an empty group node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `layer` | `OsbLayer | null` | no | The `layer` value. |
+| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
 | `name` | `string | null` | no | A label for debugging. |
 
 ### `createSprite`
@@ -135,7 +135,7 @@ createTriangle(options: Triangle3dCreateOptions): Node3dInput
 
 **Options — `Triangle3dCreateOptions`**
 
-A `Triangle3d.create` request.
+Create a 3D triangle node with optional texture, origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

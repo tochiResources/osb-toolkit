@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Keyframe.scatter` request.
+ * Generate seeded scattered 3D points around a center with a spread.
  */
 public final class KeyframeScatterOptions {
     /**

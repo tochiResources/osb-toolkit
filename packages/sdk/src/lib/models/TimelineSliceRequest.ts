@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.slice` request.
+ * Extract a sub-timeline over a time range and rebase it to zero.
  * @export
  * @interface TimelineSliceRequest
  */

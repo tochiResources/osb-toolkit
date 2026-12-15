@@ -51,7 +51,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Color.gradientChannel&#x60; request.
+ * Build a color keyframe channel by sampling a gradient across a time range.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ColorGradientChannelRequest {

@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **value** | [**Vector2**](Vector2.md) | The vector value. | [default to null] |
+| **value** | [**Vector2**](Vector2.md) | The evaluated 2D vector. | [default to null] |
 
 
 

@@ -4,11 +4,11 @@ import moe.tochi.osbtk.model.OsbLayer;
 import java.util.List;
 
 /**
- * A `Node2d.create` request.
+ * Create an empty 2D group node with an optional name and layer.
  */
 public final class Node2dCreateOptions {
     /**
-     * The `layer` value.
+     * The osu! layer this node writes to.
      */
     public final OsbLayer layer;
     /**
@@ -38,7 +38,7 @@ public final class Node2dCreateOptions {
         private String name;
 
         /**
-         * The `layer` value.
+         * The osu! layer this node writes to.
          */
         public Builder layer(OsbLayer value) {
             this.layer = value;

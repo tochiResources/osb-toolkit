@@ -89,7 +89,7 @@ public class Keyframe1 {
   }
 
   /**
-   * The value.
+   * The scalar keyframe value.
    * @return value
    */
   @javax.annotation.Nonnull

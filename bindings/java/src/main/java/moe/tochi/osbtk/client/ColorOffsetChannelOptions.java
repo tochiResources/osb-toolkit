@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Channel2d;
 import java.util.List;
 
 /**
- * A `Color.offsetChannel` request.
+ * Offset every keyframe in a color channel by a per-component delta.
  */
 public final class ColorOffsetChannelOptions {
     /**

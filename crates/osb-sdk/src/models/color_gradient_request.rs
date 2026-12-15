@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorGradientRequest : A `Color.gradient` request.
+/// ColorGradientRequest : Sample a multi-stop gradient at a normalized time in the chosen color space.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorGradientRequest {
     /// Whether the gradient repeats.
@@ -39,7 +39,7 @@ pub struct ColorGradientRequest {
 }
 
 impl ColorGradientRequest {
-    /// A `Color.gradient` request.
+    /// Sample a multi-stop gradient at a normalized time in the chosen color space.
     pub fn new(stops: Vec<models::ColorStopInput>, t: f64) -> ColorGradientRequest {
         ColorGradientRequest {
             repeat: None,

@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandRandomizeCommandsRequest(BaseModel):
     """
-    A `Command.randomizeCommands` request.
+    Add seeded jitter to command endpoint values within a range.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     max: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The randomization maximum.")

@@ -19,7 +19,7 @@ import (
 // checks if the Camera3dOpacityAtRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Camera3dOpacityAtRequest{}
 
-// Camera3dOpacityAtRequest A `Camera3d.opacityAt` request.
+// Camera3dOpacityAtRequest Evaluate the camera's near/far distance fade opacity at a depth.
 type Camera3dOpacityAtRequest struct {
 	// The sampled camera state.
 	Camera Camera3dState `json:"camera"`

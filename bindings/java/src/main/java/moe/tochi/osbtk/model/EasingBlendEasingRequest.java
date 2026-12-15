@@ -49,7 +49,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Easing.blendEasing&#x60; request.
+ * Blend the outputs of two easing functions by an amount in 0..1.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class EasingBlendEasingRequest {

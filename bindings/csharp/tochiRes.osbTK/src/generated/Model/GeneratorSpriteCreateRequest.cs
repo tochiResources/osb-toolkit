@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Generator.createSprite&#x60; request.
+    /// Create a 2D or 3D sprite node value of the requested dimension.
     /// </summary>
     [DataContract(Name = "GeneratorSpriteCreateRequest")]
     public partial class GeneratorSpriteCreateRequest : IValidatableObject

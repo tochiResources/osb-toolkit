@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandSetEasingRequest : A `Command.setEasing` request.
+/// CommandSetEasingRequest : Set the easing function on every command in the set.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandSetEasingRequest {
     /// The input commands.
@@ -23,7 +23,7 @@ pub struct CommandSetEasingRequest {
 }
 
 impl CommandSetEasingRequest {
-    /// A `Command.setEasing` request.
+    /// Set the easing function on every command in the set.
     pub fn new(
         commands: Vec<models::StoryboardCommand>,
         easing: models::Easing,

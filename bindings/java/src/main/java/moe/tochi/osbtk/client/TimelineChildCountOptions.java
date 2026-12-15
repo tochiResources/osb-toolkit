@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.childCount` request.
+ * Return the number of direct child timelines.
  */
 public final class TimelineChildCountOptions {
     /**

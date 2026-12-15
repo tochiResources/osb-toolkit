@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorSetComponentRequest : A `Color.setComponent` request.
+/// ColorSetComponentRequest : Replace one component of a color in the chosen color space.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorSetComponentRequest {
     /// The input color.
@@ -34,7 +34,7 @@ pub struct ColorSetComponentRequest {
 }
 
 impl ColorSetComponentRequest {
-    /// A `Color.setComponent` request.
+    /// Replace one component of a color in the chosen color space.
     pub fn new(color: models::Color4, component: i32, value: f64) -> ColorSetComponentRequest {
         ColorSetComponentRequest {
             color: Box::new(color),

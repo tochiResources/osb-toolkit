@@ -34,7 +34,7 @@ class Origin:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
 
         Returns:
-            The origin helper result
+            The vector or boolean returned by the invoked origin helper
         """
         ...
 
@@ -47,7 +47,7 @@ class Origin:
             input: The helper's input (a keyframe channel, a command list, or its parameters).
 
         Returns:
-            The origin helper result
+            The vector or boolean returned by the invoked origin helper
         """
         ...
 
@@ -59,7 +59,7 @@ class Origin:
             options: A motion-graphics helper call: a helper `name` plus its input.
 
         Returns:
-            The origin helper result
+            The vector or boolean returned by the invoked origin helper
         """
         ...
 
@@ -67,7 +67,7 @@ class Origin:
         """Dispatch a raw origin helper by name.
 
         Returns:
-            The origin helper result
+            The vector or boolean returned by the invoked origin helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
         return self._api.call(HelperRequest(**to_kwargs(options))).value
@@ -82,7 +82,7 @@ class Origin:
             width: The image width.
 
         Returns:
-            The Origin.getOriginVector helper result
+            The anchor offset vector for the origin
         """
         ...
 
@@ -91,10 +91,10 @@ class Origin:
         """Return an anchor origin's offset vector for an image size.
 
         Args:
-            options: An `Origin.getOriginVector` request.
+            options: Return an anchor origin's offset vector for an image size.
 
         Returns:
-            The Origin.getOriginVector helper result
+            The anchor offset vector for the origin
         """
         ...
 
@@ -102,7 +102,7 @@ class Origin:
         """Return an anchor origin's offset vector for an image size.
 
         Returns:
-            The Origin.getOriginVector helper result
+            The anchor offset vector for the origin
         """
         options = args[0] if args and isinstance(args[0], OriginGetOriginVectorOptions) else OriginGetOriginVectorOptions(*args, **kwargs)
         return self._api.get_origin_vector(OriginGetOriginVectorRequest(**to_kwargs(options))).value
@@ -118,7 +118,7 @@ class Origin:
             size: The sprite size.
 
         Returns:
-            The Origin.inScreenBounds helper result
+            Whether the sampled sprite bounds intersect the screen
         """
         ...
 
@@ -127,10 +127,10 @@ class Origin:
         """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
-            options: An `Origin.inScreenBounds` request.
+            options: Check whether a rotated sprite's bounds intersect the screen.
 
         Returns:
-            The Origin.inScreenBounds helper result
+            Whether the sampled sprite bounds intersect the screen
         """
         ...
 
@@ -138,7 +138,7 @@ class Origin:
         """Check whether a rotated sprite's bounds intersect the screen.
 
         Returns:
-            The Origin.inScreenBounds helper result
+            Whether the sampled sprite bounds intersect the screen
         """
         options = args[0] if args and isinstance(args[0], OriginInScreenBoundsOptions) else OriginInScreenBoundsOptions(*args, **kwargs)
         return self._api.in_screen_bounds(OriginInScreenBoundsRequest(**to_kwargs(options))).value
@@ -154,7 +154,7 @@ class Origin:
             width: The image width.
 
         Returns:
-            The Origin.resolveAnchor helper result
+            The resolved 2D anchor point
         """
         ...
 
@@ -163,10 +163,10 @@ class Origin:
         """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
-            options: An `Origin.resolveAnchor` request.
+            options: Resolve a 2D anchor point relative to an image size and origin.
 
         Returns:
-            The Origin.resolveAnchor helper result
+            The resolved 2D anchor point
         """
         ...
 
@@ -174,7 +174,7 @@ class Origin:
         """Resolve a 2D anchor point relative to an image size and origin.
 
         Returns:
-            The Origin.resolveAnchor helper result
+            The resolved 2D anchor point
         """
         options = args[0] if args and isinstance(args[0], OriginResolveAnchorOptions) else OriginResolveAnchorOptions(*args, **kwargs)
         return self._api.resolve_anchor(OriginResolveAnchorRequest(**to_kwargs(options))).value
@@ -190,7 +190,7 @@ class Origin:
             width: The image width.
 
         Returns:
-            The Origin.resolveAnchor3d helper result
+            The resolved 3D anchor point
         """
         ...
 
@@ -199,10 +199,10 @@ class Origin:
         """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
-            options: An `Origin.resolveAnchor3d` request.
+            options: Resolve a 3D anchor point relative to an image size and origin.
 
         Returns:
-            The Origin.resolveAnchor3d helper result
+            The resolved 3D anchor point
         """
         ...
 
@@ -210,7 +210,7 @@ class Origin:
         """Resolve a 3D anchor point relative to an image size and origin.
 
         Returns:
-            The Origin.resolveAnchor3d helper result
+            The resolved 3D anchor point
         """
         options = args[0] if args and isinstance(args[0], OriginResolveAnchor3dOptions) else OriginResolveAnchor3dOptions(*args, **kwargs)
         return self._api.resolve_anchor3d(OriginResolveAnchor3dRequest(**to_kwargs(options))).value

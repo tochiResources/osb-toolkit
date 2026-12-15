@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeScatterRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeScatterRequest{}
 
-// KeyframeScatterRequest A `Keyframe.scatter` request.
+// KeyframeScatterRequest Generate seeded scattered 3D points around a center with a spread.
 type KeyframeScatterRequest struct {
 	// The point count.
 	Count NullableInt32 `json:"count,omitempty"`

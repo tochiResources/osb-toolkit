@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Easing.amplifyBezier` request.
+ * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
  * @export
  * @interface EasingAmplifyBezierRequest
  */

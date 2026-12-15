@@ -19,7 +19,7 @@ import (
 // checks if the EasingSampleBezierRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingSampleBezierRequest{}
 
-// EasingSampleBezierRequest A `Easing.sampleBezier` request.
+// EasingSampleBezierRequest Sample a cubic-bezier easing curve into a list of values.
 type EasingSampleBezierRequest struct {
 	// The sample count (default `8`).
 	Count NullableInt32 `json:"count,omitempty"`

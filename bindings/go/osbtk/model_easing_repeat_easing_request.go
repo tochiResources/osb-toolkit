@@ -19,7 +19,7 @@ import (
 // checks if the EasingRepeatEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingRepeatEasingRequest{}
 
-// EasingRepeatEasingRequest A `Easing.repeatEasing` request.
+// EasingRepeatEasingRequest Tile an easing function a number of times across normalized time.
 type EasingRepeatEasingRequest struct {
 	// The repeat count (default `2`).
 	Count NullableInt32 `json:"count,omitempty"`

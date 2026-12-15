@@ -19,7 +19,7 @@ import (
 // checks if the Camera3dLinearizeZRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Camera3dLinearizeZRequest{}
 
-// Camera3dLinearizeZRequest A `Camera3d.linearizeZ` request.
+// Camera3dLinearizeZRequest Linearize a normalized device depth value through the camera's clip planes.
 type Camera3dLinearizeZRequest struct {
 	// The sampled camera state.
 	Camera Camera3dState `json:"camera"`

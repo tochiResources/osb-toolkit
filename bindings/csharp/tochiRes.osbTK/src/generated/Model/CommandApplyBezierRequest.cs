@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Command.applyBezier&#x60; request.
+    /// Re-ease command spans using a cubic-bezier control curve.
     /// </summary>
     [DataContract(Name = "CommandApplyBezierRequest")]
     public partial class CommandApplyBezierRequest : IValidatableObject

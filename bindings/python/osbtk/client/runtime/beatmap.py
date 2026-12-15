@@ -34,7 +34,7 @@ class Beatmap:
         """Return the beat duration in milliseconds from the timing point active at a time.
 
         Args:
-            beatmap: The beatmap value.
+            beatmap: The beatmap model whose timing is queried.
             time: The query time in milliseconds.
 
         Returns:
@@ -47,7 +47,7 @@ class Beatmap:
         """Return the beat duration in milliseconds from the timing point active at a time.
 
         Args:
-            options: A `Beatmap.*` value query.
+            options: A timing query against a beatmap model.
 
         Returns:
             The beat duration at the time
@@ -68,7 +68,7 @@ class Beatmap:
         """Return the beats per minute from the timing point active at a time.
 
         Args:
-            beatmap: The beatmap value.
+            beatmap: The beatmap model whose timing is queried.
             time: The query time in milliseconds.
 
         Returns:
@@ -81,7 +81,7 @@ class Beatmap:
         """Return the beats per minute from the timing point active at a time.
 
         Args:
-            options: A `Beatmap.*` value query.
+            options: A timing query against a beatmap model.
 
         Returns:
             The BPM at the time
@@ -102,7 +102,7 @@ class Beatmap:
         """Return the control point active at a time, or no result when none applies.
 
         Args:
-            beatmap: The beatmap value.
+            beatmap: The beatmap model whose timing is queried.
             time: The query time in milliseconds.
 
         Returns:
@@ -115,7 +115,7 @@ class Beatmap:
         """Return the control point active at a time, or no result when none applies.
 
         Args:
-            options: A `Beatmap.*` value query.
+            options: A timing query against a beatmap model.
 
         Returns:
             The active control point, if any
@@ -148,7 +148,7 @@ class Beatmap:
         """Return every timing and inherited control point in playback order.
 
         Args:
-            options: A value request carrying a beatmap.
+            options: A request that carries a beatmap model for property inspection.
 
         Returns:
             The beatmap's control points
@@ -184,7 +184,7 @@ class Beatmap:
         """Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
         Args:
-            options: A `Beatmap.difficultyRange` request.
+            options: Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
         Returns:
             The scaled difficulty value
@@ -217,7 +217,7 @@ class Beatmap:
         """Return the number of hit objects in the beatmap.
 
         Args:
-            options: A value request carrying a beatmap.
+            options: A request that carries a beatmap model for property inspection.
 
         Returns:
             The number of hit objects
@@ -250,7 +250,7 @@ class Beatmap:
         """Return the beatmap's hit objects with their geometry, timing and sample data.
 
         Args:
-            options: A value request carrying a beatmap.
+            options: A request that carries a beatmap model for property inspection.
 
         Returns:
             The beatmap's hit objects
@@ -283,7 +283,7 @@ class Beatmap:
         """Return the beatmap's metadata, timing points and hit objects.
 
         Args:
-            options: A value request carrying a beatmap.
+            options: A request that carries a beatmap model for property inspection.
 
         Returns:
             The beatmap model
@@ -304,7 +304,7 @@ class Beatmap:
         """Return the red (uninherited) timing point active at a time.
 
         Args:
-            beatmap: The beatmap value.
+            beatmap: The beatmap model whose timing is queried.
             time: The query time in milliseconds.
 
         Returns:
@@ -317,7 +317,7 @@ class Beatmap:
         """Return the red (uninherited) timing point active at a time.
 
         Args:
-            options: A `Beatmap.*` value query.
+            options: A timing query against a beatmap model.
 
         Returns:
             The active red timing point
@@ -350,7 +350,7 @@ class Beatmap:
         """Return all red timing points in the beatmap.
 
         Args:
-            options: A value request carrying a beatmap.
+            options: A request that carries a beatmap model for property inspection.
 
         Returns:
             The beatmap's red timing points

@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// EasingResult : An easing function applied to a normalized time.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingResult {
-    /// The eased value.
+    /// The eased progress at the requested time.
     #[serde(rename = "value")]
     pub value: f64,
 }

@@ -79,7 +79,7 @@ func (c *Sprite) ClearCommands(ctx context.Context, options osbClient.SpriteClea
 // ctx: The request context.
 // options: A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 //
-// returns: Acknowledged
+// returns: The command was appended to the sprite
 func (c *Sprite) Command(ctx context.Context, options osbClient.CommandOptions) (*http.Response, error) {
 	body := osbtk.NewCommandRequest(options.Easing, options.EndTime, options.Kind, c.layer, c.sprite, options.StartTime)
 	if options.CubicBezier != nil {
@@ -128,7 +128,7 @@ func (c *Sprite) Commands(ctx context.Context) (*osbtk.SpriteCommandsResult, *ht
 //
 // ctx: The request context.
 //
-// returns: Acknowledged
+// returns: The active loop or trigger group was closed
 func (c *Sprite) EndGroup(ctx context.Context) (*http.Response, error) {
 	body := osbtk.NewHandleRequest(c.layer, c.sprite)
 	_, resp, err := c.api.EndGroup(ctx).HandleRequest(*body).Execute()
@@ -186,7 +186,7 @@ func (c *Sprite) IsActive(ctx context.Context, options osbClient.SpriteTimeOptio
 // ctx: The request context.
 // options: Set a sprite's excluded flag.
 //
-// returns: Acknowledged
+// returns: The sprite excluded flag was updated
 func (c *Sprite) SetExclude(ctx context.Context, options osbClient.SpriteExcludeOptions) (*http.Response, error) {
 	body := osbtk.NewSpriteExcludeRequest(options.Exclude, c.layer, c.sprite)
 	_, resp, err := c.api.SetExclude(ctx).SpriteExcludeRequest(*body).Execute()
@@ -248,7 +248,7 @@ func (c *Sprite) SetInitialState(ctx context.Context, options osbClient.SpriteIn
 // ctx: The request context.
 // options: Set a sprite's name.
 //
-// returns: Acknowledged
+// returns: The sprite display name was updated
 func (c *Sprite) SetName(ctx context.Context, options osbClient.SpriteNameOptions) (*http.Response, error) {
 	body := osbtk.NewSpriteNameRequest(c.layer, options.Name, c.sprite)
 	_, resp, err := c.api.SetName(ctx).SpriteNameRequest(*body).Execute()
@@ -260,7 +260,7 @@ func (c *Sprite) SetName(ctx context.Context, options osbClient.SpriteNameOption
 // ctx: The request context.
 // options: Start a loop group.
 //
-// returns: Acknowledged
+// returns: The loop group was started on the sprite
 func (c *Sprite) StartLoopGroup(ctx context.Context, options osbClient.StartLoopGroupOptions) (*http.Response, error) {
 	body := osbtk.NewStartLoopGroupRequest(options.Count, c.layer, c.sprite, options.StartTime)
 	_, resp, err := c.api.StartLoopGroup(ctx).StartLoopGroupRequest(*body).Execute()
@@ -272,7 +272,7 @@ func (c *Sprite) StartLoopGroup(ctx context.Context, options osbClient.StartLoop
 // ctx: The request context.
 // options: Start a trigger group.
 //
-// returns: Acknowledged
+// returns: The trigger group was started on the sprite
 func (c *Sprite) StartTriggerGroup(ctx context.Context, options osbClient.StartTriggerGroupOptions) (*http.Response, error) {
 	body := osbtk.NewStartTriggerGroupRequest(options.EndTime, options.Group, c.layer, options.Name, c.sprite, options.StartTime)
 	_, resp, err := c.api.StartTriggerGroup(ctx).StartTriggerGroupRequest(*body).Execute()

@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Timeline.clipCount&#x60; request.
+ * Return the total number of clips across a timeline tree.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class TimelineClipCountRequest {

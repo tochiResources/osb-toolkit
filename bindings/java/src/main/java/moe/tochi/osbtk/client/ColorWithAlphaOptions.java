@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.withAlpha` request.
+ * Return a color with its alpha channel set to the given value.
  */
 public final class ColorWithAlphaOptions {
     /**

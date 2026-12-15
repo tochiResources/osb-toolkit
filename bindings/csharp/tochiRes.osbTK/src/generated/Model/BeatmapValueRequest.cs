@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A value request carrying a beatmap.
+    /// A request that carries a beatmap model for property inspection.
     /// </summary>
     [DataContract(Name = "BeatmapValueRequest")]
     public partial class BeatmapValueRequest : IValidatableObject

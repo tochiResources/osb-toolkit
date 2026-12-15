@@ -19,7 +19,7 @@ import (
 // checks if the CommandMapCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandMapCommandsRequest{}
 
-// CommandMapCommandsRequest A `Command.mapCommands` request.
+// CommandMapCommandsRequest Map scalar command values through a scale and offset transform.
 type CommandMapCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

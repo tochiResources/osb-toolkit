@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandApplyBezierRequest : A `Command.applyBezier` request.
+/// CommandApplyBezierRequest : Re-ease command spans using a cubic-bezier control curve.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandApplyBezierRequest {
     /// The input commands.
@@ -43,7 +43,7 @@ pub struct CommandApplyBezierRequest {
 }
 
 impl CommandApplyBezierRequest {
-    /// A `Command.applyBezier` request.
+    /// Re-ease command spans using a cubic-bezier control curve.
     pub fn new(
         commands: Vec<models::StoryboardCommand>,
         kind: models::StoryboardCommandKind,

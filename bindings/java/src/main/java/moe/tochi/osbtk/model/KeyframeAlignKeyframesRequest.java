@@ -53,7 +53,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Keyframe.alignKeyframes&#x60; request.
+ * Snap keyframe times to a beat grid with optional offset and subdivision.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class KeyframeAlignKeyframesRequest {

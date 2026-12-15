@@ -29,7 +29,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandApplyEasingRequest(BaseModel):
     """
-    A `Command.applyEasing` request.
+    Re-ease command spans using the requested easing function.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     easing: Easing = Field(description="The easing function.")

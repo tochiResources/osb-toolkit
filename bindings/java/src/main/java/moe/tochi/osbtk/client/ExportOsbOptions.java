@@ -8,7 +8,7 @@ import java.util.List;
  */
 public final class ExportOsbOptions {
     /**
-     * The `exportSettings` value.
+     * Optional writer/export settings.
      */
     public final ExportSettingsInput exportSettings;
     /**
@@ -38,7 +38,7 @@ public final class ExportOsbOptions {
         private String text;
 
         /**
-         * The `exportSettings` value.
+         * Optional writer/export settings.
          */
         public Builder exportSettings(ExportSettingsInput value) {
             this.exportSettings = value;

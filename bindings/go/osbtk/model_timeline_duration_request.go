@@ -19,7 +19,7 @@ import (
 // checks if the TimelineDurationRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineDurationRequest{}
 
-// TimelineDurationRequest A `Timeline.duration` request.
+// TimelineDurationRequest Return a timeline tree's latest clip end time.
 type TimelineDurationRequest struct {
 	// The timeline tree.
 	Timeline TimelineTree `json:"timeline"`

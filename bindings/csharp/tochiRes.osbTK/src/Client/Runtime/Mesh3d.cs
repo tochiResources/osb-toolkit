@@ -44,7 +44,7 @@ public sealed class Mesh3d
     /// <summary>
     /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
     /// </summary>
-    /// <param name="options">A `Mesh3d.create` request.</param>
+    /// <param name="options">Create a 3D mesh node with optional name, texture, origin and bitmap size.</param>
     /// <returns>A new 3D mesh node</returns>
     public Model.Node3dInput Create(Mesh3dCreateOptions options) => api.Create(new Model.Mesh3dCreateRequest(options.Name));
 }

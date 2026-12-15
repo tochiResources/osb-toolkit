@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Mesh2d.create&#x60; request.
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
     /// </summary>
     [DataContract(Name = "Mesh2dCreateRequest")]
     public partial class Mesh2dCreateRequest : IValidatableObject

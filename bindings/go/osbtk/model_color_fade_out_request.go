@@ -19,7 +19,7 @@ import (
 // checks if the ColorFadeOutRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorFadeOutRequest{}
 
-// ColorFadeOutRequest A `Color.fadeOut` request.
+// ColorFadeOutRequest Lower a color's alpha channel by the given amount.
 type ColorFadeOutRequest struct {
 	// The operation amount.
 	Amount float64 `json:"amount"`

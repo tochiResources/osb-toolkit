@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Node2d.create&#x60; request.
+    /// Create an empty 2D group node with an optional name and layer.
     /// </summary>
     [DataContract(Name = "Node2dCreateRequest")]
     public partial class Node2dCreateRequest : IValidatableObject

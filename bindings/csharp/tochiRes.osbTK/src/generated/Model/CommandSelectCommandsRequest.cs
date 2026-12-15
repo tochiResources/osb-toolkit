@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Command.selectCommands&#x60; request.
+    /// Select commands matching a kind and/or time range without mutating the input.
     /// </summary>
     [DataContract(Name = "CommandSelectCommandsRequest")]
     public partial class CommandSelectCommandsRequest : IValidatableObject

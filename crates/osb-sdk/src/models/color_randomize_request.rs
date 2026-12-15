@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorRandomizeRequest : A `Color.randomize` request.
+/// ColorRandomizeRequest : Jitter a color's components within seeded per-component ranges in the chosen space.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorRandomizeRequest {
     /// The input color.
@@ -52,7 +52,7 @@ pub struct ColorRandomizeRequest {
 }
 
 impl ColorRandomizeRequest {
-    /// A `Color.randomize` request.
+    /// Jitter a color's components within seeded per-component ranges in the chosen space.
     pub fn new(color: models::Color4) -> ColorRandomizeRequest {
         ColorRandomizeRequest {
             color: Box::new(color),

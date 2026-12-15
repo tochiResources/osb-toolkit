@@ -53,7 +53,7 @@ class Layer:
             index: The index to record.
 
         Returns:
-            Acknowledged
+            The depth index was recorded on the layer or group
         """
         ...
 
@@ -65,7 +65,7 @@ class Layer:
             options: Record a depth index on a group.
 
         Returns:
-            Acknowledged
+            The depth index was recorded on the layer or group
         """
         ...
 
@@ -73,7 +73,7 @@ class Layer:
         """Record a depth index on the layer or group for ordering diagnostics and exports.
 
         Returns:
-            Acknowledged
+            The depth index was recorded on the layer or group
         """
         options = args[0] if args and isinstance(args[0], GroupAddIndexOptions) else GroupAddIndexOptions(*args, **kwargs)
         self._api.add_index(GroupAddIndexRequest(layer=self._handle, **to_kwargs(options)))
@@ -86,7 +86,7 @@ class Layer:
             osbLayer: The destination osu! layer.
 
         Returns:
-            Acknowledged
+            The layer or group was moved to the requested osu! layer
         """
         ...
 
@@ -98,7 +98,7 @@ class Layer:
             options: Move a group to another osu! layer (`ChangePosition`).
 
         Returns:
-            Acknowledged
+            The layer or group was moved to the requested osu! layer
         """
         ...
 
@@ -106,7 +106,7 @@ class Layer:
         """Move the layer or group to a different standard osu! layer.
 
         Returns:
-            Acknowledged
+            The layer or group was moved to the requested osu! layer
         """
         options = args[0] if args and isinstance(args[0], GroupChangePositionOptions) else GroupChangePositionOptions(*args, **kwargs)
         self._api.change_position(GroupChangePositionRequest(layer=self._handle, **to_kwargs(options)))
@@ -124,7 +124,7 @@ class Layer:
             position: The initial position.
 
         Returns:
-            The new animation handle
+            The new animation handle on the layer or group
         """
         ...
 
@@ -142,7 +142,7 @@ class Layer:
             layer: The target layer name (omitted when `layerHandle` is set).
 
         Returns:
-            The new animation handle
+            The new animation handle on the layer or group
         """
         ...
 
@@ -154,7 +154,7 @@ class Layer:
             options: Create an animation sprite.
 
         Returns:
-            The new animation handle
+            The new animation handle on the layer or group
         """
         ...
 
@@ -162,7 +162,7 @@ class Layer:
         """Create an animation sprite on a layer or group and return its layer/sprite handle.
 
         Returns:
-            The new animation handle
+            The new animation handle on the layer or group
         """
         options = args[0] if args and isinstance(args[0], CreateAnimationOptions) else CreateAnimationOptions(*args, **kwargs)
         handle = self._api.create_animation(CreateAnimationRequest(layer_handle=self._handle, **to_kwargs(options)))
@@ -172,7 +172,7 @@ class Layer:
         """Create a nested child group under this layer or group and return its handle.
 
         Returns:
-            The new group handle
+            The created group handle inside the parent group
         """
         handle = self._api.create_group(GroupRequest(layer=self._handle))
         return Group(GroupAPI(self._api.api_client), self._sprites, handle.layer, self._animations, self._samples)
@@ -186,7 +186,7 @@ class Layer:
             time: The sample time in milliseconds.
 
         Returns:
-            The new sample handle
+            The new sample handle on the layer or group
         """
         ...
 
@@ -200,7 +200,7 @@ class Layer:
             volume: The sample volume (`0..=100`).
 
         Returns:
-            The new sample handle
+            The new sample handle on the layer or group
         """
         ...
 
@@ -215,7 +215,7 @@ class Layer:
             layer: The target layer name (omitted when `layerHandle` is set).
 
         Returns:
-            The new sample handle
+            The new sample handle on the layer or group
         """
         ...
 
@@ -227,7 +227,7 @@ class Layer:
             options: Create a sound sample on a layer.
 
         Returns:
-            The new sample handle
+            The new sample handle on the layer or group
         """
         ...
 
@@ -235,7 +235,7 @@ class Layer:
         """Create a sound sample on a layer or group and return its layer/sample handle.
 
         Returns:
-            The new sample handle
+            The new sample handle on the layer or group
         """
         options = args[0] if args and isinstance(args[0], CreateSampleOptions) else CreateSampleOptions(*args, **kwargs)
         handle = self._api.create_sample(CreateSampleRequest(layer_handle=self._handle, **to_kwargs(options)))
@@ -250,7 +250,7 @@ class Layer:
             origin: The sprite anchor origin.
 
         Returns:
-            The new sprite handle
+            The new sprite handle on the layer or group
         """
         ...
 
@@ -261,10 +261,10 @@ class Layer:
         Args:
             path: The texture path (relative to the mapset).
             origin: The sprite anchor origin.
-            position: The `position` value.
+            position: The initial position; omitted means the sprite's default.
 
         Returns:
-            The new sprite handle
+            The new sprite handle on the layer or group
         """
         ...
 
@@ -275,11 +275,11 @@ class Layer:
         Args:
             path: The texture path (relative to the mapset).
             origin: The sprite anchor origin.
-            position: The `position` value.
+            position: The initial position; omitted means the sprite's default.
             layer: The target layer name (omitted when `layerHandle` is set).
 
         Returns:
-            The new sprite handle
+            The new sprite handle on the layer or group
         """
         ...
 
@@ -291,7 +291,7 @@ class Layer:
             options: Create a sprite.
 
         Returns:
-            The new sprite handle
+            The new sprite handle on the layer or group
         """
         ...
 
@@ -299,7 +299,7 @@ class Layer:
         """Create a sprite on a layer or group and return its layer/sprite handle.
 
         Returns:
-            The new sprite handle
+            The new sprite handle on the layer or group
         """
         options = args[0] if args and isinstance(args[0], CreateSpriteOptions) else CreateSpriteOptions(*args, **kwargs)
         handle = self._api.create_sprite(CreateSpriteRequest(layer_handle=self._handle, **to_kwargs(options)))
@@ -344,7 +344,7 @@ class Layer:
         """Move the layer or group first among its siblings so it draws below them.
 
         Returns:
-            Acknowledged
+            The layer or group was moved to draw below its siblings
         """
         self._api.move_to_bottom(GroupRequest(layer=self._handle))
 
@@ -352,7 +352,7 @@ class Layer:
         """Move the layer or group last among its siblings so it draws above them.
 
         Returns:
-            Acknowledged
+            The layer or group was moved to draw above its siblings
         """
         self._api.move_to_top(GroupRequest(layer=self._handle))
 
@@ -364,7 +364,7 @@ class Layer:
             value: Whether children are emitted in reverse order.
 
         Returns:
-            Acknowledged
+            The layer or group reverse-depth flag was updated
         """
         ...
 
@@ -376,7 +376,7 @@ class Layer:
             options: Set a group's reverse-depth flag.
 
         Returns:
-            Acknowledged
+            The layer or group reverse-depth flag was updated
         """
         ...
 
@@ -384,7 +384,7 @@ class Layer:
         """Set whether the layer or group emits its children in reverse depth order.
 
         Returns:
-            Acknowledged
+            The layer or group reverse-depth flag was updated
         """
         options = args[0] if args and isinstance(args[0], GroupReverseDepthOptions) else GroupReverseDepthOptions(*args, **kwargs)
         self._api.reverse_depth(GroupReverseDepthRequest(layer=self._handle, **to_kwargs(options)))

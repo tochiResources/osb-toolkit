@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.tint` request.
+ * Mix a color toward white by the given weight.
  */
 public final class ColorTintOptions {
     /**

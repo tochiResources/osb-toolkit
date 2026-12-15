@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.toSpace` request.
+ * Convert a color to an (x, y, z, w) tuple in the chosen color space.
  * @export
  * @interface ColorToSpaceRequest
  */

@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class Sprite3dCreateRequest(BaseModel):
     """
-    A `Sprite3d.create` request.
+    Create a 3D sprite node with a texture path, origin and optional additive flag.
     """ # noqa: E501
     additive: Optional[StrictBool] = Field(default=None, description="Whether the sprite composites additively.")
     origin: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sprite anchor origin id (`0..8`).")

@@ -29,7 +29,7 @@ func IsGenerator(value any) bool {
 // ctx: The request context.
 // options: A request carrying a single file path.
 //
-// returns: Acknowledged
+// returns: The dependency was registered for host watching
 func (c *Generator) AddDependency(ctx context.Context, options osbClient.PathOptions) (*http.Response, error) {
 	body := osbtk.NewPathRequest(options.Path)
 	_, resp, err := c.api.AddDependency(ctx).PathRequest(*body).Execute()
@@ -84,7 +84,7 @@ func (c *Generator) Beatmaps(ctx context.Context) (*osbtk.BeatmapsResult, *http.
 //
 // ctx: The request context.
 //
-// returns: Acknowledged
+// returns: The storyboard snapshot was recorded for rollback
 func (c *Generator) BeginTransaction(ctx context.Context) (*http.Response, error) {
 	_, resp, err := c.api.BeginTransaction(ctx).Execute()
 	return resp, err
@@ -167,7 +167,7 @@ func (c *Generator) ControlPoints(ctx context.Context) (*osbtk.ControlPointsResu
 // CreateCamera: Create a 2D or 3D camera reference value for use in a scene.
 //
 // ctx: The request context.
-// options: A `Generator.createCamera` request.
+// options: Create a 2D or 3D camera reference value for use in a scene.
 //
 // returns: A new 2D or 3D camera value
 func (c *Generator) CreateCamera(ctx context.Context, options osbClient.GeneratorCameraCreateOptions) (*osbtk.SceneCameraValue, *http.Response, error) {
@@ -181,9 +181,9 @@ func (c *Generator) CreateCamera(ctx context.Context, options osbClient.Generato
 // CreateGroup: Create an anonymous nested child group beneath the specified parent layer or group.
 //
 // ctx: The request context.
-// options: A `Generator.createGroup` request.
+// options: Create an anonymous nested child group beneath the specified parent layer or group.
 //
-// returns: The new group handle
+// returns: The created group handle
 func (c *Generator) CreateGroup(ctx context.Context, options osbClient.GeneratorGroupOptions) (int32, *http.Response, error) {
 	body := osbtk.NewGeneratorGroupRequest(options.Parent)
 	value, resp, err := c.api.CreateGroup(ctx).GeneratorGroupRequest(*body).Execute()
@@ -198,7 +198,7 @@ func (c *Generator) CreateGroup(ctx context.Context, options osbClient.Generator
 // ctx: The request context.
 // options: Create or resolve a layer by name.
 //
-// returns: The layer handle
+// returns: The created layer handle
 func (c *Generator) CreateLayer(ctx context.Context, options osbClient.LayerHandleOptions) (int32, *http.Response, error) {
 	body := osbtk.NewLayerHandleRequest(options.Name)
 	if options.OsbLayer != nil {
@@ -214,7 +214,7 @@ func (c *Generator) CreateLayer(ctx context.Context, options osbClient.LayerHand
 // CreateLine: Create a 3D line node referencing a line texture and optional thickness metadata.
 //
 // ctx: The request context.
-// options: A `Line3d.create` request.
+// options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
 //
 // returns: A new 3D line node
 func (c *Generator) CreateLine(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
@@ -231,7 +231,7 @@ func (c *Generator) CreateLine(ctx context.Context, options osbClient.Line3dCrea
 // CreateMesh: Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 //
 // ctx: The request context.
-// options: A `Mesh3d.create` request.
+// options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 //
 // returns: A new 3D mesh node
 func (c *Generator) CreateMesh(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
@@ -245,7 +245,7 @@ func (c *Generator) CreateMesh(ctx context.Context, options osbClient.Mesh3dCrea
 // CreateNode: Create a 2D or 3D scene node value of the requested dimension.
 //
 // ctx: The request context.
-// options: A `Generator.createNode` request.
+// options: Create a 2D or 3D scene node value of the requested dimension.
 //
 // returns: A new 2D or 3D node value
 func (c *Generator) CreateNode(ctx context.Context, options osbClient.GeneratorNodeCreateOptions) (*osbtk.SceneNodeValue, *http.Response, error) {
@@ -273,7 +273,7 @@ func (c *Generator) CreateScene(ctx context.Context, options osbClient.SceneCrea
 // CreateSprite: Create a 2D or 3D sprite node value of the requested dimension.
 //
 // ctx: The request context.
-// options: A `Generator.createSprite` request.
+// options: Create a 2D or 3D sprite node value of the requested dimension.
 //
 // returns: A new 2D or 3D sprite node value
 func (c *Generator) CreateSprite(ctx context.Context, options osbClient.GeneratorSpriteCreateOptions) (*osbtk.SceneNodeValue, *http.Response, error) {
@@ -293,7 +293,7 @@ func (c *Generator) CreateSprite(ctx context.Context, options osbClient.Generato
 // CreateTriangle: Create a 3D triangle node referencing a triangle texture.
 //
 // ctx: The request context.
-// options: A `Triangle3d.create` request.
+// options: Create a 3D triangle node with optional texture, origin and bitmap size.
 //
 // returns: A new 3D triangle node
 func (c *Generator) CreateTriangle(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
@@ -421,7 +421,7 @@ func (c *Generator) GetFftFrequency(ctx context.Context, options osbClient.FftFr
 // ctx: The request context.
 // options: Create or resolve a layer by name.
 //
-// returns: The layer handle
+// returns: The resolved layer handle
 func (c *Generator) GetLayer(ctx context.Context, options osbClient.LayerHandleOptions) (int32, *http.Response, error) {
 	body := osbtk.NewLayerHandleRequest(options.Name)
 	if options.OsbLayer != nil {
@@ -500,7 +500,7 @@ func (c *Generator) IsWatched(ctx context.Context, options osbClient.PathOptions
 // ctx: The request context.
 // options: Create or resolve a layer by name.
 //
-// returns: The layer handle
+// returns: The resolved layer handle
 func (c *Generator) LayerHandle(ctx context.Context, options osbClient.LayerHandleOptions) (int32, *http.Response, error) {
 	body := osbtk.NewLayerHandleRequest(options.Name)
 	if options.OsbLayer != nil {
@@ -566,7 +566,7 @@ func (c *Generator) LoadMapset(ctx context.Context, options osbClient.PathOption
 // ctx: The request context.
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
-// returns: Acknowledged
+// returns: The line was appended to the generator log
 func (c *Generator) Log(ctx context.Context, options osbClient.TextOptions) (*http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	_, resp, err := c.api.Log(ctx).TextRequest(*body).Execute()
@@ -695,7 +695,7 @@ func (c *Generator) SelectBeatmap(ctx context.Context, options osbClient.Beatmap
 // ctx: The request context.
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
-// returns: Acknowledged
+// returns: The generator log text was replaced
 func (c *Generator) SetLog(ctx context.Context, options osbClient.TextOptions) (*http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	_, resp, err := c.api.SetLog(ctx).TextRequest(*body).Execute()

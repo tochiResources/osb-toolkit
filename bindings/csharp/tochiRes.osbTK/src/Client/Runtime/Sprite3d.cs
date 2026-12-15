@@ -56,7 +56,7 @@ public sealed class Sprite3d
     /// <summary>
     /// Create a 3D sprite node with a texture path, origin and optional additive flag.
     /// </summary>
-    /// <param name="options">A `Sprite3d.create` request.</param>
+    /// <param name="options">Create a 3D sprite node with a texture path, origin and optional additive flag.</param>
     /// <returns>A new 3D sprite node</returns>
     public Model.Node3dInput Create(Sprite3dCreateOptions options) => api.Create(new Model.Sprite3dCreateRequest(options.Additive, options.Origin, options.TexturePath));
 }

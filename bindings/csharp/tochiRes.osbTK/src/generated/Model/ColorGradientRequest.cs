@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.gradient&#x60; request.
+    /// Sample a multi-stop gradient at a normalized time in the chosen color space.
     /// </summary>
     [DataContract(Name = "ColorGradientRequest")]
     public partial class ColorGradientRequest : IValidatableObject

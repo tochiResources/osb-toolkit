@@ -22,7 +22,7 @@ import {
 } from './Easing';
 
 /**
- * A `Easing.stretchEasing` request.
+ * Evaluate an easing over a subrange by remapping normalized time before applying it.
  * @export
  * @interface EasingStretchEasingRequest
  */

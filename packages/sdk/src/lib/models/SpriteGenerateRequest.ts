@@ -36,7 +36,7 @@ import {
 } from './ProjectionContextInput';
 
 /**
- * A `Procedural.generate` request.
+ * Generate procedural sprite resources and return the manifest of written files.
  * @export
  * @interface SpriteGenerateRequest
  */

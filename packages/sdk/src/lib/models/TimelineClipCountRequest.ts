@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.clipCount` request.
+ * Return the total number of clips across a timeline tree.
  * @export
  * @interface TimelineClipCountRequest
  */

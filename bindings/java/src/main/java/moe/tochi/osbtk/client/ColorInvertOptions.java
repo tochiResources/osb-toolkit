@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.invert` request.
+ * Invert RGB channels while keeping alpha unchanged.
  */
 public final class ColorInvertOptions {
     /**

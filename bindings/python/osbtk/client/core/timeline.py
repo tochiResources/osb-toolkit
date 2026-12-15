@@ -47,7 +47,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.add helper result
+            The timeline with the clip added
         """
         ...
 
@@ -61,7 +61,7 @@ class Timeline:
             start: The clip start time.
 
         Returns:
-            The Timeline.add helper result
+            The timeline with the clip added
         """
         ...
 
@@ -70,10 +70,10 @@ class Timeline:
         """Add a keyframe channel clip to a timeline at a start time.
 
         Args:
-            options: A `Timeline.add` request.
+            options: Add a keyframe channel clip to a timeline at a start time.
 
         Returns:
-            The Timeline.add helper result
+            The timeline with the clip added
         """
         ...
 
@@ -81,7 +81,7 @@ class Timeline:
         """Add a keyframe channel clip to a timeline at a start time.
 
         Returns:
-            The Timeline.add helper result
+            The timeline with the clip added
         """
         options = args[0] if args and isinstance(args[0], TimelineAddOptions) else TimelineAddOptions(*args, **kwargs)
         return self._api.add(TimelineAddRequest(**to_kwargs(options))).value
@@ -94,7 +94,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.allClips helper result
+            Every timeline clip in shared time coordinates
         """
         ...
 
@@ -103,10 +103,10 @@ class Timeline:
         """Return every clip in a timeline tree in shared time coordinates.
 
         Args:
-            options: A `Timeline.allClips` request.
+            options: Return every clip in a timeline tree in shared time coordinates.
 
         Returns:
-            The Timeline.allClips helper result
+            Every timeline clip in shared time coordinates
         """
         ...
 
@@ -114,7 +114,7 @@ class Timeline:
         """Return every clip in a timeline tree in shared time coordinates.
 
         Returns:
-            The Timeline.allClips helper result
+            Every timeline clip in shared time coordinates
         """
         options = args[0] if args and isinstance(args[0], TimelineAllClipsOptions) else TimelineAllClipsOptions(*args, **kwargs)
         return self._api.all_clips(TimelineAllClipsRequest(**to_kwargs(options))).value
@@ -127,7 +127,7 @@ class Timeline:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
 
         Returns:
-            The timeline helper result
+            The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
         """
         ...
 
@@ -140,7 +140,7 @@ class Timeline:
             input: The helper's input (a keyframe channel, a command list, or its parameters).
 
         Returns:
-            The timeline helper result
+            The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
         """
         ...
 
@@ -152,7 +152,7 @@ class Timeline:
             options: A motion-graphics helper call: a helper `name` plus its input.
 
         Returns:
-            The timeline helper result
+            The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
         """
         ...
 
@@ -160,7 +160,7 @@ class Timeline:
         """Dispatch a raw timeline helper by name.
 
         Returns:
-            The timeline helper result
+            The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
         return self._api.call(HelperRequest(**to_kwargs(options))).value
@@ -173,7 +173,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.childCount helper result
+            The number of direct child timelines
         """
         ...
 
@@ -182,10 +182,10 @@ class Timeline:
         """Return the number of direct child timelines.
 
         Args:
-            options: A `Timeline.childCount` request.
+            options: Return the number of direct child timelines.
 
         Returns:
-            The Timeline.childCount helper result
+            The number of direct child timelines
         """
         ...
 
@@ -193,7 +193,7 @@ class Timeline:
         """Return the number of direct child timelines.
 
         Returns:
-            The Timeline.childCount helper result
+            The number of direct child timelines
         """
         options = args[0] if args and isinstance(args[0], TimelineChildCountOptions) else TimelineChildCountOptions(*args, **kwargs)
         return self._api.child_count(TimelineChildCountRequest(**to_kwargs(options))).value
@@ -206,7 +206,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.clipCount helper result
+            The total number of clips in the timeline tree
         """
         ...
 
@@ -215,10 +215,10 @@ class Timeline:
         """Return the total number of clips across a timeline tree.
 
         Args:
-            options: A `Timeline.clipCount` request.
+            options: Return the total number of clips across a timeline tree.
 
         Returns:
-            The Timeline.clipCount helper result
+            The total number of clips in the timeline tree
         """
         ...
 
@@ -226,7 +226,7 @@ class Timeline:
         """Return the total number of clips across a timeline tree.
 
         Returns:
-            The Timeline.clipCount helper result
+            The total number of clips in the timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineClipCountOptions) else TimelineClipCountOptions(*args, **kwargs)
         return self._api.clip_count(TimelineClipCountRequest(**to_kwargs(options))).value
@@ -239,7 +239,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.duration helper result
+            The latest clip end time in milliseconds
         """
         ...
 
@@ -248,10 +248,10 @@ class Timeline:
         """Return a timeline tree's latest clip end time.
 
         Args:
-            options: A `Timeline.duration` request.
+            options: Return a timeline tree's latest clip end time.
 
         Returns:
-            The Timeline.duration helper result
+            The latest clip end time in milliseconds
         """
         ...
 
@@ -259,7 +259,7 @@ class Timeline:
         """Return a timeline tree's latest clip end time.
 
         Returns:
-            The Timeline.duration helper result
+            The latest clip end time in milliseconds
         """
         options = args[0] if args and isinstance(args[0], TimelineDurationOptions) else TimelineDurationOptions(*args, **kwargs)
         return self._api.duration(TimelineDurationRequest(**to_kwargs(options))).value
@@ -272,7 +272,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.flush helper result
+            The flattened timeline tree with absolute clip times
         """
         ...
 
@@ -281,10 +281,10 @@ class Timeline:
         """Flatten a timeline tree and resolve every clip to absolute time.
 
         Args:
-            options: A `Timeline.flush` request.
+            options: Flatten a timeline tree and resolve every clip to absolute time.
 
         Returns:
-            The Timeline.flush helper result
+            The flattened timeline tree with absolute clip times
         """
         ...
 
@@ -292,7 +292,7 @@ class Timeline:
         """Flatten a timeline tree and resolve every clip to absolute time.
 
         Returns:
-            The Timeline.flush helper result
+            The flattened timeline tree with absolute clip times
         """
         options = args[0] if args and isinstance(args[0], TimelineFlushOptions) else TimelineFlushOptions(*args, **kwargs)
         return self._api.flush(TimelineFlushRequest(**to_kwargs(options))).value
@@ -305,7 +305,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.group helper result
+            The timeline with the child group added
         """
         ...
 
@@ -315,10 +315,10 @@ class Timeline:
 
         Args:
             timeline: The timeline tree.
-            child: The `child` value.
+            child: The child timeline to group.
 
         Returns:
-            The Timeline.group helper result
+            The timeline with the child group added
         """
         ...
 
@@ -327,10 +327,10 @@ class Timeline:
         """Add a child timeline group and return the updated timeline.
 
         Args:
-            options: A `Timeline.group` request.
+            options: Add a child timeline group and return the updated timeline.
 
         Returns:
-            The Timeline.group helper result
+            The timeline with the child group added
         """
         ...
 
@@ -338,7 +338,7 @@ class Timeline:
         """Add a child timeline group and return the updated timeline.
 
         Returns:
-            The Timeline.group helper result
+            The timeline with the child group added
         """
         options = args[0] if args and isinstance(args[0], TimelineGroupOptions) else TimelineGroupOptions(*args, **kwargs)
         return self._api.group(TimelineGroupRequest(**to_kwargs(options))).value
@@ -352,7 +352,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.merge helper result
+            The timeline with the other tree overlaid
         """
         ...
 
@@ -361,10 +361,10 @@ class Timeline:
         """Overlay another timeline's clips and children onto a timeline.
 
         Args:
-            options: A `Timeline.merge` request.
+            options: Overlay another timeline's clips and children onto a timeline.
 
         Returns:
-            The Timeline.merge helper result
+            The timeline with the other tree overlaid
         """
         ...
 
@@ -372,7 +372,7 @@ class Timeline:
         """Overlay another timeline's clips and children onto a timeline.
 
         Returns:
-            The Timeline.merge helper result
+            The timeline with the other tree overlaid
         """
         options = args[0] if args and isinstance(args[0], TimelineMergeOptions) else TimelineMergeOptions(*args, **kwargs)
         return self._api.merge(TimelineMergeRequest(**to_kwargs(options))).value
@@ -381,7 +381,7 @@ class Timeline:
         """Create an empty timeline model.
 
         Returns:
-            The Timeline.new helper result
+            An empty timeline tree
         """
         return self._api.new({}).value
 
@@ -393,7 +393,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.repeat helper result
+            The repeated timeline tree
         """
         ...
 
@@ -406,7 +406,7 @@ class Timeline:
             count: The repeat count.
 
         Returns:
-            The Timeline.repeat helper result
+            The repeated timeline tree
         """
         ...
 
@@ -420,7 +420,7 @@ class Timeline:
             pingPong: Whether alternating copies ping-pong.
 
         Returns:
-            The Timeline.repeat helper result
+            The repeated timeline tree
         """
         ...
 
@@ -429,10 +429,10 @@ class Timeline:
         """Tile a timeline several times, optionally ping-ponging alternate copies.
 
         Args:
-            options: A `Timeline.repeat` request.
+            options: Tile a timeline several times, optionally ping-ponging alternate copies.
 
         Returns:
-            The Timeline.repeat helper result
+            The repeated timeline tree
         """
         ...
 
@@ -440,7 +440,7 @@ class Timeline:
         """Tile a timeline several times, optionally ping-ponging alternate copies.
 
         Returns:
-            The Timeline.repeat helper result
+            The repeated timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineRepeatOptions) else TimelineRepeatOptions(*args, **kwargs)
         return self._api.repeat(TimelineRepeatRequest(**to_kwargs(options))).value
@@ -453,7 +453,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.reverse helper result
+            The time-reversed timeline tree
         """
         ...
 
@@ -466,7 +466,7 @@ class Timeline:
             end: The range end.
 
         Returns:
-            The Timeline.reverse helper result
+            The time-reversed timeline tree
         """
         ...
 
@@ -480,7 +480,7 @@ class Timeline:
             start: The range start.
 
         Returns:
-            The Timeline.reverse helper result
+            The time-reversed timeline tree
         """
         ...
 
@@ -489,10 +489,10 @@ class Timeline:
         """Reverse a timeline in time about a start and end time.
 
         Args:
-            options: A `Timeline.reverse` request.
+            options: Reverse a timeline in time about a start and end time.
 
         Returns:
-            The Timeline.reverse helper result
+            The time-reversed timeline tree
         """
         ...
 
@@ -500,7 +500,7 @@ class Timeline:
         """Reverse a timeline in time about a start and end time.
 
         Returns:
-            The Timeline.reverse helper result
+            The time-reversed timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineReverseOptions) else TimelineReverseOptions(*args, **kwargs)
         return self._api.reverse(TimelineReverseRequest(**to_kwargs(options))).value
@@ -514,7 +514,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.scale helper result
+            The time-scaled timeline tree
         """
         ...
 
@@ -528,7 +528,7 @@ class Timeline:
             anchor: The scaling anchor time.
 
         Returns:
-            The Timeline.scale helper result
+            The time-scaled timeline tree
         """
         ...
 
@@ -537,10 +537,10 @@ class Timeline:
         """Scale a timeline in time about an anchor by a factor.
 
         Args:
-            options: A `Timeline.scale` request.
+            options: Scale a timeline in time about an anchor by a factor.
 
         Returns:
-            The Timeline.scale helper result
+            The time-scaled timeline tree
         """
         ...
 
@@ -548,7 +548,7 @@ class Timeline:
         """Scale a timeline in time about an anchor by a factor.
 
         Returns:
-            The Timeline.scale helper result
+            The time-scaled timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineScaleOptions) else TimelineScaleOptions(*args, **kwargs)
         return self._api.scale(TimelineScaleRequest(**to_kwargs(options))).value
@@ -562,7 +562,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.shift helper result
+            The shifted timeline tree
         """
         ...
 
@@ -571,10 +571,10 @@ class Timeline:
         """Shift a timeline and its children by a delta in milliseconds.
 
         Args:
-            options: A `Timeline.shift` request.
+            options: Shift a timeline and its children by a delta in milliseconds.
 
         Returns:
-            The Timeline.shift helper result
+            The shifted timeline tree
         """
         ...
 
@@ -582,7 +582,7 @@ class Timeline:
         """Shift a timeline and its children by a delta in milliseconds.
 
         Returns:
-            The Timeline.shift helper result
+            The shifted timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineShiftOptions) else TimelineShiftOptions(*args, **kwargs)
         return self._api.shift(TimelineShiftRequest(**to_kwargs(options))).value
@@ -596,7 +596,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.slice helper result
+            The sliced sub-timeline rebased to zero
         """
         ...
 
@@ -610,7 +610,7 @@ class Timeline:
             end: The slice end.
 
         Returns:
-            The Timeline.slice helper result
+            The sliced sub-timeline rebased to zero
         """
         ...
 
@@ -619,10 +619,10 @@ class Timeline:
         """Extract a sub-timeline over a time range and rebase it to zero.
 
         Args:
-            options: A `Timeline.slice` request.
+            options: Extract a sub-timeline over a time range and rebase it to zero.
 
         Returns:
-            The Timeline.slice helper result
+            The sliced sub-timeline rebased to zero
         """
         ...
 
@@ -630,7 +630,7 @@ class Timeline:
         """Extract a sub-timeline over a time range and rebase it to zero.
 
         Returns:
-            The Timeline.slice helper result
+            The sliced sub-timeline rebased to zero
         """
         options = args[0] if args and isinstance(args[0], TimelineSliceOptions) else TimelineSliceOptions(*args, **kwargs)
         return self._api.slice(TimelineSliceRequest(**to_kwargs(options))).value
@@ -644,7 +644,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.stagger helper result
+            The staggered timeline tree
         """
         ...
 
@@ -653,10 +653,10 @@ class Timeline:
         """Offset each clip in a timeline by an index times a step.
 
         Args:
-            options: A `Timeline.stagger` request.
+            options: Offset each clip in a timeline by an index times a step.
 
         Returns:
-            The Timeline.stagger helper result
+            The staggered timeline tree
         """
         ...
 
@@ -664,7 +664,7 @@ class Timeline:
         """Offset each clip in a timeline by an index times a step.
 
         Returns:
-            The Timeline.stagger helper result
+            The staggered timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineStaggerOptions) else TimelineStaggerOptions(*args, **kwargs)
         return self._api.stagger(TimelineStaggerRequest(**to_kwargs(options))).value
@@ -677,7 +677,7 @@ class Timeline:
             timeline: The timeline tree.
 
         Returns:
-            The Timeline.timeRange helper result
+            The occupied start and end time, or `null` when empty
         """
         ...
 
@@ -686,10 +686,10 @@ class Timeline:
         """Return a timeline's occupied start and end time, or null when empty.
 
         Args:
-            options: A `Timeline.timeRange` request.
+            options: Return a timeline's occupied start and end time, or null when empty.
 
         Returns:
-            The Timeline.timeRange helper result
+            The occupied start and end time, or `null` when empty
         """
         ...
 
@@ -697,7 +697,7 @@ class Timeline:
         """Return a timeline's occupied start and end time, or null when empty.
 
         Returns:
-            The Timeline.timeRange helper result
+            The occupied start and end time, or `null` when empty
         """
         options = args[0] if args and isinstance(args[0], TimelineTimeRangeOptions) else TimelineTimeRangeOptions(*args, **kwargs)
         return self._api.time_range(TimelineTimeRangeRequest(**to_kwargs(options))).value

@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.invert&#x60; request.
+    /// Invert RGB channels while keeping alpha unchanged.
     /// </summary>
     [DataContract(Name = "ColorInvertRequest")]
     public partial class ColorInvertRequest : IValidatableObject

@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **value** | **Double** | The eased value. | [default to null] |
+| **value** | **Double** | The eased progress at the requested time. | [default to null] |
 
 
 

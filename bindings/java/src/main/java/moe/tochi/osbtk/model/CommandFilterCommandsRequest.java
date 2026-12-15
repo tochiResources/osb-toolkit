@@ -52,7 +52,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Command.filterCommands&#x60; request.
+ * Keep only commands matching the kind or time range.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class CommandFilterCommandsRequest {

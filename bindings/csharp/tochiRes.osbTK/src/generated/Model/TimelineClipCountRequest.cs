@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.clipCount&#x60; request.
+    /// Return the total number of clips across a timeline tree.
     /// </summary>
     [DataContract(Name = "TimelineClipCountRequest")]
     public partial class TimelineClipCountRequest : IValidatableObject

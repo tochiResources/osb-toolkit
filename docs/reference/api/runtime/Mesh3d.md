@@ -18,7 +18,7 @@ create(options: Mesh3dCreateOptions): Node3dInput
 
 **Options — `Mesh3dCreateOptions`**
 
-A `Mesh3d.create` request.
+Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

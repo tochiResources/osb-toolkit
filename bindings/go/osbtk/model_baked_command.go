@@ -21,13 +21,13 @@ var _ MappedNullable = &BakedCommand{}
 
 // BakedCommand A linear command span produced by the bake.
 type BakedCommand struct {
-	// The end value.
+	// The value at the span end time.
 	End BakedValue `json:"end"`
 	// The span end time.
 	EndTime float64 `json:"endTime"`
 	// The command kind.
 	Kind CommandKind `json:"kind"`
-	// The start value.
+	// The value at the span start time.
 	Start BakedValue `json:"start"`
 	// The span start time.
 	StartTime float64 `json:"startTime"`

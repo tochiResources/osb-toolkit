@@ -19,7 +19,7 @@ import (
 // checks if the CommandRemoveCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandRemoveCommandsRequest{}
 
-// CommandRemoveCommandsRequest A `Command.removeCommands` request.
+// CommandRemoveCommandsRequest Remove commands matching the kind or time range.
 type CommandRemoveCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

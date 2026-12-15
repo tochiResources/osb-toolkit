@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Node3dInput;
 import java.util.List;
 
 /**
- * A `Node3d.timeRange` request.
+ * Return the 3D node subtree's keyframed time span.
  */
 public final class Node3dTimeRangeOptions {
     /**

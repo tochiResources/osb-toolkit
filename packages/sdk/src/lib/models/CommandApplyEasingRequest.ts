@@ -36,7 +36,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.applyEasing` request.
+ * Re-ease command spans using the requested easing function.
  * @export
  * @interface CommandApplyEasingRequest
  */

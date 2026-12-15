@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.scale&#x60; request.
+    /// Scale a timeline in time about an anchor by a factor.
     /// </summary>
     [DataContract(Name = "TimelineScaleRequest")]
     public partial class TimelineScaleRequest : IValidatableObject

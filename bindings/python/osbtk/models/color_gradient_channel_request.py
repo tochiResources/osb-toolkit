@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorGradientChannelRequest(BaseModel):
     """
-    A `Color.gradientChannel` request.
+    Build a color keyframe channel by sampling a gradient across a time range.
     """ # noqa: E501
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sample count (default `16`).")
     end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The range end.")

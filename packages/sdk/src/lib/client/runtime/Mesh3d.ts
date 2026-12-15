@@ -36,7 +36,7 @@ export class Mesh3d {
     /**
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
-     * @param options A `Mesh3d.create` request.
+     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @returns A new 3D mesh node
      */
@@ -44,7 +44,7 @@ export class Mesh3d {
     /**
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
-     * @param options A `Mesh3d.create` request.
+     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @returns A new 3D mesh node
      */

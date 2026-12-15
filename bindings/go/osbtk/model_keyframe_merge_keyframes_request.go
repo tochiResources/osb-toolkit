@@ -19,7 +19,7 @@ import (
 // checks if the KeyframeMergeKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeMergeKeyframesRequest{}
 
-// KeyframeMergeKeyframesRequest A `Keyframe.mergeKeyframes` request.
+// KeyframeMergeKeyframesRequest Blend a second keyframe channel into the first by the requested amount.
 type KeyframeMergeKeyframesRequest struct {
 	// The merge amount.
 	Amount NullableFloat64 `json:"amount,omitempty"`

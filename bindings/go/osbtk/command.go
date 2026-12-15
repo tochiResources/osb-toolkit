@@ -365,7 +365,7 @@ func (r CommandAPICallRequest) HelperRequest(helperRequest HelperRequest) Comman
 	return r
 }
 
-func (r CommandAPICallRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPICallRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.callExecute(r)
 }
 
@@ -386,13 +386,13 @@ func (a *CommandService) Call(ctx context.Context) CommandAPICallRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) callExecute(r CommandAPICallRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) callExecute(r CommandAPICallRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.Call")

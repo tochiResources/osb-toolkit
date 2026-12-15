@@ -6,11 +6,11 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Keyframe.scaleKeyframes` request.
+ * Multiply keyframe values by a scaling factor.
  */
 public final class KeyframeScaleKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     public final Channel2d channel;
     /**
@@ -22,7 +22,7 @@ public final class KeyframeScaleKeyframesOptions {
      */
     public final Double factor;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     public final StoryboardCommandKind kind;
 
@@ -52,7 +52,7 @@ public final class KeyframeScaleKeyframesOptions {
         private StoryboardCommandKind kind;
 
         /**
-         * The `channel` value.
+         * The keyframe channel to transform.
          */
         public Builder channel(Channel2d value) {
             this.channel = value;
@@ -76,7 +76,7 @@ public final class KeyframeScaleKeyframesOptions {
         }
 
         /**
-         * The `kind` value.
+         * The command kind for command-based transforms.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

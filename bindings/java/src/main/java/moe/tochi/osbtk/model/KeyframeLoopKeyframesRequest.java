@@ -53,7 +53,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Keyframe.loopKeyframes&#x60; request.
+ * Repeat a keyframe channel several times, optionally ping-ponging copies.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class KeyframeLoopKeyframesRequest {

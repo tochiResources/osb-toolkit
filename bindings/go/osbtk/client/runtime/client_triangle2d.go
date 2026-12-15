@@ -27,7 +27,7 @@ func IsTriangle2d(value any) bool {
 // Create: Create a 2D triangle node with optional texture, origin and bitmap size.
 //
 // ctx: The request context.
-// options: A `Triangle2d.create` request.
+// options: Create a 2D triangle node with optional texture, origin and bitmap size.
 //
 // returns: A new 2D triangle node
 func (c *Triangle2d) Create(ctx context.Context, options osbClient.Triangle2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {

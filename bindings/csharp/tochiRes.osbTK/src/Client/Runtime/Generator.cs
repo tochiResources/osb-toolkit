@@ -210,7 +210,7 @@ public sealed class Generator
     /// Create a 2D or 3D camera reference value for use in a scene.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
-    /// <param name="Kind">The `kind` value.</param>
+    /// <param name="Kind">The 3D projection kind (ignored for 2D cameras).</param>
     /// <returns>A new 2D or 3D camera value</returns>
     public Model.SceneCameraValue CreateCamera(Model.SceneKind Dimension, Model.Camera3dKind? Kind) =>
         this.CreateCamera(new GeneratorCameraCreateOptions { Dimension = Dimension, Kind = Kind });
@@ -218,7 +218,7 @@ public sealed class Generator
     /// <summary>
     /// Create a 2D or 3D camera reference value for use in a scene.
     /// </summary>
-    /// <param name="options">A `Generator.createCamera` request.</param>
+    /// <param name="options">Create a 2D or 3D camera reference value for use in a scene.</param>
     /// <returns>A new 2D or 3D camera value</returns>
     public Model.SceneCameraValue CreateCamera(GeneratorCameraCreateOptions options) => api.CreateCamera(new Model.GeneratorCameraCreateRequest(options.Dimension, options.Kind));
 
@@ -226,22 +226,22 @@ public sealed class Generator
     /// Create an anonymous nested child group beneath the specified parent layer or group.
     /// </summary>
     /// <param name="Parent">The parent layer or group handle.</param>
-    /// <returns>The new group handle</returns>
+    /// <returns>The created group handle</returns>
     public int CreateGroup(Model.LayerHandle Parent) =>
         this.CreateGroup(new GeneratorGroupOptions { Parent = Parent });
 
     /// <summary>
     /// Create an anonymous nested child group beneath the specified parent layer or group.
     /// </summary>
-    /// <param name="options">A `Generator.createGroup` request.</param>
-    /// <returns>The new group handle</returns>
+    /// <param name="options">Create an anonymous nested child group beneath the specified parent layer or group.</param>
+    /// <returns>The created group handle</returns>
     public int CreateGroup(GeneratorGroupOptions options) => api.CreateGroup(new Model.GeneratorGroupRequest(options.Parent)).Layer;
 
     /// <summary>
     /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
     /// </summary>
     /// <param name="Name">The layer name.</param>
-    /// <returns>The layer handle</returns>
+    /// <returns>The created layer handle</returns>
     public int CreateLayer(string Name) =>
         this.CreateLayer(new LayerHandleOptions { Name = Name });
 
@@ -249,8 +249,8 @@ public sealed class Generator
     /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
     /// </summary>
     /// <param name="Name">The layer name.</param>
-    /// <param name="OsbLayer">The `osbLayer` value.</param>
-    /// <returns>The layer handle</returns>
+    /// <param name="OsbLayer">The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.</param>
+    /// <returns>The created layer handle</returns>
     public int CreateLayer(string Name, Model.OsbLayer? OsbLayer) =>
         this.CreateLayer(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });
 
@@ -258,7 +258,7 @@ public sealed class Generator
     /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
     /// </summary>
     /// <param name="options">Create or resolve a layer by name.</param>
-    /// <returns>The layer handle</returns>
+    /// <returns>The created layer handle</returns>
     public int CreateLayer(LayerHandleOptions options) => api.CreateLayer(new Model.LayerHandleRequest(options.Name, options.OsbLayer)).Layer;
 
     /// <summary>
@@ -291,7 +291,7 @@ public sealed class Generator
     /// <summary>
     /// Create a 3D line node referencing a line texture and optional thickness metadata.
     /// </summary>
-    /// <param name="options">A `Line3d.create` request.</param>
+    /// <param name="options">Create a 3D line node referencing a line texture with optional origin and bitmap size.</param>
     /// <returns>A new 3D line node</returns>
     public Model.Node3dInput CreateLine(Line3dCreateOptions options) => api.CreateLine(new Model.Line3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 
@@ -313,7 +313,7 @@ public sealed class Generator
     /// <summary>
     /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
     /// </summary>
-    /// <param name="options">A `Mesh3d.create` request.</param>
+    /// <param name="options">Create a 3D mesh node with optional name, texture, origin and bitmap size.</param>
     /// <returns>A new 3D mesh node</returns>
     public Model.Node3dInput CreateMesh(Mesh3dCreateOptions options) => api.CreateMesh(new Model.Mesh3dCreateRequest(options.Name));
 
@@ -329,7 +329,7 @@ public sealed class Generator
     /// Create a 2D or 3D scene node value of the requested dimension.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
-    /// <param name="Layer">The `layer` value.</param>
+    /// <param name="Layer">The osu! layer.</param>
     /// <returns>A new 2D or 3D node value</returns>
     public Model.SceneNodeValue CreateNode(Model.SceneKind Dimension, Model.OsbLayer? Layer) =>
         this.CreateNode(new GeneratorNodeCreateOptions { Dimension = Dimension, Layer = Layer });
@@ -338,7 +338,7 @@ public sealed class Generator
     /// Create a 2D or 3D scene node value of the requested dimension.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
-    /// <param name="Layer">The `layer` value.</param>
+    /// <param name="Layer">The osu! layer.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 2D or 3D node value</returns>
     public Model.SceneNodeValue CreateNode(Model.SceneKind Dimension, Model.OsbLayer? Layer, string Name) =>
@@ -347,7 +347,7 @@ public sealed class Generator
     /// <summary>
     /// Create a 2D or 3D scene node value of the requested dimension.
     /// </summary>
-    /// <param name="options">A `Generator.createNode` request.</param>
+    /// <param name="options">Create a 2D or 3D scene node value of the requested dimension.</param>
     /// <returns>A new 2D or 3D node value</returns>
     public Model.SceneNodeValue CreateNode(GeneratorNodeCreateOptions options) => api.CreateNode(new Model.GeneratorNodeCreateRequest(options.Dimension, options.Layer, options.Name));
 
@@ -391,7 +391,7 @@ public sealed class Generator
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="TexturePath">The sprite texture path.</param>
     /// <param name="Additive">Whether the sprite composites additively.</param>
-    /// <param name="Origin">The `origin` value.</param>
+    /// <param name="Origin">The 2D anchor origin (used for `scene2d`).</param>
     /// <returns>A new 2D or 3D sprite node value</returns>
     public Model.SceneNodeValue CreateSprite(Model.SceneKind Dimension, string TexturePath, bool? Additive, Model.OsbOrigin? Origin) =>
         this.CreateSprite(new GeneratorSpriteCreateOptions { Dimension = Dimension, TexturePath = TexturePath, Additive = Additive, Origin = Origin });
@@ -402,7 +402,7 @@ public sealed class Generator
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="TexturePath">The sprite texture path.</param>
     /// <param name="Additive">Whether the sprite composites additively.</param>
-    /// <param name="Origin">The `origin` value.</param>
+    /// <param name="Origin">The 2D anchor origin (used for `scene2d`).</param>
     /// <param name="Origin3d">The 3D anchor origin id (used for `scene3d`).</param>
     /// <returns>A new 2D or 3D sprite node value</returns>
     public Model.SceneNodeValue CreateSprite(Model.SceneKind Dimension, string TexturePath, bool? Additive, Model.OsbOrigin? Origin, int? Origin3d) =>
@@ -411,7 +411,7 @@ public sealed class Generator
     /// <summary>
     /// Create a 2D or 3D sprite node value of the requested dimension.
     /// </summary>
-    /// <param name="options">A `Generator.createSprite` request.</param>
+    /// <param name="options">Create a 2D or 3D sprite node value of the requested dimension.</param>
     /// <returns>A new 2D or 3D sprite node value</returns>
     public Model.SceneNodeValue CreateSprite(GeneratorSpriteCreateOptions options) => api.CreateSprite(new Model.GeneratorSpriteCreateRequest(options.Additive, options.Dimension, options.Origin, options.Origin3d, options.TexturePath));
 
@@ -445,7 +445,7 @@ public sealed class Generator
     /// <summary>
     /// Create a 3D triangle node referencing a triangle texture.
     /// </summary>
-    /// <param name="options">A `Triangle3d.create` request.</param>
+    /// <param name="options">Create a 3D triangle node with optional texture, origin and bitmap size.</param>
     /// <returns>A new 3D triangle node</returns>
     public Model.Node3dInput CreateTriangle(Triangle3dCreateOptions options) => api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 
@@ -540,7 +540,7 @@ public sealed class Generator
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <returns>The FFT magnitudes</returns>
     public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing) =>
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing });
@@ -551,7 +551,7 @@ public sealed class Generator
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <returns>The FFT magnitudes</returns>
     public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing, int? FloatingPointValues) =>
@@ -563,7 +563,7 @@ public sealed class Generator
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <returns>The FFT magnitudes</returns>
@@ -576,7 +576,7 @@ public sealed class Generator
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -590,7 +590,7 @@ public sealed class Generator
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -605,7 +605,7 @@ public sealed class Generator
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -621,7 +621,7 @@ public sealed class Generator
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -674,7 +674,7 @@ public sealed class Generator
     /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
     /// </summary>
     /// <param name="Name">The layer name.</param>
-    /// <returns>The layer handle</returns>
+    /// <returns>The resolved layer handle</returns>
     public int GetLayer(string Name) =>
         this.GetLayer(new LayerHandleOptions { Name = Name });
 
@@ -682,8 +682,8 @@ public sealed class Generator
     /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
     /// </summary>
     /// <param name="Name">The layer name.</param>
-    /// <param name="OsbLayer">The `osbLayer` value.</param>
-    /// <returns>The layer handle</returns>
+    /// <param name="OsbLayer">The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.</param>
+    /// <returns>The resolved layer handle</returns>
     public int GetLayer(string Name, Model.OsbLayer? OsbLayer) =>
         this.GetLayer(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });
 
@@ -691,7 +691,7 @@ public sealed class Generator
     /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
     /// </summary>
     /// <param name="options">Create or resolve a layer by name.</param>
-    /// <returns>The layer handle</returns>
+    /// <returns>The resolved layer handle</returns>
     public int GetLayer(LayerHandleOptions options) => api.GetLayer(new Model.LayerHandleRequest(options.Name, options.OsbLayer)).Layer;
 
     /// <summary>
@@ -764,7 +764,7 @@ public sealed class Generator
     /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
     /// </summary>
     /// <param name="Name">The layer name.</param>
-    /// <returns>The layer handle</returns>
+    /// <returns>The resolved layer handle</returns>
     public int LayerHandle(string Name) =>
         this.LayerHandle(new LayerHandleOptions { Name = Name });
 
@@ -772,8 +772,8 @@ public sealed class Generator
     /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
     /// </summary>
     /// <param name="Name">The layer name.</param>
-    /// <param name="OsbLayer">The `osbLayer` value.</param>
-    /// <returns>The layer handle</returns>
+    /// <param name="OsbLayer">The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.</param>
+    /// <returns>The resolved layer handle</returns>
     public int LayerHandle(string Name, Model.OsbLayer? OsbLayer) =>
         this.LayerHandle(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });
 
@@ -781,7 +781,7 @@ public sealed class Generator
     /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
     /// </summary>
     /// <param name="options">Create or resolve a layer by name.</param>
-    /// <returns>The layer handle</returns>
+    /// <returns>The resolved layer handle</returns>
     public int LayerHandle(LayerHandleOptions options) => api.LayerHandle(new Model.LayerHandleRequest(options.Name, options.OsbLayer)).Layer;
 
     /// <summary>

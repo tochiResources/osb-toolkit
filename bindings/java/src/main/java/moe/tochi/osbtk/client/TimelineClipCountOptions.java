@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.clipCount` request.
+ * Return the total number of clips across a timeline tree.
  */
 public final class TimelineClipCountOptions {
     /**

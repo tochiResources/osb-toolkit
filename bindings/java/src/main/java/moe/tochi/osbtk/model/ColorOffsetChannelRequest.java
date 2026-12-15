@@ -51,7 +51,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Color.offsetChannel&#x60; request.
+ * Offset every keyframe in a color channel by a per-component delta.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ColorOffsetChannelRequest {

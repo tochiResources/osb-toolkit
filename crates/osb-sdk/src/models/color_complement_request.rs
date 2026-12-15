@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorComplementRequest : A `Color.complement` request.
+/// ColorComplementRequest : Return the color with its HSL hue rotated by 180 degrees.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorComplementRequest {
     /// The input color.
@@ -20,7 +20,7 @@ pub struct ColorComplementRequest {
 }
 
 impl ColorComplementRequest {
-    /// A `Color.complement` request.
+    /// Return the color with its HSL hue rotated by 180 degrees.
     pub fn new(color: models::Color4) -> ColorComplementRequest {
         ColorComplementRequest {
             color: Box::new(color),

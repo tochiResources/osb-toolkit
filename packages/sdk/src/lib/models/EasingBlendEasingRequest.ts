@@ -22,7 +22,7 @@ import {
 } from './Easing';
 
 /**
- * A `Easing.blendEasing` request.
+ * Blend the outputs of two easing functions by an amount in 0..1.
  * @export
  * @interface EasingBlendEasingRequest
  */

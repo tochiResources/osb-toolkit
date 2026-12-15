@@ -6,7 +6,7 @@ import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
 
 /**
- * A `Procedural.generate` request.
+ * Generate procedural sprite resources and return the manifest of written files.
  */
 public final class SpriteGenerateOptions {
     /**

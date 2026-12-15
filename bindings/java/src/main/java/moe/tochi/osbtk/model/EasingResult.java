@@ -65,7 +65,7 @@ public class EasingResult {
   }
 
   /**
-   * The eased value.
+   * The eased progress at the requested time.
    * @return value
    */
   @javax.annotation.Nonnull

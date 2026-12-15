@@ -22,7 +22,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.mapCommands` request.
+ * Map scalar command values through a scale and offset transform.
  * @export
  * @interface CommandMapCommandsRequest
  */

@@ -19,7 +19,7 @@ import (
 // checks if the Line3dCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Line3dCreateRequest{}
 
-// Line3dCreateRequest A `Line3d.create` request.
+// Line3dCreateRequest Create a 3D line node referencing a line texture with optional origin and bitmap size.
 type Line3dCreateRequest struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64 `json:"bitmapSize,omitempty"`

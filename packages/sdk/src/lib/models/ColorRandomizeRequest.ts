@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.randomize` request.
+ * Jitter a color's components within seeded per-component ranges in the chosen space.
  * @export
  * @interface ColorRandomizeRequest
  */

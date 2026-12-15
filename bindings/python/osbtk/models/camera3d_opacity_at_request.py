@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class Camera3dOpacityAtRequest(BaseModel):
     """
-    A `Camera3d.opacityAt` request.
+    Evaluate the camera's near/far distance fade opacity at a depth.
     """ # noqa: E501
     camera: Camera3dState = Field(description="The sampled camera state.")
     distance: Union[StrictFloat, StrictInt] = Field(description="The projected `w` distance.")

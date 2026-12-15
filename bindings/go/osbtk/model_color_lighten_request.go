@@ -19,7 +19,7 @@ import (
 // checks if the ColorLightenRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorLightenRequest{}
 
-// ColorLightenRequest A `Color.lighten` request.
+// ColorLightenRequest Raise a color's HSL lightness by the given amount.
 type ColorLightenRequest struct {
 	// The operation amount.
 	Amount float64 `json:"amount"`

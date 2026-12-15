@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class Node2dCreateRequest(BaseModel):
     """
-    A `Node2d.create` request.
+    Create an empty 2D group node with an optional name and layer.
     """ # noqa: E501
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer this node writes to.")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")

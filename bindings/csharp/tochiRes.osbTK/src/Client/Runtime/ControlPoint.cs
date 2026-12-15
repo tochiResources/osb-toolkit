@@ -29,7 +29,7 @@ public sealed class ControlPoint
     /// <summary>
     /// Return the control point's effective beats per minute.
     /// </summary>
-    /// <param name="ControlPoint">The control point value.</param>
+    /// <param name="ControlPoint">The control point whose properties are queried.</param>
     /// <returns>The BPM for the control point</returns>
     public double Bpm(Model.ControlPoint ControlPoint) =>
         this.Bpm(new ControlPointValueOptions { ControlPoint = ControlPoint });
@@ -37,14 +37,14 @@ public sealed class ControlPoint
     /// <summary>
     /// Return the control point's effective beats per minute.
     /// </summary>
-    /// <param name="options">A `ControlPoint.*` value query.</param>
+    /// <param name="options">A property query against a control point.</param>
     /// <returns>The BPM for the control point</returns>
     public double Bpm(ControlPointValueOptions options) => api.Bpm(new Model.ControlPointValueRequest(options.ControlPoint)).Value;
 
     /// <summary>
     /// Return whether the control point is inherited rather than a red timing point.
     /// </summary>
-    /// <param name="ControlPoint">The control point value.</param>
+    /// <param name="ControlPoint">The control point whose properties are queried.</param>
     /// <returns>Whether the control point is inherited</returns>
     public bool IsInherited(Model.ControlPoint ControlPoint) =>
         this.IsInherited(new ControlPointValueOptions { ControlPoint = ControlPoint });
@@ -52,7 +52,7 @@ public sealed class ControlPoint
     /// <summary>
     /// Return whether the control point is inherited rather than a red timing point.
     /// </summary>
-    /// <param name="options">A `ControlPoint.*` value query.</param>
+    /// <param name="options">A property query against a control point.</param>
     /// <returns>Whether the control point is inherited</returns>
     public bool IsInherited(ControlPointValueOptions options) => api.IsInherited(new Model.ControlPointValueRequest(options.ControlPoint)).Value;
 }

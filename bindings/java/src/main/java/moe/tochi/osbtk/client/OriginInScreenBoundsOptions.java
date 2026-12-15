@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
 
 /**
- * An `Origin.inScreenBounds` request.
+ * Check whether a rotated sprite's bounds intersect the screen.
  */
 public final class OriginInScreenBoundsOptions {
     /**

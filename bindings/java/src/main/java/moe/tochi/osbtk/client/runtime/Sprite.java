@@ -251,7 +251,7 @@ public final class Sprite {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
+     * @param parameter The parameter kind for a `parameter` command.
      */
     public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter) throws ApiException {
         command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).build());
@@ -266,8 +266,8 @@ public final class Sprite {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
      */
     public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier) throws ApiException {
         command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).build());
@@ -282,9 +282,9 @@ public final class Sprite {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
-     * @param endValue The `endValue` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     * @param endValue A typed end value (preferred over the legacy raw `end` field).
      */
     public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue) throws ApiException {
         command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).build());
@@ -299,10 +299,10 @@ public final class Sprite {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
-     * @param endValue The `endValue` value.
-     * @param startValue The `startValue` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     * @param endValue A typed end value (preferred over the legacy raw `end` field).
+     * @param startValue A typed start value (preferred over the legacy raw `start` field).
      */
     public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue, CommandValue startValue) throws ApiException {
         command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).startValue(startValue).build());
@@ -377,7 +377,7 @@ public final class Sprite {
      *
      * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds The `bounds` value.
+     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
      *
      * @return Whether the sprite's sampled bounds intersect the screen
      */
@@ -390,8 +390,8 @@ public final class Sprite {
      *
      * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds The `bounds` value.
-     * @param originOffset The `originOffset` value.
+     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
+     * @param originOffset An additional origin offset in texture pixels.
      *
      * @return Whether the sprite's sampled bounds intersect the screen
      */
@@ -497,7 +497,7 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      *
      * @return The updated sprite state
      */
@@ -509,7 +509,7 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      *
      * @return The updated sprite state
@@ -522,7 +522,7 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      *
@@ -536,7 +536,7 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
@@ -551,7 +551,7 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
@@ -567,7 +567,7 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
@@ -584,7 +584,7 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
@@ -602,14 +602,14 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param name The new sprite name.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The `origin` value.
+     * @param origin The new anchor origin.
      *
      * @return The updated sprite state
      */
@@ -621,15 +621,15 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param name The new sprite name.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The `origin` value.
-     * @param position The `position` value.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
      *
      * @return The updated sprite state
      */
@@ -641,15 +641,15 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param name The new sprite name.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The `origin` value.
-     * @param position The `position` value.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
      * @param rotation The new initial rotation in radians.
      *
      * @return The updated sprite state
@@ -662,17 +662,17 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param name The new sprite name.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The `origin` value.
-     * @param position The `position` value.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
      * @param rotation The new initial rotation in radians.
-     * @param scale The `scale` value.
+     * @param scale The new initial scale.
      *
      * @return The updated sprite state
      */
@@ -684,17 +684,17 @@ public final class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param name The new sprite name.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The `origin` value.
-     * @param position The `position` value.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
      * @param rotation The new initial rotation in radians.
-     * @param scale The `scale` value.
+     * @param scale The new initial scale.
      * @param texturePath The new texture path.
      *
      * @return The updated sprite state
@@ -848,7 +848,7 @@ public final class Sprite {
     /**
      * Write the sprite as .osb text using optional writer settings.
      *
-     * @param exportSettings The `exportSettings` value.
+     * @param exportSettings Optional writer/export settings.
      *
      * @return The sprite's `.osb` text
      */

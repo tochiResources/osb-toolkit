@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.mergeKeyframes` request.
+ * Blend a second keyframe channel into the first by the requested amount.
  * @export
  * @interface KeyframeMergeKeyframesRequest
  */

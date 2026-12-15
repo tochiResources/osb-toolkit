@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorTintRequest : A `Color.tint` request.
+/// ColorTintRequest : Mix a color toward white by the given weight.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorTintRequest {
     /// The input color.
@@ -36,7 +36,7 @@ pub struct ColorTintRequest {
 }
 
 impl ColorTintRequest {
-    /// A `Color.tint` request.
+    /// Mix a color toward white by the given weight.
     pub fn new(color: models::Color4) -> ColorTintRequest {
         ColorTintRequest {
             color: Box::new(color),

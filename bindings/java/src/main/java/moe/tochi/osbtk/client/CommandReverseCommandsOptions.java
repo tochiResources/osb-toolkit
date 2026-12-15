@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.reverseCommands` request.
+ * Reverse command order and values in time about a span.
  */
 public final class CommandReverseCommandsOptions {
     /**

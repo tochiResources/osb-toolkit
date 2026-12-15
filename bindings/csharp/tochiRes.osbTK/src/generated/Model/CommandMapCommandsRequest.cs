@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Command.mapCommands&#x60; request.
+    /// Map scalar command values through a scale and offset transform.
     /// </summary>
     [DataContract(Name = "CommandMapCommandsRequest")]
     public partial class CommandMapCommandsRequest : IValidatableObject

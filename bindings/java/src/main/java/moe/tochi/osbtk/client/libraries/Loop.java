@@ -50,7 +50,7 @@ public final class Loop {
     /**
      * Detect a repeating loop period in a channel or sample sequence.
      *
-     * @param options A `Loop.detect` request.
+     * @param options Detect a repeating loop period in a channel or sample sequence.
      *
      * @return The detected loop period, if any
      */

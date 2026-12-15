@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.randomize&#x60; request.
+    /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
     /// </summary>
     [DataContract(Name = "ColorRandomizeRequest")]
     public partial class ColorRandomizeRequest : IValidatableObject

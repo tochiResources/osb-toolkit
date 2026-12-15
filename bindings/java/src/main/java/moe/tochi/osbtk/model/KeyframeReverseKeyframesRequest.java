@@ -53,7 +53,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Keyframe.reverseKeyframes&#x60; request.
+ * Reverse keyframe timing within a time range while preserving values.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class KeyframeReverseKeyframesRequest {

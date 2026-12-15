@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingBlendEasingRequest(BaseModel):
     """
-    A `Easing.blendEasing` request.
+    Blend the outputs of two easing functions by an amount in 0..1.
     """ # noqa: E501
     a: Easing = Field(description="The first easing.")
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The blend amount (default `0.5`).")

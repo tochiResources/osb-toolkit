@@ -22,7 +22,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.alignCommands` request.
+ * Snap command times to a beat grid and quantize scalar values to a step.
  * @export
  * @interface CommandAlignCommandsRequest
  */

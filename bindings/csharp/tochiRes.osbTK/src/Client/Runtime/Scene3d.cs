@@ -52,7 +52,7 @@ public sealed class Scene3d
     /// <summary>
     /// Create an empty 3D camera value of the requested kind.
     /// </summary>
-    /// <param name="Kind">The `kind` value.</param>
+    /// <param name="Kind">The camera projection (default perspective).</param>
     /// <returns>A new 3D camera value</returns>
     public Model.Camera3dInput CreateCamera(Model.Camera3dKind? Kind) =>
         this.CreateCamera(new Camera3dCreateOptions { Kind = Kind });
@@ -60,7 +60,7 @@ public sealed class Scene3d
     /// <summary>
     /// Create an empty 3D camera value of the requested kind.
     /// </summary>
-    /// <param name="options">A `Camera3d.create` request.</param>
+    /// <param name="options">Create an empty 3D camera value of the requested kind.</param>
     /// <returns>A new 3D camera value</returns>
     public Model.Camera3dInput CreateCamera(Camera3dCreateOptions options) => api.CreateCamera(new Model.Camera3dCreateRequest(options.Kind));
 
@@ -94,7 +94,7 @@ public sealed class Scene3d
     /// <summary>
     /// Create a 3D line node for a scene with optional thickness and bitmap size.
     /// </summary>
-    /// <param name="options">A `Line3d.create` request.</param>
+    /// <param name="options">Create a 3D line node referencing a line texture with optional origin and bitmap size.</param>
     /// <returns>A new 3D line node</returns>
     public Model.Node3dInput CreateLine(Line3dCreateOptions options) => api.CreateLine(new Model.Line3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 
@@ -116,7 +116,7 @@ public sealed class Scene3d
     /// <summary>
     /// Create a 3D mesh node for a scene with optional texture and bitmap size.
     /// </summary>
-    /// <param name="options">A `Mesh3d.create` request.</param>
+    /// <param name="options">Create a 3D mesh node with optional name, texture, origin and bitmap size.</param>
     /// <returns>A new 3D mesh node</returns>
     public Model.Node3dInput CreateMesh(Mesh3dCreateOptions options) => api.CreateMesh(new Model.Mesh3dCreateRequest(options.Name));
 
@@ -130,7 +130,7 @@ public sealed class Scene3d
     /// <summary>
     /// Create an empty 3D group node for a scene with optional layer and name.
     /// </summary>
-    /// <param name="Layer">The `layer` value.</param>
+    /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <returns>A new 3D node</returns>
     public Model.Node3dInput CreateNode(Model.OsbLayer? Layer) =>
         this.CreateNode(new Node3dCreateOptions { Layer = Layer });
@@ -138,7 +138,7 @@ public sealed class Scene3d
     /// <summary>
     /// Create an empty 3D group node for a scene with optional layer and name.
     /// </summary>
-    /// <param name="Layer">The `layer` value.</param>
+    /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 3D node</returns>
     public Model.Node3dInput CreateNode(Model.OsbLayer? Layer, string Name) =>
@@ -215,7 +215,7 @@ public sealed class Scene3d
     /// <summary>
     /// Create a 3D triangle node for a scene with a texture path and optional origin.
     /// </summary>
-    /// <param name="options">A `Triangle3d.create` request.</param>
+    /// <param name="options">Create a 3D triangle node with optional texture, origin and bitmap size.</param>
     /// <returns>A new 3D triangle node</returns>
     public Model.Node3dInput CreateTriangle(Triangle3dCreateOptions options) => api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 

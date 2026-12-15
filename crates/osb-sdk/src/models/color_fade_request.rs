@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorFadeRequest : A `Color.fade` request.
+/// ColorFadeRequest : Set a color's alpha channel to the given alpha value.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorFadeRequest {
     /// The target alpha.
@@ -23,7 +23,7 @@ pub struct ColorFadeRequest {
 }
 
 impl ColorFadeRequest {
-    /// A `Color.fade` request.
+    /// Set a color's alpha channel to the given alpha value.
     pub fn new(alpha: f64, color: models::Color4) -> ColorFadeRequest {
         ColorFadeRequest {
             alpha,

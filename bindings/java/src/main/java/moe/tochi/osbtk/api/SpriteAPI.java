@@ -355,7 +355,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command was appended to the sprite </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call commandCall(@javax.annotation.Nonnull CommandRequest commandRequest, final ApiCallback _callback) throws ApiException {
@@ -424,7 +424,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command was appended to the sprite </td><td>  -  </td></tr>
      </table>
      */
     public OkResult command(@javax.annotation.Nonnull CommandRequest commandRequest) throws ApiException {
@@ -442,7 +442,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command was appended to the sprite </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _commandWithHttpInfo(@javax.annotation.Nonnull CommandRequest commandRequest) throws ApiException {
@@ -462,7 +462,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The command was appended to the sprite </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call commandAsync(@javax.annotation.Nonnull CommandRequest commandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -736,7 +736,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The active loop or trigger group was closed </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call endGroupCall(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback _callback) throws ApiException {
@@ -805,7 +805,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The active loop or trigger group was closed </td><td>  -  </td></tr>
      </table>
      */
     public OkResult endGroup(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
@@ -823,7 +823,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The active loop or trigger group was closed </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _endGroupWithHttpInfo(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
@@ -843,7 +843,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The active loop or trigger group was closed </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call endGroupAsync(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -1244,7 +1244,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sprite excluded flag was updated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setExcludeCall(@javax.annotation.Nonnull SpriteExcludeRequest spriteExcludeRequest, final ApiCallback _callback) throws ApiException {
@@ -1313,7 +1313,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sprite excluded flag was updated </td><td>  -  </td></tr>
      </table>
      */
     public OkResult setExclude(@javax.annotation.Nonnull SpriteExcludeRequest spriteExcludeRequest) throws ApiException {
@@ -1331,7 +1331,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sprite excluded flag was updated </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _setExcludeWithHttpInfo(@javax.annotation.Nonnull SpriteExcludeRequest spriteExcludeRequest) throws ApiException {
@@ -1351,7 +1351,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sprite excluded flag was updated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setExcludeAsync(@javax.annotation.Nonnull SpriteExcludeRequest spriteExcludeRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -1498,7 +1498,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sprite display name was updated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setNameCall(@javax.annotation.Nonnull SpriteNameRequest spriteNameRequest, final ApiCallback _callback) throws ApiException {
@@ -1567,7 +1567,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sprite display name was updated </td><td>  -  </td></tr>
      </table>
      */
     public OkResult setName(@javax.annotation.Nonnull SpriteNameRequest spriteNameRequest) throws ApiException {
@@ -1585,7 +1585,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sprite display name was updated </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _setNameWithHttpInfo(@javax.annotation.Nonnull SpriteNameRequest spriteNameRequest) throws ApiException {
@@ -1605,7 +1605,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sprite display name was updated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setNameAsync(@javax.annotation.Nonnull SpriteNameRequest spriteNameRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -1625,7 +1625,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The loop group was started on the sprite </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call startLoopGroupCall(@javax.annotation.Nonnull StartLoopGroupRequest startLoopGroupRequest, final ApiCallback _callback) throws ApiException {
@@ -1694,7 +1694,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The loop group was started on the sprite </td><td>  -  </td></tr>
      </table>
      */
     public OkResult startLoopGroup(@javax.annotation.Nonnull StartLoopGroupRequest startLoopGroupRequest) throws ApiException {
@@ -1712,7 +1712,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The loop group was started on the sprite </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _startLoopGroupWithHttpInfo(@javax.annotation.Nonnull StartLoopGroupRequest startLoopGroupRequest) throws ApiException {
@@ -1732,7 +1732,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The loop group was started on the sprite </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call startLoopGroupAsync(@javax.annotation.Nonnull StartLoopGroupRequest startLoopGroupRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -1752,7 +1752,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The trigger group was started on the sprite </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call startTriggerGroupCall(@javax.annotation.Nonnull StartTriggerGroupRequest startTriggerGroupRequest, final ApiCallback _callback) throws ApiException {
@@ -1821,7 +1821,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The trigger group was started on the sprite </td><td>  -  </td></tr>
      </table>
      */
     public OkResult startTriggerGroup(@javax.annotation.Nonnull StartTriggerGroupRequest startTriggerGroupRequest) throws ApiException {
@@ -1839,7 +1839,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The trigger group was started on the sprite </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _startTriggerGroupWithHttpInfo(@javax.annotation.Nonnull StartTriggerGroupRequest startTriggerGroupRequest) throws ApiException {
@@ -1859,7 +1859,7 @@ public class SpriteAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The trigger group was started on the sprite </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call startTriggerGroupAsync(@javax.annotation.Nonnull StartTriggerGroupRequest startTriggerGroupRequest, final ApiCallback<OkResult> _callback) throws ApiException {

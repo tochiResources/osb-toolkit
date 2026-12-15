@@ -19,7 +19,7 @@ create(options: Triangle3dCreateOptions): Node3dInput
 
 **Options — `Triangle3dCreateOptions`**
 
-A `Triangle3d.create` request.
+Create a 3D triangle node with optional texture, origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// GeneratorSpriteCreateRequest : A `Generator.createSprite` request.
+/// GeneratorSpriteCreateRequest : Create a 2D or 3D sprite node value of the requested dimension.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GeneratorSpriteCreateRequest {
     /// Whether the sprite composites additively.
@@ -47,7 +47,7 @@ pub struct GeneratorSpriteCreateRequest {
 }
 
 impl GeneratorSpriteCreateRequest {
-    /// A `Generator.createSprite` request.
+    /// Create a 2D or 3D sprite node value of the requested dimension.
     pub fn new(dimension: models::SceneKind, texture_path: String) -> GeneratorSpriteCreateRequest {
         GeneratorSpriteCreateRequest {
             additive: None,

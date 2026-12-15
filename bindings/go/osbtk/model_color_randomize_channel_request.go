@@ -19,7 +19,7 @@ import (
 // checks if the ColorRandomizeChannelRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorRandomizeChannelRequest{}
 
-// ColorRandomizeChannelRequest A `Color.randomizeChannel` request.
+// ColorRandomizeChannelRequest Jitter every keyframe of a color channel within seeded per-component ranges.
 type ColorRandomizeChannelRequest struct {
 	// The color keyframe channel.
 	Channel Channel2d `json:"channel"`

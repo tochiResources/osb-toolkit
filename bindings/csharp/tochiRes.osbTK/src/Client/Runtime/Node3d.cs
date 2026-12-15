@@ -38,7 +38,7 @@ public sealed class Node3d
     /// <summary>
     /// Append a child node to a 3D group node and return the updated node.
     /// </summary>
-    /// <param name="options">A `Node3d.addChild` request.</param>
+    /// <param name="options">Append a child node to a 3D group node and return the updated node.</param>
     /// <returns>The updated 3D node</returns>
     public Model.Node3dInput AddChild(Node3dAddChildOptions options) => api.AddChild(new Model.Node3dAddChildRequest(options.Child, options.Node));
 
@@ -52,7 +52,7 @@ public sealed class Node3d
     /// <summary>
     /// Create an empty 3D group node with an optional name and layer.
     /// </summary>
-    /// <param name="Layer">The `layer` value.</param>
+    /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <returns>An empty 3D group node</returns>
     public Model.Node3dInput Create(Model.OsbLayer? Layer) =>
         this.Create(new Node3dCreateOptions { Layer = Layer });
@@ -60,7 +60,7 @@ public sealed class Node3d
     /// <summary>
     /// Create an empty 3D group node with an optional name and layer.
     /// </summary>
-    /// <param name="Layer">The `layer` value.</param>
+    /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>An empty 3D group node</returns>
     public Model.Node3dInput Create(Model.OsbLayer? Layer, string Name) =>
@@ -84,7 +84,7 @@ public sealed class Node3d
     /// <summary>
     /// Return the 3D node subtree's keyframed time span.
     /// </summary>
-    /// <param name="options">A `Node3d.timeRange` request.</param>
+    /// <param name="options">Return the 3D node subtree's keyframed time span.</param>
     /// <returns>The node's keyframed span</returns>
     public Model.TimeRangeResult TimeRange(Node3dTimeRangeOptions options) => api.TimeRange(new Model.Node3dTimeRangeRequest(options.Node));
 }

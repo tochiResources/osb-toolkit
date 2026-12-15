@@ -19,7 +19,7 @@ import (
 // checks if the ColorMixRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorMixRequest{}
 
-// ColorMixRequest A `Color.mix` request.
+// ColorMixRequest Blend two colors using a weighted mix that accounts for alpha.
 type ColorMixRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

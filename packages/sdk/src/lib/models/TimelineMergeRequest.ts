@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.merge` request.
+ * Overlay another timeline's clips and children onto a timeline.
  * @export
  * @interface TimelineMergeRequest
  */

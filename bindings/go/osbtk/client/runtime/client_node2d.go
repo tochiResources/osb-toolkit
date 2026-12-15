@@ -27,7 +27,7 @@ func IsNode2d(value any) bool {
 // AddChild: Append a child node to a 2D group node and return the updated node.
 //
 // ctx: The request context.
-// options: A `Node2d.addChild` request.
+// options: Append a child node to a 2D group node and return the updated node.
 //
 // returns: The updated 2D node
 func (c *Node2d) AddChild(ctx context.Context, options osbClient.Node2dAddChildOptions) (*osbtk.Node2dInput, *http.Response, error) {
@@ -38,7 +38,7 @@ func (c *Node2d) AddChild(ctx context.Context, options osbClient.Node2dAddChildO
 // Create: Create an empty 2D group node with an optional name and layer.
 //
 // ctx: The request context.
-// options: A `Node2d.create` request.
+// options: Create an empty 2D group node with an optional name and layer.
 //
 // returns: An empty 2D group node
 func (c *Node2d) Create(ctx context.Context, options osbClient.Node2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
@@ -55,7 +55,7 @@ func (c *Node2d) Create(ctx context.Context, options osbClient.Node2dCreateOptio
 // TimeRange: Return the 2D node subtree's keyframed time span.
 //
 // ctx: The request context.
-// options: A `Node2d.timeRange` request.
+// options: Return the 2D node subtree's keyframed time span.
 //
 // returns: The node's keyframed span
 func (c *Node2d) TimeRange(ctx context.Context, options osbClient.Node2dTimeRangeOptions) (*osbtk.TimeRangeResult, *http.Response, error) {

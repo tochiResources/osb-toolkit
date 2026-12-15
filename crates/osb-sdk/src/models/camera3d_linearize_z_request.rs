@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Camera3dLinearizeZRequest : A `Camera3d.linearizeZ` request.
+/// Camera3dLinearizeZRequest : Linearize a normalized device depth value through the camera's clip planes.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Camera3dLinearizeZRequest {
     /// The sampled camera state.
@@ -23,7 +23,7 @@ pub struct Camera3dLinearizeZRequest {
 }
 
 impl Camera3dLinearizeZRequest {
-    /// A `Camera3d.linearizeZ` request.
+    /// Linearize a normalized device depth value through the camera's clip planes.
     pub fn new(camera: models::Camera3dState, z: f64) -> Camera3dLinearizeZRequest {
         Camera3dLinearizeZRequest {
             camera: Box::new(camera),

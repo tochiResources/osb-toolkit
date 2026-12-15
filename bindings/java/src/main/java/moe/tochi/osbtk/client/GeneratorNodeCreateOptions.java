@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.SceneKind;
 import java.util.List;
 
 /**
- * A `Generator.createNode` request.
+ * Create a 2D or 3D scene node value of the requested dimension.
  */
 public final class GeneratorNodeCreateOptions {
     /**
@@ -13,7 +13,7 @@ public final class GeneratorNodeCreateOptions {
      */
     public final SceneKind dimension;
     /**
-     * The `layer` value.
+     * The osu! layer.
      */
     public final OsbLayer layer;
     /**
@@ -53,7 +53,7 @@ public final class GeneratorNodeCreateOptions {
         }
 
         /**
-         * The `layer` value.
+         * The osu! layer.
          */
         public Builder layer(OsbLayer value) {
             this.layer = value;

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineStaggerRequest : A `Timeline.stagger` request.
+/// TimelineStaggerRequest : Offset each clip in a timeline by an index times a step.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineStaggerRequest {
     /// The stagger step.
@@ -23,7 +23,7 @@ pub struct TimelineStaggerRequest {
 }
 
 impl TimelineStaggerRequest {
-    /// A `Timeline.stagger` request.
+    /// Offset each clip in a timeline by an index times a step.
     pub fn new(step: f64, timeline: models::TimelineTree) -> TimelineStaggerRequest {
         TimelineStaggerRequest {
             step,

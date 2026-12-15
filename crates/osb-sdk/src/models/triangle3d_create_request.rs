@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Triangle3dCreateRequest : A `Triangle3d.create` request.
+/// Triangle3dCreateRequest : Create a 3D triangle node with optional texture, origin and bitmap size.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Triangle3dCreateRequest {
     /// The texture size used for scale conversion.
@@ -36,7 +36,7 @@ pub struct Triangle3dCreateRequest {
 }
 
 impl Triangle3dCreateRequest {
-    /// A `Triangle3d.create` request.
+    /// Create a 3D triangle node with optional texture, origin and bitmap size.
     pub fn new(texture_path: String) -> Triangle3dCreateRequest {
         Triangle3dCreateRequest {
             bitmap_size: None,

@@ -27,7 +27,7 @@ func IsProcedural(value any) bool {
 // Generate: Generate procedural sprite resources and return the manifest of written files.
 //
 // ctx: The request context.
-// options: A `Procedural.generate` request.
+// options: Generate procedural sprite resources and return the manifest of written files.
 //
 // returns: The generated sprite manifest
 func (c *Procedural) Generate(ctx context.Context, options osbClient.SpriteGenerateOptions) (*osbtk.SpriteManifestResult, *http.Response, error) {

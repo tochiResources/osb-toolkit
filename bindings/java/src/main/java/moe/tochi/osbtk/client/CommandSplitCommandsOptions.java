@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.splitCommands` request.
+ * Split commands spanning a time into two linear pieces.
  */
 public final class CommandSplitCommandsOptions {
     /**

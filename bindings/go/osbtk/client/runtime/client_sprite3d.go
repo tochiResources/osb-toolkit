@@ -27,7 +27,7 @@ func IsSprite3d(value any) bool {
 // Create: Create a 3D sprite node with a texture path, origin and optional additive flag.
 //
 // ctx: The request context.
-// options: A `Sprite3d.create` request.
+// options: Create a 3D sprite node with a texture path, origin and optional additive flag.
 //
 // returns: A new 3D sprite node
 func (c *Sprite3d) Create(ctx context.Context, options osbClient.Sprite3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {

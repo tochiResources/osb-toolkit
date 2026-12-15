@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Node2dTimeRangeRequest : A `Node2d.timeRange` request.
+/// Node2dTimeRangeRequest : Return the 2D node subtree's keyframed time span.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node2dTimeRangeRequest {
     /// The node to inspect.
@@ -20,7 +20,7 @@ pub struct Node2dTimeRangeRequest {
 }
 
 impl Node2dTimeRangeRequest {
-    /// A `Node2d.timeRange` request.
+    /// Return the 2D node subtree's keyframed time span.
     pub fn new(node: models::Node2dInput) -> Node2dTimeRangeRequest {
         Node2dTimeRangeRequest {
             node: Box::new(node),

@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.applyChannel` request.
+ * Apply a named color operation to every keyframe in a color channel.
  */
 public final class ColorApplyChannelOptions {
     /**
@@ -33,7 +33,7 @@ public final class ColorApplyChannelOptions {
      */
     public final String op;
     /**
-     * The `other` value.
+     * The second color for `mix`.
      */
     public final Color4 other;
     /**
@@ -41,7 +41,7 @@ public final class ColorApplyChannelOptions {
      */
     public final String space;
     /**
-     * The component value.
+     * The numeric component operand applied to each channel keyframe.
      */
     public final Double value;
     /**
@@ -135,7 +135,7 @@ public final class ColorApplyChannelOptions {
         }
 
         /**
-         * The `other` value.
+         * The second color for `mix`.
          */
         public Builder other(Color4 value) {
             this.other = value;
@@ -151,7 +151,7 @@ public final class ColorApplyChannelOptions {
         }
 
         /**
-         * The component value.
+         * The numeric component operand applied to each channel keyframe.
          */
         public Builder value(Double value) {
             this.value = value;

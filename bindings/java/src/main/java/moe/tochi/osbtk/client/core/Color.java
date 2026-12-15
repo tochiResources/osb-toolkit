@@ -102,7 +102,7 @@ public final class Color {
      * @param color The input color.
      * @param degrees The hue rotation in degrees.
      *
-     * @return The Color.adjustHue helper result
+     * @return The color with its HSL hue rotated
      */
     public moe.tochi.osbtk.model.Color4 adjustHue(Color4 color, Double degrees) throws ApiException {
         return adjustHue(ColorAdjustHueOptions.builder().color(color).degrees(degrees).build());
@@ -111,9 +111,9 @@ public final class Color {
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @param options A `Color.adjustHue` request.
+     * @param options Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @return The Color.adjustHue helper result
+     * @return The color with its HSL hue rotated
      */
     public moe.tochi.osbtk.model.Color4 adjustHue(ColorAdjustHueOptions options) throws ApiException {
         return api.adjustHue(new ColorAdjustHueRequest()
@@ -127,7 +127,7 @@ public final class Color {
      * @param color The input color.
      * @param op The named color operation.
      *
-     * @return The Color.apply helper result
+     * @return The color after applying the named operation
      */
     public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).build());
@@ -140,7 +140,7 @@ public final class Color {
      * @param op The named color operation.
      * @param alpha The target alpha.
      *
-     * @return The Color.apply helper result
+     * @return The color after applying the named operation
      */
     public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).build());
@@ -154,7 +154,7 @@ public final class Color {
      * @param alpha The target alpha.
      * @param amount The operation amount.
      *
-     * @return The Color.apply helper result
+     * @return The color after applying the named operation
      */
     public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).build());
@@ -169,7 +169,7 @@ public final class Color {
      * @param amount The operation amount.
      * @param component The component index.
      *
-     * @return The Color.apply helper result
+     * @return The color after applying the named operation
      */
     public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).build());
@@ -185,7 +185,7 @@ public final class Color {
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
      *
-     * @return The Color.apply helper result
+     * @return The color after applying the named operation
      */
     public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).build());
@@ -200,9 +200,9 @@ public final class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      *
-     * @return The Color.apply helper result
+     * @return The color after applying the named operation
      */
     public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).build());
@@ -217,10 +217,10 @@ public final class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
      *
-     * @return The Color.apply helper result
+     * @return The color after applying the named operation
      */
     public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).build());
@@ -235,11 +235,11 @@ public final class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
-     * @param value The component value.
+     * @param value The numeric component operand for the color operation.
      *
-     * @return The Color.apply helper result
+     * @return The color after applying the named operation
      */
     public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).value(value).build());
@@ -254,12 +254,12 @@ public final class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
-     * @param value The component value.
+     * @param value The numeric component operand for the color operation.
      * @param weight The mixing weight.
      *
-     * @return The Color.apply helper result
+     * @return The color after applying the named operation
      */
     public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value, Double weight) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).value(value).weight(weight).build());
@@ -268,9 +268,9 @@ public final class Color {
     /**
      * Apply a named color operation to a single color.
      *
-     * @param options A `Color.apply` request.
+     * @param options Apply a named color operation to a single color.
      *
-     * @return The Color.apply helper result
+     * @return The color after applying the named operation
      */
     public moe.tochi.osbtk.model.Color4 apply(ColorApplyOptions options) throws ApiException {
         return api.apply(new ColorApplyRequest()
@@ -292,7 +292,7 @@ public final class Color {
      * @param channel The color keyframe channel.
      * @param op The named color operation.
      *
-     * @return The Color.applyChannel helper result
+     * @return The color channel after applying the named operation to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).build());
@@ -305,7 +305,7 @@ public final class Color {
      * @param op The named color operation.
      * @param alpha The target alpha.
      *
-     * @return The Color.applyChannel helper result
+     * @return The color channel after applying the named operation to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).build());
@@ -319,7 +319,7 @@ public final class Color {
      * @param alpha The target alpha.
      * @param amount The operation amount.
      *
-     * @return The Color.applyChannel helper result
+     * @return The color channel after applying the named operation to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).build());
@@ -334,7 +334,7 @@ public final class Color {
      * @param amount The operation amount.
      * @param component The component index.
      *
-     * @return The Color.applyChannel helper result
+     * @return The color channel after applying the named operation to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).build());
@@ -350,7 +350,7 @@ public final class Color {
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
      *
-     * @return The Color.applyChannel helper result
+     * @return The color channel after applying the named operation to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).build());
@@ -365,9 +365,9 @@ public final class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      *
-     * @return The Color.applyChannel helper result
+     * @return The color channel after applying the named operation to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).build());
@@ -382,10 +382,10 @@ public final class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
      *
-     * @return The Color.applyChannel helper result
+     * @return The color channel after applying the named operation to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).build());
@@ -400,11 +400,11 @@ public final class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
-     * @param value The component value.
+     * @param value The numeric component operand applied to each channel keyframe.
      *
-     * @return The Color.applyChannel helper result
+     * @return The color channel after applying the named operation to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).value(value).build());
@@ -419,12 +419,12 @@ public final class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
-     * @param value The component value.
+     * @param value The numeric component operand applied to each channel keyframe.
      * @param weight The mixing weight.
      *
-     * @return The Color.applyChannel helper result
+     * @return The color channel after applying the named operation to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value, Double weight) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).value(value).weight(weight).build());
@@ -433,9 +433,9 @@ public final class Color {
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
-     * @param options A `Color.applyChannel` request.
+     * @param options Apply a named color operation to every keyframe in a color channel.
      *
-     * @return The Color.applyChannel helper result
+     * @return The color channel after applying the named operation to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d applyChannel(ColorApplyChannelOptions options) throws ApiException {
         return api.applyChannel(new ColorApplyChannelRequest()
@@ -456,7 +456,7 @@ public final class Color {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @return The color helper result
+     * @return The color, color channel, or component tuple returned by the invoked color helper
      */
     public Object call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
@@ -468,7 +468,7 @@ public final class Color {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @return The color helper result
+     * @return The color, color channel, or component tuple returned by the invoked color helper
      */
     public Object call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
@@ -479,7 +479,7 @@ public final class Color {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @return The color helper result
+     * @return The color, color channel, or component tuple returned by the invoked color helper
      */
     public Object call(HelperOptions options) throws ApiException {
         return api.call(new HelperRequest()
@@ -492,7 +492,7 @@ public final class Color {
      *
      * @param color The input color.
      *
-     * @return The Color.complement helper result
+     * @return The complementary color, 180 degrees around the hue wheel
      */
     public moe.tochi.osbtk.model.Color4 complement(Color4 color) throws ApiException {
         return complement(ColorComplementOptions.builder().color(color).build());
@@ -501,9 +501,9 @@ public final class Color {
     /**
      * Return the color with its HSL hue rotated by 180 degrees.
      *
-     * @param options A `Color.complement` request.
+     * @param options Return the color with its HSL hue rotated by 180 degrees.
      *
-     * @return The Color.complement helper result
+     * @return The complementary color, 180 degrees around the hue wheel
      */
     public moe.tochi.osbtk.model.Color4 complement(ColorComplementOptions options) throws ApiException {
         return api.complement(new ColorComplementRequest()
@@ -516,7 +516,7 @@ public final class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @return The Color.darken helper result
+     * @return The color with its HSL lightness reduced
      */
     public moe.tochi.osbtk.model.Color4 darken(Double amount, Color4 color) throws ApiException {
         return darken(ColorDarkenOptions.builder().amount(amount).color(color).build());
@@ -525,9 +525,9 @@ public final class Color {
     /**
      * Reduce a color's HSL lightness by the given amount.
      *
-     * @param options A `Color.darken` request.
+     * @param options Reduce a color's HSL lightness by the given amount.
      *
-     * @return The Color.darken helper result
+     * @return The color with its HSL lightness reduced
      */
     public moe.tochi.osbtk.model.Color4 darken(ColorDarkenOptions options) throws ApiException {
         return api.darken(new ColorDarkenRequest()
@@ -541,7 +541,7 @@ public final class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @return The Color.desaturate helper result
+     * @return The color with its HSL saturation reduced
      */
     public moe.tochi.osbtk.model.Color4 desaturate(Double amount, Color4 color) throws ApiException {
         return desaturate(ColorDesaturateOptions.builder().amount(amount).color(color).build());
@@ -550,9 +550,9 @@ public final class Color {
     /**
      * Reduce a color's HSL saturation by the given amount.
      *
-     * @param options A `Color.desaturate` request.
+     * @param options Reduce a color's HSL saturation by the given amount.
      *
-     * @return The Color.desaturate helper result
+     * @return The color with its HSL saturation reduced
      */
     public moe.tochi.osbtk.model.Color4 desaturate(ColorDesaturateOptions options) throws ApiException {
         return api.desaturate(new ColorDesaturateRequest()
@@ -566,7 +566,7 @@ public final class Color {
      * @param alpha The target alpha.
      * @param color The input color.
      *
-     * @return The Color.fade helper result
+     * @return The color with alpha set to the requested value
      */
     public moe.tochi.osbtk.model.Color4 fade(Double alpha, Color4 color) throws ApiException {
         return fade(ColorFadeOptions.builder().alpha(alpha).color(color).build());
@@ -575,9 +575,9 @@ public final class Color {
     /**
      * Set a color's alpha channel to the given alpha value.
      *
-     * @param options A `Color.fade` request.
+     * @param options Set a color's alpha channel to the given alpha value.
      *
-     * @return The Color.fade helper result
+     * @return The color with alpha set to the requested value
      */
     public moe.tochi.osbtk.model.Color4 fade(ColorFadeOptions options) throws ApiException {
         return api.fade(new ColorFadeRequest()
@@ -591,7 +591,7 @@ public final class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @return The Color.fadeIn helper result
+     * @return The color with raised alpha
      */
     public moe.tochi.osbtk.model.Color4 fadeIn(Double amount, Color4 color) throws ApiException {
         return fadeIn(ColorFadeInOptions.builder().amount(amount).color(color).build());
@@ -600,9 +600,9 @@ public final class Color {
     /**
      * Raise a color's alpha channel by the given amount.
      *
-     * @param options A `Color.fadeIn` request.
+     * @param options Raise a color's alpha channel by the given amount.
      *
-     * @return The Color.fadeIn helper result
+     * @return The color with raised alpha
      */
     public moe.tochi.osbtk.model.Color4 fadeIn(ColorFadeInOptions options) throws ApiException {
         return api.fadeIn(new ColorFadeInRequest()
@@ -616,7 +616,7 @@ public final class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @return The Color.fadeOut helper result
+     * @return The color with lowered alpha
      */
     public moe.tochi.osbtk.model.Color4 fadeOut(Double amount, Color4 color) throws ApiException {
         return fadeOut(ColorFadeOutOptions.builder().amount(amount).color(color).build());
@@ -625,9 +625,9 @@ public final class Color {
     /**
      * Lower a color's alpha channel by the given amount.
      *
-     * @param options A `Color.fadeOut` request.
+     * @param options Lower a color's alpha channel by the given amount.
      *
-     * @return The Color.fadeOut helper result
+     * @return The color with lowered alpha
      */
     public moe.tochi.osbtk.model.Color4 fadeOut(ColorFadeOutOptions options) throws ApiException {
         return api.fadeOut(new ColorFadeOutRequest()
@@ -640,7 +640,7 @@ public final class Color {
      *
      * @param value The color components in the source space.
      *
-     * @return The Color.fromSpace helper result
+     * @return The color converted from the requested color space
      */
     public moe.tochi.osbtk.model.Color4 fromSpace(List<Double> value) throws ApiException {
         return fromSpace(ColorFromSpaceOptions.builder().value(value).build());
@@ -652,7 +652,7 @@ public final class Color {
      * @param value The color components in the source space.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.fromSpace helper result
+     * @return The color converted from the requested color space
      */
     public moe.tochi.osbtk.model.Color4 fromSpace(List<Double> value, String space) throws ApiException {
         return fromSpace(ColorFromSpaceOptions.builder().value(value).space(space).build());
@@ -661,9 +661,9 @@ public final class Color {
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
-     * @param options A `Color.fromSpace` request.
+     * @param options Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
-     * @return The Color.fromSpace helper result
+     * @return The color converted from the requested color space
      */
     public moe.tochi.osbtk.model.Color4 fromSpace(ColorFromSpaceOptions options) throws ApiException {
         return api.fromSpace(new ColorFromSpaceRequest()
@@ -677,7 +677,7 @@ public final class Color {
      * @param stops The gradient stops.
      * @param t The sample time.
      *
-     * @return The Color.gradient helper result
+     * @return The color sampled from the gradient at the requested time
      */
     public moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t) throws ApiException {
         return gradient(ColorGradientOptions.builder().stops(stops).t(t).build());
@@ -690,7 +690,7 @@ public final class Color {
      * @param t The sample time.
      * @param repeat Whether the gradient repeats.
      *
-     * @return The Color.gradient helper result
+     * @return The color sampled from the gradient at the requested time
      */
     public moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t, Boolean repeat) throws ApiException {
         return gradient(ColorGradientOptions.builder().stops(stops).t(t).repeat(repeat).build());
@@ -704,7 +704,7 @@ public final class Color {
      * @param repeat Whether the gradient repeats.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.gradient helper result
+     * @return The color sampled from the gradient at the requested time
      */
     public moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t, Boolean repeat, String space) throws ApiException {
         return gradient(ColorGradientOptions.builder().stops(stops).t(t).repeat(repeat).space(space).build());
@@ -713,9 +713,9 @@ public final class Color {
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
-     * @param options A `Color.gradient` request.
+     * @param options Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
-     * @return The Color.gradient helper result
+     * @return The color sampled from the gradient at the requested time
      */
     public moe.tochi.osbtk.model.Color4 gradient(ColorGradientOptions options) throws ApiException {
         return api.gradient(new ColorGradientRequest()
@@ -730,7 +730,7 @@ public final class Color {
      *
      * @param stops The gradient stops.
      *
-     * @return The Color.gradientChannel helper result
+     * @return The color channel sampled from the gradient over the requested range
      */
     public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).build());
@@ -742,7 +742,7 @@ public final class Color {
      * @param stops The gradient stops.
      * @param count The sample count (default `16`).
      *
-     * @return The Color.gradientChannel helper result
+     * @return The color channel sampled from the gradient over the requested range
      */
     public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).build());
@@ -755,7 +755,7 @@ public final class Color {
      * @param count The sample count (default `16`).
      * @param end The range end.
      *
-     * @return The Color.gradientChannel helper result
+     * @return The color channel sampled from the gradient over the requested range
      */
     public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).build());
@@ -769,7 +769,7 @@ public final class Color {
      * @param end The range end.
      * @param repeat Whether the gradient repeats.
      *
-     * @return The Color.gradientChannel helper result
+     * @return The color channel sampled from the gradient over the requested range
      */
     public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).repeat(repeat).build());
@@ -784,7 +784,7 @@ public final class Color {
      * @param repeat Whether the gradient repeats.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.gradientChannel helper result
+     * @return The color channel sampled from the gradient over the requested range
      */
     public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat, String space) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).repeat(repeat).space(space).build());
@@ -800,7 +800,7 @@ public final class Color {
      * @param space The color space (default `rgb`).
      * @param start The range start.
      *
-     * @return The Color.gradientChannel helper result
+     * @return The color channel sampled from the gradient over the requested range
      */
     public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat, String space, Double start) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).repeat(repeat).space(space).start(start).build());
@@ -809,9 +809,9 @@ public final class Color {
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
-     * @param options A `Color.gradientChannel` request.
+     * @param options Build a color keyframe channel by sampling a gradient across a time range.
      *
-     * @return The Color.gradientChannel helper result
+     * @return The color channel sampled from the gradient over the requested range
      */
     public moe.tochi.osbtk.model.Channel2d gradientChannel(ColorGradientChannelOptions options) throws ApiException {
         return api.gradientChannel(new ColorGradientChannelRequest()
@@ -828,7 +828,7 @@ public final class Color {
      *
      * @param color The input color.
      *
-     * @return The Color.grayscale helper result
+     * @return The color with HSL saturation removed
      */
     public moe.tochi.osbtk.model.Color4 grayscale(Color4 color) throws ApiException {
         return grayscale(ColorGrayscaleOptions.builder().color(color).build());
@@ -837,9 +837,9 @@ public final class Color {
     /**
      * Drop HSL saturation to zero while preserving lightness and alpha.
      *
-     * @param options A `Color.grayscale` request.
+     * @param options Drop HSL saturation to zero while preserving lightness and alpha.
      *
-     * @return The Color.grayscale helper result
+     * @return The color with HSL saturation removed
      */
     public moe.tochi.osbtk.model.Color4 grayscale(ColorGrayscaleOptions options) throws ApiException {
         return api.grayscale(new ColorGrayscaleRequest()
@@ -851,7 +851,7 @@ public final class Color {
      *
      * @param color The input color.
      *
-     * @return The Color.invert helper result
+     * @return The color with RGB channels inverted
      */
     public moe.tochi.osbtk.model.Color4 invert(Color4 color) throws ApiException {
         return invert(ColorInvertOptions.builder().color(color).build());
@@ -860,9 +860,9 @@ public final class Color {
     /**
      * Invert RGB channels while keeping alpha unchanged.
      *
-     * @param options A `Color.invert` request.
+     * @param options Invert RGB channels while keeping alpha unchanged.
      *
-     * @return The Color.invert helper result
+     * @return The color with RGB channels inverted
      */
     public moe.tochi.osbtk.model.Color4 invert(ColorInvertOptions options) throws ApiException {
         return api.invert(new ColorInvertRequest()
@@ -875,7 +875,7 @@ public final class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @return The Color.lighten helper result
+     * @return The color with its HSL lightness raised
      */
     public moe.tochi.osbtk.model.Color4 lighten(Double amount, Color4 color) throws ApiException {
         return lighten(ColorLightenOptions.builder().amount(amount).color(color).build());
@@ -884,9 +884,9 @@ public final class Color {
     /**
      * Raise a color's HSL lightness by the given amount.
      *
-     * @param options A `Color.lighten` request.
+     * @param options Raise a color's HSL lightness by the given amount.
      *
-     * @return The Color.lighten helper result
+     * @return The color with its HSL lightness raised
      */
     public moe.tochi.osbtk.model.Color4 lighten(ColorLightenOptions options) throws ApiException {
         return api.lighten(new ColorLightenRequest()
@@ -900,7 +900,7 @@ public final class Color {
      * @param color The input color.
      * @param other The second color.
      *
-     * @return The Color.mix helper result
+     * @return The blended color
      */
     public moe.tochi.osbtk.model.Color4 mix(Color4 color, Color4 other) throws ApiException {
         return mix(ColorMixOptions.builder().color(color).other(other).build());
@@ -913,7 +913,7 @@ public final class Color {
      * @param other The second color.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.mix helper result
+     * @return The blended color
      */
     public moe.tochi.osbtk.model.Color4 mix(Color4 color, Color4 other, String space) throws ApiException {
         return mix(ColorMixOptions.builder().color(color).other(other).space(space).build());
@@ -927,7 +927,7 @@ public final class Color {
      * @param space The color space (default `rgb`).
      * @param weight The mixing weight (default `0.5`).
      *
-     * @return The Color.mix helper result
+     * @return The blended color
      */
     public moe.tochi.osbtk.model.Color4 mix(Color4 color, Color4 other, String space, Double weight) throws ApiException {
         return mix(ColorMixOptions.builder().color(color).other(other).space(space).weight(weight).build());
@@ -936,9 +936,9 @@ public final class Color {
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
-     * @param options A `Color.mix` request.
+     * @param options Blend two colors using a weighted mix that accounts for alpha.
      *
-     * @return The Color.mix helper result
+     * @return The blended color
      */
     public moe.tochi.osbtk.model.Color4 mix(ColorMixOptions options) throws ApiException {
         return api.mix(new ColorMixRequest()
@@ -954,7 +954,7 @@ public final class Color {
      * @param color The input color.
      * @param delta The per-component delta.
      *
-     * @return The Color.offset helper result
+     * @return The color with the component delta applied
      */
     public moe.tochi.osbtk.model.Color4 offset(Color4 color, List<Double> delta) throws ApiException {
         return offset(ColorOffsetOptions.builder().color(color).delta(delta).build());
@@ -967,7 +967,7 @@ public final class Color {
      * @param delta The per-component delta.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.offset helper result
+     * @return The color with the component delta applied
      */
     public moe.tochi.osbtk.model.Color4 offset(Color4 color, List<Double> delta, String space) throws ApiException {
         return offset(ColorOffsetOptions.builder().color(color).delta(delta).space(space).build());
@@ -976,9 +976,9 @@ public final class Color {
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
-     * @param options A `Color.offset` request.
+     * @param options Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
-     * @return The Color.offset helper result
+     * @return The color with the component delta applied
      */
     public moe.tochi.osbtk.model.Color4 offset(ColorOffsetOptions options) throws ApiException {
         return api.offset(new ColorOffsetRequest()
@@ -993,7 +993,7 @@ public final class Color {
      * @param channel The color keyframe channel.
      * @param delta The per-component delta.
      *
-     * @return The Color.offsetChannel helper result
+     * @return The color channel with the delta applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d offsetChannel(Channel2d channel, List<Double> delta) throws ApiException {
         return offsetChannel(ColorOffsetChannelOptions.builder().channel(channel).delta(delta).build());
@@ -1006,7 +1006,7 @@ public final class Color {
      * @param delta The per-component delta.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.offsetChannel helper result
+     * @return The color channel with the delta applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d offsetChannel(Channel2d channel, List<Double> delta, String space) throws ApiException {
         return offsetChannel(ColorOffsetChannelOptions.builder().channel(channel).delta(delta).space(space).build());
@@ -1015,9 +1015,9 @@ public final class Color {
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
-     * @param options A `Color.offsetChannel` request.
+     * @param options Offset every keyframe in a color channel by a per-component delta.
      *
-     * @return The Color.offsetChannel helper result
+     * @return The color channel with the delta applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d offsetChannel(ColorOffsetChannelOptions options) throws ApiException {
         return api.offsetChannel(new ColorOffsetChannelRequest()
@@ -1032,7 +1032,7 @@ public final class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @return The Color.opacify helper result
+     * @return The color with increased alpha
      */
     public moe.tochi.osbtk.model.Color4 opacify(Double amount, Color4 color) throws ApiException {
         return opacify(ColorOpacifyOptions.builder().amount(amount).color(color).build());
@@ -1041,9 +1041,9 @@ public final class Color {
     /**
      * Increase a color's alpha channel by the given amount.
      *
-     * @param options A `Color.opacify` request.
+     * @param options Increase a color's alpha channel by the given amount.
      *
-     * @return The Color.opacify helper result
+     * @return The color with increased alpha
      */
     public moe.tochi.osbtk.model.Color4 opacify(ColorOpacifyOptions options) throws ApiException {
         return api.opacify(new ColorOpacifyRequest()
@@ -1056,7 +1056,7 @@ public final class Color {
      *
      * @param color The input color.
      *
-     * @return The Color.randomize helper result
+     * @return The color with seeded jitter applied
      */
     public moe.tochi.osbtk.model.Color4 randomize(Color4 color) throws ApiException {
         return randomize(ColorRandomizeOptions.builder().color(color).build());
@@ -1068,7 +1068,7 @@ public final class Color {
      * @param color The input color.
      * @param max The maximum component offset.
      *
-     * @return The Color.randomize helper result
+     * @return The color with seeded jitter applied
      */
     public moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max) throws ApiException {
         return randomize(ColorRandomizeOptions.builder().color(color).max(max).build());
@@ -1081,7 +1081,7 @@ public final class Color {
      * @param max The maximum component offset.
      * @param min The minimum component offset.
      *
-     * @return The Color.randomize helper result
+     * @return The color with seeded jitter applied
      */
     public moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max, List<Double> min) throws ApiException {
         return randomize(ColorRandomizeOptions.builder().color(color).max(max).min(min).build());
@@ -1095,7 +1095,7 @@ public final class Color {
      * @param min The minimum component offset.
      * @param seed The deterministic randomization seed.
      *
-     * @return The Color.randomize helper result
+     * @return The color with seeded jitter applied
      */
     public moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max, List<Double> min, Long seed) throws ApiException {
         return randomize(ColorRandomizeOptions.builder().color(color).max(max).min(min).seed(seed).build());
@@ -1110,7 +1110,7 @@ public final class Color {
      * @param seed The deterministic randomization seed.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.randomize helper result
+     * @return The color with seeded jitter applied
      */
     public moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max, List<Double> min, Long seed, String space) throws ApiException {
         return randomize(ColorRandomizeOptions.builder().color(color).max(max).min(min).seed(seed).space(space).build());
@@ -1119,9 +1119,9 @@ public final class Color {
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
-     * @param options A `Color.randomize` request.
+     * @param options Jitter a color's components within seeded per-component ranges in the chosen space.
      *
-     * @return The Color.randomize helper result
+     * @return The color with seeded jitter applied
      */
     public moe.tochi.osbtk.model.Color4 randomize(ColorRandomizeOptions options) throws ApiException {
         return api.randomize(new ColorRandomizeRequest()
@@ -1137,7 +1137,7 @@ public final class Color {
      *
      * @param channel The color keyframe channel.
      *
-     * @return The Color.randomizeChannel helper result
+     * @return The color channel with seeded jitter applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel) throws ApiException {
         return randomizeChannel(ColorRandomizeChannelOptions.builder().channel(channel).build());
@@ -1149,7 +1149,7 @@ public final class Color {
      * @param channel The color keyframe channel.
      * @param max The maximum component offset.
      *
-     * @return The Color.randomizeChannel helper result
+     * @return The color channel with seeded jitter applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max) throws ApiException {
         return randomizeChannel(ColorRandomizeChannelOptions.builder().channel(channel).max(max).build());
@@ -1162,7 +1162,7 @@ public final class Color {
      * @param max The maximum component offset.
      * @param min The minimum component offset.
      *
-     * @return The Color.randomizeChannel helper result
+     * @return The color channel with seeded jitter applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max, List<Double> min) throws ApiException {
         return randomizeChannel(ColorRandomizeChannelOptions.builder().channel(channel).max(max).min(min).build());
@@ -1176,7 +1176,7 @@ public final class Color {
      * @param min The minimum component offset.
      * @param seed The deterministic randomization seed.
      *
-     * @return The Color.randomizeChannel helper result
+     * @return The color channel with seeded jitter applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max, List<Double> min, Long seed) throws ApiException {
         return randomizeChannel(ColorRandomizeChannelOptions.builder().channel(channel).max(max).min(min).seed(seed).build());
@@ -1191,7 +1191,7 @@ public final class Color {
      * @param seed The deterministic randomization seed.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.randomizeChannel helper result
+     * @return The color channel with seeded jitter applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max, List<Double> min, Long seed, String space) throws ApiException {
         return randomizeChannel(ColorRandomizeChannelOptions.builder().channel(channel).max(max).min(min).seed(seed).space(space).build());
@@ -1200,9 +1200,9 @@ public final class Color {
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
-     * @param options A `Color.randomizeChannel` request.
+     * @param options Jitter every keyframe of a color channel within seeded per-component ranges.
      *
-     * @return The Color.randomizeChannel helper result
+     * @return The color channel with seeded jitter applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d randomizeChannel(ColorRandomizeChannelOptions options) throws ApiException {
         return api.randomizeChannel(new ColorRandomizeChannelRequest()
@@ -1219,7 +1219,7 @@ public final class Color {
      * @param color The input color.
      * @param degrees The hue rotation in degrees.
      *
-     * @return The Color.rotateHue helper result
+     * @return The color with its HSL hue rotated
      */
     public moe.tochi.osbtk.model.Color4 rotateHue(Color4 color, Double degrees) throws ApiException {
         return rotateHue(ColorRotateHueOptions.builder().color(color).degrees(degrees).build());
@@ -1228,9 +1228,9 @@ public final class Color {
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @param options A `Color.rotateHue` request.
+     * @param options Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @return The Color.rotateHue helper result
+     * @return The color with its HSL hue rotated
      */
     public moe.tochi.osbtk.model.Color4 rotateHue(ColorRotateHueOptions options) throws ApiException {
         return api.rotateHue(new ColorRotateHueRequest()
@@ -1244,7 +1244,7 @@ public final class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @return The Color.saturate helper result
+     * @return The color with its HSL saturation raised
      */
     public moe.tochi.osbtk.model.Color4 saturate(Double amount, Color4 color) throws ApiException {
         return saturate(ColorSaturateOptions.builder().amount(amount).color(color).build());
@@ -1253,9 +1253,9 @@ public final class Color {
     /**
      * Raise a color's HSL saturation by the given amount.
      *
-     * @param options A `Color.saturate` request.
+     * @param options Raise a color's HSL saturation by the given amount.
      *
-     * @return The Color.saturate helper result
+     * @return The color with its HSL saturation raised
      */
     public moe.tochi.osbtk.model.Color4 saturate(ColorSaturateOptions options) throws ApiException {
         return api.saturate(new ColorSaturateRequest()
@@ -1269,7 +1269,7 @@ public final class Color {
      * @param color The input color.
      * @param factor The per-component factor.
      *
-     * @return The Color.scale helper result
+     * @return The color with the component factors applied
      */
     public moe.tochi.osbtk.model.Color4 scale(Color4 color, List<Double> factor) throws ApiException {
         return scale(ColorScaleOptions.builder().color(color).factor(factor).build());
@@ -1282,7 +1282,7 @@ public final class Color {
      * @param factor The per-component factor.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.scale helper result
+     * @return The color with the component factors applied
      */
     public moe.tochi.osbtk.model.Color4 scale(Color4 color, List<Double> factor, String space) throws ApiException {
         return scale(ColorScaleOptions.builder().color(color).factor(factor).space(space).build());
@@ -1291,9 +1291,9 @@ public final class Color {
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
-     * @param options A `Color.scale` request.
+     * @param options Multiply a color's components by a per-component factor in the chosen color space.
      *
-     * @return The Color.scale helper result
+     * @return The color with the component factors applied
      */
     public moe.tochi.osbtk.model.Color4 scale(ColorScaleOptions options) throws ApiException {
         return api.scale(new ColorScaleRequest()
@@ -1308,7 +1308,7 @@ public final class Color {
      * @param channel The color keyframe channel.
      * @param factor The per-component factor.
      *
-     * @return The Color.scaleChannel helper result
+     * @return The color channel with the factors applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d scaleChannel(Channel2d channel, List<Double> factor) throws ApiException {
         return scaleChannel(ColorScaleChannelOptions.builder().channel(channel).factor(factor).build());
@@ -1321,7 +1321,7 @@ public final class Color {
      * @param factor The per-component factor.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.scaleChannel helper result
+     * @return The color channel with the factors applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d scaleChannel(Channel2d channel, List<Double> factor, String space) throws ApiException {
         return scaleChannel(ColorScaleChannelOptions.builder().channel(channel).factor(factor).space(space).build());
@@ -1330,9 +1330,9 @@ public final class Color {
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
-     * @param options A `Color.scaleChannel` request.
+     * @param options Multiply every keyframe of a color channel by a per-component factor.
      *
-     * @return The Color.scaleChannel helper result
+     * @return The color channel with the factors applied to every keyframe
      */
     public moe.tochi.osbtk.model.Channel2d scaleChannel(ColorScaleChannelOptions options) throws ApiException {
         return api.scaleChannel(new ColorScaleChannelRequest()
@@ -1348,7 +1348,7 @@ public final class Color {
      * @param component The component index.
      * @param value The new component value.
      *
-     * @return The Color.setComponent helper result
+     * @return The color with the selected component replaced
      */
     public moe.tochi.osbtk.model.Color4 setComponent(Color4 color, Integer component, Double value) throws ApiException {
         return setComponent(ColorSetComponentOptions.builder().color(color).component(component).value(value).build());
@@ -1362,7 +1362,7 @@ public final class Color {
      * @param value The new component value.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.setComponent helper result
+     * @return The color with the selected component replaced
      */
     public moe.tochi.osbtk.model.Color4 setComponent(Color4 color, Integer component, Double value, String space) throws ApiException {
         return setComponent(ColorSetComponentOptions.builder().color(color).component(component).value(value).space(space).build());
@@ -1371,9 +1371,9 @@ public final class Color {
     /**
      * Replace one component of a color in the chosen color space.
      *
-     * @param options A `Color.setComponent` request.
+     * @param options Replace one component of a color in the chosen color space.
      *
-     * @return The Color.setComponent helper result
+     * @return The color with the selected component replaced
      */
     public moe.tochi.osbtk.model.Color4 setComponent(ColorSetComponentOptions options) throws ApiException {
         return api.setComponent(new ColorSetComponentRequest()
@@ -1388,7 +1388,7 @@ public final class Color {
      *
      * @param color The input color.
      *
-     * @return The Color.shade helper result
+     * @return The color mixed toward black
      */
     public moe.tochi.osbtk.model.Color4 shade(Color4 color) throws ApiException {
         return shade(ColorShadeOptions.builder().color(color).build());
@@ -1400,7 +1400,7 @@ public final class Color {
      * @param color The input color.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.shade helper result
+     * @return The color mixed toward black
      */
     public moe.tochi.osbtk.model.Color4 shade(Color4 color, String space) throws ApiException {
         return shade(ColorShadeOptions.builder().color(color).space(space).build());
@@ -1413,7 +1413,7 @@ public final class Color {
      * @param space The color space (default `rgb`).
      * @param weight The shade weight (default `0.5`).
      *
-     * @return The Color.shade helper result
+     * @return The color mixed toward black
      */
     public moe.tochi.osbtk.model.Color4 shade(Color4 color, String space, Double weight) throws ApiException {
         return shade(ColorShadeOptions.builder().color(color).space(space).weight(weight).build());
@@ -1422,9 +1422,9 @@ public final class Color {
     /**
      * Mix a color toward black by the given weight.
      *
-     * @param options A `Color.shade` request.
+     * @param options Mix a color toward black by the given weight.
      *
-     * @return The Color.shade helper result
+     * @return The color mixed toward black
      */
     public moe.tochi.osbtk.model.Color4 shade(ColorShadeOptions options) throws ApiException {
         return api.shade(new ColorShadeRequest()
@@ -1438,7 +1438,7 @@ public final class Color {
      *
      * @param color The input color.
      *
-     * @return The Color.tint helper result
+     * @return The color mixed toward white
      */
     public moe.tochi.osbtk.model.Color4 tint(Color4 color) throws ApiException {
         return tint(ColorTintOptions.builder().color(color).build());
@@ -1450,7 +1450,7 @@ public final class Color {
      * @param color The input color.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.tint helper result
+     * @return The color mixed toward white
      */
     public moe.tochi.osbtk.model.Color4 tint(Color4 color, String space) throws ApiException {
         return tint(ColorTintOptions.builder().color(color).space(space).build());
@@ -1463,7 +1463,7 @@ public final class Color {
      * @param space The color space (default `rgb`).
      * @param weight The tint weight (default `0.5`).
      *
-     * @return The Color.tint helper result
+     * @return The color mixed toward white
      */
     public moe.tochi.osbtk.model.Color4 tint(Color4 color, String space, Double weight) throws ApiException {
         return tint(ColorTintOptions.builder().color(color).space(space).weight(weight).build());
@@ -1472,9 +1472,9 @@ public final class Color {
     /**
      * Mix a color toward white by the given weight.
      *
-     * @param options A `Color.tint` request.
+     * @param options Mix a color toward white by the given weight.
      *
-     * @return The Color.tint helper result
+     * @return The color mixed toward white
      */
     public moe.tochi.osbtk.model.Color4 tint(ColorTintOptions options) throws ApiException {
         return api.tint(new ColorTintRequest()
@@ -1488,7 +1488,7 @@ public final class Color {
      *
      * @param color The input color.
      *
-     * @return The Color.toSpace helper result
+     * @return The color components in the requested color space
      */
     public List<Double> toSpace(Color4 color) throws ApiException {
         return toSpace(ColorToSpaceOptions.builder().color(color).build());
@@ -1500,7 +1500,7 @@ public final class Color {
      * @param color The input color.
      * @param space The color space (default `rgb`).
      *
-     * @return The Color.toSpace helper result
+     * @return The color components in the requested color space
      */
     public List<Double> toSpace(Color4 color, String space) throws ApiException {
         return toSpace(ColorToSpaceOptions.builder().color(color).space(space).build());
@@ -1509,9 +1509,9 @@ public final class Color {
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
-     * @param options A `Color.toSpace` request.
+     * @param options Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
-     * @return The Color.toSpace helper result
+     * @return The color components in the requested color space
      */
     public List<Double> toSpace(ColorToSpaceOptions options) throws ApiException {
         return api.toSpace(new ColorToSpaceRequest()
@@ -1525,7 +1525,7 @@ public final class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @return The Color.transparentize helper result
+     * @return The color with decreased alpha
      */
     public moe.tochi.osbtk.model.Color4 transparentize(Double amount, Color4 color) throws ApiException {
         return transparentize(ColorTransparentizeOptions.builder().amount(amount).color(color).build());
@@ -1534,9 +1534,9 @@ public final class Color {
     /**
      * Decrease a color's alpha channel by the given amount.
      *
-     * @param options A `Color.transparentize` request.
+     * @param options Decrease a color's alpha channel by the given amount.
      *
-     * @return The Color.transparentize helper result
+     * @return The color with decreased alpha
      */
     public moe.tochi.osbtk.model.Color4 transparentize(ColorTransparentizeOptions options) throws ApiException {
         return api.transparentize(new ColorTransparentizeRequest()
@@ -1550,7 +1550,7 @@ public final class Color {
      * @param alpha The target alpha.
      * @param color The input color.
      *
-     * @return The Color.withAlpha helper result
+     * @return The color with alpha set to the requested value
      */
     public moe.tochi.osbtk.model.Color4 withAlpha(Double alpha, Color4 color) throws ApiException {
         return withAlpha(ColorWithAlphaOptions.builder().alpha(alpha).color(color).build());
@@ -1559,9 +1559,9 @@ public final class Color {
     /**
      * Return a color with its alpha channel set to the given value.
      *
-     * @param options A `Color.withAlpha` request.
+     * @param options Return a color with its alpha channel set to the given value.
      *
-     * @return The Color.withAlpha helper result
+     * @return The color with alpha set to the requested value
      */
     public moe.tochi.osbtk.model.Color4 withAlpha(ColorWithAlphaOptions options) throws ApiException {
         return api.withAlpha(new ColorWithAlphaRequest()

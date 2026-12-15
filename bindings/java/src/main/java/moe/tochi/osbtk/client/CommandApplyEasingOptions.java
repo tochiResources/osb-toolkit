@@ -6,7 +6,7 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Command.applyEasing` request.
+ * Re-ease command spans using the requested easing function.
  */
 public final class CommandApplyEasingOptions {
     /**

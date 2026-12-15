@@ -50,7 +50,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Color.applyChannel&#x60; request.
+ * Apply a named color operation to every keyframe in a color channel.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ColorApplyChannelRequest {
@@ -266,7 +266,7 @@ public class ColorApplyChannelRequest {
   }
 
   /**
-   * The component value.
+   * The numeric component operand applied to each channel keyframe.
    * @return value
    */
   @javax.annotation.Nullable

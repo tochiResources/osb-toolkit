@@ -29,7 +29,7 @@ func IsCore(value any) bool {
 // ctx: The request context.
 // options: An easing evaluation request.
 //
-// returns: The eased value
+// returns: The eased value at `t`
 func (c *Core) ApplyEasing(ctx context.Context, options osbClient.ApplyEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewApplyEasingRequest(options.Easing, options.T)
 	value, resp, err := c.api.ApplyEasing(ctx).ApplyEasingRequest(*body).Execute()
@@ -44,7 +44,7 @@ func (c *Core) ApplyEasing(ctx context.Context, options osbClient.ApplyEasingOpt
 // ctx: The request context.
 // options: A named-or-custom easing evaluation request.
 //
-// returns: The eased value (named easing or cubic-bezier)
+// returns: The eased value at `t` for the named or cubic-bezier easing
 func (c *Core) EasingValue(ctx context.Context, options osbClient.EasingValueOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingValueRequest(options.T)
 	if options.CubicBezier != nil {

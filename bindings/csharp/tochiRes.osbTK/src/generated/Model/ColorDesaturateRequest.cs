@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.desaturate&#x60; request.
+    /// Reduce a color&#39;s HSL saturation by the given amount.
     /// </summary>
     [DataContract(Name = "ColorDesaturateRequest")]
     public partial class ColorDesaturateRequest : IValidatableObject

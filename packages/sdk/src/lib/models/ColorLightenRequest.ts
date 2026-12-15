@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.lighten` request.
+ * Raise a color's HSL lightness by the given amount.
  * @export
  * @interface ColorLightenRequest
  */

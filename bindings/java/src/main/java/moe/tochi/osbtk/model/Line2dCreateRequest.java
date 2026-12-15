@@ -51,7 +51,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Line2d.create&#x60; request.
+ * Create a 2D line node referencing a line texture with optional origin and bitmap size.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Line2dCreateRequest {

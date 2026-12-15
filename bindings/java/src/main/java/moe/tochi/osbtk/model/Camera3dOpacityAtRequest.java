@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Camera3d.opacityAt&#x60; request.
+ * Evaluate the camera&#39;s near/far distance fade opacity at a depth.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Camera3dOpacityAtRequest {

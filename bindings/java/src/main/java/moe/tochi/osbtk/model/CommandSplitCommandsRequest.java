@@ -50,7 +50,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Command.splitCommands&#x60; request.
+ * Split commands spanning a time into two linear pieces.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class CommandSplitCommandsRequest {

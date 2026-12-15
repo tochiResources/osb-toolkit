@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingBezierValueRequest : A `Easing.bezierValue` request.
+/// EasingBezierValueRequest : Evaluate a cubic-bezier easing curve at normalized time t.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingBezierValueRequest {
     /// The normalized time.
@@ -32,7 +32,7 @@ pub struct EasingBezierValueRequest {
 }
 
 impl EasingBezierValueRequest {
-    /// A `Easing.bezierValue` request.
+    /// Evaluate a cubic-bezier easing curve at normalized time t.
     pub fn new(t: f64, x1: f64, x2: f64, y1: f64, y2: f64) -> EasingBezierValueRequest {
         EasingBezierValueRequest { t, x1, x2, y1, y2 }
     }

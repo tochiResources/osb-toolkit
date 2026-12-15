@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorOffsetRequest(BaseModel):
     """
-    A `Color.offset` request.
+    Add a per-component (x, y, z, w) delta to a color in the chosen color space.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     delta: List[Union[StrictFloat, StrictInt]] = Field(description="The per-component delta.")

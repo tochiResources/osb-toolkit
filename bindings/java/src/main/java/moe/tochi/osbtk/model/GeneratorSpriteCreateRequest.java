@@ -50,7 +50,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Generator.createSprite&#x60; request.
+ * Create a 2D or 3D sprite node value of the requested dimension.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class GeneratorSpriteCreateRequest {

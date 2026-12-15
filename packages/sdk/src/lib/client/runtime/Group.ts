@@ -54,7 +54,7 @@ export class Group {
      *
      * @param index The index to record.
      *
-     * @returns Acknowledged
+     * @returns The depth index was recorded on the group
      */
     async addIndex(index: number): Promise<void>;
     /**
@@ -62,7 +62,7 @@ export class Group {
      *
      * @param options Record a depth index on a group.
      *
-     * @returns Acknowledged
+     * @returns The depth index was recorded on the group
      */
     async addIndex(options: GroupAddIndexOptions): Promise<void>;
     /**
@@ -70,7 +70,7 @@ export class Group {
      *
      * @param options Record a depth index on a group.
      *
-     * @returns Acknowledged
+     * @returns The depth index was recorded on the group
      */
     async addIndex(optionsOrIndex?: GroupAddIndexOptions | number): Promise<void> {
         const options: GroupAddIndexOptions = isGroupAddIndexOptions(optionsOrIndex)
@@ -84,7 +84,7 @@ export class Group {
      *
      * @param osbLayer The destination osu! layer.
      *
-     * @returns Acknowledged
+     * @returns The group was moved to the requested osu! layer
      */
     async changePosition(osbLayer: OsbLayer): Promise<void>;
     /**
@@ -92,7 +92,7 @@ export class Group {
      *
      * @param options Move a group to another osu! layer (`ChangePosition`).
      *
-     * @returns Acknowledged
+     * @returns The group was moved to the requested osu! layer
      */
     async changePosition(options: GroupChangePositionOptions): Promise<void>;
     /**
@@ -100,7 +100,7 @@ export class Group {
      *
      * @param options Move a group to another osu! layer (`ChangePosition`).
      *
-     * @returns Acknowledged
+     * @returns The group was moved to the requested osu! layer
      */
     async changePosition(optionsOrOsbLayer?: GroupChangePositionOptions | OsbLayer): Promise<void> {
         const options: GroupChangePositionOptions = isGroupChangePositionOptions(optionsOrOsbLayer)
@@ -232,7 +232,7 @@ export class Group {
      * @param endTime The command end time in milliseconds.
      * @param easing The easing function.
      *
-     * @returns Acknowledged
+     * @returns The transform command was appended to the group
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing): Promise<void>;
     /**
@@ -244,7 +244,7 @@ export class Group {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      *
-     * @returns Acknowledged
+     * @returns The transform command was appended to the group
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown): Promise<void>;
     /**
@@ -257,7 +257,7 @@ export class Group {
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
      *
-     * @returns Acknowledged
+     * @returns The transform command was appended to the group
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown): Promise<void>;
     /**
@@ -269,9 +269,9 @@ export class Group {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
+     * @param parameter The parameter kind for a `parameter` command.
      *
-     * @returns Acknowledged
+     * @returns The transform command was appended to the group
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null): Promise<void>;
     /**
@@ -283,10 +283,10 @@ export class Group {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
      *
-     * @returns Acknowledged
+     * @returns The transform command was appended to the group
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasingInput | null): Promise<void>;
     /**
@@ -298,11 +298,11 @@ export class Group {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
-     * @param endValue The `endValue` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     * @param endValue A typed end value (preferred over the legacy raw `end` field).
      *
-     * @returns Acknowledged
+     * @returns The transform command was appended to the group
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasingInput | null, endValue: CommandValue | null): Promise<void>;
     /**
@@ -314,12 +314,12 @@ export class Group {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
-     * @param endValue The `endValue` value.
-     * @param startValue The `startValue` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     * @param endValue A typed end value (preferred over the legacy raw `end` field).
+     * @param startValue A typed start value (preferred over the legacy raw `start` field).
      *
-     * @returns Acknowledged
+     * @returns The transform command was appended to the group
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasingInput | null, endValue: CommandValue | null, startValue: CommandValue | null): Promise<void>;
     /**
@@ -327,7 +327,7 @@ export class Group {
      *
      * @param options Append a transform command to a group.
      *
-     * @returns Acknowledged
+     * @returns The transform command was appended to the group
      */
     async command(options: GroupCommandOptions): Promise<void>;
     /**
@@ -335,7 +335,7 @@ export class Group {
      *
      * @param options Append a transform command to a group.
      *
-     * @returns Acknowledged
+     * @returns The transform command was appended to the group
      */
     async command(optionsOrKind?: GroupCommandOptions | string, startTime?: number, endTime?: number, easing?: CommandEasing, start?: unknown, end?: unknown, parameter?: ParameterType | null, cubicBezier?: CubicBezierEasingInput | null, endValue?: CommandValue | null, startValue?: CommandValue | null): Promise<void> {
         const options: GroupCommandOptions = isGroupCommandOptions(optionsOrKind)
@@ -372,7 +372,7 @@ export class Group {
      * @param origin The sprite anchor origin.
      * @param position The initial position.
      *
-     * @returns The new animation handle
+     * @returns The new animation handle inside the group
      */
     async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<Animation>;
     /**
@@ -386,7 +386,7 @@ export class Group {
      * @param position The initial position.
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @returns The new animation handle
+     * @returns The new animation handle inside the group
      */
     async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Promise<Animation>;
     /**
@@ -394,7 +394,7 @@ export class Group {
      *
      * @param options Create an animation sprite.
      *
-     * @returns The new animation handle
+     * @returns The new animation handle inside the group
      */
     async createAnimation(options: CreateAnimationOptions): Promise<Animation>;
     /**
@@ -402,7 +402,7 @@ export class Group {
      *
      * @param options Create an animation sprite.
      *
-     * @returns The new animation handle
+     * @returns The new animation handle inside the group
      */
     async createAnimation(optionsOrPath?: CreateAnimationOptions | string, frames?: number, frameDelay?: number, loopType?: OsbLoopType, origin?: OsbOrigin, position?: Vector2, layer?: string | null): Promise<Animation> {
         const options: CreateAnimationOptions = isCreateAnimationOptions(optionsOrPath)
@@ -415,7 +415,7 @@ export class Group {
     /**
      * Create a nested child group inside this group and return its handle.
      *
-     * @returns The new group handle
+     * @returns The created nested group handle under the layer or group
      */
     async createGroup(): Promise<Group> {
         const handle = await this.api.createGroup({ layer: this.handle });
@@ -428,7 +428,7 @@ export class Group {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      *
-     * @returns The new sample handle
+     * @returns The new sample handle inside the group
      */
     async createSample(path: string, time: number): Promise<Sample>;
     /**
@@ -438,7 +438,7 @@ export class Group {
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
      *
-     * @returns The new sample handle
+     * @returns The new sample handle inside the group
      */
     async createSample(path: string, time: number, volume: number | null): Promise<Sample>;
     /**
@@ -449,7 +449,7 @@ export class Group {
      * @param volume The sample volume (`0..=100`).
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @returns The new sample handle
+     * @returns The new sample handle inside the group
      */
     async createSample(path: string, time: number, volume: number | null, layer: string | null): Promise<Sample>;
     /**
@@ -457,7 +457,7 @@ export class Group {
      *
      * @param options Create a sound sample on a layer.
      *
-     * @returns The new sample handle
+     * @returns The new sample handle inside the group
      */
     async createSample(options: CreateSampleOptions): Promise<Sample>;
     /**
@@ -465,7 +465,7 @@ export class Group {
      *
      * @param options Create a sound sample on a layer.
      *
-     * @returns The new sample handle
+     * @returns The new sample handle inside the group
      */
     async createSample(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<Sample> {
         const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
@@ -481,7 +481,7 @@ export class Group {
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
      *
-     * @returns The new sprite handle
+     * @returns The new sprite handle inside the group
      */
     async createSprite(path: string, origin: OsbOrigin): Promise<Sprite>;
     /**
@@ -489,9 +489,9 @@ export class Group {
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
-     * @param position The `position` value.
+     * @param position The initial position; omitted means the sprite's default.
      *
-     * @returns The new sprite handle
+     * @returns The new sprite handle inside the group
      */
     async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null): Promise<Sprite>;
     /**
@@ -499,10 +499,10 @@ export class Group {
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
-     * @param position The `position` value.
+     * @param position The initial position; omitted means the sprite's default.
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @returns The new sprite handle
+     * @returns The new sprite handle inside the group
      */
     async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null, layer: string | null): Promise<Sprite>;
     /**
@@ -510,7 +510,7 @@ export class Group {
      *
      * @param options Create a sprite.
      *
-     * @returns The new sprite handle
+     * @returns The new sprite handle inside the group
      */
     async createSprite(options: CreateSpriteOptions): Promise<Sprite>;
     /**
@@ -518,7 +518,7 @@ export class Group {
      *
      * @param options Create a sprite.
      *
-     * @returns The new sprite handle
+     * @returns The new sprite handle inside the group
      */
     async createSprite(optionsOrPath?: CreateSpriteOptions | string, origin?: OsbOrigin, position?: Vector2 | null, layer?: string | null): Promise<Sprite> {
         const options: CreateSpriteOptions = isCreateSpriteOptions(optionsOrPath)
@@ -571,7 +571,7 @@ export class Group {
      *
      * @param size The group bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds The `bounds` value.
+     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
      *
      * @returns Whether the group's bounds intersect the screen
      */
@@ -581,8 +581,8 @@ export class Group {
      *
      * @param size The group bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds The `bounds` value.
-     * @param originOffset The `originOffset` value.
+     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
+     * @param originOffset An additional origin offset in texture pixels.
      *
      * @returns Whether the group's bounds intersect the screen
      */
@@ -651,7 +651,7 @@ export class Group {
     /**
      * Move the group first among its siblings so it draws below them.
      *
-     * @returns Acknowledged
+     * @returns The group was moved to draw below its siblings
      */
     async moveToBottom(): Promise<void> {
         await this.api.moveToBottom({ layer: this.handle });
@@ -660,7 +660,7 @@ export class Group {
     /**
      * Move the group last among its siblings so it draws above them.
      *
-     * @returns Acknowledged
+     * @returns The group was moved to draw above its siblings
      */
     async moveToTop(): Promise<void> {
         await this.api.moveToTop({ layer: this.handle });
@@ -671,7 +671,7 @@ export class Group {
      *
      * @param value Whether children are emitted in reverse order.
      *
-     * @returns Acknowledged
+     * @returns The group reverse-depth flag was updated
      */
     async reverseDepth(value: boolean): Promise<void>;
     /**
@@ -679,7 +679,7 @@ export class Group {
      *
      * @param options Set a group's reverse-depth flag.
      *
-     * @returns Acknowledged
+     * @returns The group reverse-depth flag was updated
      */
     async reverseDepth(options: GroupReverseDepthOptions): Promise<void>;
     /**
@@ -687,7 +687,7 @@ export class Group {
      *
      * @param options Set a group's reverse-depth flag.
      *
-     * @returns Acknowledged
+     * @returns The group reverse-depth flag was updated
      */
     async reverseDepth(optionsOrValue?: GroupReverseDepthOptions | boolean): Promise<void> {
         const options: GroupReverseDepthOptions = isGroupReverseDepthOptions(optionsOrValue)
@@ -723,7 +723,7 @@ export class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
+     * @param anchor The new initial origin anchor offset.
      *
      * @returns The updated group state
      */
@@ -732,8 +732,8 @@ export class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      *
      * @returns The updated group state
      */
@@ -742,8 +742,8 @@ export class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      *
      * @returns The updated group state
@@ -753,8 +753,8 @@ export class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      *
@@ -765,8 +765,8 @@ export class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param opacity The new initial opacity in `0..=1`.
@@ -778,12 +778,12 @@ export class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param position The `position` value.
+     * @param position The new initial position.
      *
      * @returns The updated group state
      */
@@ -792,12 +792,12 @@ export class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param position The `position` value.
+     * @param position The new initial position.
      * @param rotation The new initial rotation in radians.
      *
      * @returns The updated group state
@@ -807,14 +807,14 @@ export class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param position The `position` value.
+     * @param position The new initial position.
      * @param rotation The new initial rotation in radians.
-     * @param scale The `scale` value.
+     * @param scale The new initial scale.
      *
      * @returns The updated group state
      */

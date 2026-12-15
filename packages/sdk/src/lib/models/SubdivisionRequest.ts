@@ -36,7 +36,7 @@ import {
 } from './ProjectionContextInput';
 
 /**
- * A `Subdivision.sprite` request.
+ * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
  * @export
  * @interface SubdivisionRequest
  */

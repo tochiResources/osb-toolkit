@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.shade&#x60; request.
+    /// Mix a color toward black by the given weight.
     /// </summary>
     [DataContract(Name = "ColorShadeRequest")]
     public partial class ColorShadeRequest : IValidatableObject

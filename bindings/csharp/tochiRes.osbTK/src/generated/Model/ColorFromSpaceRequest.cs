@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.fromSpace&#x60; request.
+    /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
     /// </summary>
     [DataContract(Name = "ColorFromSpaceRequest")]
     public partial class ColorFromSpaceRequest : IValidatableObject

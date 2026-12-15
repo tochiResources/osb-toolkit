@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingReverseEasingRequest : A `Easing.reverseEasing` request.
+/// EasingReverseEasingRequest : Time-reverse an easing function while keeping the endpoints fixed.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingReverseEasingRequest {
     /// The easing function.
@@ -23,7 +23,7 @@ pub struct EasingReverseEasingRequest {
 }
 
 impl EasingReverseEasingRequest {
-    /// A `Easing.reverseEasing` request.
+    /// Time-reverse an easing function while keeping the endpoints fixed.
     pub fn new(easing: models::Easing, t: f64) -> EasingReverseEasingRequest {
         EasingReverseEasingRequest { easing, t }
     }

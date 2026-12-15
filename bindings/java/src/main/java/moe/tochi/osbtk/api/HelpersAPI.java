@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.CommandListResult;
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.HelperResult;
 
@@ -83,7 +84,7 @@ public class HelpersAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The shared motion-graphics helper&#39;s result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callCall(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback _callback) throws ApiException {
@@ -152,7 +153,7 @@ public class HelpersAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The shared motion-graphics helper&#39;s result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper </td><td>  -  </td></tr>
      </table>
      */
     public HelperResult call(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -170,7 +171,7 @@ public class HelpersAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The shared motion-graphics helper&#39;s result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<HelperResult> _callWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -190,7 +191,7 @@ public class HelpersAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The shared motion-graphics helper&#39;s result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
@@ -210,7 +211,7 @@ public class HelpersAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The helper&#39;s result (a command list or scalar) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The transformed command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call commandsCall(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback _callback) throws ApiException {
@@ -273,17 +274,17 @@ public class HelpersAPI {
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      * @param helperRequest  (required)
-     * @return HelperResult
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The helper&#39;s result (a command list or scalar) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The transformed command list </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult commands(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _commandsWithHttpInfo(helperRequest);
+    public CommandListResult commands(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _commandsWithHttpInfo(helperRequest);
         return localVarResp.getData();
     }
 
@@ -291,18 +292,18 @@ public class HelpersAPI {
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      * @param helperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The helper&#39;s result (a command list or scalar) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The transformed command list </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _commandsWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
+    protected ApiResponse<CommandListResult> _commandsWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
         okhttp3.Call localVarCall = commandsValidateBeforeCall(helperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -317,13 +318,13 @@ public class HelpersAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The helper&#39;s result (a command list or scalar) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The transformed command list </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call commandsAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call commandsAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = commandsValidateBeforeCall(helperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -337,7 +338,7 @@ public class HelpersAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The helper&#39;s result (a keyframe channel or vectors) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call keyframesCall(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback _callback) throws ApiException {
@@ -406,7 +407,7 @@ public class HelpersAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The helper&#39;s result (a keyframe channel or vectors) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper </td><td>  -  </td></tr>
      </table>
      */
     public HelperResult keyframes(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -424,7 +425,7 @@ public class HelpersAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The helper&#39;s result (a keyframe channel or vectors) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<HelperResult> _keyframesWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -444,7 +445,7 @@ public class HelpersAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The helper&#39;s result (a keyframe channel or vectors) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call keyframesAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {

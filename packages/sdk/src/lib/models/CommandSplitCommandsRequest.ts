@@ -22,7 +22,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.splitCommands` request.
+ * Split commands spanning a time into two linear pieces.
  * @export
  * @interface CommandSplitCommandsRequest
  */

@@ -50,7 +50,7 @@ public final class Core {
      * @param easing The easing function.
      * @param t The normalized time in `0.0..=1.0`.
      *
-     * @return The eased value
+     * @return The eased value at `t`
      */
     public double applyEasing(Easing easing, Double t) throws ApiException {
         return applyEasing(ApplyEasingOptions.builder().easing(easing).t(t).build());
@@ -61,7 +61,7 @@ public final class Core {
      *
      * @param options An easing evaluation request.
      *
-     * @return The eased value
+     * @return The eased value at `t`
      */
     public double applyEasing(ApplyEasingOptions options) throws ApiException {
         return api.applyEasing(new ApplyEasingRequest()
@@ -74,7 +74,7 @@ public final class Core {
      *
      * @param t The normalized time in `0.0..=1.0`.
      *
-     * @return The eased value (named easing or cubic-bezier)
+     * @return The eased value at `t` for the named or cubic-bezier easing
      */
     public double easingValue(Double t) throws ApiException {
         return easingValue(EasingValueOptions.builder().t(t).build());
@@ -84,9 +84,9 @@ public final class Core {
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param t The normalized time in `0.0..=1.0`.
-     * @param easing The `easing` value.
+     * @param easing A named easing (used when `cubicBezier` is absent).
      *
-     * @return The eased value (named easing or cubic-bezier)
+     * @return The eased value at `t` for the named or cubic-bezier easing
      */
     public double easingValue(Double t, Easing easing) throws ApiException {
         return easingValue(EasingValueOptions.builder().t(t).easing(easing).build());
@@ -96,10 +96,10 @@ public final class Core {
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param t The normalized time in `0.0..=1.0`.
-     * @param easing The `easing` value.
-     * @param cubicBezier The `cubicBezier` value.
+     * @param easing A named easing (used when `cubicBezier` is absent).
+     * @param cubicBezier A CSS-style cubic-bezier easing.
      *
-     * @return The eased value (named easing or cubic-bezier)
+     * @return The eased value at `t` for the named or cubic-bezier easing
      */
     public double easingValue(Double t, Easing easing, CubicBezierEasing cubicBezier) throws ApiException {
         return easingValue(EasingValueOptions.builder().t(t).easing(easing).cubicBezier(cubicBezier).build());
@@ -110,7 +110,7 @@ public final class Core {
      *
      * @param options A named-or-custom easing evaluation request.
      *
-     * @return The eased value (named easing or cubic-bezier)
+     * @return The eased value at `t` for the named or cubic-bezier easing
      */
     public double easingValue(EasingValueOptions options) throws ApiException {
         return api.easingValue(new EasingValueRequest()

@@ -19,7 +19,7 @@ import (
 // checks if the OriginResolveAnchorRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OriginResolveAnchorRequest{}
 
-// OriginResolveAnchorRequest An `Origin.resolveAnchor` request.
+// OriginResolveAnchorRequest Resolve a 2D anchor point relative to an image size and origin.
 type OriginResolveAnchorRequest struct {
 	// The anchor offset in texture pixels.
 	Anchor Vector2 `json:"anchor"`

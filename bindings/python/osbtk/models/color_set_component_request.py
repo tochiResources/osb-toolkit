@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorSetComponentRequest(BaseModel):
     """
-    A `Color.setComponent` request.
+    Replace one component of a color in the chosen color space.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     component: Annotated[int, Field(strict=True, ge=0)] = Field(description="The component index.")

@@ -47,7 +47,7 @@ public final class Origin {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @return The origin helper result
+     * @return The vector or boolean returned by the invoked origin helper
      */
     public Object call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
@@ -59,7 +59,7 @@ public final class Origin {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @return The origin helper result
+     * @return The vector or boolean returned by the invoked origin helper
      */
     public Object call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
@@ -70,7 +70,7 @@ public final class Origin {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @return The origin helper result
+     * @return The vector or boolean returned by the invoked origin helper
      */
     public Object call(HelperOptions options) throws ApiException {
         return api.call(new HelperRequest()
@@ -85,7 +85,7 @@ public final class Origin {
      * @param origin The anchor origin.
      * @param width The image width.
      *
-     * @return The Origin.getOriginVector helper result
+     * @return The anchor offset vector for the origin
      */
     public moe.tochi.osbtk.model.Vector2 getOriginVector(Double height, OsbOrigin origin, Double width) throws ApiException {
         return getOriginVector(OriginGetOriginVectorOptions.builder().height(height).origin(origin).width(width).build());
@@ -94,9 +94,9 @@ public final class Origin {
     /**
      * Return an anchor origin's offset vector for an image size.
      *
-     * @param options An `Origin.getOriginVector` request.
+     * @param options Return an anchor origin's offset vector for an image size.
      *
-     * @return The Origin.getOriginVector helper result
+     * @return The anchor offset vector for the origin
      */
     public moe.tochi.osbtk.model.Vector2 getOriginVector(OriginGetOriginVectorOptions options) throws ApiException {
         return api.getOriginVector(new OriginGetOriginVectorRequest()
@@ -113,7 +113,7 @@ public final class Origin {
      * @param rotation The rotation in radians.
      * @param size The sprite size.
      *
-     * @return The Origin.inScreenBounds helper result
+     * @return Whether the sampled sprite bounds intersect the screen
      */
     public boolean inScreenBounds(Vector2 origin, Vector2 position, Double rotation, Vector2 size) throws ApiException {
         return inScreenBounds(OriginInScreenBoundsOptions.builder().origin(origin).position(position).rotation(rotation).size(size).build());
@@ -122,9 +122,9 @@ public final class Origin {
     /**
      * Check whether a rotated sprite's bounds intersect the screen.
      *
-     * @param options An `Origin.inScreenBounds` request.
+     * @param options Check whether a rotated sprite's bounds intersect the screen.
      *
-     * @return The Origin.inScreenBounds helper result
+     * @return Whether the sampled sprite bounds intersect the screen
      */
     public boolean inScreenBounds(OriginInScreenBoundsOptions options) throws ApiException {
         return api.inScreenBounds(new OriginInScreenBoundsRequest()
@@ -142,7 +142,7 @@ public final class Origin {
      * @param origin The anchor origin.
      * @param width The image width.
      *
-     * @return The Origin.resolveAnchor helper result
+     * @return The resolved 2D anchor point
      */
     public moe.tochi.osbtk.model.Vector2 resolveAnchor(Vector2 anchor, Double height, OsbOrigin origin, Double width) throws ApiException {
         return resolveAnchor(OriginResolveAnchorOptions.builder().anchor(anchor).height(height).origin(origin).width(width).build());
@@ -151,9 +151,9 @@ public final class Origin {
     /**
      * Resolve a 2D anchor point relative to an image size and origin.
      *
-     * @param options An `Origin.resolveAnchor` request.
+     * @param options Resolve a 2D anchor point relative to an image size and origin.
      *
-     * @return The Origin.resolveAnchor helper result
+     * @return The resolved 2D anchor point
      */
     public moe.tochi.osbtk.model.Vector2 resolveAnchor(OriginResolveAnchorOptions options) throws ApiException {
         return api.resolveAnchor(new OriginResolveAnchorRequest()
@@ -171,7 +171,7 @@ public final class Origin {
      * @param origin The anchor origin.
      * @param width The image width.
      *
-     * @return The Origin.resolveAnchor3d helper result
+     * @return The resolved 3D anchor point
      */
     public moe.tochi.osbtk.model.Vector3 resolveAnchor3d(Vector3 anchor, Double height, OsbOrigin origin, Double width) throws ApiException {
         return resolveAnchor3d(OriginResolveAnchor3dOptions.builder().anchor(anchor).height(height).origin(origin).width(width).build());
@@ -180,9 +180,9 @@ public final class Origin {
     /**
      * Resolve a 3D anchor point relative to an image size and origin.
      *
-     * @param options An `Origin.resolveAnchor3d` request.
+     * @param options Resolve a 3D anchor point relative to an image size and origin.
      *
-     * @return The Origin.resolveAnchor3d helper result
+     * @return The resolved 3D anchor point
      */
     public moe.tochi.osbtk.model.Vector3 resolveAnchor3d(OriginResolveAnchor3dOptions options) throws ApiException {
         return api.resolveAnchor3d(new OriginResolveAnchor3dRequest()

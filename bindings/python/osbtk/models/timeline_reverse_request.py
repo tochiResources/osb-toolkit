@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineReverseRequest(BaseModel):
     """
-    A `Timeline.reverse` request.
+    Reverse a timeline in time about a start and end time.
     """ # noqa: E501
     end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The range end.")
     start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The range start.")

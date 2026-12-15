@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Easing.bezierValue` request.
+ * Evaluate a cubic-bezier easing curve at normalized time t.
  * @export
  * @interface EasingBezierValueRequest
  */

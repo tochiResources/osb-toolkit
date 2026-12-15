@@ -26,7 +26,7 @@ export class Origin {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @returns The origin helper result
+     * @returns The vector or boolean returned by the invoked origin helper
      */
     async call(name: string): Promise<unknown>;
     /**
@@ -35,7 +35,7 @@ export class Origin {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @returns The origin helper result
+     * @returns The vector or boolean returned by the invoked origin helper
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
@@ -43,7 +43,7 @@ export class Origin {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @returns The origin helper result
+     * @returns The vector or boolean returned by the invoked origin helper
      */
     async call(options: HelperOptions): Promise<unknown>;
     /**
@@ -51,7 +51,7 @@ export class Origin {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @returns The origin helper result
+     * @returns The vector or boolean returned by the invoked origin helper
      */
     async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
@@ -67,23 +67,23 @@ export class Origin {
      * @param origin The anchor origin.
      * @param width The image width.
      *
-     * @returns The Origin.getOriginVector helper result
+     * @returns The anchor offset vector for the origin
      */
     async getOriginVector(height: number, origin: OsbOrigin, width: number): Promise<Vector2>;
     /**
      * Return an anchor origin's offset vector for an image size.
      *
-     * @param options An `Origin.getOriginVector` request.
+     * @param options Return an anchor origin's offset vector for an image size.
      *
-     * @returns The Origin.getOriginVector helper result
+     * @returns The anchor offset vector for the origin
      */
     async getOriginVector(options: OriginGetOriginVectorOptions): Promise<Vector2>;
     /**
      * Return an anchor origin's offset vector for an image size.
      *
-     * @param options An `Origin.getOriginVector` request.
+     * @param options Return an anchor origin's offset vector for an image size.
      *
-     * @returns The Origin.getOriginVector helper result
+     * @returns The anchor offset vector for the origin
      */
     async getOriginVector(optionsOrHeight?: OriginGetOriginVectorOptions | number, origin?: OsbOrigin, width?: number): Promise<Vector2> {
         const options: OriginGetOriginVectorOptions = isOriginGetOriginVectorOptions(optionsOrHeight)
@@ -100,23 +100,23 @@ export class Origin {
      * @param rotation The rotation in radians.
      * @param size The sprite size.
      *
-     * @returns The Origin.inScreenBounds helper result
+     * @returns Whether the sampled sprite bounds intersect the screen
      */
     async inScreenBounds(origin: Vector2, position: Vector2, rotation: number, size: Vector2): Promise<boolean>;
     /**
      * Check whether a rotated sprite's bounds intersect the screen.
      *
-     * @param options An `Origin.inScreenBounds` request.
+     * @param options Check whether a rotated sprite's bounds intersect the screen.
      *
-     * @returns The Origin.inScreenBounds helper result
+     * @returns Whether the sampled sprite bounds intersect the screen
      */
     async inScreenBounds(options: OriginInScreenBoundsOptions): Promise<boolean>;
     /**
      * Check whether a rotated sprite's bounds intersect the screen.
      *
-     * @param options An `Origin.inScreenBounds` request.
+     * @param options Check whether a rotated sprite's bounds intersect the screen.
      *
-     * @returns The Origin.inScreenBounds helper result
+     * @returns Whether the sampled sprite bounds intersect the screen
      */
     async inScreenBounds(optionsOrOrigin?: OriginInScreenBoundsOptions | Vector2, position?: Vector2, rotation?: number, size?: Vector2): Promise<boolean> {
         const options: OriginInScreenBoundsOptions = isOriginInScreenBoundsOptions(optionsOrOrigin)
@@ -133,23 +133,23 @@ export class Origin {
      * @param origin The anchor origin.
      * @param width The image width.
      *
-     * @returns The Origin.resolveAnchor helper result
+     * @returns The resolved 2D anchor point
      */
     async resolveAnchor(anchor: Vector2, height: number, origin: OsbOrigin, width: number): Promise<Vector2>;
     /**
      * Resolve a 2D anchor point relative to an image size and origin.
      *
-     * @param options An `Origin.resolveAnchor` request.
+     * @param options Resolve a 2D anchor point relative to an image size and origin.
      *
-     * @returns The Origin.resolveAnchor helper result
+     * @returns The resolved 2D anchor point
      */
     async resolveAnchor(options: OriginResolveAnchorOptions): Promise<Vector2>;
     /**
      * Resolve a 2D anchor point relative to an image size and origin.
      *
-     * @param options An `Origin.resolveAnchor` request.
+     * @param options Resolve a 2D anchor point relative to an image size and origin.
      *
-     * @returns The Origin.resolveAnchor helper result
+     * @returns The resolved 2D anchor point
      */
     async resolveAnchor(optionsOrAnchor?: OriginResolveAnchorOptions | Vector2, height?: number, origin?: OsbOrigin, width?: number): Promise<Vector2> {
         const options: OriginResolveAnchorOptions = isOriginResolveAnchorOptions(optionsOrAnchor)
@@ -166,23 +166,23 @@ export class Origin {
      * @param origin The anchor origin.
      * @param width The image width.
      *
-     * @returns The Origin.resolveAnchor3d helper result
+     * @returns The resolved 3D anchor point
      */
     async resolveAnchor3d(anchor: Vector3, height: number, origin: OsbOrigin, width: number): Promise<Vector3>;
     /**
      * Resolve a 3D anchor point relative to an image size and origin.
      *
-     * @param options An `Origin.resolveAnchor3d` request.
+     * @param options Resolve a 3D anchor point relative to an image size and origin.
      *
-     * @returns The Origin.resolveAnchor3d helper result
+     * @returns The resolved 3D anchor point
      */
     async resolveAnchor3d(options: OriginResolveAnchor3dOptions): Promise<Vector3>;
     /**
      * Resolve a 3D anchor point relative to an image size and origin.
      *
-     * @param options An `Origin.resolveAnchor3d` request.
+     * @param options Resolve a 3D anchor point relative to an image size and origin.
      *
-     * @returns The Origin.resolveAnchor3d helper result
+     * @returns The resolved 3D anchor point
      */
     async resolveAnchor3d(optionsOrAnchor?: OriginResolveAnchor3dOptions | Vector3, height?: number, origin?: OsbOrigin, width?: number): Promise<Vector3> {
         const options: OriginResolveAnchor3dOptions = isOriginResolveAnchor3dOptions(optionsOrAnchor)

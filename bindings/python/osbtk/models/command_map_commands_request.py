@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandMapCommandsRequest(BaseModel):
     """
-    A `Command.mapCommands` request.
+    Map scalar command values through a scale and offset transform.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     value_offset: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The value offset.", alias="valueOffset")

@@ -22,7 +22,7 @@ import {
 } from './Easing';
 
 /**
- * A `Easing.sampleEasing` request.
+ * Sample a named easing function into a list of evenly spaced values.
  * @export
  * @interface EasingSampleEasingRequest
  */

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineGroupRequest : A `Timeline.group` request.
+/// TimelineGroupRequest : Add a child timeline group and return the updated timeline.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineGroupRequest {
     /// The child timeline to group.
@@ -28,7 +28,7 @@ pub struct TimelineGroupRequest {
 }
 
 impl TimelineGroupRequest {
-    /// A `Timeline.group` request.
+    /// Add a child timeline group and return the updated timeline.
     pub fn new(timeline: models::TimelineTree) -> TimelineGroupRequest {
         TimelineGroupRequest {
             child: None,

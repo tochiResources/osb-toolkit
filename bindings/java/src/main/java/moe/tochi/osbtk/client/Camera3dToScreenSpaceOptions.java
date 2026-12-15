@@ -6,7 +6,7 @@ import moe.tochi.osbtk.model.Vector3;
 import java.util.List;
 
 /**
- * A `Camera3d.toScreenSpace` request.
+ * Project a 3D point through the camera into screen-space x, y, depth and w.
  */
 public final class Camera3dToScreenSpaceOptions {
     /**

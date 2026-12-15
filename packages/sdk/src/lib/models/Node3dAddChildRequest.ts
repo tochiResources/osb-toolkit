@@ -22,7 +22,7 @@ import {
 } from './Node3dInput';
 
 /**
- * A `Node3d.addChild` request.
+ * Append a child node to a 3D group node and return the updated node.
  * @export
  * @interface Node3dAddChildRequest
  */

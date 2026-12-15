@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineGroupRequest(BaseModel):
     """
-    A `Timeline.group` request.
+    Add a child timeline group and return the updated timeline.
     """ # noqa: E501
     child: Optional[TimelineTree] = Field(default=None, description="The child timeline to group.")
     timeline: TimelineTree = Field(description="The timeline tree.")

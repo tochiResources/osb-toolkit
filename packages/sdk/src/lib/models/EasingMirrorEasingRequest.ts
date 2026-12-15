@@ -22,7 +22,7 @@ import {
 } from './Easing';
 
 /**
- * A `Easing.mirrorEasing` request.
+ * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
  * @export
  * @interface EasingMirrorEasingRequest
  */

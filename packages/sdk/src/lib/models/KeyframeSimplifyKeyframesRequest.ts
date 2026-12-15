@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.simplifyKeyframes` request.
+ * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
  * @export
  * @interface KeyframeSimplifyKeyframesRequest
  */

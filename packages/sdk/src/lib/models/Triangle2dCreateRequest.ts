@@ -22,7 +22,7 @@ import {
 } from './OsbOrigin';
 
 /**
- * A `Triangle2d.create` request.
+ * Create a 2D triangle node with optional texture, origin and bitmap size.
  * @export
  * @interface Triangle2dCreateRequest
  */

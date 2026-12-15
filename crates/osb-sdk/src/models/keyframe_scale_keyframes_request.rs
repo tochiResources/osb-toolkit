@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeScaleKeyframesRequest : A `Keyframe.scaleKeyframes` request.
+/// KeyframeScaleKeyframesRequest : Multiply keyframe values by a scaling factor.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeScaleKeyframesRequest {
     /// The keyframe channel to transform.
@@ -44,7 +44,7 @@ pub struct KeyframeScaleKeyframesRequest {
 }
 
 impl KeyframeScaleKeyframesRequest {
-    /// A `Keyframe.scaleKeyframes` request.
+    /// Multiply keyframe values by a scaling factor.
     pub fn new(factor: f64) -> KeyframeScaleKeyframesRequest {
         KeyframeScaleKeyframesRequest {
             channel: None,

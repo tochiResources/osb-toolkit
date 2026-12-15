@@ -29,7 +29,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.applyBezier` request.
+ * Re-ease command spans using a cubic-bezier control curve.
  * @export
  * @interface CommandApplyBezierRequest
  */

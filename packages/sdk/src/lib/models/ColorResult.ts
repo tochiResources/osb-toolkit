@@ -28,7 +28,7 @@ import {
  */
 export interface ColorResult {
     /**
-     * The color value.
+     * The evaluated RGBA color.
      */
     value: Color4;
 }

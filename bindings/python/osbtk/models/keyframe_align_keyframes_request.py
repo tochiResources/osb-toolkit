@@ -29,7 +29,7 @@ from pydantic_core import to_jsonable_python
 
 class KeyframeAlignKeyframesRequest(BaseModel):
     """
-    A `Keyframe.alignKeyframes` request.
+    Snap keyframe times to a beat grid with optional offset and subdivision.
     """ # noqa: E501
     beat: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The alignment beat duration.")
     channel: Optional[Channel2d] = Field(default=None, description="The keyframe channel to transform.")

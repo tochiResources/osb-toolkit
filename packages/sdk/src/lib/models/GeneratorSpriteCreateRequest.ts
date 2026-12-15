@@ -29,7 +29,7 @@ import {
 } from './OsbOrigin';
 
 /**
- * A `Generator.createSprite` request.
+ * Create a 2D or 3D sprite node value of the requested dimension.
  * @export
  * @interface GeneratorSpriteCreateRequest
  */

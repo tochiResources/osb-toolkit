@@ -114,10 +114,10 @@ Append a transform command to a group.
 | `easing` | `Easing` | yes | The easing function. |
 | `start` | `unknown` | no | The start value (scalar, point or color). |
 | `end` | `unknown` | no | The end value (scalar, point or color). |
-| `parameter` | `ParameterType | null` | no | The `parameter` value. |
-| `cubicBezier` | `CubicBezierEasing | null` | no | The `cubicBezier` value. |
-| `endValue` | `CommandValue | null` | no | The `endValue` value. |
-| `startValue` | `CommandValue | null` | no | The `startValue` value. |
+| `parameter` | `ParameterType | null` | no | The parameter kind for a `parameter` command. |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional CSS-style cubic-bezier custom easing. |
+| `endValue` | `CommandValue | null` | no | A typed end value (preferred over the legacy raw `end` field). |
+| `startValue` | `CommandValue | null` | no | A typed start value (preferred over the legacy raw `start` field). |
 
 ### `commandStats`
 
@@ -208,7 +208,7 @@ Create a sprite.
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The texture path (relative to the mapset). |
 | `origin` | `OsbOrigin` | yes | The sprite anchor origin. |
-| `position` | `Vector2 | null` | no | The `position` value. |
+| `position` | `Vector2 | null` | no | The initial position; omitted means the sprite's default. |
 | `layer` | `string | null` | no | The target layer name (omitted when `layerHandle` is set). |
 
 ### `discard`
@@ -254,8 +254,8 @@ Check whether a group's sampled bounds intersect the screen.
 | --- | --- | --- | --- |
 | `size` | `Vector2` | yes | The group bitmap size in pixels. |
 | `time` | `number` | yes | The sample time in milliseconds. |
-| `bounds` | `Box2 | null` | no | The `bounds` value. |
-| `originOffset` | `Vector2 | null` | no | The `originOffset` value. |
+| `bounds` | `Box2 | null` | no | A custom storyboard bounds rectangle (defaults to the widescreen area). |
+| `originOffset` | `Vector2 | null` | no | An additional origin offset in texture pixels. |
 
 ### `indexes`
 
@@ -348,14 +348,14 @@ Update a group's initial transform state.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `additive` | `boolean | null` | no | The new initial additive flag. |
-| `anchor` | `Vector2 | null` | no | The `anchor` value. |
-| `color` | `Color4 | null` | no | The `color` value. |
+| `anchor` | `Vector2 | null` | no | The new initial origin anchor offset. |
+| `color` | `Color4 | null` | no | The new initial color tint. |
 | `flipH` | `boolean | null` | no | The new initial horizontal-flip flag. |
 | `flipV` | `boolean | null` | no | The new initial vertical-flip flag. |
 | `opacity` | `number | null` | no | The new initial opacity in `0..=1`. |
-| `position` | `Vector2 | null` | no | The `position` value. |
+| `position` | `Vector2 | null` | no | The new initial position. |
 | `rotation` | `number | null` | no | The new initial rotation in radians. |
-| `scale` | `Vector2 | null` | no | The `scale` value. |
+| `scale` | `Vector2 | null` | no | The new initial scale. |
 
 ### `sprites`
 

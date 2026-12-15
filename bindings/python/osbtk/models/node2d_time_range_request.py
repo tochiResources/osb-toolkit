@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class Node2dTimeRangeRequest(BaseModel):
     """
-    A `Node2d.timeRange` request.
+    Return the 2D node subtree's keyframed time span.
     """ # noqa: E501
     node: Node2dInput = Field(description="The node to inspect.")
     __properties: ClassVar[List[str]] = ["node"]

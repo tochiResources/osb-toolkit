@@ -6,7 +6,7 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Keyframe.alignKeyframes` request.
+ * Snap keyframe times to a beat grid with optional offset and subdivision.
  */
 public final class KeyframeAlignKeyframesOptions {
     /**
@@ -14,7 +14,7 @@ public final class KeyframeAlignKeyframesOptions {
      */
     public final Double beat;
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     public final Channel2d channel;
     /**
@@ -22,7 +22,7 @@ public final class KeyframeAlignKeyframesOptions {
      */
     public final List<StoryboardCommand> commands;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     public final StoryboardCommandKind kind;
     /**
@@ -72,7 +72,7 @@ public final class KeyframeAlignKeyframesOptions {
         }
 
         /**
-         * The `channel` value.
+         * The keyframe channel to transform.
          */
         public Builder channel(Channel2d value) {
             this.channel = value;
@@ -88,7 +88,7 @@ public final class KeyframeAlignKeyframesOptions {
         }
 
         /**
-         * The `kind` value.
+         * The command kind for command-based transforms.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

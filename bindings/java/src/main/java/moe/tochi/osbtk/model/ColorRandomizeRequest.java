@@ -51,7 +51,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Color.randomize&#x60; request.
+ * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ColorRandomizeRequest {

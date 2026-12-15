@@ -29,7 +29,7 @@ import {
 } from './Vector3';
 
 /**
- * An `Origin.resolveAnchor3d` request.
+ * Resolve a 3D anchor point relative to an image size and origin.
  * @export
  * @interface OriginResolveAnchor3dRequest
  */

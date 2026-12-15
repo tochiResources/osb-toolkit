@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.adjustHue` request.
+ * Rotate a color's HSL hue by the given angle in degrees.
  */
 public final class ColorAdjustHueOptions {
     /**

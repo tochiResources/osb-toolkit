@@ -26,7 +26,7 @@ export class Command {
      *
      * @param commands The input commands.
      *
-     * @returns The Command.alignCommands helper result
+     * @returns The command list aligned to the beat grid and value step
      */
     async alignCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
@@ -35,7 +35,7 @@ export class Command {
      * @param commands The input commands.
      * @param beat The beat duration.
      *
-     * @returns The Command.alignCommands helper result
+     * @returns The command list aligned to the beat grid and value step
      */
     async alignCommands(commands: StoryboardCommand[], beat: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -45,7 +45,7 @@ export class Command {
      * @param beat The beat duration.
      * @param offset The alignment offset.
      *
-     * @returns The Command.alignCommands helper result
+     * @returns The command list aligned to the beat grid and value step
      */
     async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -56,7 +56,7 @@ export class Command {
      * @param offset The alignment offset.
      * @param subdivision The alignment subdivision.
      *
-     * @returns The Command.alignCommands helper result
+     * @returns The command list aligned to the beat grid and value step
      */
     async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -68,23 +68,23 @@ export class Command {
      * @param subdivision The alignment subdivision.
      * @param valueStep The value quantization step.
      *
-     * @returns The Command.alignCommands helper result
+     * @returns The command list aligned to the beat grid and value step
      */
     async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null, valueStep: number | null): Promise<StoryboardCommand[]>;
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
-     * @param options A `Command.alignCommands` request.
+     * @param options Snap command times to a beat grid and quantize scalar values to a step.
      *
-     * @returns The Command.alignCommands helper result
+     * @returns The command list aligned to the beat grid and value step
      */
     async alignCommands(options: CommandAlignCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
-     * @param options A `Command.alignCommands` request.
+     * @param options Snap command times to a beat grid and quantize scalar values to a step.
      *
-     * @returns The Command.alignCommands helper result
+     * @returns The command list aligned to the beat grid and value step
      */
     async alignCommands(optionsOrCommands?: CommandAlignCommandsOptions | StoryboardCommand[], beat?: number | null, offset?: number | null, subdivision?: number | null, valueStep?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandAlignCommandsOptions = isCommandAlignCommandsOptions(optionsOrCommands)
@@ -103,7 +103,7 @@ export class Command {
      * @param y1 The cubic-bezier y1 control point.
      * @param y2 The cubic-bezier y2 control point.
      *
-     * @returns The Command.applyBezier helper result
+     * @returns The command list re-eased with the cubic-bezier curve
      */
     async applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number): Promise<StoryboardCommand[]>;
     /**
@@ -117,23 +117,23 @@ export class Command {
      * @param y2 The cubic-bezier y2 control point.
      * @param samples The sample count.
      *
-     * @returns The Command.applyBezier helper result
+     * @returns The command list re-eased with the cubic-bezier curve
      */
     async applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number, samples: number | null): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      *
-     * @param options A `Command.applyBezier` request.
+     * @param options Re-ease command spans using a cubic-bezier control curve.
      *
-     * @returns The Command.applyBezier helper result
+     * @returns The command list re-eased with the cubic-bezier curve
      */
     async applyBezier(options: CommandApplyBezierOptions): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      *
-     * @param options A `Command.applyBezier` request.
+     * @param options Re-ease command spans using a cubic-bezier control curve.
      *
-     * @returns The Command.applyBezier helper result
+     * @returns The command list re-eased with the cubic-bezier curve
      */
     async applyBezier(optionsOrCommands?: CommandApplyBezierOptions | StoryboardCommand[], kind?: StoryboardCommandKind, x1?: number, x2?: number, y1?: number, y2?: number, samples?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandApplyBezierOptions = isCommandApplyBezierOptions(optionsOrCommands)
@@ -149,7 +149,7 @@ export class Command {
      * @param easing The easing function.
      * @param kind The command kind.
      *
-     * @returns The Command.applyEasing helper result
+     * @returns The command list re-eased across the requested spans
      */
     async applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind): Promise<StoryboardCommand[]>;
     /**
@@ -160,23 +160,23 @@ export class Command {
      * @param kind The command kind.
      * @param samples The sample count.
      *
-     * @returns The Command.applyEasing helper result
+     * @returns The command list re-eased across the requested spans
      */
     async applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind, samples: number | null): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using the requested easing function.
      *
-     * @param options A `Command.applyEasing` request.
+     * @param options Re-ease command spans using the requested easing function.
      *
-     * @returns The Command.applyEasing helper result
+     * @returns The command list re-eased across the requested spans
      */
     async applyEasing(options: CommandApplyEasingOptions): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using the requested easing function.
      *
-     * @param options A `Command.applyEasing` request.
+     * @param options Re-ease command spans using the requested easing function.
      *
-     * @returns The Command.applyEasing helper result
+     * @returns The command list re-eased across the requested spans
      */
     async applyEasing(optionsOrCommands?: CommandApplyEasingOptions | StoryboardCommand[], easing?: Easing, kind?: StoryboardCommandKind, samples?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandApplyEasingOptions = isCommandApplyEasingOptions(optionsOrCommands)
@@ -190,34 +190,34 @@ export class Command {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @returns The command helper result
+     * @returns The transformed command list
      */
-    async call(name: string): Promise<unknown>;
+    async call(name: string): Promise<StoryboardCommand[]>;
     /**
      * Dispatch a raw storyboard command helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @returns The command helper result
+     * @returns The transformed command list
      */
-    async call(name: string, input: unknown): Promise<unknown>;
+    async call(name: string, input: unknown): Promise<StoryboardCommand[]>;
     /**
      * Dispatch a raw storyboard command helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @returns The command helper result
+     * @returns The transformed command list
      */
-    async call(options: HelperOptions): Promise<unknown>;
+    async call(options: HelperOptions): Promise<StoryboardCommand[]>;
     /**
      * Dispatch a raw storyboard command helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @returns The command helper result
+     * @returns The transformed command list
      */
-    async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
+    async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<StoryboardCommand[]> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
@@ -229,7 +229,7 @@ export class Command {
      *
      * @param commands The input commands.
      *
-     * @returns The Command.duplicateCommands helper result
+     * @returns The command list with duplicated copies appended
      */
     async duplicateCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
@@ -238,7 +238,7 @@ export class Command {
      * @param commands The input commands.
      * @param count The duplication count.
      *
-     * @returns The Command.duplicateCommands helper result
+     * @returns The command list with duplicated copies appended
      */
     async duplicateCommands(commands: StoryboardCommand[], count: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -248,23 +248,23 @@ export class Command {
      * @param count The duplication count.
      * @param offset The duplication time offset.
      *
-     * @returns The Command.duplicateCommands helper result
+     * @returns The command list with duplicated copies appended
      */
     async duplicateCommands(commands: StoryboardCommand[], count: number | null, offset: number | null): Promise<StoryboardCommand[]>;
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
-     * @param options A `Command.duplicateCommands` request.
+     * @param options Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
-     * @returns The Command.duplicateCommands helper result
+     * @returns The command list with duplicated copies appended
      */
     async duplicateCommands(options: CommandDuplicateCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
-     * @param options A `Command.duplicateCommands` request.
+     * @param options Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
-     * @returns The Command.duplicateCommands helper result
+     * @returns The command list with duplicated copies appended
      */
     async duplicateCommands(optionsOrCommands?: CommandDuplicateCommandsOptions | StoryboardCommand[], count?: number | null, offset?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandDuplicateCommandsOptions = isCommandDuplicateCommandsOptions(optionsOrCommands)
@@ -278,7 +278,7 @@ export class Command {
      *
      * @param commands The input commands.
      *
-     * @returns The Command.filterCommands helper result
+     * @returns The command list after filtering matches
      */
     async filterCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
@@ -287,7 +287,7 @@ export class Command {
      * @param commands The input commands.
      * @param end The range end.
      *
-     * @returns The Command.filterCommands helper result
+     * @returns The command list after filtering matches
      */
     async filterCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -295,9 +295,9 @@ export class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      *
-     * @returns The Command.filterCommands helper result
+     * @returns The command list after filtering matches
      */
     async filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
     /**
@@ -305,26 +305,26 @@ export class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      * @param start The range start.
      *
-     * @returns The Command.filterCommands helper result
+     * @returns The command list after filtering matches
      */
     async filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
     /**
      * Keep only commands matching the kind or time range.
      *
-     * @param options A `Command.filterCommands` request.
+     * @param options Keep only commands matching the kind or time range.
      *
-     * @returns The Command.filterCommands helper result
+     * @returns The command list after filtering matches
      */
     async filterCommands(options: CommandFilterCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Keep only commands matching the kind or time range.
      *
-     * @param options A `Command.filterCommands` request.
+     * @param options Keep only commands matching the kind or time range.
      *
-     * @returns The Command.filterCommands helper result
+     * @returns The command list after filtering matches
      */
     async filterCommands(optionsOrCommands?: CommandFilterCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandFilterCommandsOptions = isCommandFilterCommandsOptions(optionsOrCommands)
@@ -338,53 +338,53 @@ export class Command {
      *
      * @param commands The input commands.
      *
-     * @returns The Command.flattenCommands helper result
+     * @returns The commands flattened to a constant value or mode
      */
     async flattenCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      *
-     * @returns The Command.flattenCommands helper result
+     * @returns The commands flattened to a constant value or mode
      */
     async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      * @param mode The flatten mode.
      *
-     * @returns The Command.flattenCommands helper result
+     * @returns The commands flattened to a constant value or mode
      */
     async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      * @param mode The flatten mode.
      * @param value The constant value when `mode` is `value`.
      *
-     * @returns The Command.flattenCommands helper result
+     * @returns The commands flattened to a constant value or mode
      */
     async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null, value: number | null): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
-     * @param options A `Command.flattenCommands` request.
+     * @param options Collapse commands to a single constant span using the chosen flatten mode.
      *
-     * @returns The Command.flattenCommands helper result
+     * @returns The commands flattened to a constant value or mode
      */
     async flattenCommands(options: CommandFlattenCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
-     * @param options A `Command.flattenCommands` request.
+     * @param options Collapse commands to a single constant span using the chosen flatten mode.
      *
-     * @returns The Command.flattenCommands helper result
+     * @returns The commands flattened to a constant value or mode
      */
     async flattenCommands(optionsOrCommands?: CommandFlattenCommandsOptions | StoryboardCommand[], kind?: StoryboardCommandKind | null, mode?: string | null, value?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandFlattenCommandsOptions = isCommandFlattenCommandsOptions(optionsOrCommands)
@@ -398,7 +398,7 @@ export class Command {
      *
      * @param commands The input commands.
      *
-     * @returns The Command.mapCommands helper result
+     * @returns The command list with scalar values mapped
      */
     async mapCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
@@ -407,7 +407,7 @@ export class Command {
      * @param commands The input commands.
      * @param valueOffset The value offset.
      *
-     * @returns The Command.mapCommands helper result
+     * @returns The command list with scalar values mapped
      */
     async mapCommands(commands: StoryboardCommand[], valueOffset: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -417,23 +417,23 @@ export class Command {
      * @param valueOffset The value offset.
      * @param valueScale The value scale.
      *
-     * @returns The Command.mapCommands helper result
+     * @returns The command list with scalar values mapped
      */
     async mapCommands(commands: StoryboardCommand[], valueOffset: number | null, valueScale: number | null): Promise<StoryboardCommand[]>;
     /**
      * Map scalar command values through a scale and offset transform.
      *
-     * @param options A `Command.mapCommands` request.
+     * @param options Map scalar command values through a scale and offset transform.
      *
-     * @returns The Command.mapCommands helper result
+     * @returns The command list with scalar values mapped
      */
     async mapCommands(options: CommandMapCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Map scalar command values through a scale and offset transform.
      *
-     * @param options A `Command.mapCommands` request.
+     * @param options Map scalar command values through a scale and offset transform.
      *
-     * @returns The Command.mapCommands helper result
+     * @returns The command list with scalar values mapped
      */
     async mapCommands(optionsOrCommands?: CommandMapCommandsOptions | StoryboardCommand[], valueOffset?: number | null, valueScale?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandMapCommandsOptions = isCommandMapCommandsOptions(optionsOrCommands)
@@ -447,7 +447,7 @@ export class Command {
      *
      * @param commands The input commands.
      *
-     * @returns The Command.mergeCommands helper result
+     * @returns The command list with adjacent compatible commands merged
      */
     async mergeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
@@ -456,23 +456,23 @@ export class Command {
      * @param commands The input commands.
      * @param tolerance The merge tolerance.
      *
-     * @returns The Command.mergeCommands helper result
+     * @returns The command list with adjacent compatible commands merged
      */
     async mergeCommands(commands: StoryboardCommand[], tolerance: number | null): Promise<StoryboardCommand[]>;
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      *
-     * @param options A `Command.mergeCommands` request.
+     * @param options Merge adjacent continuous commands of the same kind within a tolerance.
      *
-     * @returns The Command.mergeCommands helper result
+     * @returns The command list with adjacent compatible commands merged
      */
     async mergeCommands(options: CommandMergeCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      *
-     * @param options A `Command.mergeCommands` request.
+     * @param options Merge adjacent continuous commands of the same kind within a tolerance.
      *
-     * @returns The Command.mergeCommands helper result
+     * @returns The command list with adjacent compatible commands merged
      */
     async mergeCommands(optionsOrCommands?: CommandMergeCommandsOptions | StoryboardCommand[], tolerance?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandMergeCommandsOptions = isCommandMergeCommandsOptions(optionsOrCommands)
@@ -486,7 +486,7 @@ export class Command {
      *
      * @param commands The input commands.
      *
-     * @returns The Command.quantizeCommands helper result
+     * @returns The command list quantized in time and value
      */
     async quantizeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
@@ -495,7 +495,7 @@ export class Command {
      * @param commands The input commands.
      * @param timeStep The time quantization step.
      *
-     * @returns The Command.quantizeCommands helper result
+     * @returns The command list quantized in time and value
      */
     async quantizeCommands(commands: StoryboardCommand[], timeStep: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -505,23 +505,23 @@ export class Command {
      * @param timeStep The time quantization step.
      * @param valueStep The value quantization step.
      *
-     * @returns The Command.quantizeCommands helper result
+     * @returns The command list quantized in time and value
      */
     async quantizeCommands(commands: StoryboardCommand[], timeStep: number | null, valueStep: number | null): Promise<StoryboardCommand[]>;
     /**
      * Round command times and scalar values to the requested steps.
      *
-     * @param options A `Command.quantizeCommands` request.
+     * @param options Round command times and scalar values to the requested steps.
      *
-     * @returns The Command.quantizeCommands helper result
+     * @returns The command list quantized in time and value
      */
     async quantizeCommands(options: CommandQuantizeCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Round command times and scalar values to the requested steps.
      *
-     * @param options A `Command.quantizeCommands` request.
+     * @param options Round command times and scalar values to the requested steps.
      *
-     * @returns The Command.quantizeCommands helper result
+     * @returns The command list quantized in time and value
      */
     async quantizeCommands(optionsOrCommands?: CommandQuantizeCommandsOptions | StoryboardCommand[], timeStep?: number | null, valueStep?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandQuantizeCommandsOptions = isCommandQuantizeCommandsOptions(optionsOrCommands)
@@ -535,7 +535,7 @@ export class Command {
      *
      * @param commands The input commands.
      *
-     * @returns The Command.randomizeCommands helper result
+     * @returns The command list with seeded value jitter applied
      */
     async randomizeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
@@ -544,7 +544,7 @@ export class Command {
      * @param commands The input commands.
      * @param max The randomization maximum.
      *
-     * @returns The Command.randomizeCommands helper result
+     * @returns The command list with seeded value jitter applied
      */
     async randomizeCommands(commands: StoryboardCommand[], max: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -554,7 +554,7 @@ export class Command {
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
-     * @returns The Command.randomizeCommands helper result
+     * @returns The command list with seeded value jitter applied
      */
     async randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -565,23 +565,23 @@ export class Command {
      * @param min The randomization minimum.
      * @param seed The deterministic randomization seed.
      *
-     * @returns The Command.randomizeCommands helper result
+     * @returns The command list with seeded value jitter applied
      */
     async randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null, seed: number | null): Promise<StoryboardCommand[]>;
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
-     * @param options A `Command.randomizeCommands` request.
+     * @param options Add seeded jitter to command endpoint values within a range.
      *
-     * @returns The Command.randomizeCommands helper result
+     * @returns The command list with seeded value jitter applied
      */
     async randomizeCommands(options: CommandRandomizeCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
-     * @param options A `Command.randomizeCommands` request.
+     * @param options Add seeded jitter to command endpoint values within a range.
      *
-     * @returns The Command.randomizeCommands helper result
+     * @returns The command list with seeded value jitter applied
      */
     async randomizeCommands(optionsOrCommands?: CommandRandomizeCommandsOptions | StoryboardCommand[], max?: number | null, min?: number | null, seed?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandRandomizeCommandsOptions = isCommandRandomizeCommandsOptions(optionsOrCommands)
@@ -595,7 +595,7 @@ export class Command {
      *
      * @param commands The input commands.
      *
-     * @returns The Command.removeCommands helper result
+     * @returns The command list with matching commands removed
      */
     async removeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
@@ -604,7 +604,7 @@ export class Command {
      * @param commands The input commands.
      * @param end The range end.
      *
-     * @returns The Command.removeCommands helper result
+     * @returns The command list with matching commands removed
      */
     async removeCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -612,9 +612,9 @@ export class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      *
-     * @returns The Command.removeCommands helper result
+     * @returns The command list with matching commands removed
      */
     async removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
     /**
@@ -622,26 +622,26 @@ export class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      * @param start The range start.
      *
-     * @returns The Command.removeCommands helper result
+     * @returns The command list with matching commands removed
      */
     async removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
     /**
      * Remove commands matching the kind or time range.
      *
-     * @param options A `Command.removeCommands` request.
+     * @param options Remove commands matching the kind or time range.
      *
-     * @returns The Command.removeCommands helper result
+     * @returns The command list with matching commands removed
      */
     async removeCommands(options: CommandRemoveCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Remove commands matching the kind or time range.
      *
-     * @param options A `Command.removeCommands` request.
+     * @param options Remove commands matching the kind or time range.
      *
-     * @returns The Command.removeCommands helper result
+     * @returns The command list with matching commands removed
      */
     async removeCommands(optionsOrCommands?: CommandRemoveCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandRemoveCommandsOptions = isCommandRemoveCommandsOptions(optionsOrCommands)
@@ -657,23 +657,23 @@ export class Command {
      * @param end The range end.
      * @param start The range start.
      *
-     * @returns The Command.reverseCommands helper result
+     * @returns The reversed command list
      */
     async reverseCommands(commands: StoryboardCommand[], end: number, start: number): Promise<StoryboardCommand[]>;
     /**
      * Reverse command order and values in time about a span.
      *
-     * @param options A `Command.reverseCommands` request.
+     * @param options Reverse command order and values in time about a span.
      *
-     * @returns The Command.reverseCommands helper result
+     * @returns The reversed command list
      */
     async reverseCommands(options: CommandReverseCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Reverse command order and values in time about a span.
      *
-     * @param options A `Command.reverseCommands` request.
+     * @param options Reverse command order and values in time about a span.
      *
-     * @returns The Command.reverseCommands helper result
+     * @returns The reversed command list
      */
     async reverseCommands(optionsOrCommands?: CommandReverseCommandsOptions | StoryboardCommand[], end?: number, start?: number): Promise<StoryboardCommand[]> {
         const options: CommandReverseCommandsOptions = isCommandReverseCommandsOptions(optionsOrCommands)
@@ -688,7 +688,7 @@ export class Command {
      * @param commands The input commands.
      * @param factor The scaling factor.
      *
-     * @returns The Command.scaleCommands helper result
+     * @returns The commands with times scaled around the anchor
      */
     async scaleCommands(commands: StoryboardCommand[], factor: number): Promise<StoryboardCommand[]>;
     /**
@@ -698,23 +698,23 @@ export class Command {
      * @param factor The scaling factor.
      * @param anchor The scaling anchor time.
      *
-     * @returns The Command.scaleCommands helper result
+     * @returns The commands with times scaled around the anchor
      */
     async scaleCommands(commands: StoryboardCommand[], factor: number, anchor: number | null): Promise<StoryboardCommand[]>;
     /**
      * Scale command times about an anchor by a factor.
      *
-     * @param options A `Command.scaleCommands` request.
+     * @param options Scale command times about an anchor by a factor.
      *
-     * @returns The Command.scaleCommands helper result
+     * @returns The commands with times scaled around the anchor
      */
     async scaleCommands(options: CommandScaleCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Scale command times about an anchor by a factor.
      *
-     * @param options A `Command.scaleCommands` request.
+     * @param options Scale command times about an anchor by a factor.
      *
-     * @returns The Command.scaleCommands helper result
+     * @returns The commands with times scaled around the anchor
      */
     async scaleCommands(optionsOrCommands?: CommandScaleCommandsOptions | StoryboardCommand[], factor?: number, anchor?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandScaleCommandsOptions = isCommandScaleCommandsOptions(optionsOrCommands)
@@ -728,7 +728,7 @@ export class Command {
      *
      * @param commands The input commands.
      *
-     * @returns The Command.selectCommands helper result
+     * @returns The commands matching the kind and time filter
      */
     async selectCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
@@ -737,7 +737,7 @@ export class Command {
      * @param commands The input commands.
      * @param end The range end.
      *
-     * @returns The Command.selectCommands helper result
+     * @returns The commands matching the kind and time filter
      */
     async selectCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
     /**
@@ -745,9 +745,9 @@ export class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      *
-     * @returns The Command.selectCommands helper result
+     * @returns The commands matching the kind and time filter
      */
     async selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
     /**
@@ -755,26 +755,26 @@ export class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      * @param start The range start.
      *
-     * @returns The Command.selectCommands helper result
+     * @returns The commands matching the kind and time filter
      */
     async selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
-     * @param options A `Command.selectCommands` request.
+     * @param options Select commands matching a kind and/or time range without mutating the input.
      *
-     * @returns The Command.selectCommands helper result
+     * @returns The commands matching the kind and time filter
      */
     async selectCommands(options: CommandSelectCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
-     * @param options A `Command.selectCommands` request.
+     * @param options Select commands matching a kind and/or time range without mutating the input.
      *
-     * @returns The Command.selectCommands helper result
+     * @returns The commands matching the kind and time filter
      */
     async selectCommands(optionsOrCommands?: CommandSelectCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandSelectCommandsOptions = isCommandSelectCommandsOptions(optionsOrCommands)
@@ -789,23 +789,23 @@ export class Command {
      * @param commands The input commands.
      * @param easing The easing function.
      *
-     * @returns The Command.setEasing helper result
+     * @returns The command list with the easing updated
      */
     async setEasing(commands: StoryboardCommand[], easing: Easing): Promise<StoryboardCommand[]>;
     /**
      * Set the easing function on every command in the set.
      *
-     * @param options A `Command.setEasing` request.
+     * @param options Set the easing function on every command in the set.
      *
-     * @returns The Command.setEasing helper result
+     * @returns The command list with the easing updated
      */
     async setEasing(options: CommandSetEasingOptions): Promise<StoryboardCommand[]>;
     /**
      * Set the easing function on every command in the set.
      *
-     * @param options A `Command.setEasing` request.
+     * @param options Set the easing function on every command in the set.
      *
-     * @returns The Command.setEasing helper result
+     * @returns The command list with the easing updated
      */
     async setEasing(optionsOrCommands?: CommandSetEasingOptions | StoryboardCommand[], easing?: Easing): Promise<StoryboardCommand[]> {
         const options: CommandSetEasingOptions = isCommandSetEasingOptions(optionsOrCommands)
@@ -820,23 +820,23 @@ export class Command {
      * @param commands The input commands.
      * @param delta The shift delta.
      *
-     * @returns The Command.shiftCommands helper result
+     * @returns The commands with start and end times shifted
      */
     async shiftCommands(commands: StoryboardCommand[], delta: number): Promise<StoryboardCommand[]>;
     /**
      * Shift every command's start and end time by a delta in milliseconds.
      *
-     * @param options A `Command.shiftCommands` request.
+     * @param options Shift every command's start and end time by a delta in milliseconds.
      *
-     * @returns The Command.shiftCommands helper result
+     * @returns The commands with start and end times shifted
      */
     async shiftCommands(options: CommandShiftCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Shift every command's start and end time by a delta in milliseconds.
      *
-     * @param options A `Command.shiftCommands` request.
+     * @param options Shift every command's start and end time by a delta in milliseconds.
      *
-     * @returns The Command.shiftCommands helper result
+     * @returns The commands with start and end times shifted
      */
     async shiftCommands(optionsOrCommands?: CommandShiftCommandsOptions | StoryboardCommand[], delta?: number): Promise<StoryboardCommand[]> {
         const options: CommandShiftCommandsOptions = isCommandShiftCommandsOptions(optionsOrCommands)
@@ -851,23 +851,23 @@ export class Command {
      * @param at The split time.
      * @param commands The input commands.
      *
-     * @returns The Command.splitCommands helper result
+     * @returns The command list split at the requested time
      */
     async splitCommands(at: number, commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Split commands spanning a time into two linear pieces.
      *
-     * @param options A `Command.splitCommands` request.
+     * @param options Split commands spanning a time into two linear pieces.
      *
-     * @returns The Command.splitCommands helper result
+     * @returns The command list split at the requested time
      */
     async splitCommands(options: CommandSplitCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Split commands spanning a time into two linear pieces.
      *
-     * @param options A `Command.splitCommands` request.
+     * @param options Split commands spanning a time into two linear pieces.
      *
-     * @returns The Command.splitCommands helper result
+     * @returns The command list split at the requested time
      */
     async splitCommands(optionsOrAt?: CommandSplitCommandsOptions | number, commands?: StoryboardCommand[]): Promise<StoryboardCommand[]> {
         const options: CommandSplitCommandsOptions = isCommandSplitCommandsOptions(optionsOrAt)

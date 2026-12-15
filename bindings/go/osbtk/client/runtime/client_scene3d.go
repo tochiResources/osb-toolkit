@@ -38,7 +38,7 @@ func (c *Scene3d) AddChild(ctx context.Context, options osbClient.Scene3dAddChil
 // CreateCamera: Create an empty 3D camera value of the requested kind.
 //
 // ctx: The request context.
-// options: A `Camera3d.create` request.
+// options: Create an empty 3D camera value of the requested kind.
 //
 // returns: A new 3D camera value
 func (c *Scene3d) CreateCamera(ctx context.Context, options osbClient.Camera3dCreateOptions) (*osbtk.Camera3dInput, *http.Response, error) {
@@ -52,7 +52,7 @@ func (c *Scene3d) CreateCamera(ctx context.Context, options osbClient.Camera3dCr
 // CreateLine: Create a 3D line node for a scene with optional thickness and bitmap size.
 //
 // ctx: The request context.
-// options: A `Line3d.create` request.
+// options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
 //
 // returns: A new 3D line node
 func (c *Scene3d) CreateLine(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
@@ -69,7 +69,7 @@ func (c *Scene3d) CreateLine(ctx context.Context, options osbClient.Line3dCreate
 // CreateMesh: Create a 3D mesh node for a scene with optional texture and bitmap size.
 //
 // ctx: The request context.
-// options: A `Mesh3d.create` request.
+// options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 //
 // returns: A new 3D mesh node
 func (c *Scene3d) CreateMesh(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
@@ -117,7 +117,7 @@ func (c *Scene3d) CreateSprite(ctx context.Context, options osbClient.Scene3dCre
 // CreateTriangle: Create a 3D triangle node for a scene with a texture path and optional origin.
 //
 // ctx: The request context.
-// options: A `Triangle3d.create` request.
+// options: Create a 3D triangle node with optional texture, origin and bitmap size.
 //
 // returns: A new 3D triangle node
 func (c *Scene3d) CreateTriangle(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {

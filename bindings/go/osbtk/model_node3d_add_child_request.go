@@ -19,7 +19,7 @@ import (
 // checks if the Node3dAddChildRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Node3dAddChildRequest{}
 
-// Node3dAddChildRequest A `Node3d.addChild` request.
+// Node3dAddChildRequest Append a child node to a 3D group node and return the updated node.
 type Node3dAddChildRequest struct {
 	// The child to append.
 	Child Node3dInput `json:"child"`

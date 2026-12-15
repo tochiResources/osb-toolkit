@@ -19,7 +19,7 @@ import (
 // checks if the OrientationResolveRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OrientationResolveRequest{}
 
-// OrientationResolveRequest An `Orientation.resolve` request.
+// OrientationResolveRequest Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 type OrientationResolveRequest struct {
 	// The projected sprite context.
 	Context ProjectionContextInput `json:"context"`

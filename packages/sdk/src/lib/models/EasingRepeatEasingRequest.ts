@@ -22,7 +22,7 @@ import {
 } from './Easing';
 
 /**
- * A `Easing.repeatEasing` request.
+ * Tile an easing function a number of times across normalized time.
  * @export
  * @interface EasingRepeatEasingRequest
  */

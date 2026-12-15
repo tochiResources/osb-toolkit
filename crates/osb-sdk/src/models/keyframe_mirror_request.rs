@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeMirrorRequest : A `Keyframe.mirror` request.
+/// KeyframeMirrorRequest : Reflect keyframe values about a pivot value.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeMirrorRequest {
     /// The channel axis.
@@ -57,7 +57,7 @@ pub struct KeyframeMirrorRequest {
 }
 
 impl KeyframeMirrorRequest {
-    /// A `Keyframe.mirror` request.
+    /// Reflect keyframe values about a pivot value.
     pub fn new() -> KeyframeMirrorRequest {
         KeyframeMirrorRequest {
             axis: None,

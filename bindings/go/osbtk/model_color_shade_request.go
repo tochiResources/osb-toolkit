@@ -19,7 +19,7 @@ import (
 // checks if the ColorShadeRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorShadeRequest{}
 
-// ColorShadeRequest A `Color.shade` request.
+// ColorShadeRequest Mix a color toward black by the given weight.
 type ColorShadeRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

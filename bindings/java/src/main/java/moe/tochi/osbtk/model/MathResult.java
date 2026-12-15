@@ -65,7 +65,7 @@ public class MathResult {
   }
 
   /**
-   * The result value.
+   * The polymorphic math result (number, boolean, vector, matrix, quaternion, box, or curve); its shape depends on the requested function.
    * @return value
    */
   @javax.annotation.Nullable

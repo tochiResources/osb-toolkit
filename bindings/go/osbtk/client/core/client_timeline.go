@@ -27,9 +27,9 @@ func IsTimeline(value any) bool {
 // Add: Add a keyframe channel clip to a timeline at a start time.
 //
 // ctx: The request context.
-// options: A `Timeline.add` request.
+// options: Add a keyframe channel clip to a timeline at a start time.
 //
-// returns: The Timeline.add helper result
+// returns: The timeline with the clip added
 func (c *Timeline) Add(ctx context.Context, options osbClient.TimelineAddOptions) (*osbtk.TimelineTree, *http.Response, error) {
 	body := osbtk.NewTimelineAddRequest(options.Channel, options.Timeline)
 	if options.Start != nil {
@@ -46,9 +46,9 @@ func (c *Timeline) Add(ctx context.Context, options osbClient.TimelineAddOptions
 // AllClips: Return every clip in a timeline tree in shared time coordinates.
 //
 // ctx: The request context.
-// options: A `Timeline.allClips` request.
+// options: Return every clip in a timeline tree in shared time coordinates.
 //
-// returns: The Timeline.allClips helper result
+// returns: Every timeline clip in shared time coordinates
 func (c *Timeline) AllClips(ctx context.Context, options osbClient.TimelineAllClipsOptions) ([]osbtk.TimelineClipItem, *http.Response, error) {
 	body := osbtk.NewTimelineAllClipsRequest(options.Timeline)
 	value, resp, err := c.api.AllClips(ctx).TimelineAllClipsRequest(*body).Execute()
@@ -63,7 +63,7 @@ func (c *Timeline) AllClips(ctx context.Context, options osbClient.TimelineAllCl
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
-// returns: The timeline helper result
+// returns: The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
 func (c *Timeline) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
@@ -79,9 +79,9 @@ func (c *Timeline) Call(ctx context.Context, options osbClient.HelperOptions) (a
 // ChildCount: Return the number of direct child timelines.
 //
 // ctx: The request context.
-// options: A `Timeline.childCount` request.
+// options: Return the number of direct child timelines.
 //
-// returns: The Timeline.childCount helper result
+// returns: The number of direct child timelines
 func (c *Timeline) ChildCount(ctx context.Context, options osbClient.TimelineChildCountOptions) (float64, *http.Response, error) {
 	body := osbtk.NewTimelineChildCountRequest(options.Timeline)
 	value, resp, err := c.api.ChildCount(ctx).TimelineChildCountRequest(*body).Execute()
@@ -94,9 +94,9 @@ func (c *Timeline) ChildCount(ctx context.Context, options osbClient.TimelineChi
 // ClipCount: Return the total number of clips across a timeline tree.
 //
 // ctx: The request context.
-// options: A `Timeline.clipCount` request.
+// options: Return the total number of clips across a timeline tree.
 //
-// returns: The Timeline.clipCount helper result
+// returns: The total number of clips in the timeline tree
 func (c *Timeline) ClipCount(ctx context.Context, options osbClient.TimelineClipCountOptions) (float64, *http.Response, error) {
 	body := osbtk.NewTimelineClipCountRequest(options.Timeline)
 	value, resp, err := c.api.ClipCount(ctx).TimelineClipCountRequest(*body).Execute()
@@ -109,9 +109,9 @@ func (c *Timeline) ClipCount(ctx context.Context, options osbClient.TimelineClip
 // Duration: Return a timeline tree's latest clip end time.
 //
 // ctx: The request context.
-// options: A `Timeline.duration` request.
+// options: Return a timeline tree's latest clip end time.
 //
-// returns: The Timeline.duration helper result
+// returns: The latest clip end time in milliseconds
 func (c *Timeline) Duration(ctx context.Context, options osbClient.TimelineDurationOptions) (float64, *http.Response, error) {
 	body := osbtk.NewTimelineDurationRequest(options.Timeline)
 	value, resp, err := c.api.Duration(ctx).TimelineDurationRequest(*body).Execute()
@@ -124,9 +124,9 @@ func (c *Timeline) Duration(ctx context.Context, options osbClient.TimelineDurat
 // Flush: Flatten a timeline tree and resolve every clip to absolute time.
 //
 // ctx: The request context.
-// options: A `Timeline.flush` request.
+// options: Flatten a timeline tree and resolve every clip to absolute time.
 //
-// returns: The Timeline.flush helper result
+// returns: The flattened timeline tree with absolute clip times
 func (c *Timeline) Flush(ctx context.Context, options osbClient.TimelineFlushOptions) (*osbtk.TimelineTree, *http.Response, error) {
 	body := osbtk.NewTimelineFlushRequest(options.Timeline)
 	value, resp, err := c.api.Flush(ctx).TimelineFlushRequest(*body).Execute()
@@ -140,9 +140,9 @@ func (c *Timeline) Flush(ctx context.Context, options osbClient.TimelineFlushOpt
 // Group: Add a child timeline group and return the updated timeline.
 //
 // ctx: The request context.
-// options: A `Timeline.group` request.
+// options: Add a child timeline group and return the updated timeline.
 //
-// returns: The Timeline.group helper result
+// returns: The timeline with the child group added
 func (c *Timeline) Group(ctx context.Context, options osbClient.TimelineGroupOptions) (*osbtk.TimelineTree, *http.Response, error) {
 	body := osbtk.NewTimelineGroupRequest(options.Timeline)
 	if options.Child != nil {
@@ -159,9 +159,9 @@ func (c *Timeline) Group(ctx context.Context, options osbClient.TimelineGroupOpt
 // Merge: Overlay another timeline's clips and children onto a timeline.
 //
 // ctx: The request context.
-// options: A `Timeline.merge` request.
+// options: Overlay another timeline's clips and children onto a timeline.
 //
-// returns: The Timeline.merge helper result
+// returns: The timeline with the other tree overlaid
 func (c *Timeline) Merge(ctx context.Context, options osbClient.TimelineMergeOptions) (*osbtk.TimelineTree, *http.Response, error) {
 	body := osbtk.NewTimelineMergeRequest(options.Other, options.Timeline)
 	value, resp, err := c.api.Merge(ctx).TimelineMergeRequest(*body).Execute()
@@ -176,7 +176,7 @@ func (c *Timeline) Merge(ctx context.Context, options osbClient.TimelineMergeOpt
 //
 // ctx: The request context.
 //
-// returns: The Timeline.new helper result
+// returns: An empty timeline tree
 func (c *Timeline) New(ctx context.Context) (*osbtk.TimelineTree, *http.Response, error) {
 	body := map[string]interface{}{}
 	value, resp, err := c.api.New(ctx).Body(body).Execute()
@@ -190,9 +190,9 @@ func (c *Timeline) New(ctx context.Context) (*osbtk.TimelineTree, *http.Response
 // Repeat: Tile a timeline several times, optionally ping-ponging alternate copies.
 //
 // ctx: The request context.
-// options: A `Timeline.repeat` request.
+// options: Tile a timeline several times, optionally ping-ponging alternate copies.
 //
-// returns: The Timeline.repeat helper result
+// returns: The repeated timeline tree
 func (c *Timeline) Repeat(ctx context.Context, options osbClient.TimelineRepeatOptions) (*osbtk.TimelineTree, *http.Response, error) {
 	body := osbtk.NewTimelineRepeatRequest(options.Timeline)
 	if options.Count != nil {
@@ -212,9 +212,9 @@ func (c *Timeline) Repeat(ctx context.Context, options osbClient.TimelineRepeatO
 // Reverse: Reverse a timeline in time about a start and end time.
 //
 // ctx: The request context.
-// options: A `Timeline.reverse` request.
+// options: Reverse a timeline in time about a start and end time.
 //
-// returns: The Timeline.reverse helper result
+// returns: The time-reversed timeline tree
 func (c *Timeline) Reverse(ctx context.Context, options osbClient.TimelineReverseOptions) (*osbtk.TimelineTree, *http.Response, error) {
 	body := osbtk.NewTimelineReverseRequest(options.Timeline)
 	if options.End != nil {
@@ -234,9 +234,9 @@ func (c *Timeline) Reverse(ctx context.Context, options osbClient.TimelineRevers
 // Scale: Scale a timeline in time about an anchor by a factor.
 //
 // ctx: The request context.
-// options: A `Timeline.scale` request.
+// options: Scale a timeline in time about an anchor by a factor.
 //
-// returns: The Timeline.scale helper result
+// returns: The time-scaled timeline tree
 func (c *Timeline) Scale(ctx context.Context, options osbClient.TimelineScaleOptions) (*osbtk.TimelineTree, *http.Response, error) {
 	body := osbtk.NewTimelineScaleRequest(options.Factor, options.Timeline)
 	if options.Anchor != nil {
@@ -253,9 +253,9 @@ func (c *Timeline) Scale(ctx context.Context, options osbClient.TimelineScaleOpt
 // Shift: Shift a timeline and its children by a delta in milliseconds.
 //
 // ctx: The request context.
-// options: A `Timeline.shift` request.
+// options: Shift a timeline and its children by a delta in milliseconds.
 //
-// returns: The Timeline.shift helper result
+// returns: The shifted timeline tree
 func (c *Timeline) Shift(ctx context.Context, options osbClient.TimelineShiftOptions) (*osbtk.TimelineTree, *http.Response, error) {
 	body := osbtk.NewTimelineShiftRequest(options.Delta, options.Timeline)
 	value, resp, err := c.api.Shift(ctx).TimelineShiftRequest(*body).Execute()
@@ -269,9 +269,9 @@ func (c *Timeline) Shift(ctx context.Context, options osbClient.TimelineShiftOpt
 // Slice: Extract a sub-timeline over a time range and rebase it to zero.
 //
 // ctx: The request context.
-// options: A `Timeline.slice` request.
+// options: Extract a sub-timeline over a time range and rebase it to zero.
 //
-// returns: The Timeline.slice helper result
+// returns: The sliced sub-timeline rebased to zero
 func (c *Timeline) Slice(ctx context.Context, options osbClient.TimelineSliceOptions) (*osbtk.TimelineTree, *http.Response, error) {
 	body := osbtk.NewTimelineSliceRequest(options.Start, options.Timeline)
 	if options.End != nil {
@@ -288,9 +288,9 @@ func (c *Timeline) Slice(ctx context.Context, options osbClient.TimelineSliceOpt
 // Stagger: Offset each clip in a timeline by an index times a step.
 //
 // ctx: The request context.
-// options: A `Timeline.stagger` request.
+// options: Offset each clip in a timeline by an index times a step.
 //
-// returns: The Timeline.stagger helper result
+// returns: The staggered timeline tree
 func (c *Timeline) Stagger(ctx context.Context, options osbClient.TimelineStaggerOptions) (*osbtk.TimelineTree, *http.Response, error) {
 	body := osbtk.NewTimelineStaggerRequest(options.Step, options.Timeline)
 	value, resp, err := c.api.Stagger(ctx).TimelineStaggerRequest(*body).Execute()
@@ -304,9 +304,9 @@ func (c *Timeline) Stagger(ctx context.Context, options osbClient.TimelineStagge
 // TimeRange: Return a timeline's occupied start and end time, or null when empty.
 //
 // ctx: The request context.
-// options: A `Timeline.timeRange` request.
+// options: Return a timeline's occupied start and end time, or null when empty.
 //
-// returns: The Timeline.timeRange helper result
+// returns: The occupied start and end time, or `null` when empty
 func (c *Timeline) TimeRange(ctx context.Context, options osbClient.TimelineTimeRangeOptions) (*osbtk.TimeRangeResult, *http.Response, error) {
 	body := osbtk.NewTimelineTimeRangeRequest(options.Timeline)
 	value, resp, err := c.api.TimeRange(ctx).TimelineTimeRangeRequest(*body).Execute()

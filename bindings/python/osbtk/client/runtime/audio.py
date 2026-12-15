@@ -63,7 +63,7 @@ class Audio:
         Args:
             path: Path to the audio file.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
 
         Returns:
             The FFT magnitudes
@@ -77,7 +77,7 @@ class Audio:
         Args:
             path: Path to the audio file.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
 
         Returns:
@@ -92,7 +92,7 @@ class Audio:
         Args:
             path: Path to the audio file.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz.
 
@@ -108,7 +108,7 @@ class Audio:
         Args:
             path: Path to the audio file.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz.
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -125,7 +125,7 @@ class Audio:
         Args:
             path: Path to the audio file.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz.
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -143,7 +143,7 @@ class Audio:
         Args:
             path: Path to the audio file.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz.
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -162,7 +162,7 @@ class Audio:
         Args:
             path: Path to the audio file.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz.
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -182,7 +182,7 @@ class Audio:
         Args:
             path: Path to the audio file.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz.
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -252,7 +252,7 @@ class Audio:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
 
         Returns:
             The FFT magnitudes
@@ -267,7 +267,7 @@ class Audio:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
 
         Returns:
@@ -283,7 +283,7 @@ class Audio:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
 
@@ -300,7 +300,7 @@ class Audio:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -318,7 +318,7 @@ class Audio:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -337,7 +337,7 @@ class Audio:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -357,7 +357,7 @@ class Audio:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).

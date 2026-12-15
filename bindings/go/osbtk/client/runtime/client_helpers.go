@@ -30,7 +30,7 @@ func IsHelpers(value any) bool {
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
-// returns: The shared motion-graphics helper's result
+// returns: The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
 func (c *Helpers) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
@@ -48,8 +48,8 @@ func (c *Helpers) Call(ctx context.Context, options osbClient.HelperOptions) (an
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
-// returns: The helper's result (a command list or scalar)
-func (c *Helpers) Commands(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
+// returns: The transformed command list
+func (c *Helpers) Commands(ctx context.Context, options osbClient.HelperOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
@@ -58,7 +58,7 @@ func (c *Helpers) Commands(ctx context.Context, options osbClient.HelperOptions)
 	if err != nil {
 		return nil, resp, err
 	}
-	return value.Value, resp, nil
+	return value.GetValue(), resp, nil
 }
 
 // Keyframes: Dispatch a keyframe channel helper such as flatten, scale or align by name.
@@ -66,7 +66,7 @@ func (c *Helpers) Commands(ctx context.Context, options osbClient.HelperOptions)
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
-// returns: The helper's result (a keyframe channel or vectors)
+// returns: The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
 func (c *Helpers) Keyframes(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {

@@ -17,7 +17,7 @@ import (
 // checks if the Camera3dCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Camera3dCreateRequest{}
 
-// Camera3dCreateRequest A `Camera3d.create` request.
+// Camera3dCreateRequest Create an empty 3D camera value of the requested kind.
 type Camera3dCreateRequest struct {
 	// The camera projection (default perspective).
 	Kind NullableCamera3dKind `json:"kind,omitempty"`

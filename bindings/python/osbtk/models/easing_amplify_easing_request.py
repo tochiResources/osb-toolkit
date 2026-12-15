@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingAmplifyEasingRequest(BaseModel):
     """
-    A `Easing.amplifyEasing` request.
+    Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
     """ # noqa: E501
     amount: Union[StrictFloat, StrictInt] = Field(description="The amplification amount.")
     easing: Easing = Field(description="The easing function.")

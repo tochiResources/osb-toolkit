@@ -71,7 +71,7 @@ class Generator:
             path: The input file path.
 
         Returns:
-            Acknowledged
+            The dependency was registered for host watching
         """
         ...
 
@@ -83,7 +83,7 @@ class Generator:
             options: A request carrying a single file path.
 
         Returns:
-            Acknowledged
+            The dependency was registered for host watching
         """
         ...
 
@@ -91,7 +91,7 @@ class Generator:
         """Register a project-relative path as a generator dependency for host watching.
 
         Returns:
-            Acknowledged
+            The dependency was registered for host watching
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
         self._api.add_dependency(PathRequest(**to_kwargs(options)))
@@ -132,7 +132,7 @@ class Generator:
         """Snapshot the current storyboard so later changes can be rolled back.
 
         Returns:
-            Acknowledged
+            The storyboard snapshot was recorded for rollback
         """
         self._api.begin_transaction()
 
@@ -346,7 +346,7 @@ class Generator:
 
         Args:
             dimension: The scene dimension.
-            kind: The `kind` value.
+            kind: The 3D projection kind (ignored for 2D cameras).
 
         Returns:
             A new 2D or 3D camera value
@@ -358,7 +358,7 @@ class Generator:
         """Create a 2D or 3D camera reference value for use in a scene.
 
         Args:
-            options: A `Generator.createCamera` request.
+            options: Create a 2D or 3D camera reference value for use in a scene.
 
         Returns:
             A new 2D or 3D camera value
@@ -382,7 +382,7 @@ class Generator:
             parent: The parent layer or group handle.
 
         Returns:
-            The new group handle
+            The created group handle
         """
         ...
 
@@ -391,10 +391,10 @@ class Generator:
         """Create an anonymous nested child group beneath the specified parent layer or group.
 
         Args:
-            options: A `Generator.createGroup` request.
+            options: Create an anonymous nested child group beneath the specified parent layer or group.
 
         Returns:
-            The new group handle
+            The created group handle
         """
         ...
 
@@ -402,7 +402,7 @@ class Generator:
         """Create an anonymous nested child group beneath the specified parent layer or group.
 
         Returns:
-            The new group handle
+            The created group handle
         """
         options = args[0] if args and isinstance(args[0], GeneratorGroupOptions) else GeneratorGroupOptions(*args, **kwargs)
         return self._api.create_group(GeneratorGroupRequest(**to_kwargs(options))).layer
@@ -415,7 +415,7 @@ class Generator:
             name: The layer name.
 
         Returns:
-            The layer handle
+            The created layer handle
         """
         ...
 
@@ -425,10 +425,10 @@ class Generator:
 
         Args:
             name: The layer name.
-            osbLayer: The `osbLayer` value.
+            osbLayer: The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
 
         Returns:
-            The layer handle
+            The created layer handle
         """
         ...
 
@@ -440,7 +440,7 @@ class Generator:
             options: Create or resolve a layer by name.
 
         Returns:
-            The layer handle
+            The created layer handle
         """
         ...
 
@@ -448,7 +448,7 @@ class Generator:
         """Create a named layer with an optional osu! layer assignment and reject duplicate names.
 
         Returns:
-            The layer handle
+            The created layer handle
         """
         options = args[0] if args and isinstance(args[0], LayerHandleOptions) else LayerHandleOptions(*args, **kwargs)
         return self._api.create_layer(LayerHandleRequest(**to_kwargs(options))).layer
@@ -497,7 +497,7 @@ class Generator:
         """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Args:
-            options: A `Line3d.create` request.
+            options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Returns:
             A new 3D line node
@@ -539,7 +539,7 @@ class Generator:
         """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Args:
-            options: A `Mesh3d.create` request.
+            options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Returns:
             A new 3D mesh node
@@ -573,7 +573,7 @@ class Generator:
 
         Args:
             dimension: The scene dimension.
-            layer: The `layer` value.
+            layer: The osu! layer.
 
         Returns:
             A new 2D or 3D node value
@@ -586,7 +586,7 @@ class Generator:
 
         Args:
             dimension: The scene dimension.
-            layer: The `layer` value.
+            layer: The osu! layer.
             name: A label for debugging.
 
         Returns:
@@ -599,7 +599,7 @@ class Generator:
         """Create a 2D or 3D scene node value of the requested dimension.
 
         Args:
-            options: A `Generator.createNode` request.
+            options: Create a 2D or 3D scene node value of the requested dimension.
 
         Returns:
             A new 2D or 3D node value
@@ -683,7 +683,7 @@ class Generator:
             dimension: The scene dimension.
             texturePath: The sprite texture path.
             additive: Whether the sprite composites additively.
-            origin: The `origin` value.
+            origin: The 2D anchor origin (used for `scene2d`).
 
         Returns:
             A new 2D or 3D sprite node value
@@ -698,7 +698,7 @@ class Generator:
             dimension: The scene dimension.
             texturePath: The sprite texture path.
             additive: Whether the sprite composites additively.
-            origin: The `origin` value.
+            origin: The 2D anchor origin (used for `scene2d`).
             origin3d: The 3D anchor origin id (used for `scene3d`).
 
         Returns:
@@ -711,7 +711,7 @@ class Generator:
         """Create a 2D or 3D sprite node value of the requested dimension.
 
         Args:
-            options: A `Generator.createSprite` request.
+            options: Create a 2D or 3D sprite node value of the requested dimension.
 
         Returns:
             A new 2D or 3D sprite node value
@@ -771,7 +771,7 @@ class Generator:
         """Create a 3D triangle node referencing a triangle texture.
 
         Args:
-            options: A `Triangle3d.create` request.
+            options: Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Returns:
             A new 3D triangle node
@@ -962,7 +962,7 @@ class Generator:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
 
         Returns:
             The FFT magnitudes
@@ -977,7 +977,7 @@ class Generator:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
 
         Returns:
@@ -993,7 +993,7 @@ class Generator:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
 
@@ -1010,7 +1010,7 @@ class Generator:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -1028,7 +1028,7 @@ class Generator:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -1047,7 +1047,7 @@ class Generator:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -1067,7 +1067,7 @@ class Generator:
             time: Sample time in milliseconds.
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The `easing` value.
+            easing: The easing applied across the bins.
             floatingPointValues: Number of raw FFT floating-point values (default 1024).
             frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
             lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
@@ -1164,7 +1164,7 @@ class Generator:
             name: The layer name.
 
         Returns:
-            The layer handle
+            The resolved layer handle
         """
         ...
 
@@ -1174,10 +1174,10 @@ class Generator:
 
         Args:
             name: The layer name.
-            osbLayer: The `osbLayer` value.
+            osbLayer: The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
 
         Returns:
-            The layer handle
+            The resolved layer handle
         """
         ...
 
@@ -1189,7 +1189,7 @@ class Generator:
             options: Create or resolve a layer by name.
 
         Returns:
-            The layer handle
+            The resolved layer handle
         """
         ...
 
@@ -1197,7 +1197,7 @@ class Generator:
         """Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
 
         Returns:
-            The layer handle
+            The resolved layer handle
         """
         options = args[0] if args and isinstance(args[0], LayerHandleOptions) else LayerHandleOptions(*args, **kwargs)
         return self._api.get_layer(LayerHandleRequest(**to_kwargs(options))).layer
@@ -1350,7 +1350,7 @@ class Generator:
             name: The layer name.
 
         Returns:
-            The layer handle
+            The resolved layer handle
         """
         ...
 
@@ -1360,10 +1360,10 @@ class Generator:
 
         Args:
             name: The layer name.
-            osbLayer: The `osbLayer` value.
+            osbLayer: The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
 
         Returns:
-            The layer handle
+            The resolved layer handle
         """
         ...
 
@@ -1375,7 +1375,7 @@ class Generator:
             options: Create or resolve a layer by name.
 
         Returns:
-            The layer handle
+            The resolved layer handle
         """
         ...
 
@@ -1383,7 +1383,7 @@ class Generator:
         """Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
 
         Returns:
-            The layer handle
+            The resolved layer handle
         """
         options = args[0] if args and isinstance(args[0], LayerHandleOptions) else LayerHandleOptions(*args, **kwargs)
         return self._api.layer_handle(LayerHandleRequest(**to_kwargs(options))).layer
@@ -1528,7 +1528,7 @@ class Generator:
             text: The text payload.
 
         Returns:
-            Acknowledged
+            The line was appended to the generator log
         """
         ...
 
@@ -1540,7 +1540,7 @@ class Generator:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
         Returns:
-            Acknowledged
+            The line was appended to the generator log
         """
         ...
 
@@ -1548,7 +1548,7 @@ class Generator:
         """Append a line to the generator log.
 
         Returns:
-            Acknowledged
+            The line was appended to the generator log
         """
         options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
         self._api.log(TextRequest(**to_kwargs(options)))
@@ -1785,7 +1785,7 @@ class Generator:
             text: The text payload.
 
         Returns:
-            Acknowledged
+            The generator log text was replaced
         """
         ...
 
@@ -1797,7 +1797,7 @@ class Generator:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
         Returns:
-            Acknowledged
+            The generator log text was replaced
         """
         ...
 
@@ -1805,7 +1805,7 @@ class Generator:
         """Replace the generator log text.
 
         Returns:
-            Acknowledged
+            The generator log text was replaced
         """
         options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
         self._api.set_log(TextRequest(**to_kwargs(options)))

@@ -21,7 +21,7 @@ public final class CreateSpriteOptions {
      */
     public final String path;
     /**
-     * The `position` value.
+     * The initial position; omitted means the sprite's default.
      */
     public final Vector2 position;
 
@@ -75,7 +75,7 @@ public final class CreateSpriteOptions {
         }
 
         /**
-         * The `position` value.
+         * The initial position; omitted means the sprite's default.
          */
         public Builder position(Vector2 value) {
             this.position = value;

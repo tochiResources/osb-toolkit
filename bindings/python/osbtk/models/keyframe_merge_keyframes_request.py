@@ -28,7 +28,7 @@ from pydantic_core import to_jsonable_python
 
 class KeyframeMergeKeyframesRequest(BaseModel):
     """
-    A `Keyframe.mergeKeyframes` request.
+    Blend a second keyframe channel into the first by the requested amount.
     """ # noqa: E501
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The merge amount.")
     channel: Optional[Channel2d] = Field(default=None, description="The keyframe channel to transform.")

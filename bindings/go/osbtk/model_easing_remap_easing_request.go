@@ -19,7 +19,7 @@ import (
 // checks if the EasingRemapEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingRemapEasingRequest{}
 
-// EasingRemapEasingRequest A `Easing.remapEasing` request.
+// EasingRemapEasingRequest Evaluate a piecewise easing remap defined by segments.
 type EasingRemapEasingRequest struct {
 	// The piecewise remap segments.
 	Segments []EasingSegmentInput `json:"segments"`

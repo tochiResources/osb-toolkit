@@ -33,10 +33,10 @@ class StoryboardCommand(BaseModel):
     """ # noqa: E501
     cubic_bezier: Optional[CubicBezierEasing] = Field(default=None, description="An optional CSS-style cubic-bezier custom easing.", alias="cubicBezier")
     easing: Easing = Field(description="The easing function.")
-    end: CommandValue = Field(description="The end value.")
+    end: CommandValue = Field(description="The value at the command end time.")
     end_time: Union[StrictFloat, StrictInt] = Field(description="The end time in milliseconds.", alias="endTime")
     kind: StoryboardCommandKind = Field(description="The command kind.")
-    start: CommandValue = Field(description="The start value.")
+    start: CommandValue = Field(description="The value at the command start time.")
     start_time: Union[StrictFloat, StrictInt] = Field(description="The start time in milliseconds.", alias="startTime")
     __properties: ClassVar[List[str]] = ["cubicBezier", "easing", "end", "endTime", "kind", "start", "startTime"]
 

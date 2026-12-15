@@ -24,7 +24,7 @@ export interface Keyframe1 {
      */
     time: number;
     /**
-     * The value.
+     * The scalar keyframe value.
      */
     value: number;
 }

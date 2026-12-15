@@ -19,7 +19,7 @@ import (
 // checks if the TimelineStaggerRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineStaggerRequest{}
 
-// TimelineStaggerRequest A `Timeline.stagger` request.
+// TimelineStaggerRequest Offset each clip in a timeline by an index times a step.
 type TimelineStaggerRequest struct {
 	// The stagger step.
 	Step float64 `json:"step"`

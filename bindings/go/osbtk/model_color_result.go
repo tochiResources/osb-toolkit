@@ -21,7 +21,7 @@ var _ MappedNullable = &ColorResult{}
 
 // ColorResult A single color value.
 type ColorResult struct {
-	// The color value.
+	// The evaluated RGBA color.
 	Value Color4 `json:"value"`
 }
 

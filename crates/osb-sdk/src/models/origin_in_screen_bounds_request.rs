@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// OriginInScreenBoundsRequest : An `Origin.inScreenBounds` request.
+/// OriginInScreenBoundsRequest : Check whether a rotated sprite's bounds intersect the screen.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OriginInScreenBoundsRequest {
     /// The resolved origin offset.
@@ -29,7 +29,7 @@ pub struct OriginInScreenBoundsRequest {
 }
 
 impl OriginInScreenBoundsRequest {
-    /// An `Origin.inScreenBounds` request.
+    /// Check whether a rotated sprite's bounds intersect the screen.
     pub fn new(
         origin: models::Vector2,
         position: models::Vector2,

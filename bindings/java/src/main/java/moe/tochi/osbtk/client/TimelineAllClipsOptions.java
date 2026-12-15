@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.allClips` request.
+ * Return every clip in a timeline tree in shared time coordinates.
  */
 public final class TimelineAllClipsOptions {
     /**

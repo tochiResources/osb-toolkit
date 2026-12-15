@@ -27,23 +27,23 @@ export class Color {
      * @param color The input color.
      * @param degrees The hue rotation in degrees.
      *
-     * @returns The Color.adjustHue helper result
+     * @returns The color with its HSL hue rotated
      */
     async adjustHue(color: Color4, degrees: number): Promise<Color4>;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @param options A `Color.adjustHue` request.
+     * @param options Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @returns The Color.adjustHue helper result
+     * @returns The color with its HSL hue rotated
      */
     async adjustHue(options: ColorAdjustHueOptions): Promise<Color4>;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @param options A `Color.adjustHue` request.
+     * @param options Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @returns The Color.adjustHue helper result
+     * @returns The color with its HSL hue rotated
      */
     async adjustHue(optionsOrColor?: ColorAdjustHueOptions | Color4, degrees?: number): Promise<Color4> {
         const options: ColorAdjustHueOptions = isColorAdjustHueOptions(optionsOrColor)
@@ -58,7 +58,7 @@ export class Color {
      * @param color The input color.
      * @param op The named color operation.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(color: Color4, op: string): Promise<Color4>;
     /**
@@ -68,7 +68,7 @@ export class Color {
      * @param op The named color operation.
      * @param alpha The target alpha.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(color: Color4, op: string, alpha: number | null): Promise<Color4>;
     /**
@@ -79,7 +79,7 @@ export class Color {
      * @param alpha The target alpha.
      * @param amount The operation amount.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(color: Color4, op: string, alpha: number | null, amount: number | null): Promise<Color4>;
     /**
@@ -91,7 +91,7 @@ export class Color {
      * @param amount The operation amount.
      * @param component The component index.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null): Promise<Color4>;
     /**
@@ -104,7 +104,7 @@ export class Color {
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Promise<Color4>;
     /**
@@ -116,9 +116,9 @@ export class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Promise<Color4>;
     /**
@@ -130,10 +130,10 @@ export class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Promise<Color4>;
     /**
@@ -145,11 +145,11 @@ export class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
-     * @param value The component value.
+     * @param value The numeric component operand for the color operation.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Promise<Color4>;
     /**
@@ -161,28 +161,28 @@ export class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
-     * @param value The component value.
+     * @param value The numeric component operand for the color operation.
      * @param weight The mixing weight.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
-     * @param options A `Color.apply` request.
+     * @param options Apply a named color operation to a single color.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(options: ColorApplyOptions): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
-     * @param options A `Color.apply` request.
+     * @param options Apply a named color operation to a single color.
      *
-     * @returns The Color.apply helper result
+     * @returns The color after applying the named operation
      */
     async apply(optionsOrColor?: ColorApplyOptions | Color4, op?: string, alpha?: number | null, amount?: number | null, component?: number | null, degrees?: number | null, other?: Color4 | null, space?: string | null, value?: number | null, weight?: number | null): Promise<Color4> {
         const options: ColorApplyOptions = isColorApplyOptions(optionsOrColor)
@@ -197,7 +197,7 @@ export class Color {
      * @param channel The color keyframe channel.
      * @param op The named color operation.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(channel: Channel2d, op: string): Promise<Channel2d>;
     /**
@@ -207,7 +207,7 @@ export class Color {
      * @param op The named color operation.
      * @param alpha The target alpha.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(channel: Channel2d, op: string, alpha: number | null): Promise<Channel2d>;
     /**
@@ -218,7 +218,7 @@ export class Color {
      * @param alpha The target alpha.
      * @param amount The operation amount.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null): Promise<Channel2d>;
     /**
@@ -230,7 +230,7 @@ export class Color {
      * @param amount The operation amount.
      * @param component The component index.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null): Promise<Channel2d>;
     /**
@@ -243,7 +243,7 @@ export class Color {
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Promise<Channel2d>;
     /**
@@ -255,9 +255,9 @@ export class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Promise<Channel2d>;
     /**
@@ -269,10 +269,10 @@ export class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Promise<Channel2d>;
     /**
@@ -284,11 +284,11 @@ export class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
-     * @param value The component value.
+     * @param value The numeric component operand applied to each channel keyframe.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Promise<Channel2d>;
     /**
@@ -300,28 +300,28 @@ export class Color {
      * @param amount The operation amount.
      * @param component The component index.
      * @param degrees The hue rotation in degrees.
-     * @param other The `other` value.
+     * @param other The second color for `mix`.
      * @param space The color space.
-     * @param value The component value.
+     * @param value The numeric component operand applied to each channel keyframe.
      * @param weight The mixing weight.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
-     * @param options A `Color.applyChannel` request.
+     * @param options Apply a named color operation to every keyframe in a color channel.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(options: ColorApplyChannelOptions): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
-     * @param options A `Color.applyChannel` request.
+     * @param options Apply a named color operation to every keyframe in a color channel.
      *
-     * @returns The Color.applyChannel helper result
+     * @returns The color channel after applying the named operation to every keyframe
      */
     async applyChannel(optionsOrChannel?: ColorApplyChannelOptions | Channel2d, op?: string, alpha?: number | null, amount?: number | null, component?: number | null, degrees?: number | null, other?: Color4 | null, space?: string | null, value?: number | null, weight?: number | null): Promise<Channel2d> {
         const options: ColorApplyChannelOptions = isColorApplyChannelOptions(optionsOrChannel)
@@ -335,7 +335,7 @@ export class Color {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @returns The color helper result
+     * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
     async call(name: string): Promise<unknown>;
     /**
@@ -344,7 +344,7 @@ export class Color {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @returns The color helper result
+     * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
@@ -352,7 +352,7 @@ export class Color {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @returns The color helper result
+     * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
     async call(options: HelperOptions): Promise<unknown>;
     /**
@@ -360,7 +360,7 @@ export class Color {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @returns The color helper result
+     * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
     async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
@@ -374,23 +374,23 @@ export class Color {
      *
      * @param color The input color.
      *
-     * @returns The Color.complement helper result
+     * @returns The complementary color, 180 degrees around the hue wheel
      */
     async complement(color: Color4): Promise<Color4>;
     /**
      * Return the color with its HSL hue rotated by 180 degrees.
      *
-     * @param options A `Color.complement` request.
+     * @param options Return the color with its HSL hue rotated by 180 degrees.
      *
-     * @returns The Color.complement helper result
+     * @returns The complementary color, 180 degrees around the hue wheel
      */
     async complement(options: ColorComplementOptions): Promise<Color4>;
     /**
      * Return the color with its HSL hue rotated by 180 degrees.
      *
-     * @param options A `Color.complement` request.
+     * @param options Return the color with its HSL hue rotated by 180 degrees.
      *
-     * @returns The Color.complement helper result
+     * @returns The complementary color, 180 degrees around the hue wheel
      */
     async complement(optionsOrColor?: ColorComplementOptions | Color4): Promise<Color4> {
         const options: ColorComplementOptions = isColorComplementOptions(optionsOrColor)
@@ -405,23 +405,23 @@ export class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @returns The Color.darken helper result
+     * @returns The color with its HSL lightness reduced
      */
     async darken(amount: number, color: Color4): Promise<Color4>;
     /**
      * Reduce a color's HSL lightness by the given amount.
      *
-     * @param options A `Color.darken` request.
+     * @param options Reduce a color's HSL lightness by the given amount.
      *
-     * @returns The Color.darken helper result
+     * @returns The color with its HSL lightness reduced
      */
     async darken(options: ColorDarkenOptions): Promise<Color4>;
     /**
      * Reduce a color's HSL lightness by the given amount.
      *
-     * @param options A `Color.darken` request.
+     * @param options Reduce a color's HSL lightness by the given amount.
      *
-     * @returns The Color.darken helper result
+     * @returns The color with its HSL lightness reduced
      */
     async darken(optionsOrAmount?: ColorDarkenOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorDarkenOptions = isColorDarkenOptions(optionsOrAmount)
@@ -436,23 +436,23 @@ export class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @returns The Color.desaturate helper result
+     * @returns The color with its HSL saturation reduced
      */
     async desaturate(amount: number, color: Color4): Promise<Color4>;
     /**
      * Reduce a color's HSL saturation by the given amount.
      *
-     * @param options A `Color.desaturate` request.
+     * @param options Reduce a color's HSL saturation by the given amount.
      *
-     * @returns The Color.desaturate helper result
+     * @returns The color with its HSL saturation reduced
      */
     async desaturate(options: ColorDesaturateOptions): Promise<Color4>;
     /**
      * Reduce a color's HSL saturation by the given amount.
      *
-     * @param options A `Color.desaturate` request.
+     * @param options Reduce a color's HSL saturation by the given amount.
      *
-     * @returns The Color.desaturate helper result
+     * @returns The color with its HSL saturation reduced
      */
     async desaturate(optionsOrAmount?: ColorDesaturateOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorDesaturateOptions = isColorDesaturateOptions(optionsOrAmount)
@@ -467,23 +467,23 @@ export class Color {
      * @param alpha The target alpha.
      * @param color The input color.
      *
-     * @returns The Color.fade helper result
+     * @returns The color with alpha set to the requested value
      */
     async fade(alpha: number, color: Color4): Promise<Color4>;
     /**
      * Set a color's alpha channel to the given alpha value.
      *
-     * @param options A `Color.fade` request.
+     * @param options Set a color's alpha channel to the given alpha value.
      *
-     * @returns The Color.fade helper result
+     * @returns The color with alpha set to the requested value
      */
     async fade(options: ColorFadeOptions): Promise<Color4>;
     /**
      * Set a color's alpha channel to the given alpha value.
      *
-     * @param options A `Color.fade` request.
+     * @param options Set a color's alpha channel to the given alpha value.
      *
-     * @returns The Color.fade helper result
+     * @returns The color with alpha set to the requested value
      */
     async fade(optionsOrAlpha?: ColorFadeOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorFadeOptions = isColorFadeOptions(optionsOrAlpha)
@@ -498,23 +498,23 @@ export class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @returns The Color.fadeIn helper result
+     * @returns The color with raised alpha
      */
     async fadeIn(amount: number, color: Color4): Promise<Color4>;
     /**
      * Raise a color's alpha channel by the given amount.
      *
-     * @param options A `Color.fadeIn` request.
+     * @param options Raise a color's alpha channel by the given amount.
      *
-     * @returns The Color.fadeIn helper result
+     * @returns The color with raised alpha
      */
     async fadeIn(options: ColorFadeInOptions): Promise<Color4>;
     /**
      * Raise a color's alpha channel by the given amount.
      *
-     * @param options A `Color.fadeIn` request.
+     * @param options Raise a color's alpha channel by the given amount.
      *
-     * @returns The Color.fadeIn helper result
+     * @returns The color with raised alpha
      */
     async fadeIn(optionsOrAmount?: ColorFadeInOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorFadeInOptions = isColorFadeInOptions(optionsOrAmount)
@@ -529,23 +529,23 @@ export class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @returns The Color.fadeOut helper result
+     * @returns The color with lowered alpha
      */
     async fadeOut(amount: number, color: Color4): Promise<Color4>;
     /**
      * Lower a color's alpha channel by the given amount.
      *
-     * @param options A `Color.fadeOut` request.
+     * @param options Lower a color's alpha channel by the given amount.
      *
-     * @returns The Color.fadeOut helper result
+     * @returns The color with lowered alpha
      */
     async fadeOut(options: ColorFadeOutOptions): Promise<Color4>;
     /**
      * Lower a color's alpha channel by the given amount.
      *
-     * @param options A `Color.fadeOut` request.
+     * @param options Lower a color's alpha channel by the given amount.
      *
-     * @returns The Color.fadeOut helper result
+     * @returns The color with lowered alpha
      */
     async fadeOut(optionsOrAmount?: ColorFadeOutOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorFadeOutOptions = isColorFadeOutOptions(optionsOrAmount)
@@ -559,7 +559,7 @@ export class Color {
      *
      * @param value The color components in the source space.
      *
-     * @returns The Color.fromSpace helper result
+     * @returns The color converted from the requested color space
      */
     async fromSpace(value: number[]): Promise<Color4>;
     /**
@@ -568,23 +568,23 @@ export class Color {
      * @param value The color components in the source space.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.fromSpace helper result
+     * @returns The color converted from the requested color space
      */
     async fromSpace(value: number[], space: string | null): Promise<Color4>;
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
-     * @param options A `Color.fromSpace` request.
+     * @param options Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
-     * @returns The Color.fromSpace helper result
+     * @returns The color converted from the requested color space
      */
     async fromSpace(options: ColorFromSpaceOptions): Promise<Color4>;
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
-     * @param options A `Color.fromSpace` request.
+     * @param options Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
-     * @returns The Color.fromSpace helper result
+     * @returns The color converted from the requested color space
      */
     async fromSpace(optionsOrValue?: ColorFromSpaceOptions | number[], space?: string | null): Promise<Color4> {
         const options: ColorFromSpaceOptions = isColorFromSpaceOptions(optionsOrValue)
@@ -599,7 +599,7 @@ export class Color {
      * @param stops The gradient stops.
      * @param t The sample time.
      *
-     * @returns The Color.gradient helper result
+     * @returns The color sampled from the gradient at the requested time
      */
     async gradient(stops: ColorStopInput[], t: number): Promise<Color4>;
     /**
@@ -609,7 +609,7 @@ export class Color {
      * @param t The sample time.
      * @param repeat Whether the gradient repeats.
      *
-     * @returns The Color.gradient helper result
+     * @returns The color sampled from the gradient at the requested time
      */
     async gradient(stops: ColorStopInput[], t: number, repeat: boolean | null): Promise<Color4>;
     /**
@@ -620,23 +620,23 @@ export class Color {
      * @param repeat Whether the gradient repeats.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.gradient helper result
+     * @returns The color sampled from the gradient at the requested time
      */
     async gradient(stops: ColorStopInput[], t: number, repeat: boolean | null, space: string | null): Promise<Color4>;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
-     * @param options A `Color.gradient` request.
+     * @param options Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
-     * @returns The Color.gradient helper result
+     * @returns The color sampled from the gradient at the requested time
      */
     async gradient(options: ColorGradientOptions): Promise<Color4>;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
-     * @param options A `Color.gradient` request.
+     * @param options Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
-     * @returns The Color.gradient helper result
+     * @returns The color sampled from the gradient at the requested time
      */
     async gradient(optionsOrStops?: ColorGradientOptions | ColorStopInput[], t?: number, repeat?: boolean | null, space?: string | null): Promise<Color4> {
         const options: ColorGradientOptions = isColorGradientOptions(optionsOrStops)
@@ -650,7 +650,7 @@ export class Color {
      *
      * @param stops The gradient stops.
      *
-     * @returns The Color.gradientChannel helper result
+     * @returns The color channel sampled from the gradient over the requested range
      */
     async gradientChannel(stops: ColorStopInput[]): Promise<Channel2d>;
     /**
@@ -659,7 +659,7 @@ export class Color {
      * @param stops The gradient stops.
      * @param count The sample count (default `16`).
      *
-     * @returns The Color.gradientChannel helper result
+     * @returns The color channel sampled from the gradient over the requested range
      */
     async gradientChannel(stops: ColorStopInput[], count: number | null): Promise<Channel2d>;
     /**
@@ -669,7 +669,7 @@ export class Color {
      * @param count The sample count (default `16`).
      * @param end The range end.
      *
-     * @returns The Color.gradientChannel helper result
+     * @returns The color channel sampled from the gradient over the requested range
      */
     async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null): Promise<Channel2d>;
     /**
@@ -680,7 +680,7 @@ export class Color {
      * @param end The range end.
      * @param repeat Whether the gradient repeats.
      *
-     * @returns The Color.gradientChannel helper result
+     * @returns The color channel sampled from the gradient over the requested range
      */
     async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null): Promise<Channel2d>;
     /**
@@ -692,7 +692,7 @@ export class Color {
      * @param repeat Whether the gradient repeats.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.gradientChannel helper result
+     * @returns The color channel sampled from the gradient over the requested range
      */
     async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Promise<Channel2d>;
     /**
@@ -705,23 +705,23 @@ export class Color {
      * @param space The color space (default `rgb`).
      * @param start The range start.
      *
-     * @returns The Color.gradientChannel helper result
+     * @returns The color channel sampled from the gradient over the requested range
      */
     async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
-     * @param options A `Color.gradientChannel` request.
+     * @param options Build a color keyframe channel by sampling a gradient across a time range.
      *
-     * @returns The Color.gradientChannel helper result
+     * @returns The color channel sampled from the gradient over the requested range
      */
     async gradientChannel(options: ColorGradientChannelOptions): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
-     * @param options A `Color.gradientChannel` request.
+     * @param options Build a color keyframe channel by sampling a gradient across a time range.
      *
-     * @returns The Color.gradientChannel helper result
+     * @returns The color channel sampled from the gradient over the requested range
      */
     async gradientChannel(optionsOrStops?: ColorGradientChannelOptions | ColorStopInput[], count?: number | null, end?: number | null, repeat?: boolean | null, space?: string | null, start?: number | null): Promise<Channel2d> {
         const options: ColorGradientChannelOptions = isColorGradientChannelOptions(optionsOrStops)
@@ -735,23 +735,23 @@ export class Color {
      *
      * @param color The input color.
      *
-     * @returns The Color.grayscale helper result
+     * @returns The color with HSL saturation removed
      */
     async grayscale(color: Color4): Promise<Color4>;
     /**
      * Drop HSL saturation to zero while preserving lightness and alpha.
      *
-     * @param options A `Color.grayscale` request.
+     * @param options Drop HSL saturation to zero while preserving lightness and alpha.
      *
-     * @returns The Color.grayscale helper result
+     * @returns The color with HSL saturation removed
      */
     async grayscale(options: ColorGrayscaleOptions): Promise<Color4>;
     /**
      * Drop HSL saturation to zero while preserving lightness and alpha.
      *
-     * @param options A `Color.grayscale` request.
+     * @param options Drop HSL saturation to zero while preserving lightness and alpha.
      *
-     * @returns The Color.grayscale helper result
+     * @returns The color with HSL saturation removed
      */
     async grayscale(optionsOrColor?: ColorGrayscaleOptions | Color4): Promise<Color4> {
         const options: ColorGrayscaleOptions = isColorGrayscaleOptions(optionsOrColor)
@@ -765,23 +765,23 @@ export class Color {
      *
      * @param color The input color.
      *
-     * @returns The Color.invert helper result
+     * @returns The color with RGB channels inverted
      */
     async invert(color: Color4): Promise<Color4>;
     /**
      * Invert RGB channels while keeping alpha unchanged.
      *
-     * @param options A `Color.invert` request.
+     * @param options Invert RGB channels while keeping alpha unchanged.
      *
-     * @returns The Color.invert helper result
+     * @returns The color with RGB channels inverted
      */
     async invert(options: ColorInvertOptions): Promise<Color4>;
     /**
      * Invert RGB channels while keeping alpha unchanged.
      *
-     * @param options A `Color.invert` request.
+     * @param options Invert RGB channels while keeping alpha unchanged.
      *
-     * @returns The Color.invert helper result
+     * @returns The color with RGB channels inverted
      */
     async invert(optionsOrColor?: ColorInvertOptions | Color4): Promise<Color4> {
         const options: ColorInvertOptions = isColorInvertOptions(optionsOrColor)
@@ -796,23 +796,23 @@ export class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @returns The Color.lighten helper result
+     * @returns The color with its HSL lightness raised
      */
     async lighten(amount: number, color: Color4): Promise<Color4>;
     /**
      * Raise a color's HSL lightness by the given amount.
      *
-     * @param options A `Color.lighten` request.
+     * @param options Raise a color's HSL lightness by the given amount.
      *
-     * @returns The Color.lighten helper result
+     * @returns The color with its HSL lightness raised
      */
     async lighten(options: ColorLightenOptions): Promise<Color4>;
     /**
      * Raise a color's HSL lightness by the given amount.
      *
-     * @param options A `Color.lighten` request.
+     * @param options Raise a color's HSL lightness by the given amount.
      *
-     * @returns The Color.lighten helper result
+     * @returns The color with its HSL lightness raised
      */
     async lighten(optionsOrAmount?: ColorLightenOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorLightenOptions = isColorLightenOptions(optionsOrAmount)
@@ -827,7 +827,7 @@ export class Color {
      * @param color The input color.
      * @param other The second color.
      *
-     * @returns The Color.mix helper result
+     * @returns The blended color
      */
     async mix(color: Color4, other: Color4): Promise<Color4>;
     /**
@@ -837,7 +837,7 @@ export class Color {
      * @param other The second color.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.mix helper result
+     * @returns The blended color
      */
     async mix(color: Color4, other: Color4, space: string | null): Promise<Color4>;
     /**
@@ -848,23 +848,23 @@ export class Color {
      * @param space The color space (default `rgb`).
      * @param weight The mixing weight (default `0.5`).
      *
-     * @returns The Color.mix helper result
+     * @returns The blended color
      */
     async mix(color: Color4, other: Color4, space: string | null, weight: number | null): Promise<Color4>;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
-     * @param options A `Color.mix` request.
+     * @param options Blend two colors using a weighted mix that accounts for alpha.
      *
-     * @returns The Color.mix helper result
+     * @returns The blended color
      */
     async mix(options: ColorMixOptions): Promise<Color4>;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
-     * @param options A `Color.mix` request.
+     * @param options Blend two colors using a weighted mix that accounts for alpha.
      *
-     * @returns The Color.mix helper result
+     * @returns The blended color
      */
     async mix(optionsOrColor?: ColorMixOptions | Color4, other?: Color4, space?: string | null, weight?: number | null): Promise<Color4> {
         const options: ColorMixOptions = isColorMixOptions(optionsOrColor)
@@ -879,7 +879,7 @@ export class Color {
      * @param color The input color.
      * @param delta The per-component delta.
      *
-     * @returns The Color.offset helper result
+     * @returns The color with the component delta applied
      */
     async offset(color: Color4, delta: number[]): Promise<Color4>;
     /**
@@ -889,23 +889,23 @@ export class Color {
      * @param delta The per-component delta.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.offset helper result
+     * @returns The color with the component delta applied
      */
     async offset(color: Color4, delta: number[], space: string | null): Promise<Color4>;
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
-     * @param options A `Color.offset` request.
+     * @param options Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
-     * @returns The Color.offset helper result
+     * @returns The color with the component delta applied
      */
     async offset(options: ColorOffsetOptions): Promise<Color4>;
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
-     * @param options A `Color.offset` request.
+     * @param options Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
-     * @returns The Color.offset helper result
+     * @returns The color with the component delta applied
      */
     async offset(optionsOrColor?: ColorOffsetOptions | Color4, delta?: number[], space?: string | null): Promise<Color4> {
         const options: ColorOffsetOptions = isColorOffsetOptions(optionsOrColor)
@@ -920,7 +920,7 @@ export class Color {
      * @param channel The color keyframe channel.
      * @param delta The per-component delta.
      *
-     * @returns The Color.offsetChannel helper result
+     * @returns The color channel with the delta applied to every keyframe
      */
     async offsetChannel(channel: Channel2d, delta: number[]): Promise<Channel2d>;
     /**
@@ -930,23 +930,23 @@ export class Color {
      * @param delta The per-component delta.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.offsetChannel helper result
+     * @returns The color channel with the delta applied to every keyframe
      */
     async offsetChannel(channel: Channel2d, delta: number[], space: string | null): Promise<Channel2d>;
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
-     * @param options A `Color.offsetChannel` request.
+     * @param options Offset every keyframe in a color channel by a per-component delta.
      *
-     * @returns The Color.offsetChannel helper result
+     * @returns The color channel with the delta applied to every keyframe
      */
     async offsetChannel(options: ColorOffsetChannelOptions): Promise<Channel2d>;
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
-     * @param options A `Color.offsetChannel` request.
+     * @param options Offset every keyframe in a color channel by a per-component delta.
      *
-     * @returns The Color.offsetChannel helper result
+     * @returns The color channel with the delta applied to every keyframe
      */
     async offsetChannel(optionsOrChannel?: ColorOffsetChannelOptions | Channel2d, delta?: number[], space?: string | null): Promise<Channel2d> {
         const options: ColorOffsetChannelOptions = isColorOffsetChannelOptions(optionsOrChannel)
@@ -961,23 +961,23 @@ export class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @returns The Color.opacify helper result
+     * @returns The color with increased alpha
      */
     async opacify(amount: number, color: Color4): Promise<Color4>;
     /**
      * Increase a color's alpha channel by the given amount.
      *
-     * @param options A `Color.opacify` request.
+     * @param options Increase a color's alpha channel by the given amount.
      *
-     * @returns The Color.opacify helper result
+     * @returns The color with increased alpha
      */
     async opacify(options: ColorOpacifyOptions): Promise<Color4>;
     /**
      * Increase a color's alpha channel by the given amount.
      *
-     * @param options A `Color.opacify` request.
+     * @param options Increase a color's alpha channel by the given amount.
      *
-     * @returns The Color.opacify helper result
+     * @returns The color with increased alpha
      */
     async opacify(optionsOrAmount?: ColorOpacifyOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorOpacifyOptions = isColorOpacifyOptions(optionsOrAmount)
@@ -991,7 +991,7 @@ export class Color {
      *
      * @param color The input color.
      *
-     * @returns The Color.randomize helper result
+     * @returns The color with seeded jitter applied
      */
     async randomize(color: Color4): Promise<Color4>;
     /**
@@ -1000,7 +1000,7 @@ export class Color {
      * @param color The input color.
      * @param max The maximum component offset.
      *
-     * @returns The Color.randomize helper result
+     * @returns The color with seeded jitter applied
      */
     async randomize(color: Color4, max: number[] | null): Promise<Color4>;
     /**
@@ -1010,7 +1010,7 @@ export class Color {
      * @param max The maximum component offset.
      * @param min The minimum component offset.
      *
-     * @returns The Color.randomize helper result
+     * @returns The color with seeded jitter applied
      */
     async randomize(color: Color4, max: number[] | null, min: number[] | null): Promise<Color4>;
     /**
@@ -1021,7 +1021,7 @@ export class Color {
      * @param min The minimum component offset.
      * @param seed The deterministic randomization seed.
      *
-     * @returns The Color.randomize helper result
+     * @returns The color with seeded jitter applied
      */
     async randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null): Promise<Color4>;
     /**
@@ -1033,23 +1033,23 @@ export class Color {
      * @param seed The deterministic randomization seed.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.randomize helper result
+     * @returns The color with seeded jitter applied
      */
     async randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
-     * @param options A `Color.randomize` request.
+     * @param options Jitter a color's components within seeded per-component ranges in the chosen space.
      *
-     * @returns The Color.randomize helper result
+     * @returns The color with seeded jitter applied
      */
     async randomize(options: ColorRandomizeOptions): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
-     * @param options A `Color.randomize` request.
+     * @param options Jitter a color's components within seeded per-component ranges in the chosen space.
      *
-     * @returns The Color.randomize helper result
+     * @returns The color with seeded jitter applied
      */
     async randomize(optionsOrColor?: ColorRandomizeOptions | Color4, max?: number[] | null, min?: number[] | null, seed?: number | null, space?: string | null): Promise<Color4> {
         const options: ColorRandomizeOptions = isColorRandomizeOptions(optionsOrColor)
@@ -1063,7 +1063,7 @@ export class Color {
      *
      * @param channel The color keyframe channel.
      *
-     * @returns The Color.randomizeChannel helper result
+     * @returns The color channel with seeded jitter applied to every keyframe
      */
     async randomizeChannel(channel: Channel2d): Promise<Channel2d>;
     /**
@@ -1072,7 +1072,7 @@ export class Color {
      * @param channel The color keyframe channel.
      * @param max The maximum component offset.
      *
-     * @returns The Color.randomizeChannel helper result
+     * @returns The color channel with seeded jitter applied to every keyframe
      */
     async randomizeChannel(channel: Channel2d, max: number[] | null): Promise<Channel2d>;
     /**
@@ -1082,7 +1082,7 @@ export class Color {
      * @param max The maximum component offset.
      * @param min The minimum component offset.
      *
-     * @returns The Color.randomizeChannel helper result
+     * @returns The color channel with seeded jitter applied to every keyframe
      */
     async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null): Promise<Channel2d>;
     /**
@@ -1093,7 +1093,7 @@ export class Color {
      * @param min The minimum component offset.
      * @param seed The deterministic randomization seed.
      *
-     * @returns The Color.randomizeChannel helper result
+     * @returns The color channel with seeded jitter applied to every keyframe
      */
     async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null): Promise<Channel2d>;
     /**
@@ -1105,23 +1105,23 @@ export class Color {
      * @param seed The deterministic randomization seed.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.randomizeChannel helper result
+     * @returns The color channel with seeded jitter applied to every keyframe
      */
     async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
-     * @param options A `Color.randomizeChannel` request.
+     * @param options Jitter every keyframe of a color channel within seeded per-component ranges.
      *
-     * @returns The Color.randomizeChannel helper result
+     * @returns The color channel with seeded jitter applied to every keyframe
      */
     async randomizeChannel(options: ColorRandomizeChannelOptions): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
-     * @param options A `Color.randomizeChannel` request.
+     * @param options Jitter every keyframe of a color channel within seeded per-component ranges.
      *
-     * @returns The Color.randomizeChannel helper result
+     * @returns The color channel with seeded jitter applied to every keyframe
      */
     async randomizeChannel(optionsOrChannel?: ColorRandomizeChannelOptions | Channel2d, max?: number[] | null, min?: number[] | null, seed?: number | null, space?: string | null): Promise<Channel2d> {
         const options: ColorRandomizeChannelOptions = isColorRandomizeChannelOptions(optionsOrChannel)
@@ -1136,23 +1136,23 @@ export class Color {
      * @param color The input color.
      * @param degrees The hue rotation in degrees.
      *
-     * @returns The Color.rotateHue helper result
+     * @returns The color with its HSL hue rotated
      */
     async rotateHue(color: Color4, degrees: number): Promise<Color4>;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @param options A `Color.rotateHue` request.
+     * @param options Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @returns The Color.rotateHue helper result
+     * @returns The color with its HSL hue rotated
      */
     async rotateHue(options: ColorRotateHueOptions): Promise<Color4>;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @param options A `Color.rotateHue` request.
+     * @param options Rotate a color's HSL hue by the given angle in degrees.
      *
-     * @returns The Color.rotateHue helper result
+     * @returns The color with its HSL hue rotated
      */
     async rotateHue(optionsOrColor?: ColorRotateHueOptions | Color4, degrees?: number): Promise<Color4> {
         const options: ColorRotateHueOptions = isColorRotateHueOptions(optionsOrColor)
@@ -1167,23 +1167,23 @@ export class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @returns The Color.saturate helper result
+     * @returns The color with its HSL saturation raised
      */
     async saturate(amount: number, color: Color4): Promise<Color4>;
     /**
      * Raise a color's HSL saturation by the given amount.
      *
-     * @param options A `Color.saturate` request.
+     * @param options Raise a color's HSL saturation by the given amount.
      *
-     * @returns The Color.saturate helper result
+     * @returns The color with its HSL saturation raised
      */
     async saturate(options: ColorSaturateOptions): Promise<Color4>;
     /**
      * Raise a color's HSL saturation by the given amount.
      *
-     * @param options A `Color.saturate` request.
+     * @param options Raise a color's HSL saturation by the given amount.
      *
-     * @returns The Color.saturate helper result
+     * @returns The color with its HSL saturation raised
      */
     async saturate(optionsOrAmount?: ColorSaturateOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorSaturateOptions = isColorSaturateOptions(optionsOrAmount)
@@ -1198,7 +1198,7 @@ export class Color {
      * @param color The input color.
      * @param factor The per-component factor.
      *
-     * @returns The Color.scale helper result
+     * @returns The color with the component factors applied
      */
     async scale(color: Color4, factor: number[]): Promise<Color4>;
     /**
@@ -1208,23 +1208,23 @@ export class Color {
      * @param factor The per-component factor.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.scale helper result
+     * @returns The color with the component factors applied
      */
     async scale(color: Color4, factor: number[], space: string | null): Promise<Color4>;
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
-     * @param options A `Color.scale` request.
+     * @param options Multiply a color's components by a per-component factor in the chosen color space.
      *
-     * @returns The Color.scale helper result
+     * @returns The color with the component factors applied
      */
     async scale(options: ColorScaleOptions): Promise<Color4>;
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
-     * @param options A `Color.scale` request.
+     * @param options Multiply a color's components by a per-component factor in the chosen color space.
      *
-     * @returns The Color.scale helper result
+     * @returns The color with the component factors applied
      */
     async scale(optionsOrColor?: ColorScaleOptions | Color4, factor?: number[], space?: string | null): Promise<Color4> {
         const options: ColorScaleOptions = isColorScaleOptions(optionsOrColor)
@@ -1239,7 +1239,7 @@ export class Color {
      * @param channel The color keyframe channel.
      * @param factor The per-component factor.
      *
-     * @returns The Color.scaleChannel helper result
+     * @returns The color channel with the factors applied to every keyframe
      */
     async scaleChannel(channel: Channel2d, factor: number[]): Promise<Channel2d>;
     /**
@@ -1249,23 +1249,23 @@ export class Color {
      * @param factor The per-component factor.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.scaleChannel helper result
+     * @returns The color channel with the factors applied to every keyframe
      */
     async scaleChannel(channel: Channel2d, factor: number[], space: string | null): Promise<Channel2d>;
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
-     * @param options A `Color.scaleChannel` request.
+     * @param options Multiply every keyframe of a color channel by a per-component factor.
      *
-     * @returns The Color.scaleChannel helper result
+     * @returns The color channel with the factors applied to every keyframe
      */
     async scaleChannel(options: ColorScaleChannelOptions): Promise<Channel2d>;
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
-     * @param options A `Color.scaleChannel` request.
+     * @param options Multiply every keyframe of a color channel by a per-component factor.
      *
-     * @returns The Color.scaleChannel helper result
+     * @returns The color channel with the factors applied to every keyframe
      */
     async scaleChannel(optionsOrChannel?: ColorScaleChannelOptions | Channel2d, factor?: number[], space?: string | null): Promise<Channel2d> {
         const options: ColorScaleChannelOptions = isColorScaleChannelOptions(optionsOrChannel)
@@ -1281,7 +1281,7 @@ export class Color {
      * @param component The component index.
      * @param value The new component value.
      *
-     * @returns The Color.setComponent helper result
+     * @returns The color with the selected component replaced
      */
     async setComponent(color: Color4, component: number, value: number): Promise<Color4>;
     /**
@@ -1292,23 +1292,23 @@ export class Color {
      * @param value The new component value.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.setComponent helper result
+     * @returns The color with the selected component replaced
      */
     async setComponent(color: Color4, component: number, value: number, space: string | null): Promise<Color4>;
     /**
      * Replace one component of a color in the chosen color space.
      *
-     * @param options A `Color.setComponent` request.
+     * @param options Replace one component of a color in the chosen color space.
      *
-     * @returns The Color.setComponent helper result
+     * @returns The color with the selected component replaced
      */
     async setComponent(options: ColorSetComponentOptions): Promise<Color4>;
     /**
      * Replace one component of a color in the chosen color space.
      *
-     * @param options A `Color.setComponent` request.
+     * @param options Replace one component of a color in the chosen color space.
      *
-     * @returns The Color.setComponent helper result
+     * @returns The color with the selected component replaced
      */
     async setComponent(optionsOrColor?: ColorSetComponentOptions | Color4, component?: number, value?: number, space?: string | null): Promise<Color4> {
         const options: ColorSetComponentOptions = isColorSetComponentOptions(optionsOrColor)
@@ -1322,7 +1322,7 @@ export class Color {
      *
      * @param color The input color.
      *
-     * @returns The Color.shade helper result
+     * @returns The color mixed toward black
      */
     async shade(color: Color4): Promise<Color4>;
     /**
@@ -1331,7 +1331,7 @@ export class Color {
      * @param color The input color.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.shade helper result
+     * @returns The color mixed toward black
      */
     async shade(color: Color4, space: string | null): Promise<Color4>;
     /**
@@ -1341,23 +1341,23 @@ export class Color {
      * @param space The color space (default `rgb`).
      * @param weight The shade weight (default `0.5`).
      *
-     * @returns The Color.shade helper result
+     * @returns The color mixed toward black
      */
     async shade(color: Color4, space: string | null, weight: number | null): Promise<Color4>;
     /**
      * Mix a color toward black by the given weight.
      *
-     * @param options A `Color.shade` request.
+     * @param options Mix a color toward black by the given weight.
      *
-     * @returns The Color.shade helper result
+     * @returns The color mixed toward black
      */
     async shade(options: ColorShadeOptions): Promise<Color4>;
     /**
      * Mix a color toward black by the given weight.
      *
-     * @param options A `Color.shade` request.
+     * @param options Mix a color toward black by the given weight.
      *
-     * @returns The Color.shade helper result
+     * @returns The color mixed toward black
      */
     async shade(optionsOrColor?: ColorShadeOptions | Color4, space?: string | null, weight?: number | null): Promise<Color4> {
         const options: ColorShadeOptions = isColorShadeOptions(optionsOrColor)
@@ -1371,7 +1371,7 @@ export class Color {
      *
      * @param color The input color.
      *
-     * @returns The Color.tint helper result
+     * @returns The color mixed toward white
      */
     async tint(color: Color4): Promise<Color4>;
     /**
@@ -1380,7 +1380,7 @@ export class Color {
      * @param color The input color.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.tint helper result
+     * @returns The color mixed toward white
      */
     async tint(color: Color4, space: string | null): Promise<Color4>;
     /**
@@ -1390,23 +1390,23 @@ export class Color {
      * @param space The color space (default `rgb`).
      * @param weight The tint weight (default `0.5`).
      *
-     * @returns The Color.tint helper result
+     * @returns The color mixed toward white
      */
     async tint(color: Color4, space: string | null, weight: number | null): Promise<Color4>;
     /**
      * Mix a color toward white by the given weight.
      *
-     * @param options A `Color.tint` request.
+     * @param options Mix a color toward white by the given weight.
      *
-     * @returns The Color.tint helper result
+     * @returns The color mixed toward white
      */
     async tint(options: ColorTintOptions): Promise<Color4>;
     /**
      * Mix a color toward white by the given weight.
      *
-     * @param options A `Color.tint` request.
+     * @param options Mix a color toward white by the given weight.
      *
-     * @returns The Color.tint helper result
+     * @returns The color mixed toward white
      */
     async tint(optionsOrColor?: ColorTintOptions | Color4, space?: string | null, weight?: number | null): Promise<Color4> {
         const options: ColorTintOptions = isColorTintOptions(optionsOrColor)
@@ -1420,7 +1420,7 @@ export class Color {
      *
      * @param color The input color.
      *
-     * @returns The Color.toSpace helper result
+     * @returns The color components in the requested color space
      */
     async toSpace(color: Color4): Promise<number[]>;
     /**
@@ -1429,23 +1429,23 @@ export class Color {
      * @param color The input color.
      * @param space The color space (default `rgb`).
      *
-     * @returns The Color.toSpace helper result
+     * @returns The color components in the requested color space
      */
     async toSpace(color: Color4, space: string | null): Promise<number[]>;
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
-     * @param options A `Color.toSpace` request.
+     * @param options Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
-     * @returns The Color.toSpace helper result
+     * @returns The color components in the requested color space
      */
     async toSpace(options: ColorToSpaceOptions): Promise<number[]>;
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
-     * @param options A `Color.toSpace` request.
+     * @param options Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
-     * @returns The Color.toSpace helper result
+     * @returns The color components in the requested color space
      */
     async toSpace(optionsOrColor?: ColorToSpaceOptions | Color4, space?: string | null): Promise<number[]> {
         const options: ColorToSpaceOptions = isColorToSpaceOptions(optionsOrColor)
@@ -1460,23 +1460,23 @@ export class Color {
      * @param amount The operation amount.
      * @param color The input color.
      *
-     * @returns The Color.transparentize helper result
+     * @returns The color with decreased alpha
      */
     async transparentize(amount: number, color: Color4): Promise<Color4>;
     /**
      * Decrease a color's alpha channel by the given amount.
      *
-     * @param options A `Color.transparentize` request.
+     * @param options Decrease a color's alpha channel by the given amount.
      *
-     * @returns The Color.transparentize helper result
+     * @returns The color with decreased alpha
      */
     async transparentize(options: ColorTransparentizeOptions): Promise<Color4>;
     /**
      * Decrease a color's alpha channel by the given amount.
      *
-     * @param options A `Color.transparentize` request.
+     * @param options Decrease a color's alpha channel by the given amount.
      *
-     * @returns The Color.transparentize helper result
+     * @returns The color with decreased alpha
      */
     async transparentize(optionsOrAmount?: ColorTransparentizeOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorTransparentizeOptions = isColorTransparentizeOptions(optionsOrAmount)
@@ -1491,23 +1491,23 @@ export class Color {
      * @param alpha The target alpha.
      * @param color The input color.
      *
-     * @returns The Color.withAlpha helper result
+     * @returns The color with alpha set to the requested value
      */
     async withAlpha(alpha: number, color: Color4): Promise<Color4>;
     /**
      * Return a color with its alpha channel set to the given value.
      *
-     * @param options A `Color.withAlpha` request.
+     * @param options Return a color with its alpha channel set to the given value.
      *
-     * @returns The Color.withAlpha helper result
+     * @returns The color with alpha set to the requested value
      */
     async withAlpha(options: ColorWithAlphaOptions): Promise<Color4>;
     /**
      * Return a color with its alpha channel set to the given value.
      *
-     * @param options A `Color.withAlpha` request.
+     * @param options Return a color with its alpha channel set to the given value.
      *
-     * @returns The Color.withAlpha helper result
+     * @returns The color with alpha set to the requested value
      */
     async withAlpha(optionsOrAlpha?: ColorWithAlphaOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorWithAlphaOptions = isColorWithAlphaOptions(optionsOrAlpha)

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeReverseKeyframesRequest : A `Keyframe.reverseKeyframes` request.
+/// KeyframeReverseKeyframesRequest : Reverse keyframe timing within a time range while preserving values.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeReverseKeyframesRequest {
     /// The keyframe channel to transform.
@@ -57,7 +57,7 @@ pub struct KeyframeReverseKeyframesRequest {
 }
 
 impl KeyframeReverseKeyframesRequest {
-    /// A `Keyframe.reverseKeyframes` request.
+    /// Reverse keyframe timing within a time range while preserving values.
     pub fn new() -> KeyframeReverseKeyframesRequest {
         KeyframeReverseKeyframesRequest {
             channel: None,

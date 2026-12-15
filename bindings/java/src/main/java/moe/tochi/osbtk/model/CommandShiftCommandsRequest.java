@@ -50,7 +50,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Command.shiftCommands&#x60; request.
+ * Shift every command&#39;s start and end time by a delta in milliseconds.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class CommandShiftCommandsRequest {

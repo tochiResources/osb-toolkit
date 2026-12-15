@@ -65,7 +65,7 @@ public class ScalarResult {
   }
 
   /**
-   * The value.
+   * The resulting scalar.
    * @return value
    */
   @javax.annotation.Nonnull

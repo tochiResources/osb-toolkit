@@ -34,7 +34,7 @@ pub struct SceneInput {
     pub scene3d: Option<Scene3dInput>,
 }
 
-/// A `Generator.createGroup` request.
+/// Create an anonymous nested child group beneath the specified parent layer or group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub struct GeneratorGroupRequest {
     /// The parent layer or group handle.
@@ -79,7 +79,7 @@ pub struct SceneCameraValue {
     pub camera3d: Option<Camera3dInput>,
 }
 
-/// A `Generator.createNode` request.
+/// Create a 2D or 3D scene node value of the requested dimension.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct GeneratorNodeCreateRequest {
@@ -93,7 +93,7 @@ pub struct GeneratorNodeCreateRequest {
     pub layer: Option<OsbLayer>,
 }
 
-/// A `Generator.createSprite` request.
+/// Create a 2D or 3D sprite node value of the requested dimension.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct GeneratorSpriteCreateRequest {
@@ -112,7 +112,7 @@ pub struct GeneratorSpriteCreateRequest {
     pub additive: Option<bool>,
 }
 
-/// A `Generator.createCamera` request.
+/// Create a 2D or 3D camera reference value for use in a scene.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct GeneratorCameraCreateRequest {
@@ -134,7 +134,7 @@ pub struct Node3dCreateRequest {
     pub layer: Option<OsbLayer>,
 }
 
-/// A `Node3d.addChild` request.
+/// Append a child node to a 3D group node and return the updated node.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node3dAddChildRequest {
     /// The node to update.
@@ -143,7 +143,7 @@ pub struct Node3dAddChildRequest {
     pub child: Node3dInput,
 }
 
-/// A `Node3d.timeRange` request.
+/// Return the 3D node subtree's keyframed time span.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node3dTimeRangeRequest {
     /// The node to inspect.
@@ -251,7 +251,7 @@ pub struct Camera2dStateRequest {
     pub time: f64,
 }
 
-/// A `Sprite3d.create` request.
+/// Create a 3D sprite node with a texture path, origin and optional additive flag.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Sprite3dCreateRequest {
@@ -265,7 +265,7 @@ pub struct Sprite3dCreateRequest {
     pub additive: Option<bool>,
 }
 
-/// A `Line3d.create` request.
+/// Create a 3D line node referencing a line texture with optional origin and bitmap size.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Line3dCreateRequest {
@@ -331,7 +331,7 @@ pub struct Object3dRotationFlipRequest {
     pub flip: Option<bool>,
 }
 
-/// A `Camera3d.toScreenSpace` request.
+/// Project a 3D point through the camera into screen-space x, y, depth and w.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dToScreenSpaceRequest {
@@ -343,7 +343,7 @@ pub struct Camera3dToScreenSpaceRequest {
     pub point: Vector3,
 }
 
-/// A `Camera3d.linearizeZ` request.
+/// Linearize a normalized device depth value through the camera's clip planes.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dLinearizeZRequest {
@@ -353,7 +353,7 @@ pub struct Camera3dLinearizeZRequest {
     pub z: f64,
 }
 
-/// A `Camera3d.opacityAt` request.
+/// Evaluate the camera's near/far distance fade opacity at a depth.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dOpacityAtRequest {
@@ -363,7 +363,7 @@ pub struct Camera3dOpacityAtRequest {
     pub distance: f64,
 }
 
-/// A `Line2d.create` request.
+/// Create a 2D line node referencing a line texture with optional origin and bitmap size.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Line2dCreateRequest {
@@ -377,7 +377,7 @@ pub struct Line2dCreateRequest {
     pub bitmap_size: Option<[f64; 2]>,
 }
 
-/// A `Triangle2d.create` request.
+/// Create a 2D triangle node with optional texture, origin and bitmap size.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Triangle2dCreateRequest {
@@ -391,7 +391,7 @@ pub struct Triangle2dCreateRequest {
     pub bitmap_size: Option<[f64; 2]>,
 }
 
-/// A `Triangle3d.create` request.
+/// Create a 3D triangle node with optional texture, origin and bitmap size.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Triangle3dCreateRequest {
@@ -405,7 +405,7 @@ pub struct Triangle3dCreateRequest {
     pub bitmap_size: Option<[f64; 2]>,
 }
 
-/// A `Mesh3d.create` request.
+/// Create a 3D mesh node with optional name, texture, origin and bitmap size.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 pub struct Mesh3dCreateRequest {
     /// A label for debugging.
@@ -413,7 +413,7 @@ pub struct Mesh3dCreateRequest {
     pub name: Option<String>,
 }
 
-/// A `Mesh2d.create` request.
+/// Create a 2D mesh node with optional texture, origin and bitmap size.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Mesh2dCreateRequest {
@@ -431,7 +431,7 @@ pub struct Mesh2dCreateRequest {
     pub bitmap_size: Option<[f64; 2]>,
 }
 
-/// A `Camera3d.create` request.
+/// Create an empty 3D camera value of the requested kind.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 pub struct Camera3dCreateRequest {
     /// The camera projection (default perspective).
@@ -439,7 +439,7 @@ pub struct Camera3dCreateRequest {
     pub kind: Option<crate::storyboarding3d::Camera3dKind>,
 }
 
-/// A `Node2d.create` request.
+/// Create an empty 2D group node with an optional name and layer.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 pub struct Node2dCreateRequest {
     /// A label for debugging.
@@ -450,7 +450,7 @@ pub struct Node2dCreateRequest {
     pub layer: Option<OsbLayer>,
 }
 
-/// A `Node2d.addChild` request.
+/// Append a child node to a 2D group node and return the updated node.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node2dAddChildRequest {
     /// The node to update.
@@ -459,7 +459,7 @@ pub struct Node2dAddChildRequest {
     pub child: Node2dInput,
 }
 
-/// A `Node2d.timeRange` request.
+/// Return the 2D node subtree's keyframed time span.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node2dTimeRangeRequest {
     /// The node to inspect.

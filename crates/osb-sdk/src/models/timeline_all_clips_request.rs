@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineAllClipsRequest : A `Timeline.allClips` request.
+/// TimelineAllClipsRequest : Return every clip in a timeline tree in shared time coordinates.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineAllClipsRequest {
     /// The timeline tree.
@@ -20,7 +20,7 @@ pub struct TimelineAllClipsRequest {
 }
 
 impl TimelineAllClipsRequest {
-    /// A `Timeline.allClips` request.
+    /// Return every clip in a timeline tree in shared time coordinates.
     pub fn new(timeline: models::TimelineTree) -> TimelineAllClipsRequest {
         TimelineAllClipsRequest {
             timeline: Box::new(timeline),

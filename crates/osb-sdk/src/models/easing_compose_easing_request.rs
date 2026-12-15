@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingComposeEasingRequest : A `Easing.composeEasing` request.
+/// EasingComposeEasingRequest : Compose two easing functions as outer(inner(t)).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingComposeEasingRequest {
     /// The inner easing.
@@ -26,7 +26,7 @@ pub struct EasingComposeEasingRequest {
 }
 
 impl EasingComposeEasingRequest {
-    /// A `Easing.composeEasing` request.
+    /// Compose two easing functions as outer(inner(t)).
     pub fn new(inner: models::Easing, outer: models::Easing, t: f64) -> EasingComposeEasingRequest {
         EasingComposeEasingRequest { inner, outer, t }
     }

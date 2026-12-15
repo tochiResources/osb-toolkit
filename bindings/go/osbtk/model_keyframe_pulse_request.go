@@ -17,7 +17,7 @@ import (
 // checks if the KeyframePulseRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframePulseRequest{}
 
-// KeyframePulseRequest A `Keyframe.pulse` request.
+// KeyframePulseRequest Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 type KeyframePulseRequest struct {
 	// The pulse amplitude.
 	Amplitude NullableFloat64 `json:"amplitude,omitempty"`

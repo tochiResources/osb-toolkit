@@ -66,7 +66,7 @@ public class Vector2Result {
   }
 
   /**
-   * The vector value.
+   * The evaluated 2D vector.
    * @return value
    */
   @javax.annotation.Nonnull

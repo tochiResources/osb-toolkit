@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandScaleCommandsRequest : A `Command.scaleCommands` request.
+/// CommandScaleCommandsRequest : Scale command times about an anchor by a factor.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandScaleCommandsRequest {
     /// The scaling anchor time.
@@ -31,7 +31,7 @@ pub struct CommandScaleCommandsRequest {
 }
 
 impl CommandScaleCommandsRequest {
-    /// A `Command.scaleCommands` request.
+    /// Scale command times about an anchor by a factor.
     pub fn new(
         commands: Vec<models::StoryboardCommand>,
         factor: f64,

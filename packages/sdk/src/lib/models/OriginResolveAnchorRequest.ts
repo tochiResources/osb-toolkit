@@ -29,7 +29,7 @@ import {
 } from './OsbOrigin';
 
 /**
- * An `Origin.resolveAnchor` request.
+ * Resolve a 2D anchor point relative to an image size and origin.
  * @export
  * @interface OriginResolveAnchorRequest
  */

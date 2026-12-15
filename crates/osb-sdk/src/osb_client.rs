@@ -73,13 +73,13 @@ pub struct CommandOptions {
     pub start: Option<serde_json::Value>,
     /// The end value (scalar, point or color).
     pub end: Option<serde_json::Value>,
-    /// The `parameter` value.
+    /// The parameter kind for a `parameter` command.
     pub parameter: Option<models::ParameterType>,
-    /// The `cubicBezier` value.
+    /// An optional CSS-style cubic-bezier custom easing.
     pub cubic_bezier: Option<models::CubicBezierEasing>,
-    /// The `endValue` value.
+    /// A typed end value (preferred over the legacy raw `end` field).
     pub end_value: Option<models::CommandValue>,
-    /// The `startValue` value.
+    /// A typed start value (preferred over the legacy raw `start` field).
     pub start_value: Option<models::CommandValue>,
 }
 
@@ -122,7 +122,7 @@ pub struct CreateSpriteOptions {
     pub path: String,
     /// The sprite anchor origin.
     pub origin: models::OsbOrigin,
-    /// The `position` value.
+    /// The initial position; omitted means the sprite's default.
     pub position: Option<models::Vector2>,
     /// The target layer name (omitted when `layerHandle` is set).
     pub layer: Option<String>,
@@ -180,9 +180,9 @@ pub struct CurveSampleOptions {
 pub struct EasingValueOptions {
     /// The normalized time in `0.0..=1.0`.
     pub t: f64,
-    /// The `easing` value.
+    /// A named easing (used when `cubicBezier` is absent).
     pub easing: Option<models::Easing>,
-    /// The `cubicBezier` value.
+    /// A CSS-style cubic-bezier easing.
     pub cubic_bezier: Option<models::CubicBezierEasing>,
 }
 
@@ -271,7 +271,7 @@ pub struct FftOptions {
     pub path: String,
     /// A normalization cut-off fraction in `0..=1`.
     pub cutoff: Option<f64>,
-    /// The `easing` value.
+    /// The easing applied across the bins.
     pub easing: Option<models::Easing>,
     /// Number of raw FFT floating-point values (default 1024).
     pub floating_point_values: Option<i32>,
@@ -307,7 +307,7 @@ pub struct GetFftOptions {
     pub magnitudes: i32,
     /// A normalization cut-off fraction in `0..=1`.
     pub cutoff: Option<f64>,
-    /// The `easing` value.
+    /// The easing applied across the bins.
     pub easing: Option<models::Easing>,
     /// Number of raw FFT floating-point values (default 1024).
     pub floating_point_values: Option<i32>,
@@ -348,9 +348,9 @@ pub struct GroupBoundsOptions {
     pub size: models::Vector2,
     /// The sample time in milliseconds.
     pub time: f64,
-    /// The `bounds` value.
+    /// A custom storyboard bounds rectangle (defaults to the widescreen area).
     pub bounds: Option<models::Box2>,
-    /// The `originOffset` value.
+    /// An additional origin offset in texture pixels.
     pub origin_offset: Option<models::Vector2>,
 }
 
@@ -400,13 +400,13 @@ pub struct GroupCommandOptions {
     pub start: Option<serde_json::Value>,
     /// The end value (scalar, point or color).
     pub end: Option<serde_json::Value>,
-    /// The `parameter` value.
+    /// The parameter kind for a `parameter` command.
     pub parameter: Option<models::ParameterType>,
-    /// The `cubicBezier` value.
+    /// An optional CSS-style cubic-bezier custom easing.
     pub cubic_bezier: Option<models::CubicBezierEasing>,
-    /// The `endValue` value.
+    /// A typed end value (preferred over the legacy raw `end` field).
     pub end_value: Option<models::CommandValue>,
-    /// The `startValue` value.
+    /// A typed start value (preferred over the legacy raw `start` field).
     pub start_value: Option<models::CommandValue>,
 }
 
@@ -415,9 +415,9 @@ pub struct GroupCommandOptions {
 pub struct GroupInitialStateOptions {
     /// The new initial additive flag.
     pub additive: Option<bool>,
-    /// The `anchor` value.
+    /// The new initial origin anchor offset.
     pub anchor: Option<models::Vector2>,
-    /// The `color` value.
+    /// The new initial color tint.
     pub color: Option<models::Color4>,
     /// The new initial horizontal-flip flag.
     pub flip_h: Option<bool>,
@@ -425,11 +425,11 @@ pub struct GroupInitialStateOptions {
     pub flip_v: Option<bool>,
     /// The new initial opacity in `0..=1`.
     pub opacity: Option<f64>,
-    /// The `position` value.
+    /// The new initial position.
     pub position: Option<models::Vector2>,
     /// The new initial rotation in radians.
     pub rotation: Option<f64>,
-    /// The `scale` value.
+    /// The new initial scale.
     pub scale: Option<models::Vector2>,
 }
 
@@ -485,18 +485,18 @@ pub struct InScreenBoundsOptions {
 pub struct LayerHandleOptions {
     /// The layer name.
     pub name: String,
-    /// The `osbLayer` value.
+    /// The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
     pub osb_layer: Option<models::OsbLayer>,
 }
 
-/// A `Line2d.create` request.
+/// Create a 2D line node referencing a line texture with optional origin and bitmap size.
 #[derive(Clone, Debug)]
 pub struct Line2dCreateOptions {
     /// The line texture path.
     pub texture_path: String,
     /// The texture size used for scale conversion.
     pub bitmap_size: Option<Vec<f64>>,
-    /// The `origin` value.
+    /// The line anchor origin.
     pub origin: Option<models::OsbOrigin>,
 }
 
@@ -513,14 +513,14 @@ pub struct LineIntersectOptions {
     pub b2: models::Vector2,
 }
 
-/// A `Mesh2d.create` request.
+/// Create a 2D mesh node with optional texture, origin and bitmap size.
 #[derive(Clone, Debug)]
 pub struct Mesh2dCreateOptions {
     /// The texture size used for scale conversion.
     pub bitmap_size: Option<Vec<f64>>,
     /// A label for debugging.
     pub name: Option<String>,
-    /// The `origin` value.
+    /// The texture anchor origin.
     pub origin: Option<models::OsbOrigin>,
     /// The default texture path.
     pub texture_path: Option<String>,
@@ -529,7 +529,7 @@ pub struct Mesh2dCreateOptions {
 /// A `Node3d.create` request: an empty group node.
 #[derive(Clone, Debug)]
 pub struct Node3dCreateOptions {
-    /// The `layer` value.
+    /// The osu! layer this node writes to.
     pub layer: Option<models::OsbLayer>,
     /// A label for debugging.
     pub name: Option<String>,
@@ -542,7 +542,7 @@ pub struct OptimizeOptions {
     pub options: models::OptimizeOptionsInput,
     /// The `.osb` storyboard text.
     pub text: String,
-    /// The `exportSettings` value.
+    /// Optional writer/export settings for the optimized `.osb` text.
     pub export_settings: Option<models::ExportSettingsInput>,
 }
 
@@ -560,7 +560,7 @@ pub struct OptimizeStoryboardOptions {
     pub options: models::OptimizeOptionsInput,
     /// The storyboard model (`Generator.storyboard` shape).
     pub storyboard: models::Storyboard,
-    /// The `exportSettings` value.
+    /// Optional writer/export settings for the optimized `.osb` text.
     pub export_settings: Option<models::ExportSettingsInput>,
 }
 
@@ -609,7 +609,7 @@ pub struct RenderShapesOptions {
     pub shapes: Vec<models::Shape>,
     /// The output file path (its extension selects the format).
     pub output: String,
-    /// The `background` value.
+    /// The background colour (default transparent).
     pub background: Option<models::RgbaColor>,
     /// Render at `n`x and downsample for anti-aliasing (default `1`).
     pub supersample: Option<i32>,
@@ -627,7 +627,7 @@ pub struct Scene2dAddChildOptions {
 /// A `Scene2d.createNode` request: an empty group node.
 #[derive(Clone, Debug)]
 pub struct Scene2dCreateNodeOptions {
-    /// The `layer` value.
+    /// The osu! layer this node writes to.
     pub layer: Option<models::OsbLayer>,
     /// A label for debugging.
     pub name: Option<String>,
@@ -786,14 +786,14 @@ pub struct TimeOptions {
     pub time: f64,
 }
 
-/// A `Triangle2d.create` request.
+/// Create a 2D triangle node with optional texture, origin and bitmap size.
 #[derive(Clone, Debug)]
 pub struct Triangle2dCreateOptions {
     /// The triangle texture path.
     pub texture_path: String,
     /// The texture size used for scale conversion.
     pub bitmap_size: Option<Vec<f64>>,
-    /// The `origin` value.
+    /// The triangle anchor origin.
     pub origin: Option<models::OsbOrigin>,
 }
 
@@ -1001,8 +1001,11 @@ impl Helpers {
     }
 
     /// Dispatch a storyboard command helper such as select, shift or merge by name.
-    pub fn commands(&self, options: HelperOptions) -> Result<serde_json::Value, Error> {
-        helper("Helpers.commands", options)
+    pub fn commands(
+        &self,
+        options: HelperOptions,
+    ) -> Result<Vec<models::StoryboardCommand>, Error> {
+        helper_command_list("Helpers.commands", options)
     }
 
     /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
@@ -2069,6 +2072,18 @@ fn helper(op: &str, options: HelperOptions) -> Result<Value, Error> {
         "input": options.input.unwrap_or(Value::Object(Default::default())),
     }))?;
     Ok(result.value.unwrap_or(Value::Null))
+}
+
+fn helper_command_list(
+    op: &str,
+    options: HelperOptions,
+) -> Result<Vec<models::StoryboardCommand>, Error> {
+    let result: models::CommandListResult = crate::client::call(json!({
+        "op": op,
+        "name": options.name,
+        "input": options.input.unwrap_or(Value::Object(Default::default())),
+    }))?;
+    Ok(result.value)
 }
 
 /// The composed stateless osb_client, mirroring the other SDKs' entry points.

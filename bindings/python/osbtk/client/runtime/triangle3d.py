@@ -64,7 +64,7 @@ class Triangle3d:
         """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
-            options: A `Triangle3d.create` request.
+            options: Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Returns:
             A new 3D triangle node

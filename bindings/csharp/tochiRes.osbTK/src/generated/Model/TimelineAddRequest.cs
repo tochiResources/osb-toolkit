@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.add&#x60; request.
+    /// Add a keyframe channel clip to a timeline at a start time.
     /// </summary>
     [DataContract(Name = "TimelineAddRequest")]
     public partial class TimelineAddRequest : IValidatableObject

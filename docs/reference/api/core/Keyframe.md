@@ -23,14 +23,14 @@ alignKeyframes(options: KeyframeAlignKeyframesOptions): KeyframeTransformValue
 
 **Options — `KeyframeAlignKeyframesOptions`**
 
-A `Keyframe.alignKeyframes` request.
+Snap keyframe times to a beat grid with optional offset and subdivision.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `offset` | `number | null` | no | The alignment offset. |
 | `subdivision` | `number | null` | no | The alignment subdivision. |
 
@@ -68,14 +68,14 @@ easeKeyframes(options: KeyframeEaseKeyframesOptions): KeyframeTransformValue
 
 **Options — `KeyframeEaseKeyframesOptions`**
 
-A `Keyframe.easeKeyframes` request.
+Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `easing` | `Easing` | yes | The easing function. |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `samples` | `number | null` | no | The sample count. |
 
 ### `flatten`
@@ -95,14 +95,14 @@ flatten(options: KeyframeFlattenOptions): KeyframeTransformValue
 
 **Options — `KeyframeFlattenOptions`**
 
-A `Keyframe.flatten` request.
+Collapse a keyframe channel to a constant value using the chosen mode.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `axis` | `string | null` | no | The channel axis. |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `mode` | `string | null` | no | The flatten mode. |
 | `value` | `number | null` | no | The constant value when `mode` is `value`. |
 
@@ -124,15 +124,15 @@ loopKeyframes(options: KeyframeLoopKeyframesOptions): KeyframeTransformValue
 
 **Options — `KeyframeLoopKeyframesOptions`**
 
-A `Keyframe.loopKeyframes` request.
+Repeat a keyframe channel several times, optionally ping-ponging copies.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
 | `count` | `number | null` | no | The repeat count. |
 | `end` | `number | null` | no | The range end time. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
 | `start` | `number | null` | no | The range start time. |
 
@@ -151,15 +151,15 @@ mergeKeyframes(options: KeyframeMergeKeyframesOptions): KeyframeTransformValue
 
 **Options — `KeyframeMergeKeyframesOptions`**
 
-A `Keyframe.mergeKeyframes` request.
+Blend a second keyframe channel into the first by the requested amount.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `other` | `Channel2d` | yes | The second keyframe channel. |
 | `amount` | `number | null` | no | The merge amount. |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 
 ### `mirror`
 
@@ -177,14 +177,14 @@ mirror(options: KeyframeMirrorOptions): KeyframeTransformValue
 
 **Options — `KeyframeMirrorOptions`**
 
-A `Keyframe.mirror` request.
+Reflect keyframe values about a pivot value.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `axis` | `string | null` | no | The channel axis. |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `pivot` | `number | null` | no | The mirror pivot value. |
 
 ### `offsetKeyframes`
@@ -203,15 +203,15 @@ offsetKeyframes(options: KeyframeOffsetKeyframesOptions): KeyframeTransformValue
 
 **Options — `KeyframeOffsetKeyframesOptions`**
 
-A `Keyframe.offsetKeyframes` request.
+Offset keyframe values by a scalar delta or a delta channel.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
 | `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `Channel2d | null` | no | The `deltaChannel` value. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `deltaChannel` | `Channel2d | null` | no | A delta channel for offsetting. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 
 ### `pulse`
 
@@ -230,7 +230,7 @@ pulse(options: KeyframePulseOptions): Channel2d
 
 **Options — `KeyframePulseOptions`**
 
-A `Keyframe.pulse` request.
+Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -260,14 +260,14 @@ randomize(options: KeyframeRandomizeOptions): KeyframeTransformValue
 
 **Options — `KeyframeRandomizeOptions`**
 
-A `Keyframe.randomize` request.
+Add seeded jitter to keyframe values within the requested range and step.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `axis` | `string | null` | no | The channel axis. |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `seed` | `number | null` | no | The deterministic randomization seed. |
@@ -291,15 +291,15 @@ repeatKeyframes(options: KeyframeRepeatKeyframesOptions): KeyframeTransformValue
 
 **Options — `KeyframeRepeatKeyframesOptions`**
 
-A `Keyframe.repeatKeyframes` request.
+Repeat a keyframe channel several times across a time span.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
 | `count` | `number | null` | no | The repeat count. |
 | `end` | `number | null` | no | The range end time. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
 | `start` | `number | null` | no | The range start time. |
 
@@ -319,14 +319,14 @@ resampleKeyframes(options: KeyframeResampleKeyframesOptions): KeyframeTransformV
 
 **Options — `KeyframeResampleKeyframesOptions`**
 
-A `Keyframe.resampleKeyframes` request.
+Resample a keyframe channel to a fixed time step or sample count.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
 | `count` | `number | null` | no | The sample count. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `step` | `number | null` | no | The sample step. |
 
 ### `reverseKeyframes`
@@ -345,14 +345,14 @@ reverseKeyframes(options: KeyframeReverseKeyframesOptions): KeyframeTransformVal
 
 **Options — `KeyframeReverseKeyframesOptions`**
 
-A `Keyframe.reverseKeyframes` request.
+Reverse keyframe timing within a time range while preserving values.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
 | `end` | `number | null` | no | The range end time. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `start` | `number | null` | no | The range start time. |
 
 ### `scaleKeyframes`
@@ -369,14 +369,14 @@ scaleKeyframes(options: KeyframeScaleKeyframesOptions): KeyframeTransformValue
 
 **Options — `KeyframeScaleKeyframesOptions`**
 
-A `Keyframe.scaleKeyframes` request.
+Multiply keyframe values by a scaling factor.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `factor` | `number` | yes | The scaling factor. |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 
 ### `scatter`
 
@@ -394,7 +394,7 @@ scatter(options: KeyframeScatterOptions): Vector3[]
 
 **Options — `KeyframeScatterOptions`**
 
-A `Keyframe.scatter` request.
+Generate seeded scattered 3D points around a center with a spread.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -420,14 +420,14 @@ simplifyKeyframes(options: KeyframeSimplifyKeyframesOptions): KeyframeTransformV
 
 **Options — `KeyframeSimplifyKeyframesOptions`**
 
-A `Keyframe.simplifyKeyframes` request.
+Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
 | `decimals` | `number | null` | no | The decimal precision. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `tolerance` | `number | null` | no | The simplification tolerance. |
 
 ### `smoothKeyframes`
@@ -445,13 +445,13 @@ smoothKeyframes(options: KeyframeSmoothKeyframesOptions): KeyframeTransformValue
 
 **Options — `KeyframeSmoothKeyframesOptions`**
 
-A `Keyframe.smoothKeyframes` request.
+Smooth keyframe values with a moving-average window.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `channel` | `Channel2d | null` | no | The `channel` value. |
+| `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `stagger`
@@ -465,7 +465,7 @@ stagger(options: KeyframeStaggerOptions): number
 
 **Options — `KeyframeStaggerOptions`**
 
-A `Keyframe.stagger` request.
+Return the stagger offset for an element index and step.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

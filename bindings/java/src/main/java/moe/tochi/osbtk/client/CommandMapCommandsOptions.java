@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.mapCommands` request.
+ * Map scalar command values through a scale and offset transform.
  */
 public final class CommandMapCommandsOptions {
     /**

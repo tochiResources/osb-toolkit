@@ -17,7 +17,7 @@ addChild(options: Node3dAddChildOptions): Node3dInput
 
 **Options — `Node3dAddChildOptions`**
 
-A `Node3d.addChild` request.
+Append a child node to a 3D group node and return the updated node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

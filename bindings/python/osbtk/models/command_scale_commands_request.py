@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandScaleCommandsRequest(BaseModel):
     """
-    A `Command.scaleCommands` request.
+    Scale command times about an anchor by a factor.
     """ # noqa: E501
     anchor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The scaling anchor time.")
     commands: List[StoryboardCommand] = Field(description="The input commands.")

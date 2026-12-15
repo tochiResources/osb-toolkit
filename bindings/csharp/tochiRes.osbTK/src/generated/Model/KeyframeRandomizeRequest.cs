@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Keyframe.randomize&#x60; request.
+    /// Add seeded jitter to keyframe values within the requested range and step.
     /// </summary>
     [DataContract(Name = "KeyframeRandomizeRequest")]
     public partial class KeyframeRandomizeRequest : IValidatableObject

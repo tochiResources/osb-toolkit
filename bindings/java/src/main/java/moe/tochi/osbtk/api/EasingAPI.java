@@ -99,7 +99,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.amplifyBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The amplified cubic-bezier easing value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call amplifyBezierCall(@javax.annotation.Nonnull EasingAmplifyBezierRequest easingAmplifyBezierRequest, final ApiCallback _callback) throws ApiException {
@@ -168,7 +168,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.amplifyBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The amplified cubic-bezier easing value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult amplifyBezier(@javax.annotation.Nonnull EasingAmplifyBezierRequest easingAmplifyBezierRequest) throws ApiException {
@@ -186,7 +186,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.amplifyBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The amplified cubic-bezier easing value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _amplifyBezierWithHttpInfo(@javax.annotation.Nonnull EasingAmplifyBezierRequest easingAmplifyBezierRequest) throws ApiException {
@@ -206,7 +206,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.amplifyBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The amplified cubic-bezier easing value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call amplifyBezierAsync(@javax.annotation.Nonnull EasingAmplifyBezierRequest easingAmplifyBezierRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -226,7 +226,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.amplifyEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The amplified easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call amplifyEasingCall(@javax.annotation.Nonnull EasingAmplifyEasingRequest easingAmplifyEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -295,7 +295,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.amplifyEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The amplified easing value </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult amplifyEasing(@javax.annotation.Nonnull EasingAmplifyEasingRequest easingAmplifyEasingRequest) throws ApiException {
@@ -313,7 +313,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.amplifyEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The amplified easing value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _amplifyEasingWithHttpInfo(@javax.annotation.Nonnull EasingAmplifyEasingRequest easingAmplifyEasingRequest) throws ApiException {
@@ -333,7 +333,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.amplifyEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The amplified easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call amplifyEasingAsync(@javax.annotation.Nonnull EasingAmplifyEasingRequest easingAmplifyEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -353,7 +353,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.bezierValue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The cubic-bezier easing value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call bezierValueCall(@javax.annotation.Nonnull EasingBezierValueRequest easingBezierValueRequest, final ApiCallback _callback) throws ApiException {
@@ -422,7 +422,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.bezierValue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The cubic-bezier easing value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult bezierValue(@javax.annotation.Nonnull EasingBezierValueRequest easingBezierValueRequest) throws ApiException {
@@ -440,7 +440,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.bezierValue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The cubic-bezier easing value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _bezierValueWithHttpInfo(@javax.annotation.Nonnull EasingBezierValueRequest easingBezierValueRequest) throws ApiException {
@@ -460,7 +460,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.bezierValue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The cubic-bezier easing value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call bezierValueAsync(@javax.annotation.Nonnull EasingBezierValueRequest easingBezierValueRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -480,7 +480,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.blendEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The blended easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call blendEasingCall(@javax.annotation.Nonnull EasingBlendEasingRequest easingBlendEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -549,7 +549,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.blendEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The blended easing value </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult blendEasing(@javax.annotation.Nonnull EasingBlendEasingRequest easingBlendEasingRequest) throws ApiException {
@@ -567,7 +567,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.blendEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The blended easing value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _blendEasingWithHttpInfo(@javax.annotation.Nonnull EasingBlendEasingRequest easingBlendEasingRequest) throws ApiException {
@@ -587,7 +587,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.blendEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The blended easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call blendEasingAsync(@javax.annotation.Nonnull EasingBlendEasingRequest easingBlendEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -607,7 +607,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The easing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The scalar easing value or sample list returned by the invoked easing helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callCall(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback _callback) throws ApiException {
@@ -676,7 +676,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The easing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The scalar easing value or sample list returned by the invoked easing helper </td><td>  -  </td></tr>
      </table>
      */
     public HelperResult call(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -694,7 +694,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The easing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The scalar easing value or sample list returned by the invoked easing helper </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<HelperResult> _callWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -714,7 +714,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The easing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The scalar easing value or sample list returned by the invoked easing helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
@@ -734,7 +734,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.composeEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The composed easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call composeEasingCall(@javax.annotation.Nonnull EasingComposeEasingRequest easingComposeEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -803,7 +803,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.composeEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The composed easing value </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult composeEasing(@javax.annotation.Nonnull EasingComposeEasingRequest easingComposeEasingRequest) throws ApiException {
@@ -821,7 +821,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.composeEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The composed easing value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _composeEasingWithHttpInfo(@javax.annotation.Nonnull EasingComposeEasingRequest easingComposeEasingRequest) throws ApiException {
@@ -841,7 +841,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.composeEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The composed easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call composeEasingAsync(@javax.annotation.Nonnull EasingComposeEasingRequest easingComposeEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -861,7 +861,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.mirrorEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The mirrored easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mirrorEasingCall(@javax.annotation.Nonnull EasingMirrorEasingRequest easingMirrorEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -930,7 +930,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.mirrorEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The mirrored easing value </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult mirrorEasing(@javax.annotation.Nonnull EasingMirrorEasingRequest easingMirrorEasingRequest) throws ApiException {
@@ -948,7 +948,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.mirrorEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The mirrored easing value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _mirrorEasingWithHttpInfo(@javax.annotation.Nonnull EasingMirrorEasingRequest easingMirrorEasingRequest) throws ApiException {
@@ -968,7 +968,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.mirrorEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The mirrored easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mirrorEasingAsync(@javax.annotation.Nonnull EasingMirrorEasingRequest easingMirrorEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -988,7 +988,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.pingPongEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The ping-ponged easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call pingPongEasingCall(@javax.annotation.Nonnull EasingPingPongEasingRequest easingPingPongEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -1057,7 +1057,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.pingPongEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The ping-ponged easing value </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult pingPongEasing(@javax.annotation.Nonnull EasingPingPongEasingRequest easingPingPongEasingRequest) throws ApiException {
@@ -1075,7 +1075,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.pingPongEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The ping-ponged easing value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _pingPongEasingWithHttpInfo(@javax.annotation.Nonnull EasingPingPongEasingRequest easingPingPongEasingRequest) throws ApiException {
@@ -1095,7 +1095,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.pingPongEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The ping-ponged easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call pingPongEasingAsync(@javax.annotation.Nonnull EasingPingPongEasingRequest easingPingPongEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -1115,7 +1115,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.remapEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The remapped easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call remapEasingCall(@javax.annotation.Nonnull EasingRemapEasingRequest easingRemapEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -1184,7 +1184,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.remapEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The remapped easing value </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult remapEasing(@javax.annotation.Nonnull EasingRemapEasingRequest easingRemapEasingRequest) throws ApiException {
@@ -1202,7 +1202,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.remapEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The remapped easing value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _remapEasingWithHttpInfo(@javax.annotation.Nonnull EasingRemapEasingRequest easingRemapEasingRequest) throws ApiException {
@@ -1222,7 +1222,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.remapEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The remapped easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call remapEasingAsync(@javax.annotation.Nonnull EasingRemapEasingRequest easingRemapEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -1242,7 +1242,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.repeatEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call repeatEasingCall(@javax.annotation.Nonnull EasingRepeatEasingRequest easingRepeatEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -1311,7 +1311,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.repeatEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated easing value </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult repeatEasing(@javax.annotation.Nonnull EasingRepeatEasingRequest easingRepeatEasingRequest) throws ApiException {
@@ -1329,7 +1329,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.repeatEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated easing value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _repeatEasingWithHttpInfo(@javax.annotation.Nonnull EasingRepeatEasingRequest easingRepeatEasingRequest) throws ApiException {
@@ -1349,7 +1349,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.repeatEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call repeatEasingAsync(@javax.annotation.Nonnull EasingRepeatEasingRequest easingRepeatEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -1369,7 +1369,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.reverseEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-reversed easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call reverseEasingCall(@javax.annotation.Nonnull EasingReverseEasingRequest easingReverseEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -1438,7 +1438,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.reverseEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-reversed easing value </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult reverseEasing(@javax.annotation.Nonnull EasingReverseEasingRequest easingReverseEasingRequest) throws ApiException {
@@ -1456,7 +1456,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.reverseEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-reversed easing value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _reverseEasingWithHttpInfo(@javax.annotation.Nonnull EasingReverseEasingRequest easingReverseEasingRequest) throws ApiException {
@@ -1476,7 +1476,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.reverseEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-reversed easing value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call reverseEasingAsync(@javax.annotation.Nonnull EasingReverseEasingRequest easingReverseEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -1496,7 +1496,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.sampleBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The evenly spaced cubic-bezier samples </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call sampleBezierCall(@javax.annotation.Nonnull EasingSampleBezierRequest easingSampleBezierRequest, final ApiCallback _callback) throws ApiException {
@@ -1565,7 +1565,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.sampleBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The evenly spaced cubic-bezier samples </td><td>  -  </td></tr>
      </table>
      */
     public NumberListResult sampleBezier(@javax.annotation.Nonnull EasingSampleBezierRequest easingSampleBezierRequest) throws ApiException {
@@ -1583,7 +1583,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.sampleBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The evenly spaced cubic-bezier samples </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<NumberListResult> _sampleBezierWithHttpInfo(@javax.annotation.Nonnull EasingSampleBezierRequest easingSampleBezierRequest) throws ApiException {
@@ -1603,7 +1603,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.sampleBezier helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The evenly spaced cubic-bezier samples </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call sampleBezierAsync(@javax.annotation.Nonnull EasingSampleBezierRequest easingSampleBezierRequest, final ApiCallback<NumberListResult> _callback) throws ApiException {
@@ -1623,7 +1623,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.sampleEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The evenly spaced easing samples </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call sampleEasingCall(@javax.annotation.Nonnull EasingSampleEasingRequest easingSampleEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -1692,7 +1692,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.sampleEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The evenly spaced easing samples </td><td>  -  </td></tr>
      </table>
      */
     public NumberListResult sampleEasing(@javax.annotation.Nonnull EasingSampleEasingRequest easingSampleEasingRequest) throws ApiException {
@@ -1710,7 +1710,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.sampleEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The evenly spaced easing samples </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<NumberListResult> _sampleEasingWithHttpInfo(@javax.annotation.Nonnull EasingSampleEasingRequest easingSampleEasingRequest) throws ApiException {
@@ -1730,7 +1730,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.sampleEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The evenly spaced easing samples </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call sampleEasingAsync(@javax.annotation.Nonnull EasingSampleEasingRequest easingSampleEasingRequest, final ApiCallback<NumberListResult> _callback) throws ApiException {
@@ -1750,7 +1750,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.staggerEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The stagger offset in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call staggerEasingCall(@javax.annotation.Nonnull EasingStaggerEasingRequest easingStaggerEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -1819,7 +1819,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.staggerEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The stagger offset in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult staggerEasing(@javax.annotation.Nonnull EasingStaggerEasingRequest easingStaggerEasingRequest) throws ApiException {
@@ -1837,7 +1837,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.staggerEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The stagger offset in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _staggerEasingWithHttpInfo(@javax.annotation.Nonnull EasingStaggerEasingRequest easingStaggerEasingRequest) throws ApiException {
@@ -1857,7 +1857,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.staggerEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The stagger offset in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call staggerEasingAsync(@javax.annotation.Nonnull EasingStaggerEasingRequest easingStaggerEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -1877,7 +1877,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.stretchEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value over the remapped subrange </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call stretchEasingCall(@javax.annotation.Nonnull EasingStretchEasingRequest easingStretchEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -1946,7 +1946,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.stretchEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value over the remapped subrange </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult stretchEasing(@javax.annotation.Nonnull EasingStretchEasingRequest easingStretchEasingRequest) throws ApiException {
@@ -1964,7 +1964,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.stretchEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value over the remapped subrange </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _stretchEasingWithHttpInfo(@javax.annotation.Nonnull EasingStretchEasingRequest easingStretchEasingRequest) throws ApiException {
@@ -1984,7 +1984,7 @@ public class EasingAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Easing.stretchEasing helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value over the remapped subrange </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call stretchEasingAsync(@javax.annotation.Nonnull EasingStretchEasingRequest easingStretchEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {

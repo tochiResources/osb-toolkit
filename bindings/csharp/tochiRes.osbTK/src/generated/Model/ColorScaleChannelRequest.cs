@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.scaleChannel&#x60; request.
+    /// Multiply every keyframe of a color channel by a per-component factor.
     /// </summary>
     [DataContract(Name = "ColorScaleChannelRequest")]
     public partial class ColorScaleChannelRequest : IValidatableObject

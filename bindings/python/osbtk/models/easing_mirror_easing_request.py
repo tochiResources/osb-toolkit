@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingMirrorEasingRequest(BaseModel):
     """
-    A `Easing.mirrorEasing` request.
+    Mirror an easing about t = 0.5 while keeping the endpoints fixed.
     """ # noqa: E501
     easing: Easing = Field(description="The easing function.")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")

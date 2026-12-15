@@ -26,9 +26,9 @@ from pydantic_core import to_jsonable_python
 
 class BeatmapTimeRequest(BaseModel):
     """
-    A `Beatmap.*` value query.
+    A timing query against a beatmap model.
     """ # noqa: E501
-    beatmap: Beatmap = Field(description="The beatmap value.")
+    beatmap: Beatmap = Field(description="The beatmap model whose timing is queried.")
     time: Union[StrictFloat, StrictInt] = Field(description="The query time in milliseconds.")
     __properties: ClassVar[List[str]] = ["beatmap", "time"]
 

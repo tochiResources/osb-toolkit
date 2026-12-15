@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineMergeRequest : A `Timeline.merge` request.
+/// TimelineMergeRequest : Overlay another timeline's clips and children onto a timeline.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineMergeRequest {
     /// The other timeline.
@@ -23,7 +23,7 @@ pub struct TimelineMergeRequest {
 }
 
 impl TimelineMergeRequest {
-    /// A `Timeline.merge` request.
+    /// Overlay another timeline's clips and children onto a timeline.
     pub fn new(
         other: models::TimelineTree,
         timeline: models::TimelineTree,

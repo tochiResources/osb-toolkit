@@ -84,7 +84,7 @@ func (c *Media) ExportStoryboard(ctx context.Context, options osbClient.Storyboa
 // ctx: The request context.
 // options: An audio-extraction request (media -> audio file).
 //
-// returns: Acknowledged
+// returns: The audio track was extracted to the requested output path
 func (c *Media) ExtractAudio(ctx context.Context, options osbClient.ExtractAudioOptions) (*http.Response, error) {
 	body := osbtk.NewExtractAudioRequest(options.Input, options.Output)
 	_, resp, err := c.api.ExtractAudio(ctx).ExtractAudioRequest(*body).Execute()

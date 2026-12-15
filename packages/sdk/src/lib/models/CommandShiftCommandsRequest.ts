@@ -22,7 +22,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.shiftCommands` request.
+ * Shift every command's start and end time by a delta in milliseconds.
  * @export
  * @interface CommandShiftCommandsRequest
  */

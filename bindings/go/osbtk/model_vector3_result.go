@@ -21,7 +21,7 @@ var _ MappedNullable = &Vector3Result{}
 
 // Vector3Result A single 3D vector value.
 type Vector3Result struct {
-	// The vector value.
+	// The evaluated 3D vector.
 	Value Vector3 `json:"value"`
 }
 

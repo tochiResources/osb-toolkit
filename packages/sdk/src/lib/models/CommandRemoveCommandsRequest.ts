@@ -29,7 +29,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.removeCommands` request.
+ * Remove commands matching the kind or time range.
  * @export
  * @interface CommandRemoveCommandsRequest
  */

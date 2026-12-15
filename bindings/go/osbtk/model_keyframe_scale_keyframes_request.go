@@ -19,7 +19,7 @@ import (
 // checks if the KeyframeScaleKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeScaleKeyframesRequest{}
 
-// KeyframeScaleKeyframesRequest A `Keyframe.scaleKeyframes` request.
+// KeyframeScaleKeyframesRequest Multiply keyframe values by a scaling factor.
 type KeyframeScaleKeyframesRequest struct {
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`

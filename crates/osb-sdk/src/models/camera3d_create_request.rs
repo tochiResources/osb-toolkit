@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Camera3dCreateRequest : A `Camera3d.create` request.
+/// Camera3dCreateRequest : Create an empty 3D camera value of the requested kind.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Camera3dCreateRequest {
     /// The camera projection (default perspective).
@@ -25,7 +25,7 @@ pub struct Camera3dCreateRequest {
 }
 
 impl Camera3dCreateRequest {
-    /// A `Camera3d.create` request.
+    /// Create an empty 3D camera value of the requested kind.
     pub fn new() -> Camera3dCreateRequest {
         Camera3dCreateRequest { kind: None }
     }

@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Keyframe.mirror&#x60; request.
+    /// Reflect keyframe values about a pivot value.
     /// </summary>
     [DataContract(Name = "KeyframeMirrorRequest")]
     public partial class KeyframeMirrorRequest : IValidatableObject

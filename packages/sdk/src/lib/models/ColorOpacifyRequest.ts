@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.opacify` request.
+ * Increase a color's alpha channel by the given amount.
  * @export
  * @interface ColorOpacifyRequest
  */

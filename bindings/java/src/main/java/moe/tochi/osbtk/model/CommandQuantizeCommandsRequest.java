@@ -51,7 +51,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Command.quantizeCommands&#x60; request.
+ * Round command times and scalar values to the requested steps.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class CommandQuantizeCommandsRequest {

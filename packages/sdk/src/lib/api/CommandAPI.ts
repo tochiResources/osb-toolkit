@@ -108,11 +108,6 @@ import {
     HelperRequestFromJSON,
     HelperRequestToJSON,
 } from '../models/HelperRequest';
-import {
-    type HelperResult,
-    HelperResultFromJSON,
-    HelperResultToJSON,
-} from '../models/HelperResult';
 
 export interface ApiCommandAPIAlignCommandsRequest {
     /**
@@ -425,18 +420,18 @@ export class CommandAPI extends runtime.BaseAPI {
      * Dispatch a raw storyboard command helper by name.
      * Dispatch a raw storyboard command helper by name.
      */
-    protected async _callRaw(requestParameters: ApiCommandAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
+    protected async _callRaw(requestParameters: ApiCommandAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
         const requestOptions = await this._callRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
     }
 
     /**
      * Dispatch a raw storyboard command helper by name.
      * Dispatch a raw storyboard command helper by name.
      */
-    async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
+    async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
         return await response.value();
     }

@@ -260,7 +260,7 @@ export class Media {
      * @param input The input media path.
      * @param output The output audio path (its extension selects the format).
      *
-     * @returns Acknowledged
+     * @returns The audio track was extracted to the requested output path
      */
     async extractAudio(input: string, output: string): Promise<void>;
     /**
@@ -268,7 +268,7 @@ export class Media {
      *
      * @param options An audio-extraction request (media -> audio file).
      *
-     * @returns Acknowledged
+     * @returns The audio track was extracted to the requested output path
      */
     async extractAudio(options: ExtractAudioOptions): Promise<void>;
     /**
@@ -276,7 +276,7 @@ export class Media {
      *
      * @param options An audio-extraction request (media -> audio file).
      *
-     * @returns Acknowledged
+     * @returns The audio track was extracted to the requested output path
      */
     async extractAudio(optionsOrInput?: ExtractAudioOptions | string, output?: string): Promise<void> {
         const options: ExtractAudioOptions = isExtractAudioOptions(optionsOrInput)

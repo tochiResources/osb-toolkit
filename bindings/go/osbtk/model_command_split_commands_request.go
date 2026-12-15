@@ -19,7 +19,7 @@ import (
 // checks if the CommandSplitCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandSplitCommandsRequest{}
 
-// CommandSplitCommandsRequest A `Command.splitCommands` request.
+// CommandSplitCommandsRequest Split commands spanning a time into two linear pieces.
 type CommandSplitCommandsRequest struct {
 	// The split time.
 	At float64 `json:"at"`

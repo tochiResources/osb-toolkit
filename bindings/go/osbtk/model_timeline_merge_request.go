@@ -19,7 +19,7 @@ import (
 // checks if the TimelineMergeRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineMergeRequest{}
 
-// TimelineMergeRequest A `Timeline.merge` request.
+// TimelineMergeRequest Overlay another timeline's clips and children onto a timeline.
 type TimelineMergeRequest struct {
 	// The other timeline.
 	Other TimelineTree `json:"other"`

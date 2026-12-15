@@ -23,7 +23,7 @@ A direct `.osb` export request from raw text.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `text` | `string` | yes | The `.osb` storyboard text to re-export. |
-| `exportSettings` | `ExportSettingsInput | null` | no | The `exportSettings` value. |
+| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings. |
 
 ### `exportStoryboard`
 
@@ -42,7 +42,7 @@ A direct `.osb` export request from a storyboard model.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `storyboard` | `Storyboard` | yes | The storyboard model to export. |
-| `exportSettings` | `ExportSettingsInput | null` | no | The `exportSettings` value. |
+| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings. |
 
 ### `optimizeOsb`
 
@@ -62,7 +62,7 @@ An `.osb` optimization request.
 | --- | --- | --- | --- |
 | `options` | `OptimizeOptionsInput` | yes | The optimization options. |
 | `text` | `string` | yes | The `.osb` storyboard text. |
-| `exportSettings` | `ExportSettingsInput | null` | no | The `exportSettings` value. |
+| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings for the optimized `.osb` text. |
 
 ### `optimizeOsu`
 
@@ -99,4 +99,4 @@ A live-model optimization/export request.
 | --- | --- | --- | --- |
 | `options` | `OptimizeOptionsInput` | yes | The optimization options. |
 | `storyboard` | `Storyboard` | yes | The storyboard model (`Generator.storyboard` shape). |
-| `exportSettings` | `ExportSettingsInput | null` | no | The `exportSettings` value. |
+| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings for the optimized `.osb` text. |

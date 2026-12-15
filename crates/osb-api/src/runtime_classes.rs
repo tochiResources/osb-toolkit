@@ -23,7 +23,7 @@ pub struct DiagnoseBeatmapRequest {
     pub beatmap: Beatmap,
 }
 
-/// A value request carrying a beatmap.
+/// A request that carries a beatmap model for property inspection.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct BeatmapValueRequest {
@@ -36,11 +36,11 @@ pub type BeatmapHitObjectCountResult = ScalarResult;
 /// A diagnostics result.
 pub type DiagnosticsReportResult = DiagnosticReport;
 
-/// A `Beatmap.*` value query.
+/// A timing query against a beatmap model.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct BeatmapTimeRequest {
-    /// The beatmap value.
+    /// The beatmap model whose timing is queried.
     pub beatmap: Beatmap,
     /// The query time in milliseconds.
     pub time: f64,
@@ -55,11 +55,11 @@ pub struct OptionalControlPointResult {
     pub control_point: Option<ControlPoint>,
 }
 
-/// A `ControlPoint.*` value query.
+/// A property query against a control point.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ControlPointValueRequest {
-    /// The control point value.
+    /// The control point whose properties are queried.
     pub control_point: ControlPoint,
 }
 
@@ -89,7 +89,7 @@ pub struct BeatmapsResult {
     pub count: usize,
 }
 
-/// A `Beatmap.difficultyRange` request.
+/// Scale a difficulty setting between min, mid and max across difficulty 0..10.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct DifficultyRangeRequest {

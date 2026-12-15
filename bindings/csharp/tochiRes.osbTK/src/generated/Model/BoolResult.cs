@@ -42,16 +42,16 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BoolResult" /> class.
         /// </summary>
-        /// <param name="value">The value. (required).</param>
+        /// <param name="value">The resulting boolean. (required).</param>
         public BoolResult(bool value = default)
         {
             this.Value = value;
         }
 
         /// <summary>
-        /// The value.
+        /// The resulting boolean.
         /// </summary>
-        /// <value>The value.</value>
+        /// <value>The resulting boolean.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public bool Value { get; set; }
 

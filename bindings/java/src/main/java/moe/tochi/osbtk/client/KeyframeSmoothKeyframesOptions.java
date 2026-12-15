@@ -6,11 +6,11 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Keyframe.smoothKeyframes` request.
+ * Smooth keyframe values with a moving-average window.
  */
 public final class KeyframeSmoothKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     public final Channel2d channel;
     /**
@@ -18,7 +18,7 @@ public final class KeyframeSmoothKeyframesOptions {
      */
     public final List<StoryboardCommand> commands;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     public final StoryboardCommandKind kind;
     /**
@@ -52,7 +52,7 @@ public final class KeyframeSmoothKeyframesOptions {
         private Integer window;
 
         /**
-         * The `channel` value.
+         * The keyframe channel to transform.
          */
         public Builder channel(Channel2d value) {
             this.channel = value;
@@ -68,7 +68,7 @@ public final class KeyframeSmoothKeyframesOptions {
         }
 
         /**
-         * The `kind` value.
+         * The command kind for command-based transforms.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

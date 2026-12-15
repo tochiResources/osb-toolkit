@@ -22,7 +22,7 @@ import {
 } from './Camera3dKind';
 
 /**
- * A `Camera3d.create` request.
+ * Create an empty 3D camera value of the requested kind.
  * @export
  * @interface Camera3dCreateRequest
  */

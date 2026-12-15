@@ -18,7 +18,7 @@ add(options: TimelineAddOptions): TimelineTree
 
 **Options — `TimelineAddOptions`**
 
-A `Timeline.add` request.
+Add a keyframe channel clip to a timeline at a start time.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ allClips(options: TimelineAllClipsOptions): TimelineClipItem[]
 
 **Options — `TimelineAllClipsOptions`**
 
-A `Timeline.allClips` request.
+Return every clip in a timeline tree in shared time coordinates.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ childCount(options: TimelineChildCountOptions): number
 
 **Options — `TimelineChildCountOptions`**
 
-A `Timeline.childCount` request.
+Return the number of direct child timelines.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ clipCount(options: TimelineClipCountOptions): number
 
 **Options — `TimelineClipCountOptions`**
 
-A `Timeline.clipCount` request.
+Return the total number of clips across a timeline tree.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ duration(options: TimelineDurationOptions): number
 
 **Options — `TimelineDurationOptions`**
 
-A `Timeline.duration` request.
+Return a timeline tree's latest clip end time.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ flush(options: TimelineFlushOptions): TimelineTree
 
 **Options — `TimelineFlushOptions`**
 
-A `Timeline.flush` request.
+Flatten a timeline tree and resolve every clip to absolute time.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -142,12 +142,12 @@ group(options: TimelineGroupOptions): TimelineTree
 
 **Options — `TimelineGroupOptions`**
 
-A `Timeline.group` request.
+Add a child timeline group and return the updated timeline.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `timeline` | `TimelineTree` | yes | The timeline tree. |
-| `child` | `TimelineTree | null` | no | The `child` value. |
+| `child` | `TimelineTree | null` | no | The child timeline to group. |
 
 ### `merge`
 
@@ -160,7 +160,7 @@ merge(options: TimelineMergeOptions): TimelineTree
 
 **Options — `TimelineMergeOptions`**
 
-A `Timeline.merge` request.
+Overlay another timeline's clips and children onto a timeline.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -188,7 +188,7 @@ repeat(options: TimelineRepeatOptions): TimelineTree
 
 **Options — `TimelineRepeatOptions`**
 
-A `Timeline.repeat` request.
+Tile a timeline several times, optionally ping-ponging alternate copies.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -209,7 +209,7 @@ reverse(options: TimelineReverseOptions): TimelineTree
 
 **Options — `TimelineReverseOptions`**
 
-A `Timeline.reverse` request.
+Reverse a timeline in time about a start and end time.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -229,7 +229,7 @@ scale(options: TimelineScaleOptions): TimelineTree
 
 **Options — `TimelineScaleOptions`**
 
-A `Timeline.scale` request.
+Scale a timeline in time about an anchor by a factor.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -248,7 +248,7 @@ shift(options: TimelineShiftOptions): TimelineTree
 
 **Options — `TimelineShiftOptions`**
 
-A `Timeline.shift` request.
+Shift a timeline and its children by a delta in milliseconds.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -267,7 +267,7 @@ slice(options: TimelineSliceOptions): TimelineTree
 
 **Options — `TimelineSliceOptions`**
 
-A `Timeline.slice` request.
+Extract a sub-timeline over a time range and rebase it to zero.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -286,7 +286,7 @@ stagger(options: TimelineStaggerOptions): TimelineTree
 
 **Options — `TimelineStaggerOptions`**
 
-A `Timeline.stagger` request.
+Offset each clip in a timeline by an index times a step.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -304,7 +304,7 @@ timeRange(options: TimelineTimeRangeOptions): TimeRangeResult | null
 
 **Options — `TimelineTimeRangeOptions`**
 
-A `Timeline.timeRange` request.
+Return a timeline's occupied start and end time, or null when empty.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

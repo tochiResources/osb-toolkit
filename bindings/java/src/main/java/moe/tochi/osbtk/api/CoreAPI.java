@@ -91,7 +91,7 @@ public class CoreAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The eased value </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call applyEasingCall(@javax.annotation.Nonnull ApplyEasingRequest applyEasingRequest, final ApiCallback _callback) throws ApiException {
@@ -160,7 +160,7 @@ public class CoreAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The eased value </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult applyEasing(@javax.annotation.Nonnull ApplyEasingRequest applyEasingRequest) throws ApiException {
@@ -178,7 +178,7 @@ public class CoreAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The eased value </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _applyEasingWithHttpInfo(@javax.annotation.Nonnull ApplyEasingRequest applyEasingRequest) throws ApiException {
@@ -198,7 +198,7 @@ public class CoreAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The eased value </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call applyEasingAsync(@javax.annotation.Nonnull ApplyEasingRequest applyEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
@@ -218,7 +218,7 @@ public class CoreAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The eased value (named easing or cubic-bezier) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; for the named or cubic-bezier easing </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call easingValueCall(@javax.annotation.Nonnull EasingValueRequest easingValueRequest, final ApiCallback _callback) throws ApiException {
@@ -287,7 +287,7 @@ public class CoreAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The eased value (named easing or cubic-bezier) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; for the named or cubic-bezier easing </td><td>  -  </td></tr>
      </table>
      */
     public EasingResult easingValue(@javax.annotation.Nonnull EasingValueRequest easingValueRequest) throws ApiException {
@@ -305,7 +305,7 @@ public class CoreAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The eased value (named easing or cubic-bezier) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; for the named or cubic-bezier easing </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<EasingResult> _easingValueWithHttpInfo(@javax.annotation.Nonnull EasingValueRequest easingValueRequest) throws ApiException {
@@ -325,7 +325,7 @@ public class CoreAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The eased value (named easing or cubic-bezier) </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; for the named or cubic-bezier easing </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call easingValueAsync(@javax.annotation.Nonnull EasingValueRequest easingValueRequest, final ApiCallback<EasingResult> _callback) throws ApiException {

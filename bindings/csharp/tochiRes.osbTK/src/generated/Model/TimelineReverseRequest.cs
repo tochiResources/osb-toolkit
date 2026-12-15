@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.reverse&#x60; request.
+    /// Reverse a timeline in time about a start and end time.
     /// </summary>
     [DataContract(Name = "TimelineReverseRequest")]
     public partial class TimelineReverseRequest : IValidatableObject

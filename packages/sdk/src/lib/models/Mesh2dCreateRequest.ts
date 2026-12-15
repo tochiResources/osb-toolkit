@@ -22,7 +22,7 @@ import {
 } from './OsbOrigin';
 
 /**
- * A `Mesh2d.create` request.
+ * Create a 2D mesh node with optional texture, origin and bitmap size.
  * @export
  * @interface Mesh2dCreateRequest
  */

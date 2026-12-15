@@ -19,7 +19,7 @@ import (
 // checks if the ColorRandomizeRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorRandomizeRequest{}
 
-// ColorRandomizeRequest A `Color.randomize` request.
+// ColorRandomizeRequest Jitter a color's components within seeded per-component ranges in the chosen space.
 type ColorRandomizeRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

@@ -25,7 +25,7 @@ pub struct StoryboardCommand {
     /// The easing function.
     #[serde(rename = "easing")]
     pub easing: models::Easing,
-    /// The end value.
+    /// The value at the command end time.
     #[serde(rename = "end")]
     pub end: Box<models::CommandValue>,
     /// The end time in milliseconds.
@@ -34,7 +34,7 @@ pub struct StoryboardCommand {
     /// The command kind.
     #[serde(rename = "kind")]
     pub kind: models::StoryboardCommandKind,
-    /// The start value.
+    /// The value at the command start time.
     #[serde(rename = "start")]
     pub start: Box<models::CommandValue>,
     /// The start time in milliseconds.

@@ -42,16 +42,16 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="EasingResult" /> class.
         /// </summary>
-        /// <param name="value">The eased value. (required).</param>
+        /// <param name="value">The eased progress at the requested time. (required).</param>
         public EasingResult(double value = default)
         {
             this.Value = value;
         }
 
         /// <summary>
-        /// The eased value.
+        /// The eased progress at the requested time.
         /// </summary>
-        /// <value>The eased value.</value>
+        /// <value>The eased progress at the requested time.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public double Value { get; set; }
 

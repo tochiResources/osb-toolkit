@@ -22,7 +22,7 @@ import {
 } from './Node2dInput';
 
 /**
- * A `Node2d.addChild` request.
+ * Append a child node to a 2D group node and return the updated node.
  * @export
  * @interface Node2dAddChildRequest
  */

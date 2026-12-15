@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineSliceRequest(BaseModel):
     """
-    A `Timeline.slice` request.
+    Extract a sub-timeline over a time range and rebase it to zero.
     """ # noqa: E501
     end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The slice end.")
     start: Union[StrictFloat, StrictInt] = Field(description="The slice start.")

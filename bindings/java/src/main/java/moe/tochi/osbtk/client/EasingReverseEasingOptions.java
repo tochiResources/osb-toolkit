@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Easing;
 import java.util.List;
 
 /**
- * A `Easing.reverseEasing` request.
+ * Time-reverse an easing function while keeping the endpoints fixed.
  */
 public final class EasingReverseEasingOptions {
     /**

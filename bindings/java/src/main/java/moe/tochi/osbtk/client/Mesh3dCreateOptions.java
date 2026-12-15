@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Mesh3d.create` request.
+ * Create a 3D mesh node with optional name, texture, origin and bitmap size.
  */
 public final class Mesh3dCreateOptions {
     /**

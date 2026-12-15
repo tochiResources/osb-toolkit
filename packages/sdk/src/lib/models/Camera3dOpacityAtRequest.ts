@@ -22,7 +22,7 @@ import {
 } from './Camera3dState';
 
 /**
- * A `Camera3d.opacityAt` request.
+ * Evaluate the camera's near/far distance fade opacity at a depth.
  * @export
  * @interface Camera3dOpacityAtRequest
  */

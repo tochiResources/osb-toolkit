@@ -25,7 +25,7 @@ from pydantic_core import to_jsonable_python
 
 class Mesh3dCreateRequest(BaseModel):
     """
-    A `Mesh3d.create` request.
+    Create a 3D mesh node with optional name, texture, origin and bitmap size.
     """ # noqa: E501
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     __properties: ClassVar[List[str]] = ["name"]

@@ -27,7 +27,7 @@ class EasingResult(BaseModel):
     """
     An easing function applied to a normalized time.
     """ # noqa: E501
-    value: Union[StrictFloat, StrictInt] = Field(description="The eased value.")
+    value: Union[StrictFloat, StrictInt] = Field(description="The eased progress at the requested time.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

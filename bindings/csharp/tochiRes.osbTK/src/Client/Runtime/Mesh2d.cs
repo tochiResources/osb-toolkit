@@ -55,7 +55,7 @@ public sealed class Mesh2d
     /// </summary>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="Name">A label for debugging.</param>
-    /// <param name="Origin">The `origin` value.</param>
+    /// <param name="Origin">The texture anchor origin.</param>
     /// <returns>A new 2D mesh node</returns>
     public Model.Node2dInput Create(List<double> BitmapSize, string Name, Model.OsbOrigin? Origin) =>
         this.Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin });
@@ -65,7 +65,7 @@ public sealed class Mesh2d
     /// </summary>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="Name">A label for debugging.</param>
-    /// <param name="Origin">The `origin` value.</param>
+    /// <param name="Origin">The texture anchor origin.</param>
     /// <param name="TexturePath">The default texture path.</param>
     /// <returns>A new 2D mesh node</returns>
     public Model.Node2dInput Create(List<double> BitmapSize, string Name, Model.OsbOrigin? Origin, string TexturePath) =>
@@ -74,7 +74,7 @@ public sealed class Mesh2d
     /// <summary>
     /// Create a 2D mesh node with optional texture, origin and bitmap size.
     /// </summary>
-    /// <param name="options">A `Mesh2d.create` request.</param>
+    /// <param name="options">Create a 2D mesh node with optional texture, origin and bitmap size.</param>
     /// <returns>A new 2D mesh node</returns>
     public Model.Node2dInput Create(Mesh2dCreateOptions options) => api.Create(new Model.Mesh2dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
 }

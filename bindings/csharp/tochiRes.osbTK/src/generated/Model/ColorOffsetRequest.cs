@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.offset&#x60; request.
+    /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
     /// </summary>
     [DataContract(Name = "ColorOffsetRequest")]
     public partial class ColorOffsetRequest : IValidatableObject

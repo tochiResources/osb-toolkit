@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.group` request.
+ * Add a child timeline group and return the updated timeline.
  * @export
  * @interface TimelineGroupRequest
  */

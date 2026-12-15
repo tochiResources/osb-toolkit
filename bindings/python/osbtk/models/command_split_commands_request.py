@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandSplitCommandsRequest(BaseModel):
     """
-    A `Command.splitCommands` request.
+    Split commands spanning a time into two linear pieces.
     """ # noqa: E501
     at: Union[StrictFloat, StrictInt] = Field(description="The split time.")
     commands: List[StoryboardCommand] = Field(description="The input commands.")

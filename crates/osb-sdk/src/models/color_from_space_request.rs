@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorFromSpaceRequest : A `Color.fromSpace` request.
+/// ColorFromSpaceRequest : Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorFromSpaceRequest {
     /// The color space (default `rgb`).
@@ -28,7 +28,7 @@ pub struct ColorFromSpaceRequest {
 }
 
 impl ColorFromSpaceRequest {
-    /// A `Color.fromSpace` request.
+    /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
     pub fn new(value: Vec<f64>) -> ColorFromSpaceRequest {
         ColorFromSpaceRequest { space: None, value }
     }

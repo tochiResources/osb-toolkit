@@ -43,7 +43,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="Keyframe1" /> class.
         /// </summary>
         /// <param name="time">The keyframe time in milliseconds. (required).</param>
-        /// <param name="value">The value. (required).</param>
+        /// <param name="value">The scalar keyframe value. (required).</param>
         public Keyframe1(double time = default, double value = default)
         {
             this.Time = time;
@@ -58,9 +58,9 @@ namespace tochiRes.osbTK.Model
         public double Time { get; set; }
 
         /// <summary>
-        /// The value.
+        /// The scalar keyframe value.
         /// </summary>
-        /// <value>The value.</value>
+        /// <value>The scalar keyframe value.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public double Value { get; set; }
 

@@ -684,7 +684,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.adjustHue helper result",
+            "description": "The color with its HSL hue rotated",
             "content": {
               "application/json": {
                 "schema": {
@@ -716,7 +716,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.apply helper result",
+            "description": "The color after applying the named operation",
             "content": {
               "application/json": {
                 "schema": {
@@ -748,7 +748,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.applyChannel helper result",
+            "description": "The color channel after applying the named operation to every keyframe",
             "content": {
               "application/json": {
                 "schema": {
@@ -780,7 +780,7 @@
         },
         "responses": {
           "200": {
-            "description": "The color helper result",
+            "description": "The color, color channel, or component tuple returned by the invoked color helper",
             "content": {
               "application/json": {
                 "schema": {
@@ -812,7 +812,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.complement helper result",
+            "description": "The complementary color, 180 degrees around the hue wheel",
             "content": {
               "application/json": {
                 "schema": {
@@ -844,7 +844,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.darken helper result",
+            "description": "The color with its HSL lightness reduced",
             "content": {
               "application/json": {
                 "schema": {
@@ -876,7 +876,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.desaturate helper result",
+            "description": "The color with its HSL saturation reduced",
             "content": {
               "application/json": {
                 "schema": {
@@ -908,7 +908,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.fade helper result",
+            "description": "The color with alpha set to the requested value",
             "content": {
               "application/json": {
                 "schema": {
@@ -940,7 +940,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.fadeIn helper result",
+            "description": "The color with raised alpha",
             "content": {
               "application/json": {
                 "schema": {
@@ -972,7 +972,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.fadeOut helper result",
+            "description": "The color with lowered alpha",
             "content": {
               "application/json": {
                 "schema": {
@@ -1004,7 +1004,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.fromSpace helper result",
+            "description": "The color converted from the requested color space",
             "content": {
               "application/json": {
                 "schema": {
@@ -1036,7 +1036,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.gradient helper result",
+            "description": "The color sampled from the gradient at the requested time",
             "content": {
               "application/json": {
                 "schema": {
@@ -1068,7 +1068,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.gradientChannel helper result",
+            "description": "The color channel sampled from the gradient over the requested range",
             "content": {
               "application/json": {
                 "schema": {
@@ -1100,7 +1100,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.grayscale helper result",
+            "description": "The color with HSL saturation removed",
             "content": {
               "application/json": {
                 "schema": {
@@ -1132,7 +1132,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.invert helper result",
+            "description": "The color with RGB channels inverted",
             "content": {
               "application/json": {
                 "schema": {
@@ -1164,7 +1164,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.lighten helper result",
+            "description": "The color with its HSL lightness raised",
             "content": {
               "application/json": {
                 "schema": {
@@ -1196,7 +1196,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.mix helper result",
+            "description": "The blended color",
             "content": {
               "application/json": {
                 "schema": {
@@ -1228,7 +1228,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.offset helper result",
+            "description": "The color with the component delta applied",
             "content": {
               "application/json": {
                 "schema": {
@@ -1260,7 +1260,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.offsetChannel helper result",
+            "description": "The color channel with the delta applied to every keyframe",
             "content": {
               "application/json": {
                 "schema": {
@@ -1292,7 +1292,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.opacify helper result",
+            "description": "The color with increased alpha",
             "content": {
               "application/json": {
                 "schema": {
@@ -1324,7 +1324,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.randomize helper result",
+            "description": "The color with seeded jitter applied",
             "content": {
               "application/json": {
                 "schema": {
@@ -1356,7 +1356,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.randomizeChannel helper result",
+            "description": "The color channel with seeded jitter applied to every keyframe",
             "content": {
               "application/json": {
                 "schema": {
@@ -1388,7 +1388,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.rotateHue helper result",
+            "description": "The color with its HSL hue rotated",
             "content": {
               "application/json": {
                 "schema": {
@@ -1420,7 +1420,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.saturate helper result",
+            "description": "The color with its HSL saturation raised",
             "content": {
               "application/json": {
                 "schema": {
@@ -1452,7 +1452,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.scale helper result",
+            "description": "The color with the component factors applied",
             "content": {
               "application/json": {
                 "schema": {
@@ -1484,7 +1484,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.scaleChannel helper result",
+            "description": "The color channel with the factors applied to every keyframe",
             "content": {
               "application/json": {
                 "schema": {
@@ -1516,7 +1516,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.setComponent helper result",
+            "description": "The color with the selected component replaced",
             "content": {
               "application/json": {
                 "schema": {
@@ -1548,7 +1548,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.shade helper result",
+            "description": "The color mixed toward black",
             "content": {
               "application/json": {
                 "schema": {
@@ -1580,7 +1580,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.tint helper result",
+            "description": "The color mixed toward white",
             "content": {
               "application/json": {
                 "schema": {
@@ -1612,7 +1612,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.toSpace helper result",
+            "description": "The color components in the requested color space",
             "content": {
               "application/json": {
                 "schema": {
@@ -1644,7 +1644,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.transparentize helper result",
+            "description": "The color with decreased alpha",
             "content": {
               "application/json": {
                 "schema": {
@@ -1676,7 +1676,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Color.withAlpha helper result",
+            "description": "The color with alpha set to the requested value",
             "content": {
               "application/json": {
                 "schema": {
@@ -1708,7 +1708,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.alignCommands helper result",
+            "description": "The command list aligned to the beat grid and value step",
             "content": {
               "application/json": {
                 "schema": {
@@ -1740,7 +1740,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.applyBezier helper result",
+            "description": "The command list re-eased with the cubic-bezier curve",
             "content": {
               "application/json": {
                 "schema": {
@@ -1772,7 +1772,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.applyEasing helper result",
+            "description": "The command list re-eased across the requested spans",
             "content": {
               "application/json": {
                 "schema": {
@@ -1804,11 +1804,11 @@
         },
         "responses": {
           "200": {
-            "description": "The command helper result",
+            "description": "The transformed command list",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -1836,7 +1836,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.duplicateCommands helper result",
+            "description": "The command list with duplicated copies appended",
             "content": {
               "application/json": {
                 "schema": {
@@ -1868,7 +1868,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.filterCommands helper result",
+            "description": "The command list after filtering matches",
             "content": {
               "application/json": {
                 "schema": {
@@ -1900,7 +1900,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.flattenCommands helper result",
+            "description": "The commands flattened to a constant value or mode",
             "content": {
               "application/json": {
                 "schema": {
@@ -1932,7 +1932,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.mapCommands helper result",
+            "description": "The command list with scalar values mapped",
             "content": {
               "application/json": {
                 "schema": {
@@ -1964,7 +1964,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.mergeCommands helper result",
+            "description": "The command list with adjacent compatible commands merged",
             "content": {
               "application/json": {
                 "schema": {
@@ -1996,7 +1996,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.quantizeCommands helper result",
+            "description": "The command list quantized in time and value",
             "content": {
               "application/json": {
                 "schema": {
@@ -2028,7 +2028,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.randomizeCommands helper result",
+            "description": "The command list with seeded value jitter applied",
             "content": {
               "application/json": {
                 "schema": {
@@ -2060,7 +2060,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.removeCommands helper result",
+            "description": "The command list with matching commands removed",
             "content": {
               "application/json": {
                 "schema": {
@@ -2092,7 +2092,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.reverseCommands helper result",
+            "description": "The reversed command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -2124,7 +2124,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.scaleCommands helper result",
+            "description": "The commands with times scaled around the anchor",
             "content": {
               "application/json": {
                 "schema": {
@@ -2156,7 +2156,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.selectCommands helper result",
+            "description": "The commands matching the kind and time filter",
             "content": {
               "application/json": {
                 "schema": {
@@ -2188,7 +2188,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.setEasing helper result",
+            "description": "The command list with the easing updated",
             "content": {
               "application/json": {
                 "schema": {
@@ -2220,7 +2220,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.shiftCommands helper result",
+            "description": "The commands with start and end times shifted",
             "content": {
               "application/json": {
                 "schema": {
@@ -2252,7 +2252,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Command.splitCommands helper result",
+            "description": "The command list split at the requested time",
             "content": {
               "application/json": {
                 "schema": {
@@ -2348,7 +2348,7 @@
         },
         "responses": {
           "200": {
-            "description": "The eased value",
+            "description": "The eased value at `t`",
             "content": {
               "application/json": {
                 "schema": {
@@ -2380,7 +2380,7 @@
         },
         "responses": {
           "200": {
-            "description": "The eased value (named easing or cubic-bezier)",
+            "description": "The eased value at `t` for the named or cubic-bezier easing",
             "content": {
               "application/json": {
                 "schema": {
@@ -3170,7 +3170,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.amplifyBezier helper result",
+            "description": "The amplified cubic-bezier easing value at `t`",
             "content": {
               "application/json": {
                 "schema": {
@@ -3202,7 +3202,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.amplifyEasing helper result",
+            "description": "The amplified easing value",
             "content": {
               "application/json": {
                 "schema": {
@@ -3234,7 +3234,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.bezierValue helper result",
+            "description": "The cubic-bezier easing value at `t`",
             "content": {
               "application/json": {
                 "schema": {
@@ -3266,7 +3266,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.blendEasing helper result",
+            "description": "The blended easing value",
             "content": {
               "application/json": {
                 "schema": {
@@ -3298,7 +3298,7 @@
         },
         "responses": {
           "200": {
-            "description": "The easing helper result",
+            "description": "The scalar easing value or sample list returned by the invoked easing helper",
             "content": {
               "application/json": {
                 "schema": {
@@ -3330,7 +3330,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.composeEasing helper result",
+            "description": "The composed easing value",
             "content": {
               "application/json": {
                 "schema": {
@@ -3362,7 +3362,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.mirrorEasing helper result",
+            "description": "The mirrored easing value",
             "content": {
               "application/json": {
                 "schema": {
@@ -3394,7 +3394,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.pingPongEasing helper result",
+            "description": "The ping-ponged easing value",
             "content": {
               "application/json": {
                 "schema": {
@@ -3426,7 +3426,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.remapEasing helper result",
+            "description": "The remapped easing value",
             "content": {
               "application/json": {
                 "schema": {
@@ -3458,7 +3458,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.repeatEasing helper result",
+            "description": "The repeated easing value",
             "content": {
               "application/json": {
                 "schema": {
@@ -3490,7 +3490,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.reverseEasing helper result",
+            "description": "The time-reversed easing value",
             "content": {
               "application/json": {
                 "schema": {
@@ -3522,7 +3522,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.sampleBezier helper result",
+            "description": "The evenly spaced cubic-bezier samples",
             "content": {
               "application/json": {
                 "schema": {
@@ -3554,7 +3554,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.sampleEasing helper result",
+            "description": "The evenly spaced easing samples",
             "content": {
               "application/json": {
                 "schema": {
@@ -3586,7 +3586,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.staggerEasing helper result",
+            "description": "The stagger offset in milliseconds",
             "content": {
               "application/json": {
                 "schema": {
@@ -3618,7 +3618,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Easing.stretchEasing helper result",
+            "description": "The eased value over the remapped subrange",
             "content": {
               "application/json": {
                 "schema": {
@@ -3650,7 +3650,7 @@
         },
         "responses": {
           "200": {
-            "description": "The shared motion-graphics helper's result",
+            "description": "The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper",
             "content": {
               "application/json": {
                 "schema": {
@@ -3682,11 +3682,11 @@
         },
         "responses": {
           "200": {
-            "description": "The helper's result (a command list or scalar)",
+            "description": "The transformed command list",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -3714,7 +3714,7 @@
         },
         "responses": {
           "200": {
-            "description": "The helper's result (a keyframe channel or vectors)",
+            "description": "The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper",
             "content": {
               "application/json": {
                 "schema": {
@@ -3874,7 +3874,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.alignKeyframes helper result",
+            "description": "The aligned keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -3906,7 +3906,7 @@
         },
         "responses": {
           "200": {
-            "description": "The keyframe helper result",
+            "description": "The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper",
             "content": {
               "application/json": {
                 "schema": {
@@ -3938,7 +3938,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.easeKeyframes helper result",
+            "description": "The re-eased keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -3970,7 +3970,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.flatten helper result",
+            "description": "The flattened keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4002,7 +4002,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.loopKeyframes helper result",
+            "description": "The looped keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4034,7 +4034,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.mergeKeyframes helper result",
+            "description": "The merged keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4066,7 +4066,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.mirror helper result",
+            "description": "The mirrored keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4098,7 +4098,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.offsetKeyframes helper result",
+            "description": "The offset keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4130,7 +4130,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.pulse helper result",
+            "description": "The generated pulse channel",
             "content": {
               "application/json": {
                 "schema": {
@@ -4162,7 +4162,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.randomize helper result",
+            "description": "The randomized keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4194,7 +4194,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.repeatKeyframes helper result",
+            "description": "The repeated keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4226,7 +4226,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.resampleKeyframes helper result",
+            "description": "The resampled keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4258,7 +4258,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.reverseKeyframes helper result",
+            "description": "The reversed keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4290,7 +4290,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.scaleKeyframes helper result",
+            "description": "The scaled keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4322,7 +4322,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.scatter helper result",
+            "description": "The seeded scattered 3D points",
             "content": {
               "application/json": {
                 "schema": {
@@ -4354,7 +4354,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.simplifyKeyframes helper result",
+            "description": "The simplified keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4386,7 +4386,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.smoothKeyframes helper result",
+            "description": "The smoothed keyframe channel or command list",
             "content": {
               "application/json": {
                 "schema": {
@@ -4418,7 +4418,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Keyframe.stagger helper result",
+            "description": "The stagger offset in milliseconds",
             "content": {
               "application/json": {
                 "schema": {
@@ -4642,7 +4642,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The audio track was extracted to the requested output path",
             "content": {
               "application/json": {
                 "schema": {
@@ -5442,7 +5442,7 @@
         },
         "responses": {
           "200": {
-            "description": "The origin helper result",
+            "description": "The vector or boolean returned by the invoked origin helper",
             "content": {
               "application/json": {
                 "schema": {
@@ -5474,7 +5474,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Origin.getOriginVector helper result",
+            "description": "The anchor offset vector for the origin",
             "content": {
               "application/json": {
                 "schema": {
@@ -5506,7 +5506,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Origin.inScreenBounds helper result",
+            "description": "Whether the sampled sprite bounds intersect the screen",
             "content": {
               "application/json": {
                 "schema": {
@@ -5538,7 +5538,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Origin.resolveAnchor helper result",
+            "description": "The resolved 2D anchor point",
             "content": {
               "application/json": {
                 "schema": {
@@ -5570,7 +5570,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Origin.resolveAnchor3d helper result",
+            "description": "The resolved 3D anchor point",
             "content": {
               "application/json": {
                 "schema": {
@@ -6488,7 +6488,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.add helper result",
+            "description": "The timeline with the clip added",
             "content": {
               "application/json": {
                 "schema": {
@@ -6520,7 +6520,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.allClips helper result",
+            "description": "Every timeline clip in shared time coordinates",
             "content": {
               "application/json": {
                 "schema": {
@@ -6552,7 +6552,7 @@
         },
         "responses": {
           "200": {
-            "description": "The timeline helper result",
+            "description": "The timeline tree, duration, time range, or clip list returned by the invoked timeline helper",
             "content": {
               "application/json": {
                 "schema": {
@@ -6584,7 +6584,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.childCount helper result",
+            "description": "The number of direct child timelines",
             "content": {
               "application/json": {
                 "schema": {
@@ -6616,7 +6616,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.clipCount helper result",
+            "description": "The total number of clips in the timeline tree",
             "content": {
               "application/json": {
                 "schema": {
@@ -6648,7 +6648,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.duration helper result",
+            "description": "The latest clip end time in milliseconds",
             "content": {
               "application/json": {
                 "schema": {
@@ -6680,7 +6680,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.flush helper result",
+            "description": "The flattened timeline tree with absolute clip times",
             "content": {
               "application/json": {
                 "schema": {
@@ -6712,7 +6712,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.group helper result",
+            "description": "The timeline with the child group added",
             "content": {
               "application/json": {
                 "schema": {
@@ -6744,7 +6744,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.merge helper result",
+            "description": "The timeline with the other tree overlaid",
             "content": {
               "application/json": {
                 "schema": {
@@ -6776,7 +6776,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.new helper result",
+            "description": "An empty timeline tree",
             "content": {
               "application/json": {
                 "schema": {
@@ -6808,7 +6808,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.repeat helper result",
+            "description": "The repeated timeline tree",
             "content": {
               "application/json": {
                 "schema": {
@@ -6840,7 +6840,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.reverse helper result",
+            "description": "The time-reversed timeline tree",
             "content": {
               "application/json": {
                 "schema": {
@@ -6872,7 +6872,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.scale helper result",
+            "description": "The time-scaled timeline tree",
             "content": {
               "application/json": {
                 "schema": {
@@ -6904,7 +6904,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.shift helper result",
+            "description": "The shifted timeline tree",
             "content": {
               "application/json": {
                 "schema": {
@@ -6936,7 +6936,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.slice helper result",
+            "description": "The sliced sub-timeline rebased to zero",
             "content": {
               "application/json": {
                 "schema": {
@@ -6968,7 +6968,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.stagger helper result",
+            "description": "The staggered timeline tree",
             "content": {
               "application/json": {
                 "schema": {
@@ -7000,7 +7000,7 @@
         },
         "responses": {
           "200": {
-            "description": "The Timeline.timeRange helper result",
+            "description": "The occupied start and end time, or `null` when empty",
             "content": {
               "application/json": {
                 "schema": {
@@ -7288,7 +7288,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The dependency was registered for host watching",
             "content": {
               "application/json": {
                 "schema": {
@@ -7398,7 +7398,7 @@
         "operationId": "Generator.beginTransaction",
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The storyboard snapshot was recorded for rollback",
             "content": {
               "application/json": {
                 "schema": {
@@ -7592,7 +7592,7 @@
         },
         "responses": {
           "200": {
-            "description": "The new group handle",
+            "description": "The created group handle",
             "content": {
               "application/json": {
                 "schema": {
@@ -7624,7 +7624,7 @@
         },
         "responses": {
           "200": {
-            "description": "The layer handle",
+            "description": "The created layer handle",
             "content": {
               "application/json": {
                 "schema": {
@@ -8062,7 +8062,7 @@
         },
         "responses": {
           "200": {
-            "description": "The layer handle",
+            "description": "The resolved layer handle",
             "content": {
               "application/json": {
                 "schema": {
@@ -8244,7 +8244,7 @@
         },
         "responses": {
           "200": {
-            "description": "The layer handle",
+            "description": "The resolved layer handle",
             "content": {
               "application/json": {
                 "schema": {
@@ -8404,7 +8404,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The line was appended to the generator log",
             "content": {
               "application/json": {
                 "schema": {
@@ -8694,7 +8694,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The generator log text was replaced",
             "content": {
               "application/json": {
                 "schema": {
@@ -8856,7 +8856,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The depth index was recorded on the group",
             "content": {
               "application/json": {
                 "schema": {
@@ -8888,7 +8888,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The group was moved to the requested osu! layer",
             "content": {
               "application/json": {
                 "schema": {
@@ -8984,7 +8984,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The transform command was appended to the group",
             "content": {
               "application/json": {
                 "schema": {
@@ -9080,7 +9080,7 @@
         },
         "responses": {
           "200": {
-            "description": "The new animation handle",
+            "description": "The new animation handle inside the group",
             "content": {
               "application/json": {
                 "schema": {
@@ -9112,7 +9112,7 @@
         },
         "responses": {
           "200": {
-            "description": "The new group handle",
+            "description": "The created nested group handle under the layer or group",
             "content": {
               "application/json": {
                 "schema": {
@@ -9144,7 +9144,7 @@
         },
         "responses": {
           "200": {
-            "description": "The new sample handle",
+            "description": "The new sample handle inside the group",
             "content": {
               "application/json": {
                 "schema": {
@@ -9176,7 +9176,7 @@
         },
         "responses": {
           "200": {
-            "description": "The new sprite handle",
+            "description": "The new sprite handle inside the group",
             "content": {
               "application/json": {
                 "schema": {
@@ -9400,7 +9400,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The group was moved to draw below its siblings",
             "content": {
               "application/json": {
                 "schema": {
@@ -9432,7 +9432,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The group was moved to draw above its siblings",
             "content": {
               "application/json": {
                 "schema": {
@@ -9464,7 +9464,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The group reverse-depth flag was updated",
             "content": {
               "application/json": {
                 "schema": {
@@ -9656,7 +9656,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The depth index was recorded on the layer or group",
             "content": {
               "application/json": {
                 "schema": {
@@ -9688,7 +9688,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The layer or group was moved to the requested osu! layer",
             "content": {
               "application/json": {
                 "schema": {
@@ -9720,7 +9720,7 @@
         },
         "responses": {
           "200": {
-            "description": "The new animation handle",
+            "description": "The new animation handle on the layer or group",
             "content": {
               "application/json": {
                 "schema": {
@@ -9752,7 +9752,7 @@
         },
         "responses": {
           "200": {
-            "description": "The new group handle",
+            "description": "The created group handle inside the parent group",
             "content": {
               "application/json": {
                 "schema": {
@@ -9784,7 +9784,7 @@
         },
         "responses": {
           "200": {
-            "description": "The new sample handle",
+            "description": "The new sample handle on the layer or group",
             "content": {
               "application/json": {
                 "schema": {
@@ -9816,7 +9816,7 @@
         },
         "responses": {
           "200": {
-            "description": "The new sprite handle",
+            "description": "The new sprite handle on the layer or group",
             "content": {
               "application/json": {
                 "schema": {
@@ -9976,7 +9976,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The layer or group was moved to draw below its siblings",
             "content": {
               "application/json": {
                 "schema": {
@@ -10008,7 +10008,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The layer or group was moved to draw above its siblings",
             "content": {
               "application/json": {
                 "schema": {
@@ -10040,7 +10040,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The layer or group reverse-depth flag was updated",
             "content": {
               "application/json": {
                 "schema": {
@@ -10136,7 +10136,7 @@
         },
         "responses": {
           "200": {
-            "description": "The new sample handle",
+            "description": "The created sample handle",
             "content": {
               "application/json": {
                 "schema": {
@@ -10200,7 +10200,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The sample excluded flag was updated",
             "content": {
               "application/json": {
                 "schema": {
@@ -10328,7 +10328,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The command was appended to the sprite",
             "content": {
               "application/json": {
                 "schema": {
@@ -10424,7 +10424,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The active loop or trigger group was closed",
             "content": {
               "application/json": {
                 "schema": {
@@ -10552,7 +10552,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The sprite excluded flag was updated",
             "content": {
               "application/json": {
                 "schema": {
@@ -10616,7 +10616,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The sprite display name was updated",
             "content": {
               "application/json": {
                 "schema": {
@@ -10648,7 +10648,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The loop group was started on the sprite",
             "content": {
               "application/json": {
                 "schema": {
@@ -10680,7 +10680,7 @@
         },
         "responses": {
           "200": {
-            "description": "Acknowledged",
+            "description": "The trigger group was started on the sprite",
             "content": {
               "application/json": {
                 "schema": {
@@ -11128,7 +11128,7 @@
         "properties": {
           "end": {
             "$ref": "#/components/schemas/BakedValue",
-            "description": "The end value."
+            "description": "The value at the span end time."
           },
           "endTime": {
             "type": "number",
@@ -11141,7 +11141,7 @@
           },
           "start": {
             "$ref": "#/components/schemas/BakedValue",
-            "description": "The start value."
+            "description": "The value at the span start time."
           },
           "startTime": {
             "type": "number",
@@ -11462,7 +11462,7 @@
       },
       "BeatmapTimeRequest": {
         "type": "object",
-        "description": "A `Beatmap.*` value query.",
+        "description": "A timing query against a beatmap model.",
         "required": [
           "beatmap",
           "time"
@@ -11470,7 +11470,7 @@
         "properties": {
           "beatmap": {
             "$ref": "#/components/schemas/Beatmap",
-            "description": "The beatmap value."
+            "description": "The beatmap model whose timing is queried."
           },
           "time": {
             "type": "number",
@@ -11481,7 +11481,7 @@
       },
       "BeatmapValueRequest": {
         "type": "object",
-        "description": "A value request carrying a beatmap.",
+        "description": "A request that carries a beatmap model for property inspection.",
         "required": [
           "beatmap"
         ],
@@ -11559,7 +11559,7 @@
         "properties": {
           "value": {
             "type": "boolean",
-            "description": "The value."
+            "description": "The resulting boolean."
           }
         }
       },
@@ -11633,7 +11633,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `anchor` value."
+            "description": "Camera anchor."
           },
           "position": {
             "oneOf": [
@@ -11645,7 +11645,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `position` value."
+            "description": "Camera translation."
           },
           "rotation": {
             "oneOf": [
@@ -11657,7 +11657,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `rotation` value."
+            "description": "Camera roll in radians."
           },
           "zoom": {
             "oneOf": [
@@ -11669,7 +11669,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `zoom` value."
+            "description": "Camera zoom."
           }
         }
       },
@@ -11723,7 +11723,7 @@
       },
       "Camera3dCreateRequest": {
         "type": "object",
-        "description": "A `Camera3d.create` request.",
+        "description": "Create an empty 3D camera value of the requested kind.",
         "properties": {
           "kind": {
             "oneOf": [
@@ -11735,7 +11735,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The camera projection (default perspective)."
           }
         }
       },
@@ -11795,7 +11795,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The projection kind (default perspective)."
           },
           "nearClip": {
             "type": "array",
@@ -11876,7 +11876,7 @@
       },
       "Camera3dLinearizeZRequest": {
         "type": "object",
-        "description": "A `Camera3d.linearizeZ` request.",
+        "description": "Linearize a normalized device depth value through the camera's clip planes.",
         "required": [
           "camera",
           "z"
@@ -11895,7 +11895,7 @@
       },
       "Camera3dOpacityAtRequest": {
         "type": "object",
-        "description": "A `Camera3d.opacityAt` request.",
+        "description": "Evaluate the camera's near/far distance fade opacity at a depth.",
         "required": [
           "camera",
           "distance"
@@ -12006,7 +12006,7 @@
       },
       "Camera3dToScreenSpaceRequest": {
         "type": "object",
-        "description": "A `Camera3d.toScreenSpace` request.",
+        "description": "Project a 3D point through the camera into screen-space x, y, depth and w.",
         "required": [
           "camera",
           "transform",
@@ -12090,7 +12090,7 @@
       },
       "ColorAdjustHueRequest": {
         "type": "object",
-        "description": "A `Color.adjustHue` request.",
+        "description": "Rotate a color's HSL hue by the given angle in degrees.",
         "required": [
           "color",
           "degrees"
@@ -12109,7 +12109,7 @@
       },
       "ColorApplyChannelRequest": {
         "type": "object",
-        "description": "A `Color.applyChannel` request.",
+        "description": "Apply a named color operation to every keyframe in a color channel.",
         "required": [
           "channel",
           "op"
@@ -12165,7 +12165,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `other` value."
+            "description": "The second color for `mix`."
           },
           "space": {
             "type": [
@@ -12180,7 +12180,7 @@
               "null"
             ],
             "format": "double",
-            "description": "The component value."
+            "description": "The numeric component operand applied to each channel keyframe."
           },
           "weight": {
             "type": [
@@ -12194,7 +12194,7 @@
       },
       "ColorApplyRequest": {
         "type": "object",
-        "description": "A `Color.apply` request.",
+        "description": "Apply a named color operation to a single color.",
         "required": [
           "color",
           "op"
@@ -12250,7 +12250,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `other` value."
+            "description": "The second color for `mix`."
           },
           "space": {
             "type": [
@@ -12265,7 +12265,7 @@
               "null"
             ],
             "format": "double",
-            "description": "The component value."
+            "description": "The numeric component operand for the color operation."
           },
           "weight": {
             "type": [
@@ -12279,7 +12279,7 @@
       },
       "ColorComplementRequest": {
         "type": "object",
-        "description": "A `Color.complement` request.",
+        "description": "Return the color with its HSL hue rotated by 180 degrees.",
         "required": [
           "color"
         ],
@@ -12292,7 +12292,7 @@
       },
       "ColorDarkenRequest": {
         "type": "object",
-        "description": "A `Color.darken` request.",
+        "description": "Reduce a color's HSL lightness by the given amount.",
         "required": [
           "color",
           "amount"
@@ -12311,7 +12311,7 @@
       },
       "ColorDesaturateRequest": {
         "type": "object",
-        "description": "A `Color.desaturate` request.",
+        "description": "Reduce a color's HSL saturation by the given amount.",
         "required": [
           "color",
           "amount"
@@ -12330,7 +12330,7 @@
       },
       "ColorFadeInRequest": {
         "type": "object",
-        "description": "A `Color.fadeIn` request.",
+        "description": "Raise a color's alpha channel by the given amount.",
         "required": [
           "color",
           "amount"
@@ -12349,7 +12349,7 @@
       },
       "ColorFadeOutRequest": {
         "type": "object",
-        "description": "A `Color.fadeOut` request.",
+        "description": "Lower a color's alpha channel by the given amount.",
         "required": [
           "color",
           "amount"
@@ -12368,7 +12368,7 @@
       },
       "ColorFadeRequest": {
         "type": "object",
-        "description": "A `Color.fade` request.",
+        "description": "Set a color's alpha channel to the given alpha value.",
         "required": [
           "color",
           "alpha"
@@ -12387,7 +12387,7 @@
       },
       "ColorFromSpaceRequest": {
         "type": "object",
-        "description": "A `Color.fromSpace` request.",
+        "description": "Convert an (x, y, z, w) tuple from the chosen color space back to a color.",
         "required": [
           "value"
         ],
@@ -12411,7 +12411,7 @@
       },
       "ColorGradientChannelRequest": {
         "type": "object",
-        "description": "A `Color.gradientChannel` request.",
+        "description": "Build a color keyframe channel by sampling a gradient across a time range.",
         "required": [
           "stops"
         ],
@@ -12465,7 +12465,7 @@
       },
       "ColorGradientRequest": {
         "type": "object",
-        "description": "A `Color.gradient` request.",
+        "description": "Sample a multi-stop gradient at a normalized time in the chosen color space.",
         "required": [
           "stops",
           "t"
@@ -12501,7 +12501,7 @@
       },
       "ColorGrayscaleRequest": {
         "type": "object",
-        "description": "A `Color.grayscale` request.",
+        "description": "Drop HSL saturation to zero while preserving lightness and alpha.",
         "required": [
           "color"
         ],
@@ -12514,7 +12514,7 @@
       },
       "ColorInvertRequest": {
         "type": "object",
-        "description": "A `Color.invert` request.",
+        "description": "Invert RGB channels while keeping alpha unchanged.",
         "required": [
           "color"
         ],
@@ -12527,7 +12527,7 @@
       },
       "ColorLightenRequest": {
         "type": "object",
-        "description": "A `Color.lighten` request.",
+        "description": "Raise a color's HSL lightness by the given amount.",
         "required": [
           "color",
           "amount"
@@ -12546,7 +12546,7 @@
       },
       "ColorMixRequest": {
         "type": "object",
-        "description": "A `Color.mix` request.",
+        "description": "Blend two colors using a weighted mix that accounts for alpha.",
         "required": [
           "color",
           "other"
@@ -12579,7 +12579,7 @@
       },
       "ColorOffsetChannelRequest": {
         "type": "object",
-        "description": "A `Color.offsetChannel` request.",
+        "description": "Offset every keyframe in a color channel by a per-component delta.",
         "required": [
           "channel",
           "delta"
@@ -12608,7 +12608,7 @@
       },
       "ColorOffsetRequest": {
         "type": "object",
-        "description": "A `Color.offset` request.",
+        "description": "Add a per-component (x, y, z, w) delta to a color in the chosen color space.",
         "required": [
           "color",
           "delta"
@@ -12637,7 +12637,7 @@
       },
       "ColorOpacifyRequest": {
         "type": "object",
-        "description": "A `Color.opacify` request.",
+        "description": "Increase a color's alpha channel by the given amount.",
         "required": [
           "color",
           "amount"
@@ -12656,7 +12656,7 @@
       },
       "ColorRandomizeChannelRequest": {
         "type": "object",
-        "description": "A `Color.randomizeChannel` request.",
+        "description": "Jitter every keyframe of a color channel within seeded per-component ranges.",
         "required": [
           "channel"
         ],
@@ -12707,7 +12707,7 @@
       },
       "ColorRandomizeRequest": {
         "type": "object",
-        "description": "A `Color.randomize` request.",
+        "description": "Jitter a color's components within seeded per-component ranges in the chosen space.",
         "required": [
           "color"
         ],
@@ -12765,13 +12765,13 @@
         "properties": {
           "value": {
             "$ref": "#/components/schemas/Color4",
-            "description": "The color value."
+            "description": "The evaluated RGBA color."
           }
         }
       },
       "ColorRotateHueRequest": {
         "type": "object",
-        "description": "A `Color.rotateHue` request.",
+        "description": "Rotate a color's HSL hue by the given angle in degrees.",
         "required": [
           "color",
           "degrees"
@@ -12790,7 +12790,7 @@
       },
       "ColorSaturateRequest": {
         "type": "object",
-        "description": "A `Color.saturate` request.",
+        "description": "Raise a color's HSL saturation by the given amount.",
         "required": [
           "color",
           "amount"
@@ -12809,7 +12809,7 @@
       },
       "ColorScaleChannelRequest": {
         "type": "object",
-        "description": "A `Color.scaleChannel` request.",
+        "description": "Multiply every keyframe of a color channel by a per-component factor.",
         "required": [
           "channel",
           "factor"
@@ -12838,7 +12838,7 @@
       },
       "ColorScaleRequest": {
         "type": "object",
-        "description": "A `Color.scale` request.",
+        "description": "Multiply a color's components by a per-component factor in the chosen color space.",
         "required": [
           "color",
           "factor"
@@ -12867,7 +12867,7 @@
       },
       "ColorSetComponentRequest": {
         "type": "object",
-        "description": "A `Color.setComponent` request.",
+        "description": "Replace one component of a color in the chosen color space.",
         "required": [
           "color",
           "component",
@@ -12899,7 +12899,7 @@
       },
       "ColorShadeRequest": {
         "type": "object",
-        "description": "A `Color.shade` request.",
+        "description": "Mix a color toward black by the given weight.",
         "required": [
           "color"
         ],
@@ -12946,7 +12946,7 @@
       },
       "ColorTintRequest": {
         "type": "object",
-        "description": "A `Color.tint` request.",
+        "description": "Mix a color toward white by the given weight.",
         "required": [
           "color"
         ],
@@ -12974,7 +12974,7 @@
       },
       "ColorToSpaceRequest": {
         "type": "object",
-        "description": "A `Color.toSpace` request.",
+        "description": "Convert a color to an (x, y, z, w) tuple in the chosen color space.",
         "required": [
           "color"
         ],
@@ -12994,7 +12994,7 @@
       },
       "ColorTransparentizeRequest": {
         "type": "object",
-        "description": "A `Color.transparentize` request.",
+        "description": "Decrease a color's alpha channel by the given amount.",
         "required": [
           "color",
           "amount"
@@ -13013,7 +13013,7 @@
       },
       "ColorWithAlphaRequest": {
         "type": "object",
-        "description": "A `Color.withAlpha` request.",
+        "description": "Return a color with its alpha channel set to the given value.",
         "required": [
           "color",
           "alpha"
@@ -13032,7 +13032,7 @@
       },
       "CommandAlignCommandsRequest": {
         "type": "object",
-        "description": "A `Command.alignCommands` request.",
+        "description": "Snap command times to a beat grid and quantize scalar values to a step.",
         "required": [
           "commands"
         ],
@@ -13081,7 +13081,7 @@
       },
       "CommandApplyBezierRequest": {
         "type": "object",
-        "description": "A `Command.applyBezier` request.",
+        "description": "Re-ease command spans using a cubic-bezier control curve.",
         "required": [
           "commands",
           "kind",
@@ -13134,7 +13134,7 @@
       },
       "CommandApplyEasingRequest": {
         "type": "object",
-        "description": "A `Command.applyEasing` request.",
+        "description": "Re-ease command spans using the requested easing function.",
         "required": [
           "commands",
           "kind",
@@ -13168,7 +13168,7 @@
       },
       "CommandDuplicateCommandsRequest": {
         "type": "object",
-        "description": "A `Command.duplicateCommands` request.",
+        "description": "Clone a command set several times, shifting each copy by an offset in milliseconds.",
         "required": [
           "commands"
         ],
@@ -13200,7 +13200,7 @@
       },
       "CommandFilterCommandsRequest": {
         "type": "object",
-        "description": "A `Command.filterCommands` request.",
+        "description": "Keep only commands matching the kind or time range.",
         "required": [
           "commands"
         ],
@@ -13230,7 +13230,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "A command kind filter."
           },
           "start": {
             "type": [
@@ -13244,7 +13244,7 @@
       },
       "CommandFlattenCommandsRequest": {
         "type": "object",
-        "description": "A `Command.flattenCommands` request.",
+        "description": "Collapse commands to a single constant span using the chosen flatten mode.",
         "required": [
           "commands"
         ],
@@ -13266,7 +13266,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "A command kind filter."
           },
           "mode": {
             "type": [
@@ -13341,7 +13341,7 @@
       },
       "CommandMapCommandsRequest": {
         "type": "object",
-        "description": "A `Command.mapCommands` request.",
+        "description": "Map scalar command values through a scale and offset transform.",
         "required": [
           "commands"
         ],
@@ -13373,7 +13373,7 @@
       },
       "CommandMergeCommandsRequest": {
         "type": "object",
-        "description": "A `Command.mergeCommands` request.",
+        "description": "Merge adjacent continuous commands of the same kind within a tolerance.",
         "required": [
           "commands"
         ],
@@ -13397,7 +13397,7 @@
       },
       "CommandQuantizeCommandsRequest": {
         "type": "object",
-        "description": "A `Command.quantizeCommands` request.",
+        "description": "Round command times and scalar values to the requested steps.",
         "required": [
           "commands"
         ],
@@ -13429,7 +13429,7 @@
       },
       "CommandRandomizeCommandsRequest": {
         "type": "object",
-        "description": "A `Command.randomizeCommands` request.",
+        "description": "Add seeded jitter to command endpoint values within a range.",
         "required": [
           "commands"
         ],
@@ -13470,7 +13470,7 @@
       },
       "CommandRemoveCommandsRequest": {
         "type": "object",
-        "description": "A `Command.removeCommands` request.",
+        "description": "Remove commands matching the kind or time range.",
         "required": [
           "commands"
         ],
@@ -13500,7 +13500,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "A command kind filter."
           },
           "start": {
             "type": [
@@ -13534,7 +13534,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `cubicBezier` value."
+            "description": "An optional CSS-style cubic-bezier custom easing."
           },
           "easing": {
             "$ref": "#/components/schemas/Easing",
@@ -13559,7 +13559,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `endValue` value."
+            "description": "A typed end value (preferred over the legacy raw `end` field)."
           },
           "kind": {
             "type": "string",
@@ -13580,7 +13580,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `parameter` value."
+            "description": "The parameter kind for a `parameter` command."
           },
           "sprite": {
             "type": "integer",
@@ -13606,13 +13606,13 @@
                 "type": "null"
               }
             ],
-            "description": "The `startValue` value."
+            "description": "A typed start value (preferred over the legacy raw `start` field)."
           }
         }
       },
       "CommandReverseCommandsRequest": {
         "type": "object",
-        "description": "A `Command.reverseCommands` request.",
+        "description": "Reverse command order and values in time about a span.",
         "required": [
           "commands",
           "start",
@@ -13640,7 +13640,7 @@
       },
       "CommandScaleCommandsRequest": {
         "type": "object",
-        "description": "A `Command.scaleCommands` request.",
+        "description": "Scale command times about an anchor by a factor.",
         "required": [
           "commands",
           "factor"
@@ -13670,7 +13670,7 @@
       },
       "CommandSelectCommandsRequest": {
         "type": "object",
-        "description": "A `Command.selectCommands` request.",
+        "description": "Select commands matching a kind and/or time range without mutating the input.",
         "required": [
           "commands"
         ],
@@ -13700,7 +13700,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "A command kind filter."
           },
           "start": {
             "type": [
@@ -13714,7 +13714,7 @@
       },
       "CommandSetEasingRequest": {
         "type": "object",
-        "description": "A `Command.setEasing` request.",
+        "description": "Set the easing function on every command in the set.",
         "required": [
           "commands",
           "easing"
@@ -13735,7 +13735,7 @@
       },
       "CommandShiftCommandsRequest": {
         "type": "object",
-        "description": "A `Command.shiftCommands` request.",
+        "description": "Shift every command's start and end time by a delta in milliseconds.",
         "required": [
           "commands",
           "delta"
@@ -13757,7 +13757,7 @@
       },
       "CommandSplitCommandsRequest": {
         "type": "object",
-        "description": "A `Command.splitCommands` request.",
+        "description": "Split commands spanning a time into two linear pieces.",
         "required": [
           "commands",
           "at"
@@ -13975,14 +13975,14 @@
       },
       "ControlPointValueRequest": {
         "type": "object",
-        "description": "A `ControlPoint.*` value query.",
+        "description": "A property query against a control point.",
         "required": [
           "controlPoint"
         ],
         "properties": {
           "controlPoint": {
             "$ref": "#/components/schemas/ControlPoint",
-            "description": "The control point value."
+            "description": "The control point whose properties are queried."
           }
         }
       },
@@ -14140,7 +14140,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `position` value."
+            "description": "The initial position; omitted means the sprite's default."
           }
         }
       },
@@ -14484,7 +14484,7 @@
       },
       "DifficultyRangeRequest": {
         "type": "object",
-        "description": "A `Beatmap.difficultyRange` request.",
+        "description": "Scale a difficulty setting between min, mid and max across difficulty 0..10.",
         "required": [
           "difficulty",
           "min",
@@ -14557,7 +14557,7 @@
       },
       "EasingAmplifyBezierRequest": {
         "type": "object",
-        "description": "A `Easing.amplifyBezier` request.",
+        "description": "Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.",
         "required": [
           "x1",
           "y1",
@@ -14603,7 +14603,7 @@
       },
       "EasingAmplifyEasingRequest": {
         "type": "object",
-        "description": "A `Easing.amplifyEasing` request.",
+        "description": "Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.",
         "required": [
           "easing",
           "t",
@@ -14628,7 +14628,7 @@
       },
       "EasingBezierValueRequest": {
         "type": "object",
-        "description": "A `Easing.bezierValue` request.",
+        "description": "Evaluate a cubic-bezier easing curve at normalized time t.",
         "required": [
           "x1",
           "y1",
@@ -14666,7 +14666,7 @@
       },
       "EasingBlendEasingRequest": {
         "type": "object",
-        "description": "A `Easing.blendEasing` request.",
+        "description": "Blend the outputs of two easing functions by an amount in 0..1.",
         "required": [
           "a",
           "b",
@@ -14698,7 +14698,7 @@
       },
       "EasingComposeEasingRequest": {
         "type": "object",
-        "description": "A `Easing.composeEasing` request.",
+        "description": "Compose two easing functions as outer(inner(t)).",
         "required": [
           "outer",
           "inner",
@@ -14722,7 +14722,7 @@
       },
       "EasingMirrorEasingRequest": {
         "type": "object",
-        "description": "A `Easing.mirrorEasing` request.",
+        "description": "Mirror an easing about t = 0.5 while keeping the endpoints fixed.",
         "required": [
           "easing",
           "t"
@@ -14741,7 +14741,7 @@
       },
       "EasingPingPongEasingRequest": {
         "type": "object",
-        "description": "A `Easing.pingPongEasing` request.",
+        "description": "Run an easing forward over the first half and backward over the second.",
         "required": [
           "easing",
           "t"
@@ -14760,7 +14760,7 @@
       },
       "EasingRemapEasingRequest": {
         "type": "object",
-        "description": "A `Easing.remapEasing` request.",
+        "description": "Evaluate a piecewise easing remap defined by segments.",
         "required": [
           "segments",
           "t"
@@ -14782,7 +14782,7 @@
       },
       "EasingRepeatEasingRequest": {
         "type": "object",
-        "description": "A `Easing.repeatEasing` request.",
+        "description": "Tile an easing function a number of times across normalized time.",
         "required": [
           "easing",
           "t"
@@ -14817,13 +14817,13 @@
           "value": {
             "type": "number",
             "format": "double",
-            "description": "The eased value."
+            "description": "The eased progress at the requested time."
           }
         }
       },
       "EasingReverseEasingRequest": {
         "type": "object",
-        "description": "A `Easing.reverseEasing` request.",
+        "description": "Time-reverse an easing function while keeping the endpoints fixed.",
         "required": [
           "easing",
           "t"
@@ -14842,7 +14842,7 @@
       },
       "EasingSampleBezierRequest": {
         "type": "object",
-        "description": "A `Easing.sampleBezier` request.",
+        "description": "Sample a cubic-bezier easing curve into a list of values.",
         "required": [
           "x1",
           "y1",
@@ -14882,7 +14882,7 @@
       },
       "EasingSampleEasingRequest": {
         "type": "object",
-        "description": "A `Easing.sampleEasing` request.",
+        "description": "Sample a named easing function into a list of evenly spaced values.",
         "required": [
           "easing"
         ],
@@ -14921,7 +14921,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `easing` value."
+            "description": "The easing applied inside the segment."
           },
           "end": {
             "type": "number",
@@ -14947,7 +14947,7 @@
       },
       "EasingStaggerEasingRequest": {
         "type": "object",
-        "description": "A `Easing.staggerEasing` request.",
+        "description": "Return the stagger offset for an element index and step.",
         "required": [
           "index",
           "step"
@@ -14967,7 +14967,7 @@
       },
       "EasingStretchEasingRequest": {
         "type": "object",
-        "description": "A `Easing.stretchEasing` request.",
+        "description": "Evaluate an easing over a subrange by remapping normalized time before applying it.",
         "required": [
           "easing",
           "t",
@@ -15013,7 +15013,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `cubicBezier` value."
+            "description": "A CSS-style cubic-bezier easing."
           },
           "easing": {
             "oneOf": [
@@ -15025,7 +15025,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `easing` value."
+            "description": "A named easing (used when `cubicBezier` is absent)."
           },
           "t": {
             "type": "number",
@@ -15145,7 +15145,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `exportSettings` value."
+            "description": "Optional writer/export settings."
           },
           "text": {
             "type": "string",
@@ -15239,7 +15239,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `exportSettings` value."
+            "description": "Optional writer/export settings."
           },
           "storyboard": {
             "$ref": "#/components/schemas/Storyboard",
@@ -15387,7 +15387,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `easing` value."
+            "description": "The easing applied across the bins."
           },
           "floatingPointValues": {
             "type": [
@@ -15605,7 +15605,7 @@
       },
       "GeneratorCameraCreateRequest": {
         "type": "object",
-        "description": "A `Generator.createCamera` request.",
+        "description": "Create a 2D or 3D camera reference value for use in a scene.",
         "required": [
           "dimension"
         ],
@@ -15624,7 +15624,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The 3D projection kind (ignored for 2D cameras)."
           }
         }
       },
@@ -15760,7 +15760,7 @@
       },
       "GeneratorGroupRequest": {
         "type": "object",
-        "description": "A `Generator.createGroup` request.",
+        "description": "Create an anonymous nested child group beneath the specified parent layer or group.",
         "required": [
           "parent"
         ],
@@ -15773,7 +15773,7 @@
       },
       "GeneratorNodeCreateRequest": {
         "type": "object",
-        "description": "A `Generator.createNode` request.",
+        "description": "Create a 2D or 3D scene node value of the requested dimension.",
         "required": [
           "dimension"
         ],
@@ -15792,7 +15792,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `layer` value."
+            "description": "The osu! layer."
           },
           "name": {
             "type": [
@@ -15805,7 +15805,7 @@
       },
       "GeneratorSpriteCreateRequest": {
         "type": "object",
-        "description": "A `Generator.createSprite` request.",
+        "description": "Create a 2D or 3D sprite node value of the requested dimension.",
         "required": [
           "dimension",
           "texturePath"
@@ -15832,7 +15832,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `origin` value."
+            "description": "The 2D anchor origin (used for `scene2d`)."
           },
           "origin3d": {
             "type": [
@@ -15875,7 +15875,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `easing` value."
+            "description": "The easing applied across the bins."
           },
           "floatingPointValues": {
             "type": [
@@ -16058,7 +16058,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `bounds` value."
+            "description": "A custom storyboard bounds rectangle (defaults to the widescreen area)."
           },
           "layer": {
             "type": "integer",
@@ -16075,7 +16075,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `originOffset` value."
+            "description": "An additional origin offset in texture pixels."
           },
           "size": {
             "$ref": "#/components/schemas/Vector2",
@@ -16207,7 +16207,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `cubicBezier` value."
+            "description": "An optional CSS-style cubic-bezier custom easing."
           },
           "easing": {
             "$ref": "#/components/schemas/Easing",
@@ -16232,7 +16232,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `endValue` value."
+            "description": "A typed end value (preferred over the legacy raw `end` field)."
           },
           "kind": {
             "type": "string",
@@ -16253,7 +16253,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `parameter` value."
+            "description": "The parameter kind for a `parameter` command."
           },
           "start": {
             "type": "object",
@@ -16274,7 +16274,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `startValue` value."
+            "description": "A typed start value (preferred over the legacy raw `start` field)."
           }
         }
       },
@@ -16359,7 +16359,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `anchor` value."
+            "description": "The new initial origin anchor offset."
           },
           "color": {
             "oneOf": [
@@ -16371,7 +16371,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `color` value."
+            "description": "The new initial color tint."
           },
           "flipH": {
             "type": [
@@ -16410,7 +16410,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `position` value."
+            "description": "The new initial position."
           },
           "rotation": {
             "type": [
@@ -16430,7 +16430,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `scale` value."
+            "description": "The new initial scale."
           }
         }
       },
@@ -16545,13 +16545,13 @@
       },
       "HelperResult": {
         "type": "object",
-        "description": "The result of a generic motion-graphics helper call.",
+        "description": "A dynamic motion-graphics helper result whose shape depends on the invoked helper.",
         "required": [
           "value"
         ],
         "properties": {
           "value": {
-            "description": "The result value."
+            "description": "The raw JSON result value returned by the invoked helper."
           }
         }
       },
@@ -16656,7 +16656,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `slider` value."
+            "description": "Slider geometry, when the object is a slider."
           },
           "stackHeight": {
             "type": "integer",
@@ -16940,7 +16940,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `bevel` value."
+            "description": "Apply an inner bevel to the alpha edges."
           },
           "blur": {
             "type": [
@@ -16976,7 +16976,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `crop` value."
+            "description": "Crop to a rectangle."
           },
           "dilate": {
             "type": [
@@ -16997,7 +16997,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `dropShadow` value."
+            "description": "Draw a drop shadow behind the image."
           },
           "edge": {
             "type": [
@@ -17047,7 +17047,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `glow` value."
+            "description": "Draw a glow behind the image."
           },
           "gradientMap": {
             "oneOf": [
@@ -17059,7 +17059,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `gradientMap` value."
+            "description": "Remap luminance between two colours."
           },
           "grayscale": {
             "type": [
@@ -17102,7 +17102,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `outline` value."
+            "description": "Draw an outline behind the image."
           },
           "pattern": {
             "oneOf": [
@@ -17114,7 +17114,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `pattern` value."
+            "description": "Overlay a repeating pattern."
           },
           "pixelate": {
             "type": [
@@ -17315,7 +17315,7 @@
           "value": {
             "type": "integer",
             "format": "int64",
-            "description": "The value."
+            "description": "The resulting integer."
           }
         }
       },
@@ -17335,7 +17335,7 @@
           "value": {
             "type": "number",
             "format": "double",
-            "description": "The value."
+            "description": "The scalar keyframe value."
           }
         }
       },
@@ -17380,7 +17380,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `easing` value."
+            "description": "The easing applied from this keyframe to the next."
           },
           "time": {
             "type": "number",
@@ -17445,7 +17445,7 @@
       },
       "KeyframeAlignKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.alignKeyframes` request.",
+        "description": "Snap keyframe times to a beat grid with optional offset and subdivision.",
         "properties": {
           "beat": {
             "type": [
@@ -17465,7 +17465,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -17487,7 +17487,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "offset": {
             "type": [
@@ -17510,7 +17510,7 @@
       },
       "KeyframeEaseKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.easeKeyframes` request.",
+        "description": "Re-ease keyframe spans by inserting intermediate samples for the requested easing.",
         "required": [
           "easing"
         ],
@@ -17525,7 +17525,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -17551,7 +17551,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "samples": {
             "type": [
@@ -17565,7 +17565,7 @@
       },
       "KeyframeFlattenRequest": {
         "type": "object",
-        "description": "A `Keyframe.flatten` request.",
+        "description": "Collapse a keyframe channel to a constant value using the chosen mode.",
         "properties": {
           "axis": {
             "type": [
@@ -17584,7 +17584,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -17606,7 +17606,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "mode": {
             "type": [
@@ -17627,7 +17627,7 @@
       },
       "KeyframeLoopKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.loopKeyframes` request.",
+        "description": "Repeat a keyframe channel several times, optionally ping-ponging copies.",
         "properties": {
           "channel": {
             "oneOf": [
@@ -17639,7 +17639,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -17677,7 +17677,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "pingPong": {
             "type": [
@@ -17698,7 +17698,7 @@
       },
       "KeyframeMergeKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.mergeKeyframes` request.",
+        "description": "Blend a second keyframe channel into the first by the requested amount.",
         "required": [
           "other"
         ],
@@ -17721,7 +17721,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -17743,7 +17743,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "other": {
             "$ref": "#/components/schemas/Channel2d",
@@ -17753,7 +17753,7 @@
       },
       "KeyframeMirrorRequest": {
         "type": "object",
-        "description": "A `Keyframe.mirror` request.",
+        "description": "Reflect keyframe values about a pivot value.",
         "properties": {
           "axis": {
             "type": [
@@ -17772,7 +17772,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -17794,7 +17794,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "pivot": {
             "type": [
@@ -17808,7 +17808,7 @@
       },
       "KeyframeOffsetKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.offsetKeyframes` request.",
+        "description": "Offset keyframe values by a scalar delta or a delta channel.",
         "properties": {
           "channel": {
             "oneOf": [
@@ -17820,7 +17820,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -17850,7 +17850,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `deltaChannel` value."
+            "description": "A delta channel for offsetting."
           },
           "kind": {
             "oneOf": [
@@ -17862,13 +17862,13 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           }
         }
       },
       "KeyframePulseRequest": {
         "type": "object",
-        "description": "A `Keyframe.pulse` request.",
+        "description": "Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.",
         "properties": {
           "amplitude": {
             "type": [
@@ -17922,7 +17922,7 @@
       },
       "KeyframeRandomizeRequest": {
         "type": "object",
-        "description": "A `Keyframe.randomize` request.",
+        "description": "Add seeded jitter to keyframe values within the requested range and step.",
         "properties": {
           "axis": {
             "type": [
@@ -17941,7 +17941,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -17963,7 +17963,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "max": {
             "type": [
@@ -18002,7 +18002,7 @@
       },
       "KeyframeRepeatKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.repeatKeyframes` request.",
+        "description": "Repeat a keyframe channel several times across a time span.",
         "properties": {
           "channel": {
             "oneOf": [
@@ -18014,7 +18014,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -18052,7 +18052,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "pingPong": {
             "type": [
@@ -18073,7 +18073,7 @@
       },
       "KeyframeResampleKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.resampleKeyframes` request.",
+        "description": "Resample a keyframe channel to a fixed time step or sample count.",
         "properties": {
           "channel": {
             "oneOf": [
@@ -18085,7 +18085,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -18115,7 +18115,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "step": {
             "type": [
@@ -18129,7 +18129,7 @@
       },
       "KeyframeReverseKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.reverseKeyframes` request.",
+        "description": "Reverse keyframe timing within a time range while preserving values.",
         "properties": {
           "channel": {
             "oneOf": [
@@ -18141,7 +18141,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -18171,7 +18171,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "start": {
             "type": [
@@ -18185,7 +18185,7 @@
       },
       "KeyframeScaleKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.scaleKeyframes` request.",
+        "description": "Multiply keyframe values by a scaling factor.",
         "required": [
           "factor"
         ],
@@ -18200,7 +18200,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -18227,13 +18227,13 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           }
         }
       },
       "KeyframeScatterRequest": {
         "type": "object",
-        "description": "A `Keyframe.scatter` request.",
+        "description": "Generate seeded scattered 3D points around a center with a spread.",
         "properties": {
           "count": {
             "type": [
@@ -18286,7 +18286,7 @@
       },
       "KeyframeSimplifyKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.simplifyKeyframes` request.",
+        "description": "Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.",
         "properties": {
           "channel": {
             "oneOf": [
@@ -18298,7 +18298,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -18329,7 +18329,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "tolerance": {
             "type": [
@@ -18343,7 +18343,7 @@
       },
       "KeyframeSmoothKeyframesRequest": {
         "type": "object",
-        "description": "A `Keyframe.smoothKeyframes` request.",
+        "description": "Smooth keyframe values with a moving-average window.",
         "properties": {
           "channel": {
             "oneOf": [
@@ -18355,7 +18355,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `channel` value."
+            "description": "The keyframe channel to transform."
           },
           "commands": {
             "type": [
@@ -18377,7 +18377,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The command kind for command-based transforms."
           },
           "window": {
             "type": [
@@ -18391,7 +18391,7 @@
       },
       "KeyframeStaggerRequest": {
         "type": "object",
-        "description": "A `Keyframe.stagger` request.",
+        "description": "Return the stagger offset for an element index and step.",
         "required": [
           "index",
           "step"
@@ -18473,7 +18473,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `osbLayer` value."
+            "description": "The standard osu! layer to assign when creating a custom layer. When\nomitted, standard layer names keep their matching layer and custom\nnames default to `Foreground`."
           }
         }
       },
@@ -18488,7 +18488,7 @@
       },
       "Line2dCreateRequest": {
         "type": "object",
-        "description": "A `Line2d.create` request.",
+        "description": "Create a 2D line node referencing a line texture with optional origin and bitmap size.",
         "required": [
           "texturePath"
         ],
@@ -18514,7 +18514,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `origin` value."
+            "description": "The line anchor origin."
           },
           "texturePath": {
             "type": "string",
@@ -18551,7 +18551,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `end` value."
+            "description": "The line end point in local coordinates."
           },
           "origin": {
             "$ref": "#/components/schemas/OsbOrigin",
@@ -18567,7 +18567,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `start` value."
+            "description": "The line start point in local coordinates."
           },
           "texturePath": {
             "type": "string",
@@ -18583,13 +18583,13 @@
                 "type": "null"
               }
             ],
-            "description": "The `thickness` value."
+            "description": "The line thickness in pixels."
           }
         }
       },
       "Line3dCreateRequest": {
         "type": "object",
-        "description": "A `Line3d.create` request.",
+        "description": "Create a 3D line node referencing a line texture with optional origin and bitmap size.",
         "required": [
           "texturePath"
         ],
@@ -18812,7 +18812,7 @@
       },
       "LoopDetectRequest": {
         "type": "object",
-        "description": "A `Loop.detect` request.",
+        "description": "Detect a repeating loop period in a channel or sample sequence.",
         "required": [
           "samples",
           "minPeriod",
@@ -18858,7 +18858,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `detection` value."
+            "description": "The detected loop, or `null` when no period matched."
           }
         }
       },
@@ -18934,7 +18934,7 @@
         ],
         "properties": {
           "value": {
-            "description": "The result value."
+            "description": "The polymorphic math result (number, boolean, vector, matrix, quaternion, box, or curve); its shape depends on the requested function."
           }
         }
       },
@@ -19004,7 +19004,7 @@
       },
       "Mesh2dCreateRequest": {
         "type": "object",
-        "description": "A `Mesh2d.create` request.",
+        "description": "Create a 2D mesh node with optional texture, origin and bitmap size.",
         "properties": {
           "bitmapSize": {
             "type": [
@@ -19034,7 +19034,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `origin` value."
+            "description": "The texture anchor origin."
           },
           "texturePath": {
             "type": [
@@ -19099,7 +19099,7 @@
       },
       "Mesh3dCreateRequest": {
         "type": "object",
-        "description": "A `Mesh3d.create` request.",
+        "description": "Create a 3D mesh node with optional name, texture, origin and bitmap size.",
         "properties": {
           "name": {
             "type": [
@@ -19134,7 +19134,7 @@
       },
       "Node2dAddChildRequest": {
         "type": "object",
-        "description": "A `Node2d.addChild` request.",
+        "description": "Append a child node to a 2D group node and return the updated node.",
         "required": [
           "node",
           "child"
@@ -19152,7 +19152,7 @@
       },
       "Node2dCreateRequest": {
         "type": "object",
-        "description": "A `Node2d.create` request.",
+        "description": "Create an empty 2D group node with an optional name and layer.",
         "properties": {
           "layer": {
             "oneOf": [
@@ -19164,7 +19164,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `layer` value."
+            "description": "The osu! layer this node writes to."
           },
           "name": {
             "type": [
@@ -19217,7 +19217,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `layer` value."
+            "description": "The osu! layer this node's sprites are written to."
           },
           "line": {
             "oneOf": [
@@ -19229,7 +19229,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `line` value."
+            "description": "A line leaf; absent for other node kinds."
           },
           "mesh": {
             "oneOf": [
@@ -19241,7 +19241,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `mesh` value."
+            "description": "A mesh leaf; absent for other node kinds."
           },
           "name": {
             "type": [
@@ -19260,7 +19260,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `sprite` value."
+            "description": "A sprite leaf; absent for a group node."
           },
           "timeline": {
             "oneOf": [
@@ -19272,7 +19272,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `timeline` value."
+            "description": "The node's per-field transform timeline."
           },
           "transform": {
             "oneOf": [
@@ -19284,7 +19284,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `transform` value."
+            "description": "The node's static transform channels."
           },
           "triangle": {
             "oneOf": [
@@ -19296,13 +19296,13 @@
                 "type": "null"
               }
             ],
-            "description": "The `triangle` value."
+            "description": "A triangle leaf; absent for other node kinds."
           }
         }
       },
       "Node2dTimeRangeRequest": {
         "type": "object",
-        "description": "A `Node2d.timeRange` request.",
+        "description": "Return the 2D node subtree's keyframed time span.",
         "required": [
           "node"
         ],
@@ -19315,7 +19315,7 @@
       },
       "Node3dAddChildRequest": {
         "type": "object",
-        "description": "A `Node3d.addChild` request.",
+        "description": "Append a child node to a 3D group node and return the updated node.",
         "required": [
           "node",
           "child"
@@ -19345,7 +19345,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `layer` value."
+            "description": "The osu! layer this node writes to."
           },
           "name": {
             "type": [
@@ -19553,7 +19553,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `kind` value."
+            "description": "The object kind; omitted inputs are inferred from their fields."
           },
           "layer": {
             "oneOf": [
@@ -19565,7 +19565,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `layer` value."
+            "description": "The osu! layer this object's sprites are written to."
           },
           "materials": {
             "type": "object",
@@ -19690,7 +19690,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `scene2d` value."
+            "description": "A 2D scene drawn in this node's local space."
           },
           "sorter": {
             "oneOf": [
@@ -19702,7 +19702,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `sorter` value."
+            "description": "The child ordering strategy used during traversal."
           },
           "sprite": {
             "type": "string",
@@ -19753,7 +19753,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `timeline` value."
+            "description": "The node's per-field transform timeline."
           },
           "useDistanceFade": {
             "type": [
@@ -19806,7 +19806,7 @@
       },
       "Node3dTimeRangeRequest": {
         "type": "object",
-        "description": "A `Node3d.timeRange` request.",
+        "description": "Return the 3D node subtree's keyframed time span.",
         "required": [
           "node"
         ],
@@ -19884,7 +19884,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `upAxis` value."
+            "description": "Source up-axis."
           }
         }
       },
@@ -20189,7 +20189,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `exportSettings` value."
+            "description": "Optional writer/export settings for the optimized `.osb` text."
           },
           "options": {
             "$ref": "#/components/schemas/OptimizeOptionsInput",
@@ -20305,7 +20305,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `exportSettings` value."
+            "description": "Optional writer/export settings for the optimized `.osb` text."
           },
           "options": {
             "$ref": "#/components/schemas/OptimizeOptionsInput",
@@ -20331,7 +20331,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `controlPoint` value."
+            "description": "The control point, if one is active."
           }
         }
       },
@@ -20349,7 +20349,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `point` value."
+            "description": "The point, or `null` when there is none."
           }
         }
       },
@@ -20367,13 +20367,13 @@
                 "type": "null"
               }
             ],
-            "description": "The `value` value."
+            "description": "The occupied time range, or null when empty."
           }
         }
       },
       "OrientationResolveRequest": {
         "type": "object",
-        "description": "An `Orientation.resolve` request.",
+        "description": "Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.",
         "required": [
           "orientation",
           "context"
@@ -20391,7 +20391,7 @@
       },
       "OriginGetOriginVectorRequest": {
         "type": "object",
-        "description": "An `Origin.getOriginVector` request.",
+        "description": "Return an anchor origin's offset vector for an image size.",
         "required": [
           "origin",
           "width",
@@ -20416,7 +20416,7 @@
       },
       "OriginInScreenBoundsRequest": {
         "type": "object",
-        "description": "An `Origin.inScreenBounds` request.",
+        "description": "Check whether a rotated sprite's bounds intersect the screen.",
         "required": [
           "position",
           "size",
@@ -20445,7 +20445,7 @@
       },
       "OriginResolveAnchor3dRequest": {
         "type": "object",
-        "description": "An `Origin.resolveAnchor3d` request.",
+        "description": "Resolve a 3D anchor point relative to an image size and origin.",
         "required": [
           "origin",
           "anchor",
@@ -20475,7 +20475,7 @@
       },
       "OriginResolveAnchorRequest": {
         "type": "object",
-        "description": "An `Origin.resolveAnchor` request.",
+        "description": "Resolve a 2D anchor point relative to an image size and origin.",
         "required": [
           "origin",
           "anchor",
@@ -20943,7 +20943,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `background` value."
+            "description": "The background colour (default transparent)."
           },
           "height": {
             "type": "integer",
@@ -21169,7 +21169,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `exportSettings` value."
+            "description": "Optional writer/export settings."
           },
           "layer": {
             "type": "integer",
@@ -21209,7 +21209,7 @@
           "value": {
             "type": "number",
             "format": "double",
-            "description": "The value."
+            "description": "The resulting scalar."
           }
         }
       },
@@ -21245,7 +21245,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `layer` value."
+            "description": "The osu! layer this node writes to."
           },
           "name": {
             "type": [
@@ -21308,7 +21308,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `camera` value."
+            "description": "The camera."
           },
           "endTime": {
             "type": [
@@ -21507,7 +21507,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `camera2d` value."
+            "description": "A 2D camera."
           },
           "camera3d": {
             "oneOf": [
@@ -21519,7 +21519,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `camera3d` value."
+            "description": "A 3D camera."
           }
         }
       },
@@ -21563,7 +21563,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `scene2d` value."
+            "description": "A 2D scene."
           },
           "scene3d": {
             "oneOf": [
@@ -21575,7 +21575,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `scene3d` value."
+            "description": "A 3D scene."
           }
         }
       },
@@ -21601,7 +21601,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `node2d` value."
+            "description": "A 2D node."
           },
           "node3d": {
             "oneOf": [
@@ -21613,7 +21613,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `node3d` value."
+            "description": "A 3D node."
           }
         }
       },
@@ -21650,7 +21650,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `booleanOperation` value."
+            "description": "The operation used to combine `points` with `clip`."
           },
           "cap": {
             "oneOf": [
@@ -21662,7 +21662,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `cap` value."
+            "description": "The stroke end cap (default `butt`)."
           },
           "center": {
             "$ref": "#/components/schemas/Vector2",
@@ -21696,7 +21696,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `curveKind` value."
+            "description": "How a `Path`'s points are joined (default `catmullRom`)."
           },
           "dash": {
             "type": [
@@ -21719,7 +21719,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `fill` value."
+            "description": "The fill colour."
           },
           "fillGradient": {
             "oneOf": [
@@ -21731,7 +21731,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `fillGradient` value."
+            "description": "A linear-gradient fill; overrides `fill`."
           },
           "fillPattern": {
             "oneOf": [
@@ -21743,7 +21743,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `fillPattern` value."
+            "description": "A pattern fill; overrides `fill`."
           },
           "join": {
             "oneOf": [
@@ -21755,7 +21755,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `join` value."
+            "description": "The stroke corner join (default `miter`)."
           },
           "kind": {
             "$ref": "#/components/schemas/ShapeKind",
@@ -21785,7 +21785,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `stroke` value."
+            "description": "The stroke colour."
           },
           "strokeWidth": {
             "type": [
@@ -21954,7 +21954,7 @@
       },
       "Sprite3dCreateRequest": {
         "type": "object",
-        "description": "A `Sprite3d.create` request.",
+        "description": "Create a 3D sprite node with a texture path, origin and optional additive flag.",
         "required": [
           "texturePath"
         ],
@@ -22001,7 +22001,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `bounds` value."
+            "description": "A custom storyboard bounds rectangle (defaults to the widescreen area)."
           },
           "layer": {
             "type": "integer",
@@ -22018,7 +22018,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `originOffset` value."
+            "description": "An additional origin offset in texture pixels."
           },
           "size": {
             "$ref": "#/components/schemas/Vector2",
@@ -22312,7 +22312,7 @@
       },
       "SpriteGenerateRequest": {
         "type": "object",
-        "description": "A `Procedural.generate` request.",
+        "description": "Generate procedural sprite resources and return the manifest of written files.",
         "required": [
           "context",
           "sourcePath",
@@ -22391,7 +22391,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `animation` value."
+            "description": "Animation metadata, or `null` for a plain sprite."
           },
           "color": {
             "$ref": "#/components/schemas/Color4",
@@ -22501,7 +22501,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `color` value."
+            "description": "The new initial color."
           },
           "commandSplitThreshold": {
             "type": [
@@ -22562,7 +22562,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `origin` value."
+            "description": "The new anchor origin."
           },
           "position": {
             "oneOf": [
@@ -22574,7 +22574,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `position` value."
+            "description": "The new initial position."
           },
           "rotation": {
             "type": [
@@ -22594,7 +22594,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `scale` value."
+            "description": "The new initial scale."
           },
           "sprite": {
             "type": "integer",
@@ -22991,7 +22991,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `exportSettings` value."
+            "description": "Optional writer/export settings."
           },
           "layer": {
             "type": "integer",
@@ -23134,7 +23134,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `cubicBezier` value."
+            "description": "An optional CSS-style cubic-bezier custom easing."
           },
           "easing": {
             "$ref": "#/components/schemas/Easing",
@@ -23142,7 +23142,7 @@
           },
           "end": {
             "$ref": "#/components/schemas/CommandValue",
-            "description": "The end value."
+            "description": "The value at the command end time."
           },
           "endTime": {
             "type": "number",
@@ -23155,7 +23155,7 @@
           },
           "start": {
             "$ref": "#/components/schemas/CommandValue",
-            "description": "The start value."
+            "description": "The value at the command start time."
           },
           "startTime": {
             "type": "number",
@@ -23330,7 +23330,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `animation` value."
+            "description": "Animation metadata, or `null` for a plain sprite."
           },
           "color": {
             "$ref": "#/components/schemas/Color4",
@@ -23554,7 +23554,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The value."
+            "description": "The resulting string."
           }
         }
       },
@@ -23648,7 +23648,7 @@
       },
       "SubdivisionRequest": {
         "type": "object",
-        "description": "A `Subdivision.sprite` request.",
+        "description": "Subdivide a sprite into cells across a grid for rendering or spatial indexing.",
         "required": [
           "context",
           "anchor",
@@ -23756,7 +23756,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `color` value."
+            "description": "The tint."
           },
           "fallbackAdvance": {
             "type": [
@@ -23852,7 +23852,7 @@
       },
       "TimelineAddRequest": {
         "type": "object",
-        "description": "A `Timeline.add` request.",
+        "description": "Add a keyframe channel clip to a timeline at a start time.",
         "required": [
           "timeline",
           "channel"
@@ -23878,7 +23878,7 @@
       },
       "TimelineAllClipsRequest": {
         "type": "object",
-        "description": "A `Timeline.allClips` request.",
+        "description": "Return every clip in a timeline tree in shared time coordinates.",
         "required": [
           "timeline"
         ],
@@ -23891,7 +23891,7 @@
       },
       "TimelineChildCountRequest": {
         "type": "object",
-        "description": "A `Timeline.childCount` request.",
+        "description": "Return the number of direct child timelines.",
         "required": [
           "timeline"
         ],
@@ -23904,7 +23904,7 @@
       },
       "TimelineClipCountRequest": {
         "type": "object",
-        "description": "A `Timeline.clipCount` request.",
+        "description": "Return the total number of clips across a timeline tree.",
         "required": [
           "timeline"
         ],
@@ -23970,7 +23970,7 @@
       },
       "TimelineDurationRequest": {
         "type": "object",
-        "description": "A `Timeline.duration` request.",
+        "description": "Return a timeline tree's latest clip end time.",
         "required": [
           "timeline"
         ],
@@ -23983,7 +23983,7 @@
       },
       "TimelineFlushRequest": {
         "type": "object",
-        "description": "A `Timeline.flush` request.",
+        "description": "Flatten a timeline tree and resolve every clip to absolute time.",
         "required": [
           "timeline"
         ],
@@ -23996,7 +23996,7 @@
       },
       "TimelineGroupRequest": {
         "type": "object",
-        "description": "A `Timeline.group` request.",
+        "description": "Add a child timeline group and return the updated timeline.",
         "required": [
           "timeline"
         ],
@@ -24011,7 +24011,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `child` value."
+            "description": "The child timeline to group."
           },
           "timeline": {
             "$ref": "#/components/schemas/TimelineTree",
@@ -24072,7 +24072,7 @@
       },
       "TimelineMergeRequest": {
         "type": "object",
-        "description": "A `Timeline.merge` request.",
+        "description": "Overlay another timeline's clips and children onto a timeline.",
         "required": [
           "timeline",
           "other"
@@ -24090,11 +24090,11 @@
       },
       "TimelineNewRequest": {
         "type": "object",
-        "description": "A `Timeline.new` request."
+        "description": "Create an empty timeline model."
       },
       "TimelineRepeatRequest": {
         "type": "object",
-        "description": "A `Timeline.repeat` request.",
+        "description": "Tile a timeline several times, optionally ping-ponging alternate copies.",
         "required": [
           "timeline"
         ],
@@ -24135,7 +24135,7 @@
       },
       "TimelineReverseRequest": {
         "type": "object",
-        "description": "A `Timeline.reverse` request.",
+        "description": "Reverse a timeline in time about a start and end time.",
         "required": [
           "timeline"
         ],
@@ -24164,7 +24164,7 @@
       },
       "TimelineScaleRequest": {
         "type": "object",
-        "description": "A `Timeline.scale` request.",
+        "description": "Scale a timeline in time about an anchor by a factor.",
         "required": [
           "timeline",
           "factor"
@@ -24191,7 +24191,7 @@
       },
       "TimelineShiftRequest": {
         "type": "object",
-        "description": "A `Timeline.shift` request.",
+        "description": "Shift a timeline and its children by a delta in milliseconds.",
         "required": [
           "timeline",
           "delta"
@@ -24210,7 +24210,7 @@
       },
       "TimelineSliceRequest": {
         "type": "object",
-        "description": "A `Timeline.slice` request.",
+        "description": "Extract a sub-timeline over a time range and rebase it to zero.",
         "required": [
           "timeline",
           "start"
@@ -24237,7 +24237,7 @@
       },
       "TimelineStaggerRequest": {
         "type": "object",
-        "description": "A `Timeline.stagger` request.",
+        "description": "Offset each clip in a timeline by an index times a step.",
         "required": [
           "timeline",
           "step"
@@ -24256,7 +24256,7 @@
       },
       "TimelineTimeRangeRequest": {
         "type": "object",
-        "description": "A `Timeline.timeRange` request.",
+        "description": "Return a timeline's occupied start and end time, or null when empty.",
         "required": [
           "timeline"
         ],
@@ -24421,7 +24421,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `anchor` value."
+            "description": "The rotation/scale pivot."
           },
           "color": {
             "oneOf": [
@@ -24433,7 +24433,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `color` value."
+            "description": "Tint color."
           },
           "opacity": {
             "oneOf": [
@@ -24445,7 +24445,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `opacity` value."
+            "description": "Opacity in `0..=1`."
           },
           "position": {
             "oneOf": [
@@ -24457,7 +24457,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `position` value."
+            "description": "Translation in storyboard pixels."
           },
           "rotation": {
             "oneOf": [
@@ -24469,7 +24469,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `rotation` value."
+            "description": "Rotation in radians."
           },
           "scale": {
             "oneOf": [
@@ -24481,7 +24481,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `scale` value."
+            "description": "Per-axis scale."
           }
         }
       },
@@ -24567,7 +24567,7 @@
       },
       "Triangle2dCreateRequest": {
         "type": "object",
-        "description": "A `Triangle2d.create` request.",
+        "description": "Create a 2D triangle node with optional texture, origin and bitmap size.",
         "required": [
           "texturePath"
         ],
@@ -24593,7 +24593,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `origin` value."
+            "description": "The triangle anchor origin."
           },
           "texturePath": {
             "type": "string",
@@ -24639,7 +24639,7 @@
       },
       "Triangle3dCreateRequest": {
         "type": "object",
-        "description": "A `Triangle3d.create` request.",
+        "description": "Create a 3D triangle node with optional texture, origin and bitmap size.",
         "required": [
           "texturePath"
         ],
@@ -24707,7 +24707,7 @@
         "properties": {
           "value": {
             "$ref": "#/components/schemas/Vector2",
-            "description": "The vector value."
+            "description": "The evaluated 2D vector."
           }
         }
       },
@@ -24762,7 +24762,7 @@
         "properties": {
           "value": {
             "$ref": "#/components/schemas/Vector3",
-            "description": "The vector value."
+            "description": "The evaluated 3D vector."
           }
         }
       },

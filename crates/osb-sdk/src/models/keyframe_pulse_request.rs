@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframePulseRequest : A `Keyframe.pulse` request.
+/// KeyframePulseRequest : Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframePulseRequest {
     /// The pulse amplitude.
@@ -65,7 +65,7 @@ pub struct KeyframePulseRequest {
 }
 
 impl KeyframePulseRequest {
-    /// A `Keyframe.pulse` request.
+    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
     pub fn new() -> KeyframePulseRequest {
         KeyframePulseRequest {
             amplitude: None,

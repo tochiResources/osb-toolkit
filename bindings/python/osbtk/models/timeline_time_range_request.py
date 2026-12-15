@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineTimeRangeRequest(BaseModel):
     """
-    A `Timeline.timeRange` request.
+    Return a timeline's occupied start and end time, or null when empty.
     """ # noqa: E501
     timeline: TimelineTree = Field(description="The timeline tree.")
     __properties: ClassVar[List[str]] = ["timeline"]

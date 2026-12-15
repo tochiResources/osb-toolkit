@@ -19,7 +19,7 @@ import (
 // checks if the CommandScaleCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandScaleCommandsRequest{}
 
-// CommandScaleCommandsRequest A `Command.scaleCommands` request.
+// CommandScaleCommandsRequest Scale command times about an anchor by a factor.
 type CommandScaleCommandsRequest struct {
 	// The scaling anchor time.
 	Anchor NullableFloat64 `json:"anchor,omitempty"`

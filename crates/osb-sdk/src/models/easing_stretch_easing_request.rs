@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingStretchEasingRequest : A `Easing.stretchEasing` request.
+/// EasingStretchEasingRequest : Evaluate an easing over a subrange by remapping normalized time before applying it.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingStretchEasingRequest {
     /// The easing function.
@@ -29,7 +29,7 @@ pub struct EasingStretchEasingRequest {
 }
 
 impl EasingStretchEasingRequest {
-    /// A `Easing.stretchEasing` request.
+    /// Evaluate an easing over a subrange by remapping normalized time before applying it.
     pub fn new(easing: models::Easing, from: f64, t: f64, to: f64) -> EasingStretchEasingRequest {
         EasingStretchEasingRequest {
             easing,

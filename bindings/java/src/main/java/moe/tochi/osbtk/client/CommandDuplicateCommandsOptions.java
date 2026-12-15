@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.duplicateCommands` request.
+ * Clone a command set several times, shifting each copy by an offset in milliseconds.
  */
 public final class CommandDuplicateCommandsOptions {
     /**

@@ -19,7 +19,7 @@ import (
 // checks if the CommandShiftCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandShiftCommandsRequest{}
 
-// CommandShiftCommandsRequest A `Command.shiftCommands` request.
+// CommandShiftCommandsRequest Shift every command's start and end time by a delta in milliseconds.
 type CommandShiftCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

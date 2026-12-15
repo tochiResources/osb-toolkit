@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorGradientChannelRequest : A `Color.gradientChannel` request.
+/// ColorGradientChannelRequest : Build a color keyframe channel by sampling a gradient across a time range.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorGradientChannelRequest {
     /// The sample count (default `16`).
@@ -60,7 +60,7 @@ pub struct ColorGradientChannelRequest {
 }
 
 impl ColorGradientChannelRequest {
-    /// A `Color.gradientChannel` request.
+    /// Build a color keyframe channel by sampling a gradient across a time range.
     pub fn new(stops: Vec<models::ColorStopInput>) -> ColorGradientChannelRequest {
         ColorGradientChannelRequest {
             count: None,

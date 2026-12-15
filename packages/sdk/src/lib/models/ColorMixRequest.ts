@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.mix` request.
+ * Blend two colors using a weighted mix that accounts for alpha.
  * @export
  * @interface ColorMixRequest
  */

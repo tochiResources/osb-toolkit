@@ -19,7 +19,7 @@ import (
 // checks if the ColorOffsetChannelRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorOffsetChannelRequest{}
 
-// ColorOffsetChannelRequest A `Color.offsetChannel` request.
+// ColorOffsetChannelRequest Offset every keyframe in a color channel by a per-component delta.
 type ColorOffsetChannelRequest struct {
 	// The color keyframe channel.
 	Channel Channel2d `json:"channel"`

@@ -22,7 +22,7 @@ import {
 } from './LoopSampleInput';
 
 /**
- * A `Loop.detect` request.
+ * Detect a repeating loop period in a channel or sample sequence.
  * @export
  * @interface LoopDetectRequest
  */

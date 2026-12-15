@@ -29,7 +29,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.setEasing` request.
+ * Set the easing function on every command in the set.
  * @export
  * @interface CommandSetEasingRequest
  */

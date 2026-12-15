@@ -19,7 +19,7 @@ import (
 // checks if the CommandApplyBezierRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandApplyBezierRequest{}
 
-// CommandApplyBezierRequest A `Command.applyBezier` request.
+// CommandApplyBezierRequest Re-ease command spans using a cubic-bezier control curve.
 type CommandApplyBezierRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

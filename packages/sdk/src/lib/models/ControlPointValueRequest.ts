@@ -22,13 +22,13 @@ import {
 } from './ControlPoint';
 
 /**
- * A `ControlPoint.*` value query.
+ * A property query against a control point.
  * @export
  * @interface ControlPointValueRequest
  */
 export interface ControlPointValueRequest {
     /**
-     * The control point value.
+     * The control point whose properties are queried.
      */
     controlPoint: ControlPoint;
 }

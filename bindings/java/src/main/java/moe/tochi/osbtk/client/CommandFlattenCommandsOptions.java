@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Command.flattenCommands` request.
+ * Collapse commands to a single constant span using the chosen flatten mode.
  */
 public final class CommandFlattenCommandsOptions {
     /**
@@ -13,7 +13,7 @@ public final class CommandFlattenCommandsOptions {
      */
     public final List<StoryboardCommand> commands;
     /**
-     * The `kind` value.
+     * A command kind filter.
      */
     public final StoryboardCommandKind kind;
     /**
@@ -59,7 +59,7 @@ public final class CommandFlattenCommandsOptions {
         }
 
         /**
-         * The `kind` value.
+         * A command kind filter.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

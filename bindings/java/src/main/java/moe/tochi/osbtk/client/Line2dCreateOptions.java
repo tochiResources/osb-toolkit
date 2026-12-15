@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.OsbOrigin;
 import java.util.List;
 
 /**
- * A `Line2d.create` request.
+ * Create a 2D line node referencing a line texture with optional origin and bitmap size.
  */
 public final class Line2dCreateOptions {
     /**
@@ -12,7 +12,7 @@ public final class Line2dCreateOptions {
      */
     public final List<Double> bitmapSize;
     /**
-     * The `origin` value.
+     * The line anchor origin.
      */
     public final OsbOrigin origin;
     /**
@@ -52,7 +52,7 @@ public final class Line2dCreateOptions {
         }
 
         /**
-         * The `origin` value.
+         * The line anchor origin.
          */
         public Builder origin(OsbOrigin value) {
             this.origin = value;

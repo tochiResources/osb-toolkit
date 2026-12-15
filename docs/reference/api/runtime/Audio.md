@@ -40,7 +40,7 @@ An FFT request against a `.wav` file.
 | --- | --- | --- | --- |
 | `path` | `string` | yes | Path to the audio file. |
 | `cutoff` | `number | null` | no | A normalization cut-off fraction in `0..=1`. |
-| `easing` | `Easing | null` | no | The `easing` value. |
+| `easing` | `Easing | null` | no | The easing applied across the bins. |
 | `floatingPointValues` | `number | null` | no | Number of raw FFT floating-point values (default 1024). |
 | `frequencyCutoff` | `number | null` | no | A frequency cut-off in hertz. |
 | `lengthMultiplier` | `number | null` | no | Output length multiplier (source default 10 for advanced sampling). |
@@ -75,7 +75,7 @@ An FFT request against the runtime's loaded audio.
 | `time` | `number` | yes | Sample time in milliseconds. |
 | `magnitudes` | `number` | yes | Number of frequency bins. |
 | `cutoff` | `number | null` | no | A normalization cut-off fraction in `0..=1`. |
-| `easing` | `Easing | null` | no | The `easing` value. |
+| `easing` | `Easing | null` | no | The easing applied across the bins. |
 | `floatingPointValues` | `number | null` | no | Number of raw FFT floating-point values (default 1024). |
 | `frequencyCutoff` | `number | null` | no | A frequency cut-off in hertz (enables advanced spectrum sampling). |
 | `lengthMultiplier` | `number | null` | no | Output length multiplier (source default 10 for advanced sampling). |

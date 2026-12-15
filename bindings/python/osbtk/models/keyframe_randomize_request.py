@@ -29,7 +29,7 @@ from pydantic_core import to_jsonable_python
 
 class KeyframeRandomizeRequest(BaseModel):
     """
-    A `Keyframe.randomize` request.
+    Add seeded jitter to keyframe values within the requested range and step.
     """ # noqa: E501
     axis: Optional[StrictStr] = Field(default=None, description="The channel axis.")
     channel: Optional[Channel2d] = Field(default=None, description="The keyframe channel to transform.")

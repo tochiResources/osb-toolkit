@@ -19,7 +19,7 @@ import (
 // checks if the GeneratorSpriteCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GeneratorSpriteCreateRequest{}
 
-// GeneratorSpriteCreateRequest A `Generator.createSprite` request.
+// GeneratorSpriteCreateRequest Create a 2D or 3D sprite node value of the requested dimension.
 type GeneratorSpriteCreateRequest struct {
 	// Whether the sprite composites additively.
 	Additive NullableBool `json:"additive,omitempty"`

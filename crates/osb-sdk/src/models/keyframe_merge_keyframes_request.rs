@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeMergeKeyframesRequest : A `Keyframe.mergeKeyframes` request.
+/// KeyframeMergeKeyframesRequest : Blend a second keyframe channel into the first by the requested amount.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeMergeKeyframesRequest {
     /// The merge amount.
@@ -52,7 +52,7 @@ pub struct KeyframeMergeKeyframesRequest {
 }
 
 impl KeyframeMergeKeyframesRequest {
-    /// A `Keyframe.mergeKeyframes` request.
+    /// Blend a second keyframe channel into the first by the requested amount.
     pub fn new(other: models::Channel2d) -> KeyframeMergeKeyframesRequest {
         KeyframeMergeKeyframesRequest {
             amount: None,

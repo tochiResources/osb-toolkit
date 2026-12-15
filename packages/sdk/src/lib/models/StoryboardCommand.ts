@@ -57,7 +57,7 @@ export interface StoryboardCommand {
      */
     easing: Easing;
     /**
-     * The end value.
+     * The value at the command end time.
      */
     end: CommandValue;
     /**
@@ -69,7 +69,7 @@ export interface StoryboardCommand {
      */
     kind: StoryboardCommandKind;
     /**
-     * The start value.
+     * The value at the command start time.
      */
     start: CommandValue;
     /**

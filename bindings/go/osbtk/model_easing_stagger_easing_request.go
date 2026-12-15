@@ -19,7 +19,7 @@ import (
 // checks if the EasingStaggerEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingStaggerEasingRequest{}
 
-// EasingStaggerEasingRequest A `Easing.staggerEasing` request.
+// EasingStaggerEasingRequest Return the stagger offset for an element index and step.
 type EasingStaggerEasingRequest struct {
 	// The stagger index.
 	Index int32 `json:"index"`

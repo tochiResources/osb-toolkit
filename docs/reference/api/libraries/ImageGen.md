@@ -48,5 +48,5 @@ A shape-rendering request: a canvas, a background and a shape list.
 | `height` | `number` | yes | The canvas height in pixels. |
 | `shapes` | `Shape[]` | yes | The shapes to draw, in order. |
 | `output` | `string` | yes | The output file path (its extension selects the format). |
-| `background` | `RgbaColor | null` | no | The `background` value. |
+| `background` | `RgbaColor | null` | no | The background colour (default transparent). |
 | `supersample` | `number | null` | no | Render at `n`x and downsample for anti-aliasing (default `1`). |

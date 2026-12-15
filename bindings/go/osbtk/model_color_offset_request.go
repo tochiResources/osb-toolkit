@@ -19,7 +19,7 @@ import (
 // checks if the ColorOffsetRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorOffsetRequest{}
 
-// ColorOffsetRequest A `Color.offset` request.
+// ColorOffsetRequest Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 type ColorOffsetRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

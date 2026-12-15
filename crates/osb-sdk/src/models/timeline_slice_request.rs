@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineSliceRequest : A `Timeline.slice` request.
+/// TimelineSliceRequest : Extract a sub-timeline over a time range and rebase it to zero.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineSliceRequest {
     /// The slice end.
@@ -31,7 +31,7 @@ pub struct TimelineSliceRequest {
 }
 
 impl TimelineSliceRequest {
-    /// A `Timeline.slice` request.
+    /// Extract a sub-timeline over a time range and rebase it to zero.
     pub fn new(start: f64, timeline: models::TimelineTree) -> TimelineSliceRequest {
         TimelineSliceRequest {
             end: None,

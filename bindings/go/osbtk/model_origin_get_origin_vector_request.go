@@ -19,7 +19,7 @@ import (
 // checks if the OriginGetOriginVectorRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OriginGetOriginVectorRequest{}
 
-// OriginGetOriginVectorRequest An `Origin.getOriginVector` request.
+// OriginGetOriginVectorRequest Return an anchor origin's offset vector for an image size.
 type OriginGetOriginVectorRequest struct {
 	// The image height.
 	Height float64 `json:"height"`

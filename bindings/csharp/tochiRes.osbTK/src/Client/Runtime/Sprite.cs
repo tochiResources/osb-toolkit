@@ -164,7 +164,7 @@ public class Sprite
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    /// <param name="Parameter">The `parameter` value.</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
     public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter });
 
@@ -177,8 +177,8 @@ public class Sprite
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">The `cubicBezier` value.</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
+    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
     public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier });
 
@@ -191,9 +191,9 @@ public class Sprite
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">The `cubicBezier` value.</param>
-    /// <param name="EndValue">The `endValue` value.</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
+    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
+    /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
     public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue });
 
@@ -206,10 +206,10 @@ public class Sprite
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">The `cubicBezier` value.</param>
-    /// <param name="EndValue">The `endValue` value.</param>
-    /// <param name="StartValue">The `startValue` value.</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
+    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
+    /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
+    /// <param name="StartValue">A typed start value (preferred over the legacy raw `start` field).</param>
     public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue, StartValue = StartValue });
 
@@ -258,7 +258,7 @@ public class Sprite
     /// </summary>
     /// <param name="Size">The sprite's bitmap size in pixels.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
-    /// <param name="Bounds">The `bounds` value.</param>
+    /// <param name="Bounds">A custom storyboard bounds rectangle (defaults to the widescreen area).</param>
     /// <returns>Whether the sprite's sampled bounds intersect the screen</returns>
     public bool InScreenBounds(Model.Vector2 Size, double Time, Model.Box2 Bounds) =>
         this.InScreenBounds(new SpriteBoundsOptions { Size = Size, Time = Time, Bounds = Bounds });
@@ -268,8 +268,8 @@ public class Sprite
     /// </summary>
     /// <param name="Size">The sprite's bitmap size in pixels.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
-    /// <param name="Bounds">The `bounds` value.</param>
-    /// <param name="OriginOffset">The `originOffset` value.</param>
+    /// <param name="Bounds">A custom storyboard bounds rectangle (defaults to the widescreen area).</param>
+    /// <param name="OriginOffset">An additional origin offset in texture pixels.</param>
     /// <returns>Whether the sprite's sampled bounds intersect the screen</returns>
     public bool InScreenBounds(Model.Vector2 Size, double Time, Model.Box2 Bounds, Model.Vector2 OriginOffset) =>
         this.InScreenBounds(new SpriteBoundsOptions { Size = Size, Time = Time, Bounds = Bounds, OriginOffset = OriginOffset });
@@ -338,7 +338,7 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <returns>The updated sprite state</returns>
     public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color) =>
         this.SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color });
@@ -347,7 +347,7 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <returns>The updated sprite state</returns>
     public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold) =>
@@ -357,7 +357,7 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <param name="Exclude">The new excluded flag.</param>
     /// <returns>The updated sprite state</returns>
@@ -368,7 +368,7 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <param name="Exclude">The new excluded flag.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
@@ -380,7 +380,7 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <param name="Exclude">The new excluded flag.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
@@ -393,7 +393,7 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <param name="Exclude">The new excluded flag.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
@@ -407,7 +407,7 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <param name="Exclude">The new excluded flag.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
@@ -422,14 +422,14 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <param name="Exclude">The new excluded flag.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <param name="FlipV">The new initial vertical-flip flag.</param>
     /// <param name="Name">The new sprite name.</param>
     /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The `origin` value.</param>
+    /// <param name="Origin">The new anchor origin.</param>
     /// <returns>The updated sprite state</returns>
     public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, Model.OsbOrigin? Origin) =>
         this.SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV, Name = Name, Opacity = Opacity, Origin = Origin });
@@ -438,15 +438,15 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <param name="Exclude">The new excluded flag.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <param name="FlipV">The new initial vertical-flip flag.</param>
     /// <param name="Name">The new sprite name.</param>
     /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The `origin` value.</param>
-    /// <param name="Position">The `position` value.</param>
+    /// <param name="Origin">The new anchor origin.</param>
+    /// <param name="Position">The new initial position.</param>
     /// <returns>The updated sprite state</returns>
     public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, Model.OsbOrigin? Origin, Model.Vector2 Position) =>
         this.SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV, Name = Name, Opacity = Opacity, Origin = Origin, Position = Position });
@@ -455,15 +455,15 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <param name="Exclude">The new excluded flag.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <param name="FlipV">The new initial vertical-flip flag.</param>
     /// <param name="Name">The new sprite name.</param>
     /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The `origin` value.</param>
-    /// <param name="Position">The `position` value.</param>
+    /// <param name="Origin">The new anchor origin.</param>
+    /// <param name="Position">The new initial position.</param>
     /// <param name="Rotation">The new initial rotation in radians.</param>
     /// <returns>The updated sprite state</returns>
     public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, Model.OsbOrigin? Origin, Model.Vector2 Position, double? Rotation) =>
@@ -473,17 +473,17 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <param name="Exclude">The new excluded flag.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <param name="FlipV">The new initial vertical-flip flag.</param>
     /// <param name="Name">The new sprite name.</param>
     /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The `origin` value.</param>
-    /// <param name="Position">The `position` value.</param>
+    /// <param name="Origin">The new anchor origin.</param>
+    /// <param name="Position">The new initial position.</param>
     /// <param name="Rotation">The new initial rotation in radians.</param>
-    /// <param name="Scale">The `scale` value.</param>
+    /// <param name="Scale">The new initial scale.</param>
     /// <returns>The updated sprite state</returns>
     public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, Model.OsbOrigin? Origin, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale) =>
         this.SetInitialState(new SpriteInitialStateOptions { Additive = Additive, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Exclude = Exclude, FlipH = FlipH, FlipV = FlipV, Name = Name, Opacity = Opacity, Origin = Origin, Position = Position, Rotation = Rotation, Scale = Scale });
@@ -492,17 +492,17 @@ public class Sprite
     /// Update the sprite's initial texture, origin, position, transform or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Color">The new initial color.</param>
     /// <param name="CommandSplitThreshold">The new command split threshold.</param>
     /// <param name="Exclude">The new excluded flag.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <param name="FlipV">The new initial vertical-flip flag.</param>
     /// <param name="Name">The new sprite name.</param>
     /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The `origin` value.</param>
-    /// <param name="Position">The `position` value.</param>
+    /// <param name="Origin">The new anchor origin.</param>
+    /// <param name="Position">The new initial position.</param>
     /// <param name="Rotation">The new initial rotation in radians.</param>
-    /// <param name="Scale">The `scale` value.</param>
+    /// <param name="Scale">The new initial scale.</param>
     /// <param name="TexturePath">The new texture path.</param>
     /// <returns>The updated sprite state</returns>
     public Model.SpriteInfo SetInitialState(bool? Additive, Model.Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, Model.OsbOrigin? Origin, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale, string TexturePath) =>
@@ -601,7 +601,7 @@ public class Sprite
     /// <summary>
     /// Write the sprite as .osb text using optional writer settings.
     /// </summary>
-    /// <param name="ExportSettings">The `exportSettings` value.</param>
+    /// <param name="ExportSettings">Optional writer/export settings.</param>
     /// <returns>The sprite's `.osb` text</returns>
     public string WriteOsb(Model.ExportSettingsInput ExportSettings) =>
         this.WriteOsb(new SpriteWriteOsbOptions { ExportSettings = ExportSettings });

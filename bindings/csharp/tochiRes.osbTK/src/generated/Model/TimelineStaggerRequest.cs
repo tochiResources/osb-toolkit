@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.stagger&#x60; request.
+    /// Offset each clip in a timeline by an index times a step.
     /// </summary>
     [DataContract(Name = "TimelineStaggerRequest")]
     public partial class TimelineStaggerRequest : IValidatableObject

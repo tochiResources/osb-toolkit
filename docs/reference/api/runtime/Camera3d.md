@@ -18,11 +18,11 @@ create(options: Camera3dCreateOptions): Camera3dInput
 
 **Options — `Camera3dCreateOptions`**
 
-A `Camera3d.create` request.
+Create an empty 3D camera value of the requested kind.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | `Camera3dKind | null` | no | The `kind` value. |
+| `kind` | `Camera3dKind | null` | no | The camera projection (default perspective). |
 
 ### `linearizeZ`
 
@@ -35,7 +35,7 @@ linearizeZ(options: Camera3dLinearizeZOptions): number
 
 **Options — `Camera3dLinearizeZOptions`**
 
-A `Camera3d.linearizeZ` request.
+Linearize a normalized device depth value through the camera's clip planes.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ opacityAt(options: Camera3dOpacityAtOptions): number
 
 **Options — `Camera3dOpacityAtOptions`**
 
-A `Camera3d.opacityAt` request.
+Evaluate the camera's near/far distance fade opacity at a depth.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ toScreenSpace(options: Camera3dToScreenSpaceOptions): Vector4
 
 **Options — `Camera3dToScreenSpaceOptions`**
 
-A `Camera3d.toScreenSpace` request.
+Project a 3D point through the camera into screen-space x, y, depth and w.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

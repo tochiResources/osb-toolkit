@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.applyChannel&#x60; request.
+    /// Apply a named color operation to every keyframe in a color channel.
     /// </summary>
     [DataContract(Name = "ColorApplyChannelRequest")]
     public partial class ColorApplyChannelRequest : IValidatableObject
@@ -50,7 +50,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="op">The named color operation. (required).</param>
         /// <param name="other">The second color for &#x60;mix&#x60;..</param>
         /// <param name="space">The color space..</param>
-        /// <param name="value">The component value..</param>
+        /// <param name="value">The numeric component operand applied to each channel keyframe..</param>
         /// <param name="weight">The mixing weight..</param>
         public ColorApplyChannelRequest(double? alpha = default, double? amount = default, Channel2d channel = default, int? component = default, double? degrees = default, string op = default, Color4 other = default, string space = default, double? value = default, double? weight = default)
         {
@@ -133,9 +133,9 @@ namespace tochiRes.osbTK.Model
         public string Space { get; set; }
 
         /// <summary>
-        /// The component value.
+        /// The numeric component operand applied to each channel keyframe.
         /// </summary>
-        /// <value>The component value.</value>
+        /// <value>The numeric component operand applied to each channel keyframe.</value>
         [DataMember(Name = "value", EmitDefaultValue = true)]
         public double? Value { get; set; }
 

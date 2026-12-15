@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// OriginResolveAnchorRequest : An `Origin.resolveAnchor` request.
+/// OriginResolveAnchorRequest : Resolve a 2D anchor point relative to an image size and origin.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OriginResolveAnchorRequest {
     /// The anchor offset in texture pixels.
@@ -29,7 +29,7 @@ pub struct OriginResolveAnchorRequest {
 }
 
 impl OriginResolveAnchorRequest {
-    /// An `Origin.resolveAnchor` request.
+    /// Resolve a 2D anchor point relative to an image size and origin.
     pub fn new(
         anchor: models::Vector2,
         height: f64,

@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.reverse` request.
+ * Reverse a timeline in time about a start and end time.
  */
 public final class TimelineReverseOptions {
     /**

@@ -47,7 +47,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Easing.bezierValue&#x60; request.
+ * Evaluate a cubic-bezier easing curve at normalized time t.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class EasingBezierValueRequest {

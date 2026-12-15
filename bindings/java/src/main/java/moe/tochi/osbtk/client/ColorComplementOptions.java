@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.complement` request.
+ * Return the color with its HSL hue rotated by 180 degrees.
  */
 public final class ColorComplementOptions {
     /**

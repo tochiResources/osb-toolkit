@@ -22,7 +22,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Color.scaleChannel` request.
+ * Multiply every keyframe of a color channel by a per-component factor.
  * @export
  * @interface ColorScaleChannelRequest
  */

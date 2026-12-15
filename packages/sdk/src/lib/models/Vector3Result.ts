@@ -28,7 +28,7 @@ import {
  */
 export interface Vector3Result {
     /**
-     * The vector value.
+     * The evaluated 3D vector.
      */
     value: Vector3;
 }

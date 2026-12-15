@@ -347,7 +347,7 @@ public final class Generator {
      * Create a 2D or 3D camera reference value for use in a scene.
      *
      * @param dimension The scene dimension.
-     * @param kind The `kind` value.
+     * @param kind The 3D projection kind (ignored for 2D cameras).
      *
      * @return A new 2D or 3D camera value
      */
@@ -358,7 +358,7 @@ public final class Generator {
     /**
      * Create a 2D or 3D camera reference value for use in a scene.
      *
-     * @param options A `Generator.createCamera` request.
+     * @param options Create a 2D or 3D camera reference value for use in a scene.
      *
      * @return A new 2D or 3D camera value
      */
@@ -373,7 +373,7 @@ public final class Generator {
      *
      * @param parent The parent layer or group handle.
      *
-     * @return The new group handle
+     * @return The created group handle
      */
     public int createGroup(LayerHandle parent) throws ApiException {
         return createGroup(GeneratorGroupOptions.builder().parent(parent).build());
@@ -382,9 +382,9 @@ public final class Generator {
     /**
      * Create an anonymous nested child group beneath the specified parent layer or group.
      *
-     * @param options A `Generator.createGroup` request.
+     * @param options Create an anonymous nested child group beneath the specified parent layer or group.
      *
-     * @return The new group handle
+     * @return The created group handle
      */
     public int createGroup(GeneratorGroupOptions options) throws ApiException {
         return api.createGroup(new GeneratorGroupRequest()
@@ -396,7 +396,7 @@ public final class Generator {
      *
      * @param name The layer name.
      *
-     * @return The layer handle
+     * @return The created layer handle
      */
     public int createLayer(String name) throws ApiException {
         return createLayer(LayerHandleOptions.builder().name(name).build());
@@ -406,9 +406,9 @@ public final class Generator {
      * Create a named layer with an optional osu! layer assignment and reject duplicate names.
      *
      * @param name The layer name.
-     * @param osbLayer The `osbLayer` value.
+     * @param osbLayer The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
      *
-     * @return The layer handle
+     * @return The created layer handle
      */
     public int createLayer(String name, OsbLayer osbLayer) throws ApiException {
         return createLayer(LayerHandleOptions.builder().name(name).osbLayer(osbLayer).build());
@@ -419,7 +419,7 @@ public final class Generator {
      *
      * @param options Create or resolve a layer by name.
      *
-     * @return The layer handle
+     * @return The created layer handle
      */
     public int createLayer(LayerHandleOptions options) throws ApiException {
         return api.createLayer(new LayerHandleRequest()
@@ -466,7 +466,7 @@ public final class Generator {
     /**
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
-     * @param options A `Line3d.create` request.
+     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @return A new 3D line node
      */
@@ -500,7 +500,7 @@ public final class Generator {
     /**
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      *
-     * @param options A `Mesh3d.create` request.
+     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @return A new 3D mesh node
      */
@@ -524,7 +524,7 @@ public final class Generator {
      * Create a 2D or 3D scene node value of the requested dimension.
      *
      * @param dimension The scene dimension.
-     * @param layer The `layer` value.
+     * @param layer The osu! layer.
      *
      * @return A new 2D or 3D node value
      */
@@ -536,7 +536,7 @@ public final class Generator {
      * Create a 2D or 3D scene node value of the requested dimension.
      *
      * @param dimension The scene dimension.
-     * @param layer The `layer` value.
+     * @param layer The osu! layer.
      * @param name A label for debugging.
      *
      * @return A new 2D or 3D node value
@@ -548,7 +548,7 @@ public final class Generator {
     /**
      * Create a 2D or 3D scene node value of the requested dimension.
      *
-     * @param options A `Generator.createNode` request.
+     * @param options Create a 2D or 3D scene node value of the requested dimension.
      *
      * @return A new 2D or 3D node value
      */
@@ -613,7 +613,7 @@ public final class Generator {
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
-     * @param origin The `origin` value.
+     * @param origin The 2D anchor origin (used for `scene2d`).
      *
      * @return A new 2D or 3D sprite node value
      */
@@ -627,7 +627,7 @@ public final class Generator {
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
-     * @param origin The `origin` value.
+     * @param origin The 2D anchor origin (used for `scene2d`).
      * @param origin3d The 3D anchor origin id (used for `scene3d`).
      *
      * @return A new 2D or 3D sprite node value
@@ -639,7 +639,7 @@ public final class Generator {
     /**
      * Create a 2D or 3D sprite node value of the requested dimension.
      *
-     * @param options A `Generator.createSprite` request.
+     * @param options Create a 2D or 3D sprite node value of the requested dimension.
      *
      * @return A new 2D or 3D sprite node value
      */
@@ -691,7 +691,7 @@ public final class Generator {
     /**
      * Create a 3D triangle node referencing a triangle texture.
      *
-     * @param options A `Triangle3d.create` request.
+     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @return A new 3D triangle node
      */
@@ -834,7 +834,7 @@ public final class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      *
      * @return The FFT magnitudes
      */
@@ -848,7 +848,7 @@ public final class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      *
      * @return The FFT magnitudes
@@ -863,7 +863,7 @@ public final class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      *
@@ -879,7 +879,7 @@ public final class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -896,7 +896,7 @@ public final class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -914,7 +914,7 @@ public final class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -933,7 +933,7 @@ public final class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -1018,7 +1018,7 @@ public final class Generator {
      *
      * @param name The layer name.
      *
-     * @return The layer handle
+     * @return The resolved layer handle
      */
     public int getLayer(String name) throws ApiException {
         return getLayer(LayerHandleOptions.builder().name(name).build());
@@ -1028,9 +1028,9 @@ public final class Generator {
      * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
      *
      * @param name The layer name.
-     * @param osbLayer The `osbLayer` value.
+     * @param osbLayer The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
      *
-     * @return The layer handle
+     * @return The resolved layer handle
      */
     public int getLayer(String name, OsbLayer osbLayer) throws ApiException {
         return getLayer(LayerHandleOptions.builder().name(name).osbLayer(osbLayer).build());
@@ -1041,7 +1041,7 @@ public final class Generator {
      *
      * @param options Create or resolve a layer by name.
      *
-     * @return The layer handle
+     * @return The resolved layer handle
      */
     public int getLayer(LayerHandleOptions options) throws ApiException {
         return api.getLayer(new LayerHandleRequest()
@@ -1155,7 +1155,7 @@ public final class Generator {
      *
      * @param name The layer name.
      *
-     * @return The layer handle
+     * @return The resolved layer handle
      */
     public int layerHandle(String name) throws ApiException {
         return layerHandle(LayerHandleOptions.builder().name(name).build());
@@ -1165,9 +1165,9 @@ public final class Generator {
      * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
      *
      * @param name The layer name.
-     * @param osbLayer The `osbLayer` value.
+     * @param osbLayer The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
      *
-     * @return The layer handle
+     * @return The resolved layer handle
      */
     public int layerHandle(String name, OsbLayer osbLayer) throws ApiException {
         return layerHandle(LayerHandleOptions.builder().name(name).osbLayer(osbLayer).build());
@@ -1178,7 +1178,7 @@ public final class Generator {
      *
      * @param options Create or resolve a layer by name.
      *
-     * @return The layer handle
+     * @return The resolved layer handle
      */
     public int layerHandle(LayerHandleOptions options) throws ApiException {
         return api.layerHandle(new LayerHandleRequest()

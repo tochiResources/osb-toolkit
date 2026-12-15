@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.childCount` request.
+ * Return the number of direct child timelines.
  * @export
  * @interface TimelineChildCountRequest
  */

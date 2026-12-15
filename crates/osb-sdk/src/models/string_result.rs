@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// StringResult : A single string value.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StringResult {
-    /// The value.
+    /// The resulting string.
     #[serde(rename = "value")]
     pub value: String,
 }

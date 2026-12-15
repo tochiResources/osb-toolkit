@@ -49,7 +49,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Color.apply&#x60; request.
+ * Apply a named color operation to a single color.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ColorApplyRequest {
@@ -265,7 +265,7 @@ public class ColorApplyRequest {
   }
 
   /**
-   * The component value.
+   * The numeric component operand for the color operation.
    * @return value
    */
   @javax.annotation.Nullable

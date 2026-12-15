@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Command.randomizeCommands&#x60; request.
+    /// Add seeded jitter to command endpoint values within a range.
     /// </summary>
     [DataContract(Name = "CommandRandomizeCommandsRequest")]
     public partial class CommandRandomizeCommandsRequest : IValidatableObject

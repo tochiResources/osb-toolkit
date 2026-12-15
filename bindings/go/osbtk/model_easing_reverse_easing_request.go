@@ -19,7 +19,7 @@ import (
 // checks if the EasingReverseEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingReverseEasingRequest{}
 
-// EasingReverseEasingRequest A `Easing.reverseEasing` request.
+// EasingReverseEasingRequest Time-reverse an easing function while keeping the endpoints fixed.
 type EasingReverseEasingRequest struct {
 	// The easing function.
 	Easing Easing `json:"easing"`

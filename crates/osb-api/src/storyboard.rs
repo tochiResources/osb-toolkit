@@ -90,9 +90,9 @@ pub struct StoryboardCommand {
     pub easing: Easing,
     /// An optional CSS-style cubic-bezier custom easing.
     pub cubic_bezier: Option<CubicBezierEasing>,
-    /// The start value.
+    /// The value at the command start time.
     pub start: CommandValue,
-    /// The end value.
+    /// The value at the command end time.
     pub end: CommandValue,
 }
 

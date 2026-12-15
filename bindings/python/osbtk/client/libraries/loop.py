@@ -41,7 +41,7 @@ class Loop:
         """Detect a repeating loop period in a channel or sample sequence.
 
         Args:
-            options: A `Loop.detect` request.
+            options: Detect a repeating loop period in a channel or sample sequence.
 
         Returns:
             The detected loop period, if any

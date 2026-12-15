@@ -19,7 +19,7 @@ import (
 // checks if the Sprite3dCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Sprite3dCreateRequest{}
 
-// Sprite3dCreateRequest A `Sprite3d.create` request.
+// Sprite3dCreateRequest Create a 3D sprite node with a texture path, origin and optional additive flag.
 type Sprite3dCreateRequest struct {
 	// Whether the sprite composites additively.
 	Additive NullableBool `json:"additive,omitempty"`

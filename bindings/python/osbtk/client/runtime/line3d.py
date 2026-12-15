@@ -65,7 +65,7 @@ class Line3d:
         """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
-            options: A `Line3d.create` request.
+            options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Returns:
             A new 3D line node

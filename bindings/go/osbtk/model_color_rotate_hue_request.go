@@ -19,7 +19,7 @@ import (
 // checks if the ColorRotateHueRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorRotateHueRequest{}
 
-// ColorRotateHueRequest A `Color.rotateHue` request.
+// ColorRotateHueRequest Rotate a color's HSL hue by the given angle in degrees.
 type ColorRotateHueRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

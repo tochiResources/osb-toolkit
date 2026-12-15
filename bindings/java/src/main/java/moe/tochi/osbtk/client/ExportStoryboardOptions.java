@@ -9,7 +9,7 @@ import java.util.List;
  */
 public final class ExportStoryboardOptions {
     /**
-     * The `exportSettings` value.
+     * Optional writer/export settings.
      */
     public final ExportSettingsInput exportSettings;
     /**
@@ -39,7 +39,7 @@ public final class ExportStoryboardOptions {
         private Storyboard storyboard;
 
         /**
-         * The `exportSettings` value.
+         * Optional writer/export settings.
          */
         public Builder exportSettings(ExportSettingsInput value) {
             this.exportSettings = value;

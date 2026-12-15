@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandRemoveCommandsRequest(BaseModel):
     """
-    A `Command.removeCommands` request.
+    Remove commands matching the kind or time range.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The range end.")

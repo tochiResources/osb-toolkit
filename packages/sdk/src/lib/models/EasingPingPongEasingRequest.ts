@@ -22,7 +22,7 @@ import {
 } from './Easing';
 
 /**
- * A `Easing.pingPongEasing` request.
+ * Run an easing forward over the first half and backward over the second.
  * @export
  * @interface EasingPingPongEasingRequest
  */

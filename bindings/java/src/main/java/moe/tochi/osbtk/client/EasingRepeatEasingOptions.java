@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Easing;
 import java.util.List;
 
 /**
- * A `Easing.repeatEasing` request.
+ * Tile an easing function a number of times across normalized time.
  */
 public final class EasingRepeatEasingOptions {
     /**

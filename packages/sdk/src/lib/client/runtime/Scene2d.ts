@@ -74,7 +74,7 @@ export class Scene2d {
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
-     * @param layer The `layer` value.
+     * @param layer The osu! layer this node writes to.
      *
      * @returns A new group node
      */
@@ -82,7 +82,7 @@ export class Scene2d {
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
-     * @param layer The `layer` value.
+     * @param layer The osu! layer this node writes to.
      * @param name A label for debugging.
      *
      * @returns A new group node

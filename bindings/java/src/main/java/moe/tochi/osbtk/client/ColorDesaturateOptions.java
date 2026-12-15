@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.desaturate` request.
+ * Reduce a color's HSL saturation by the given amount.
  */
 public final class ColorDesaturateOptions {
     /**

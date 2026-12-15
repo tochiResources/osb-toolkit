@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.setEasing` request.
+ * Set the easing function on every command in the set.
  */
 public final class CommandSetEasingOptions {
     /**

@@ -19,7 +19,7 @@ import (
 // checks if the Triangle2dCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Triangle2dCreateRequest{}
 
-// Triangle2dCreateRequest A `Triangle2d.create` request.
+// Triangle2dCreateRequest Create a 2D triangle node with optional texture, origin and bitmap size.
 type Triangle2dCreateRequest struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64 `json:"bitmapSize,omitempty"`

@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Keyframe.flatten&#x60; request.
+    /// Collapse a keyframe channel to a constant value using the chosen mode.
     /// </summary>
     [DataContract(Name = "KeyframeFlattenRequest")]
     public partial class KeyframeFlattenRequest : IValidatableObject

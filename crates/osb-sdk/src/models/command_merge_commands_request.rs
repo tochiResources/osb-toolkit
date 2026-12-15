@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandMergeCommandsRequest : A `Command.mergeCommands` request.
+/// CommandMergeCommandsRequest : Merge adjacent continuous commands of the same kind within a tolerance.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandMergeCommandsRequest {
     /// The input commands.
@@ -28,7 +28,7 @@ pub struct CommandMergeCommandsRequest {
 }
 
 impl CommandMergeCommandsRequest {
-    /// A `Command.mergeCommands` request.
+    /// Merge adjacent continuous commands of the same kind within a tolerance.
     pub fn new(commands: Vec<models::StoryboardCommand>) -> CommandMergeCommandsRequest {
         CommandMergeCommandsRequest {
             commands,

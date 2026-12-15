@@ -27,7 +27,7 @@ class ScalarResult(BaseModel):
     """
     A single scalar value.
     """ # noqa: E501
-    value: Union[StrictFloat, StrictInt] = Field(description="The value.")
+    value: Union[StrictFloat, StrictInt] = Field(description="The resulting scalar.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

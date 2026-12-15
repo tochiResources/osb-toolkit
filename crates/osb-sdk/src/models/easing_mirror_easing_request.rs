@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingMirrorEasingRequest : A `Easing.mirrorEasing` request.
+/// EasingMirrorEasingRequest : Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingMirrorEasingRequest {
     /// The easing function.
@@ -23,7 +23,7 @@ pub struct EasingMirrorEasingRequest {
 }
 
 impl EasingMirrorEasingRequest {
-    /// A `Easing.mirrorEasing` request.
+    /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
     pub fn new(easing: models::Easing, t: f64) -> EasingMirrorEasingRequest {
         EasingMirrorEasingRequest { easing, t }
     }

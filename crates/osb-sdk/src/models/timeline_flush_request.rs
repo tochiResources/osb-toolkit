@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineFlushRequest : A `Timeline.flush` request.
+/// TimelineFlushRequest : Flatten a timeline tree and resolve every clip to absolute time.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineFlushRequest {
     /// The timeline tree.
@@ -20,7 +20,7 @@ pub struct TimelineFlushRequest {
 }
 
 impl TimelineFlushRequest {
-    /// A `Timeline.flush` request.
+    /// Flatten a timeline tree and resolve every clip to absolute time.
     pub fn new(timeline: models::TimelineTree) -> TimelineFlushRequest {
         TimelineFlushRequest {
             timeline: Box::new(timeline),

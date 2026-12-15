@@ -32,7 +32,7 @@ export class Object2d {
     /**
      * Append a child to a 2D object node and return the updated node.
      *
-     * @param options A `Node2d.addChild` request.
+     * @param options Append a child node to a 2D group node and return the updated node.
      *
      * @returns The updated 2D node
      */
@@ -40,7 +40,7 @@ export class Object2d {
     /**
      * Append a child to a 2D object node and return the updated node.
      *
-     * @param options A `Node2d.addChild` request.
+     * @param options Append a child node to a 2D group node and return the updated node.
      *
      * @returns The updated 2D node
      */

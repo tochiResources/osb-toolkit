@@ -19,7 +19,7 @@ import (
 // checks if the CommandSelectCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandSelectCommandsRequest{}
 
-// CommandSelectCommandsRequest A `Command.selectCommands` request.
+// CommandSelectCommandsRequest Select commands matching a kind and/or time range without mutating the input.
 type CommandSelectCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

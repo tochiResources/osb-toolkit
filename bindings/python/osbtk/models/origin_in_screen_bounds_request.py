@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class OriginInScreenBoundsRequest(BaseModel):
     """
-    An `Origin.inScreenBounds` request.
+    Check whether a rotated sprite's bounds intersect the screen.
     """ # noqa: E501
     origin: Vector2 = Field(description="The resolved origin offset.")
     position: Vector2 = Field(description="The sprite centre.")

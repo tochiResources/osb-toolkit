@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// OrientationResolveRequest : An `Orientation.resolve` request.
+/// OrientationResolveRequest : Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OrientationResolveRequest {
     /// The projected sprite context.
@@ -23,7 +23,7 @@ pub struct OrientationResolveRequest {
 }
 
 impl OrientationResolveRequest {
-    /// An `Orientation.resolve` request.
+    /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
     pub fn new(
         context: models::ProjectionContextInput,
         orientation: models::SpriteOrientationInput,

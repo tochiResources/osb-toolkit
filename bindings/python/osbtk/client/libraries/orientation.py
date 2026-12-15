@@ -40,7 +40,7 @@ class Orientation:
         """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
         Args:
-            options: An `Orientation.resolve` request.
+            options: Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
         Returns:
             The resolved screen rotation and scale

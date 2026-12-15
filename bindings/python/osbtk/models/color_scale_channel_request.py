@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorScaleChannelRequest(BaseModel):
     """
-    A `Color.scaleChannel` request.
+    Multiply every keyframe of a color channel by a per-component factor.
     """ # noqa: E501
     channel: Channel2d = Field(description="The color keyframe channel.")
     factor: List[Union[StrictFloat, StrictInt]] = Field(description="The per-component factor.")

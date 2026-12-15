@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Node2dCreateRequest : A `Node2d.create` request.
+/// Node2dCreateRequest : Create an empty 2D group node with an optional name and layer.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node2dCreateRequest {
     /// The osu! layer this node writes to.
@@ -33,7 +33,7 @@ pub struct Node2dCreateRequest {
 }
 
 impl Node2dCreateRequest {
-    /// A `Node2d.create` request.
+    /// Create an empty 2D group node with an optional name and layer.
     pub fn new() -> Node2dCreateRequest {
         Node2dCreateRequest {
             layer: None,

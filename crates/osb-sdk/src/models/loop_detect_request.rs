@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// LoopDetectRequest : A `Loop.detect` request.
+/// LoopDetectRequest : Detect a repeating loop period in a channel or sample sequence.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct LoopDetectRequest {
     /// Maximum candidate period.
@@ -29,7 +29,7 @@ pub struct LoopDetectRequest {
 }
 
 impl LoopDetectRequest {
-    /// A `Loop.detect` request.
+    /// Detect a repeating loop period in a channel or sample sequence.
     pub fn new(
         max_period: f64,
         min_period: f64,

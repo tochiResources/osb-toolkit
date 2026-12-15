@@ -89,7 +89,7 @@ public class SampleAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created sample handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createCall(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest, final ApiCallback _callback) throws ApiException {
@@ -158,7 +158,7 @@ public class SampleAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created sample handle </td><td>  -  </td></tr>
      </table>
      */
     public SampleHandle create(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
@@ -176,7 +176,7 @@ public class SampleAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created sample handle </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<SampleHandle> _createWithHttpInfo(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
@@ -196,7 +196,7 @@ public class SampleAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created sample handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createAsync(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest, final ApiCallback<SampleHandle> _callback) throws ApiException {
@@ -343,7 +343,7 @@ public class SampleAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sample excluded flag was updated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setExcludeCall(@javax.annotation.Nonnull SampleExcludeRequest sampleExcludeRequest, final ApiCallback _callback) throws ApiException {
@@ -412,7 +412,7 @@ public class SampleAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sample excluded flag was updated </td><td>  -  </td></tr>
      </table>
      */
     public OkResult setExclude(@javax.annotation.Nonnull SampleExcludeRequest sampleExcludeRequest) throws ApiException {
@@ -430,7 +430,7 @@ public class SampleAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sample excluded flag was updated </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _setExcludeWithHttpInfo(@javax.annotation.Nonnull SampleExcludeRequest sampleExcludeRequest) throws ApiException {
@@ -450,7 +450,7 @@ public class SampleAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sample excluded flag was updated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setExcludeAsync(@javax.annotation.Nonnull SampleExcludeRequest sampleExcludeRequest, final ApiCallback<OkResult> _callback) throws ApiException {

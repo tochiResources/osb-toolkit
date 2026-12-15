@@ -130,7 +130,7 @@ public final class Layer {
      * @param origin The sprite anchor origin.
      * @param position The initial position.
      *
-     * @return The new animation handle
+     * @return The new animation handle on the layer or group
      */
     public Animation createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position) throws ApiException {
         return createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).build());
@@ -147,7 +147,7 @@ public final class Layer {
      * @param position The initial position.
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @return The new animation handle
+     * @return The new animation handle on the layer or group
      */
     public Animation createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position, String layer) throws ApiException {
         return createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).layer(layer).build());
@@ -158,7 +158,7 @@ public final class Layer {
      *
      * @param options Create an animation sprite.
      *
-     * @return The new animation handle
+     * @return The new animation handle on the layer or group
      */
     public Animation createAnimation(CreateAnimationOptions options) throws ApiException {
         Handle handle = api.createAnimation(new CreateAnimationRequest()
@@ -176,7 +176,7 @@ public final class Layer {
     /**
      * Create a nested child group under this layer or group and return its handle.
      *
-     * @return The new group handle
+     * @return The created group handle inside the parent group
      */
     public Group createGroup() throws ApiException {
         LayerHandle handle = api.createGroup(new GroupRequest()
@@ -190,7 +190,7 @@ public final class Layer {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      *
-     * @return The new sample handle
+     * @return The new sample handle on the layer or group
      */
     public Sample createSample(String path, Double time) throws ApiException {
         return createSample(CreateSampleOptions.builder().path(path).time(time).build());
@@ -203,7 +203,7 @@ public final class Layer {
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
      *
-     * @return The new sample handle
+     * @return The new sample handle on the layer or group
      */
     public Sample createSample(String path, Double time, Double volume) throws ApiException {
         return createSample(CreateSampleOptions.builder().path(path).time(time).volume(volume).build());
@@ -217,7 +217,7 @@ public final class Layer {
      * @param volume The sample volume (`0..=100`).
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @return The new sample handle
+     * @return The new sample handle on the layer or group
      */
     public Sample createSample(String path, Double time, Double volume, String layer) throws ApiException {
         return createSample(CreateSampleOptions.builder().path(path).time(time).volume(volume).layer(layer).build());
@@ -228,7 +228,7 @@ public final class Layer {
      *
      * @param options Create a sound sample on a layer.
      *
-     * @return The new sample handle
+     * @return The new sample handle on the layer or group
      */
     public Sample createSample(CreateSampleOptions options) throws ApiException {
         SampleHandle handle = api.createSample(new CreateSampleRequest()
@@ -246,7 +246,7 @@ public final class Layer {
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
      *
-     * @return The new sprite handle
+     * @return The new sprite handle on the layer or group
      */
     public Sprite createSprite(String path, OsbOrigin origin) throws ApiException {
         return createSprite(CreateSpriteOptions.builder().path(path).origin(origin).build());
@@ -257,9 +257,9 @@ public final class Layer {
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
-     * @param position The `position` value.
+     * @param position The initial position; omitted means the sprite's default.
      *
-     * @return The new sprite handle
+     * @return The new sprite handle on the layer or group
      */
     public Sprite createSprite(String path, OsbOrigin origin, Vector2 position) throws ApiException {
         return createSprite(CreateSpriteOptions.builder().path(path).origin(origin).position(position).build());
@@ -270,10 +270,10 @@ public final class Layer {
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
-     * @param position The `position` value.
+     * @param position The initial position; omitted means the sprite's default.
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @return The new sprite handle
+     * @return The new sprite handle on the layer or group
      */
     public Sprite createSprite(String path, OsbOrigin origin, Vector2 position, String layer) throws ApiException {
         return createSprite(CreateSpriteOptions.builder().path(path).origin(origin).position(position).layer(layer).build());
@@ -284,7 +284,7 @@ public final class Layer {
      *
      * @param options Create a sprite.
      *
-     * @return The new sprite handle
+     * @return The new sprite handle on the layer or group
      */
     public Sprite createSprite(CreateSpriteOptions options) throws ApiException {
         Handle handle = api.createSprite(new CreateSpriteRequest()

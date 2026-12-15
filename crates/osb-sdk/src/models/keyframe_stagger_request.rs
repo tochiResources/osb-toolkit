@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeStaggerRequest : A `Keyframe.stagger` request.
+/// KeyframeStaggerRequest : Return the stagger offset for an element index and step.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeStaggerRequest {
     /// The stagger index.
@@ -23,7 +23,7 @@ pub struct KeyframeStaggerRequest {
 }
 
 impl KeyframeStaggerRequest {
-    /// A `Keyframe.stagger` request.
+    /// Return the stagger offset for an element index and step.
     pub fn new(index: i32, step: f64) -> KeyframeStaggerRequest {
         KeyframeStaggerRequest { index, step }
     }

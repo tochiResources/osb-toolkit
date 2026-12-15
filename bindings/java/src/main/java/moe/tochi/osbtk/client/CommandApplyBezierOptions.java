@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Command.applyBezier` request.
+ * Re-ease command spans using a cubic-bezier control curve.
  */
 public final class CommandApplyBezierOptions {
     /**

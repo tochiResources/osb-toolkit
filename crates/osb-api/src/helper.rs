@@ -25,10 +25,10 @@ pub struct HelperRequest {
     pub input: serde_json::Value,
 }
 
-/// The result of a generic motion-graphics helper call.
+/// A dynamic motion-graphics helper result whose shape depends on the invoked helper.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 pub struct HelperResult {
-    /// The result value.
+    /// The raw JSON result value returned by the invoked helper.
     pub value: serde_json::Value,
 }
 
@@ -58,7 +58,7 @@ pub struct EasingSegmentInput {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub easing: Option<Easing>,
 }
-/// A `Easing.stretchEasing` request.
+/// Evaluate an easing over a subrange by remapping normalized time before applying it.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingStretchEasingRequest {
@@ -72,7 +72,7 @@ pub struct EasingStretchEasingRequest {
     pub to: f64,
 }
 
-/// A `Easing.amplifyEasing` request.
+/// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingAmplifyEasingRequest {
@@ -84,7 +84,7 @@ pub struct EasingAmplifyEasingRequest {
     pub amount: f64,
 }
 
-/// A `Easing.reverseEasing` request.
+/// Time-reverse an easing function while keeping the endpoints fixed.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingReverseEasingRequest {
@@ -94,7 +94,7 @@ pub struct EasingReverseEasingRequest {
     pub t: f64,
 }
 
-/// A `Easing.mirrorEasing` request.
+/// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingMirrorEasingRequest {
@@ -104,7 +104,7 @@ pub struct EasingMirrorEasingRequest {
     pub t: f64,
 }
 
-/// A `Easing.pingPongEasing` request.
+/// Run an easing forward over the first half and backward over the second.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingPingPongEasingRequest {
@@ -114,7 +114,7 @@ pub struct EasingPingPongEasingRequest {
     pub t: f64,
 }
 
-/// A `Easing.repeatEasing` request.
+/// Tile an easing function a number of times across normalized time.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingRepeatEasingRequest {
@@ -127,7 +127,7 @@ pub struct EasingRepeatEasingRequest {
     pub count: Option<usize>,
 }
 
-/// A `Easing.composeEasing` request.
+/// Compose two easing functions as outer(inner(t)).
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingComposeEasingRequest {
@@ -139,7 +139,7 @@ pub struct EasingComposeEasingRequest {
     pub t: f64,
 }
 
-/// A `Easing.blendEasing` request.
+/// Blend the outputs of two easing functions by an amount in 0..1.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingBlendEasingRequest {
@@ -154,7 +154,7 @@ pub struct EasingBlendEasingRequest {
     pub amount: Option<f64>,
 }
 
-/// A `Easing.bezierValue` request.
+/// Evaluate a cubic-bezier easing curve at normalized time t.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingBezierValueRequest {
@@ -170,7 +170,7 @@ pub struct EasingBezierValueRequest {
     pub t: f64,
 }
 
-/// A `Easing.amplifyBezier` request.
+/// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingAmplifyBezierRequest {
@@ -189,7 +189,7 @@ pub struct EasingAmplifyBezierRequest {
     pub amount: Option<f64>,
 }
 
-/// A `Easing.sampleEasing` request.
+/// Sample a named easing function into a list of evenly spaced values.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingSampleEasingRequest {
@@ -200,7 +200,7 @@ pub struct EasingSampleEasingRequest {
     pub count: Option<usize>,
 }
 
-/// A `Easing.sampleBezier` request.
+/// Sample a cubic-bezier easing curve into a list of values.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingSampleBezierRequest {
@@ -217,7 +217,7 @@ pub struct EasingSampleBezierRequest {
     pub count: Option<usize>,
 }
 
-/// A `Easing.staggerEasing` request.
+/// Return the stagger offset for an element index and step.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingStaggerEasingRequest {
@@ -227,7 +227,7 @@ pub struct EasingStaggerEasingRequest {
     pub step: f64,
 }
 
-/// A `Easing.remapEasing` request.
+/// Evaluate a piecewise easing remap defined by segments.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingRemapEasingRequest {
@@ -237,7 +237,7 @@ pub struct EasingRemapEasingRequest {
     pub t: f64,
 }
 
-/// An `Origin.getOriginVector` request.
+/// Return an anchor origin's offset vector for an image size.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OriginGetOriginVectorRequest {
@@ -249,7 +249,7 @@ pub struct OriginGetOriginVectorRequest {
     pub height: f64,
 }
 
-/// An `Origin.resolveAnchor` request.
+/// Resolve a 2D anchor point relative to an image size and origin.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OriginResolveAnchorRequest {
@@ -263,7 +263,7 @@ pub struct OriginResolveAnchorRequest {
     pub height: f64,
 }
 
-/// An `Origin.resolveAnchor3d` request.
+/// Resolve a 3D anchor point relative to an image size and origin.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OriginResolveAnchor3dRequest {
@@ -277,7 +277,7 @@ pub struct OriginResolveAnchor3dRequest {
     pub height: f64,
 }
 
-/// An `Origin.inScreenBounds` request.
+/// Check whether a rotated sprite's bounds intersect the screen.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OriginInScreenBoundsRequest {
@@ -291,7 +291,7 @@ pub struct OriginInScreenBoundsRequest {
     pub origin: Vector2,
 }
 
-/// A `Color.lighten` request.
+/// Raise a color's HSL lightness by the given amount.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorLightenRequest {
@@ -301,7 +301,7 @@ pub struct ColorLightenRequest {
     pub amount: f64,
 }
 
-/// A `Color.darken` request.
+/// Reduce a color's HSL lightness by the given amount.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorDarkenRequest {
@@ -311,7 +311,7 @@ pub struct ColorDarkenRequest {
     pub amount: f64,
 }
 
-/// A `Color.saturate` request.
+/// Raise a color's HSL saturation by the given amount.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorSaturateRequest {
@@ -321,7 +321,7 @@ pub struct ColorSaturateRequest {
     pub amount: f64,
 }
 
-/// A `Color.desaturate` request.
+/// Reduce a color's HSL saturation by the given amount.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorDesaturateRequest {
@@ -331,7 +331,7 @@ pub struct ColorDesaturateRequest {
     pub amount: f64,
 }
 
-/// A `Color.adjustHue` request.
+/// Rotate a color's HSL hue by the given angle in degrees.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorAdjustHueRequest {
@@ -341,7 +341,7 @@ pub struct ColorAdjustHueRequest {
     pub degrees: f64,
 }
 
-/// A `Color.rotateHue` request.
+/// Rotate a color's HSL hue by the given angle in degrees.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorRotateHueRequest {
@@ -351,7 +351,7 @@ pub struct ColorRotateHueRequest {
     pub degrees: f64,
 }
 
-/// A `Color.complement` request.
+/// Return the color with its HSL hue rotated by 180 degrees.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorComplementRequest {
@@ -359,7 +359,7 @@ pub struct ColorComplementRequest {
     pub color: Color4,
 }
 
-/// A `Color.grayscale` request.
+/// Drop HSL saturation to zero while preserving lightness and alpha.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorGrayscaleRequest {
@@ -367,7 +367,7 @@ pub struct ColorGrayscaleRequest {
     pub color: Color4,
 }
 
-/// A `Color.invert` request.
+/// Invert RGB channels while keeping alpha unchanged.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorInvertRequest {
@@ -375,7 +375,7 @@ pub struct ColorInvertRequest {
     pub color: Color4,
 }
 
-/// A `Color.mix` request.
+/// Blend two colors using a weighted mix that accounts for alpha.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorMixRequest {
@@ -391,7 +391,7 @@ pub struct ColorMixRequest {
     pub space: Option<String>,
 }
 
-/// A `Color.tint` request.
+/// Mix a color toward white by the given weight.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorTintRequest {
@@ -405,7 +405,7 @@ pub struct ColorTintRequest {
     pub space: Option<String>,
 }
 
-/// A `Color.shade` request.
+/// Mix a color toward black by the given weight.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorShadeRequest {
@@ -419,7 +419,7 @@ pub struct ColorShadeRequest {
     pub space: Option<String>,
 }
 
-/// A `Color.opacify` request.
+/// Increase a color's alpha channel by the given amount.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorOpacifyRequest {
@@ -429,7 +429,7 @@ pub struct ColorOpacifyRequest {
     pub amount: f64,
 }
 
-/// A `Color.fadeIn` request.
+/// Raise a color's alpha channel by the given amount.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorFadeInRequest {
@@ -439,7 +439,7 @@ pub struct ColorFadeInRequest {
     pub amount: f64,
 }
 
-/// A `Color.transparentize` request.
+/// Decrease a color's alpha channel by the given amount.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorTransparentizeRequest {
@@ -449,7 +449,7 @@ pub struct ColorTransparentizeRequest {
     pub amount: f64,
 }
 
-/// A `Color.fadeOut` request.
+/// Lower a color's alpha channel by the given amount.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorFadeOutRequest {
@@ -459,7 +459,7 @@ pub struct ColorFadeOutRequest {
     pub amount: f64,
 }
 
-/// A `Color.withAlpha` request.
+/// Return a color with its alpha channel set to the given value.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorWithAlphaRequest {
@@ -469,7 +469,7 @@ pub struct ColorWithAlphaRequest {
     pub alpha: f64,
 }
 
-/// A `Color.fade` request.
+/// Set a color's alpha channel to the given alpha value.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorFadeRequest {
@@ -479,7 +479,7 @@ pub struct ColorFadeRequest {
     pub alpha: f64,
 }
 
-/// A `Color.setComponent` request.
+/// Replace one component of a color in the chosen color space.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorSetComponentRequest {
@@ -494,7 +494,7 @@ pub struct ColorSetComponentRequest {
     pub space: Option<String>,
 }
 
-/// A `Color.toSpace` request.
+/// Convert a color to an (x, y, z, w) tuple in the chosen color space.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorToSpaceRequest {
@@ -505,7 +505,7 @@ pub struct ColorToSpaceRequest {
     pub space: Option<String>,
 }
 
-/// A `Color.fromSpace` request.
+/// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorFromSpaceRequest {
@@ -516,7 +516,7 @@ pub struct ColorFromSpaceRequest {
     pub space: Option<String>,
 }
 
-/// A `Color.offset` request.
+/// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorOffsetRequest {
@@ -529,7 +529,7 @@ pub struct ColorOffsetRequest {
     pub space: Option<String>,
 }
 
-/// A `Color.scale` request.
+/// Multiply a color's components by a per-component factor in the chosen color space.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorScaleRequest {
@@ -542,7 +542,7 @@ pub struct ColorScaleRequest {
     pub space: Option<String>,
 }
 
-/// A `Color.randomize` request.
+/// Jitter a color's components within seeded per-component ranges in the chosen space.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorRandomizeRequest {
@@ -562,7 +562,7 @@ pub struct ColorRandomizeRequest {
     pub max: Option<Vec<f64>>,
 }
 
-/// A `Color.apply` request.
+/// Apply a named color operation to a single color.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorApplyRequest {
@@ -591,12 +591,12 @@ pub struct ColorApplyRequest {
     /// The component index.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub component: Option<usize>,
-    /// The component value.
+    /// The numeric component operand for the color operation.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub value: Option<f64>,
 }
 
-/// A `Color.gradient` request.
+/// Sample a multi-stop gradient at a normalized time in the chosen color space.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorGradientRequest {
@@ -612,7 +612,7 @@ pub struct ColorGradientRequest {
     pub repeat: Option<bool>,
 }
 
-/// A `Color.gradientChannel` request.
+/// Build a color keyframe channel by sampling a gradient across a time range.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorGradientChannelRequest {
@@ -635,7 +635,7 @@ pub struct ColorGradientChannelRequest {
     pub repeat: Option<bool>,
 }
 
-/// A `Color.offsetChannel` request.
+/// Offset every keyframe in a color channel by a per-component delta.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorOffsetChannelRequest {
@@ -648,7 +648,7 @@ pub struct ColorOffsetChannelRequest {
     pub space: Option<String>,
 }
 
-/// A `Color.scaleChannel` request.
+/// Multiply every keyframe of a color channel by a per-component factor.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorScaleChannelRequest {
@@ -661,7 +661,7 @@ pub struct ColorScaleChannelRequest {
     pub space: Option<String>,
 }
 
-/// A `Color.randomizeChannel` request.
+/// Jitter every keyframe of a color channel within seeded per-component ranges.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorRandomizeChannelRequest {
@@ -681,7 +681,7 @@ pub struct ColorRandomizeChannelRequest {
     pub max: Option<Vec<f64>>,
 }
 
-/// A `Color.applyChannel` request.
+/// Apply a named color operation to every keyframe in a color channel.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorApplyChannelRequest {
@@ -710,12 +710,12 @@ pub struct ColorApplyChannelRequest {
     /// The component index.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub component: Option<usize>,
-    /// The component value.
+    /// The numeric component operand applied to each channel keyframe.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub value: Option<f64>,
 }
 
-/// A `Command.selectCommands` request.
+/// Select commands matching a kind and/or time range without mutating the input.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandSelectCommandsRequest {
@@ -732,7 +732,7 @@ pub struct CommandSelectCommandsRequest {
     pub end: Option<f64>,
 }
 
-/// A `Command.shiftCommands` request.
+/// Shift every command's start and end time by a delta in milliseconds.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandShiftCommandsRequest {
@@ -742,7 +742,7 @@ pub struct CommandShiftCommandsRequest {
     pub delta: f64,
 }
 
-/// A `Command.scaleCommands` request.
+/// Scale command times about an anchor by a factor.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandScaleCommandsRequest {
@@ -755,7 +755,7 @@ pub struct CommandScaleCommandsRequest {
     pub anchor: Option<f64>,
 }
 
-/// A `Command.reverseCommands` request.
+/// Reverse command order and values in time about a span.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandReverseCommandsRequest {
@@ -767,7 +767,7 @@ pub struct CommandReverseCommandsRequest {
     pub end: f64,
 }
 
-/// A `Command.mergeCommands` request.
+/// Merge adjacent continuous commands of the same kind within a tolerance.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandMergeCommandsRequest {
@@ -778,7 +778,7 @@ pub struct CommandMergeCommandsRequest {
     pub tolerance: Option<f64>,
 }
 
-/// A `Command.splitCommands` request.
+/// Split commands spanning a time into two linear pieces.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandSplitCommandsRequest {
@@ -788,7 +788,7 @@ pub struct CommandSplitCommandsRequest {
     pub at: f64,
 }
 
-/// A `Command.flattenCommands` request.
+/// Collapse commands to a single constant span using the chosen flatten mode.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandFlattenCommandsRequest {
@@ -805,7 +805,7 @@ pub struct CommandFlattenCommandsRequest {
     pub value: Option<f64>,
 }
 
-/// A `Command.randomizeCommands` request.
+/// Add seeded jitter to command endpoint values within a range.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandRandomizeCommandsRequest {
@@ -822,7 +822,7 @@ pub struct CommandRandomizeCommandsRequest {
     pub seed: Option<u64>,
 }
 
-/// A `Command.filterCommands` request.
+/// Keep only commands matching the kind or time range.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandFilterCommandsRequest {
@@ -839,7 +839,7 @@ pub struct CommandFilterCommandsRequest {
     pub end: Option<f64>,
 }
 
-/// A `Command.removeCommands` request.
+/// Remove commands matching the kind or time range.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandRemoveCommandsRequest {
@@ -856,7 +856,7 @@ pub struct CommandRemoveCommandsRequest {
     pub end: Option<f64>,
 }
 
-/// A `Command.mapCommands` request.
+/// Map scalar command values through a scale and offset transform.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandMapCommandsRequest {
@@ -870,7 +870,7 @@ pub struct CommandMapCommandsRequest {
     pub value_offset: Option<f64>,
 }
 
-/// A `Command.duplicateCommands` request.
+/// Clone a command set several times, shifting each copy by an offset in milliseconds.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandDuplicateCommandsRequest {
@@ -884,7 +884,7 @@ pub struct CommandDuplicateCommandsRequest {
     pub count: Option<usize>,
 }
 
-/// A `Command.alignCommands` request.
+/// Snap command times to a beat grid and quantize scalar values to a step.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandAlignCommandsRequest {
@@ -904,7 +904,7 @@ pub struct CommandAlignCommandsRequest {
     pub value_step: Option<f64>,
 }
 
-/// A `Command.quantizeCommands` request.
+/// Round command times and scalar values to the requested steps.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandQuantizeCommandsRequest {
@@ -918,7 +918,7 @@ pub struct CommandQuantizeCommandsRequest {
     pub value_step: Option<f64>,
 }
 
-/// A `Command.setEasing` request.
+/// Set the easing function on every command in the set.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandSetEasingRequest {
@@ -928,7 +928,7 @@ pub struct CommandSetEasingRequest {
     pub easing: Easing,
 }
 
-/// A `Command.applyEasing` request.
+/// Re-ease command spans using the requested easing function.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandApplyEasingRequest {
@@ -943,7 +943,7 @@ pub struct CommandApplyEasingRequest {
     pub samples: Option<usize>,
 }
 
-/// A `Command.applyBezier` request.
+/// Re-ease command spans using a cubic-bezier control curve.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandApplyBezierRequest {
@@ -964,12 +964,12 @@ pub struct CommandApplyBezierRequest {
     pub samples: Option<usize>,
 }
 
-/// A `Timeline.new` request.
+/// Create an empty timeline model.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineNewRequest {}
 
-/// A `Timeline.duration` request.
+/// Return a timeline tree's latest clip end time.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineDurationRequest {
@@ -977,7 +977,7 @@ pub struct TimelineDurationRequest {
     pub timeline: TimelineTree,
 }
 
-/// A `Timeline.timeRange` request.
+/// Return a timeline's occupied start and end time, or null when empty.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineTimeRangeRequest {
@@ -985,7 +985,7 @@ pub struct TimelineTimeRangeRequest {
     pub timeline: TimelineTree,
 }
 
-/// A `Timeline.shift` request.
+/// Shift a timeline and its children by a delta in milliseconds.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineShiftRequest {
@@ -995,7 +995,7 @@ pub struct TimelineShiftRequest {
     pub delta: f64,
 }
 
-/// A `Timeline.scale` request.
+/// Scale a timeline in time about an anchor by a factor.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineScaleRequest {
@@ -1008,7 +1008,7 @@ pub struct TimelineScaleRequest {
     pub anchor: Option<f64>,
 }
 
-/// A `Timeline.reverse` request.
+/// Reverse a timeline in time about a start and end time.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineReverseRequest {
@@ -1022,7 +1022,7 @@ pub struct TimelineReverseRequest {
     pub end: Option<f64>,
 }
 
-/// A `Timeline.repeat` request.
+/// Tile a timeline several times, optionally ping-ponging alternate copies.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineRepeatRequest {
@@ -1036,7 +1036,7 @@ pub struct TimelineRepeatRequest {
     pub ping_pong: Option<bool>,
 }
 
-/// A `Timeline.stagger` request.
+/// Offset each clip in a timeline by an index times a step.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineStaggerRequest {
@@ -1046,7 +1046,7 @@ pub struct TimelineStaggerRequest {
     pub step: f64,
 }
 
-/// A `Timeline.slice` request.
+/// Extract a sub-timeline over a time range and rebase it to zero.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineSliceRequest {
@@ -1059,7 +1059,7 @@ pub struct TimelineSliceRequest {
     pub end: Option<f64>,
 }
 
-/// A `Timeline.flush` request.
+/// Flatten a timeline tree and resolve every clip to absolute time.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineFlushRequest {
@@ -1067,7 +1067,7 @@ pub struct TimelineFlushRequest {
     pub timeline: TimelineTree,
 }
 
-/// A `Timeline.merge` request.
+/// Overlay another timeline's clips and children onto a timeline.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineMergeRequest {
@@ -1077,7 +1077,7 @@ pub struct TimelineMergeRequest {
     pub other: TimelineTree,
 }
 
-/// A `Timeline.add` request.
+/// Add a keyframe channel clip to a timeline at a start time.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineAddRequest {
@@ -1090,7 +1090,7 @@ pub struct TimelineAddRequest {
     pub start: Option<f64>,
 }
 
-/// A `Timeline.group` request.
+/// Add a child timeline group and return the updated timeline.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineGroupRequest {
@@ -1101,7 +1101,7 @@ pub struct TimelineGroupRequest {
     pub child: Option<TimelineTree>,
 }
 
-/// A `Timeline.allClips` request.
+/// Return every clip in a timeline tree in shared time coordinates.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineAllClipsRequest {
@@ -1109,7 +1109,7 @@ pub struct TimelineAllClipsRequest {
     pub timeline: TimelineTree,
 }
 
-/// A `Timeline.childCount` request.
+/// Return the number of direct child timelines.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineChildCountRequest {
@@ -1117,7 +1117,7 @@ pub struct TimelineChildCountRequest {
     pub timeline: TimelineTree,
 }
 
-/// A `Timeline.clipCount` request.
+/// Return the total number of clips across a timeline tree.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineClipCountRequest {
@@ -1125,7 +1125,7 @@ pub struct TimelineClipCountRequest {
     pub timeline: TimelineTree,
 }
 
-/// A `Keyframe.stagger` request.
+/// Return the stagger offset for an element index and step.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeStaggerRequest {
@@ -1135,7 +1135,7 @@ pub struct KeyframeStaggerRequest {
     pub step: f64,
 }
 
-/// A `Keyframe.pulse` request.
+/// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframePulseRequest {
@@ -1159,7 +1159,7 @@ pub struct KeyframePulseRequest {
     pub duration: Option<f64>,
 }
 
-/// A `Keyframe.scatter` request.
+/// Generate seeded scattered 3D points around a center with a spread.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeScatterRequest {
@@ -1180,7 +1180,7 @@ pub struct KeyframeScatterRequest {
     pub spread: Option<f64>,
 }
 
-/// A `Keyframe.flatten` request.
+/// Collapse a keyframe channel to a constant value using the chosen mode.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeFlattenRequest {
@@ -1204,7 +1204,7 @@ pub struct KeyframeFlattenRequest {
     pub value: Option<f64>,
 }
 
-/// A `Keyframe.scaleKeyframes` request.
+/// Multiply keyframe values by a scaling factor.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeScaleKeyframesRequest {
@@ -1221,7 +1221,7 @@ pub struct KeyframeScaleKeyframesRequest {
     pub factor: f64,
 }
 
-/// A `Keyframe.offsetKeyframes` request.
+/// Offset keyframe values by a scalar delta or a delta channel.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeOffsetKeyframesRequest {
@@ -1242,7 +1242,7 @@ pub struct KeyframeOffsetKeyframesRequest {
     pub delta_channel: Option<Channel2d>,
 }
 
-/// A `Keyframe.mirror` request.
+/// Reflect keyframe values about a pivot value.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeMirrorRequest {
@@ -1263,7 +1263,7 @@ pub struct KeyframeMirrorRequest {
     pub pivot: Option<f64>,
 }
 
-/// A `Keyframe.randomize` request.
+/// Add seeded jitter to keyframe values within the requested range and step.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeRandomizeRequest {
@@ -1293,7 +1293,7 @@ pub struct KeyframeRandomizeRequest {
     pub step: Option<f64>,
 }
 
-/// A `Keyframe.reverseKeyframes` request.
+/// Reverse keyframe timing within a time range while preserving values.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeReverseKeyframesRequest {
@@ -1314,7 +1314,7 @@ pub struct KeyframeReverseKeyframesRequest {
     pub end: Option<f64>,
 }
 
-/// A `Keyframe.repeatKeyframes` request.
+/// Repeat a keyframe channel several times across a time span.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeRepeatKeyframesRequest {
@@ -1341,7 +1341,7 @@ pub struct KeyframeRepeatKeyframesRequest {
     pub end: Option<f64>,
 }
 
-/// A `Keyframe.loopKeyframes` request.
+/// Repeat a keyframe channel several times, optionally ping-ponging copies.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeLoopKeyframesRequest {
@@ -1368,7 +1368,7 @@ pub struct KeyframeLoopKeyframesRequest {
     pub end: Option<f64>,
 }
 
-/// A `Keyframe.resampleKeyframes` request.
+/// Resample a keyframe channel to a fixed time step or sample count.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeResampleKeyframesRequest {
@@ -1389,7 +1389,7 @@ pub struct KeyframeResampleKeyframesRequest {
     pub count: Option<usize>,
 }
 
-/// A `Keyframe.smoothKeyframes` request.
+/// Smooth keyframe values with a moving-average window.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeSmoothKeyframesRequest {
@@ -1407,7 +1407,7 @@ pub struct KeyframeSmoothKeyframesRequest {
     pub window: Option<usize>,
 }
 
-/// A `Keyframe.simplifyKeyframes` request.
+/// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeSimplifyKeyframesRequest {
@@ -1428,7 +1428,7 @@ pub struct KeyframeSimplifyKeyframesRequest {
     pub decimals: Option<u32>,
 }
 
-/// A `Keyframe.alignKeyframes` request.
+/// Snap keyframe times to a beat grid with optional offset and subdivision.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeAlignKeyframesRequest {
@@ -1452,7 +1452,7 @@ pub struct KeyframeAlignKeyframesRequest {
     pub subdivision: Option<u32>,
 }
 
-/// A `Keyframe.easeKeyframes` request.
+/// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeEaseKeyframesRequest {
@@ -1472,7 +1472,7 @@ pub struct KeyframeEaseKeyframesRequest {
     pub samples: Option<usize>,
 }
 
-/// A `Keyframe.mergeKeyframes` request.
+/// Blend a second keyframe channel into the first by the requested amount.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeMergeKeyframesRequest {
@@ -1502,14 +1502,14 @@ pub struct NumberListResult {
 /// A single 2D vector value.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Vector2Result {
-    /// The vector value.
+    /// The evaluated 2D vector.
     pub value: Vector2,
 }
 
 /// A single 3D vector value.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Vector3Result {
-    /// The vector value.
+    /// The evaluated 3D vector.
     pub value: Vector3,
 }
 
@@ -1523,7 +1523,7 @@ pub struct Vector3ListResult {
 /// A single color value.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct ColorResult {
-    /// The color value.
+    /// The evaluated RGBA color.
     pub value: Color4,
 }
 

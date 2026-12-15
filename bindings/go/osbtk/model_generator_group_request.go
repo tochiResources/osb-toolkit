@@ -19,7 +19,7 @@ import (
 // checks if the GeneratorGroupRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GeneratorGroupRequest{}
 
-// GeneratorGroupRequest A `Generator.createGroup` request.
+// GeneratorGroupRequest Create an anonymous nested child group beneath the specified parent layer or group.
 type GeneratorGroupRequest struct {
 	// The parent layer or group handle.
 	Parent LayerHandle `json:"parent"`

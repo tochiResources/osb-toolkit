@@ -69,7 +69,7 @@ public final class Easing {
      * @param y1 The cubic-bezier y1 control point.
      * @param y2 The cubic-bezier y2 control point.
      *
-     * @return The Easing.amplifyBezier helper result
+     * @return The amplified cubic-bezier easing value at `t`
      */
     public double amplifyBezier(Double t, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return amplifyBezier(EasingAmplifyBezierOptions.builder().t(t).x1(x1).x2(x2).y1(y1).y2(y2).build());
@@ -85,7 +85,7 @@ public final class Easing {
      * @param y2 The cubic-bezier y2 control point.
      * @param amount The amplification amount (default `2`).
      *
-     * @return The Easing.amplifyBezier helper result
+     * @return The amplified cubic-bezier easing value at `t`
      */
     public double amplifyBezier(Double t, Double x1, Double x2, Double y1, Double y2, Double amount) throws ApiException {
         return amplifyBezier(EasingAmplifyBezierOptions.builder().t(t).x1(x1).x2(x2).y1(y1).y2(y2).amount(amount).build());
@@ -94,9 +94,9 @@ public final class Easing {
     /**
      * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
-     * @param options A `Easing.amplifyBezier` request.
+     * @param options Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
-     * @return The Easing.amplifyBezier helper result
+     * @return The amplified cubic-bezier easing value at `t`
      */
     public double amplifyBezier(EasingAmplifyBezierOptions options) throws ApiException {
         return api.amplifyBezier(new EasingAmplifyBezierRequest()
@@ -111,9 +111,9 @@ public final class Easing {
     /**
      * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      *
-     * @param options A `Easing.amplifyEasing` request.
+     * @param options Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      *
-     * @return The Easing.amplifyEasing helper result
+     * @return The amplified easing value
      */
     public double amplifyEasing(EasingAmplifyEasingOptions options) throws ApiException {
         return api.amplifyEasing(new EasingAmplifyEasingRequest()
@@ -131,7 +131,7 @@ public final class Easing {
      * @param y1 The cubic-bezier y1 control point.
      * @param y2 The cubic-bezier y2 control point.
      *
-     * @return The Easing.bezierValue helper result
+     * @return The cubic-bezier easing value at `t`
      */
     public double bezierValue(Double t, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return bezierValue(EasingBezierValueOptions.builder().t(t).x1(x1).x2(x2).y1(y1).y2(y2).build());
@@ -140,9 +140,9 @@ public final class Easing {
     /**
      * Evaluate a cubic-bezier easing curve at normalized time t.
      *
-     * @param options A `Easing.bezierValue` request.
+     * @param options Evaluate a cubic-bezier easing curve at normalized time t.
      *
-     * @return The Easing.bezierValue helper result
+     * @return The cubic-bezier easing value at `t`
      */
     public double bezierValue(EasingBezierValueOptions options) throws ApiException {
         return api.bezierValue(new EasingBezierValueRequest()
@@ -156,9 +156,9 @@ public final class Easing {
     /**
      * Blend the outputs of two easing functions by an amount in 0..1.
      *
-     * @param options A `Easing.blendEasing` request.
+     * @param options Blend the outputs of two easing functions by an amount in 0..1.
      *
-     * @return The Easing.blendEasing helper result
+     * @return The blended easing value
      */
     public double blendEasing(EasingBlendEasingOptions options) throws ApiException {
         return api.blendEasing(new EasingBlendEasingRequest()
@@ -173,7 +173,7 @@ public final class Easing {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @return The easing helper result
+     * @return The scalar easing value or sample list returned by the invoked easing helper
      */
     public Object call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
@@ -185,7 +185,7 @@ public final class Easing {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @return The easing helper result
+     * @return The scalar easing value or sample list returned by the invoked easing helper
      */
     public Object call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
@@ -196,7 +196,7 @@ public final class Easing {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @return The easing helper result
+     * @return The scalar easing value or sample list returned by the invoked easing helper
      */
     public Object call(HelperOptions options) throws ApiException {
         return api.call(new HelperRequest()
@@ -207,9 +207,9 @@ public final class Easing {
     /**
      * Compose two easing functions as outer(inner(t)).
      *
-     * @param options A `Easing.composeEasing` request.
+     * @param options Compose two easing functions as outer(inner(t)).
      *
-     * @return The Easing.composeEasing helper result
+     * @return The composed easing value
      */
     public double composeEasing(EasingComposeEasingOptions options) throws ApiException {
         return api.composeEasing(new EasingComposeEasingRequest()
@@ -221,9 +221,9 @@ public final class Easing {
     /**
      * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      *
-     * @param options A `Easing.mirrorEasing` request.
+     * @param options Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      *
-     * @return The Easing.mirrorEasing helper result
+     * @return The mirrored easing value
      */
     public double mirrorEasing(EasingMirrorEasingOptions options) throws ApiException {
         return api.mirrorEasing(new EasingMirrorEasingRequest()
@@ -234,9 +234,9 @@ public final class Easing {
     /**
      * Run an easing forward over the first half and backward over the second.
      *
-     * @param options A `Easing.pingPongEasing` request.
+     * @param options Run an easing forward over the first half and backward over the second.
      *
-     * @return The Easing.pingPongEasing helper result
+     * @return The ping-ponged easing value
      */
     public double pingPongEasing(EasingPingPongEasingOptions options) throws ApiException {
         return api.pingPongEasing(new EasingPingPongEasingRequest()
@@ -250,7 +250,7 @@ public final class Easing {
      * @param segments The piecewise remap segments.
      * @param t The normalized time.
      *
-     * @return The Easing.remapEasing helper result
+     * @return The remapped easing value
      */
     public double remapEasing(List<EasingSegmentInput> segments, Double t) throws ApiException {
         return remapEasing(EasingRemapEasingOptions.builder().segments(segments).t(t).build());
@@ -259,9 +259,9 @@ public final class Easing {
     /**
      * Evaluate a piecewise easing remap defined by segments.
      *
-     * @param options A `Easing.remapEasing` request.
+     * @param options Evaluate a piecewise easing remap defined by segments.
      *
-     * @return The Easing.remapEasing helper result
+     * @return The remapped easing value
      */
     public double remapEasing(EasingRemapEasingOptions options) throws ApiException {
         return api.remapEasing(new EasingRemapEasingRequest()
@@ -272,9 +272,9 @@ public final class Easing {
     /**
      * Tile an easing function a number of times across normalized time.
      *
-     * @param options A `Easing.repeatEasing` request.
+     * @param options Tile an easing function a number of times across normalized time.
      *
-     * @return The Easing.repeatEasing helper result
+     * @return The repeated easing value
      */
     public double repeatEasing(EasingRepeatEasingOptions options) throws ApiException {
         return api.repeatEasing(new EasingRepeatEasingRequest()
@@ -286,9 +286,9 @@ public final class Easing {
     /**
      * Time-reverse an easing function while keeping the endpoints fixed.
      *
-     * @param options A `Easing.reverseEasing` request.
+     * @param options Time-reverse an easing function while keeping the endpoints fixed.
      *
-     * @return The Easing.reverseEasing helper result
+     * @return The time-reversed easing value
      */
     public double reverseEasing(EasingReverseEasingOptions options) throws ApiException {
         return api.reverseEasing(new EasingReverseEasingRequest()
@@ -304,7 +304,7 @@ public final class Easing {
      * @param y1 The cubic-bezier y1 control point.
      * @param y2 The cubic-bezier y2 control point.
      *
-     * @return The Easing.sampleBezier helper result
+     * @return The evenly spaced cubic-bezier samples
      */
     public List<Double> sampleBezier(Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return sampleBezier(EasingSampleBezierOptions.builder().x1(x1).x2(x2).y1(y1).y2(y2).build());
@@ -319,7 +319,7 @@ public final class Easing {
      * @param y2 The cubic-bezier y2 control point.
      * @param count The sample count (default `8`).
      *
-     * @return The Easing.sampleBezier helper result
+     * @return The evenly spaced cubic-bezier samples
      */
     public List<Double> sampleBezier(Double x1, Double x2, Double y1, Double y2, Integer count) throws ApiException {
         return sampleBezier(EasingSampleBezierOptions.builder().x1(x1).x2(x2).y1(y1).y2(y2).count(count).build());
@@ -328,9 +328,9 @@ public final class Easing {
     /**
      * Sample a cubic-bezier easing curve into a list of values.
      *
-     * @param options A `Easing.sampleBezier` request.
+     * @param options Sample a cubic-bezier easing curve into a list of values.
      *
-     * @return The Easing.sampleBezier helper result
+     * @return The evenly spaced cubic-bezier samples
      */
     public List<Double> sampleBezier(EasingSampleBezierOptions options) throws ApiException {
         return api.sampleBezier(new EasingSampleBezierRequest()
@@ -344,9 +344,9 @@ public final class Easing {
     /**
      * Sample a named easing function into a list of evenly spaced values.
      *
-     * @param options A `Easing.sampleEasing` request.
+     * @param options Sample a named easing function into a list of evenly spaced values.
      *
-     * @return The Easing.sampleEasing helper result
+     * @return The evenly spaced easing samples
      */
     public List<Double> sampleEasing(EasingSampleEasingOptions options) throws ApiException {
         return api.sampleEasing(new EasingSampleEasingRequest()
@@ -360,7 +360,7 @@ public final class Easing {
      * @param index The stagger index.
      * @param step The stagger step.
      *
-     * @return The Easing.staggerEasing helper result
+     * @return The stagger offset in milliseconds
      */
     public double staggerEasing(Integer index, Double step) throws ApiException {
         return staggerEasing(EasingStaggerEasingOptions.builder().index(index).step(step).build());
@@ -369,9 +369,9 @@ public final class Easing {
     /**
      * Return the stagger offset for an element index and step.
      *
-     * @param options A `Easing.staggerEasing` request.
+     * @param options Return the stagger offset for an element index and step.
      *
-     * @return The Easing.staggerEasing helper result
+     * @return The stagger offset in milliseconds
      */
     public double staggerEasing(EasingStaggerEasingOptions options) throws ApiException {
         return api.staggerEasing(new EasingStaggerEasingRequest()
@@ -382,9 +382,9 @@ public final class Easing {
     /**
      * Evaluate an easing over a subrange by remapping normalized time before applying it.
      *
-     * @param options A `Easing.stretchEasing` request.
+     * @param options Evaluate an easing over a subrange by remapping normalized time before applying it.
      *
-     * @return The Easing.stretchEasing helper result
+     * @return The eased value over the remapped subrange
      */
     public double stretchEasing(EasingStretchEasingOptions options) throws ApiException {
         return api.stretchEasing(new EasingStretchEasingRequest()

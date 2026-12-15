@@ -113,7 +113,7 @@ Create a sprite.
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The texture path (relative to the mapset). |
 | `origin` | `OsbOrigin` | yes | The sprite anchor origin. |
-| `position` | `Vector2 | null` | no | The `position` value. |
+| `position` | `Vector2 | null` | no | The initial position; omitted means the sprite's default. |
 | `layer` | `string | null` | no | The target layer name (omitted when `layerHandle` is set). |
 
 ### `discard`

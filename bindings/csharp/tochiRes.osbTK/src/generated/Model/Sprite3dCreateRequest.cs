@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Sprite3d.create&#x60; request.
+    /// Create a 3D sprite node with a texture path, origin and optional additive flag.
     /// </summary>
     [DataContract(Name = "Sprite3dCreateRequest")]
     public partial class Sprite3dCreateRequest : IValidatableObject

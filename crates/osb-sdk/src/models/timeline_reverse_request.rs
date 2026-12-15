@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineReverseRequest : A `Timeline.reverse` request.
+/// TimelineReverseRequest : Reverse a timeline in time about a start and end time.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineReverseRequest {
     /// The range end.
@@ -36,7 +36,7 @@ pub struct TimelineReverseRequest {
 }
 
 impl TimelineReverseRequest {
-    /// A `Timeline.reverse` request.
+    /// Reverse a timeline in time about a start and end time.
     pub fn new(timeline: models::TimelineTree) -> TimelineReverseRequest {
         TimelineReverseRequest {
             end: None,

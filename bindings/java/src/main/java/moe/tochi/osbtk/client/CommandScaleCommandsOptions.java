@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.scaleCommands` request.
+ * Scale command times about an anchor by a factor.
  */
 public final class CommandScaleCommandsOptions {
     /**

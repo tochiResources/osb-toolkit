@@ -30,9 +30,9 @@ A motion-graphics helper call: a helper `name` plus its input.
 Dispatch a storyboard command helper such as select, shift or merge by name.
 
 ```ts
-commands(name: string): unknown
-commands(name: string, input: unknown): unknown
-commands(options: HelperOptions): unknown
+commands(name: string): StoryboardCommand[]
+commands(name: string, input: unknown): StoryboardCommand[]
+commands(options: HelperOptions): StoryboardCommand[]
 ```
 
 **Options — `HelperOptions`**

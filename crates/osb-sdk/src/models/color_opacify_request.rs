@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorOpacifyRequest : A `Color.opacify` request.
+/// ColorOpacifyRequest : Increase a color's alpha channel by the given amount.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorOpacifyRequest {
     /// The operation amount.
@@ -23,7 +23,7 @@ pub struct ColorOpacifyRequest {
 }
 
 impl ColorOpacifyRequest {
-    /// A `Color.opacify` request.
+    /// Increase a color's alpha channel by the given amount.
     pub fn new(amount: f64, color: models::Color4) -> ColorOpacifyRequest {
         ColorOpacifyRequest {
             amount,

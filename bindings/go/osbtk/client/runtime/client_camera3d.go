@@ -27,7 +27,7 @@ func IsCamera3d(value any) bool {
 // Create: Create an empty 3D camera value of the requested kind.
 //
 // ctx: The request context.
-// options: A `Camera3d.create` request.
+// options: Create an empty 3D camera value of the requested kind.
 //
 // returns: A new 3D camera value
 func (c *Camera3d) Create(ctx context.Context, options osbClient.Camera3dCreateOptions) (*osbtk.Camera3dInput, *http.Response, error) {
@@ -41,7 +41,7 @@ func (c *Camera3d) Create(ctx context.Context, options osbClient.Camera3dCreateO
 // LinearizeZ: Linearize a normalized device depth value through the camera's clip planes.
 //
 // ctx: The request context.
-// options: A `Camera3d.linearizeZ` request.
+// options: Linearize a normalized device depth value through the camera's clip planes.
 //
 // returns: The linearized depth
 func (c *Camera3d) LinearizeZ(ctx context.Context, options osbClient.Camera3dLinearizeZOptions) (float64, *http.Response, error) {
@@ -56,7 +56,7 @@ func (c *Camera3d) LinearizeZ(ctx context.Context, options osbClient.Camera3dLin
 // OpacityAt: Evaluate the camera's near/far distance fade opacity at a depth.
 //
 // ctx: The request context.
-// options: A `Camera3d.opacityAt` request.
+// options: Evaluate the camera's near/far distance fade opacity at a depth.
 //
 // returns: The distance fade opacity
 func (c *Camera3d) OpacityAt(ctx context.Context, options osbClient.Camera3dOpacityAtOptions) (float64, *http.Response, error) {
@@ -82,7 +82,7 @@ func (c *Camera3d) StateAt(ctx context.Context, options osbClient.Camera3dStateO
 // ToScreenSpace: Project a 3D point through the camera into screen-space x, y, depth and w.
 //
 // ctx: The request context.
-// options: A `Camera3d.toScreenSpace` request.
+// options: Project a 3D point through the camera into screen-space x, y, depth and w.
 //
 // returns: The projected screen-space point `(x, y, depth, w)`
 func (c *Camera3d) ToScreenSpace(ctx context.Context, options osbClient.Camera3dToScreenSpaceOptions) (*osbtk.Vector4, *http.Response, error) {

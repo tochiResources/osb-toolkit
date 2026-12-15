@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorRandomizeRequest(BaseModel):
     """
-    A `Color.randomize` request.
+    Jitter a color's components within seeded per-component ranges in the chosen space.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     max: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The maximum component offset.")

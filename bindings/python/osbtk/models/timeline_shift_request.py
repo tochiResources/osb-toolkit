@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineShiftRequest(BaseModel):
     """
-    A `Timeline.shift` request.
+    Shift a timeline and its children by a delta in milliseconds.
     """ # noqa: E501
     delta: Union[StrictFloat, StrictInt] = Field(description="The shift delta.")
     timeline: TimelineTree = Field(description="The timeline tree.")

@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Command.duplicateCommands&#x60; request.
+    /// Clone a command set several times, shifting each copy by an offset in milliseconds.
     /// </summary>
     [DataContract(Name = "CommandDuplicateCommandsRequest")]
     public partial class CommandDuplicateCommandsRequest : IValidatableObject

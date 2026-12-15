@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.duration` request.
+ * Return a timeline tree's latest clip end time.
  */
 public final class TimelineDurationOptions {
     /**

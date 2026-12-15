@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Easing;
 import java.util.List;
 
 /**
- * A `Easing.mirrorEasing` request.
+ * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
  */
 public final class EasingMirrorEasingOptions {
     /**

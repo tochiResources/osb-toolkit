@@ -29,10 +29,10 @@ class BakedCommand(BaseModel):
     """
     A linear command span produced by the bake.
     """ # noqa: E501
-    end: BakedValue = Field(description="The end value.")
+    end: BakedValue = Field(description="The value at the span end time.")
     end_time: Union[StrictFloat, StrictInt] = Field(description="The span end time.", alias="endTime")
     kind: CommandKind = Field(description="The command kind.")
-    start: BakedValue = Field(description="The start value.")
+    start: BakedValue = Field(description="The value at the span start time.")
     start_time: Union[StrictFloat, StrictInt] = Field(description="The span start time.", alias="startTime")
     __properties: ClassVar[List[str]] = ["end", "endTime", "kind", "start", "startTime"]
 

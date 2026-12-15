@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Command.flattenCommands&#x60; request.
+    /// Collapse commands to a single constant span using the chosen flatten mode.
     /// </summary>
     [DataContract(Name = "CommandFlattenCommandsRequest")]
     public partial class CommandFlattenCommandsRequest : IValidatableObject

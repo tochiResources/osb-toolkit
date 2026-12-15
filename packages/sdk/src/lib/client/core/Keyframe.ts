@@ -27,7 +27,7 @@ export class Keyframe {
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
-     * @returns The Keyframe.alignKeyframes helper result
+     * @returns The aligned keyframe channel or command list
      */
     async alignKeyframes(): Promise<KeyframeTransformValue>;
     /**
@@ -35,78 +35,78 @@ export class Keyframe {
      *
      * @param beat The alignment beat duration.
      *
-     * @returns The Keyframe.alignKeyframes helper result
+     * @returns The aligned keyframe channel or command list
      */
     async alignKeyframes(beat: number | null): Promise<KeyframeTransformValue>;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param beat The alignment beat duration.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.alignKeyframes helper result
+     * @returns The aligned keyframe channel or command list
      */
     async alignKeyframes(beat: number | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param beat The alignment beat duration.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.alignKeyframes helper result
+     * @returns The aligned keyframe channel or command list
      */
     async alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param beat The alignment beat duration.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.alignKeyframes helper result
+     * @returns The aligned keyframe channel or command list
      */
     async alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param beat The alignment beat duration.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param offset The alignment offset.
      *
-     * @returns The Keyframe.alignKeyframes helper result
+     * @returns The aligned keyframe channel or command list
      */
     async alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, offset: number | null): Promise<KeyframeTransformValue>;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param beat The alignment beat duration.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param offset The alignment offset.
      * @param subdivision The alignment subdivision.
      *
-     * @returns The Keyframe.alignKeyframes helper result
+     * @returns The aligned keyframe channel or command list
      */
     async alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, offset: number | null, subdivision: number | null): Promise<KeyframeTransformValue>;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
-     * @param options A `Keyframe.alignKeyframes` request.
+     * @param options Snap keyframe times to a beat grid with optional offset and subdivision.
      *
-     * @returns The Keyframe.alignKeyframes helper result
+     * @returns The aligned keyframe channel or command list
      */
     async alignKeyframes(options: KeyframeAlignKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
-     * @param options A `Keyframe.alignKeyframes` request.
+     * @param options Snap keyframe times to a beat grid with optional offset and subdivision.
      *
-     * @returns The Keyframe.alignKeyframes helper result
+     * @returns The aligned keyframe channel or command list
      */
     async alignKeyframes(optionsOrBeat?: KeyframeAlignKeyframesOptions | number | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, offset?: number | null, subdivision?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeAlignKeyframesOptions = isKeyframeAlignKeyframesOptions(optionsOrBeat)
@@ -120,7 +120,7 @@ export class Keyframe {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @returns The keyframe helper result
+     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     async call(name: string): Promise<unknown>;
     /**
@@ -129,7 +129,7 @@ export class Keyframe {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @returns The keyframe helper result
+     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
@@ -137,7 +137,7 @@ export class Keyframe {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @returns The keyframe helper result
+     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     async call(options: HelperOptions): Promise<unknown>;
     /**
@@ -145,7 +145,7 @@ export class Keyframe {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @returns The keyframe helper result
+     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
@@ -159,65 +159,65 @@ export class Keyframe {
      *
      * @param easing The easing function.
      *
-     * @returns The Keyframe.easeKeyframes helper result
+     * @returns The re-eased keyframe channel or command list
      */
     async easeKeyframes(easing: Easing): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param easing The easing function.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.easeKeyframes helper result
+     * @returns The re-eased keyframe channel or command list
      */
     async easeKeyframes(easing: Easing, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param easing The easing function.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.easeKeyframes helper result
+     * @returns The re-eased keyframe channel or command list
      */
     async easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param easing The easing function.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.easeKeyframes helper result
+     * @returns The re-eased keyframe channel or command list
      */
     async easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param easing The easing function.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param samples The sample count.
      *
-     * @returns The Keyframe.easeKeyframes helper result
+     * @returns The re-eased keyframe channel or command list
      */
     async easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, samples: number | null): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
-     * @param options A `Keyframe.easeKeyframes` request.
+     * @param options Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
-     * @returns The Keyframe.easeKeyframes helper result
+     * @returns The re-eased keyframe channel or command list
      */
     async easeKeyframes(options: KeyframeEaseKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
-     * @param options A `Keyframe.easeKeyframes` request.
+     * @param options Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
-     * @returns The Keyframe.easeKeyframes helper result
+     * @returns The re-eased keyframe channel or command list
      */
     async easeKeyframes(optionsOrEasing?: KeyframeEaseKeyframesOptions | Easing, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, samples?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeEaseKeyframesOptions = isKeyframeEaseKeyframesOptions(optionsOrEasing)
@@ -229,7 +229,7 @@ export class Keyframe {
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
-     * @returns The Keyframe.flatten helper result
+     * @returns The flattened keyframe channel or command list
      */
     async flatten(): Promise<KeyframeTransformValue>;
     /**
@@ -237,78 +237,78 @@ export class Keyframe {
      *
      * @param axis The channel axis.
      *
-     * @returns The Keyframe.flatten helper result
+     * @returns The flattened keyframe channel or command list
      */
     async flatten(axis: string | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.flatten helper result
+     * @returns The flattened keyframe channel or command list
      */
     async flatten(axis: string | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.flatten helper result
+     * @returns The flattened keyframe channel or command list
      */
     async flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.flatten helper result
+     * @returns The flattened keyframe channel or command list
      */
     async flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param mode The flatten mode.
      *
-     * @returns The Keyframe.flatten helper result
+     * @returns The flattened keyframe channel or command list
      */
     async flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param mode The flatten mode.
      * @param value The constant value when `mode` is `value`.
      *
-     * @returns The Keyframe.flatten helper result
+     * @returns The flattened keyframe channel or command list
      */
     async flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null, value: number | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
-     * @param options A `Keyframe.flatten` request.
+     * @param options Collapse a keyframe channel to a constant value using the chosen mode.
      *
-     * @returns The Keyframe.flatten helper result
+     * @returns The flattened keyframe channel or command list
      */
     async flatten(options: KeyframeFlattenOptions): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
-     * @param options A `Keyframe.flatten` request.
+     * @param options Collapse a keyframe channel to a constant value using the chosen mode.
      *
-     * @returns The Keyframe.flatten helper result
+     * @returns The flattened keyframe channel or command list
      */
     async flatten(optionsOrAxis?: KeyframeFlattenOptions | string | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, mode?: string | null, value?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeFlattenOptions = isKeyframeFlattenOptions(optionsOrAxis)
@@ -320,100 +320,100 @@ export class Keyframe {
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @returns The Keyframe.loopKeyframes helper result
+     * @returns The looped keyframe channel or command list
      */
     async loopKeyframes(): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.loopKeyframes helper result
+     * @returns The looped keyframe channel or command list
      */
     async loopKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.loopKeyframes helper result
+     * @returns The looped keyframe channel or command list
      */
     async loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      *
-     * @returns The Keyframe.loopKeyframes helper result
+     * @returns The looped keyframe channel or command list
      */
     async loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
      *
-     * @returns The Keyframe.loopKeyframes helper result
+     * @returns The looped keyframe channel or command list
      */
     async loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.loopKeyframes helper result
+     * @returns The looped keyframe channel or command list
      */
     async loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param pingPong Whether repeats ping-pong.
      *
-     * @returns The Keyframe.loopKeyframes helper result
+     * @returns The looped keyframe channel or command list
      */
     async loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param pingPong Whether repeats ping-pong.
      * @param start The range start time.
      *
-     * @returns The Keyframe.loopKeyframes helper result
+     * @returns The looped keyframe channel or command list
      */
     async loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null, start: number | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param options A `Keyframe.loopKeyframes` request.
+     * @param options Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @returns The Keyframe.loopKeyframes helper result
+     * @returns The looped keyframe channel or command list
      */
     async loopKeyframes(options: KeyframeLoopKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param options A `Keyframe.loopKeyframes` request.
+     * @param options Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @returns The Keyframe.loopKeyframes helper result
+     * @returns The looped keyframe channel or command list
      */
     async loopKeyframes(optionsOrChannel?: KeyframeLoopKeyframesOptions | Channel2d | null, commands?: StoryboardCommand[] | null, count?: number | null, end?: number | null, kind?: StoryboardCommandKind | null, pingPong?: boolean | null, start?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeLoopKeyframesOptions = isKeyframeLoopKeyframesOptions(optionsOrChannel)
@@ -427,7 +427,7 @@ export class Keyframe {
      *
      * @param other The second keyframe channel.
      *
-     * @returns The Keyframe.mergeKeyframes helper result
+     * @returns The merged keyframe channel or command list
      */
     async mergeKeyframes(other: Channel2d): Promise<KeyframeTransformValue>;
     /**
@@ -436,7 +436,7 @@ export class Keyframe {
      * @param other The second keyframe channel.
      * @param amount The merge amount.
      *
-     * @returns The Keyframe.mergeKeyframes helper result
+     * @returns The merged keyframe channel or command list
      */
     async mergeKeyframes(other: Channel2d, amount: number | null): Promise<KeyframeTransformValue>;
     /**
@@ -444,9 +444,9 @@ export class Keyframe {
      *
      * @param other The second keyframe channel.
      * @param amount The merge amount.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.mergeKeyframes helper result
+     * @returns The merged keyframe channel or command list
      */
     async mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
@@ -454,10 +454,10 @@ export class Keyframe {
      *
      * @param other The second keyframe channel.
      * @param amount The merge amount.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.mergeKeyframes helper result
+     * @returns The merged keyframe channel or command list
      */
     async mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
@@ -465,27 +465,27 @@ export class Keyframe {
      *
      * @param other The second keyframe channel.
      * @param amount The merge amount.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.mergeKeyframes helper result
+     * @returns The merged keyframe channel or command list
      */
     async mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Blend a second keyframe channel into the first by the requested amount.
      *
-     * @param options A `Keyframe.mergeKeyframes` request.
+     * @param options Blend a second keyframe channel into the first by the requested amount.
      *
-     * @returns The Keyframe.mergeKeyframes helper result
+     * @returns The merged keyframe channel or command list
      */
     async mergeKeyframes(options: KeyframeMergeKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Blend a second keyframe channel into the first by the requested amount.
      *
-     * @param options A `Keyframe.mergeKeyframes` request.
+     * @param options Blend a second keyframe channel into the first by the requested amount.
      *
-     * @returns The Keyframe.mergeKeyframes helper result
+     * @returns The merged keyframe channel or command list
      */
     async mergeKeyframes(optionsOrOther?: KeyframeMergeKeyframesOptions | Channel2d, amount?: number | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null): Promise<KeyframeTransformValue> {
         const options: KeyframeMergeKeyframesOptions = isKeyframeMergeKeyframesOptions(optionsOrOther)
@@ -497,7 +497,7 @@ export class Keyframe {
     /**
      * Reflect keyframe values about a pivot value.
      *
-     * @returns The Keyframe.mirror helper result
+     * @returns The mirrored keyframe channel or command list
      */
     async mirror(): Promise<KeyframeTransformValue>;
     /**
@@ -505,65 +505,65 @@ export class Keyframe {
      *
      * @param axis The channel axis.
      *
-     * @returns The Keyframe.mirror helper result
+     * @returns The mirrored keyframe channel or command list
      */
     async mirror(axis: string | null): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.mirror helper result
+     * @returns The mirrored keyframe channel or command list
      */
     async mirror(axis: string | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.mirror helper result
+     * @returns The mirrored keyframe channel or command list
      */
     async mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.mirror helper result
+     * @returns The mirrored keyframe channel or command list
      */
     async mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param pivot The mirror pivot value.
      *
-     * @returns The Keyframe.mirror helper result
+     * @returns The mirrored keyframe channel or command list
      */
     async mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, pivot: number | null): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
-     * @param options A `Keyframe.mirror` request.
+     * @param options Reflect keyframe values about a pivot value.
      *
-     * @returns The Keyframe.mirror helper result
+     * @returns The mirrored keyframe channel or command list
      */
     async mirror(options: KeyframeMirrorOptions): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
-     * @param options A `Keyframe.mirror` request.
+     * @param options Reflect keyframe values about a pivot value.
      *
-     * @returns The Keyframe.mirror helper result
+     * @returns The mirrored keyframe channel or command list
      */
     async mirror(optionsOrAxis?: KeyframeMirrorOptions | string | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, pivot?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeMirrorOptions = isKeyframeMirrorOptions(optionsOrAxis)
@@ -575,73 +575,73 @@ export class Keyframe {
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @returns The Keyframe.offsetKeyframes helper result
+     * @returns The offset keyframe channel or command list
      */
     async offsetKeyframes(): Promise<KeyframeTransformValue>;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.offsetKeyframes helper result
+     * @returns The offset keyframe channel or command list
      */
     async offsetKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.offsetKeyframes helper result
+     * @returns The offset keyframe channel or command list
      */
     async offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param delta The offset delta.
      *
-     * @returns The Keyframe.offsetKeyframes helper result
+     * @returns The offset keyframe channel or command list
      */
     async offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null): Promise<KeyframeTransformValue>;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param delta The offset delta.
-     * @param deltaChannel The `deltaChannel` value.
+     * @param deltaChannel A delta channel for offsetting.
      *
-     * @returns The Keyframe.offsetKeyframes helper result
+     * @returns The offset keyframe channel or command list
      */
     async offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null, deltaChannel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param delta The offset delta.
-     * @param deltaChannel The `deltaChannel` value.
-     * @param kind The `kind` value.
+     * @param deltaChannel A delta channel for offsetting.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.offsetKeyframes helper result
+     * @returns The offset keyframe channel or command list
      */
     async offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null, deltaChannel: Channel2d | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param options A `Keyframe.offsetKeyframes` request.
+     * @param options Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @returns The Keyframe.offsetKeyframes helper result
+     * @returns The offset keyframe channel or command list
      */
     async offsetKeyframes(options: KeyframeOffsetKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param options A `Keyframe.offsetKeyframes` request.
+     * @param options Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @returns The Keyframe.offsetKeyframes helper result
+     * @returns The offset keyframe channel or command list
      */
     async offsetKeyframes(optionsOrChannel?: KeyframeOffsetKeyframesOptions | Channel2d | null, commands?: StoryboardCommand[] | null, delta?: number | null, deltaChannel?: Channel2d | null, kind?: StoryboardCommandKind | null): Promise<KeyframeTransformValue> {
         const options: KeyframeOffsetKeyframesOptions = isKeyframeOffsetKeyframesOptions(optionsOrChannel)
@@ -653,7 +653,7 @@ export class Keyframe {
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
-     * @returns The Keyframe.pulse helper result
+     * @returns The generated pulse channel
      */
     async pulse(): Promise<Channel2d>;
     /**
@@ -661,7 +661,7 @@ export class Keyframe {
      *
      * @param amplitude The pulse amplitude.
      *
-     * @returns The Keyframe.pulse helper result
+     * @returns The generated pulse channel
      */
     async pulse(amplitude: number | null): Promise<Channel2d>;
     /**
@@ -670,7 +670,7 @@ export class Keyframe {
      * @param amplitude The pulse amplitude.
      * @param base The pulse base value.
      *
-     * @returns The Keyframe.pulse helper result
+     * @returns The generated pulse channel
      */
     async pulse(amplitude: number | null, base: number | null): Promise<Channel2d>;
     /**
@@ -680,7 +680,7 @@ export class Keyframe {
      * @param base The pulse base value.
      * @param duration The pulse duration.
      *
-     * @returns The Keyframe.pulse helper result
+     * @returns The generated pulse channel
      */
     async pulse(amplitude: number | null, base: number | null, duration: number | null): Promise<Channel2d>;
     /**
@@ -691,7 +691,7 @@ export class Keyframe {
      * @param duration The pulse duration.
      * @param frequency The pulse frequency.
      *
-     * @returns The Keyframe.pulse helper result
+     * @returns The generated pulse channel
      */
     async pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null): Promise<Channel2d>;
     /**
@@ -703,7 +703,7 @@ export class Keyframe {
      * @param frequency The pulse frequency.
      * @param phase The pulse phase.
      *
-     * @returns The Keyframe.pulse helper result
+     * @returns The generated pulse channel
      */
     async pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null, phase: number | null): Promise<Channel2d>;
     /**
@@ -716,23 +716,23 @@ export class Keyframe {
      * @param phase The pulse phase.
      * @param step The sample step.
      *
-     * @returns The Keyframe.pulse helper result
+     * @returns The generated pulse channel
      */
     async pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null, phase: number | null, step: number | null): Promise<Channel2d>;
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
-     * @param options A `Keyframe.pulse` request.
+     * @param options Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
-     * @returns The Keyframe.pulse helper result
+     * @returns The generated pulse channel
      */
     async pulse(options: KeyframePulseOptions): Promise<Channel2d>;
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
-     * @param options A `Keyframe.pulse` request.
+     * @param options Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
-     * @returns The Keyframe.pulse helper result
+     * @returns The generated pulse channel
      */
     async pulse(optionsOrAmplitude?: KeyframePulseOptions | number | null, base?: number | null, duration?: number | null, frequency?: number | null, phase?: number | null, step?: number | null): Promise<Channel2d> {
         const options: KeyframePulseOptions = isKeyframePulseOptions(optionsOrAmplitude)
@@ -744,7 +744,7 @@ export class Keyframe {
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(): Promise<KeyframeTransformValue>;
     /**
@@ -752,107 +752,107 @@ export class Keyframe {
      *
      * @param axis The channel axis.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(axis: string | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(axis: string | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param max The randomization maximum.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param seed The deterministic randomization seed.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param seed The deterministic randomization seed.
      * @param step The sample step.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null, step: number | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
-     * @param options A `Keyframe.randomize` request.
+     * @param options Add seeded jitter to keyframe values within the requested range and step.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(options: KeyframeRandomizeOptions): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
-     * @param options A `Keyframe.randomize` request.
+     * @param options Add seeded jitter to keyframe values within the requested range and step.
      *
-     * @returns The Keyframe.randomize helper result
+     * @returns The randomized keyframe channel or command list
      */
     async randomize(optionsOrAxis?: KeyframeRandomizeOptions | string | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, max?: number | null, min?: number | null, seed?: number | null, step?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeRandomizeOptions = isKeyframeRandomizeOptions(optionsOrAxis)
@@ -864,100 +864,100 @@ export class Keyframe {
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @returns The Keyframe.repeatKeyframes helper result
+     * @returns The repeated keyframe channel or command list
      */
     async repeatKeyframes(): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.repeatKeyframes helper result
+     * @returns The repeated keyframe channel or command list
      */
     async repeatKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.repeatKeyframes helper result
+     * @returns The repeated keyframe channel or command list
      */
     async repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      *
-     * @returns The Keyframe.repeatKeyframes helper result
+     * @returns The repeated keyframe channel or command list
      */
     async repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
      *
-     * @returns The Keyframe.repeatKeyframes helper result
+     * @returns The repeated keyframe channel or command list
      */
     async repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.repeatKeyframes helper result
+     * @returns The repeated keyframe channel or command list
      */
     async repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param pingPong Whether repeats ping-pong.
      *
-     * @returns The Keyframe.repeatKeyframes helper result
+     * @returns The repeated keyframe channel or command list
      */
     async repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param pingPong Whether repeats ping-pong.
      * @param start The range start time.
      *
-     * @returns The Keyframe.repeatKeyframes helper result
+     * @returns The repeated keyframe channel or command list
      */
     async repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null, start: number | null): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param options A `Keyframe.repeatKeyframes` request.
+     * @param options Repeat a keyframe channel several times across a time span.
      *
-     * @returns The Keyframe.repeatKeyframes helper result
+     * @returns The repeated keyframe channel or command list
      */
     async repeatKeyframes(options: KeyframeRepeatKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param options A `Keyframe.repeatKeyframes` request.
+     * @param options Repeat a keyframe channel several times across a time span.
      *
-     * @returns The Keyframe.repeatKeyframes helper result
+     * @returns The repeated keyframe channel or command list
      */
     async repeatKeyframes(optionsOrChannel?: KeyframeRepeatKeyframesOptions | Channel2d | null, commands?: StoryboardCommand[] | null, count?: number | null, end?: number | null, kind?: StoryboardCommandKind | null, pingPong?: boolean | null, start?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeRepeatKeyframesOptions = isKeyframeRepeatKeyframesOptions(optionsOrChannel)
@@ -969,73 +969,73 @@ export class Keyframe {
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @returns The Keyframe.resampleKeyframes helper result
+     * @returns The resampled keyframe channel or command list
      */
     async resampleKeyframes(): Promise<KeyframeTransformValue>;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.resampleKeyframes helper result
+     * @returns The resampled keyframe channel or command list
      */
     async resampleKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.resampleKeyframes helper result
+     * @returns The resampled keyframe channel or command list
      */
     async resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The sample count.
      *
-     * @returns The Keyframe.resampleKeyframes helper result
+     * @returns The resampled keyframe channel or command list
      */
     async resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): Promise<KeyframeTransformValue>;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The sample count.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.resampleKeyframes helper result
+     * @returns The resampled keyframe channel or command list
      */
     async resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The sample count.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param step The sample step.
      *
-     * @returns The Keyframe.resampleKeyframes helper result
+     * @returns The resampled keyframe channel or command list
      */
     async resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, kind: StoryboardCommandKind | null, step: number | null): Promise<KeyframeTransformValue>;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param options A `Keyframe.resampleKeyframes` request.
+     * @param options Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @returns The Keyframe.resampleKeyframes helper result
+     * @returns The resampled keyframe channel or command list
      */
     async resampleKeyframes(options: KeyframeResampleKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param options A `Keyframe.resampleKeyframes` request.
+     * @param options Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @returns The Keyframe.resampleKeyframes helper result
+     * @returns The resampled keyframe channel or command list
      */
     async resampleKeyframes(optionsOrChannel?: KeyframeResampleKeyframesOptions | Channel2d | null, commands?: StoryboardCommand[] | null, count?: number | null, kind?: StoryboardCommandKind | null, step?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeResampleKeyframesOptions = isKeyframeResampleKeyframesOptions(optionsOrChannel)
@@ -1047,73 +1047,73 @@ export class Keyframe {
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @returns The Keyframe.reverseKeyframes helper result
+     * @returns The reversed keyframe channel or command list
      */
     async reverseKeyframes(): Promise<KeyframeTransformValue>;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.reverseKeyframes helper result
+     * @returns The reversed keyframe channel or command list
      */
     async reverseKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.reverseKeyframes helper result
+     * @returns The reversed keyframe channel or command list
      */
     async reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param end The range end time.
      *
-     * @returns The Keyframe.reverseKeyframes helper result
+     * @returns The reversed keyframe channel or command list
      */
     async reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null): Promise<KeyframeTransformValue>;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.reverseKeyframes helper result
+     * @returns The reversed keyframe channel or command list
      */
     async reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param start The range start time.
      *
-     * @returns The Keyframe.reverseKeyframes helper result
+     * @returns The reversed keyframe channel or command list
      */
     async reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<KeyframeTransformValue>;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param options A `Keyframe.reverseKeyframes` request.
+     * @param options Reverse keyframe timing within a time range while preserving values.
      *
-     * @returns The Keyframe.reverseKeyframes helper result
+     * @returns The reversed keyframe channel or command list
      */
     async reverseKeyframes(options: KeyframeReverseKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param options A `Keyframe.reverseKeyframes` request.
+     * @param options Reverse keyframe timing within a time range while preserving values.
      *
-     * @returns The Keyframe.reverseKeyframes helper result
+     * @returns The reversed keyframe channel or command list
      */
     async reverseKeyframes(optionsOrChannel?: KeyframeReverseKeyframesOptions | Channel2d | null, commands?: StoryboardCommand[] | null, end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeReverseKeyframesOptions = isKeyframeReverseKeyframesOptions(optionsOrChannel)
@@ -1127,53 +1127,53 @@ export class Keyframe {
      *
      * @param factor The scaling factor.
      *
-     * @returns The Keyframe.scaleKeyframes helper result
+     * @returns The scaled keyframe channel or command list
      */
     async scaleKeyframes(factor: number): Promise<KeyframeTransformValue>;
     /**
      * Multiply keyframe values by a scaling factor.
      *
      * @param factor The scaling factor.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.scaleKeyframes helper result
+     * @returns The scaled keyframe channel or command list
      */
     async scaleKeyframes(factor: number, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Multiply keyframe values by a scaling factor.
      *
      * @param factor The scaling factor.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.scaleKeyframes helper result
+     * @returns The scaled keyframe channel or command list
      */
     async scaleKeyframes(factor: number, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Multiply keyframe values by a scaling factor.
      *
      * @param factor The scaling factor.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.scaleKeyframes helper result
+     * @returns The scaled keyframe channel or command list
      */
     async scaleKeyframes(factor: number, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Multiply keyframe values by a scaling factor.
      *
-     * @param options A `Keyframe.scaleKeyframes` request.
+     * @param options Multiply keyframe values by a scaling factor.
      *
-     * @returns The Keyframe.scaleKeyframes helper result
+     * @returns The scaled keyframe channel or command list
      */
     async scaleKeyframes(options: KeyframeScaleKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Multiply keyframe values by a scaling factor.
      *
-     * @param options A `Keyframe.scaleKeyframes` request.
+     * @param options Multiply keyframe values by a scaling factor.
      *
-     * @returns The Keyframe.scaleKeyframes helper result
+     * @returns The scaled keyframe channel or command list
      */
     async scaleKeyframes(optionsOrFactor?: KeyframeScaleKeyframesOptions | number, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null): Promise<KeyframeTransformValue> {
         const options: KeyframeScaleKeyframesOptions = isKeyframeScaleKeyframesOptions(optionsOrFactor)
@@ -1185,7 +1185,7 @@ export class Keyframe {
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
-     * @returns The Keyframe.scatter helper result
+     * @returns The seeded scattered 3D points
      */
     async scatter(): Promise<Vector3[]>;
     /**
@@ -1193,7 +1193,7 @@ export class Keyframe {
      *
      * @param count The point count.
      *
-     * @returns The Keyframe.scatter helper result
+     * @returns The seeded scattered 3D points
      */
     async scatter(count: number | null): Promise<Vector3[]>;
     /**
@@ -1202,7 +1202,7 @@ export class Keyframe {
      * @param count The point count.
      * @param max The maximum corner.
      *
-     * @returns The Keyframe.scatter helper result
+     * @returns The seeded scattered 3D points
      */
     async scatter(count: number | null, max: number[] | null): Promise<Vector3[]>;
     /**
@@ -1212,7 +1212,7 @@ export class Keyframe {
      * @param max The maximum corner.
      * @param min The minimum corner.
      *
-     * @returns The Keyframe.scatter helper result
+     * @returns The seeded scattered 3D points
      */
     async scatter(count: number | null, max: number[] | null, min: number[] | null): Promise<Vector3[]>;
     /**
@@ -1223,7 +1223,7 @@ export class Keyframe {
      * @param min The minimum corner.
      * @param seed The deterministic randomization seed.
      *
-     * @returns The Keyframe.scatter helper result
+     * @returns The seeded scattered 3D points
      */
     async scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null): Promise<Vector3[]>;
     /**
@@ -1235,23 +1235,23 @@ export class Keyframe {
      * @param seed The deterministic randomization seed.
      * @param spread The scatter spread.
      *
-     * @returns The Keyframe.scatter helper result
+     * @returns The seeded scattered 3D points
      */
     async scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null, spread: number | null): Promise<Vector3[]>;
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
-     * @param options A `Keyframe.scatter` request.
+     * @param options Generate seeded scattered 3D points around a center with a spread.
      *
-     * @returns The Keyframe.scatter helper result
+     * @returns The seeded scattered 3D points
      */
     async scatter(options: KeyframeScatterOptions): Promise<Vector3[]>;
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
-     * @param options A `Keyframe.scatter` request.
+     * @param options Generate seeded scattered 3D points around a center with a spread.
      *
-     * @returns The Keyframe.scatter helper result
+     * @returns The seeded scattered 3D points
      */
     async scatter(optionsOrCount?: KeyframeScatterOptions | number | null, max?: number[] | null, min?: number[] | null, seed?: number | null, spread?: number | null): Promise<Vector3[]> {
         const options: KeyframeScatterOptions = isKeyframeScatterOptions(optionsOrCount)
@@ -1263,73 +1263,73 @@ export class Keyframe {
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @returns The Keyframe.simplifyKeyframes helper result
+     * @returns The simplified keyframe channel or command list
      */
     async simplifyKeyframes(): Promise<KeyframeTransformValue>;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.simplifyKeyframes helper result
+     * @returns The simplified keyframe channel or command list
      */
     async simplifyKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.simplifyKeyframes helper result
+     * @returns The simplified keyframe channel or command list
      */
     async simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param decimals The decimal precision.
      *
-     * @returns The Keyframe.simplifyKeyframes helper result
+     * @returns The simplified keyframe channel or command list
      */
     async simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null): Promise<KeyframeTransformValue>;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param decimals The decimal precision.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.simplifyKeyframes helper result
+     * @returns The simplified keyframe channel or command list
      */
     async simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param decimals The decimal precision.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param tolerance The simplification tolerance.
      *
-     * @returns The Keyframe.simplifyKeyframes helper result
+     * @returns The simplified keyframe channel or command list
      */
     async simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null, kind: StoryboardCommandKind | null, tolerance: number | null): Promise<KeyframeTransformValue>;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param options A `Keyframe.simplifyKeyframes` request.
+     * @param options Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @returns The Keyframe.simplifyKeyframes helper result
+     * @returns The simplified keyframe channel or command list
      */
     async simplifyKeyframes(options: KeyframeSimplifyKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param options A `Keyframe.simplifyKeyframes` request.
+     * @param options Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @returns The Keyframe.simplifyKeyframes helper result
+     * @returns The simplified keyframe channel or command list
      */
     async simplifyKeyframes(optionsOrChannel?: KeyframeSimplifyKeyframesOptions | Channel2d | null, commands?: StoryboardCommand[] | null, decimals?: number | null, kind?: StoryboardCommandKind | null, tolerance?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeSimplifyKeyframesOptions = isKeyframeSimplifyKeyframesOptions(optionsOrChannel)
@@ -1341,61 +1341,61 @@ export class Keyframe {
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @returns The Keyframe.smoothKeyframes helper result
+     * @returns The smoothed keyframe channel or command list
      */
     async smoothKeyframes(): Promise<KeyframeTransformValue>;
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @returns The Keyframe.smoothKeyframes helper result
+     * @returns The smoothed keyframe channel or command list
      */
     async smoothKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @returns The Keyframe.smoothKeyframes helper result
+     * @returns The smoothed keyframe channel or command list
      */
     async smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @returns The Keyframe.smoothKeyframes helper result
+     * @returns The smoothed keyframe channel or command list
      */
     async smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param window The smoothing window size.
      *
-     * @returns The Keyframe.smoothKeyframes helper result
+     * @returns The smoothed keyframe channel or command list
      */
     async smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, window: number | null): Promise<KeyframeTransformValue>;
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param options A `Keyframe.smoothKeyframes` request.
+     * @param options Smooth keyframe values with a moving-average window.
      *
-     * @returns The Keyframe.smoothKeyframes helper result
+     * @returns The smoothed keyframe channel or command list
      */
     async smoothKeyframes(options: KeyframeSmoothKeyframesOptions): Promise<KeyframeTransformValue>;
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param options A `Keyframe.smoothKeyframes` request.
+     * @param options Smooth keyframe values with a moving-average window.
      *
-     * @returns The Keyframe.smoothKeyframes helper result
+     * @returns The smoothed keyframe channel or command list
      */
     async smoothKeyframes(optionsOrChannel?: KeyframeSmoothKeyframesOptions | Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, window?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeSmoothKeyframesOptions = isKeyframeSmoothKeyframesOptions(optionsOrChannel)
@@ -1410,23 +1410,23 @@ export class Keyframe {
      * @param index The stagger index.
      * @param step The stagger step.
      *
-     * @returns The Keyframe.stagger helper result
+     * @returns The stagger offset in milliseconds
      */
     async stagger(index: number, step: number): Promise<number>;
     /**
      * Return the stagger offset for an element index and step.
      *
-     * @param options A `Keyframe.stagger` request.
+     * @param options Return the stagger offset for an element index and step.
      *
-     * @returns The Keyframe.stagger helper result
+     * @returns The stagger offset in milliseconds
      */
     async stagger(options: KeyframeStaggerOptions): Promise<number>;
     /**
      * Return the stagger offset for an element index and step.
      *
-     * @param options A `Keyframe.stagger` request.
+     * @param options Return the stagger offset for an element index and step.
      *
-     * @returns The Keyframe.stagger helper result
+     * @returns The stagger offset in milliseconds
      */
     async stagger(optionsOrIndex?: KeyframeStaggerOptions | number, step?: number): Promise<number> {
         const options: KeyframeStaggerOptions = isKeyframeStaggerOptions(optionsOrIndex)

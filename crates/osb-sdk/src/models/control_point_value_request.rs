@@ -11,16 +11,16 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ControlPointValueRequest : A `ControlPoint.*` value query.
+/// ControlPointValueRequest : A property query against a control point.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ControlPointValueRequest {
-    /// The control point value.
+    /// The control point whose properties are queried.
     #[serde(rename = "controlPoint")]
     pub control_point: Box<models::ControlPoint>,
 }
 
 impl ControlPointValueRequest {
-    /// A `ControlPoint.*` value query.
+    /// A property query against a control point.
     pub fn new(control_point: models::ControlPoint) -> ControlPointValueRequest {
         ControlPointValueRequest {
             control_point: Box::new(control_point),

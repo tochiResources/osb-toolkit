@@ -104,7 +104,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.alignKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The aligned keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call alignKeyframesCall(@javax.annotation.Nonnull KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -173,7 +173,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.alignKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The aligned keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult alignKeyframes(@javax.annotation.Nonnull KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest) throws ApiException {
@@ -191,7 +191,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.alignKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The aligned keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _alignKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest) throws ApiException {
@@ -211,7 +211,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.alignKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The aligned keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call alignKeyframesAsync(@javax.annotation.Nonnull KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -231,7 +231,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The keyframe helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callCall(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback _callback) throws ApiException {
@@ -300,7 +300,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The keyframe helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper </td><td>  -  </td></tr>
      </table>
      */
     public HelperResult call(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -318,7 +318,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The keyframe helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<HelperResult> _callWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -338,7 +338,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The keyframe helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
@@ -358,7 +358,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.easeKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The re-eased keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call easeKeyframesCall(@javax.annotation.Nonnull KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -427,7 +427,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.easeKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The re-eased keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult easeKeyframes(@javax.annotation.Nonnull KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest) throws ApiException {
@@ -445,7 +445,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.easeKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The re-eased keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _easeKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest) throws ApiException {
@@ -465,7 +465,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.easeKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The re-eased keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call easeKeyframesAsync(@javax.annotation.Nonnull KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -485,7 +485,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.flatten helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The flattened keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call flattenCall(@javax.annotation.Nonnull KeyframeFlattenRequest keyframeFlattenRequest, final ApiCallback _callback) throws ApiException {
@@ -554,7 +554,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.flatten helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The flattened keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult flatten(@javax.annotation.Nonnull KeyframeFlattenRequest keyframeFlattenRequest) throws ApiException {
@@ -572,7 +572,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.flatten helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The flattened keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _flattenWithHttpInfo(@javax.annotation.Nonnull KeyframeFlattenRequest keyframeFlattenRequest) throws ApiException {
@@ -592,7 +592,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.flatten helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The flattened keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call flattenAsync(@javax.annotation.Nonnull KeyframeFlattenRequest keyframeFlattenRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -612,7 +612,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.loopKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The looped keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call loopKeyframesCall(@javax.annotation.Nonnull KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -681,7 +681,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.loopKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The looped keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult loopKeyframes(@javax.annotation.Nonnull KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest) throws ApiException {
@@ -699,7 +699,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.loopKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The looped keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _loopKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest) throws ApiException {
@@ -719,7 +719,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.loopKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The looped keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call loopKeyframesAsync(@javax.annotation.Nonnull KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -739,7 +739,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.mergeKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The merged keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mergeKeyframesCall(@javax.annotation.Nonnull KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -808,7 +808,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.mergeKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The merged keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult mergeKeyframes(@javax.annotation.Nonnull KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest) throws ApiException {
@@ -826,7 +826,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.mergeKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The merged keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _mergeKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest) throws ApiException {
@@ -846,7 +846,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.mergeKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The merged keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mergeKeyframesAsync(@javax.annotation.Nonnull KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -866,7 +866,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.mirror helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The mirrored keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mirrorCall(@javax.annotation.Nonnull KeyframeMirrorRequest keyframeMirrorRequest, final ApiCallback _callback) throws ApiException {
@@ -935,7 +935,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.mirror helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The mirrored keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult mirror(@javax.annotation.Nonnull KeyframeMirrorRequest keyframeMirrorRequest) throws ApiException {
@@ -953,7 +953,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.mirror helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The mirrored keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _mirrorWithHttpInfo(@javax.annotation.Nonnull KeyframeMirrorRequest keyframeMirrorRequest) throws ApiException {
@@ -973,7 +973,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.mirror helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The mirrored keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mirrorAsync(@javax.annotation.Nonnull KeyframeMirrorRequest keyframeMirrorRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -993,7 +993,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.offsetKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The offset keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call offsetKeyframesCall(@javax.annotation.Nonnull KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -1062,7 +1062,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.offsetKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The offset keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult offsetKeyframes(@javax.annotation.Nonnull KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest) throws ApiException {
@@ -1080,7 +1080,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.offsetKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The offset keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _offsetKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest) throws ApiException {
@@ -1100,7 +1100,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.offsetKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The offset keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call offsetKeyframesAsync(@javax.annotation.Nonnull KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -1120,7 +1120,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.pulse helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The generated pulse channel </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call pulseCall(@javax.annotation.Nonnull KeyframePulseRequest keyframePulseRequest, final ApiCallback _callback) throws ApiException {
@@ -1189,7 +1189,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.pulse helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The generated pulse channel </td><td>  -  </td></tr>
      </table>
      */
     public ChannelResult pulse(@javax.annotation.Nonnull KeyframePulseRequest keyframePulseRequest) throws ApiException {
@@ -1207,7 +1207,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.pulse helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The generated pulse channel </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ChannelResult> _pulseWithHttpInfo(@javax.annotation.Nonnull KeyframePulseRequest keyframePulseRequest) throws ApiException {
@@ -1227,7 +1227,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.pulse helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The generated pulse channel </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call pulseAsync(@javax.annotation.Nonnull KeyframePulseRequest keyframePulseRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
@@ -1247,7 +1247,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.randomize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The randomized keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call randomizeCall(@javax.annotation.Nonnull KeyframeRandomizeRequest keyframeRandomizeRequest, final ApiCallback _callback) throws ApiException {
@@ -1316,7 +1316,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.randomize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The randomized keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult randomize(@javax.annotation.Nonnull KeyframeRandomizeRequest keyframeRandomizeRequest) throws ApiException {
@@ -1334,7 +1334,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.randomize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The randomized keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _randomizeWithHttpInfo(@javax.annotation.Nonnull KeyframeRandomizeRequest keyframeRandomizeRequest) throws ApiException {
@@ -1354,7 +1354,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.randomize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The randomized keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call randomizeAsync(@javax.annotation.Nonnull KeyframeRandomizeRequest keyframeRandomizeRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -1374,7 +1374,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.repeatKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call repeatKeyframesCall(@javax.annotation.Nonnull KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -1443,7 +1443,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.repeatKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult repeatKeyframes(@javax.annotation.Nonnull KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest) throws ApiException {
@@ -1461,7 +1461,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.repeatKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _repeatKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest) throws ApiException {
@@ -1481,7 +1481,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.repeatKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call repeatKeyframesAsync(@javax.annotation.Nonnull KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -1501,7 +1501,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.resampleKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resampled keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call resampleKeyframesCall(@javax.annotation.Nonnull KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -1570,7 +1570,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.resampleKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resampled keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult resampleKeyframes(@javax.annotation.Nonnull KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest) throws ApiException {
@@ -1588,7 +1588,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.resampleKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resampled keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _resampleKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest) throws ApiException {
@@ -1608,7 +1608,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.resampleKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resampled keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call resampleKeyframesAsync(@javax.annotation.Nonnull KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -1628,7 +1628,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.reverseKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The reversed keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call reverseKeyframesCall(@javax.annotation.Nonnull KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -1697,7 +1697,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.reverseKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The reversed keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult reverseKeyframes(@javax.annotation.Nonnull KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest) throws ApiException {
@@ -1715,7 +1715,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.reverseKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The reversed keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _reverseKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest) throws ApiException {
@@ -1735,7 +1735,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.reverseKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The reversed keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call reverseKeyframesAsync(@javax.annotation.Nonnull KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -1755,7 +1755,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.scaleKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The scaled keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scaleKeyframesCall(@javax.annotation.Nonnull KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -1824,7 +1824,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.scaleKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The scaled keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult scaleKeyframes(@javax.annotation.Nonnull KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest) throws ApiException {
@@ -1842,7 +1842,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.scaleKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The scaled keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _scaleKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest) throws ApiException {
@@ -1862,7 +1862,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.scaleKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The scaled keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scaleKeyframesAsync(@javax.annotation.Nonnull KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -1882,7 +1882,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.scatter helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The seeded scattered 3D points </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scatterCall(@javax.annotation.Nonnull KeyframeScatterRequest keyframeScatterRequest, final ApiCallback _callback) throws ApiException {
@@ -1951,7 +1951,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.scatter helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The seeded scattered 3D points </td><td>  -  </td></tr>
      </table>
      */
     public Vector3ListResult scatter(@javax.annotation.Nonnull KeyframeScatterRequest keyframeScatterRequest) throws ApiException {
@@ -1969,7 +1969,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.scatter helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The seeded scattered 3D points </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<Vector3ListResult> _scatterWithHttpInfo(@javax.annotation.Nonnull KeyframeScatterRequest keyframeScatterRequest) throws ApiException {
@@ -1989,7 +1989,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.scatter helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The seeded scattered 3D points </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scatterAsync(@javax.annotation.Nonnull KeyframeScatterRequest keyframeScatterRequest, final ApiCallback<Vector3ListResult> _callback) throws ApiException {
@@ -2009,7 +2009,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.simplifyKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The simplified keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call simplifyKeyframesCall(@javax.annotation.Nonnull KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -2078,7 +2078,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.simplifyKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The simplified keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult simplifyKeyframes(@javax.annotation.Nonnull KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest) throws ApiException {
@@ -2096,7 +2096,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.simplifyKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The simplified keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _simplifyKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest) throws ApiException {
@@ -2116,7 +2116,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.simplifyKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The simplified keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call simplifyKeyframesAsync(@javax.annotation.Nonnull KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -2136,7 +2136,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.smoothKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The smoothed keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call smoothKeyframesCall(@javax.annotation.Nonnull KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest, final ApiCallback _callback) throws ApiException {
@@ -2205,7 +2205,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.smoothKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The smoothed keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public KeyframeTransformResult smoothKeyframes(@javax.annotation.Nonnull KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest) throws ApiException {
@@ -2223,7 +2223,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.smoothKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The smoothed keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<KeyframeTransformResult> _smoothKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest) throws ApiException {
@@ -2243,7 +2243,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.smoothKeyframes helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The smoothed keyframe channel or command list </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call smoothKeyframesAsync(@javax.annotation.Nonnull KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
@@ -2263,7 +2263,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.stagger helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The stagger offset in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call staggerCall(@javax.annotation.Nonnull KeyframeStaggerRequest keyframeStaggerRequest, final ApiCallback _callback) throws ApiException {
@@ -2332,7 +2332,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.stagger helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The stagger offset in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     public ScalarResult stagger(@javax.annotation.Nonnull KeyframeStaggerRequest keyframeStaggerRequest) throws ApiException {
@@ -2350,7 +2350,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.stagger helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The stagger offset in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ScalarResult> _staggerWithHttpInfo(@javax.annotation.Nonnull KeyframeStaggerRequest keyframeStaggerRequest) throws ApiException {
@@ -2370,7 +2370,7 @@ public class KeyframeAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Keyframe.stagger helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The stagger offset in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call staggerAsync(@javax.annotation.Nonnull KeyframeStaggerRequest keyframeStaggerRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {

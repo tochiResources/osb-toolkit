@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Sprite3d.create&#x60; request.
+ * Create a 3D sprite node with a texture path, origin and optional additive flag.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Sprite3dCreateRequest {

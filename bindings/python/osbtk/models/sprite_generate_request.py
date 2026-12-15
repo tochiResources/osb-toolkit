@@ -28,7 +28,7 @@ from pydantic_core import to_jsonable_python
 
 class SpriteGenerateRequest(BaseModel):
     """
-    A `Procedural.generate` request.
+    Generate procedural sprite resources and return the manifest of written files.
     """ # noqa: E501
     anchor: List[Union[StrictFloat, StrictInt]] = Field(description="The sprite anchor in local `0..1` space.")
     bitmap_size: Vector2 = Field(description="The source bitmap size.", alias="bitmapSize")

@@ -9,11 +9,11 @@ import java.util.List;
  */
 public final class GroupBoundsOptions {
     /**
-     * The `bounds` value.
+     * A custom storyboard bounds rectangle (defaults to the widescreen area).
      */
     public final Box2 bounds;
     /**
-     * The `originOffset` value.
+     * An additional origin offset in texture pixels.
      */
     public final Vector2 originOffset;
     /**
@@ -51,7 +51,7 @@ public final class GroupBoundsOptions {
         private Double time;
 
         /**
-         * The `bounds` value.
+         * A custom storyboard bounds rectangle (defaults to the widescreen area).
          */
         public Builder bounds(Box2 value) {
             this.bounds = value;
@@ -59,7 +59,7 @@ public final class GroupBoundsOptions {
         }
 
         /**
-         * The `originOffset` value.
+         * An additional origin offset in texture pixels.
          */
         public Builder originOffset(Vector2 value) {
             this.originOffset = value;

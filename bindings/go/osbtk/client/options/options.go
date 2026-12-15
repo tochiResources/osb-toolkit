@@ -44,15 +44,15 @@ type BeatmapNameOptions struct {
 	Name string
 }
 
-// A `Beatmap.*` value query.
+// A timing query against a beatmap model.
 type BeatmapTimeOptions struct {
-	// The beatmap value.
+	// The beatmap model whose timing is queried.
 	Beatmap osbtk.Beatmap
 	// The query time in milliseconds.
 	Time float64
 }
 
-// A value request carrying a beatmap.
+// A request that carries a beatmap model for property inspection.
 type BeatmapValueOptions struct {
 	// The beatmap model.
 	Beatmap osbtk.Beatmap
@@ -76,13 +76,13 @@ type Camera2dStateOptions struct {
 	Time float64
 }
 
-// A `Camera3d.create` request.
+// Create an empty 3D camera value of the requested kind.
 type Camera3dCreateOptions struct {
-	// The `kind` value.
+	// The camera projection (default perspective).
 	Kind *osbtk.Camera3dKind
 }
 
-// A `Camera3d.linearizeZ` request.
+// Linearize a normalized device depth value through the camera's clip planes.
 type Camera3dLinearizeZOptions struct {
 	// The sampled camera state.
 	Camera osbtk.Camera3dState
@@ -90,7 +90,7 @@ type Camera3dLinearizeZOptions struct {
 	Z float64
 }
 
-// A `Camera3d.opacityAt` request.
+// Evaluate the camera's near/far distance fade opacity at a depth.
 type Camera3dOpacityAtOptions struct {
 	// The sampled camera state.
 	Camera osbtk.Camera3dState
@@ -106,7 +106,7 @@ type Camera3dStateOptions struct {
 	Time float64
 }
 
-// A `Camera3d.toScreenSpace` request.
+// Project a 3D point through the camera into screen-space x, y, depth and w.
 type Camera3dToScreenSpaceOptions struct {
 	// The sampled camera state.
 	Camera osbtk.Camera3dState
@@ -116,7 +116,7 @@ type Camera3dToScreenSpaceOptions struct {
 	Transform osbtk.Matrix4
 }
 
-// A `Color.adjustHue` request.
+// Rotate a color's HSL hue by the given angle in degrees.
 type ColorAdjustHueOptions struct {
 	// The input color.
 	Color osbtk.Color4
@@ -124,7 +124,7 @@ type ColorAdjustHueOptions struct {
 	Degrees float64
 }
 
-// A `Color.applyChannel` request.
+// Apply a named color operation to every keyframe in a color channel.
 type ColorApplyChannelOptions struct {
 	// The target alpha.
 	Alpha *float64
@@ -138,17 +138,17 @@ type ColorApplyChannelOptions struct {
 	Degrees *float64
 	// The named color operation.
 	Op string
-	// The `other` value.
+	// The second color for `mix`.
 	Other *osbtk.Color4
 	// The color space.
 	Space *string
-	// The component value.
+	// The numeric component operand applied to each channel keyframe.
 	Value *float64
 	// The mixing weight.
 	Weight *float64
 }
 
-// A `Color.apply` request.
+// Apply a named color operation to a single color.
 type ColorApplyOptions struct {
 	// The target alpha.
 	Alpha *float64
@@ -162,23 +162,23 @@ type ColorApplyOptions struct {
 	Degrees *float64
 	// The named color operation.
 	Op string
-	// The `other` value.
+	// The second color for `mix`.
 	Other *osbtk.Color4
 	// The color space.
 	Space *string
-	// The component value.
+	// The numeric component operand for the color operation.
 	Value *float64
 	// The mixing weight.
 	Weight *float64
 }
 
-// A `Color.complement` request.
+// Return the color with its HSL hue rotated by 180 degrees.
 type ColorComplementOptions struct {
 	// The input color.
 	Color osbtk.Color4
 }
 
-// A `Color.darken` request.
+// Reduce a color's HSL lightness by the given amount.
 type ColorDarkenOptions struct {
 	// The operation amount.
 	Amount float64
@@ -186,7 +186,7 @@ type ColorDarkenOptions struct {
 	Color osbtk.Color4
 }
 
-// A `Color.desaturate` request.
+// Reduce a color's HSL saturation by the given amount.
 type ColorDesaturateOptions struct {
 	// The operation amount.
 	Amount float64
@@ -194,7 +194,7 @@ type ColorDesaturateOptions struct {
 	Color osbtk.Color4
 }
 
-// A `Color.fadeIn` request.
+// Raise a color's alpha channel by the given amount.
 type ColorFadeInOptions struct {
 	// The operation amount.
 	Amount float64
@@ -202,7 +202,7 @@ type ColorFadeInOptions struct {
 	Color osbtk.Color4
 }
 
-// A `Color.fadeOut` request.
+// Lower a color's alpha channel by the given amount.
 type ColorFadeOutOptions struct {
 	// The operation amount.
 	Amount float64
@@ -210,7 +210,7 @@ type ColorFadeOutOptions struct {
 	Color osbtk.Color4
 }
 
-// A `Color.fade` request.
+// Set a color's alpha channel to the given alpha value.
 type ColorFadeOptions struct {
 	// The target alpha.
 	Alpha float64
@@ -218,7 +218,7 @@ type ColorFadeOptions struct {
 	Color osbtk.Color4
 }
 
-// A `Color.fromSpace` request.
+// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 type ColorFromSpaceOptions struct {
 	// The color space (default `rgb`).
 	Space *string
@@ -226,7 +226,7 @@ type ColorFromSpaceOptions struct {
 	Value []float64
 }
 
-// A `Color.gradientChannel` request.
+// Build a color keyframe channel by sampling a gradient across a time range.
 type ColorGradientChannelOptions struct {
 	// The sample count (default `16`).
 	Count *int32
@@ -242,7 +242,7 @@ type ColorGradientChannelOptions struct {
 	Stops []osbtk.ColorStopInput
 }
 
-// A `Color.gradient` request.
+// Sample a multi-stop gradient at a normalized time in the chosen color space.
 type ColorGradientOptions struct {
 	// Whether the gradient repeats.
 	Repeat *bool
@@ -254,19 +254,19 @@ type ColorGradientOptions struct {
 	T float64
 }
 
-// A `Color.grayscale` request.
+// Drop HSL saturation to zero while preserving lightness and alpha.
 type ColorGrayscaleOptions struct {
 	// The input color.
 	Color osbtk.Color4
 }
 
-// A `Color.invert` request.
+// Invert RGB channels while keeping alpha unchanged.
 type ColorInvertOptions struct {
 	// The input color.
 	Color osbtk.Color4
 }
 
-// A `Color.lighten` request.
+// Raise a color's HSL lightness by the given amount.
 type ColorLightenOptions struct {
 	// The operation amount.
 	Amount float64
@@ -274,7 +274,7 @@ type ColorLightenOptions struct {
 	Color osbtk.Color4
 }
 
-// A `Color.mix` request.
+// Blend two colors using a weighted mix that accounts for alpha.
 type ColorMixOptions struct {
 	// The input color.
 	Color osbtk.Color4
@@ -286,7 +286,7 @@ type ColorMixOptions struct {
 	Weight *float64
 }
 
-// A `Color.offsetChannel` request.
+// Offset every keyframe in a color channel by a per-component delta.
 type ColorOffsetChannelOptions struct {
 	// The color keyframe channel.
 	Channel osbtk.Channel2d
@@ -296,7 +296,7 @@ type ColorOffsetChannelOptions struct {
 	Space *string
 }
 
-// A `Color.offset` request.
+// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 type ColorOffsetOptions struct {
 	// The input color.
 	Color osbtk.Color4
@@ -306,7 +306,7 @@ type ColorOffsetOptions struct {
 	Space *string
 }
 
-// A `Color.opacify` request.
+// Increase a color's alpha channel by the given amount.
 type ColorOpacifyOptions struct {
 	// The operation amount.
 	Amount float64
@@ -314,7 +314,7 @@ type ColorOpacifyOptions struct {
 	Color osbtk.Color4
 }
 
-// A `Color.randomizeChannel` request.
+// Jitter every keyframe of a color channel within seeded per-component ranges.
 type ColorRandomizeChannelOptions struct {
 	// The color keyframe channel.
 	Channel osbtk.Channel2d
@@ -328,7 +328,7 @@ type ColorRandomizeChannelOptions struct {
 	Space *string
 }
 
-// A `Color.randomize` request.
+// Jitter a color's components within seeded per-component ranges in the chosen space.
 type ColorRandomizeOptions struct {
 	// The input color.
 	Color osbtk.Color4
@@ -342,7 +342,7 @@ type ColorRandomizeOptions struct {
 	Space *string
 }
 
-// A `Color.rotateHue` request.
+// Rotate a color's HSL hue by the given angle in degrees.
 type ColorRotateHueOptions struct {
 	// The input color.
 	Color osbtk.Color4
@@ -350,7 +350,7 @@ type ColorRotateHueOptions struct {
 	Degrees float64
 }
 
-// A `Color.saturate` request.
+// Raise a color's HSL saturation by the given amount.
 type ColorSaturateOptions struct {
 	// The operation amount.
 	Amount float64
@@ -358,7 +358,7 @@ type ColorSaturateOptions struct {
 	Color osbtk.Color4
 }
 
-// A `Color.scaleChannel` request.
+// Multiply every keyframe of a color channel by a per-component factor.
 type ColorScaleChannelOptions struct {
 	// The color keyframe channel.
 	Channel osbtk.Channel2d
@@ -368,7 +368,7 @@ type ColorScaleChannelOptions struct {
 	Space *string
 }
 
-// A `Color.scale` request.
+// Multiply a color's components by a per-component factor in the chosen color space.
 type ColorScaleOptions struct {
 	// The input color.
 	Color osbtk.Color4
@@ -378,7 +378,7 @@ type ColorScaleOptions struct {
 	Space *string
 }
 
-// A `Color.setComponent` request.
+// Replace one component of a color in the chosen color space.
 type ColorSetComponentOptions struct {
 	// The input color.
 	Color osbtk.Color4
@@ -390,7 +390,7 @@ type ColorSetComponentOptions struct {
 	Value float64
 }
 
-// A `Color.shade` request.
+// Mix a color toward black by the given weight.
 type ColorShadeOptions struct {
 	// The input color.
 	Color osbtk.Color4
@@ -400,7 +400,7 @@ type ColorShadeOptions struct {
 	Weight *float64
 }
 
-// A `Color.tint` request.
+// Mix a color toward white by the given weight.
 type ColorTintOptions struct {
 	// The input color.
 	Color osbtk.Color4
@@ -410,7 +410,7 @@ type ColorTintOptions struct {
 	Weight *float64
 }
 
-// A `Color.toSpace` request.
+// Convert a color to an (x, y, z, w) tuple in the chosen color space.
 type ColorToSpaceOptions struct {
 	// The input color.
 	Color osbtk.Color4
@@ -418,7 +418,7 @@ type ColorToSpaceOptions struct {
 	Space *string
 }
 
-// A `Color.transparentize` request.
+// Decrease a color's alpha channel by the given amount.
 type ColorTransparentizeOptions struct {
 	// The operation amount.
 	Amount float64
@@ -426,7 +426,7 @@ type ColorTransparentizeOptions struct {
 	Color osbtk.Color4
 }
 
-// A `Color.withAlpha` request.
+// Return a color with its alpha channel set to the given value.
 type ColorWithAlphaOptions struct {
 	// The target alpha.
 	Alpha float64
@@ -434,7 +434,7 @@ type ColorWithAlphaOptions struct {
 	Color osbtk.Color4
 }
 
-// A `Command.alignCommands` request.
+// Snap command times to a beat grid and quantize scalar values to a step.
 type CommandAlignCommandsOptions struct {
 	// The beat duration.
 	Beat *float64
@@ -448,7 +448,7 @@ type CommandAlignCommandsOptions struct {
 	ValueStep *float64
 }
 
-// A `Command.applyBezier` request.
+// Re-ease command spans using a cubic-bezier control curve.
 type CommandApplyBezierOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
@@ -466,7 +466,7 @@ type CommandApplyBezierOptions struct {
 	Y2 float64
 }
 
-// A `Command.applyEasing` request.
+// Re-ease command spans using the requested easing function.
 type CommandApplyEasingOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
@@ -478,7 +478,7 @@ type CommandApplyEasingOptions struct {
 	Samples *int32
 }
 
-// A `Command.duplicateCommands` request.
+// Clone a command set several times, shifting each copy by an offset in milliseconds.
 type CommandDuplicateCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
@@ -488,23 +488,23 @@ type CommandDuplicateCommandsOptions struct {
 	Offset *float64
 }
 
-// A `Command.filterCommands` request.
+// Keep only commands matching the kind or time range.
 type CommandFilterCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
 	// The range end.
 	End *float64
-	// The `kind` value.
+	// A command kind filter.
 	Kind *osbtk.StoryboardCommandKind
 	// The range start.
 	Start *float64
 }
 
-// A `Command.flattenCommands` request.
+// Collapse commands to a single constant span using the chosen flatten mode.
 type CommandFlattenCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
-	// The `kind` value.
+	// A command kind filter.
 	Kind *osbtk.StoryboardCommandKind
 	// The flatten mode.
 	Mode *string
@@ -512,7 +512,7 @@ type CommandFlattenCommandsOptions struct {
 	Value *float64
 }
 
-// A `Command.mapCommands` request.
+// Map scalar command values through a scale and offset transform.
 type CommandMapCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
@@ -522,7 +522,7 @@ type CommandMapCommandsOptions struct {
 	ValueScale *float64
 }
 
-// A `Command.mergeCommands` request.
+// Merge adjacent continuous commands of the same kind within a tolerance.
 type CommandMergeCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
@@ -530,7 +530,7 @@ type CommandMergeCommandsOptions struct {
 	Tolerance *float64
 }
 
-// A `Command.quantizeCommands` request.
+// Round command times and scalar values to the requested steps.
 type CommandQuantizeCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
@@ -540,7 +540,7 @@ type CommandQuantizeCommandsOptions struct {
 	ValueStep *float64
 }
 
-// A `Command.randomizeCommands` request.
+// Add seeded jitter to command endpoint values within a range.
 type CommandRandomizeCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
@@ -552,13 +552,13 @@ type CommandRandomizeCommandsOptions struct {
 	Seed *int64
 }
 
-// A `Command.removeCommands` request.
+// Remove commands matching the kind or time range.
 type CommandRemoveCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
 	// The range end.
 	End *float64
-	// The `kind` value.
+	// A command kind filter.
 	Kind *osbtk.StoryboardCommandKind
 	// The range start.
 	Start *float64
@@ -567,7 +567,7 @@ type CommandRemoveCommandsOptions struct {
 // A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
 // depending on `kind`.
 type CommandOptions struct {
-	// The `cubicBezier` value.
+	// An optional CSS-style cubic-bezier custom easing.
 	CubicBezier *osbtk.CubicBezierEasing
 	// The easing function.
 	Easing osbtk.Easing
@@ -575,23 +575,23 @@ type CommandOptions struct {
 	End map[string]interface{}
 	// The command end time in milliseconds.
 	EndTime float64
-	// The `endValue` value.
+	// A typed end value (preferred over the legacy raw `end` field).
 	EndValue *osbtk.CommandValue
 	// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
 	// `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
 	// `flipV`, `additive`).
 	Kind string
-	// The `parameter` value.
+	// The parameter kind for a `parameter` command.
 	Parameter *osbtk.ParameterType
 	// The start value (scalar, point or color).
 	Start map[string]interface{}
 	// The command start time in milliseconds.
 	StartTime float64
-	// The `startValue` value.
+	// A typed start value (preferred over the legacy raw `start` field).
 	StartValue *osbtk.CommandValue
 }
 
-// A `Command.reverseCommands` request.
+// Reverse command order and values in time about a span.
 type CommandReverseCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
@@ -601,7 +601,7 @@ type CommandReverseCommandsOptions struct {
 	Start float64
 }
 
-// A `Command.scaleCommands` request.
+// Scale command times about an anchor by a factor.
 type CommandScaleCommandsOptions struct {
 	// The scaling anchor time.
 	Anchor *float64
@@ -611,19 +611,19 @@ type CommandScaleCommandsOptions struct {
 	Factor float64
 }
 
-// A `Command.selectCommands` request.
+// Select commands matching a kind and/or time range without mutating the input.
 type CommandSelectCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
 	// The range end.
 	End *float64
-	// The `kind` value.
+	// A command kind filter.
 	Kind *osbtk.StoryboardCommandKind
 	// The range start.
 	Start *float64
 }
 
-// A `Command.setEasing` request.
+// Set the easing function on every command in the set.
 type CommandSetEasingOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
@@ -631,7 +631,7 @@ type CommandSetEasingOptions struct {
 	Easing osbtk.Easing
 }
 
-// A `Command.shiftCommands` request.
+// Shift every command's start and end time by a delta in milliseconds.
 type CommandShiftCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
@@ -639,7 +639,7 @@ type CommandShiftCommandsOptions struct {
 	Delta float64
 }
 
-// A `Command.splitCommands` request.
+// Split commands spanning a time into two linear pieces.
 type CommandSplitCommandsOptions struct {
 	// The split time.
 	At float64
@@ -647,9 +647,9 @@ type CommandSplitCommandsOptions struct {
 	Commands []osbtk.StoryboardCommand
 }
 
-// A `ControlPoint.*` value query.
+// A property query against a control point.
 type ControlPointValueOptions struct {
-	// The control point value.
+	// The control point whose properties are queried.
 	ControlPoint osbtk.ControlPoint
 }
 
@@ -691,7 +691,7 @@ type CreateSpriteOptions struct {
 	Origin osbtk.OsbOrigin
 	// The texture path (relative to the mapset).
 	Path string
-	// The `position` value.
+	// The initial position; omitted means the sprite's default.
 	Position *osbtk.Vector2
 }
 
@@ -749,7 +749,7 @@ type DiagnoseStoryboardOptions struct {
 	Storyboard osbtk.Storyboard
 }
 
-// A `Beatmap.difficultyRange` request.
+// Scale a difficulty setting between min, mid and max across difficulty 0..10.
 type DifficultyRangeOptions struct {
 	// The difficulty setting value in `0..=10`.
 	Difficulty float64
@@ -761,7 +761,7 @@ type DifficultyRangeOptions struct {
 	Min float64
 }
 
-// A `Easing.amplifyBezier` request.
+// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 type EasingAmplifyBezierOptions struct {
 	// The amplification amount (default `2`).
 	Amount *float64
@@ -777,7 +777,7 @@ type EasingAmplifyBezierOptions struct {
 	Y2 float64
 }
 
-// A `Easing.amplifyEasing` request.
+// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 type EasingAmplifyEasingOptions struct {
 	// The amplification amount.
 	Amount float64
@@ -787,7 +787,7 @@ type EasingAmplifyEasingOptions struct {
 	T float64
 }
 
-// A `Easing.bezierValue` request.
+// Evaluate a cubic-bezier easing curve at normalized time t.
 type EasingBezierValueOptions struct {
 	// The normalized time.
 	T float64
@@ -801,7 +801,7 @@ type EasingBezierValueOptions struct {
 	Y2 float64
 }
 
-// A `Easing.blendEasing` request.
+// Blend the outputs of two easing functions by an amount in 0..1.
 type EasingBlendEasingOptions struct {
 	// The first easing.
 	A osbtk.Easing
@@ -813,7 +813,7 @@ type EasingBlendEasingOptions struct {
 	T float64
 }
 
-// A `Easing.composeEasing` request.
+// Compose two easing functions as outer(inner(t)).
 type EasingComposeEasingOptions struct {
 	// The inner easing.
 	Inner osbtk.Easing
@@ -823,7 +823,7 @@ type EasingComposeEasingOptions struct {
 	T float64
 }
 
-// A `Easing.mirrorEasing` request.
+// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 type EasingMirrorEasingOptions struct {
 	// The easing function.
 	Easing osbtk.Easing
@@ -831,7 +831,7 @@ type EasingMirrorEasingOptions struct {
 	T float64
 }
 
-// A `Easing.pingPongEasing` request.
+// Run an easing forward over the first half and backward over the second.
 type EasingPingPongEasingOptions struct {
 	// The easing function.
 	Easing osbtk.Easing
@@ -839,7 +839,7 @@ type EasingPingPongEasingOptions struct {
 	T float64
 }
 
-// A `Easing.remapEasing` request.
+// Evaluate a piecewise easing remap defined by segments.
 type EasingRemapEasingOptions struct {
 	// The piecewise remap segments.
 	Segments []osbtk.EasingSegmentInput
@@ -847,7 +847,7 @@ type EasingRemapEasingOptions struct {
 	T float64
 }
 
-// A `Easing.repeatEasing` request.
+// Tile an easing function a number of times across normalized time.
 type EasingRepeatEasingOptions struct {
 	// The repeat count (default `2`).
 	Count *int32
@@ -857,7 +857,7 @@ type EasingRepeatEasingOptions struct {
 	T float64
 }
 
-// A `Easing.reverseEasing` request.
+// Time-reverse an easing function while keeping the endpoints fixed.
 type EasingReverseEasingOptions struct {
 	// The easing function.
 	Easing osbtk.Easing
@@ -865,7 +865,7 @@ type EasingReverseEasingOptions struct {
 	T float64
 }
 
-// A `Easing.sampleBezier` request.
+// Sample a cubic-bezier easing curve into a list of values.
 type EasingSampleBezierOptions struct {
 	// The sample count (default `8`).
 	Count *int32
@@ -879,7 +879,7 @@ type EasingSampleBezierOptions struct {
 	Y2 float64
 }
 
-// A `Easing.sampleEasing` request.
+// Sample a named easing function into a list of evenly spaced values.
 type EasingSampleEasingOptions struct {
 	// The sample count (default `8`).
 	Count *int32
@@ -887,7 +887,7 @@ type EasingSampleEasingOptions struct {
 	Easing osbtk.Easing
 }
 
-// A `Easing.staggerEasing` request.
+// Return the stagger offset for an element index and step.
 type EasingStaggerEasingOptions struct {
 	// The stagger index.
 	Index int32
@@ -895,7 +895,7 @@ type EasingStaggerEasingOptions struct {
 	Step float64
 }
 
-// A `Easing.stretchEasing` request.
+// Evaluate an easing over a subrange by remapping normalized time before applying it.
 type EasingStretchEasingOptions struct {
 	// The easing function.
 	Easing osbtk.Easing
@@ -909,9 +909,9 @@ type EasingStretchEasingOptions struct {
 
 // A named-or-custom easing evaluation request.
 type EasingValueOptions struct {
-	// The `cubicBezier` value.
+	// A CSS-style cubic-bezier easing.
 	CubicBezier *osbtk.CubicBezierEasing
-	// The `easing` value.
+	// A named easing (used when `cubicBezier` is absent).
 	Easing *osbtk.Easing
 	// The normalized time in `0.0..=1.0`.
 	T float64
@@ -947,7 +947,7 @@ type EncodeVideoOptions struct {
 
 // A direct `.osb` export request from raw text.
 type ExportOsbOptions struct {
-	// The `exportSettings` value.
+	// Optional writer/export settings.
 	ExportSettings *osbtk.ExportSettingsInput
 	// The `.osb` storyboard text to re-export.
 	Text string
@@ -961,7 +961,7 @@ type ExportOsuOptions struct {
 
 // A direct `.osb` export request from a storyboard model.
 type ExportStoryboardOptions struct {
-	// The `exportSettings` value.
+	// Optional writer/export settings.
 	ExportSettings *osbtk.ExportSettingsInput
 	// The storyboard model to export.
 	Storyboard osbtk.Storyboard
@@ -1009,7 +1009,7 @@ type FftFrequencyOptions struct {
 type FftOptions struct {
 	// A normalization cut-off fraction in `0..=1`.
 	Cutoff *float64
-	// The `easing` value.
+	// The easing applied across the bins.
 	Easing *osbtk.Easing
 	// Number of raw FFT floating-point values (default 1024).
 	FloatingPointValues *int32
@@ -1037,11 +1037,11 @@ type FitOptions struct {
 	Tolerance float64
 }
 
-// A `Generator.createCamera` request.
+// Create a 2D or 3D camera reference value for use in a scene.
 type GeneratorCameraCreateOptions struct {
 	// The scene dimension.
 	Dimension osbtk.SceneKind
-	// The `kind` value.
+	// The 3D projection kind (ignored for 2D cameras).
 	Kind *osbtk.Camera3dKind
 }
 
@@ -1063,29 +1063,29 @@ type GeneratorContextOptions struct {
 	StoryboardFolder *string
 }
 
-// A `Generator.createGroup` request.
+// Create an anonymous nested child group beneath the specified parent layer or group.
 type GeneratorGroupOptions struct {
 	// The parent layer or group handle.
 	Parent osbtk.LayerHandle
 }
 
-// A `Generator.createNode` request.
+// Create a 2D or 3D scene node value of the requested dimension.
 type GeneratorNodeCreateOptions struct {
 	// The scene dimension.
 	Dimension osbtk.SceneKind
-	// The `layer` value.
+	// The osu! layer.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
 }
 
-// A `Generator.createSprite` request.
+// Create a 2D or 3D sprite node value of the requested dimension.
 type GeneratorSpriteCreateOptions struct {
 	// Whether the sprite composites additively.
 	Additive *bool
 	// The scene dimension.
 	Dimension osbtk.SceneKind
-	// The `origin` value.
+	// The 2D anchor origin (used for `scene2d`).
 	Origin *osbtk.OsbOrigin
 	// The 3D anchor origin id (used for `scene3d`).
 	Origin3d *int32
@@ -1097,7 +1097,7 @@ type GeneratorSpriteCreateOptions struct {
 type GetFftOptions struct {
 	// A normalization cut-off fraction in `0..=1`.
 	Cutoff *float64
-	// The `easing` value.
+	// The easing applied across the bins.
 	Easing *osbtk.Easing
 	// Number of raw FFT floating-point values (default 1024).
 	FloatingPointValues *int32
@@ -1136,9 +1136,9 @@ type GroupAddIndexOptions struct {
 
 // Check whether a group's sampled bounds intersect the screen.
 type GroupBoundsOptions struct {
-	// The `bounds` value.
+	// A custom storyboard bounds rectangle (defaults to the widescreen area).
 	Bounds *osbtk.Box2
-	// The `originOffset` value.
+	// An additional origin offset in texture pixels.
 	OriginOffset *osbtk.Vector2
 	// The group bitmap size in pixels.
 	Size osbtk.Vector2
@@ -1176,7 +1176,7 @@ type GroupClearOptions struct {
 
 // Append a transform command to a group.
 type GroupCommandOptions struct {
-	// The `cubicBezier` value.
+	// An optional CSS-style cubic-bezier custom easing.
 	CubicBezier *osbtk.CubicBezierEasing
 	// The easing function.
 	Easing osbtk.Easing
@@ -1184,19 +1184,19 @@ type GroupCommandOptions struct {
 	End map[string]interface{}
 	// The command end time in milliseconds.
 	EndTime float64
-	// The `endValue` value.
+	// A typed end value (preferred over the legacy raw `end` field).
 	EndValue *osbtk.CommandValue
 	// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
 	// `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
 	// `flipV`, `additive`).
 	Kind string
-	// The `parameter` value.
+	// The parameter kind for a `parameter` command.
 	Parameter *osbtk.ParameterType
 	// The start value (scalar, point or color).
 	Start map[string]interface{}
 	// The command start time in milliseconds.
 	StartTime float64
-	// The `startValue` value.
+	// A typed start value (preferred over the legacy raw `start` field).
 	StartValue *osbtk.CommandValue
 }
 
@@ -1204,9 +1204,9 @@ type GroupCommandOptions struct {
 type GroupInitialStateOptions struct {
 	// The new initial additive flag.
 	Additive *bool
-	// The `anchor` value.
+	// The new initial origin anchor offset.
 	Anchor *osbtk.Vector2
-	// The `color` value.
+	// The new initial color tint.
 	Color *osbtk.Color4
 	// The new initial horizontal-flip flag.
 	FlipH *bool
@@ -1214,11 +1214,11 @@ type GroupInitialStateOptions struct {
 	FlipV *bool
 	// The new initial opacity in `0..=1`.
 	Opacity *float64
-	// The `position` value.
+	// The new initial position.
 	Position *osbtk.Vector2
 	// The new initial rotation in radians.
 	Rotation *float64
-	// The `scale` value.
+	// The new initial scale.
 	Scale *osbtk.Vector2
 }
 
@@ -1265,15 +1265,15 @@ type InScreenBoundsOptions struct {
 	Size osbtk.Vector2
 }
 
-// A `Keyframe.alignKeyframes` request.
+// Snap keyframe times to a beat grid with optional offset and subdivision.
 type KeyframeAlignKeyframesOptions struct {
 	// The alignment beat duration.
 	Beat *float64
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// The alignment offset.
 	Offset *float64
@@ -1281,29 +1281,29 @@ type KeyframeAlignKeyframesOptions struct {
 	Subdivision *int32
 }
 
-// A `Keyframe.easeKeyframes` request.
+// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 type KeyframeEaseKeyframesOptions struct {
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
 	// The easing function.
 	Easing osbtk.Easing
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// The sample count.
 	Samples *int32
 }
 
-// A `Keyframe.flatten` request.
+// Collapse a keyframe channel to a constant value using the chosen mode.
 type KeyframeFlattenOptions struct {
 	// The channel axis.
 	Axis *string
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// The flatten mode.
 	Mode *string
@@ -1311,9 +1311,9 @@ type KeyframeFlattenOptions struct {
 	Value *float64
 }
 
-// A `Keyframe.loopKeyframes` request.
+// Repeat a keyframe channel several times, optionally ping-ponging copies.
 type KeyframeLoopKeyframesOptions struct {
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
@@ -1321,7 +1321,7 @@ type KeyframeLoopKeyframesOptions struct {
 	Count *int32
 	// The range end time.
 	End *float64
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// Whether repeats ping-pong.
 	PingPong *bool
@@ -1329,49 +1329,49 @@ type KeyframeLoopKeyframesOptions struct {
 	Start *float64
 }
 
-// A `Keyframe.mergeKeyframes` request.
+// Blend a second keyframe channel into the first by the requested amount.
 type KeyframeMergeKeyframesOptions struct {
 	// The merge amount.
 	Amount *float64
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// The second keyframe channel.
 	Other osbtk.Channel2d
 }
 
-// A `Keyframe.mirror` request.
+// Reflect keyframe values about a pivot value.
 type KeyframeMirrorOptions struct {
 	// The channel axis.
 	Axis *string
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// The mirror pivot value.
 	Pivot *float64
 }
 
-// A `Keyframe.offsetKeyframes` request.
+// Offset keyframe values by a scalar delta or a delta channel.
 type KeyframeOffsetKeyframesOptions struct {
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
 	// The offset delta.
 	Delta *float64
-	// The `deltaChannel` value.
+	// A delta channel for offsetting.
 	DeltaChannel *osbtk.Channel2d
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 }
 
-// A `Keyframe.pulse` request.
+// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 type KeyframePulseOptions struct {
 	// The pulse amplitude.
 	Amplitude *float64
@@ -1387,15 +1387,15 @@ type KeyframePulseOptions struct {
 	Step *float64
 }
 
-// A `Keyframe.randomize` request.
+// Add seeded jitter to keyframe values within the requested range and step.
 type KeyframeRandomizeOptions struct {
 	// The channel axis.
 	Axis *string
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// The randomization maximum.
 	Max *float64
@@ -1407,9 +1407,9 @@ type KeyframeRandomizeOptions struct {
 	Step *float64
 }
 
-// A `Keyframe.repeatKeyframes` request.
+// Repeat a keyframe channel several times across a time span.
 type KeyframeRepeatKeyframesOptions struct {
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
@@ -1417,7 +1417,7 @@ type KeyframeRepeatKeyframesOptions struct {
 	Count *int32
 	// The range end time.
 	End *float64
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// Whether repeats ping-pong.
 	PingPong *bool
@@ -1425,47 +1425,47 @@ type KeyframeRepeatKeyframesOptions struct {
 	Start *float64
 }
 
-// A `Keyframe.resampleKeyframes` request.
+// Resample a keyframe channel to a fixed time step or sample count.
 type KeyframeResampleKeyframesOptions struct {
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
 	// The sample count.
 	Count *int32
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// The sample step.
 	Step *float64
 }
 
-// A `Keyframe.reverseKeyframes` request.
+// Reverse keyframe timing within a time range while preserving values.
 type KeyframeReverseKeyframesOptions struct {
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
 	// The range end time.
 	End *float64
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// The range start time.
 	Start *float64
 }
 
-// A `Keyframe.scaleKeyframes` request.
+// Multiply keyframe values by a scaling factor.
 type KeyframeScaleKeyframesOptions struct {
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
 	// The scaling factor.
 	Factor float64
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 }
 
-// A `Keyframe.scatter` request.
+// Generate seeded scattered 3D points around a center with a spread.
 type KeyframeScatterOptions struct {
 	// The point count.
 	Count *int32
@@ -1479,33 +1479,33 @@ type KeyframeScatterOptions struct {
 	Spread *float64
 }
 
-// A `Keyframe.simplifyKeyframes` request.
+// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 type KeyframeSimplifyKeyframesOptions struct {
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
 	// The decimal precision.
 	Decimals *int32
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// The simplification tolerance.
 	Tolerance *float64
 }
 
-// A `Keyframe.smoothKeyframes` request.
+// Smooth keyframe values with a moving-average window.
 type KeyframeSmoothKeyframesOptions struct {
-	// The `channel` value.
+	// The keyframe channel to transform.
 	Channel *osbtk.Channel2d
 	// A command list to transform through its keyframe channel.
 	Commands []osbtk.StoryboardCommand
-	// The `kind` value.
+	// The command kind for command-based transforms.
 	Kind *osbtk.StoryboardCommandKind
 	// The smoothing window size.
 	Window *int32
 }
 
-// A `Keyframe.stagger` request.
+// Return the stagger offset for an element index and step.
 type KeyframeStaggerOptions struct {
 	// The stagger index.
 	Index int32
@@ -1517,21 +1517,23 @@ type KeyframeStaggerOptions struct {
 type LayerHandleOptions struct {
 	// The layer name.
 	Name string
-	// The `osbLayer` value.
+	// The standard osu! layer to assign when creating a custom layer. When
+	// omitted, standard layer names keep their matching layer and custom
+	// names default to `Foreground`.
 	OsbLayer *osbtk.OsbLayer
 }
 
-// A `Line2d.create` request.
+// Create a 2D line node referencing a line texture with optional origin and bitmap size.
 type Line2dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64
-	// The `origin` value.
+	// The line anchor origin.
 	Origin *osbtk.OsbOrigin
 	// The line texture path.
 	TexturePath string
 }
 
-// A `Line3d.create` request.
+// Create a 3D line node referencing a line texture with optional origin and bitmap size.
 type Line3dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64
@@ -1581,7 +1583,7 @@ type LineIntersectOptions struct {
 	B2 osbtk.Vector2
 }
 
-// A `Loop.detect` request.
+// Detect a repeating loop period in a channel or sample sequence.
 type LoopDetectOptions struct {
 	// Maximum candidate period.
 	MaxPeriod float64
@@ -1601,25 +1603,25 @@ type MathOptions struct {
 	Name string
 }
 
-// A `Mesh2d.create` request.
+// Create a 2D mesh node with optional texture, origin and bitmap size.
 type Mesh2dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64
 	// A label for debugging.
 	Name *string
-	// The `origin` value.
+	// The texture anchor origin.
 	Origin *osbtk.OsbOrigin
 	// The default texture path.
 	TexturePath *string
 }
 
-// A `Mesh3d.create` request.
+// Create a 3D mesh node with optional name, texture, origin and bitmap size.
 type Mesh3dCreateOptions struct {
 	// A label for debugging.
 	Name *string
 }
 
-// A `Node2d.addChild` request.
+// Append a child node to a 2D group node and return the updated node.
 type Node2dAddChildOptions struct {
 	// The child to append.
 	Child osbtk.Node2dInput
@@ -1627,21 +1629,21 @@ type Node2dAddChildOptions struct {
 	Node osbtk.Node2dInput
 }
 
-// A `Node2d.create` request.
+// Create an empty 2D group node with an optional name and layer.
 type Node2dCreateOptions struct {
-	// The `layer` value.
+	// The osu! layer this node writes to.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
 }
 
-// A `Node2d.timeRange` request.
+// Return the 2D node subtree's keyframed time span.
 type Node2dTimeRangeOptions struct {
 	// The node to inspect.
 	Node osbtk.Node2dInput
 }
 
-// A `Node3d.addChild` request.
+// Append a child node to a 3D group node and return the updated node.
 type Node3dAddChildOptions struct {
 	// The child to append.
 	Child osbtk.Node3dInput
@@ -1651,13 +1653,13 @@ type Node3dAddChildOptions struct {
 
 // A `Node3d.create` request: an empty group node.
 type Node3dCreateOptions struct {
-	// The `layer` value.
+	// The osu! layer this node writes to.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
 }
 
-// A `Node3d.timeRange` request.
+// Return the 3D node subtree's keyframed time span.
 type Node3dTimeRangeOptions struct {
 	// The node to inspect.
 	Node osbtk.Node3dInput
@@ -1695,7 +1697,7 @@ type OptimizeOsuOptions struct {
 
 // An `.osb` optimization request.
 type OptimizeOptions struct {
-	// The `exportSettings` value.
+	// Optional writer/export settings for the optimized `.osb` text.
 	ExportSettings *osbtk.ExportSettingsInput
 	// The optimization options.
 	Options osbtk.OptimizeOptionsInput
@@ -1705,7 +1707,7 @@ type OptimizeOptions struct {
 
 // A live-model optimization/export request.
 type OptimizeStoryboardOptions struct {
-	// The `exportSettings` value.
+	// Optional writer/export settings for the optimized `.osb` text.
 	ExportSettings *osbtk.ExportSettingsInput
 	// The optimization options.
 	Options osbtk.OptimizeOptionsInput
@@ -1713,7 +1715,7 @@ type OptimizeStoryboardOptions struct {
 	Storyboard osbtk.Storyboard
 }
 
-// An `Orientation.resolve` request.
+// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 type OrientationResolveOptions struct {
 	// The projected sprite context.
 	Context osbtk.ProjectionContextInput
@@ -1721,7 +1723,7 @@ type OrientationResolveOptions struct {
 	Orientation osbtk.SpriteOrientationInput
 }
 
-// An `Origin.getOriginVector` request.
+// Return an anchor origin's offset vector for an image size.
 type OriginGetOriginVectorOptions struct {
 	// The image height.
 	Height float64
@@ -1731,7 +1733,7 @@ type OriginGetOriginVectorOptions struct {
 	Width float64
 }
 
-// An `Origin.inScreenBounds` request.
+// Check whether a rotated sprite's bounds intersect the screen.
 type OriginInScreenBoundsOptions struct {
 	// The resolved origin offset.
 	Origin osbtk.Vector2
@@ -1743,7 +1745,7 @@ type OriginInScreenBoundsOptions struct {
 	Size osbtk.Vector2
 }
 
-// An `Origin.resolveAnchor3d` request.
+// Resolve a 3D anchor point relative to an image size and origin.
 type OriginResolveAnchor3dOptions struct {
 	// The anchor offset in texture pixels.
 	Anchor osbtk.Vector3
@@ -1755,7 +1757,7 @@ type OriginResolveAnchor3dOptions struct {
 	Width float64
 }
 
-// An `Origin.resolveAnchor` request.
+// Resolve a 2D anchor point relative to an image size and origin.
 type OriginResolveAnchorOptions struct {
 	// The anchor offset in texture pixels.
 	Anchor osbtk.Vector2
@@ -1829,7 +1831,7 @@ type RandomSeedOptions struct {
 
 // A shape-rendering request: a canvas, a background and a shape list.
 type RenderShapesOptions struct {
-	// The `background` value.
+	// The background colour (default transparent).
 	Background *osbtk.RgbaColor
 	// The canvas height in pixels.
 	Height int32
@@ -1851,7 +1853,7 @@ type SampleExcludeOptions struct {
 
 // Write one sample to its `.osb` text line with writer settings.
 type SampleWriteOsbOptions struct {
-	// The `exportSettings` value.
+	// Optional writer/export settings.
 	ExportSettings *osbtk.ExportSettingsInput
 }
 
@@ -1865,7 +1867,7 @@ type Scene2dAddChildOptions struct {
 
 // A `Scene2d.createNode` request: an empty group node.
 type Scene2dCreateNodeOptions struct {
-	// The `layer` value.
+	// The osu! layer this node writes to.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
@@ -1943,7 +1945,7 @@ type SimplifyOptions struct {
 	Tolerance float64
 }
 
-// A `Sprite3d.create` request.
+// Create a 3D sprite node with a texture path, origin and optional additive flag.
 type Sprite3dCreateOptions struct {
 	// Whether the sprite composites additively.
 	Additive *bool
@@ -1955,9 +1957,9 @@ type Sprite3dCreateOptions struct {
 
 // An instance screen-bounds query.
 type SpriteBoundsOptions struct {
-	// The `bounds` value.
+	// A custom storyboard bounds rectangle (defaults to the widescreen area).
 	Bounds *osbtk.Box2
-	// The `originOffset` value.
+	// An additional origin offset in texture pixels.
 	OriginOffset *osbtk.Vector2
 	// The sprite's bitmap size in pixels.
 	Size osbtk.Vector2
@@ -1993,7 +1995,7 @@ type SpriteExcludeOptions struct {
 	Exclude bool
 }
 
-// A `Procedural.generate` request.
+// Generate procedural sprite resources and return the manifest of written files.
 type SpriteGenerateOptions struct {
 	// The sprite anchor in local `0..1` space.
 	Anchor []float64
@@ -2013,7 +2015,7 @@ type SpriteGenerateOptions struct {
 type SpriteInitialStateOptions struct {
 	// The new initial additive flag.
 	Additive *bool
-	// The `color` value.
+	// The new initial color.
 	Color *osbtk.Color4
 	// The new command split threshold.
 	CommandSplitThreshold *float64
@@ -2027,13 +2029,13 @@ type SpriteInitialStateOptions struct {
 	Name *string
 	// The new initial opacity in `0..=1`.
 	Opacity *float64
-	// The `origin` value.
+	// The new anchor origin.
 	Origin *osbtk.OsbOrigin
-	// The `position` value.
+	// The new initial position.
 	Position *osbtk.Vector2
 	// The new initial rotation in radians.
 	Rotation *float64
-	// The `scale` value.
+	// The new initial scale.
 	Scale *osbtk.Vector2
 	// The new texture path.
 	TexturePath *string
@@ -2053,7 +2055,7 @@ type SpriteTimeOptions struct {
 
 // Write one sprite to its `.osb` text form with writer settings.
 type SpriteWriteOsbOptions struct {
-	// The `exportSettings` value.
+	// Optional writer/export settings.
 	ExportSettings *osbtk.ExportSettingsInput
 }
 
@@ -2117,7 +2119,7 @@ type StrokeOptions struct {
 	Width float64
 }
 
-// A `Subdivision.sprite` request.
+// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 type SubdivisionOptions struct {
 	// The sprite anchor in local `0..1` space.
 	Anchor []float64
@@ -2151,7 +2153,7 @@ type TimeOptions struct {
 	Time float64
 }
 
-// A `Timeline.add` request.
+// Add a keyframe channel clip to a timeline at a start time.
 type TimelineAddOptions struct {
 	// The channel to add as a clip.
 	Channel osbtk.Channel2d
@@ -2161,45 +2163,45 @@ type TimelineAddOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.allClips` request.
+// Return every clip in a timeline tree in shared time coordinates.
 type TimelineAllClipsOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.childCount` request.
+// Return the number of direct child timelines.
 type TimelineChildCountOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.clipCount` request.
+// Return the total number of clips across a timeline tree.
 type TimelineClipCountOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.duration` request.
+// Return a timeline tree's latest clip end time.
 type TimelineDurationOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.flush` request.
+// Flatten a timeline tree and resolve every clip to absolute time.
 type TimelineFlushOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.group` request.
+// Add a child timeline group and return the updated timeline.
 type TimelineGroupOptions struct {
-	// The `child` value.
+	// The child timeline to group.
 	Child *osbtk.TimelineTree
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.merge` request.
+// Overlay another timeline's clips and children onto a timeline.
 type TimelineMergeOptions struct {
 	// The other timeline.
 	Other osbtk.TimelineTree
@@ -2207,7 +2209,7 @@ type TimelineMergeOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.repeat` request.
+// Tile a timeline several times, optionally ping-ponging alternate copies.
 type TimelineRepeatOptions struct {
 	// The repeat count.
 	Count *int32
@@ -2217,7 +2219,7 @@ type TimelineRepeatOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.reverse` request.
+// Reverse a timeline in time about a start and end time.
 type TimelineReverseOptions struct {
 	// The range end.
 	End *float64
@@ -2227,7 +2229,7 @@ type TimelineReverseOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.scale` request.
+// Scale a timeline in time about an anchor by a factor.
 type TimelineScaleOptions struct {
 	// The scaling anchor time.
 	Anchor *float64
@@ -2237,7 +2239,7 @@ type TimelineScaleOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.shift` request.
+// Shift a timeline and its children by a delta in milliseconds.
 type TimelineShiftOptions struct {
 	// The shift delta.
 	Delta float64
@@ -2245,7 +2247,7 @@ type TimelineShiftOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.slice` request.
+// Extract a sub-timeline over a time range and rebase it to zero.
 type TimelineSliceOptions struct {
 	// The slice end.
 	End *float64
@@ -2255,7 +2257,7 @@ type TimelineSliceOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.stagger` request.
+// Offset each clip in a timeline by an index times a step.
 type TimelineStaggerOptions struct {
 	// The stagger step.
 	Step float64
@@ -2263,7 +2265,7 @@ type TimelineStaggerOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
-// A `Timeline.timeRange` request.
+// Return a timeline's occupied start and end time, or null when empty.
 type TimelineTimeRangeOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
@@ -2291,17 +2293,17 @@ type TimingTickSpanOptions struct {
 	StartTime float64
 }
 
-// A `Triangle2d.create` request.
+// Create a 2D triangle node with optional texture, origin and bitmap size.
 type Triangle2dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64
-	// The `origin` value.
+	// The triangle anchor origin.
 	Origin *osbtk.OsbOrigin
 	// The triangle texture path.
 	TexturePath string
 }
 
-// A `Triangle3d.create` request.
+// Create a 3D triangle node with optional texture, origin and bitmap size.
 type Triangle3dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64

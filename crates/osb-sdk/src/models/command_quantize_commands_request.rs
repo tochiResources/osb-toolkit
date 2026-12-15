@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandQuantizeCommandsRequest : A `Command.quantizeCommands` request.
+/// CommandQuantizeCommandsRequest : Round command times and scalar values to the requested steps.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandQuantizeCommandsRequest {
     /// The input commands.
@@ -36,7 +36,7 @@ pub struct CommandQuantizeCommandsRequest {
 }
 
 impl CommandQuantizeCommandsRequest {
-    /// A `Command.quantizeCommands` request.
+    /// Round command times and scalar values to the requested steps.
     pub fn new(commands: Vec<models::StoryboardCommand>) -> CommandQuantizeCommandsRequest {
         CommandQuantizeCommandsRequest {
             commands,

@@ -27,7 +27,7 @@ class IntResult(BaseModel):
     """
     A single 64-bit integer value.
     """ # noqa: E501
-    value: StrictInt = Field(description="The value.")
+    value: StrictInt = Field(description="The resulting integer.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

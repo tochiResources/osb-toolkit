@@ -3,7 +3,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **value** | **String** | The value. | [default to null] |
+| **value** | **String** | The resulting string. | [default to null] |
 
 
 

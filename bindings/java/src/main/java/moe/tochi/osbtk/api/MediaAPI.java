@@ -343,7 +343,7 @@ public class MediaAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The audio track was extracted to the requested output path </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call extractAudioCall(@javax.annotation.Nonnull ExtractAudioRequest extractAudioRequest, final ApiCallback _callback) throws ApiException {
@@ -412,7 +412,7 @@ public class MediaAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The audio track was extracted to the requested output path </td><td>  -  </td></tr>
      </table>
      */
     public OkResult extractAudio(@javax.annotation.Nonnull ExtractAudioRequest extractAudioRequest) throws ApiException {
@@ -430,7 +430,7 @@ public class MediaAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The audio track was extracted to the requested output path </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _extractAudioWithHttpInfo(@javax.annotation.Nonnull ExtractAudioRequest extractAudioRequest) throws ApiException {
@@ -450,7 +450,7 @@ public class MediaAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The audio track was extracted to the requested output path </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call extractAudioAsync(@javax.annotation.Nonnull ExtractAudioRequest extractAudioRequest, final ApiCallback<OkResult> _callback) throws ApiException {

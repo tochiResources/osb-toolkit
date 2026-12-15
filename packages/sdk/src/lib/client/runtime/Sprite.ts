@@ -161,7 +161,7 @@ export class Sprite {
      * @param endTime The command end time in milliseconds.
      * @param easing The easing function.
      *
-     * @returns Acknowledged
+     * @returns The command was appended to the sprite
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing): Promise<void>;
     /**
@@ -173,7 +173,7 @@ export class Sprite {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      *
-     * @returns Acknowledged
+     * @returns The command was appended to the sprite
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown): Promise<void>;
     /**
@@ -186,7 +186,7 @@ export class Sprite {
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
      *
-     * @returns Acknowledged
+     * @returns The command was appended to the sprite
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown): Promise<void>;
     /**
@@ -198,9 +198,9 @@ export class Sprite {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
+     * @param parameter The parameter kind for a `parameter` command.
      *
-     * @returns Acknowledged
+     * @returns The command was appended to the sprite
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null): Promise<void>;
     /**
@@ -212,10 +212,10 @@ export class Sprite {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
      *
-     * @returns Acknowledged
+     * @returns The command was appended to the sprite
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasingInput | null): Promise<void>;
     /**
@@ -227,11 +227,11 @@ export class Sprite {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
-     * @param endValue The `endValue` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     * @param endValue A typed end value (preferred over the legacy raw `end` field).
      *
-     * @returns Acknowledged
+     * @returns The command was appended to the sprite
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasingInput | null, endValue: CommandValue | null): Promise<void>;
     /**
@@ -243,12 +243,12 @@ export class Sprite {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
-     * @param endValue The `endValue` value.
-     * @param startValue The `startValue` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     * @param endValue A typed end value (preferred over the legacy raw `end` field).
+     * @param startValue A typed start value (preferred over the legacy raw `start` field).
      *
-     * @returns Acknowledged
+     * @returns The command was appended to the sprite
      */
     async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasingInput | null, endValue: CommandValue | null, startValue: CommandValue | null): Promise<void>;
     /**
@@ -256,7 +256,7 @@ export class Sprite {
      *
      * @param options A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
      *
-     * @returns Acknowledged
+     * @returns The command was appended to the sprite
      */
     async command(options: CommandOptions): Promise<void>;
     /**
@@ -264,7 +264,7 @@ export class Sprite {
      *
      * @param options A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
      *
-     * @returns Acknowledged
+     * @returns The command was appended to the sprite
      */
     async command(optionsOrKind?: CommandOptions | string, startTime?: number, endTime?: number, easing?: CommandEasing, start?: unknown, end?: unknown, parameter?: ParameterType | null, cubicBezier?: CubicBezierEasingInput | null, endValue?: CommandValue | null, startValue?: CommandValue | null): Promise<void> {
         const options: CommandOptions = isCommandOptions(optionsOrKind)
@@ -294,7 +294,7 @@ export class Sprite {
     /**
      * Close the most recent loop or trigger command group on the sprite.
      *
-     * @returns Acknowledged
+     * @returns The active loop or trigger group was closed
      */
     async endGroup(): Promise<void> {
         await this.api.endGroup({ layer: this.layer, sprite: this.sprite });
@@ -314,7 +314,7 @@ export class Sprite {
      *
      * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds The `bounds` value.
+     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
      *
      * @returns Whether the sprite's sampled bounds intersect the screen
      */
@@ -324,8 +324,8 @@ export class Sprite {
      *
      * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds The `bounds` value.
-     * @param originOffset The `originOffset` value.
+     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
+     * @param originOffset An additional origin offset in texture pixels.
      *
      * @returns Whether the sprite's sampled bounds intersect the screen
      */
@@ -396,7 +396,7 @@ export class Sprite {
      *
      * @param exclude Whether the sprite is excluded from output.
      *
-     * @returns Acknowledged
+     * @returns The sprite excluded flag was updated
      */
     async setExclude(exclude: boolean): Promise<void>;
     /**
@@ -404,7 +404,7 @@ export class Sprite {
      *
      * @param options Set a sprite's excluded flag.
      *
-     * @returns Acknowledged
+     * @returns The sprite excluded flag was updated
      */
     async setExclude(options: SpriteExcludeOptions): Promise<void>;
     /**
@@ -412,7 +412,7 @@ export class Sprite {
      *
      * @param options Set a sprite's excluded flag.
      *
-     * @returns Acknowledged
+     * @returns The sprite excluded flag was updated
      */
     async setExclude(optionsOrExclude?: SpriteExcludeOptions | boolean): Promise<void> {
         const options: SpriteExcludeOptions = isSpriteExcludeOptions(optionsOrExclude)
@@ -439,7 +439,7 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      *
      * @returns The updated sprite state
      */
@@ -448,7 +448,7 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      *
      * @returns The updated sprite state
@@ -458,7 +458,7 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      *
@@ -469,7 +469,7 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
@@ -481,7 +481,7 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
@@ -494,7 +494,7 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
@@ -508,7 +508,7 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
@@ -523,14 +523,14 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param name The new sprite name.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The `origin` value.
+     * @param origin The new anchor origin.
      *
      * @returns The updated sprite state
      */
@@ -539,15 +539,15 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param name The new sprite name.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The `origin` value.
-     * @param position The `position` value.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
      *
      * @returns The updated sprite state
      */
@@ -556,15 +556,15 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param name The new sprite name.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The `origin` value.
-     * @param position The `position` value.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
      * @param rotation The new initial rotation in radians.
      *
      * @returns The updated sprite state
@@ -574,17 +574,17 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param name The new sprite name.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The `origin` value.
-     * @param position The `position` value.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
      * @param rotation The new initial rotation in radians.
-     * @param scale The `scale` value.
+     * @param scale The new initial scale.
      *
      * @returns The updated sprite state
      */
@@ -593,17 +593,17 @@ export class Sprite {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The `color` value.
+     * @param color The new initial color.
      * @param commandSplitThreshold The new command split threshold.
      * @param exclude The new excluded flag.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param name The new sprite name.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The `origin` value.
-     * @param position The `position` value.
+     * @param origin The new anchor origin.
+     * @param position The new initial position.
      * @param rotation The new initial rotation in radians.
-     * @param scale The `scale` value.
+     * @param scale The new initial scale.
      * @param texturePath The new texture path.
      *
      * @returns The updated sprite state
@@ -636,7 +636,7 @@ export class Sprite {
      *
      * @param name The new sprite name.
      *
-     * @returns Acknowledged
+     * @returns The sprite display name was updated
      */
     async setName(name: string): Promise<void>;
     /**
@@ -644,7 +644,7 @@ export class Sprite {
      *
      * @param options Set a sprite's name.
      *
-     * @returns Acknowledged
+     * @returns The sprite display name was updated
      */
     async setName(options: SpriteNameOptions): Promise<void>;
     /**
@@ -652,7 +652,7 @@ export class Sprite {
      *
      * @param options Set a sprite's name.
      *
-     * @returns Acknowledged
+     * @returns The sprite display name was updated
      */
     async setName(optionsOrName?: SpriteNameOptions | string): Promise<void> {
         const options: SpriteNameOptions = isSpriteNameOptions(optionsOrName)
@@ -667,7 +667,7 @@ export class Sprite {
      * @param startTime The loop start time in milliseconds.
      * @param count The number of iterations.
      *
-     * @returns Acknowledged
+     * @returns The loop group was started on the sprite
      */
     async startLoopGroup(startTime: number, count: number): Promise<void>;
     /**
@@ -675,7 +675,7 @@ export class Sprite {
      *
      * @param options Start a loop group.
      *
-     * @returns Acknowledged
+     * @returns The loop group was started on the sprite
      */
     async startLoopGroup(options: StartLoopGroupOptions): Promise<void>;
     /**
@@ -683,7 +683,7 @@ export class Sprite {
      *
      * @param options Start a loop group.
      *
-     * @returns Acknowledged
+     * @returns The loop group was started on the sprite
      */
     async startLoopGroup(optionsOrStartTime?: StartLoopGroupOptions | number, count?: number): Promise<void> {
         const options: StartLoopGroupOptions = isStartLoopGroupOptions(optionsOrStartTime)
@@ -700,7 +700,7 @@ export class Sprite {
      * @param endTime The trigger end time in milliseconds.
      * @param group The trigger group index.
      *
-     * @returns Acknowledged
+     * @returns The trigger group was started on the sprite
      */
     async startTriggerGroup(name: string, startTime: number, endTime: number, group: number): Promise<void>;
     /**
@@ -708,7 +708,7 @@ export class Sprite {
      *
      * @param options Start a trigger group.
      *
-     * @returns Acknowledged
+     * @returns The trigger group was started on the sprite
      */
     async startTriggerGroup(options: StartTriggerGroupOptions): Promise<void>;
     /**
@@ -716,7 +716,7 @@ export class Sprite {
      *
      * @param options Start a trigger group.
      *
-     * @returns Acknowledged
+     * @returns The trigger group was started on the sprite
      */
     async startTriggerGroup(optionsOrName?: StartTriggerGroupOptions | string, startTime?: number, endTime?: number, group?: number): Promise<void> {
         const options: StartTriggerGroupOptions = isStartTriggerGroupOptions(optionsOrName)
@@ -773,7 +773,7 @@ export class Sprite {
     /**
      * Write the sprite as .osb text using optional writer settings.
      *
-     * @param exportSettings The `exportSettings` value.
+     * @param exportSettings Optional writer/export settings.
      *
      * @returns The sprite's `.osb` text
      */

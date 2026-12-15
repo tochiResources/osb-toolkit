@@ -27,7 +27,7 @@ func IsControlPoint(value any) bool {
 // Bpm: Return the control point's effective beats per minute.
 //
 // ctx: The request context.
-// options: A `ControlPoint.*` value query.
+// options: A property query against a control point.
 //
 // returns: The BPM for the control point
 func (c *ControlPoint) Bpm(ctx context.Context, options osbClient.ControlPointValueOptions) (float64, *http.Response, error) {
@@ -42,7 +42,7 @@ func (c *ControlPoint) Bpm(ctx context.Context, options osbClient.ControlPointVa
 // IsInherited: Return whether the control point is inherited rather than a red timing point.
 //
 // ctx: The request context.
-// options: A `ControlPoint.*` value query.
+// options: A property query against a control point.
 //
 // returns: Whether the control point is inherited
 func (c *ControlPoint) IsInherited(ctx context.Context, options osbClient.ControlPointValueOptions) (bool, *http.Response, error) {

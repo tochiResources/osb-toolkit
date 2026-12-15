@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Sprite3d.create` request.
+ * Create a 3D sprite node with a texture path, origin and optional additive flag.
  */
 public final class Sprite3dCreateOptions {
     /**

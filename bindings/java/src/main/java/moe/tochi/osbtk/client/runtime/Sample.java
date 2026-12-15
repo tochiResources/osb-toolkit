@@ -60,7 +60,7 @@ public final class Sample {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      *
-     * @return The new sample handle
+     * @return The created sample handle
      */
     public Sample create(String path, Double time) throws ApiException {
         return create(CreateSampleOptions.builder().path(path).time(time).build());
@@ -73,7 +73,7 @@ public final class Sample {
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
      *
-     * @return The new sample handle
+     * @return The created sample handle
      */
     public Sample create(String path, Double time, Double volume) throws ApiException {
         return create(CreateSampleOptions.builder().path(path).time(time).volume(volume).build());
@@ -87,7 +87,7 @@ public final class Sample {
      * @param volume The sample volume (`0..=100`).
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @return The new sample handle
+     * @return The created sample handle
      */
     public Sample create(String path, Double time, Double volume, String layer) throws ApiException {
         return create(CreateSampleOptions.builder().path(path).time(time).volume(volume).layer(layer).build());
@@ -98,7 +98,7 @@ public final class Sample {
      *
      * @param options Create a sound sample on a layer.
      *
-     * @return The new sample handle
+     * @return The created sample handle
      */
     public Sample create(CreateSampleOptions options) throws ApiException {
         SampleHandle handle = api.create(new CreateSampleRequest()
@@ -154,7 +154,7 @@ public final class Sample {
     /**
      * Write a sample as its .osb line with optional export settings.
      *
-     * @param exportSettings The `exportSettings` value.
+     * @param exportSettings Optional writer/export settings.
      *
      * @return The sample's `.osb` line
      */

@@ -28,7 +28,7 @@ from pydantic_core import to_jsonable_python
 
 class SubdivisionRequest(BaseModel):
     """
-    A `Subdivision.sprite` request.
+    Subdivide a sprite into cells across a grid for rendering or spatial indexing.
     """ # noqa: E501
     anchor: List[Union[StrictFloat, StrictInt]] = Field(description="The sprite anchor in local `0..1` space.")
     bitmap_size: Vector2 = Field(description="The source bitmap size.", alias="bitmapSize")

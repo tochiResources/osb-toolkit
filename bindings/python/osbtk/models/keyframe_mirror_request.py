@@ -28,7 +28,7 @@ from pydantic_core import to_jsonable_python
 
 class KeyframeMirrorRequest(BaseModel):
     """
-    A `Keyframe.mirror` request.
+    Reflect keyframe values about a pivot value.
     """ # noqa: E501
     axis: Optional[StrictStr] = Field(default=None, description="The channel axis.")
     channel: Optional[Channel2d] = Field(default=None, description="The keyframe channel to transform.")

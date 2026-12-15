@@ -42,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="MathResult" /> class.
         /// </summary>
-        /// <param name="value">The result value. (required).</param>
+        /// <param name="value">The polymorphic math result (number, boolean, vector, matrix, quaternion, box, or curve); its shape depends on the requested function. (required).</param>
         public MathResult(Object value = default)
         {
             // to ensure "value" is required (not null)
@@ -54,9 +54,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The result value.
+        /// The polymorphic math result (number, boolean, vector, matrix, quaternion, box, or curve); its shape depends on the requested function.
         /// </summary>
-        /// <value>The result value.</value>
+        /// <value>The polymorphic math result (number, boolean, vector, matrix, quaternion, box, or curve); its shape depends on the requested function.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public Object Value { get; set; }
 

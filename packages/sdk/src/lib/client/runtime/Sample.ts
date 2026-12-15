@@ -30,7 +30,7 @@ export class Sample {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      *
-     * @returns The new sample handle
+     * @returns The created sample handle
      */
     async create(path: string, time: number): Promise<Sample>;
     /**
@@ -40,7 +40,7 @@ export class Sample {
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
      *
-     * @returns The new sample handle
+     * @returns The created sample handle
      */
     async create(path: string, time: number, volume: number | null): Promise<Sample>;
     /**
@@ -51,7 +51,7 @@ export class Sample {
      * @param volume The sample volume (`0..=100`).
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @returns The new sample handle
+     * @returns The created sample handle
      */
     async create(path: string, time: number, volume: number | null, layer: string | null): Promise<Sample>;
     /**
@@ -59,7 +59,7 @@ export class Sample {
      *
      * @param options Create a sound sample on a layer.
      *
-     * @returns The new sample handle
+     * @returns The created sample handle
      */
     async create(options: CreateSampleOptions): Promise<Sample>;
     /**
@@ -67,7 +67,7 @@ export class Sample {
      *
      * @param options Create a sound sample on a layer.
      *
-     * @returns The new sample handle
+     * @returns The created sample handle
      */
     async create(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<Sample> {
         const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
@@ -91,7 +91,7 @@ export class Sample {
      *
      * @param exclude Whether the sample is excluded from output.
      *
-     * @returns Acknowledged
+     * @returns The sample excluded flag was updated
      */
     async setExclude(exclude: boolean): Promise<void>;
     /**
@@ -99,7 +99,7 @@ export class Sample {
      *
      * @param options Set a sample's excluded flag.
      *
-     * @returns Acknowledged
+     * @returns The sample excluded flag was updated
      */
     async setExclude(options: SampleExcludeOptions): Promise<void>;
     /**
@@ -107,7 +107,7 @@ export class Sample {
      *
      * @param options Set a sample's excluded flag.
      *
-     * @returns Acknowledged
+     * @returns The sample excluded flag was updated
      */
     async setExclude(optionsOrExclude?: SampleExcludeOptions | boolean): Promise<void> {
         const options: SampleExcludeOptions = isSampleExcludeOptions(optionsOrExclude)
@@ -125,7 +125,7 @@ export class Sample {
     /**
      * Write a sample as its .osb line with optional export settings.
      *
-     * @param exportSettings The `exportSettings` value.
+     * @param exportSettings Optional writer/export settings.
      *
      * @returns The sample's `.osb` line
      */

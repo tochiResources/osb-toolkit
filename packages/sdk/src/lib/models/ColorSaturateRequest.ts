@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.saturate` request.
+ * Raise a color's HSL saturation by the given amount.
  * @export
  * @interface ColorSaturateRequest
  */

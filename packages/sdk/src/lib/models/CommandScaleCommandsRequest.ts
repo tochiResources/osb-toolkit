@@ -22,7 +22,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.scaleCommands` request.
+ * Scale command times about an anchor by a factor.
  * @export
  * @interface CommandScaleCommandsRequest
  */

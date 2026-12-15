@@ -92,7 +92,7 @@ public final class Scene2d {
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
-     * @param layer The `layer` value.
+     * @param layer The osu! layer this node writes to.
      *
      * @return A new group node
      */
@@ -103,7 +103,7 @@ public final class Scene2d {
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
-     * @param layer The `layer` value.
+     * @param layer The osu! layer this node writes to.
      * @param name A label for debugging.
      *
      * @return A new group node

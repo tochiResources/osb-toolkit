@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeLoopKeyframesRequest : A `Keyframe.loopKeyframes` request.
+/// KeyframeLoopKeyframesRequest : Repeat a keyframe channel several times, optionally ping-ponging copies.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeLoopKeyframesRequest {
     /// The keyframe channel to transform.
@@ -73,7 +73,7 @@ pub struct KeyframeLoopKeyframesRequest {
 }
 
 impl KeyframeLoopKeyframesRequest {
-    /// A `Keyframe.loopKeyframes` request.
+    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
     pub fn new() -> KeyframeLoopKeyframesRequest {
         KeyframeLoopKeyframesRequest {
             channel: None,

@@ -28,7 +28,7 @@ from pydantic_core import to_jsonable_python
 
 class KeyframeFlattenRequest(BaseModel):
     """
-    A `Keyframe.flatten` request.
+    Collapse a keyframe channel to a constant value using the chosen mode.
     """ # noqa: E501
     axis: Optional[StrictStr] = Field(default=None, description="The channel axis.")
     channel: Optional[Channel2d] = Field(default=None, description="The keyframe channel to transform.")

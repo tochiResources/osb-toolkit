@@ -61,7 +61,7 @@ public final class Line2d {
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The `origin` value.
+     * @param origin The line anchor origin.
      *
      * @return A new 2D line node
      */
@@ -72,7 +72,7 @@ public final class Line2d {
     /**
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
-     * @param options A `Line2d.create` request.
+     * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
      * @return A new 2D line node
      */

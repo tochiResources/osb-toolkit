@@ -45,7 +45,7 @@ class Procedural:
         """Generate procedural sprite resources and return the manifest of written files.
 
         Args:
-            options: A `Procedural.generate` request.
+            options: Generate procedural sprite resources and return the manifest of written files.
 
         Returns:
             The generated sprite manifest

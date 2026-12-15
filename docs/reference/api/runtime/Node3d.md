@@ -17,7 +17,7 @@ addChild(options: Node3dAddChildOptions): Node3dInput
 
 **Options — `Node3dAddChildOptions`**
 
-A `Node3d.addChild` request.
+Append a child node to a 3D group node and return the updated node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ A `Node3d.create` request: an empty group node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `layer` | `OsbLayer | null` | no | The `layer` value. |
+| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
 | `name` | `string | null` | no | A label for debugging. |
 
 ### `timeRange`
@@ -55,7 +55,7 @@ timeRange(options: Node3dTimeRangeOptions): TimeRangeResult
 
 **Options — `Node3dTimeRangeOptions`**
 
-A `Node3d.timeRange` request.
+Return the 3D node subtree's keyframed time span.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

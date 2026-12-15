@@ -22,7 +22,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Color.offsetChannel` request.
+ * Offset every keyframe in a color channel by a per-component delta.
  * @export
  * @interface ColorOffsetChannelRequest
  */

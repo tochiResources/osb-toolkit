@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandMergeCommandsRequest(BaseModel):
     """
-    A `Command.mergeCommands` request.
+    Merge adjacent continuous commands of the same kind within a tolerance.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     tolerance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The merge tolerance.")

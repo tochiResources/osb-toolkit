@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.toSpace` request.
+ * Convert a color to an (x, y, z, w) tuple in the chosen color space.
  */
 public final class ColorToSpaceOptions {
     /**

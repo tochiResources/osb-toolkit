@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.OsbOrigin;
 import java.util.List;
 
 /**
- * A `Mesh2d.create` request.
+ * Create a 2D mesh node with optional texture, origin and bitmap size.
  */
 public final class Mesh2dCreateOptions {
     /**
@@ -16,7 +16,7 @@ public final class Mesh2dCreateOptions {
      */
     public final String name;
     /**
-     * The `origin` value.
+     * The texture anchor origin.
      */
     public final OsbOrigin origin;
     /**
@@ -66,7 +66,7 @@ public final class Mesh2dCreateOptions {
         }
 
         /**
-         * The `origin` value.
+         * The texture anchor origin.
          */
         public Builder origin(OsbOrigin value) {
             this.origin = value;

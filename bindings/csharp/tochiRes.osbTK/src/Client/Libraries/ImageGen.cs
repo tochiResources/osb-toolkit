@@ -72,7 +72,7 @@ public sealed class ImageGen
     /// <param name="Height">The canvas height in pixels.</param>
     /// <param name="Shapes">The shapes to draw, in order.</param>
     /// <param name="Output">The output file path (its extension selects the format).</param>
-    /// <param name="Background">The `background` value.</param>
+    /// <param name="Background">The background colour (default transparent).</param>
     /// <returns>The rendered image's metadata</returns>
     public Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output, Model.RgbaColor Background) =>
         this.RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background });
@@ -84,7 +84,7 @@ public sealed class ImageGen
     /// <param name="Height">The canvas height in pixels.</param>
     /// <param name="Shapes">The shapes to draw, in order.</param>
     /// <param name="Output">The output file path (its extension selects the format).</param>
-    /// <param name="Background">The `background` value.</param>
+    /// <param name="Background">The background colour (default transparent).</param>
     /// <param name="Supersample">Render at `n`x and downsample for anti-aliasing (default `1`).</param>
     /// <returns>The rendered image's metadata</returns>
     public Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output, Model.RgbaColor Background, int? Supersample) =>

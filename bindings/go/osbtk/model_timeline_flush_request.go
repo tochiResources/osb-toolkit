@@ -19,7 +19,7 @@ import (
 // checks if the TimelineFlushRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineFlushRequest{}
 
-// TimelineFlushRequest A `Timeline.flush` request.
+// TimelineFlushRequest Flatten a timeline tree and resolve every clip to absolute time.
 type TimelineFlushRequest struct {
 	// The timeline tree.
 	Timeline TimelineTree `json:"timeline"`

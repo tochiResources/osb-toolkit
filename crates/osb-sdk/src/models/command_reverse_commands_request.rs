@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandReverseCommandsRequest : A `Command.reverseCommands` request.
+/// CommandReverseCommandsRequest : Reverse command order and values in time about a span.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandReverseCommandsRequest {
     /// The input commands.
@@ -26,7 +26,7 @@ pub struct CommandReverseCommandsRequest {
 }
 
 impl CommandReverseCommandsRequest {
-    /// A `Command.reverseCommands` request.
+    /// Reverse command order and values in time about a span.
     pub fn new(
         commands: Vec<models::StoryboardCommand>,
         end: f64,

@@ -19,9 +19,9 @@ import (
 // checks if the ControlPointValueRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ControlPointValueRequest{}
 
-// ControlPointValueRequest A `ControlPoint.*` value query.
+// ControlPointValueRequest A property query against a control point.
 type ControlPointValueRequest struct {
-	// The control point value.
+	// The control point whose properties are queried.
 	ControlPoint ControlPoint `json:"controlPoint"`
 }
 

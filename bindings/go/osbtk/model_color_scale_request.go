@@ -19,7 +19,7 @@ import (
 // checks if the ColorScaleRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorScaleRequest{}
 
-// ColorScaleRequest A `Color.scale` request.
+// ColorScaleRequest Multiply a color's components by a per-component factor in the chosen color space.
 type ColorScaleRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

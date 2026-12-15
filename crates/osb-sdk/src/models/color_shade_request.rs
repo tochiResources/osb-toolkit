@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorShadeRequest : A `Color.shade` request.
+/// ColorShadeRequest : Mix a color toward black by the given weight.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorShadeRequest {
     /// The input color.
@@ -36,7 +36,7 @@ pub struct ColorShadeRequest {
 }
 
 impl ColorShadeRequest {
-    /// A `Color.shade` request.
+    /// Mix a color toward black by the given weight.
     pub fn new(color: models::Color4) -> ColorShadeRequest {
         ColorShadeRequest {
             color: Box::new(color),

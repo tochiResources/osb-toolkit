@@ -36,7 +36,7 @@ getOriginVector(options: OriginGetOriginVectorOptions): Vector2
 
 **Options — `OriginGetOriginVectorOptions`**
 
-An `Origin.getOriginVector` request.
+Return an anchor origin's offset vector for an image size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ inScreenBounds(options: OriginInScreenBoundsOptions): boolean
 
 **Options — `OriginInScreenBoundsOptions`**
 
-An `Origin.inScreenBounds` request.
+Check whether a rotated sprite's bounds intersect the screen.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ resolveAnchor(options: OriginResolveAnchorOptions): Vector2
 
 **Options — `OriginResolveAnchorOptions`**
 
-An `Origin.resolveAnchor` request.
+Resolve a 2D anchor point relative to an image size and origin.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ resolveAnchor3d(options: OriginResolveAnchor3dOptions): Vector3
 
 **Options — `OriginResolveAnchor3dOptions`**
 
-An `Origin.resolveAnchor3d` request.
+Resolve a 3D anchor point relative to an image size and origin.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

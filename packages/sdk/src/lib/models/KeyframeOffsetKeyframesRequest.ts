@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.offsetKeyframes` request.
+ * Offset keyframe values by a scalar delta or a delta channel.
  * @export
  * @interface KeyframeOffsetKeyframesRequest
  */

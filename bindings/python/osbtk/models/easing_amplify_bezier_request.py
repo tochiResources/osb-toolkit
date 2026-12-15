@@ -25,7 +25,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingAmplifyBezierRequest(BaseModel):
     """
-    A `Easing.amplifyBezier` request.
+    Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
     """ # noqa: E501
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amplification amount (default `2`).")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")

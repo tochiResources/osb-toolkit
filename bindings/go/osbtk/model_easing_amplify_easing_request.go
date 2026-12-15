@@ -19,7 +19,7 @@ import (
 // checks if the EasingAmplifyEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingAmplifyEasingRequest{}
 
-// EasingAmplifyEasingRequest A `Easing.amplifyEasing` request.
+// EasingAmplifyEasingRequest Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 type EasingAmplifyEasingRequest struct {
 	// The amplification amount.
 	Amount float64 `json:"amount"`

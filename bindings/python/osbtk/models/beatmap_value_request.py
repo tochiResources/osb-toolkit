@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class BeatmapValueRequest(BaseModel):
     """
-    A value request carrying a beatmap.
+    A request that carries a beatmap model for property inspection.
     """ # noqa: E501
     beatmap: Beatmap = Field(description="The beatmap model.")
     __properties: ClassVar[List[str]] = ["beatmap"]

@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorRandomizeChannelRequest(BaseModel):
     """
-    A `Color.randomizeChannel` request.
+    Jitter every keyframe of a color channel within seeded per-component ranges.
     """ # noqa: E501
     channel: Channel2d = Field(description="The color keyframe channel.")
     max: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The maximum component offset.")

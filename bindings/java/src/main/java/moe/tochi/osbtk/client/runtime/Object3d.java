@@ -57,7 +57,7 @@ public final class Object3d {
     /**
      * Append a child to a 3D object node and return the updated node.
      *
-     * @param options A `Node3d.addChild` request.
+     * @param options Append a child node to a 3D group node and return the updated node.
      *
      * @return The updated 3D node
      */

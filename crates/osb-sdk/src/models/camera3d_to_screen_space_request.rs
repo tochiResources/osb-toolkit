@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Camera3dToScreenSpaceRequest : A `Camera3d.toScreenSpace` request.
+/// Camera3dToScreenSpaceRequest : Project a 3D point through the camera into screen-space x, y, depth and w.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Camera3dToScreenSpaceRequest {
     /// The sampled camera state.
@@ -26,7 +26,7 @@ pub struct Camera3dToScreenSpaceRequest {
 }
 
 impl Camera3dToScreenSpaceRequest {
-    /// A `Camera3d.toScreenSpace` request.
+    /// Project a 3D point through the camera into screen-space x, y, depth and w.
     pub fn new(
         camera: models::Camera3dState,
         point: models::Vector3,

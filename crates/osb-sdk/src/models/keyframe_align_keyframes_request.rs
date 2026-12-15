@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeAlignKeyframesRequest : A `Keyframe.alignKeyframes` request.
+/// KeyframeAlignKeyframesRequest : Snap keyframe times to a beat grid with optional offset and subdivision.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeAlignKeyframesRequest {
     /// The alignment beat duration.
@@ -65,7 +65,7 @@ pub struct KeyframeAlignKeyframesRequest {
 }
 
 impl KeyframeAlignKeyframesRequest {
-    /// A `Keyframe.alignKeyframes` request.
+    /// Snap keyframe times to a beat grid with optional offset and subdivision.
     pub fn new() -> KeyframeAlignKeyframesRequest {
         KeyframeAlignKeyframesRequest {
             beat: None,

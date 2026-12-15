@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandAlignCommandsRequest(BaseModel):
     """
-    A `Command.alignCommands` request.
+    Snap command times to a beat grid and quantize scalar values to a step.
     """ # noqa: E501
     beat: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The beat duration.")
     commands: List[StoryboardCommand] = Field(description="The input commands.")

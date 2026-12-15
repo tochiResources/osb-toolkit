@@ -29,7 +29,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.add` request.
+ * Add a keyframe channel clip to a timeline at a start time.
  * @export
  * @interface TimelineAddRequest
  */

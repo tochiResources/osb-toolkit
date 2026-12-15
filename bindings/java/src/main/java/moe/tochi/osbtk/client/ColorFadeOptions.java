@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.fade` request.
+ * Set a color's alpha channel to the given alpha value.
  */
 public final class ColorFadeOptions {
     /**

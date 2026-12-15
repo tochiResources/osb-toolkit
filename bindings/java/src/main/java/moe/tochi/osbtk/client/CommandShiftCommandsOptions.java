@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.shiftCommands` request.
+ * Shift every command's start and end time by a delta in milliseconds.
  */
 public final class CommandShiftCommandsOptions {
     /**

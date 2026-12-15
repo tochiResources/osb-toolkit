@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;ControlPoint.*&#x60; value query.
+ * A property query against a control point.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ControlPointValueRequest {
@@ -66,7 +66,7 @@ public class ControlPointValueRequest {
   }
 
   /**
-   * The control point value.
+   * The control point whose properties are queried.
    * @return controlPoint
    */
   @javax.annotation.Nonnull

@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Easing;
 import java.util.List;
 
 /**
- * A `Easing.composeEasing` request.
+ * Compose two easing functions as outer(inner(t)).
  */
 public final class EasingComposeEasingOptions {
     /**

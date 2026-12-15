@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.allClips` request.
+ * Return every clip in a timeline tree in shared time coordinates.
  * @export
  * @interface TimelineAllClipsRequest
  */

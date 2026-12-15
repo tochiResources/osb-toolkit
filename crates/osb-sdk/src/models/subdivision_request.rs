@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// SubdivisionRequest : A `Subdivision.sprite` request.
+/// SubdivisionRequest : Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SubdivisionRequest {
     /// The sprite anchor in local `0..1` space.
@@ -29,7 +29,7 @@ pub struct SubdivisionRequest {
 }
 
 impl SubdivisionRequest {
-    /// A `Subdivision.sprite` request.
+    /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
     pub fn new(
         anchor: Vec<f64>,
         bitmap_size: models::Vector2,

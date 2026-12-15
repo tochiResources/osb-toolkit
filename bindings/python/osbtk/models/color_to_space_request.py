@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorToSpaceRequest(BaseModel):
     """
-    A `Color.toSpace` request.
+    Convert a color to an (x, y, z, w) tuple in the chosen color space.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")

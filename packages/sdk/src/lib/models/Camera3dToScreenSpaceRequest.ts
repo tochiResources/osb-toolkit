@@ -36,7 +36,7 @@ import {
 } from './Matrix4';
 
 /**
- * A `Camera3d.toScreenSpace` request.
+ * Project a 3D point through the camera into screen-space x, y, depth and w.
  * @export
  * @interface Camera3dToScreenSpaceRequest
  */

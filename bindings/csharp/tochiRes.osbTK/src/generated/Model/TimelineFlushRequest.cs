@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.flush&#x60; request.
+    /// Flatten a timeline tree and resolve every clip to absolute time.
     /// </summary>
     [DataContract(Name = "TimelineFlushRequest")]
     public partial class TimelineFlushRequest : IValidatableObject

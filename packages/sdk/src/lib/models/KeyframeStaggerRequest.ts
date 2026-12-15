@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Keyframe.stagger` request.
+ * Return the stagger offset for an element index and step.
  * @export
  * @interface KeyframeStaggerRequest
  */

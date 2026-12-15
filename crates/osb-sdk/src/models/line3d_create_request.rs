@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Line3dCreateRequest : A `Line3d.create` request.
+/// Line3dCreateRequest : Create a 3D line node referencing a line texture with optional origin and bitmap size.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Line3dCreateRequest {
     /// The texture size used for scale conversion.
@@ -36,7 +36,7 @@ pub struct Line3dCreateRequest {
 }
 
 impl Line3dCreateRequest {
-    /// A `Line3d.create` request.
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
     pub fn new(texture_path: String) -> Line3dCreateRequest {
         Line3dCreateRequest {
             bitmap_size: None,

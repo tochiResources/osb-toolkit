@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class Mesh2dCreateRequest(BaseModel):
     """
-    A `Mesh2d.create` request.
+    Create a 2D mesh node with optional texture, origin and bitmap size.
     """ # noqa: E501
     bitmap_size: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The texture size used for scale conversion.", alias="bitmapSize")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")

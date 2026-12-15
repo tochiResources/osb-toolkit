@@ -17,7 +17,7 @@ addChild(options: Node2dAddChildOptions): Node2dInput
 
 **Options — `Node2dAddChildOptions`**
 
-A `Node2d.addChild` request.
+Append a child node to a 2D group node and return the updated node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

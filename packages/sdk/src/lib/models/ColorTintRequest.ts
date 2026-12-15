@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.tint` request.
+ * Mix a color toward white by the given weight.
  * @export
  * @interface ColorTintRequest
  */

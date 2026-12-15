@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Mesh3dCreateRequest : A `Mesh3d.create` request.
+/// Mesh3dCreateRequest : Create a 3D mesh node with optional name, texture, origin and bitmap size.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Mesh3dCreateRequest {
     /// A label for debugging.
@@ -25,7 +25,7 @@ pub struct Mesh3dCreateRequest {
 }
 
 impl Mesh3dCreateRequest {
-    /// A `Mesh3d.create` request.
+    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
     pub fn new() -> Mesh3dCreateRequest {
         Mesh3dCreateRequest { name: None }
     }

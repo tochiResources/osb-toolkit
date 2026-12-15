@@ -51,7 +51,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Triangle2d.create&#x60; request.
+ * Create a 2D triangle node with optional texture, origin and bitmap size.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Triangle2dCreateRequest {

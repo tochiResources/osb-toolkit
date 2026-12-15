@@ -22,7 +22,7 @@ import {
 } from './Vector2';
 
 /**
- * An `Origin.inScreenBounds` request.
+ * Check whether a rotated sprite's bounds intersect the screen.
  * @export
  * @interface OriginInScreenBoundsRequest
  */

@@ -68,7 +68,7 @@ class Group:
             index: The index to record.
 
         Returns:
-            Acknowledged
+            The depth index was recorded on the group
         """
         ...
 
@@ -80,7 +80,7 @@ class Group:
             options: Record a depth index on a group.
 
         Returns:
-            Acknowledged
+            The depth index was recorded on the group
         """
         ...
 
@@ -88,7 +88,7 @@ class Group:
         """Record a depth index on the group for ordering diagnostics and exports.
 
         Returns:
-            Acknowledged
+            The depth index was recorded on the group
         """
         options = args[0] if args and isinstance(args[0], GroupAddIndexOptions) else GroupAddIndexOptions(*args, **kwargs)
         self._api.add_index(GroupAddIndexRequest(layer=self._handle, **to_kwargs(options)))
@@ -101,7 +101,7 @@ class Group:
             osbLayer: The destination osu! layer.
 
         Returns:
-            Acknowledged
+            The group was moved to the requested osu! layer
         """
         ...
 
@@ -113,7 +113,7 @@ class Group:
             options: Move a group to another osu! layer (`ChangePosition`).
 
         Returns:
-            Acknowledged
+            The group was moved to the requested osu! layer
         """
         ...
 
@@ -121,7 +121,7 @@ class Group:
         """Move the group to a different standard osu! layer.
 
         Returns:
-            Acknowledged
+            The group was moved to the requested osu! layer
         """
         options = args[0] if args and isinstance(args[0], GroupChangePositionOptions) else GroupChangePositionOptions(*args, **kwargs)
         self._api.change_position(GroupChangePositionRequest(layer=self._handle, **to_kwargs(options)))
@@ -281,7 +281,7 @@ class Group:
             easing: The easing function.
 
         Returns:
-            Acknowledged
+            The transform command was appended to the group
         """
         ...
 
@@ -297,7 +297,7 @@ class Group:
             start: The start value (scalar, point or color).
 
         Returns:
-            Acknowledged
+            The transform command was appended to the group
         """
         ...
 
@@ -314,7 +314,7 @@ class Group:
             end: The end value (scalar, point or color).
 
         Returns:
-            Acknowledged
+            The transform command was appended to the group
         """
         ...
 
@@ -329,10 +329,10 @@ class Group:
             easing: The easing function.
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
-            parameter: The `parameter` value.
+            parameter: The parameter kind for a `parameter` command.
 
         Returns:
-            Acknowledged
+            The transform command was appended to the group
         """
         ...
 
@@ -347,11 +347,11 @@ class Group:
             easing: The easing function.
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
-            parameter: The `parameter` value.
-            cubicBezier: The `cubicBezier` value.
+            parameter: The parameter kind for a `parameter` command.
+            cubicBezier: An optional CSS-style cubic-bezier custom easing.
 
         Returns:
-            Acknowledged
+            The transform command was appended to the group
         """
         ...
 
@@ -366,12 +366,12 @@ class Group:
             easing: The easing function.
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
-            parameter: The `parameter` value.
-            cubicBezier: The `cubicBezier` value.
-            endValue: The `endValue` value.
+            parameter: The parameter kind for a `parameter` command.
+            cubicBezier: An optional CSS-style cubic-bezier custom easing.
+            endValue: A typed end value (preferred over the legacy raw `end` field).
 
         Returns:
-            Acknowledged
+            The transform command was appended to the group
         """
         ...
 
@@ -386,13 +386,13 @@ class Group:
             easing: The easing function.
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
-            parameter: The `parameter` value.
-            cubicBezier: The `cubicBezier` value.
-            endValue: The `endValue` value.
-            startValue: The `startValue` value.
+            parameter: The parameter kind for a `parameter` command.
+            cubicBezier: An optional CSS-style cubic-bezier custom easing.
+            endValue: A typed end value (preferred over the legacy raw `end` field).
+            startValue: A typed start value (preferred over the legacy raw `start` field).
 
         Returns:
-            Acknowledged
+            The transform command was appended to the group
         """
         ...
 
@@ -404,7 +404,7 @@ class Group:
             options: Append a transform command to a group.
 
         Returns:
-            Acknowledged
+            The transform command was appended to the group
         """
         ...
 
@@ -412,7 +412,7 @@ class Group:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Returns:
-            Acknowledged
+            The transform command was appended to the group
         """
         options = args[0] if args and isinstance(args[0], GroupCommandOptions) else GroupCommandOptions(*args, **kwargs)
         options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)
@@ -447,7 +447,7 @@ class Group:
             position: The initial position.
 
         Returns:
-            The new animation handle
+            The new animation handle inside the group
         """
         ...
 
@@ -465,7 +465,7 @@ class Group:
             layer: The target layer name (omitted when `layerHandle` is set).
 
         Returns:
-            The new animation handle
+            The new animation handle inside the group
         """
         ...
 
@@ -477,7 +477,7 @@ class Group:
             options: Create an animation sprite.
 
         Returns:
-            The new animation handle
+            The new animation handle inside the group
         """
         ...
 
@@ -485,7 +485,7 @@ class Group:
         """Create an animation sprite inside this group and return its layer/sprite handle.
 
         Returns:
-            The new animation handle
+            The new animation handle inside the group
         """
         options = args[0] if args and isinstance(args[0], CreateAnimationOptions) else CreateAnimationOptions(*args, **kwargs)
         handle = self._api.create_animation(CreateAnimationRequest(layer_handle=self._handle, **to_kwargs(options)))
@@ -495,7 +495,7 @@ class Group:
         """Create a nested child group inside this group and return its handle.
 
         Returns:
-            The new group handle
+            The created nested group handle under the layer or group
         """
         handle = self._api.create_group(GroupRequest(layer=self._handle))
         return Group(self._api, self._sprites, handle.layer, self._animations, self._samples)
@@ -509,7 +509,7 @@ class Group:
             time: The sample time in milliseconds.
 
         Returns:
-            The new sample handle
+            The new sample handle inside the group
         """
         ...
 
@@ -523,7 +523,7 @@ class Group:
             volume: The sample volume (`0..=100`).
 
         Returns:
-            The new sample handle
+            The new sample handle inside the group
         """
         ...
 
@@ -538,7 +538,7 @@ class Group:
             layer: The target layer name (omitted when `layerHandle` is set).
 
         Returns:
-            The new sample handle
+            The new sample handle inside the group
         """
         ...
 
@@ -550,7 +550,7 @@ class Group:
             options: Create a sound sample on a layer.
 
         Returns:
-            The new sample handle
+            The new sample handle inside the group
         """
         ...
 
@@ -558,7 +558,7 @@ class Group:
         """Create a sound sample inside this group and return its layer/sample handle.
 
         Returns:
-            The new sample handle
+            The new sample handle inside the group
         """
         options = args[0] if args and isinstance(args[0], CreateSampleOptions) else CreateSampleOptions(*args, **kwargs)
         handle = self._api.create_sample(CreateSampleRequest(layer_handle=self._handle, **to_kwargs(options)))
@@ -573,7 +573,7 @@ class Group:
             origin: The sprite anchor origin.
 
         Returns:
-            The new sprite handle
+            The new sprite handle inside the group
         """
         ...
 
@@ -584,10 +584,10 @@ class Group:
         Args:
             path: The texture path (relative to the mapset).
             origin: The sprite anchor origin.
-            position: The `position` value.
+            position: The initial position; omitted means the sprite's default.
 
         Returns:
-            The new sprite handle
+            The new sprite handle inside the group
         """
         ...
 
@@ -598,11 +598,11 @@ class Group:
         Args:
             path: The texture path (relative to the mapset).
             origin: The sprite anchor origin.
-            position: The `position` value.
+            position: The initial position; omitted means the sprite's default.
             layer: The target layer name (omitted when `layerHandle` is set).
 
         Returns:
-            The new sprite handle
+            The new sprite handle inside the group
         """
         ...
 
@@ -614,7 +614,7 @@ class Group:
             options: Create a sprite.
 
         Returns:
-            The new sprite handle
+            The new sprite handle inside the group
         """
         ...
 
@@ -622,7 +622,7 @@ class Group:
         """Create a sprite inside this group and return its layer/sprite handle.
 
         Returns:
-            The new sprite handle
+            The new sprite handle inside the group
         """
         options = args[0] if args and isinstance(args[0], CreateSpriteOptions) else CreateSpriteOptions(*args, **kwargs)
         handle = self._api.create_sprite(CreateSpriteRequest(layer_handle=self._handle, **to_kwargs(options)))
@@ -675,7 +675,7 @@ class Group:
         Args:
             size: The group bitmap size in pixels.
             time: The sample time in milliseconds.
-            bounds: The `bounds` value.
+            bounds: A custom storyboard bounds rectangle (defaults to the widescreen area).
 
         Returns:
             Whether the group's bounds intersect the screen
@@ -689,8 +689,8 @@ class Group:
         Args:
             size: The group bitmap size in pixels.
             time: The sample time in milliseconds.
-            bounds: The `bounds` value.
-            originOffset: The `originOffset` value.
+            bounds: A custom storyboard bounds rectangle (defaults to the widescreen area).
+            originOffset: An additional origin offset in texture pixels.
 
         Returns:
             Whether the group's bounds intersect the screen
@@ -763,7 +763,7 @@ class Group:
         """Move the group first among its siblings so it draws below them.
 
         Returns:
-            Acknowledged
+            The group was moved to draw below its siblings
         """
         self._api.move_to_bottom(GroupRequest(layer=self._handle))
 
@@ -771,7 +771,7 @@ class Group:
         """Move the group last among its siblings so it draws above them.
 
         Returns:
-            Acknowledged
+            The group was moved to draw above its siblings
         """
         self._api.move_to_top(GroupRequest(layer=self._handle))
 
@@ -783,7 +783,7 @@ class Group:
             value: Whether children are emitted in reverse order.
 
         Returns:
-            Acknowledged
+            The group reverse-depth flag was updated
         """
         ...
 
@@ -795,7 +795,7 @@ class Group:
             options: Set a group's reverse-depth flag.
 
         Returns:
-            Acknowledged
+            The group reverse-depth flag was updated
         """
         ...
 
@@ -803,7 +803,7 @@ class Group:
         """Set whether the group's children are emitted in reverse depth order.
 
         Returns:
-            Acknowledged
+            The group reverse-depth flag was updated
         """
         options = args[0] if args and isinstance(args[0], GroupReverseDepthOptions) else GroupReverseDepthOptions(*args, **kwargs)
         self._api.reverse_depth(GroupReverseDepthRequest(layer=self._handle, **to_kwargs(options)))
@@ -843,7 +843,7 @@ class Group:
 
         Args:
             additive: The new initial additive flag.
-            anchor: The `anchor` value.
+            anchor: The new initial origin anchor offset.
 
         Returns:
             The updated group state
@@ -856,8 +856,8 @@ class Group:
 
         Args:
             additive: The new initial additive flag.
-            anchor: The `anchor` value.
-            color: The `color` value.
+            anchor: The new initial origin anchor offset.
+            color: The new initial color tint.
 
         Returns:
             The updated group state
@@ -870,8 +870,8 @@ class Group:
 
         Args:
             additive: The new initial additive flag.
-            anchor: The `anchor` value.
-            color: The `color` value.
+            anchor: The new initial origin anchor offset.
+            color: The new initial color tint.
             flipH: The new initial horizontal-flip flag.
 
         Returns:
@@ -885,8 +885,8 @@ class Group:
 
         Args:
             additive: The new initial additive flag.
-            anchor: The `anchor` value.
-            color: The `color` value.
+            anchor: The new initial origin anchor offset.
+            color: The new initial color tint.
             flipH: The new initial horizontal-flip flag.
             flipV: The new initial vertical-flip flag.
 
@@ -901,8 +901,8 @@ class Group:
 
         Args:
             additive: The new initial additive flag.
-            anchor: The `anchor` value.
-            color: The `color` value.
+            anchor: The new initial origin anchor offset.
+            color: The new initial color tint.
             flipH: The new initial horizontal-flip flag.
             flipV: The new initial vertical-flip flag.
             opacity: The new initial opacity in `0..=1`.
@@ -918,12 +918,12 @@ class Group:
 
         Args:
             additive: The new initial additive flag.
-            anchor: The `anchor` value.
-            color: The `color` value.
+            anchor: The new initial origin anchor offset.
+            color: The new initial color tint.
             flipH: The new initial horizontal-flip flag.
             flipV: The new initial vertical-flip flag.
             opacity: The new initial opacity in `0..=1`.
-            position: The `position` value.
+            position: The new initial position.
 
         Returns:
             The updated group state
@@ -936,12 +936,12 @@ class Group:
 
         Args:
             additive: The new initial additive flag.
-            anchor: The `anchor` value.
-            color: The `color` value.
+            anchor: The new initial origin anchor offset.
+            color: The new initial color tint.
             flipH: The new initial horizontal-flip flag.
             flipV: The new initial vertical-flip flag.
             opacity: The new initial opacity in `0..=1`.
-            position: The `position` value.
+            position: The new initial position.
             rotation: The new initial rotation in radians.
 
         Returns:
@@ -955,14 +955,14 @@ class Group:
 
         Args:
             additive: The new initial additive flag.
-            anchor: The `anchor` value.
-            color: The `color` value.
+            anchor: The new initial origin anchor offset.
+            color: The new initial color tint.
             flipH: The new initial horizontal-flip flag.
             flipV: The new initial vertical-flip flag.
             opacity: The new initial opacity in `0..=1`.
-            position: The `position` value.
+            position: The new initial position.
             rotation: The new initial rotation in radians.
-            scale: The `scale` value.
+            scale: The new initial scale.
 
         Returns:
             The updated group state

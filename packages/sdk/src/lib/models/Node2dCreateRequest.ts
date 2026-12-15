@@ -22,7 +22,7 @@ import {
 } from './OsbLayer';
 
 /**
- * A `Node2d.create` request.
+ * Create an empty 2D group node with an optional name and layer.
  * @export
  * @interface Node2dCreateRequest
  */

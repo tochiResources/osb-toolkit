@@ -27,7 +27,7 @@ func IsObject3d(value any) bool {
 // AddChild: Append a child to a 3D object node and return the updated node.
 //
 // ctx: The request context.
-// options: A `Node3d.addChild` request.
+// options: Append a child node to a 3D group node and return the updated node.
 //
 // returns: The updated 3D node
 func (c *Object3d) AddChild(ctx context.Context, options osbClient.Node3dAddChildOptions) (*osbtk.Node3dInput, *http.Response, error) {

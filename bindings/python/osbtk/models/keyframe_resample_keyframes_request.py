@@ -29,7 +29,7 @@ from pydantic_core import to_jsonable_python
 
 class KeyframeResampleKeyframesRequest(BaseModel):
     """
-    A `Keyframe.resampleKeyframes` request.
+    Resample a keyframe channel to a fixed time step or sample count.
     """ # noqa: E501
     channel: Optional[Channel2d] = Field(default=None, description="The keyframe channel to transform.")
     commands: Optional[List[StoryboardCommand]] = Field(default=None, description="A command list to transform through its keyframe channel.")

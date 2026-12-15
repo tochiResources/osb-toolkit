@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingComposeEasingRequest(BaseModel):
     """
-    A `Easing.composeEasing` request.
+    Compose two easing functions as outer(inner(t)).
     """ # noqa: E501
     inner: Easing = Field(description="The inner easing.")
     outer: Easing = Field(description="The outer easing.")

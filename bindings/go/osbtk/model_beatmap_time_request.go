@@ -19,9 +19,9 @@ import (
 // checks if the BeatmapTimeRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BeatmapTimeRequest{}
 
-// BeatmapTimeRequest A `Beatmap.*` value query.
+// BeatmapTimeRequest A timing query against a beatmap model.
 type BeatmapTimeRequest struct {
-	// The beatmap value.
+	// The beatmap model whose timing is queried.
 	Beatmap Beatmap `json:"beatmap"`
 	// The query time in milliseconds.
 	Time float64 `json:"time"`

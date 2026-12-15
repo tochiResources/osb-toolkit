@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineScaleRequest(BaseModel):
     """
-    A `Timeline.scale` request.
+    Scale a timeline in time about an anchor by a factor.
     """ # noqa: E501
     anchor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The scaling anchor time.")
     factor: Union[StrictFloat, StrictInt] = Field(description="The scaling factor.")

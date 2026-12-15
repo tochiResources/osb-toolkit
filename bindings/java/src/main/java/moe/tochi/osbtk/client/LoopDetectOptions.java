@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.LoopSampleInput;
 import java.util.List;
 
 /**
- * A `Loop.detect` request.
+ * Detect a repeating loop period in a channel or sample sequence.
  */
 public final class LoopDetectOptions {
     /**

@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.quantizeCommands` request.
+ * Round command times and scalar values to the requested steps.
  */
 public final class CommandQuantizeCommandsOptions {
     /**

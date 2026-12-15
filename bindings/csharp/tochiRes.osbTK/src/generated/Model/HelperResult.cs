@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// The result of a generic motion-graphics helper call.
+    /// A dynamic motion-graphics helper result whose shape depends on the invoked helper.
     /// </summary>
     [DataContract(Name = "HelperResult")]
     public partial class HelperResult : IValidatableObject
@@ -42,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="HelperResult" /> class.
         /// </summary>
-        /// <param name="value">The result value. (required).</param>
+        /// <param name="value">The raw JSON result value returned by the invoked helper. (required).</param>
         public HelperResult(Object value = default)
         {
             // to ensure "value" is required (not null)
@@ -54,9 +54,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The result value.
+        /// The raw JSON result value returned by the invoked helper.
         /// </summary>
-        /// <value>The result value.</value>
+        /// <value>The raw JSON result value returned by the invoked helper.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public Object Value { get; set; }
 

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// GeneratorGroupRequest : A `Generator.createGroup` request.
+/// GeneratorGroupRequest : Create an anonymous nested child group beneath the specified parent layer or group.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GeneratorGroupRequest {
     /// The parent layer or group handle.
@@ -20,7 +20,7 @@ pub struct GeneratorGroupRequest {
 }
 
 impl GeneratorGroupRequest {
-    /// A `Generator.createGroup` request.
+    /// Create an anonymous nested child group beneath the specified parent layer or group.
     pub fn new(parent: models::LayerHandle) -> GeneratorGroupRequest {
         GeneratorGroupRequest {
             parent: Box::new(parent),

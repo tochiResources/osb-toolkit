@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Camera3dOpacityAtRequest : A `Camera3d.opacityAt` request.
+/// Camera3dOpacityAtRequest : Evaluate the camera's near/far distance fade opacity at a depth.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Camera3dOpacityAtRequest {
     /// The sampled camera state.
@@ -23,7 +23,7 @@ pub struct Camera3dOpacityAtRequest {
 }
 
 impl Camera3dOpacityAtRequest {
-    /// A `Camera3d.opacityAt` request.
+    /// Evaluate the camera's near/far distance fade opacity at a depth.
     pub fn new(camera: models::Camera3dState, distance: f64) -> Camera3dOpacityAtRequest {
         Camera3dOpacityAtRequest {
             camera: Box::new(camera),

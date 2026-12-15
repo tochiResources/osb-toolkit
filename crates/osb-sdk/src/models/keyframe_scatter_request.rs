@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeScatterRequest : A `Keyframe.scatter` request.
+/// KeyframeScatterRequest : Generate seeded scattered 3D points around a center with a spread.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeScatterRequest {
     /// The point count.
@@ -57,7 +57,7 @@ pub struct KeyframeScatterRequest {
 }
 
 impl KeyframeScatterRequest {
-    /// A `Keyframe.scatter` request.
+    /// Generate seeded scattered 3D points around a center with a spread.
     pub fn new() -> KeyframeScatterRequest {
         KeyframeScatterRequest {
             count: None,

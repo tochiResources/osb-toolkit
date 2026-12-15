@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineClipCountRequest : A `Timeline.clipCount` request.
+/// TimelineClipCountRequest : Return the total number of clips across a timeline tree.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineClipCountRequest {
     /// The timeline tree.
@@ -20,7 +20,7 @@ pub struct TimelineClipCountRequest {
 }
 
 impl TimelineClipCountRequest {
-    /// A `Timeline.clipCount` request.
+    /// Return the total number of clips across a timeline tree.
     pub fn new(timeline: models::TimelineTree) -> TimelineClipCountRequest {
         TimelineClipCountRequest {
             timeline: Box::new(timeline),

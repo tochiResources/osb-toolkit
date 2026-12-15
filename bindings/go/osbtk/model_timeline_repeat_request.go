@@ -19,7 +19,7 @@ import (
 // checks if the TimelineRepeatRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineRepeatRequest{}
 
-// TimelineRepeatRequest A `Timeline.repeat` request.
+// TimelineRepeatRequest Tile a timeline several times, optionally ping-ponging alternate copies.
 type TimelineRepeatRequest struct {
 	// The repeat count.
 	Count NullableInt32 `json:"count,omitempty"`

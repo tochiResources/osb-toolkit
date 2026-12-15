@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Command.reverseCommands&#x60; request.
+    /// Reverse command order and values in time about a span.
     /// </summary>
     [DataContract(Name = "CommandReverseCommandsRequest")]
     public partial class CommandReverseCommandsRequest : IValidatableObject

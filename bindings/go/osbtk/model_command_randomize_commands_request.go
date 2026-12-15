@@ -19,7 +19,7 @@ import (
 // checks if the CommandRandomizeCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandRandomizeCommandsRequest{}
 
-// CommandRandomizeCommandsRequest A `Command.randomizeCommands` request.
+// CommandRandomizeCommandsRequest Add seeded jitter to command endpoint values within a range.
 type CommandRandomizeCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

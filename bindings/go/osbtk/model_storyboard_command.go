@@ -25,13 +25,13 @@ type StoryboardCommand struct {
 	CubicBezier NullableCubicBezierEasing `json:"cubicBezier,omitempty"`
 	// The easing function.
 	Easing Easing `json:"easing"`
-	// The end value.
+	// The value at the command end time.
 	End CommandValue `json:"end"`
 	// The end time in milliseconds.
 	EndTime float64 `json:"endTime"`
 	// The command kind.
 	Kind StoryboardCommandKind `json:"kind"`
-	// The start value.
+	// The value at the command start time.
 	Start CommandValue `json:"start"`
 	// The start time in milliseconds.
 	StartTime float64 `json:"startTime"`

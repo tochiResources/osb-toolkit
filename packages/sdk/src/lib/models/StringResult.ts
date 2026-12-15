@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface StringResult {
     /**
-     * The value.
+     * The resulting string.
      */
     value: string;
 }

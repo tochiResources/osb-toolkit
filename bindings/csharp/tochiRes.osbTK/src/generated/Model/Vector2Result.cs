@@ -42,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Vector2Result" /> class.
         /// </summary>
-        /// <param name="value">The vector value. (required).</param>
+        /// <param name="value">The evaluated 2D vector. (required).</param>
         public Vector2Result(Vector2 value = default)
         {
             // to ensure "value" is required (not null)
@@ -54,9 +54,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The vector value.
+        /// The evaluated 2D vector.
         /// </summary>
-        /// <value>The vector value.</value>
+        /// <value>The evaluated 2D vector.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public Vector2 Value { get; set; }
 

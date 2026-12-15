@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **value** | **Double** | The value. | [default to null] |
+| **value** | **Double** | The resulting scalar. | [default to null] |
 
 
 

@@ -3,7 +3,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **value** | **Long** | The value. | [default to null] |
+| **value** | **Long** | The resulting integer. | [default to null] |
 
 
 

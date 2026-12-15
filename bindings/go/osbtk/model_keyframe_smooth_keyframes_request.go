@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeSmoothKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeSmoothKeyframesRequest{}
 
-// KeyframeSmoothKeyframesRequest A `Keyframe.smoothKeyframes` request.
+// KeyframeSmoothKeyframesRequest Smooth keyframe values with a moving-average window.
 type KeyframeSmoothKeyframesRequest struct {
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`

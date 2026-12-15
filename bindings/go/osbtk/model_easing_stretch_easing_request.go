@@ -19,7 +19,7 @@ import (
 // checks if the EasingStretchEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingStretchEasingRequest{}
 
-// EasingStretchEasingRequest A `Easing.stretchEasing` request.
+// EasingStretchEasingRequest Evaluate an easing over a subrange by remapping normalized time before applying it.
 type EasingStretchEasingRequest struct {
 	// The easing function.
 	Easing Easing `json:"easing"`

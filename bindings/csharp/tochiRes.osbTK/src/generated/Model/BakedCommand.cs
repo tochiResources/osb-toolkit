@@ -49,10 +49,10 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BakedCommand" /> class.
         /// </summary>
-        /// <param name="end">The end value. (required).</param>
+        /// <param name="end">The value at the span end time. (required).</param>
         /// <param name="endTime">The span end time. (required).</param>
         /// <param name="kind">The command kind. (required).</param>
-        /// <param name="start">The start value. (required).</param>
+        /// <param name="start">The value at the span start time. (required).</param>
         /// <param name="startTime">The span start time. (required).</param>
         public BakedCommand(BakedValue end = default, double endTime = default, CommandKind kind = default, BakedValue start = default, double startTime = default)
         {
@@ -74,9 +74,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The end value.
+        /// The value at the span end time.
         /// </summary>
-        /// <value>The end value.</value>
+        /// <value>The value at the span end time.</value>
         [DataMember(Name = "end", IsRequired = true, EmitDefaultValue = true)]
         public BakedValue End { get; set; }
 
@@ -88,9 +88,9 @@ namespace tochiRes.osbTK.Model
         public double EndTime { get; set; }
 
         /// <summary>
-        /// The start value.
+        /// The value at the span start time.
         /// </summary>
-        /// <value>The start value.</value>
+        /// <value>The value at the span start time.</value>
         [DataMember(Name = "start", IsRequired = true, EmitDefaultValue = true)]
         public BakedValue Start { get; set; }
 

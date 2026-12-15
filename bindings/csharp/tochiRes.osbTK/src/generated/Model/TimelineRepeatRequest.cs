@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.repeat&#x60; request.
+    /// Tile a timeline several times, optionally ping-ponging alternate copies.
     /// </summary>
     [DataContract(Name = "TimelineRepeatRequest")]
     public partial class TimelineRepeatRequest : IValidatableObject

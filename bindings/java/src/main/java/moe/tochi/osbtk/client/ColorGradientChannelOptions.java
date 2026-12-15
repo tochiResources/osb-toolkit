@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.ColorStopInput;
 import java.util.List;
 
 /**
- * A `Color.gradientChannel` request.
+ * Build a color keyframe channel by sampling a gradient across a time range.
  */
 public final class ColorGradientChannelOptions {
     /**

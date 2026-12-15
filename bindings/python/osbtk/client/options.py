@@ -93,15 +93,15 @@ class BeatmapNameOptions:
 
 @dataclass
 class BeatmapTimeOptions:
-    """A `Beatmap.*` value query."""
-    # The beatmap value.
+    """A timing query against a beatmap model."""
+    # The beatmap model whose timing is queried.
     beatmap: Beatmap
     # The query time in milliseconds.
     time: float
 
 @dataclass
 class BeatmapValueOptions:
-    """A value request carrying a beatmap."""
+    """A request that carries a beatmap model for property inspection."""
     # The beatmap model.
     beatmap: Beatmap
 
@@ -125,13 +125,13 @@ class Camera2dStateOptions:
 
 @dataclass
 class Camera3dCreateOptions:
-    """A `Camera3d.create` request."""
-    # The `kind` value.
+    """Create an empty 3D camera value of the requested kind."""
+    # The camera projection (default perspective).
     kind: Optional[Camera3dKind] = None
 
 @dataclass
 class Camera3dLinearizeZOptions:
-    """A `Camera3d.linearizeZ` request."""
+    """Linearize a normalized device depth value through the camera's clip planes."""
     # The sampled camera state.
     camera: Camera3dState
     # The normalized device depth.
@@ -139,7 +139,7 @@ class Camera3dLinearizeZOptions:
 
 @dataclass
 class Camera3dOpacityAtOptions:
-    """A `Camera3d.opacityAt` request."""
+    """Evaluate the camera's near/far distance fade opacity at a depth."""
     # The sampled camera state.
     camera: Camera3dState
     # The projected `w` distance.
@@ -155,7 +155,7 @@ class Camera3dStateOptions:
 
 @dataclass
 class Camera3dToScreenSpaceOptions:
-    """A `Camera3d.toScreenSpace` request."""
+    """Project a 3D point through the camera into screen-space x, y, depth and w."""
     # The sampled camera state.
     camera: Camera3dState
     # The world-space point to project.
@@ -165,7 +165,7 @@ class Camera3dToScreenSpaceOptions:
 
 @dataclass
 class ColorAdjustHueOptions:
-    """A `Color.adjustHue` request."""
+    """Rotate a color's HSL hue by the given angle in degrees."""
     # The input color.
     color: Color4
     # The hue rotation in degrees.
@@ -173,7 +173,7 @@ class ColorAdjustHueOptions:
 
 @dataclass
 class ColorApplyChannelOptions:
-    """A `Color.applyChannel` request."""
+    """Apply a named color operation to every keyframe in a color channel."""
     # The color keyframe channel.
     channel: Channel2d
     # The named color operation.
@@ -186,18 +186,18 @@ class ColorApplyChannelOptions:
     component: Optional[int] = None
     # The hue rotation in degrees.
     degrees: Optional[float] = None
-    # The `other` value.
+    # The second color for `mix`.
     other: Optional[Color4] = None
     # The color space.
     space: Optional[str] = None
-    # The component value.
+    # The numeric component operand applied to each channel keyframe.
     value: Optional[float] = None
     # The mixing weight.
     weight: Optional[float] = None
 
 @dataclass
 class ColorApplyOptions:
-    """A `Color.apply` request."""
+    """Apply a named color operation to a single color."""
     # The input color.
     color: Color4
     # The named color operation.
@@ -210,24 +210,24 @@ class ColorApplyOptions:
     component: Optional[int] = None
     # The hue rotation in degrees.
     degrees: Optional[float] = None
-    # The `other` value.
+    # The second color for `mix`.
     other: Optional[Color4] = None
     # The color space.
     space: Optional[str] = None
-    # The component value.
+    # The numeric component operand for the color operation.
     value: Optional[float] = None
     # The mixing weight.
     weight: Optional[float] = None
 
 @dataclass
 class ColorComplementOptions:
-    """A `Color.complement` request."""
+    """Return the color with its HSL hue rotated by 180 degrees."""
     # The input color.
     color: Color4
 
 @dataclass
 class ColorDarkenOptions:
-    """A `Color.darken` request."""
+    """Reduce a color's HSL lightness by the given amount."""
     # The operation amount.
     amount: float
     # The input color.
@@ -235,7 +235,7 @@ class ColorDarkenOptions:
 
 @dataclass
 class ColorDesaturateOptions:
-    """A `Color.desaturate` request."""
+    """Reduce a color's HSL saturation by the given amount."""
     # The operation amount.
     amount: float
     # The input color.
@@ -243,7 +243,7 @@ class ColorDesaturateOptions:
 
 @dataclass
 class ColorFadeInOptions:
-    """A `Color.fadeIn` request."""
+    """Raise a color's alpha channel by the given amount."""
     # The operation amount.
     amount: float
     # The input color.
@@ -251,7 +251,7 @@ class ColorFadeInOptions:
 
 @dataclass
 class ColorFadeOutOptions:
-    """A `Color.fadeOut` request."""
+    """Lower a color's alpha channel by the given amount."""
     # The operation amount.
     amount: float
     # The input color.
@@ -259,7 +259,7 @@ class ColorFadeOutOptions:
 
 @dataclass
 class ColorFadeOptions:
-    """A `Color.fade` request."""
+    """Set a color's alpha channel to the given alpha value."""
     # The target alpha.
     alpha: float
     # The input color.
@@ -267,7 +267,7 @@ class ColorFadeOptions:
 
 @dataclass
 class ColorFromSpaceOptions:
-    """A `Color.fromSpace` request."""
+    """Convert an (x, y, z, w) tuple from the chosen color space back to a color."""
     # The color components in the source space.
     value: List[float]
     # The color space (default `rgb`).
@@ -275,7 +275,7 @@ class ColorFromSpaceOptions:
 
 @dataclass
 class ColorGradientChannelOptions:
-    """A `Color.gradientChannel` request."""
+    """Build a color keyframe channel by sampling a gradient across a time range."""
     # The gradient stops.
     stops: List[ColorStopInput]
     # The sample count (default `16`).
@@ -291,7 +291,7 @@ class ColorGradientChannelOptions:
 
 @dataclass
 class ColorGradientOptions:
-    """A `Color.gradient` request."""
+    """Sample a multi-stop gradient at a normalized time in the chosen color space."""
     # The gradient stops.
     stops: List[ColorStopInput]
     # The sample time.
@@ -303,19 +303,19 @@ class ColorGradientOptions:
 
 @dataclass
 class ColorGrayscaleOptions:
-    """A `Color.grayscale` request."""
+    """Drop HSL saturation to zero while preserving lightness and alpha."""
     # The input color.
     color: Color4
 
 @dataclass
 class ColorInvertOptions:
-    """A `Color.invert` request."""
+    """Invert RGB channels while keeping alpha unchanged."""
     # The input color.
     color: Color4
 
 @dataclass
 class ColorLightenOptions:
-    """A `Color.lighten` request."""
+    """Raise a color's HSL lightness by the given amount."""
     # The operation amount.
     amount: float
     # The input color.
@@ -323,7 +323,7 @@ class ColorLightenOptions:
 
 @dataclass
 class ColorMixOptions:
-    """A `Color.mix` request."""
+    """Blend two colors using a weighted mix that accounts for alpha."""
     # The input color.
     color: Color4
     # The second color.
@@ -335,7 +335,7 @@ class ColorMixOptions:
 
 @dataclass
 class ColorOffsetChannelOptions:
-    """A `Color.offsetChannel` request."""
+    """Offset every keyframe in a color channel by a per-component delta."""
     # The color keyframe channel.
     channel: Channel2d
     # The per-component delta.
@@ -345,7 +345,7 @@ class ColorOffsetChannelOptions:
 
 @dataclass
 class ColorOffsetOptions:
-    """A `Color.offset` request."""
+    """Add a per-component (x, y, z, w) delta to a color in the chosen color space."""
     # The input color.
     color: Color4
     # The per-component delta.
@@ -355,7 +355,7 @@ class ColorOffsetOptions:
 
 @dataclass
 class ColorOpacifyOptions:
-    """A `Color.opacify` request."""
+    """Increase a color's alpha channel by the given amount."""
     # The operation amount.
     amount: float
     # The input color.
@@ -363,7 +363,7 @@ class ColorOpacifyOptions:
 
 @dataclass
 class ColorRandomizeChannelOptions:
-    """A `Color.randomizeChannel` request."""
+    """Jitter every keyframe of a color channel within seeded per-component ranges."""
     # The color keyframe channel.
     channel: Channel2d
     # The maximum component offset.
@@ -377,7 +377,7 @@ class ColorRandomizeChannelOptions:
 
 @dataclass
 class ColorRandomizeOptions:
-    """A `Color.randomize` request."""
+    """Jitter a color's components within seeded per-component ranges in the chosen space."""
     # The input color.
     color: Color4
     # The maximum component offset.
@@ -391,7 +391,7 @@ class ColorRandomizeOptions:
 
 @dataclass
 class ColorRotateHueOptions:
-    """A `Color.rotateHue` request."""
+    """Rotate a color's HSL hue by the given angle in degrees."""
     # The input color.
     color: Color4
     # The hue rotation in degrees.
@@ -399,7 +399,7 @@ class ColorRotateHueOptions:
 
 @dataclass
 class ColorSaturateOptions:
-    """A `Color.saturate` request."""
+    """Raise a color's HSL saturation by the given amount."""
     # The operation amount.
     amount: float
     # The input color.
@@ -407,7 +407,7 @@ class ColorSaturateOptions:
 
 @dataclass
 class ColorScaleChannelOptions:
-    """A `Color.scaleChannel` request."""
+    """Multiply every keyframe of a color channel by a per-component factor."""
     # The color keyframe channel.
     channel: Channel2d
     # The per-component factor.
@@ -417,7 +417,7 @@ class ColorScaleChannelOptions:
 
 @dataclass
 class ColorScaleOptions:
-    """A `Color.scale` request."""
+    """Multiply a color's components by a per-component factor in the chosen color space."""
     # The input color.
     color: Color4
     # The per-component factor.
@@ -427,7 +427,7 @@ class ColorScaleOptions:
 
 @dataclass
 class ColorSetComponentOptions:
-    """A `Color.setComponent` request."""
+    """Replace one component of a color in the chosen color space."""
     # The input color.
     color: Color4
     # The component index.
@@ -439,7 +439,7 @@ class ColorSetComponentOptions:
 
 @dataclass
 class ColorShadeOptions:
-    """A `Color.shade` request."""
+    """Mix a color toward black by the given weight."""
     # The input color.
     color: Color4
     # The color space (default `rgb`).
@@ -449,7 +449,7 @@ class ColorShadeOptions:
 
 @dataclass
 class ColorTintOptions:
-    """A `Color.tint` request."""
+    """Mix a color toward white by the given weight."""
     # The input color.
     color: Color4
     # The color space (default `rgb`).
@@ -459,7 +459,7 @@ class ColorTintOptions:
 
 @dataclass
 class ColorToSpaceOptions:
-    """A `Color.toSpace` request."""
+    """Convert a color to an (x, y, z, w) tuple in the chosen color space."""
     # The input color.
     color: Color4
     # The color space (default `rgb`).
@@ -467,7 +467,7 @@ class ColorToSpaceOptions:
 
 @dataclass
 class ColorTransparentizeOptions:
-    """A `Color.transparentize` request."""
+    """Decrease a color's alpha channel by the given amount."""
     # The operation amount.
     amount: float
     # The input color.
@@ -475,7 +475,7 @@ class ColorTransparentizeOptions:
 
 @dataclass
 class ColorWithAlphaOptions:
-    """A `Color.withAlpha` request."""
+    """Return a color with its alpha channel set to the given value."""
     # The target alpha.
     alpha: float
     # The input color.
@@ -483,7 +483,7 @@ class ColorWithAlphaOptions:
 
 @dataclass
 class CommandAlignCommandsOptions:
-    """A `Command.alignCommands` request."""
+    """Snap command times to a beat grid and quantize scalar values to a step."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The beat duration.
@@ -497,7 +497,7 @@ class CommandAlignCommandsOptions:
 
 @dataclass
 class CommandApplyBezierOptions:
-    """A `Command.applyBezier` request."""
+    """Re-ease command spans using a cubic-bezier control curve."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The command kind.
@@ -515,7 +515,7 @@ class CommandApplyBezierOptions:
 
 @dataclass
 class CommandApplyEasingOptions:
-    """A `Command.applyEasing` request."""
+    """Re-ease command spans using the requested easing function."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The easing function.
@@ -527,7 +527,7 @@ class CommandApplyEasingOptions:
 
 @dataclass
 class CommandDuplicateCommandsOptions:
-    """A `Command.duplicateCommands` request."""
+    """Clone a command set several times, shifting each copy by an offset in milliseconds."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The duplication count.
@@ -537,22 +537,22 @@ class CommandDuplicateCommandsOptions:
 
 @dataclass
 class CommandFilterCommandsOptions:
-    """A `Command.filterCommands` request."""
+    """Keep only commands matching the kind or time range."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The range end.
     end: Optional[float] = None
-    # The `kind` value.
+    # A command kind filter.
     kind: Optional[StoryboardCommandKind] = None
     # The range start.
     start: Optional[float] = None
 
 @dataclass
 class CommandFlattenCommandsOptions:
-    """A `Command.flattenCommands` request."""
+    """Collapse commands to a single constant span using the chosen flatten mode."""
     # The input commands.
     commands: List[StoryboardCommand]
-    # The `kind` value.
+    # A command kind filter.
     kind: Optional[StoryboardCommandKind] = None
     # The flatten mode.
     mode: Optional[str] = None
@@ -561,7 +561,7 @@ class CommandFlattenCommandsOptions:
 
 @dataclass
 class CommandMapCommandsOptions:
-    """A `Command.mapCommands` request."""
+    """Map scalar command values through a scale and offset transform."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The value offset.
@@ -571,7 +571,7 @@ class CommandMapCommandsOptions:
 
 @dataclass
 class CommandMergeCommandsOptions:
-    """A `Command.mergeCommands` request."""
+    """Merge adjacent continuous commands of the same kind within a tolerance."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The merge tolerance.
@@ -579,7 +579,7 @@ class CommandMergeCommandsOptions:
 
 @dataclass
 class CommandQuantizeCommandsOptions:
-    """A `Command.quantizeCommands` request."""
+    """Round command times and scalar values to the requested steps."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The time quantization step.
@@ -589,7 +589,7 @@ class CommandQuantizeCommandsOptions:
 
 @dataclass
 class CommandRandomizeCommandsOptions:
-    """A `Command.randomizeCommands` request."""
+    """Add seeded jitter to command endpoint values within a range."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The randomization maximum.
@@ -601,12 +601,12 @@ class CommandRandomizeCommandsOptions:
 
 @dataclass
 class CommandRemoveCommandsOptions:
-    """A `Command.removeCommands` request."""
+    """Remove commands matching the kind or time range."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The range end.
     end: Optional[float] = None
-    # The `kind` value.
+    # A command kind filter.
     kind: Optional[StoryboardCommandKind] = None
     # The range start.
     start: Optional[float] = None
@@ -629,18 +629,18 @@ depending on `kind`."""
     start: Optional[Any] = None
     # The end value (scalar, point or color).
     end: Optional[Any] = None
-    # The `parameter` value.
+    # The parameter kind for a `parameter` command.
     parameter: Optional[ParameterType] = None
-    # The `cubicBezier` value.
+    # An optional CSS-style cubic-bezier custom easing.
     cubicBezier: Optional[Union[CubicBezierEasing, List[float]]] = None
-    # The `endValue` value.
+    # A typed end value (preferred over the legacy raw `end` field).
     endValue: Optional[CommandValue] = None
-    # The `startValue` value.
+    # A typed start value (preferred over the legacy raw `start` field).
     startValue: Optional[CommandValue] = None
 
 @dataclass
 class CommandReverseCommandsOptions:
-    """A `Command.reverseCommands` request."""
+    """Reverse command order and values in time about a span."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The range end.
@@ -650,7 +650,7 @@ class CommandReverseCommandsOptions:
 
 @dataclass
 class CommandScaleCommandsOptions:
-    """A `Command.scaleCommands` request."""
+    """Scale command times about an anchor by a factor."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The scaling factor.
@@ -660,19 +660,19 @@ class CommandScaleCommandsOptions:
 
 @dataclass
 class CommandSelectCommandsOptions:
-    """A `Command.selectCommands` request."""
+    """Select commands matching a kind and/or time range without mutating the input."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The range end.
     end: Optional[float] = None
-    # The `kind` value.
+    # A command kind filter.
     kind: Optional[StoryboardCommandKind] = None
     # The range start.
     start: Optional[float] = None
 
 @dataclass
 class CommandSetEasingOptions:
-    """A `Command.setEasing` request."""
+    """Set the easing function on every command in the set."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The easing function.
@@ -680,7 +680,7 @@ class CommandSetEasingOptions:
 
 @dataclass
 class CommandShiftCommandsOptions:
-    """A `Command.shiftCommands` request."""
+    """Shift every command's start and end time by a delta in milliseconds."""
     # The input commands.
     commands: List[StoryboardCommand]
     # The shift delta.
@@ -688,7 +688,7 @@ class CommandShiftCommandsOptions:
 
 @dataclass
 class CommandSplitCommandsOptions:
-    """A `Command.splitCommands` request."""
+    """Split commands spanning a time into two linear pieces."""
     # The split time.
     at: float
     # The input commands.
@@ -696,8 +696,8 @@ class CommandSplitCommandsOptions:
 
 @dataclass
 class ControlPointValueOptions:
-    """A `ControlPoint.*` value query."""
-    # The control point value.
+    """A property query against a control point."""
+    # The control point whose properties are queried.
     controlPoint: ControlPoint
 
 @dataclass
@@ -737,7 +737,7 @@ class CreateSpriteOptions:
     path: str
     # The sprite anchor origin.
     origin: OsbOrigin
-    # The `position` value.
+    # The initial position; omitted means the sprite's default.
     position: Optional[Vector2] = None
     # The target layer name (omitted when `layerHandle` is set).
     layer: Optional[str] = None
@@ -798,7 +798,7 @@ class DiagnoseStoryboardOptions:
 
 @dataclass
 class DifficultyRangeOptions:
-    """A `Beatmap.difficultyRange` request."""
+    """Scale a difficulty setting between min, mid and max across difficulty 0..10."""
     # The difficulty setting value in `0..=10`.
     difficulty: float
     # The output value at difficulty `10`.
@@ -810,7 +810,7 @@ class DifficultyRangeOptions:
 
 @dataclass
 class EasingAmplifyBezierOptions:
-    """A `Easing.amplifyBezier` request."""
+    """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount."""
     # The normalized time.
     t: float
     # The cubic-bezier x1 control point.
@@ -826,7 +826,7 @@ class EasingAmplifyBezierOptions:
 
 @dataclass
 class EasingAmplifyEasingOptions:
-    """A `Easing.amplifyEasing` request."""
+    """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed."""
     # The amplification amount.
     amount: float
     # The easing function.
@@ -836,7 +836,7 @@ class EasingAmplifyEasingOptions:
 
 @dataclass
 class EasingBezierValueOptions:
-    """A `Easing.bezierValue` request."""
+    """Evaluate a cubic-bezier easing curve at normalized time t."""
     # The normalized time.
     t: float
     # The cubic-bezier x1 control point.
@@ -850,7 +850,7 @@ class EasingBezierValueOptions:
 
 @dataclass
 class EasingBlendEasingOptions:
-    """A `Easing.blendEasing` request."""
+    """Blend the outputs of two easing functions by an amount in 0..1."""
     # The first easing.
     a: Easing
     # The second easing.
@@ -862,7 +862,7 @@ class EasingBlendEasingOptions:
 
 @dataclass
 class EasingComposeEasingOptions:
-    """A `Easing.composeEasing` request."""
+    """Compose two easing functions as outer(inner(t))."""
     # The inner easing.
     inner: Easing
     # The outer easing.
@@ -872,7 +872,7 @@ class EasingComposeEasingOptions:
 
 @dataclass
 class EasingMirrorEasingOptions:
-    """A `Easing.mirrorEasing` request."""
+    """Mirror an easing about t = 0.5 while keeping the endpoints fixed."""
     # The easing function.
     easing: Easing
     # The normalized time.
@@ -880,7 +880,7 @@ class EasingMirrorEasingOptions:
 
 @dataclass
 class EasingPingPongEasingOptions:
-    """A `Easing.pingPongEasing` request."""
+    """Run an easing forward over the first half and backward over the second."""
     # The easing function.
     easing: Easing
     # The normalized time.
@@ -888,7 +888,7 @@ class EasingPingPongEasingOptions:
 
 @dataclass
 class EasingRemapEasingOptions:
-    """A `Easing.remapEasing` request."""
+    """Evaluate a piecewise easing remap defined by segments."""
     # The piecewise remap segments.
     segments: List[EasingSegmentInput]
     # The normalized time.
@@ -896,7 +896,7 @@ class EasingRemapEasingOptions:
 
 @dataclass
 class EasingRepeatEasingOptions:
-    """A `Easing.repeatEasing` request."""
+    """Tile an easing function a number of times across normalized time."""
     # The easing function.
     easing: Easing
     # The normalized time.
@@ -906,7 +906,7 @@ class EasingRepeatEasingOptions:
 
 @dataclass
 class EasingReverseEasingOptions:
-    """A `Easing.reverseEasing` request."""
+    """Time-reverse an easing function while keeping the endpoints fixed."""
     # The easing function.
     easing: Easing
     # The normalized time.
@@ -914,7 +914,7 @@ class EasingReverseEasingOptions:
 
 @dataclass
 class EasingSampleBezierOptions:
-    """A `Easing.sampleBezier` request."""
+    """Sample a cubic-bezier easing curve into a list of values."""
     # The cubic-bezier x1 control point.
     x1: float
     # The cubic-bezier x2 control point.
@@ -928,7 +928,7 @@ class EasingSampleBezierOptions:
 
 @dataclass
 class EasingSampleEasingOptions:
-    """A `Easing.sampleEasing` request."""
+    """Sample a named easing function into a list of evenly spaced values."""
     # The easing function.
     easing: Easing
     # The sample count (default `8`).
@@ -936,7 +936,7 @@ class EasingSampleEasingOptions:
 
 @dataclass
 class EasingStaggerEasingOptions:
-    """A `Easing.staggerEasing` request."""
+    """Return the stagger offset for an element index and step."""
     # The stagger index.
     index: int
     # The stagger step.
@@ -944,7 +944,7 @@ class EasingStaggerEasingOptions:
 
 @dataclass
 class EasingStretchEasingOptions:
-    """A `Easing.stretchEasing` request."""
+    """Evaluate an easing over a subrange by remapping normalized time before applying it."""
     # The easing function.
     easing: Easing
     # The remap range start.
@@ -959,9 +959,9 @@ class EasingValueOptions:
     """A named-or-custom easing evaluation request."""
     # The normalized time in `0.0..=1.0`.
     t: float
-    # The `easing` value.
+    # A named easing (used when `cubicBezier` is absent).
     easing: Optional[Easing] = None
-    # The `cubicBezier` value.
+    # A CSS-style cubic-bezier easing.
     cubicBezier: Optional[CubicBezierEasing] = None
 
 @dataclass
@@ -997,7 +997,7 @@ class ExportOsbOptions:
     """A direct `.osb` export request from raw text."""
     # The `.osb` storyboard text to re-export.
     text: str
-    # The `exportSettings` value.
+    # Optional writer/export settings.
     exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -1011,7 +1011,7 @@ class ExportStoryboardOptions:
     """A direct `.osb` export request from a storyboard model."""
     # The storyboard model to export.
     storyboard: Storyboard
-    # The `exportSettings` value.
+    # Optional writer/export settings.
     exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -1059,7 +1059,7 @@ class FftOptions:
     path: str
     # A normalization cut-off fraction in `0..=1`.
     cutoff: Optional[float] = None
-    # The `easing` value.
+    # The easing applied across the bins.
     easing: Optional[Easing] = None
     # Number of raw FFT floating-point values (default 1024).
     floatingPointValues: Optional[int] = None
@@ -1086,10 +1086,10 @@ class FitOptions:
 
 @dataclass
 class GeneratorCameraCreateOptions:
-    """A `Generator.createCamera` request."""
+    """Create a 2D or 3D camera reference value for use in a scene."""
     # The scene dimension.
     dimension: SceneKind
-    # The `kind` value.
+    # The 3D projection kind (ignored for 2D cameras).
     kind: Optional[Camera3dKind] = None
 
 @dataclass
@@ -1112,30 +1112,30 @@ class GeneratorContextOptions:
 
 @dataclass
 class GeneratorGroupOptions:
-    """A `Generator.createGroup` request."""
+    """Create an anonymous nested child group beneath the specified parent layer or group."""
     # The parent layer or group handle.
     parent: LayerHandle
 
 @dataclass
 class GeneratorNodeCreateOptions:
-    """A `Generator.createNode` request."""
+    """Create a 2D or 3D scene node value of the requested dimension."""
     # The scene dimension.
     dimension: SceneKind
-    # The `layer` value.
+    # The osu! layer.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
 
 @dataclass
 class GeneratorSpriteCreateOptions:
-    """A `Generator.createSprite` request."""
+    """Create a 2D or 3D sprite node value of the requested dimension."""
     # The scene dimension.
     dimension: SceneKind
     # The sprite texture path.
     texturePath: str
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
-    # The `origin` value.
+    # The 2D anchor origin (used for `scene2d`).
     origin: Optional[OsbOrigin] = None
     # The 3D anchor origin id (used for `scene3d`).
     origin3d: Optional[int] = None
@@ -1149,7 +1149,7 @@ class GetFftOptions:
     magnitudes: int
     # A normalization cut-off fraction in `0..=1`.
     cutoff: Optional[float] = None
-    # The `easing` value.
+    # The easing applied across the bins.
     easing: Optional[Easing] = None
     # Number of raw FFT floating-point values (default 1024).
     floatingPointValues: Optional[int] = None
@@ -1188,9 +1188,9 @@ class GroupBoundsOptions:
     size: Vector2
     # The sample time in milliseconds.
     time: float
-    # The `bounds` value.
+    # A custom storyboard bounds rectangle (defaults to the widescreen area).
     bounds: Optional[Box2] = None
-    # The `originOffset` value.
+    # An additional origin offset in texture pixels.
     originOffset: Optional[Vector2] = None
 
 @dataclass
@@ -1238,13 +1238,13 @@ class GroupCommandOptions:
     start: Optional[Any] = None
     # The end value (scalar, point or color).
     end: Optional[Any] = None
-    # The `parameter` value.
+    # The parameter kind for a `parameter` command.
     parameter: Optional[ParameterType] = None
-    # The `cubicBezier` value.
+    # An optional CSS-style cubic-bezier custom easing.
     cubicBezier: Optional[Union[CubicBezierEasing, List[float]]] = None
-    # The `endValue` value.
+    # A typed end value (preferred over the legacy raw `end` field).
     endValue: Optional[CommandValue] = None
-    # The `startValue` value.
+    # A typed start value (preferred over the legacy raw `start` field).
     startValue: Optional[CommandValue] = None
 
 @dataclass
@@ -1252,9 +1252,9 @@ class GroupInitialStateOptions:
     """Update a group's initial transform state."""
     # The new initial additive flag.
     additive: Optional[bool] = None
-    # The `anchor` value.
+    # The new initial origin anchor offset.
     anchor: Optional[Vector2] = None
-    # The `color` value.
+    # The new initial color tint.
     color: Optional[Color4] = None
     # The new initial horizontal-flip flag.
     flipH: Optional[bool] = None
@@ -1262,11 +1262,11 @@ class GroupInitialStateOptions:
     flipV: Optional[bool] = None
     # The new initial opacity in `0..=1`.
     opacity: Optional[float] = None
-    # The `position` value.
+    # The new initial position.
     position: Optional[Vector2] = None
     # The new initial rotation in radians.
     rotation: Optional[float] = None
-    # The `scale` value.
+    # The new initial scale.
     scale: Optional[Vector2] = None
 
 @dataclass
@@ -1314,14 +1314,14 @@ storyboard area."""
 
 @dataclass
 class KeyframeAlignKeyframesOptions:
-    """A `Keyframe.alignKeyframes` request."""
+    """Snap keyframe times to a beat grid with optional offset and subdivision."""
     # The alignment beat duration.
     beat: Optional[float] = None
-    # The `channel` value.
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # The alignment offset.
     offset: Optional[float] = None
@@ -1330,28 +1330,28 @@ class KeyframeAlignKeyframesOptions:
 
 @dataclass
 class KeyframeEaseKeyframesOptions:
-    """A `Keyframe.easeKeyframes` request."""
+    """Re-ease keyframe spans by inserting intermediate samples for the requested easing."""
     # The easing function.
     easing: Easing
-    # The `channel` value.
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # The sample count.
     samples: Optional[int] = None
 
 @dataclass
 class KeyframeFlattenOptions:
-    """A `Keyframe.flatten` request."""
+    """Collapse a keyframe channel to a constant value using the chosen mode."""
     # The channel axis.
     axis: Optional[str] = None
-    # The `channel` value.
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # The flatten mode.
     mode: Optional[str] = None
@@ -1360,8 +1360,8 @@ class KeyframeFlattenOptions:
 
 @dataclass
 class KeyframeLoopKeyframesOptions:
-    """A `Keyframe.loopKeyframes` request."""
-    # The `channel` value.
+    """Repeat a keyframe channel several times, optionally ping-ponging copies."""
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
@@ -1369,7 +1369,7 @@ class KeyframeLoopKeyframesOptions:
     count: Optional[int] = None
     # The range end time.
     end: Optional[float] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # Whether repeats ping-pong.
     pingPong: Optional[bool] = None
@@ -1378,49 +1378,49 @@ class KeyframeLoopKeyframesOptions:
 
 @dataclass
 class KeyframeMergeKeyframesOptions:
-    """A `Keyframe.mergeKeyframes` request."""
+    """Blend a second keyframe channel into the first by the requested amount."""
     # The second keyframe channel.
     other: Channel2d
     # The merge amount.
     amount: Optional[float] = None
-    # The `channel` value.
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
 
 @dataclass
 class KeyframeMirrorOptions:
-    """A `Keyframe.mirror` request."""
+    """Reflect keyframe values about a pivot value."""
     # The channel axis.
     axis: Optional[str] = None
-    # The `channel` value.
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # The mirror pivot value.
     pivot: Optional[float] = None
 
 @dataclass
 class KeyframeOffsetKeyframesOptions:
-    """A `Keyframe.offsetKeyframes` request."""
-    # The `channel` value.
+    """Offset keyframe values by a scalar delta or a delta channel."""
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
     # The offset delta.
     delta: Optional[float] = None
-    # The `deltaChannel` value.
+    # A delta channel for offsetting.
     deltaChannel: Optional[Channel2d] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
 
 @dataclass
 class KeyframePulseOptions:
-    """A `Keyframe.pulse` request."""
+    """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase."""
     # The pulse amplitude.
     amplitude: Optional[float] = None
     # The pulse base value.
@@ -1436,14 +1436,14 @@ class KeyframePulseOptions:
 
 @dataclass
 class KeyframeRandomizeOptions:
-    """A `Keyframe.randomize` request."""
+    """Add seeded jitter to keyframe values within the requested range and step."""
     # The channel axis.
     axis: Optional[str] = None
-    # The `channel` value.
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # The randomization maximum.
     max: Optional[float] = None
@@ -1456,8 +1456,8 @@ class KeyframeRandomizeOptions:
 
 @dataclass
 class KeyframeRepeatKeyframesOptions:
-    """A `Keyframe.repeatKeyframes` request."""
-    # The `channel` value.
+    """Repeat a keyframe channel several times across a time span."""
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
@@ -1465,7 +1465,7 @@ class KeyframeRepeatKeyframesOptions:
     count: Optional[int] = None
     # The range end time.
     end: Optional[float] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # Whether repeats ping-pong.
     pingPong: Optional[bool] = None
@@ -1474,47 +1474,47 @@ class KeyframeRepeatKeyframesOptions:
 
 @dataclass
 class KeyframeResampleKeyframesOptions:
-    """A `Keyframe.resampleKeyframes` request."""
-    # The `channel` value.
+    """Resample a keyframe channel to a fixed time step or sample count."""
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
     # The sample count.
     count: Optional[int] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # The sample step.
     step: Optional[float] = None
 
 @dataclass
 class KeyframeReverseKeyframesOptions:
-    """A `Keyframe.reverseKeyframes` request."""
-    # The `channel` value.
+    """Reverse keyframe timing within a time range while preserving values."""
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
     # The range end time.
     end: Optional[float] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # The range start time.
     start: Optional[float] = None
 
 @dataclass
 class KeyframeScaleKeyframesOptions:
-    """A `Keyframe.scaleKeyframes` request."""
+    """Multiply keyframe values by a scaling factor."""
     # The scaling factor.
     factor: float
-    # The `channel` value.
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
 
 @dataclass
 class KeyframeScatterOptions:
-    """A `Keyframe.scatter` request."""
+    """Generate seeded scattered 3D points around a center with a spread."""
     # The point count.
     count: Optional[int] = None
     # The maximum corner.
@@ -1528,33 +1528,33 @@ class KeyframeScatterOptions:
 
 @dataclass
 class KeyframeSimplifyKeyframesOptions:
-    """A `Keyframe.simplifyKeyframes` request."""
-    # The `channel` value.
+    """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision."""
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
     # The decimal precision.
     decimals: Optional[int] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # The simplification tolerance.
     tolerance: Optional[float] = None
 
 @dataclass
 class KeyframeSmoothKeyframesOptions:
-    """A `Keyframe.smoothKeyframes` request."""
-    # The `channel` value.
+    """Smooth keyframe values with a moving-average window."""
+    # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
-    # The `kind` value.
+    # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # The smoothing window size.
     window: Optional[int] = None
 
 @dataclass
 class KeyframeStaggerOptions:
-    """A `Keyframe.stagger` request."""
+    """Return the stagger offset for an element index and step."""
     # The stagger index.
     index: int
     # The stagger step.
@@ -1565,22 +1565,24 @@ class LayerHandleOptions:
     """Create or resolve a layer by name."""
     # The layer name.
     name: str
-    # The `osbLayer` value.
+    # The standard osu! layer to assign when creating a custom layer. When
+    # omitted, standard layer names keep their matching layer and custom
+    # names default to `Foreground`.
     osbLayer: Optional[OsbLayer] = None
 
 @dataclass
 class Line2dCreateOptions:
-    """A `Line2d.create` request."""
+    """Create a 2D line node referencing a line texture with optional origin and bitmap size."""
     # The line texture path.
     texturePath: str
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # The `origin` value.
+    # The line anchor origin.
     origin: Optional[OsbOrigin] = None
 
 @dataclass
 class Line3dCreateOptions:
-    """A `Line3d.create` request."""
+    """Create a 3D line node referencing a line texture with optional origin and bitmap size."""
     # The line texture path.
     texturePath: str
     # The texture size used for scale conversion.
@@ -1630,7 +1632,7 @@ class LineIntersectOptions:
 
 @dataclass
 class LoopDetectOptions:
-    """A `Loop.detect` request."""
+    """Detect a repeating loop period in a channel or sample sequence."""
     # Maximum candidate period.
     maxPeriod: float
     # Minimum candidate period.
@@ -1650,25 +1652,25 @@ class MathOptions:
 
 @dataclass
 class Mesh2dCreateOptions:
-    """A `Mesh2d.create` request."""
+    """Create a 2D mesh node with optional texture, origin and bitmap size."""
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The `origin` value.
+    # The texture anchor origin.
     origin: Optional[OsbOrigin] = None
     # The default texture path.
     texturePath: Optional[str] = None
 
 @dataclass
 class Mesh3dCreateOptions:
-    """A `Mesh3d.create` request."""
+    """Create a 3D mesh node with optional name, texture, origin and bitmap size."""
     # A label for debugging.
     name: Optional[str] = None
 
 @dataclass
 class Node2dAddChildOptions:
-    """A `Node2d.addChild` request."""
+    """Append a child node to a 2D group node and return the updated node."""
     # The child to append.
     child: Node2dInput
     # The node to update.
@@ -1676,21 +1678,21 @@ class Node2dAddChildOptions:
 
 @dataclass
 class Node2dCreateOptions:
-    """A `Node2d.create` request."""
-    # The `layer` value.
+    """Create an empty 2D group node with an optional name and layer."""
+    # The osu! layer this node writes to.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
 
 @dataclass
 class Node2dTimeRangeOptions:
-    """A `Node2d.timeRange` request."""
+    """Return the 2D node subtree's keyframed time span."""
     # The node to inspect.
     node: Node2dInput
 
 @dataclass
 class Node3dAddChildOptions:
-    """A `Node3d.addChild` request."""
+    """Append a child node to a 3D group node and return the updated node."""
     # The child to append.
     child: Node3dInput
     # The node to update.
@@ -1699,14 +1701,14 @@ class Node3dAddChildOptions:
 @dataclass
 class Node3dCreateOptions:
     """A `Node3d.create` request: an empty group node."""
-    # The `layer` value.
+    # The osu! layer this node writes to.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
 
 @dataclass
 class Node3dTimeRangeOptions:
-    """A `Node3d.timeRange` request."""
+    """Return the 3D node subtree's keyframed time span."""
     # The node to inspect.
     node: Node3dInput
 
@@ -1747,7 +1749,7 @@ class OptimizeOptions:
     options: OptimizeOptionsInput
     # The `.osb` storyboard text.
     text: str
-    # The `exportSettings` value.
+    # Optional writer/export settings for the optimized `.osb` text.
     exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -1757,12 +1759,12 @@ class OptimizeStoryboardOptions:
     options: OptimizeOptionsInput
     # The storyboard model (`Generator.storyboard` shape).
     storyboard: Storyboard
-    # The `exportSettings` value.
+    # Optional writer/export settings for the optimized `.osb` text.
     exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
 class OrientationResolveOptions:
-    """An `Orientation.resolve` request."""
+    """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context."""
     # The projected sprite context.
     context: ProjectionContextInput
     # The orientation algorithm.
@@ -1770,7 +1772,7 @@ class OrientationResolveOptions:
 
 @dataclass
 class OriginGetOriginVectorOptions:
-    """An `Origin.getOriginVector` request."""
+    """Return an anchor origin's offset vector for an image size."""
     # The image height.
     height: float
     # The anchor origin.
@@ -1780,7 +1782,7 @@ class OriginGetOriginVectorOptions:
 
 @dataclass
 class OriginInScreenBoundsOptions:
-    """An `Origin.inScreenBounds` request."""
+    """Check whether a rotated sprite's bounds intersect the screen."""
     # The resolved origin offset.
     origin: Vector2
     # The sprite centre.
@@ -1792,7 +1794,7 @@ class OriginInScreenBoundsOptions:
 
 @dataclass
 class OriginResolveAnchor3dOptions:
-    """An `Origin.resolveAnchor3d` request."""
+    """Resolve a 3D anchor point relative to an image size and origin."""
     # The anchor offset in texture pixels.
     anchor: Vector3
     # The image height.
@@ -1804,7 +1806,7 @@ class OriginResolveAnchor3dOptions:
 
 @dataclass
 class OriginResolveAnchorOptions:
-    """An `Origin.resolveAnchor` request."""
+    """Resolve a 2D anchor point relative to an image size and origin."""
     # The anchor offset in texture pixels.
     anchor: Vector2
     # The image height.
@@ -1885,7 +1887,7 @@ class RenderShapesOptions:
     shapes: List[Shape]
     # The output file path (its extension selects the format).
     output: str
-    # The `background` value.
+    # The background colour (default transparent).
     background: Optional[RgbaColor] = None
     # Render at `n`x and downsample for anti-aliasing (default `1`).
     supersample: Optional[int] = None
@@ -1899,7 +1901,7 @@ class SampleExcludeOptions:
 @dataclass
 class SampleWriteOsbOptions:
     """Write one sample to its `.osb` text line with writer settings."""
-    # The `exportSettings` value.
+    # Optional writer/export settings.
     exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -1913,7 +1915,7 @@ class Scene2dAddChildOptions:
 @dataclass
 class Scene2dCreateNodeOptions:
     """A `Scene2d.createNode` request: an empty group node."""
-    # The `layer` value.
+    # The osu! layer this node writes to.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
@@ -1992,7 +1994,7 @@ class SimplifyOptions:
 
 @dataclass
 class Sprite3dCreateOptions:
-    """A `Sprite3d.create` request."""
+    """Create a 3D sprite node with a texture path, origin and optional additive flag."""
     # The sprite texture path.
     texturePath: str
     # Whether the sprite composites additively.
@@ -2007,9 +2009,9 @@ class SpriteBoundsOptions:
     size: Vector2
     # The sample time in milliseconds.
     time: float
-    # The `bounds` value.
+    # A custom storyboard bounds rectangle (defaults to the widescreen area).
     bounds: Optional[Box2] = None
-    # The `originOffset` value.
+    # An additional origin offset in texture pixels.
     originOffset: Optional[Vector2] = None
 
 @dataclass
@@ -2042,7 +2044,7 @@ class SpriteExcludeOptions:
 
 @dataclass
 class SpriteGenerateOptions:
-    """A `Procedural.generate` request."""
+    """Generate procedural sprite resources and return the manifest of written files."""
     # The sprite anchor in local `0..1` space.
     anchor: List[float]
     # The source bitmap size.
@@ -2061,7 +2063,7 @@ class SpriteInitialStateOptions:
     """Update a sprite's initial state, name or exclusion flag."""
     # The new initial additive flag.
     additive: Optional[bool] = None
-    # The `color` value.
+    # The new initial color.
     color: Optional[Color4] = None
     # The new command split threshold.
     commandSplitThreshold: Optional[float] = None
@@ -2075,13 +2077,13 @@ class SpriteInitialStateOptions:
     name: Optional[str] = None
     # The new initial opacity in `0..=1`.
     opacity: Optional[float] = None
-    # The `origin` value.
+    # The new anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The `position` value.
+    # The new initial position.
     position: Optional[Vector2] = None
     # The new initial rotation in radians.
     rotation: Optional[float] = None
-    # The `scale` value.
+    # The new initial scale.
     scale: Optional[Vector2] = None
     # The new texture path.
     texturePath: Optional[str] = None
@@ -2101,7 +2103,7 @@ class SpriteTimeOptions:
 @dataclass
 class SpriteWriteOsbOptions:
     """Write one sprite to its `.osb` text form with writer settings."""
-    # The `exportSettings` value.
+    # Optional writer/export settings.
     exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -2166,7 +2168,7 @@ class StrokeOptions:
 
 @dataclass
 class SubdivisionOptions:
-    """A `Subdivision.sprite` request."""
+    """Subdivide a sprite into cells across a grid for rendering or spatial indexing."""
     # The sprite anchor in local `0..1` space.
     anchor: List[float]
     # The source bitmap size.
@@ -2200,7 +2202,7 @@ class TimeOptions:
 
 @dataclass
 class TimelineAddOptions:
-    """A `Timeline.add` request."""
+    """Add a keyframe channel clip to a timeline at a start time."""
     # The channel to add as a clip.
     channel: Channel2d
     # The timeline tree.
@@ -2210,45 +2212,45 @@ class TimelineAddOptions:
 
 @dataclass
 class TimelineAllClipsOptions:
-    """A `Timeline.allClips` request."""
+    """Return every clip in a timeline tree in shared time coordinates."""
     # The timeline tree.
     timeline: TimelineTree
 
 @dataclass
 class TimelineChildCountOptions:
-    """A `Timeline.childCount` request."""
+    """Return the number of direct child timelines."""
     # The timeline tree.
     timeline: TimelineTree
 
 @dataclass
 class TimelineClipCountOptions:
-    """A `Timeline.clipCount` request."""
+    """Return the total number of clips across a timeline tree."""
     # The timeline tree.
     timeline: TimelineTree
 
 @dataclass
 class TimelineDurationOptions:
-    """A `Timeline.duration` request."""
+    """Return a timeline tree's latest clip end time."""
     # The timeline tree.
     timeline: TimelineTree
 
 @dataclass
 class TimelineFlushOptions:
-    """A `Timeline.flush` request."""
+    """Flatten a timeline tree and resolve every clip to absolute time."""
     # The timeline tree.
     timeline: TimelineTree
 
 @dataclass
 class TimelineGroupOptions:
-    """A `Timeline.group` request."""
+    """Add a child timeline group and return the updated timeline."""
     # The timeline tree.
     timeline: TimelineTree
-    # The `child` value.
+    # The child timeline to group.
     child: Optional[TimelineTree] = None
 
 @dataclass
 class TimelineMergeOptions:
-    """A `Timeline.merge` request."""
+    """Overlay another timeline's clips and children onto a timeline."""
     # The other timeline.
     other: TimelineTree
     # The timeline tree.
@@ -2256,7 +2258,7 @@ class TimelineMergeOptions:
 
 @dataclass
 class TimelineRepeatOptions:
-    """A `Timeline.repeat` request."""
+    """Tile a timeline several times, optionally ping-ponging alternate copies."""
     # The timeline tree.
     timeline: TimelineTree
     # The repeat count.
@@ -2266,7 +2268,7 @@ class TimelineRepeatOptions:
 
 @dataclass
 class TimelineReverseOptions:
-    """A `Timeline.reverse` request."""
+    """Reverse a timeline in time about a start and end time."""
     # The timeline tree.
     timeline: TimelineTree
     # The range end.
@@ -2276,7 +2278,7 @@ class TimelineReverseOptions:
 
 @dataclass
 class TimelineScaleOptions:
-    """A `Timeline.scale` request."""
+    """Scale a timeline in time about an anchor by a factor."""
     # The scaling factor.
     factor: float
     # The timeline tree.
@@ -2286,7 +2288,7 @@ class TimelineScaleOptions:
 
 @dataclass
 class TimelineShiftOptions:
-    """A `Timeline.shift` request."""
+    """Shift a timeline and its children by a delta in milliseconds."""
     # The shift delta.
     delta: float
     # The timeline tree.
@@ -2294,7 +2296,7 @@ class TimelineShiftOptions:
 
 @dataclass
 class TimelineSliceOptions:
-    """A `Timeline.slice` request."""
+    """Extract a sub-timeline over a time range and rebase it to zero."""
     # The slice start.
     start: float
     # The timeline tree.
@@ -2304,7 +2306,7 @@ class TimelineSliceOptions:
 
 @dataclass
 class TimelineStaggerOptions:
-    """A `Timeline.stagger` request."""
+    """Offset each clip in a timeline by an index times a step."""
     # The stagger step.
     step: float
     # The timeline tree.
@@ -2312,7 +2314,7 @@ class TimelineStaggerOptions:
 
 @dataclass
 class TimelineTimeRangeOptions:
-    """A `Timeline.timeRange` request."""
+    """Return a timeline's occupied start and end time, or null when empty."""
     # The timeline tree.
     timeline: TimelineTree
 
@@ -2340,17 +2342,17 @@ class TimingTickSpanOptions:
 
 @dataclass
 class Triangle2dCreateOptions:
-    """A `Triangle2d.create` request."""
+    """Create a 2D triangle node with optional texture, origin and bitmap size."""
     # The triangle texture path.
     texturePath: str
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # The `origin` value.
+    # The triangle anchor origin.
     origin: Optional[OsbOrigin] = None
 
 @dataclass
 class Triangle3dCreateOptions:
-    """A `Triangle3d.create` request."""
+    """Create a 3D triangle node with optional texture, origin and bitmap size."""
     # The triangle texture path.
     texturePath: str
     # The texture size used for scale conversion.

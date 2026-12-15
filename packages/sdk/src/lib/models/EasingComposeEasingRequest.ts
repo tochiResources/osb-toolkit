@@ -22,7 +22,7 @@ import {
 } from './Easing';
 
 /**
- * A `Easing.composeEasing` request.
+ * Compose two easing functions as outer(inner(t)).
  * @export
  * @interface EasingComposeEasingRequest
  */

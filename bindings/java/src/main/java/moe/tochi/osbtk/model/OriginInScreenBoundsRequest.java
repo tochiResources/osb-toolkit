@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * An &#x60;Origin.inScreenBounds&#x60; request.
+ * Check whether a rotated sprite&#39;s bounds intersect the screen.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class OriginInScreenBoundsRequest {

@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeReverseKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeReverseKeyframesRequest{}
 
-// KeyframeReverseKeyframesRequest A `Keyframe.reverseKeyframes` request.
+// KeyframeReverseKeyframesRequest Reverse keyframe timing within a time range while preserving values.
 type KeyframeReverseKeyframesRequest struct {
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`

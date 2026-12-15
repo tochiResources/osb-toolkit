@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// GeneratorNodeCreateRequest : A `Generator.createNode` request.
+/// GeneratorNodeCreateRequest : Create a 2D or 3D scene node value of the requested dimension.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GeneratorNodeCreateRequest {
     /// The scene dimension.
@@ -36,7 +36,7 @@ pub struct GeneratorNodeCreateRequest {
 }
 
 impl GeneratorNodeCreateRequest {
-    /// A `Generator.createNode` request.
+    /// Create a 2D or 3D scene node value of the requested dimension.
     pub fn new(dimension: models::SceneKind) -> GeneratorNodeCreateRequest {
         GeneratorNodeCreateRequest {
             dimension,

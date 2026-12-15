@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.apply` request.
+ * Apply a named color operation to a single color.
  */
 public final class ColorApplyOptions {
     /**
@@ -32,7 +32,7 @@ public final class ColorApplyOptions {
      */
     public final String op;
     /**
-     * The `other` value.
+     * The second color for `mix`.
      */
     public final Color4 other;
     /**
@@ -40,7 +40,7 @@ public final class ColorApplyOptions {
      */
     public final String space;
     /**
-     * The component value.
+     * The numeric component operand for the color operation.
      */
     public final Double value;
     /**
@@ -134,7 +134,7 @@ public final class ColorApplyOptions {
         }
 
         /**
-         * The `other` value.
+         * The second color for `mix`.
          */
         public Builder other(Color4 value) {
             this.other = value;
@@ -150,7 +150,7 @@ public final class ColorApplyOptions {
         }
 
         /**
-         * The component value.
+         * The numeric component operand for the color operation.
          */
         public Builder value(Double value) {
             this.value = value;

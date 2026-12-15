@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.offset` request.
+ * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
  * @export
  * @interface ColorOffsetRequest
  */

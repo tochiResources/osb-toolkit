@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Color.fromSpace` request.
+ * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
  */
 public final class ColorFromSpaceOptions {
     /**

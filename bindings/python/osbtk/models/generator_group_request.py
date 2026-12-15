@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class GeneratorGroupRequest(BaseModel):
     """
-    A `Generator.createGroup` request.
+    Create an anonymous nested child group beneath the specified parent layer or group.
     """ # noqa: E501
     parent: LayerHandle = Field(description="The parent layer or group handle.")
     __properties: ClassVar[List[str]] = ["parent"]

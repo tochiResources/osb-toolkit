@@ -47,7 +47,7 @@ class Easing:
             y2: The cubic-bezier y2 control point.
 
         Returns:
-            The Easing.amplifyBezier helper result
+            The amplified cubic-bezier easing value at `t`
         """
         ...
 
@@ -64,7 +64,7 @@ class Easing:
             amount: The amplification amount (default `2`).
 
         Returns:
-            The Easing.amplifyBezier helper result
+            The amplified cubic-bezier easing value at `t`
         """
         ...
 
@@ -73,10 +73,10 @@ class Easing:
         """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
-            options: A `Easing.amplifyBezier` request.
+            options: Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Returns:
-            The Easing.amplifyBezier helper result
+            The amplified cubic-bezier easing value at `t`
         """
         ...
 
@@ -84,7 +84,7 @@ class Easing:
         """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Returns:
-            The Easing.amplifyBezier helper result
+            The amplified cubic-bezier easing value at `t`
         """
         options = args[0] if args and isinstance(args[0], EasingAmplifyBezierOptions) else EasingAmplifyBezierOptions(*args, **kwargs)
         return self._api.amplify_bezier(EasingAmplifyBezierRequest(**to_kwargs(options))).value
@@ -99,7 +99,7 @@ class Easing:
             t: The normalized time.
 
         Returns:
-            The Easing.amplifyEasing helper result
+            The amplified easing value
         """
         ...
 
@@ -108,10 +108,10 @@ class Easing:
         """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
-            options: A `Easing.amplifyEasing` request.
+            options: Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Returns:
-            The Easing.amplifyEasing helper result
+            The amplified easing value
         """
         ...
 
@@ -119,7 +119,7 @@ class Easing:
         """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Returns:
-            The Easing.amplifyEasing helper result
+            The amplified easing value
         """
         options = args[0] if args and isinstance(args[0], EasingAmplifyEasingOptions) else EasingAmplifyEasingOptions(*args, **kwargs)
         return self._api.amplify_easing(EasingAmplifyEasingRequest(**to_kwargs(options))).value
@@ -136,7 +136,7 @@ class Easing:
             y2: The cubic-bezier y2 control point.
 
         Returns:
-            The Easing.bezierValue helper result
+            The cubic-bezier easing value at `t`
         """
         ...
 
@@ -145,10 +145,10 @@ class Easing:
         """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
-            options: A `Easing.bezierValue` request.
+            options: Evaluate a cubic-bezier easing curve at normalized time t.
 
         Returns:
-            The Easing.bezierValue helper result
+            The cubic-bezier easing value at `t`
         """
         ...
 
@@ -156,7 +156,7 @@ class Easing:
         """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Returns:
-            The Easing.bezierValue helper result
+            The cubic-bezier easing value at `t`
         """
         options = args[0] if args and isinstance(args[0], EasingBezierValueOptions) else EasingBezierValueOptions(*args, **kwargs)
         return self._api.bezier_value(EasingBezierValueRequest(**to_kwargs(options))).value
@@ -171,7 +171,7 @@ class Easing:
             t: The normalized time.
 
         Returns:
-            The Easing.blendEasing helper result
+            The blended easing value
         """
         ...
 
@@ -186,7 +186,7 @@ class Easing:
             amount: The blend amount (default `0.5`).
 
         Returns:
-            The Easing.blendEasing helper result
+            The blended easing value
         """
         ...
 
@@ -195,10 +195,10 @@ class Easing:
         """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
-            options: A `Easing.blendEasing` request.
+            options: Blend the outputs of two easing functions by an amount in 0..1.
 
         Returns:
-            The Easing.blendEasing helper result
+            The blended easing value
         """
         ...
 
@@ -206,7 +206,7 @@ class Easing:
         """Blend the outputs of two easing functions by an amount in 0..1.
 
         Returns:
-            The Easing.blendEasing helper result
+            The blended easing value
         """
         options = args[0] if args and isinstance(args[0], EasingBlendEasingOptions) else EasingBlendEasingOptions(*args, **kwargs)
         return self._api.blend_easing(EasingBlendEasingRequest(**to_kwargs(options))).value
@@ -219,7 +219,7 @@ class Easing:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
 
         Returns:
-            The easing helper result
+            The scalar easing value or sample list returned by the invoked easing helper
         """
         ...
 
@@ -232,7 +232,7 @@ class Easing:
             input: The helper's input (a keyframe channel, a command list, or its parameters).
 
         Returns:
-            The easing helper result
+            The scalar easing value or sample list returned by the invoked easing helper
         """
         ...
 
@@ -244,7 +244,7 @@ class Easing:
             options: A motion-graphics helper call: a helper `name` plus its input.
 
         Returns:
-            The easing helper result
+            The scalar easing value or sample list returned by the invoked easing helper
         """
         ...
 
@@ -252,7 +252,7 @@ class Easing:
         """Dispatch a raw easing helper by name.
 
         Returns:
-            The easing helper result
+            The scalar easing value or sample list returned by the invoked easing helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
         return self._api.call(HelperRequest(**to_kwargs(options))).value
@@ -267,7 +267,7 @@ class Easing:
             t: The normalized time.
 
         Returns:
-            The Easing.composeEasing helper result
+            The composed easing value
         """
         ...
 
@@ -276,10 +276,10 @@ class Easing:
         """Compose two easing functions as outer(inner(t)).
 
         Args:
-            options: A `Easing.composeEasing` request.
+            options: Compose two easing functions as outer(inner(t)).
 
         Returns:
-            The Easing.composeEasing helper result
+            The composed easing value
         """
         ...
 
@@ -287,7 +287,7 @@ class Easing:
         """Compose two easing functions as outer(inner(t)).
 
         Returns:
-            The Easing.composeEasing helper result
+            The composed easing value
         """
         options = args[0] if args and isinstance(args[0], EasingComposeEasingOptions) else EasingComposeEasingOptions(*args, **kwargs)
         return self._api.compose_easing(EasingComposeEasingRequest(**to_kwargs(options))).value
@@ -301,7 +301,7 @@ class Easing:
             t: The normalized time.
 
         Returns:
-            The Easing.mirrorEasing helper result
+            The mirrored easing value
         """
         ...
 
@@ -310,10 +310,10 @@ class Easing:
         """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
-            options: A `Easing.mirrorEasing` request.
+            options: Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Returns:
-            The Easing.mirrorEasing helper result
+            The mirrored easing value
         """
         ...
 
@@ -321,7 +321,7 @@ class Easing:
         """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Returns:
-            The Easing.mirrorEasing helper result
+            The mirrored easing value
         """
         options = args[0] if args and isinstance(args[0], EasingMirrorEasingOptions) else EasingMirrorEasingOptions(*args, **kwargs)
         return self._api.mirror_easing(EasingMirrorEasingRequest(**to_kwargs(options))).value
@@ -335,7 +335,7 @@ class Easing:
             t: The normalized time.
 
         Returns:
-            The Easing.pingPongEasing helper result
+            The ping-ponged easing value
         """
         ...
 
@@ -344,10 +344,10 @@ class Easing:
         """Run an easing forward over the first half and backward over the second.
 
         Args:
-            options: A `Easing.pingPongEasing` request.
+            options: Run an easing forward over the first half and backward over the second.
 
         Returns:
-            The Easing.pingPongEasing helper result
+            The ping-ponged easing value
         """
         ...
 
@@ -355,7 +355,7 @@ class Easing:
         """Run an easing forward over the first half and backward over the second.
 
         Returns:
-            The Easing.pingPongEasing helper result
+            The ping-ponged easing value
         """
         options = args[0] if args and isinstance(args[0], EasingPingPongEasingOptions) else EasingPingPongEasingOptions(*args, **kwargs)
         return self._api.ping_pong_easing(EasingPingPongEasingRequest(**to_kwargs(options))).value
@@ -369,7 +369,7 @@ class Easing:
             t: The normalized time.
 
         Returns:
-            The Easing.remapEasing helper result
+            The remapped easing value
         """
         ...
 
@@ -378,10 +378,10 @@ class Easing:
         """Evaluate a piecewise easing remap defined by segments.
 
         Args:
-            options: A `Easing.remapEasing` request.
+            options: Evaluate a piecewise easing remap defined by segments.
 
         Returns:
-            The Easing.remapEasing helper result
+            The remapped easing value
         """
         ...
 
@@ -389,7 +389,7 @@ class Easing:
         """Evaluate a piecewise easing remap defined by segments.
 
         Returns:
-            The Easing.remapEasing helper result
+            The remapped easing value
         """
         options = args[0] if args and isinstance(args[0], EasingRemapEasingOptions) else EasingRemapEasingOptions(*args, **kwargs)
         return self._api.remap_easing(EasingRemapEasingRequest(**to_kwargs(options))).value
@@ -403,7 +403,7 @@ class Easing:
             t: The normalized time.
 
         Returns:
-            The Easing.repeatEasing helper result
+            The repeated easing value
         """
         ...
 
@@ -417,7 +417,7 @@ class Easing:
             count: The repeat count (default `2`).
 
         Returns:
-            The Easing.repeatEasing helper result
+            The repeated easing value
         """
         ...
 
@@ -426,10 +426,10 @@ class Easing:
         """Tile an easing function a number of times across normalized time.
 
         Args:
-            options: A `Easing.repeatEasing` request.
+            options: Tile an easing function a number of times across normalized time.
 
         Returns:
-            The Easing.repeatEasing helper result
+            The repeated easing value
         """
         ...
 
@@ -437,7 +437,7 @@ class Easing:
         """Tile an easing function a number of times across normalized time.
 
         Returns:
-            The Easing.repeatEasing helper result
+            The repeated easing value
         """
         options = args[0] if args and isinstance(args[0], EasingRepeatEasingOptions) else EasingRepeatEasingOptions(*args, **kwargs)
         return self._api.repeat_easing(EasingRepeatEasingRequest(**to_kwargs(options))).value
@@ -451,7 +451,7 @@ class Easing:
             t: The normalized time.
 
         Returns:
-            The Easing.reverseEasing helper result
+            The time-reversed easing value
         """
         ...
 
@@ -460,10 +460,10 @@ class Easing:
         """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
-            options: A `Easing.reverseEasing` request.
+            options: Time-reverse an easing function while keeping the endpoints fixed.
 
         Returns:
-            The Easing.reverseEasing helper result
+            The time-reversed easing value
         """
         ...
 
@@ -471,7 +471,7 @@ class Easing:
         """Time-reverse an easing function while keeping the endpoints fixed.
 
         Returns:
-            The Easing.reverseEasing helper result
+            The time-reversed easing value
         """
         options = args[0] if args and isinstance(args[0], EasingReverseEasingOptions) else EasingReverseEasingOptions(*args, **kwargs)
         return self._api.reverse_easing(EasingReverseEasingRequest(**to_kwargs(options))).value
@@ -487,7 +487,7 @@ class Easing:
             y2: The cubic-bezier y2 control point.
 
         Returns:
-            The Easing.sampleBezier helper result
+            The evenly spaced cubic-bezier samples
         """
         ...
 
@@ -503,7 +503,7 @@ class Easing:
             count: The sample count (default `8`).
 
         Returns:
-            The Easing.sampleBezier helper result
+            The evenly spaced cubic-bezier samples
         """
         ...
 
@@ -512,10 +512,10 @@ class Easing:
         """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
-            options: A `Easing.sampleBezier` request.
+            options: Sample a cubic-bezier easing curve into a list of values.
 
         Returns:
-            The Easing.sampleBezier helper result
+            The evenly spaced cubic-bezier samples
         """
         ...
 
@@ -523,7 +523,7 @@ class Easing:
         """Sample a cubic-bezier easing curve into a list of values.
 
         Returns:
-            The Easing.sampleBezier helper result
+            The evenly spaced cubic-bezier samples
         """
         options = args[0] if args and isinstance(args[0], EasingSampleBezierOptions) else EasingSampleBezierOptions(*args, **kwargs)
         return self._api.sample_bezier(EasingSampleBezierRequest(**to_kwargs(options))).value
@@ -536,7 +536,7 @@ class Easing:
             easing: The easing function.
 
         Returns:
-            The Easing.sampleEasing helper result
+            The evenly spaced easing samples
         """
         ...
 
@@ -549,7 +549,7 @@ class Easing:
             count: The sample count (default `8`).
 
         Returns:
-            The Easing.sampleEasing helper result
+            The evenly spaced easing samples
         """
         ...
 
@@ -558,10 +558,10 @@ class Easing:
         """Sample a named easing function into a list of evenly spaced values.
 
         Args:
-            options: A `Easing.sampleEasing` request.
+            options: Sample a named easing function into a list of evenly spaced values.
 
         Returns:
-            The Easing.sampleEasing helper result
+            The evenly spaced easing samples
         """
         ...
 
@@ -569,7 +569,7 @@ class Easing:
         """Sample a named easing function into a list of evenly spaced values.
 
         Returns:
-            The Easing.sampleEasing helper result
+            The evenly spaced easing samples
         """
         options = args[0] if args and isinstance(args[0], EasingSampleEasingOptions) else EasingSampleEasingOptions(*args, **kwargs)
         return self._api.sample_easing(EasingSampleEasingRequest(**to_kwargs(options))).value
@@ -583,7 +583,7 @@ class Easing:
             step: The stagger step.
 
         Returns:
-            The Easing.staggerEasing helper result
+            The stagger offset in milliseconds
         """
         ...
 
@@ -592,10 +592,10 @@ class Easing:
         """Return the stagger offset for an element index and step.
 
         Args:
-            options: A `Easing.staggerEasing` request.
+            options: Return the stagger offset for an element index and step.
 
         Returns:
-            The Easing.staggerEasing helper result
+            The stagger offset in milliseconds
         """
         ...
 
@@ -603,7 +603,7 @@ class Easing:
         """Return the stagger offset for an element index and step.
 
         Returns:
-            The Easing.staggerEasing helper result
+            The stagger offset in milliseconds
         """
         options = args[0] if args and isinstance(args[0], EasingStaggerEasingOptions) else EasingStaggerEasingOptions(*args, **kwargs)
         return self._api.stagger_easing(EasingStaggerEasingRequest(**to_kwargs(options))).value
@@ -619,7 +619,7 @@ class Easing:
             to: The remap range end.
 
         Returns:
-            The Easing.stretchEasing helper result
+            The eased value over the remapped subrange
         """
         ...
 
@@ -628,10 +628,10 @@ class Easing:
         """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
-            options: A `Easing.stretchEasing` request.
+            options: Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Returns:
-            The Easing.stretchEasing helper result
+            The eased value over the remapped subrange
         """
         ...
 
@@ -639,7 +639,7 @@ class Easing:
         """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Returns:
-            The Easing.stretchEasing helper result
+            The eased value over the remapped subrange
         """
         options = args[0] if args and isinstance(args[0], EasingStretchEasingOptions) else EasingStretchEasingOptions(*args, **kwargs)
         return self._api.stretch_easing(EasingStretchEasingRequest(**to_kwargs(options))).value

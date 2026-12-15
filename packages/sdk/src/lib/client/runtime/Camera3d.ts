@@ -33,7 +33,7 @@ export class Camera3d {
     /**
      * Create an empty 3D camera value of the requested kind.
      *
-     * @param kind The `kind` value.
+     * @param kind The camera projection (default perspective).
      *
      * @returns A new 3D camera value
      */
@@ -41,7 +41,7 @@ export class Camera3d {
     /**
      * Create an empty 3D camera value of the requested kind.
      *
-     * @param options A `Camera3d.create` request.
+     * @param options Create an empty 3D camera value of the requested kind.
      *
      * @returns A new 3D camera value
      */
@@ -49,7 +49,7 @@ export class Camera3d {
     /**
      * Create an empty 3D camera value of the requested kind.
      *
-     * @param options A `Camera3d.create` request.
+     * @param options Create an empty 3D camera value of the requested kind.
      *
      * @returns A new 3D camera value
      */
@@ -72,7 +72,7 @@ export class Camera3d {
     /**
      * Linearize a normalized device depth value through the camera's clip planes.
      *
-     * @param options A `Camera3d.linearizeZ` request.
+     * @param options Linearize a normalized device depth value through the camera's clip planes.
      *
      * @returns The linearized depth
      */
@@ -80,7 +80,7 @@ export class Camera3d {
     /**
      * Linearize a normalized device depth value through the camera's clip planes.
      *
-     * @param options A `Camera3d.linearizeZ` request.
+     * @param options Linearize a normalized device depth value through the camera's clip planes.
      *
      * @returns The linearized depth
      */
@@ -103,7 +103,7 @@ export class Camera3d {
     /**
      * Evaluate the camera's near/far distance fade opacity at a depth.
      *
-     * @param options A `Camera3d.opacityAt` request.
+     * @param options Evaluate the camera's near/far distance fade opacity at a depth.
      *
      * @returns The distance fade opacity
      */
@@ -111,7 +111,7 @@ export class Camera3d {
     /**
      * Evaluate the camera's near/far distance fade opacity at a depth.
      *
-     * @param options A `Camera3d.opacityAt` request.
+     * @param options Evaluate the camera's near/far distance fade opacity at a depth.
      *
      * @returns The distance fade opacity
      */
@@ -166,7 +166,7 @@ export class Camera3d {
     /**
      * Project a 3D point through the camera into screen-space x, y, depth and w.
      *
-     * @param options A `Camera3d.toScreenSpace` request.
+     * @param options Project a 3D point through the camera into screen-space x, y, depth and w.
      *
      * @returns The projected screen-space point `(x, y, depth, w)`
      */
@@ -174,7 +174,7 @@ export class Camera3d {
     /**
      * Project a 3D point through the camera into screen-space x, y, depth and w.
      *
-     * @param options A `Camera3d.toScreenSpace` request.
+     * @param options Project a 3D point through the camera into screen-space x, y, depth and w.
      *
      * @returns The projected screen-space point `(x, y, depth, w)`
      */

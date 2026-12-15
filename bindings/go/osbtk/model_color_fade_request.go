@@ -19,7 +19,7 @@ import (
 // checks if the ColorFadeRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorFadeRequest{}
 
-// ColorFadeRequest A `Color.fade` request.
+// ColorFadeRequest Set a color's alpha channel to the given alpha value.
 type ColorFadeRequest struct {
 	// The target alpha.
 	Alpha float64 `json:"alpha"`

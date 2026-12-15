@@ -129,7 +129,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The dependency was registered for host watching </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call addDependencyCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
@@ -198,7 +198,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The dependency was registered for host watching </td><td>  -  </td></tr>
      </table>
      */
     public OkResult addDependency(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
@@ -216,7 +216,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The dependency was registered for host watching </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _addDependencyWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
@@ -236,7 +236,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The dependency was registered for host watching </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call addDependencyAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -723,7 +723,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The storyboard snapshot was recorded for rollback </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call beginTransactionCall(final ApiCallback _callback) throws ApiException {
@@ -785,7 +785,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The storyboard snapshot was recorded for rollback </td><td>  -  </td></tr>
      </table>
      */
     public OkResult beginTransaction() throws ApiException {
@@ -802,7 +802,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The storyboard snapshot was recorded for rollback </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _beginTransactionWithHttpInfo() throws ApiException {
@@ -821,7 +821,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The storyboard snapshot was recorded for rollback </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call beginTransactionAsync(final ApiCallback<OkResult> _callback) throws ApiException {
@@ -1573,7 +1573,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created group handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createGroupCall(@javax.annotation.Nonnull GeneratorGroupRequest generatorGroupRequest, final ApiCallback _callback) throws ApiException {
@@ -1642,7 +1642,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created group handle </td><td>  -  </td></tr>
      </table>
      */
     public LayerHandle createGroup(@javax.annotation.Nonnull GeneratorGroupRequest generatorGroupRequest) throws ApiException {
@@ -1660,7 +1660,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created group handle </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<LayerHandle> _createGroupWithHttpInfo(@javax.annotation.Nonnull GeneratorGroupRequest generatorGroupRequest) throws ApiException {
@@ -1680,7 +1680,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created group handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createGroupAsync(@javax.annotation.Nonnull GeneratorGroupRequest generatorGroupRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
@@ -1700,7 +1700,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created layer handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createLayerCall(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback _callback) throws ApiException {
@@ -1769,7 +1769,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created layer handle </td><td>  -  </td></tr>
      </table>
      */
     public LayerHandle createLayer(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest) throws ApiException {
@@ -1787,7 +1787,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created layer handle </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<LayerHandle> _createLayerWithHttpInfo(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest) throws ApiException {
@@ -1807,7 +1807,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created layer handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createLayerAsync(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
@@ -3468,7 +3468,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved layer handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getLayerCall(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback _callback) throws ApiException {
@@ -3537,7 +3537,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved layer handle </td><td>  -  </td></tr>
      </table>
      */
     public LayerHandle getLayer(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest) throws ApiException {
@@ -3555,7 +3555,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved layer handle </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<LayerHandle> _getLayerWithHttpInfo(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest) throws ApiException {
@@ -3575,7 +3575,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved layer handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getLayerAsync(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
@@ -4220,7 +4220,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved layer handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call layerHandleCall(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback _callback) throws ApiException {
@@ -4289,7 +4289,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved layer handle </td><td>  -  </td></tr>
      </table>
      */
     public LayerHandle layerHandle(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest) throws ApiException {
@@ -4307,7 +4307,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved layer handle </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<LayerHandle> _layerHandleWithHttpInfo(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest) throws ApiException {
@@ -4327,7 +4327,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved layer handle </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call layerHandleAsync(@javax.annotation.Nonnull LayerHandleRequest layerHandleRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
@@ -4855,7 +4855,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The line was appended to the generator log </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call logCall(@javax.annotation.Nonnull TextRequest textRequest, final ApiCallback _callback) throws ApiException {
@@ -4924,7 +4924,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The line was appended to the generator log </td><td>  -  </td></tr>
      </table>
      */
     public OkResult log(@javax.annotation.Nonnull TextRequest textRequest) throws ApiException {
@@ -4942,7 +4942,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The line was appended to the generator log </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _logWithHttpInfo(@javax.annotation.Nonnull TextRequest textRequest) throws ApiException {
@@ -4962,7 +4962,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The line was appended to the generator log </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call logAsync(@javax.annotation.Nonnull TextRequest textRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -6095,7 +6095,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The generator log text was replaced </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setLogCall(@javax.annotation.Nonnull TextRequest textRequest, final ApiCallback _callback) throws ApiException {
@@ -6164,7 +6164,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The generator log text was replaced </td><td>  -  </td></tr>
      </table>
      */
     public OkResult setLog(@javax.annotation.Nonnull TextRequest textRequest) throws ApiException {
@@ -6182,7 +6182,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The generator log text was replaced </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _setLogWithHttpInfo(@javax.annotation.Nonnull TextRequest textRequest) throws ApiException {
@@ -6202,7 +6202,7 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The generator log text was replaced </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setLogAsync(@javax.annotation.Nonnull TextRequest textRequest, final ApiCallback<OkResult> _callback) throws ApiException {

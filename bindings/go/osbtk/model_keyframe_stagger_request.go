@@ -19,7 +19,7 @@ import (
 // checks if the KeyframeStaggerRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeStaggerRequest{}
 
-// KeyframeStaggerRequest A `Keyframe.stagger` request.
+// KeyframeStaggerRequest Return the stagger offset for an element index and step.
 type KeyframeStaggerRequest struct {
 	// The stagger index.
 	Index int32 `json:"index"`

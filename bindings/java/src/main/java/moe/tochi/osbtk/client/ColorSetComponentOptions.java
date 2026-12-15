@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.setComponent` request.
+ * Replace one component of a color in the chosen color space.
  */
 public final class ColorSetComponentOptions {
     /**

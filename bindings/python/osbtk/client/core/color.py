@@ -62,7 +62,7 @@ class Color:
             degrees: The hue rotation in degrees.
 
         Returns:
-            The Color.adjustHue helper result
+            The color with its HSL hue rotated
         """
         ...
 
@@ -71,10 +71,10 @@ class Color:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
-            options: A `Color.adjustHue` request.
+            options: Rotate a color's HSL hue by the given angle in degrees.
 
         Returns:
-            The Color.adjustHue helper result
+            The color with its HSL hue rotated
         """
         ...
 
@@ -82,7 +82,7 @@ class Color:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Returns:
-            The Color.adjustHue helper result
+            The color with its HSL hue rotated
         """
         options = args[0] if args and isinstance(args[0], ColorAdjustHueOptions) else ColorAdjustHueOptions(*args, **kwargs)
         return self._api.adjust_hue(ColorAdjustHueRequest(**to_kwargs(options))).value
@@ -96,7 +96,7 @@ class Color:
             op: The named color operation.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         ...
 
@@ -110,7 +110,7 @@ class Color:
             alpha: The target alpha.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         ...
 
@@ -125,7 +125,7 @@ class Color:
             amount: The operation amount.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         ...
 
@@ -141,7 +141,7 @@ class Color:
             component: The component index.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         ...
 
@@ -158,7 +158,7 @@ class Color:
             degrees: The hue rotation in degrees.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         ...
 
@@ -173,10 +173,10 @@ class Color:
             amount: The operation amount.
             component: The component index.
             degrees: The hue rotation in degrees.
-            other: The `other` value.
+            other: The second color for `mix`.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         ...
 
@@ -191,11 +191,11 @@ class Color:
             amount: The operation amount.
             component: The component index.
             degrees: The hue rotation in degrees.
-            other: The `other` value.
+            other: The second color for `mix`.
             space: The color space.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         ...
 
@@ -210,12 +210,12 @@ class Color:
             amount: The operation amount.
             component: The component index.
             degrees: The hue rotation in degrees.
-            other: The `other` value.
+            other: The second color for `mix`.
             space: The color space.
-            value: The component value.
+            value: The numeric component operand for the color operation.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         ...
 
@@ -230,13 +230,13 @@ class Color:
             amount: The operation amount.
             component: The component index.
             degrees: The hue rotation in degrees.
-            other: The `other` value.
+            other: The second color for `mix`.
             space: The color space.
-            value: The component value.
+            value: The numeric component operand for the color operation.
             weight: The mixing weight.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         ...
 
@@ -245,10 +245,10 @@ class Color:
         """Apply a named color operation to a single color.
 
         Args:
-            options: A `Color.apply` request.
+            options: Apply a named color operation to a single color.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         ...
 
@@ -256,7 +256,7 @@ class Color:
         """Apply a named color operation to a single color.
 
         Returns:
-            The Color.apply helper result
+            The color after applying the named operation
         """
         options = args[0] if args and isinstance(args[0], ColorApplyOptions) else ColorApplyOptions(*args, **kwargs)
         return self._api.apply(ColorApplyRequest(**to_kwargs(options))).value
@@ -270,7 +270,7 @@ class Color:
             op: The named color operation.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         ...
 
@@ -284,7 +284,7 @@ class Color:
             alpha: The target alpha.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         ...
 
@@ -299,7 +299,7 @@ class Color:
             amount: The operation amount.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         ...
 
@@ -315,7 +315,7 @@ class Color:
             component: The component index.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         ...
 
@@ -332,7 +332,7 @@ class Color:
             degrees: The hue rotation in degrees.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         ...
 
@@ -347,10 +347,10 @@ class Color:
             amount: The operation amount.
             component: The component index.
             degrees: The hue rotation in degrees.
-            other: The `other` value.
+            other: The second color for `mix`.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         ...
 
@@ -365,11 +365,11 @@ class Color:
             amount: The operation amount.
             component: The component index.
             degrees: The hue rotation in degrees.
-            other: The `other` value.
+            other: The second color for `mix`.
             space: The color space.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         ...
 
@@ -384,12 +384,12 @@ class Color:
             amount: The operation amount.
             component: The component index.
             degrees: The hue rotation in degrees.
-            other: The `other` value.
+            other: The second color for `mix`.
             space: The color space.
-            value: The component value.
+            value: The numeric component operand applied to each channel keyframe.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         ...
 
@@ -404,13 +404,13 @@ class Color:
             amount: The operation amount.
             component: The component index.
             degrees: The hue rotation in degrees.
-            other: The `other` value.
+            other: The second color for `mix`.
             space: The color space.
-            value: The component value.
+            value: The numeric component operand applied to each channel keyframe.
             weight: The mixing weight.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         ...
 
@@ -419,10 +419,10 @@ class Color:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
-            options: A `Color.applyChannel` request.
+            options: Apply a named color operation to every keyframe in a color channel.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         ...
 
@@ -430,7 +430,7 @@ class Color:
         """Apply a named color operation to every keyframe in a color channel.
 
         Returns:
-            The Color.applyChannel helper result
+            The color channel after applying the named operation to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorApplyChannelOptions) else ColorApplyChannelOptions(*args, **kwargs)
         return self._api.apply_channel(ColorApplyChannelRequest(**to_kwargs(options))).value
@@ -443,7 +443,7 @@ class Color:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
 
         Returns:
-            The color helper result
+            The color, color channel, or component tuple returned by the invoked color helper
         """
         ...
 
@@ -456,7 +456,7 @@ class Color:
             input: The helper's input (a keyframe channel, a command list, or its parameters).
 
         Returns:
-            The color helper result
+            The color, color channel, or component tuple returned by the invoked color helper
         """
         ...
 
@@ -468,7 +468,7 @@ class Color:
             options: A motion-graphics helper call: a helper `name` plus its input.
 
         Returns:
-            The color helper result
+            The color, color channel, or component tuple returned by the invoked color helper
         """
         ...
 
@@ -476,7 +476,7 @@ class Color:
         """Dispatch a raw color helper by name.
 
         Returns:
-            The color helper result
+            The color, color channel, or component tuple returned by the invoked color helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
         return self._api.call(HelperRequest(**to_kwargs(options))).value
@@ -489,7 +489,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.complement helper result
+            The complementary color, 180 degrees around the hue wheel
         """
         ...
 
@@ -498,10 +498,10 @@ class Color:
         """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
-            options: A `Color.complement` request.
+            options: Return the color with its HSL hue rotated by 180 degrees.
 
         Returns:
-            The Color.complement helper result
+            The complementary color, 180 degrees around the hue wheel
         """
         ...
 
@@ -509,7 +509,7 @@ class Color:
         """Return the color with its HSL hue rotated by 180 degrees.
 
         Returns:
-            The Color.complement helper result
+            The complementary color, 180 degrees around the hue wheel
         """
         options = args[0] if args and isinstance(args[0], ColorComplementOptions) else ColorComplementOptions(*args, **kwargs)
         return self._api.complement(ColorComplementRequest(**to_kwargs(options))).value
@@ -523,7 +523,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.darken helper result
+            The color with its HSL lightness reduced
         """
         ...
 
@@ -532,10 +532,10 @@ class Color:
         """Reduce a color's HSL lightness by the given amount.
 
         Args:
-            options: A `Color.darken` request.
+            options: Reduce a color's HSL lightness by the given amount.
 
         Returns:
-            The Color.darken helper result
+            The color with its HSL lightness reduced
         """
         ...
 
@@ -543,7 +543,7 @@ class Color:
         """Reduce a color's HSL lightness by the given amount.
 
         Returns:
-            The Color.darken helper result
+            The color with its HSL lightness reduced
         """
         options = args[0] if args and isinstance(args[0], ColorDarkenOptions) else ColorDarkenOptions(*args, **kwargs)
         return self._api.darken(ColorDarkenRequest(**to_kwargs(options))).value
@@ -557,7 +557,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.desaturate helper result
+            The color with its HSL saturation reduced
         """
         ...
 
@@ -566,10 +566,10 @@ class Color:
         """Reduce a color's HSL saturation by the given amount.
 
         Args:
-            options: A `Color.desaturate` request.
+            options: Reduce a color's HSL saturation by the given amount.
 
         Returns:
-            The Color.desaturate helper result
+            The color with its HSL saturation reduced
         """
         ...
 
@@ -577,7 +577,7 @@ class Color:
         """Reduce a color's HSL saturation by the given amount.
 
         Returns:
-            The Color.desaturate helper result
+            The color with its HSL saturation reduced
         """
         options = args[0] if args and isinstance(args[0], ColorDesaturateOptions) else ColorDesaturateOptions(*args, **kwargs)
         return self._api.desaturate(ColorDesaturateRequest(**to_kwargs(options))).value
@@ -591,7 +591,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.fade helper result
+            The color with alpha set to the requested value
         """
         ...
 
@@ -600,10 +600,10 @@ class Color:
         """Set a color's alpha channel to the given alpha value.
 
         Args:
-            options: A `Color.fade` request.
+            options: Set a color's alpha channel to the given alpha value.
 
         Returns:
-            The Color.fade helper result
+            The color with alpha set to the requested value
         """
         ...
 
@@ -611,7 +611,7 @@ class Color:
         """Set a color's alpha channel to the given alpha value.
 
         Returns:
-            The Color.fade helper result
+            The color with alpha set to the requested value
         """
         options = args[0] if args and isinstance(args[0], ColorFadeOptions) else ColorFadeOptions(*args, **kwargs)
         return self._api.fade(ColorFadeRequest(**to_kwargs(options))).value
@@ -625,7 +625,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.fadeIn helper result
+            The color with raised alpha
         """
         ...
 
@@ -634,10 +634,10 @@ class Color:
         """Raise a color's alpha channel by the given amount.
 
         Args:
-            options: A `Color.fadeIn` request.
+            options: Raise a color's alpha channel by the given amount.
 
         Returns:
-            The Color.fadeIn helper result
+            The color with raised alpha
         """
         ...
 
@@ -645,7 +645,7 @@ class Color:
         """Raise a color's alpha channel by the given amount.
 
         Returns:
-            The Color.fadeIn helper result
+            The color with raised alpha
         """
         options = args[0] if args and isinstance(args[0], ColorFadeInOptions) else ColorFadeInOptions(*args, **kwargs)
         return self._api.fade_in(ColorFadeInRequest(**to_kwargs(options))).value
@@ -659,7 +659,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.fadeOut helper result
+            The color with lowered alpha
         """
         ...
 
@@ -668,10 +668,10 @@ class Color:
         """Lower a color's alpha channel by the given amount.
 
         Args:
-            options: A `Color.fadeOut` request.
+            options: Lower a color's alpha channel by the given amount.
 
         Returns:
-            The Color.fadeOut helper result
+            The color with lowered alpha
         """
         ...
 
@@ -679,7 +679,7 @@ class Color:
         """Lower a color's alpha channel by the given amount.
 
         Returns:
-            The Color.fadeOut helper result
+            The color with lowered alpha
         """
         options = args[0] if args and isinstance(args[0], ColorFadeOutOptions) else ColorFadeOutOptions(*args, **kwargs)
         return self._api.fade_out(ColorFadeOutRequest(**to_kwargs(options))).value
@@ -692,7 +692,7 @@ class Color:
             value: The color components in the source space.
 
         Returns:
-            The Color.fromSpace helper result
+            The color converted from the requested color space
         """
         ...
 
@@ -705,7 +705,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.fromSpace helper result
+            The color converted from the requested color space
         """
         ...
 
@@ -714,10 +714,10 @@ class Color:
         """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
-            options: A `Color.fromSpace` request.
+            options: Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Returns:
-            The Color.fromSpace helper result
+            The color converted from the requested color space
         """
         ...
 
@@ -725,7 +725,7 @@ class Color:
         """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Returns:
-            The Color.fromSpace helper result
+            The color converted from the requested color space
         """
         options = args[0] if args and isinstance(args[0], ColorFromSpaceOptions) else ColorFromSpaceOptions(*args, **kwargs)
         return self._api.from_space(ColorFromSpaceRequest(**to_kwargs(options))).value
@@ -739,7 +739,7 @@ class Color:
             t: The sample time.
 
         Returns:
-            The Color.gradient helper result
+            The color sampled from the gradient at the requested time
         """
         ...
 
@@ -753,7 +753,7 @@ class Color:
             repeat: Whether the gradient repeats.
 
         Returns:
-            The Color.gradient helper result
+            The color sampled from the gradient at the requested time
         """
         ...
 
@@ -768,7 +768,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.gradient helper result
+            The color sampled from the gradient at the requested time
         """
         ...
 
@@ -777,10 +777,10 @@ class Color:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
-            options: A `Color.gradient` request.
+            options: Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Returns:
-            The Color.gradient helper result
+            The color sampled from the gradient at the requested time
         """
         ...
 
@@ -788,7 +788,7 @@ class Color:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Returns:
-            The Color.gradient helper result
+            The color sampled from the gradient at the requested time
         """
         options = args[0] if args and isinstance(args[0], ColorGradientOptions) else ColorGradientOptions(*args, **kwargs)
         return self._api.gradient(ColorGradientRequest(**to_kwargs(options))).value
@@ -801,7 +801,7 @@ class Color:
             stops: The gradient stops.
 
         Returns:
-            The Color.gradientChannel helper result
+            The color channel sampled from the gradient over the requested range
         """
         ...
 
@@ -814,7 +814,7 @@ class Color:
             count: The sample count (default `16`).
 
         Returns:
-            The Color.gradientChannel helper result
+            The color channel sampled from the gradient over the requested range
         """
         ...
 
@@ -828,7 +828,7 @@ class Color:
             end: The range end.
 
         Returns:
-            The Color.gradientChannel helper result
+            The color channel sampled from the gradient over the requested range
         """
         ...
 
@@ -843,7 +843,7 @@ class Color:
             repeat: Whether the gradient repeats.
 
         Returns:
-            The Color.gradientChannel helper result
+            The color channel sampled from the gradient over the requested range
         """
         ...
 
@@ -859,7 +859,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.gradientChannel helper result
+            The color channel sampled from the gradient over the requested range
         """
         ...
 
@@ -876,7 +876,7 @@ class Color:
             start: The range start.
 
         Returns:
-            The Color.gradientChannel helper result
+            The color channel sampled from the gradient over the requested range
         """
         ...
 
@@ -885,10 +885,10 @@ class Color:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
-            options: A `Color.gradientChannel` request.
+            options: Build a color keyframe channel by sampling a gradient across a time range.
 
         Returns:
-            The Color.gradientChannel helper result
+            The color channel sampled from the gradient over the requested range
         """
         ...
 
@@ -896,7 +896,7 @@ class Color:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Returns:
-            The Color.gradientChannel helper result
+            The color channel sampled from the gradient over the requested range
         """
         options = args[0] if args and isinstance(args[0], ColorGradientChannelOptions) else ColorGradientChannelOptions(*args, **kwargs)
         return self._api.gradient_channel(ColorGradientChannelRequest(**to_kwargs(options))).value
@@ -909,7 +909,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.grayscale helper result
+            The color with HSL saturation removed
         """
         ...
 
@@ -918,10 +918,10 @@ class Color:
         """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
-            options: A `Color.grayscale` request.
+            options: Drop HSL saturation to zero while preserving lightness and alpha.
 
         Returns:
-            The Color.grayscale helper result
+            The color with HSL saturation removed
         """
         ...
 
@@ -929,7 +929,7 @@ class Color:
         """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Returns:
-            The Color.grayscale helper result
+            The color with HSL saturation removed
         """
         options = args[0] if args and isinstance(args[0], ColorGrayscaleOptions) else ColorGrayscaleOptions(*args, **kwargs)
         return self._api.grayscale(ColorGrayscaleRequest(**to_kwargs(options))).value
@@ -942,7 +942,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.invert helper result
+            The color with RGB channels inverted
         """
         ...
 
@@ -951,10 +951,10 @@ class Color:
         """Invert RGB channels while keeping alpha unchanged.
 
         Args:
-            options: A `Color.invert` request.
+            options: Invert RGB channels while keeping alpha unchanged.
 
         Returns:
-            The Color.invert helper result
+            The color with RGB channels inverted
         """
         ...
 
@@ -962,7 +962,7 @@ class Color:
         """Invert RGB channels while keeping alpha unchanged.
 
         Returns:
-            The Color.invert helper result
+            The color with RGB channels inverted
         """
         options = args[0] if args and isinstance(args[0], ColorInvertOptions) else ColorInvertOptions(*args, **kwargs)
         return self._api.invert(ColorInvertRequest(**to_kwargs(options))).value
@@ -976,7 +976,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.lighten helper result
+            The color with its HSL lightness raised
         """
         ...
 
@@ -985,10 +985,10 @@ class Color:
         """Raise a color's HSL lightness by the given amount.
 
         Args:
-            options: A `Color.lighten` request.
+            options: Raise a color's HSL lightness by the given amount.
 
         Returns:
-            The Color.lighten helper result
+            The color with its HSL lightness raised
         """
         ...
 
@@ -996,7 +996,7 @@ class Color:
         """Raise a color's HSL lightness by the given amount.
 
         Returns:
-            The Color.lighten helper result
+            The color with its HSL lightness raised
         """
         options = args[0] if args and isinstance(args[0], ColorLightenOptions) else ColorLightenOptions(*args, **kwargs)
         return self._api.lighten(ColorLightenRequest(**to_kwargs(options))).value
@@ -1010,7 +1010,7 @@ class Color:
             other: The second color.
 
         Returns:
-            The Color.mix helper result
+            The blended color
         """
         ...
 
@@ -1024,7 +1024,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.mix helper result
+            The blended color
         """
         ...
 
@@ -1039,7 +1039,7 @@ class Color:
             weight: The mixing weight (default `0.5`).
 
         Returns:
-            The Color.mix helper result
+            The blended color
         """
         ...
 
@@ -1048,10 +1048,10 @@ class Color:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
-            options: A `Color.mix` request.
+            options: Blend two colors using a weighted mix that accounts for alpha.
 
         Returns:
-            The Color.mix helper result
+            The blended color
         """
         ...
 
@@ -1059,7 +1059,7 @@ class Color:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Returns:
-            The Color.mix helper result
+            The blended color
         """
         options = args[0] if args and isinstance(args[0], ColorMixOptions) else ColorMixOptions(*args, **kwargs)
         return self._api.mix(ColorMixRequest(**to_kwargs(options))).value
@@ -1073,7 +1073,7 @@ class Color:
             delta: The per-component delta.
 
         Returns:
-            The Color.offset helper result
+            The color with the component delta applied
         """
         ...
 
@@ -1087,7 +1087,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.offset helper result
+            The color with the component delta applied
         """
         ...
 
@@ -1096,10 +1096,10 @@ class Color:
         """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
-            options: A `Color.offset` request.
+            options: Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Returns:
-            The Color.offset helper result
+            The color with the component delta applied
         """
         ...
 
@@ -1107,7 +1107,7 @@ class Color:
         """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Returns:
-            The Color.offset helper result
+            The color with the component delta applied
         """
         options = args[0] if args and isinstance(args[0], ColorOffsetOptions) else ColorOffsetOptions(*args, **kwargs)
         return self._api.offset(ColorOffsetRequest(**to_kwargs(options))).value
@@ -1121,7 +1121,7 @@ class Color:
             delta: The per-component delta.
 
         Returns:
-            The Color.offsetChannel helper result
+            The color channel with the delta applied to every keyframe
         """
         ...
 
@@ -1135,7 +1135,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.offsetChannel helper result
+            The color channel with the delta applied to every keyframe
         """
         ...
 
@@ -1144,10 +1144,10 @@ class Color:
         """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
-            options: A `Color.offsetChannel` request.
+            options: Offset every keyframe in a color channel by a per-component delta.
 
         Returns:
-            The Color.offsetChannel helper result
+            The color channel with the delta applied to every keyframe
         """
         ...
 
@@ -1155,7 +1155,7 @@ class Color:
         """Offset every keyframe in a color channel by a per-component delta.
 
         Returns:
-            The Color.offsetChannel helper result
+            The color channel with the delta applied to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorOffsetChannelOptions) else ColorOffsetChannelOptions(*args, **kwargs)
         return self._api.offset_channel(ColorOffsetChannelRequest(**to_kwargs(options))).value
@@ -1169,7 +1169,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.opacify helper result
+            The color with increased alpha
         """
         ...
 
@@ -1178,10 +1178,10 @@ class Color:
         """Increase a color's alpha channel by the given amount.
 
         Args:
-            options: A `Color.opacify` request.
+            options: Increase a color's alpha channel by the given amount.
 
         Returns:
-            The Color.opacify helper result
+            The color with increased alpha
         """
         ...
 
@@ -1189,7 +1189,7 @@ class Color:
         """Increase a color's alpha channel by the given amount.
 
         Returns:
-            The Color.opacify helper result
+            The color with increased alpha
         """
         options = args[0] if args and isinstance(args[0], ColorOpacifyOptions) else ColorOpacifyOptions(*args, **kwargs)
         return self._api.opacify(ColorOpacifyRequest(**to_kwargs(options))).value
@@ -1202,7 +1202,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.randomize helper result
+            The color with seeded jitter applied
         """
         ...
 
@@ -1215,7 +1215,7 @@ class Color:
             max: The maximum component offset.
 
         Returns:
-            The Color.randomize helper result
+            The color with seeded jitter applied
         """
         ...
 
@@ -1229,7 +1229,7 @@ class Color:
             min: The minimum component offset.
 
         Returns:
-            The Color.randomize helper result
+            The color with seeded jitter applied
         """
         ...
 
@@ -1244,7 +1244,7 @@ class Color:
             seed: The deterministic randomization seed.
 
         Returns:
-            The Color.randomize helper result
+            The color with seeded jitter applied
         """
         ...
 
@@ -1260,7 +1260,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.randomize helper result
+            The color with seeded jitter applied
         """
         ...
 
@@ -1269,10 +1269,10 @@ class Color:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
-            options: A `Color.randomize` request.
+            options: Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Returns:
-            The Color.randomize helper result
+            The color with seeded jitter applied
         """
         ...
 
@@ -1280,7 +1280,7 @@ class Color:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Returns:
-            The Color.randomize helper result
+            The color with seeded jitter applied
         """
         options = args[0] if args and isinstance(args[0], ColorRandomizeOptions) else ColorRandomizeOptions(*args, **kwargs)
         return self._api.randomize(ColorRandomizeRequest(**to_kwargs(options))).value
@@ -1293,7 +1293,7 @@ class Color:
             channel: The color keyframe channel.
 
         Returns:
-            The Color.randomizeChannel helper result
+            The color channel with seeded jitter applied to every keyframe
         """
         ...
 
@@ -1306,7 +1306,7 @@ class Color:
             max: The maximum component offset.
 
         Returns:
-            The Color.randomizeChannel helper result
+            The color channel with seeded jitter applied to every keyframe
         """
         ...
 
@@ -1320,7 +1320,7 @@ class Color:
             min: The minimum component offset.
 
         Returns:
-            The Color.randomizeChannel helper result
+            The color channel with seeded jitter applied to every keyframe
         """
         ...
 
@@ -1335,7 +1335,7 @@ class Color:
             seed: The deterministic randomization seed.
 
         Returns:
-            The Color.randomizeChannel helper result
+            The color channel with seeded jitter applied to every keyframe
         """
         ...
 
@@ -1351,7 +1351,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.randomizeChannel helper result
+            The color channel with seeded jitter applied to every keyframe
         """
         ...
 
@@ -1360,10 +1360,10 @@ class Color:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
-            options: A `Color.randomizeChannel` request.
+            options: Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Returns:
-            The Color.randomizeChannel helper result
+            The color channel with seeded jitter applied to every keyframe
         """
         ...
 
@@ -1371,7 +1371,7 @@ class Color:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Returns:
-            The Color.randomizeChannel helper result
+            The color channel with seeded jitter applied to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorRandomizeChannelOptions) else ColorRandomizeChannelOptions(*args, **kwargs)
         return self._api.randomize_channel(ColorRandomizeChannelRequest(**to_kwargs(options))).value
@@ -1385,7 +1385,7 @@ class Color:
             degrees: The hue rotation in degrees.
 
         Returns:
-            The Color.rotateHue helper result
+            The color with its HSL hue rotated
         """
         ...
 
@@ -1394,10 +1394,10 @@ class Color:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
-            options: A `Color.rotateHue` request.
+            options: Rotate a color's HSL hue by the given angle in degrees.
 
         Returns:
-            The Color.rotateHue helper result
+            The color with its HSL hue rotated
         """
         ...
 
@@ -1405,7 +1405,7 @@ class Color:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Returns:
-            The Color.rotateHue helper result
+            The color with its HSL hue rotated
         """
         options = args[0] if args and isinstance(args[0], ColorRotateHueOptions) else ColorRotateHueOptions(*args, **kwargs)
         return self._api.rotate_hue(ColorRotateHueRequest(**to_kwargs(options))).value
@@ -1419,7 +1419,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.saturate helper result
+            The color with its HSL saturation raised
         """
         ...
 
@@ -1428,10 +1428,10 @@ class Color:
         """Raise a color's HSL saturation by the given amount.
 
         Args:
-            options: A `Color.saturate` request.
+            options: Raise a color's HSL saturation by the given amount.
 
         Returns:
-            The Color.saturate helper result
+            The color with its HSL saturation raised
         """
         ...
 
@@ -1439,7 +1439,7 @@ class Color:
         """Raise a color's HSL saturation by the given amount.
 
         Returns:
-            The Color.saturate helper result
+            The color with its HSL saturation raised
         """
         options = args[0] if args and isinstance(args[0], ColorSaturateOptions) else ColorSaturateOptions(*args, **kwargs)
         return self._api.saturate(ColorSaturateRequest(**to_kwargs(options))).value
@@ -1453,7 +1453,7 @@ class Color:
             factor: The per-component factor.
 
         Returns:
-            The Color.scale helper result
+            The color with the component factors applied
         """
         ...
 
@@ -1467,7 +1467,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.scale helper result
+            The color with the component factors applied
         """
         ...
 
@@ -1476,10 +1476,10 @@ class Color:
         """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
-            options: A `Color.scale` request.
+            options: Multiply a color's components by a per-component factor in the chosen color space.
 
         Returns:
-            The Color.scale helper result
+            The color with the component factors applied
         """
         ...
 
@@ -1487,7 +1487,7 @@ class Color:
         """Multiply a color's components by a per-component factor in the chosen color space.
 
         Returns:
-            The Color.scale helper result
+            The color with the component factors applied
         """
         options = args[0] if args and isinstance(args[0], ColorScaleOptions) else ColorScaleOptions(*args, **kwargs)
         return self._api.scale(ColorScaleRequest(**to_kwargs(options))).value
@@ -1501,7 +1501,7 @@ class Color:
             factor: The per-component factor.
 
         Returns:
-            The Color.scaleChannel helper result
+            The color channel with the factors applied to every keyframe
         """
         ...
 
@@ -1515,7 +1515,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.scaleChannel helper result
+            The color channel with the factors applied to every keyframe
         """
         ...
 
@@ -1524,10 +1524,10 @@ class Color:
         """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
-            options: A `Color.scaleChannel` request.
+            options: Multiply every keyframe of a color channel by a per-component factor.
 
         Returns:
-            The Color.scaleChannel helper result
+            The color channel with the factors applied to every keyframe
         """
         ...
 
@@ -1535,7 +1535,7 @@ class Color:
         """Multiply every keyframe of a color channel by a per-component factor.
 
         Returns:
-            The Color.scaleChannel helper result
+            The color channel with the factors applied to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorScaleChannelOptions) else ColorScaleChannelOptions(*args, **kwargs)
         return self._api.scale_channel(ColorScaleChannelRequest(**to_kwargs(options))).value
@@ -1550,7 +1550,7 @@ class Color:
             value: The new component value.
 
         Returns:
-            The Color.setComponent helper result
+            The color with the selected component replaced
         """
         ...
 
@@ -1565,7 +1565,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.setComponent helper result
+            The color with the selected component replaced
         """
         ...
 
@@ -1574,10 +1574,10 @@ class Color:
         """Replace one component of a color in the chosen color space.
 
         Args:
-            options: A `Color.setComponent` request.
+            options: Replace one component of a color in the chosen color space.
 
         Returns:
-            The Color.setComponent helper result
+            The color with the selected component replaced
         """
         ...
 
@@ -1585,7 +1585,7 @@ class Color:
         """Replace one component of a color in the chosen color space.
 
         Returns:
-            The Color.setComponent helper result
+            The color with the selected component replaced
         """
         options = args[0] if args and isinstance(args[0], ColorSetComponentOptions) else ColorSetComponentOptions(*args, **kwargs)
         return self._api.set_component(ColorSetComponentRequest(**to_kwargs(options))).value
@@ -1598,7 +1598,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.shade helper result
+            The color mixed toward black
         """
         ...
 
@@ -1611,7 +1611,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.shade helper result
+            The color mixed toward black
         """
         ...
 
@@ -1625,7 +1625,7 @@ class Color:
             weight: The shade weight (default `0.5`).
 
         Returns:
-            The Color.shade helper result
+            The color mixed toward black
         """
         ...
 
@@ -1634,10 +1634,10 @@ class Color:
         """Mix a color toward black by the given weight.
 
         Args:
-            options: A `Color.shade` request.
+            options: Mix a color toward black by the given weight.
 
         Returns:
-            The Color.shade helper result
+            The color mixed toward black
         """
         ...
 
@@ -1645,7 +1645,7 @@ class Color:
         """Mix a color toward black by the given weight.
 
         Returns:
-            The Color.shade helper result
+            The color mixed toward black
         """
         options = args[0] if args and isinstance(args[0], ColorShadeOptions) else ColorShadeOptions(*args, **kwargs)
         return self._api.shade(ColorShadeRequest(**to_kwargs(options))).value
@@ -1658,7 +1658,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.tint helper result
+            The color mixed toward white
         """
         ...
 
@@ -1671,7 +1671,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.tint helper result
+            The color mixed toward white
         """
         ...
 
@@ -1685,7 +1685,7 @@ class Color:
             weight: The tint weight (default `0.5`).
 
         Returns:
-            The Color.tint helper result
+            The color mixed toward white
         """
         ...
 
@@ -1694,10 +1694,10 @@ class Color:
         """Mix a color toward white by the given weight.
 
         Args:
-            options: A `Color.tint` request.
+            options: Mix a color toward white by the given weight.
 
         Returns:
-            The Color.tint helper result
+            The color mixed toward white
         """
         ...
 
@@ -1705,7 +1705,7 @@ class Color:
         """Mix a color toward white by the given weight.
 
         Returns:
-            The Color.tint helper result
+            The color mixed toward white
         """
         options = args[0] if args and isinstance(args[0], ColorTintOptions) else ColorTintOptions(*args, **kwargs)
         return self._api.tint(ColorTintRequest(**to_kwargs(options))).value
@@ -1718,7 +1718,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.toSpace helper result
+            The color components in the requested color space
         """
         ...
 
@@ -1731,7 +1731,7 @@ class Color:
             space: The color space (default `rgb`).
 
         Returns:
-            The Color.toSpace helper result
+            The color components in the requested color space
         """
         ...
 
@@ -1740,10 +1740,10 @@ class Color:
         """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
-            options: A `Color.toSpace` request.
+            options: Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Returns:
-            The Color.toSpace helper result
+            The color components in the requested color space
         """
         ...
 
@@ -1751,7 +1751,7 @@ class Color:
         """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Returns:
-            The Color.toSpace helper result
+            The color components in the requested color space
         """
         options = args[0] if args and isinstance(args[0], ColorToSpaceOptions) else ColorToSpaceOptions(*args, **kwargs)
         return self._api.to_space(ColorToSpaceRequest(**to_kwargs(options))).value
@@ -1765,7 +1765,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.transparentize helper result
+            The color with decreased alpha
         """
         ...
 
@@ -1774,10 +1774,10 @@ class Color:
         """Decrease a color's alpha channel by the given amount.
 
         Args:
-            options: A `Color.transparentize` request.
+            options: Decrease a color's alpha channel by the given amount.
 
         Returns:
-            The Color.transparentize helper result
+            The color with decreased alpha
         """
         ...
 
@@ -1785,7 +1785,7 @@ class Color:
         """Decrease a color's alpha channel by the given amount.
 
         Returns:
-            The Color.transparentize helper result
+            The color with decreased alpha
         """
         options = args[0] if args and isinstance(args[0], ColorTransparentizeOptions) else ColorTransparentizeOptions(*args, **kwargs)
         return self._api.transparentize(ColorTransparentizeRequest(**to_kwargs(options))).value
@@ -1799,7 +1799,7 @@ class Color:
             color: The input color.
 
         Returns:
-            The Color.withAlpha helper result
+            The color with alpha set to the requested value
         """
         ...
 
@@ -1808,10 +1808,10 @@ class Color:
         """Return a color with its alpha channel set to the given value.
 
         Args:
-            options: A `Color.withAlpha` request.
+            options: Return a color with its alpha channel set to the given value.
 
         Returns:
-            The Color.withAlpha helper result
+            The color with alpha set to the requested value
         """
         ...
 
@@ -1819,7 +1819,7 @@ class Color:
         """Return a color with its alpha channel set to the given value.
 
         Returns:
-            The Color.withAlpha helper result
+            The color with alpha set to the requested value
         """
         options = args[0] if args and isinstance(args[0], ColorWithAlphaOptions) else ColorWithAlphaOptions(*args, **kwargs)
         return self._api.with_alpha(ColorWithAlphaRequest(**to_kwargs(options))).value

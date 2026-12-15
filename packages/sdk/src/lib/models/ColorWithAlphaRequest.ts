@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.withAlpha` request.
+ * Return a color with its alpha channel set to the given value.
  * @export
  * @interface ColorWithAlphaRequest
  */

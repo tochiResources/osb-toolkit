@@ -117,7 +117,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.adjustHue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL hue rotated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adjustHueCall(@javax.annotation.Nonnull ColorAdjustHueRequest colorAdjustHueRequest, final ApiCallback _callback) throws ApiException {
@@ -186,7 +186,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.adjustHue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL hue rotated </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult adjustHue(@javax.annotation.Nonnull ColorAdjustHueRequest colorAdjustHueRequest) throws ApiException {
@@ -204,7 +204,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.adjustHue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL hue rotated </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _adjustHueWithHttpInfo(@javax.annotation.Nonnull ColorAdjustHueRequest colorAdjustHueRequest) throws ApiException {
@@ -224,7 +224,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.adjustHue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL hue rotated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adjustHueAsync(@javax.annotation.Nonnull ColorAdjustHueRequest colorAdjustHueRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -244,7 +244,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.apply helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color after applying the named operation </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call applyCall(@javax.annotation.Nonnull ColorApplyRequest colorApplyRequest, final ApiCallback _callback) throws ApiException {
@@ -313,7 +313,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.apply helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color after applying the named operation </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult apply(@javax.annotation.Nonnull ColorApplyRequest colorApplyRequest) throws ApiException {
@@ -331,7 +331,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.apply helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color after applying the named operation </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _applyWithHttpInfo(@javax.annotation.Nonnull ColorApplyRequest colorApplyRequest) throws ApiException {
@@ -351,7 +351,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.apply helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color after applying the named operation </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call applyAsync(@javax.annotation.Nonnull ColorApplyRequest colorApplyRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -371,7 +371,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.applyChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel after applying the named operation to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call applyChannelCall(@javax.annotation.Nonnull ColorApplyChannelRequest colorApplyChannelRequest, final ApiCallback _callback) throws ApiException {
@@ -440,7 +440,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.applyChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel after applying the named operation to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public ChannelResult applyChannel(@javax.annotation.Nonnull ColorApplyChannelRequest colorApplyChannelRequest) throws ApiException {
@@ -458,7 +458,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.applyChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel after applying the named operation to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ChannelResult> _applyChannelWithHttpInfo(@javax.annotation.Nonnull ColorApplyChannelRequest colorApplyChannelRequest) throws ApiException {
@@ -478,7 +478,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.applyChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel after applying the named operation to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call applyChannelAsync(@javax.annotation.Nonnull ColorApplyChannelRequest colorApplyChannelRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
@@ -498,7 +498,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The color helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color, color channel, or component tuple returned by the invoked color helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callCall(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback _callback) throws ApiException {
@@ -567,7 +567,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The color helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color, color channel, or component tuple returned by the invoked color helper </td><td>  -  </td></tr>
      </table>
      */
     public HelperResult call(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -585,7 +585,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The color helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color, color channel, or component tuple returned by the invoked color helper </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<HelperResult> _callWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -605,7 +605,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The color helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color, color channel, or component tuple returned by the invoked color helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
@@ -625,7 +625,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.complement helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The complementary color, 180 degrees around the hue wheel </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call complementCall(@javax.annotation.Nonnull ColorComplementRequest colorComplementRequest, final ApiCallback _callback) throws ApiException {
@@ -694,7 +694,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.complement helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The complementary color, 180 degrees around the hue wheel </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult complement(@javax.annotation.Nonnull ColorComplementRequest colorComplementRequest) throws ApiException {
@@ -712,7 +712,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.complement helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The complementary color, 180 degrees around the hue wheel </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _complementWithHttpInfo(@javax.annotation.Nonnull ColorComplementRequest colorComplementRequest) throws ApiException {
@@ -732,7 +732,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.complement helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The complementary color, 180 degrees around the hue wheel </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call complementAsync(@javax.annotation.Nonnull ColorComplementRequest colorComplementRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -752,7 +752,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.darken helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL lightness reduced </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call darkenCall(@javax.annotation.Nonnull ColorDarkenRequest colorDarkenRequest, final ApiCallback _callback) throws ApiException {
@@ -821,7 +821,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.darken helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL lightness reduced </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult darken(@javax.annotation.Nonnull ColorDarkenRequest colorDarkenRequest) throws ApiException {
@@ -839,7 +839,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.darken helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL lightness reduced </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _darkenWithHttpInfo(@javax.annotation.Nonnull ColorDarkenRequest colorDarkenRequest) throws ApiException {
@@ -859,7 +859,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.darken helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL lightness reduced </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call darkenAsync(@javax.annotation.Nonnull ColorDarkenRequest colorDarkenRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -879,7 +879,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.desaturate helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL saturation reduced </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call desaturateCall(@javax.annotation.Nonnull ColorDesaturateRequest colorDesaturateRequest, final ApiCallback _callback) throws ApiException {
@@ -948,7 +948,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.desaturate helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL saturation reduced </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult desaturate(@javax.annotation.Nonnull ColorDesaturateRequest colorDesaturateRequest) throws ApiException {
@@ -966,7 +966,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.desaturate helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL saturation reduced </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _desaturateWithHttpInfo(@javax.annotation.Nonnull ColorDesaturateRequest colorDesaturateRequest) throws ApiException {
@@ -986,7 +986,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.desaturate helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL saturation reduced </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call desaturateAsync(@javax.annotation.Nonnull ColorDesaturateRequest colorDesaturateRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -1006,7 +1006,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fade helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with alpha set to the requested value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call fadeCall(@javax.annotation.Nonnull ColorFadeRequest colorFadeRequest, final ApiCallback _callback) throws ApiException {
@@ -1075,7 +1075,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fade helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with alpha set to the requested value </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult fade(@javax.annotation.Nonnull ColorFadeRequest colorFadeRequest) throws ApiException {
@@ -1093,7 +1093,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fade helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with alpha set to the requested value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _fadeWithHttpInfo(@javax.annotation.Nonnull ColorFadeRequest colorFadeRequest) throws ApiException {
@@ -1113,7 +1113,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fade helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with alpha set to the requested value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call fadeAsync(@javax.annotation.Nonnull ColorFadeRequest colorFadeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -1133,7 +1133,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fadeIn helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with raised alpha </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call fadeInCall(@javax.annotation.Nonnull ColorFadeInRequest colorFadeInRequest, final ApiCallback _callback) throws ApiException {
@@ -1202,7 +1202,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fadeIn helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with raised alpha </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult fadeIn(@javax.annotation.Nonnull ColorFadeInRequest colorFadeInRequest) throws ApiException {
@@ -1220,7 +1220,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fadeIn helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with raised alpha </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _fadeInWithHttpInfo(@javax.annotation.Nonnull ColorFadeInRequest colorFadeInRequest) throws ApiException {
@@ -1240,7 +1240,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fadeIn helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with raised alpha </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call fadeInAsync(@javax.annotation.Nonnull ColorFadeInRequest colorFadeInRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -1260,7 +1260,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fadeOut helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with lowered alpha </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call fadeOutCall(@javax.annotation.Nonnull ColorFadeOutRequest colorFadeOutRequest, final ApiCallback _callback) throws ApiException {
@@ -1329,7 +1329,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fadeOut helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with lowered alpha </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult fadeOut(@javax.annotation.Nonnull ColorFadeOutRequest colorFadeOutRequest) throws ApiException {
@@ -1347,7 +1347,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fadeOut helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with lowered alpha </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _fadeOutWithHttpInfo(@javax.annotation.Nonnull ColorFadeOutRequest colorFadeOutRequest) throws ApiException {
@@ -1367,7 +1367,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fadeOut helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with lowered alpha </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call fadeOutAsync(@javax.annotation.Nonnull ColorFadeOutRequest colorFadeOutRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -1387,7 +1387,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fromSpace helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color converted from the requested color space </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call fromSpaceCall(@javax.annotation.Nonnull ColorFromSpaceRequest colorFromSpaceRequest, final ApiCallback _callback) throws ApiException {
@@ -1456,7 +1456,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fromSpace helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color converted from the requested color space </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult fromSpace(@javax.annotation.Nonnull ColorFromSpaceRequest colorFromSpaceRequest) throws ApiException {
@@ -1474,7 +1474,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fromSpace helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color converted from the requested color space </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _fromSpaceWithHttpInfo(@javax.annotation.Nonnull ColorFromSpaceRequest colorFromSpaceRequest) throws ApiException {
@@ -1494,7 +1494,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.fromSpace helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color converted from the requested color space </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call fromSpaceAsync(@javax.annotation.Nonnull ColorFromSpaceRequest colorFromSpaceRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -1514,7 +1514,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.gradient helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color sampled from the gradient at the requested time </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call gradientCall(@javax.annotation.Nonnull ColorGradientRequest colorGradientRequest, final ApiCallback _callback) throws ApiException {
@@ -1583,7 +1583,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.gradient helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color sampled from the gradient at the requested time </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult gradient(@javax.annotation.Nonnull ColorGradientRequest colorGradientRequest) throws ApiException {
@@ -1601,7 +1601,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.gradient helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color sampled from the gradient at the requested time </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _gradientWithHttpInfo(@javax.annotation.Nonnull ColorGradientRequest colorGradientRequest) throws ApiException {
@@ -1621,7 +1621,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.gradient helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color sampled from the gradient at the requested time </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call gradientAsync(@javax.annotation.Nonnull ColorGradientRequest colorGradientRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -1641,7 +1641,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.gradientChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel sampled from the gradient over the requested range </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call gradientChannelCall(@javax.annotation.Nonnull ColorGradientChannelRequest colorGradientChannelRequest, final ApiCallback _callback) throws ApiException {
@@ -1710,7 +1710,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.gradientChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel sampled from the gradient over the requested range </td><td>  -  </td></tr>
      </table>
      */
     public ChannelResult gradientChannel(@javax.annotation.Nonnull ColorGradientChannelRequest colorGradientChannelRequest) throws ApiException {
@@ -1728,7 +1728,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.gradientChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel sampled from the gradient over the requested range </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ChannelResult> _gradientChannelWithHttpInfo(@javax.annotation.Nonnull ColorGradientChannelRequest colorGradientChannelRequest) throws ApiException {
@@ -1748,7 +1748,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.gradientChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel sampled from the gradient over the requested range </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call gradientChannelAsync(@javax.annotation.Nonnull ColorGradientChannelRequest colorGradientChannelRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
@@ -1768,7 +1768,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.grayscale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with HSL saturation removed </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call grayscaleCall(@javax.annotation.Nonnull ColorGrayscaleRequest colorGrayscaleRequest, final ApiCallback _callback) throws ApiException {
@@ -1837,7 +1837,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.grayscale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with HSL saturation removed </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult grayscale(@javax.annotation.Nonnull ColorGrayscaleRequest colorGrayscaleRequest) throws ApiException {
@@ -1855,7 +1855,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.grayscale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with HSL saturation removed </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _grayscaleWithHttpInfo(@javax.annotation.Nonnull ColorGrayscaleRequest colorGrayscaleRequest) throws ApiException {
@@ -1875,7 +1875,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.grayscale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with HSL saturation removed </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call grayscaleAsync(@javax.annotation.Nonnull ColorGrayscaleRequest colorGrayscaleRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -1895,7 +1895,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.invert helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with RGB channels inverted </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call invertCall(@javax.annotation.Nonnull ColorInvertRequest colorInvertRequest, final ApiCallback _callback) throws ApiException {
@@ -1964,7 +1964,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.invert helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with RGB channels inverted </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult invert(@javax.annotation.Nonnull ColorInvertRequest colorInvertRequest) throws ApiException {
@@ -1982,7 +1982,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.invert helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with RGB channels inverted </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _invertWithHttpInfo(@javax.annotation.Nonnull ColorInvertRequest colorInvertRequest) throws ApiException {
@@ -2002,7 +2002,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.invert helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with RGB channels inverted </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call invertAsync(@javax.annotation.Nonnull ColorInvertRequest colorInvertRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -2022,7 +2022,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.lighten helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL lightness raised </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call lightenCall(@javax.annotation.Nonnull ColorLightenRequest colorLightenRequest, final ApiCallback _callback) throws ApiException {
@@ -2091,7 +2091,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.lighten helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL lightness raised </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult lighten(@javax.annotation.Nonnull ColorLightenRequest colorLightenRequest) throws ApiException {
@@ -2109,7 +2109,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.lighten helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL lightness raised </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _lightenWithHttpInfo(@javax.annotation.Nonnull ColorLightenRequest colorLightenRequest) throws ApiException {
@@ -2129,7 +2129,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.lighten helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL lightness raised </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call lightenAsync(@javax.annotation.Nonnull ColorLightenRequest colorLightenRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -2149,7 +2149,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.mix helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The blended color </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mixCall(@javax.annotation.Nonnull ColorMixRequest colorMixRequest, final ApiCallback _callback) throws ApiException {
@@ -2218,7 +2218,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.mix helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The blended color </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult mix(@javax.annotation.Nonnull ColorMixRequest colorMixRequest) throws ApiException {
@@ -2236,7 +2236,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.mix helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The blended color </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _mixWithHttpInfo(@javax.annotation.Nonnull ColorMixRequest colorMixRequest) throws ApiException {
@@ -2256,7 +2256,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.mix helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The blended color </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mixAsync(@javax.annotation.Nonnull ColorMixRequest colorMixRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -2276,7 +2276,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.offset helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the component delta applied </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call offsetCall(@javax.annotation.Nonnull ColorOffsetRequest colorOffsetRequest, final ApiCallback _callback) throws ApiException {
@@ -2345,7 +2345,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.offset helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the component delta applied </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult offset(@javax.annotation.Nonnull ColorOffsetRequest colorOffsetRequest) throws ApiException {
@@ -2363,7 +2363,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.offset helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the component delta applied </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _offsetWithHttpInfo(@javax.annotation.Nonnull ColorOffsetRequest colorOffsetRequest) throws ApiException {
@@ -2383,7 +2383,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.offset helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the component delta applied </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call offsetAsync(@javax.annotation.Nonnull ColorOffsetRequest colorOffsetRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -2403,7 +2403,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.offsetChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with the delta applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call offsetChannelCall(@javax.annotation.Nonnull ColorOffsetChannelRequest colorOffsetChannelRequest, final ApiCallback _callback) throws ApiException {
@@ -2472,7 +2472,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.offsetChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with the delta applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public ChannelResult offsetChannel(@javax.annotation.Nonnull ColorOffsetChannelRequest colorOffsetChannelRequest) throws ApiException {
@@ -2490,7 +2490,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.offsetChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with the delta applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ChannelResult> _offsetChannelWithHttpInfo(@javax.annotation.Nonnull ColorOffsetChannelRequest colorOffsetChannelRequest) throws ApiException {
@@ -2510,7 +2510,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.offsetChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with the delta applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call offsetChannelAsync(@javax.annotation.Nonnull ColorOffsetChannelRequest colorOffsetChannelRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
@@ -2530,7 +2530,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.opacify helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with increased alpha </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call opacifyCall(@javax.annotation.Nonnull ColorOpacifyRequest colorOpacifyRequest, final ApiCallback _callback) throws ApiException {
@@ -2599,7 +2599,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.opacify helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with increased alpha </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult opacify(@javax.annotation.Nonnull ColorOpacifyRequest colorOpacifyRequest) throws ApiException {
@@ -2617,7 +2617,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.opacify helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with increased alpha </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _opacifyWithHttpInfo(@javax.annotation.Nonnull ColorOpacifyRequest colorOpacifyRequest) throws ApiException {
@@ -2637,7 +2637,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.opacify helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with increased alpha </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call opacifyAsync(@javax.annotation.Nonnull ColorOpacifyRequest colorOpacifyRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -2657,7 +2657,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.randomize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with seeded jitter applied </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call randomizeCall(@javax.annotation.Nonnull ColorRandomizeRequest colorRandomizeRequest, final ApiCallback _callback) throws ApiException {
@@ -2726,7 +2726,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.randomize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with seeded jitter applied </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult randomize(@javax.annotation.Nonnull ColorRandomizeRequest colorRandomizeRequest) throws ApiException {
@@ -2744,7 +2744,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.randomize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with seeded jitter applied </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _randomizeWithHttpInfo(@javax.annotation.Nonnull ColorRandomizeRequest colorRandomizeRequest) throws ApiException {
@@ -2764,7 +2764,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.randomize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with seeded jitter applied </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call randomizeAsync(@javax.annotation.Nonnull ColorRandomizeRequest colorRandomizeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -2784,7 +2784,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.randomizeChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with seeded jitter applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call randomizeChannelCall(@javax.annotation.Nonnull ColorRandomizeChannelRequest colorRandomizeChannelRequest, final ApiCallback _callback) throws ApiException {
@@ -2853,7 +2853,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.randomizeChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with seeded jitter applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public ChannelResult randomizeChannel(@javax.annotation.Nonnull ColorRandomizeChannelRequest colorRandomizeChannelRequest) throws ApiException {
@@ -2871,7 +2871,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.randomizeChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with seeded jitter applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ChannelResult> _randomizeChannelWithHttpInfo(@javax.annotation.Nonnull ColorRandomizeChannelRequest colorRandomizeChannelRequest) throws ApiException {
@@ -2891,7 +2891,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.randomizeChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with seeded jitter applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call randomizeChannelAsync(@javax.annotation.Nonnull ColorRandomizeChannelRequest colorRandomizeChannelRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
@@ -2911,7 +2911,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.rotateHue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL hue rotated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call rotateHueCall(@javax.annotation.Nonnull ColorRotateHueRequest colorRotateHueRequest, final ApiCallback _callback) throws ApiException {
@@ -2980,7 +2980,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.rotateHue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL hue rotated </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult rotateHue(@javax.annotation.Nonnull ColorRotateHueRequest colorRotateHueRequest) throws ApiException {
@@ -2998,7 +2998,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.rotateHue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL hue rotated </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _rotateHueWithHttpInfo(@javax.annotation.Nonnull ColorRotateHueRequest colorRotateHueRequest) throws ApiException {
@@ -3018,7 +3018,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.rotateHue helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL hue rotated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call rotateHueAsync(@javax.annotation.Nonnull ColorRotateHueRequest colorRotateHueRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -3038,7 +3038,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.saturate helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL saturation raised </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call saturateCall(@javax.annotation.Nonnull ColorSaturateRequest colorSaturateRequest, final ApiCallback _callback) throws ApiException {
@@ -3107,7 +3107,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.saturate helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL saturation raised </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult saturate(@javax.annotation.Nonnull ColorSaturateRequest colorSaturateRequest) throws ApiException {
@@ -3125,7 +3125,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.saturate helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL saturation raised </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _saturateWithHttpInfo(@javax.annotation.Nonnull ColorSaturateRequest colorSaturateRequest) throws ApiException {
@@ -3145,7 +3145,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.saturate helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with its HSL saturation raised </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call saturateAsync(@javax.annotation.Nonnull ColorSaturateRequest colorSaturateRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -3165,7 +3165,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.scale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the component factors applied </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scaleCall(@javax.annotation.Nonnull ColorScaleRequest colorScaleRequest, final ApiCallback _callback) throws ApiException {
@@ -3234,7 +3234,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.scale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the component factors applied </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult scale(@javax.annotation.Nonnull ColorScaleRequest colorScaleRequest) throws ApiException {
@@ -3252,7 +3252,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.scale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the component factors applied </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _scaleWithHttpInfo(@javax.annotation.Nonnull ColorScaleRequest colorScaleRequest) throws ApiException {
@@ -3272,7 +3272,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.scale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the component factors applied </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scaleAsync(@javax.annotation.Nonnull ColorScaleRequest colorScaleRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -3292,7 +3292,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.scaleChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with the factors applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scaleChannelCall(@javax.annotation.Nonnull ColorScaleChannelRequest colorScaleChannelRequest, final ApiCallback _callback) throws ApiException {
@@ -3361,7 +3361,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.scaleChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with the factors applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public ChannelResult scaleChannel(@javax.annotation.Nonnull ColorScaleChannelRequest colorScaleChannelRequest) throws ApiException {
@@ -3379,7 +3379,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.scaleChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with the factors applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ChannelResult> _scaleChannelWithHttpInfo(@javax.annotation.Nonnull ColorScaleChannelRequest colorScaleChannelRequest) throws ApiException {
@@ -3399,7 +3399,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.scaleChannel helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color channel with the factors applied to every keyframe </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scaleChannelAsync(@javax.annotation.Nonnull ColorScaleChannelRequest colorScaleChannelRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
@@ -3419,7 +3419,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.setComponent helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the selected component replaced </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setComponentCall(@javax.annotation.Nonnull ColorSetComponentRequest colorSetComponentRequest, final ApiCallback _callback) throws ApiException {
@@ -3488,7 +3488,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.setComponent helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the selected component replaced </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult setComponent(@javax.annotation.Nonnull ColorSetComponentRequest colorSetComponentRequest) throws ApiException {
@@ -3506,7 +3506,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.setComponent helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the selected component replaced </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _setComponentWithHttpInfo(@javax.annotation.Nonnull ColorSetComponentRequest colorSetComponentRequest) throws ApiException {
@@ -3526,7 +3526,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.setComponent helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with the selected component replaced </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call setComponentAsync(@javax.annotation.Nonnull ColorSetComponentRequest colorSetComponentRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -3546,7 +3546,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.shade helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color mixed toward black </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call shadeCall(@javax.annotation.Nonnull ColorShadeRequest colorShadeRequest, final ApiCallback _callback) throws ApiException {
@@ -3615,7 +3615,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.shade helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color mixed toward black </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult shade(@javax.annotation.Nonnull ColorShadeRequest colorShadeRequest) throws ApiException {
@@ -3633,7 +3633,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.shade helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color mixed toward black </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _shadeWithHttpInfo(@javax.annotation.Nonnull ColorShadeRequest colorShadeRequest) throws ApiException {
@@ -3653,7 +3653,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.shade helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color mixed toward black </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call shadeAsync(@javax.annotation.Nonnull ColorShadeRequest colorShadeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -3673,7 +3673,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.tint helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color mixed toward white </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call tintCall(@javax.annotation.Nonnull ColorTintRequest colorTintRequest, final ApiCallback _callback) throws ApiException {
@@ -3742,7 +3742,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.tint helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color mixed toward white </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult tint(@javax.annotation.Nonnull ColorTintRequest colorTintRequest) throws ApiException {
@@ -3760,7 +3760,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.tint helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color mixed toward white </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _tintWithHttpInfo(@javax.annotation.Nonnull ColorTintRequest colorTintRequest) throws ApiException {
@@ -3780,7 +3780,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.tint helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color mixed toward white </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call tintAsync(@javax.annotation.Nonnull ColorTintRequest colorTintRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -3800,7 +3800,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.toSpace helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color components in the requested color space </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call toSpaceCall(@javax.annotation.Nonnull ColorToSpaceRequest colorToSpaceRequest, final ApiCallback _callback) throws ApiException {
@@ -3869,7 +3869,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.toSpace helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color components in the requested color space </td><td>  -  </td></tr>
      </table>
      */
     public NumberListResult toSpace(@javax.annotation.Nonnull ColorToSpaceRequest colorToSpaceRequest) throws ApiException {
@@ -3887,7 +3887,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.toSpace helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color components in the requested color space </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<NumberListResult> _toSpaceWithHttpInfo(@javax.annotation.Nonnull ColorToSpaceRequest colorToSpaceRequest) throws ApiException {
@@ -3907,7 +3907,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.toSpace helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color components in the requested color space </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call toSpaceAsync(@javax.annotation.Nonnull ColorToSpaceRequest colorToSpaceRequest, final ApiCallback<NumberListResult> _callback) throws ApiException {
@@ -3927,7 +3927,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.transparentize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with decreased alpha </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call transparentizeCall(@javax.annotation.Nonnull ColorTransparentizeRequest colorTransparentizeRequest, final ApiCallback _callback) throws ApiException {
@@ -3996,7 +3996,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.transparentize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with decreased alpha </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult transparentize(@javax.annotation.Nonnull ColorTransparentizeRequest colorTransparentizeRequest) throws ApiException {
@@ -4014,7 +4014,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.transparentize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with decreased alpha </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _transparentizeWithHttpInfo(@javax.annotation.Nonnull ColorTransparentizeRequest colorTransparentizeRequest) throws ApiException {
@@ -4034,7 +4034,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.transparentize helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with decreased alpha </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call transparentizeAsync(@javax.annotation.Nonnull ColorTransparentizeRequest colorTransparentizeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
@@ -4054,7 +4054,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.withAlpha helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with alpha set to the requested value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call withAlphaCall(@javax.annotation.Nonnull ColorWithAlphaRequest colorWithAlphaRequest, final ApiCallback _callback) throws ApiException {
@@ -4123,7 +4123,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.withAlpha helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with alpha set to the requested value </td><td>  -  </td></tr>
      </table>
      */
     public ColorResult withAlpha(@javax.annotation.Nonnull ColorWithAlphaRequest colorWithAlphaRequest) throws ApiException {
@@ -4141,7 +4141,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.withAlpha helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with alpha set to the requested value </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ColorResult> _withAlphaWithHttpInfo(@javax.annotation.Nonnull ColorWithAlphaRequest colorWithAlphaRequest) throws ApiException {
@@ -4161,7 +4161,7 @@ public class ColorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Color.withAlpha helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The color with alpha set to the requested value </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call withAlphaAsync(@javax.annotation.Nonnull ColorWithAlphaRequest colorWithAlphaRequest, final ApiCallback<ColorResult> _callback) throws ApiException {

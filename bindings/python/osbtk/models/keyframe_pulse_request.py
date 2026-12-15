@@ -25,7 +25,7 @@ from pydantic_core import to_jsonable_python
 
 class KeyframePulseRequest(BaseModel):
     """
-    A `Keyframe.pulse` request.
+    Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
     """ # noqa: E501
     amplitude: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The pulse amplitude.")
     base: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The pulse base value.")

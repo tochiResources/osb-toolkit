@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorGradientRequest(BaseModel):
     """
-    A `Color.gradient` request.
+    Sample a multi-stop gradient at a normalized time in the chosen color space.
     """ # noqa: E501
     repeat: Optional[StrictBool] = Field(default=None, description="Whether the gradient repeats.")
     space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")

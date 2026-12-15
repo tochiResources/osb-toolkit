@@ -17,7 +17,7 @@ adjustHue(options: ColorAdjustHueOptions): Color4
 
 **Options — `ColorAdjustHueOptions`**
 
-A `Color.adjustHue` request.
+Rotate a color's HSL hue by the given angle in degrees.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ apply(options: ColorApplyOptions): Color4
 
 **Options — `ColorApplyOptions`**
 
-A `Color.apply` request.
+Apply a named color operation to a single color.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -53,9 +53,9 @@ A `Color.apply` request.
 | `amount` | `number | null` | no | The operation amount. |
 | `component` | `number | null` | no | The component index. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
-| `other` | `Color4 | null` | no | The `other` value. |
+| `other` | `Color4 | null` | no | The second color for `mix`. |
 | `space` | `string | null` | no | The color space. |
-| `value` | `number | null` | no | The component value. |
+| `value` | `number | null` | no | The numeric component operand for the color operation. |
 | `weight` | `number | null` | no | The mixing weight. |
 
 ### `applyChannel`
@@ -77,7 +77,7 @@ applyChannel(options: ColorApplyChannelOptions): Channel2d
 
 **Options — `ColorApplyChannelOptions`**
 
-A `Color.applyChannel` request.
+Apply a named color operation to every keyframe in a color channel.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -87,9 +87,9 @@ A `Color.applyChannel` request.
 | `amount` | `number | null` | no | The operation amount. |
 | `component` | `number | null` | no | The component index. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
-| `other` | `Color4 | null` | no | The `other` value. |
+| `other` | `Color4 | null` | no | The second color for `mix`. |
 | `space` | `string | null` | no | The color space. |
-| `value` | `number | null` | no | The component value. |
+| `value` | `number | null` | no | The numeric component operand applied to each channel keyframe. |
 | `weight` | `number | null` | no | The mixing weight. |
 
 ### `call`
@@ -122,7 +122,7 @@ complement(options: ColorComplementOptions): Color4
 
 **Options — `ColorComplementOptions`**
 
-A `Color.complement` request.
+Return the color with its HSL hue rotated by 180 degrees.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -139,7 +139,7 @@ darken(options: ColorDarkenOptions): Color4
 
 **Options — `ColorDarkenOptions`**
 
-A `Color.darken` request.
+Reduce a color's HSL lightness by the given amount.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -157,7 +157,7 @@ desaturate(options: ColorDesaturateOptions): Color4
 
 **Options — `ColorDesaturateOptions`**
 
-A `Color.desaturate` request.
+Reduce a color's HSL saturation by the given amount.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -175,7 +175,7 @@ fade(options: ColorFadeOptions): Color4
 
 **Options — `ColorFadeOptions`**
 
-A `Color.fade` request.
+Set a color's alpha channel to the given alpha value.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -193,7 +193,7 @@ fadeIn(options: ColorFadeInOptions): Color4
 
 **Options — `ColorFadeInOptions`**
 
-A `Color.fadeIn` request.
+Raise a color's alpha channel by the given amount.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -211,7 +211,7 @@ fadeOut(options: ColorFadeOutOptions): Color4
 
 **Options — `ColorFadeOutOptions`**
 
-A `Color.fadeOut` request.
+Lower a color's alpha channel by the given amount.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -230,7 +230,7 @@ fromSpace(options: ColorFromSpaceOptions): Color4
 
 **Options — `ColorFromSpaceOptions`**
 
-A `Color.fromSpace` request.
+Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -250,7 +250,7 @@ gradient(options: ColorGradientOptions): Color4
 
 **Options — `ColorGradientOptions`**
 
-A `Color.gradient` request.
+Sample a multi-stop gradient at a normalized time in the chosen color space.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -275,7 +275,7 @@ gradientChannel(options: ColorGradientChannelOptions): Channel2d
 
 **Options — `ColorGradientChannelOptions`**
 
-A `Color.gradientChannel` request.
+Build a color keyframe channel by sampling a gradient across a time range.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -297,7 +297,7 @@ grayscale(options: ColorGrayscaleOptions): Color4
 
 **Options — `ColorGrayscaleOptions`**
 
-A `Color.grayscale` request.
+Drop HSL saturation to zero while preserving lightness and alpha.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -314,7 +314,7 @@ invert(options: ColorInvertOptions): Color4
 
 **Options — `ColorInvertOptions`**
 
-A `Color.invert` request.
+Invert RGB channels while keeping alpha unchanged.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -331,7 +331,7 @@ lighten(options: ColorLightenOptions): Color4
 
 **Options — `ColorLightenOptions`**
 
-A `Color.lighten` request.
+Raise a color's HSL lightness by the given amount.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -351,7 +351,7 @@ mix(options: ColorMixOptions): Color4
 
 **Options — `ColorMixOptions`**
 
-A `Color.mix` request.
+Blend two colors using a weighted mix that accounts for alpha.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -372,7 +372,7 @@ offset(options: ColorOffsetOptions): Color4
 
 **Options — `ColorOffsetOptions`**
 
-A `Color.offset` request.
+Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -392,7 +392,7 @@ offsetChannel(options: ColorOffsetChannelOptions): Channel2d
 
 **Options — `ColorOffsetChannelOptions`**
 
-A `Color.offsetChannel` request.
+Offset every keyframe in a color channel by a per-component delta.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -411,7 +411,7 @@ opacify(options: ColorOpacifyOptions): Color4
 
 **Options — `ColorOpacifyOptions`**
 
-A `Color.opacify` request.
+Increase a color's alpha channel by the given amount.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -433,7 +433,7 @@ randomize(options: ColorRandomizeOptions): Color4
 
 **Options — `ColorRandomizeOptions`**
 
-A `Color.randomize` request.
+Jitter a color's components within seeded per-component ranges in the chosen space.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -458,7 +458,7 @@ randomizeChannel(options: ColorRandomizeChannelOptions): Channel2d
 
 **Options — `ColorRandomizeChannelOptions`**
 
-A `Color.randomizeChannel` request.
+Jitter every keyframe of a color channel within seeded per-component ranges.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -479,7 +479,7 @@ rotateHue(options: ColorRotateHueOptions): Color4
 
 **Options — `ColorRotateHueOptions`**
 
-A `Color.rotateHue` request.
+Rotate a color's HSL hue by the given angle in degrees.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -497,7 +497,7 @@ saturate(options: ColorSaturateOptions): Color4
 
 **Options — `ColorSaturateOptions`**
 
-A `Color.saturate` request.
+Raise a color's HSL saturation by the given amount.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -516,7 +516,7 @@ scale(options: ColorScaleOptions): Color4
 
 **Options — `ColorScaleOptions`**
 
-A `Color.scale` request.
+Multiply a color's components by a per-component factor in the chosen color space.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -536,7 +536,7 @@ scaleChannel(options: ColorScaleChannelOptions): Channel2d
 
 **Options — `ColorScaleChannelOptions`**
 
-A `Color.scaleChannel` request.
+Multiply every keyframe of a color channel by a per-component factor.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -556,7 +556,7 @@ setComponent(options: ColorSetComponentOptions): Color4
 
 **Options — `ColorSetComponentOptions`**
 
-A `Color.setComponent` request.
+Replace one component of a color in the chosen color space.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -578,7 +578,7 @@ shade(options: ColorShadeOptions): Color4
 
 **Options — `ColorShadeOptions`**
 
-A `Color.shade` request.
+Mix a color toward black by the given weight.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -599,7 +599,7 @@ tint(options: ColorTintOptions): Color4
 
 **Options — `ColorTintOptions`**
 
-A `Color.tint` request.
+Mix a color toward white by the given weight.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -619,7 +619,7 @@ toSpace(options: ColorToSpaceOptions): number[]
 
 **Options — `ColorToSpaceOptions`**
 
-A `Color.toSpace` request.
+Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -637,7 +637,7 @@ transparentize(options: ColorTransparentizeOptions): Color4
 
 **Options — `ColorTransparentizeOptions`**
 
-A `Color.transparentize` request.
+Decrease a color's alpha channel by the given amount.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -655,7 +655,7 @@ withAlpha(options: ColorWithAlphaOptions): Color4
 
 **Options — `ColorWithAlphaOptions`**
 
-A `Color.withAlpha` request.
+Return a color with its alpha channel set to the given value.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

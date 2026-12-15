@@ -21,7 +21,7 @@ var _ MappedNullable = &IntResult{}
 
 // IntResult A single 64-bit integer value.
 type IntResult struct {
-	// The value.
+	// The resulting integer.
 	Value int64 `json:"value"`
 }
 

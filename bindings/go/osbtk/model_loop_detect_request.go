@@ -19,7 +19,7 @@ import (
 // checks if the LoopDetectRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LoopDetectRequest{}
 
-// LoopDetectRequest A `Loop.detect` request.
+// LoopDetectRequest Detect a repeating loop period in a channel or sample sequence.
 type LoopDetectRequest struct {
 	// Maximum candidate period.
 	MaxPeriod float64 `json:"maxPeriod"`

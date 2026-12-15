@@ -19,7 +19,7 @@ import (
 // checks if the TimelineScaleRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineScaleRequest{}
 
-// TimelineScaleRequest A `Timeline.scale` request.
+// TimelineScaleRequest Scale a timeline in time about an anchor by a factor.
 type TimelineScaleRequest struct {
 	// The scaling anchor time.
 	Anchor NullableFloat64 `json:"anchor,omitempty"`

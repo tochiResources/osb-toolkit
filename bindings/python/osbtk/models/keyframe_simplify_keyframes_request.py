@@ -29,7 +29,7 @@ from pydantic_core import to_jsonable_python
 
 class KeyframeSimplifyKeyframesRequest(BaseModel):
     """
-    A `Keyframe.simplifyKeyframes` request.
+    Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
     """ # noqa: E501
     channel: Optional[Channel2d] = Field(default=None, description="The keyframe channel to transform.")
     commands: Optional[List[StoryboardCommand]] = Field(default=None, description="A command list to transform through its keyframe channel.")

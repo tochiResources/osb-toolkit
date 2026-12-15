@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorApplyRequest(BaseModel):
     """
-    A `Color.apply` request.
+    Apply a named color operation to a single color.
     """ # noqa: E501
     alpha: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The target alpha.")
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The operation amount.")
@@ -37,7 +37,7 @@ class ColorApplyRequest(BaseModel):
     op: StrictStr = Field(description="The named color operation.")
     other: Optional[Color4] = Field(default=None, description="The second color for `mix`.")
     space: Optional[StrictStr] = Field(default=None, description="The color space.")
-    value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The component value.")
+    value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The numeric component operand for the color operation.")
     weight: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The mixing weight.")
     __properties: ClassVar[List[str]] = ["alpha", "amount", "color", "component", "degrees", "op", "other", "space", "value", "weight"]
 

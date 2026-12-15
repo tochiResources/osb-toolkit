@@ -19,7 +19,7 @@ import (
 // checks if the DifficultyRangeRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DifficultyRangeRequest{}
 
-// DifficultyRangeRequest A `Beatmap.difficultyRange` request.
+// DifficultyRangeRequest Scale a difficulty setting between min, mid and max across difficulty 0..10.
 type DifficultyRangeRequest struct {
 	// The difficulty setting value in `0..=10`.
 	Difficulty float64 `json:"difficulty"`

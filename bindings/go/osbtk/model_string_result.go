@@ -21,7 +21,7 @@ var _ MappedNullable = &StringResult{}
 
 // StringResult A single string value.
 type StringResult struct {
-	// The value.
+	// The resulting string.
 	Value string `json:"value"`
 }
 

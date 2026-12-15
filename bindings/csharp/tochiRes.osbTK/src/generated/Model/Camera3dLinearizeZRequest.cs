@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Camera3d.linearizeZ&#x60; request.
+    /// Linearize a normalized device depth value through the camera&#39;s clip planes.
     /// </summary>
     [DataContract(Name = "Camera3dLinearizeZRequest")]
     public partial class Camera3dLinearizeZRequest : IValidatableObject

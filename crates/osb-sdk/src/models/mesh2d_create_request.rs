@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Mesh2dCreateRequest : A `Mesh2d.create` request.
+/// Mesh2dCreateRequest : Create a 2D mesh node with optional texture, origin and bitmap size.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Mesh2dCreateRequest {
     /// The texture size used for scale conversion.
@@ -49,7 +49,7 @@ pub struct Mesh2dCreateRequest {
 }
 
 impl Mesh2dCreateRequest {
-    /// A `Mesh2d.create` request.
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
     pub fn new() -> Mesh2dCreateRequest {
         Mesh2dCreateRequest {
             bitmap_size: None,

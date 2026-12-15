@@ -27,7 +27,7 @@ class StringResult(BaseModel):
     """
     A single string value.
     """ # noqa: E501
-    value: StrictStr = Field(description="The value.")
+    value: StrictStr = Field(description="The resulting string.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

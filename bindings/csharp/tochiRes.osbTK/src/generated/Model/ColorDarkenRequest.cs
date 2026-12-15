@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.darken&#x60; request.
+    /// Reduce a color&#39;s HSL lightness by the given amount.
     /// </summary>
     [DataContract(Name = "ColorDarkenRequest")]
     public partial class ColorDarkenRequest : IValidatableObject

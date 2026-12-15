@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class Node3dAddChildRequest(BaseModel):
     """
-    A `Node3d.addChild` request.
+    Append a child node to a 3D group node and return the updated node.
     """ # noqa: E501
     child: Node3dInput = Field(description="The child to append.")
     node: Node3dInput = Field(description="The node to update.")

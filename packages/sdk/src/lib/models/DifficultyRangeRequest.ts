@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Beatmap.difficultyRange` request.
+ * Scale a difficulty setting between min, mid and max across difficulty 0..10.
  * @export
  * @interface DifficultyRangeRequest
  */

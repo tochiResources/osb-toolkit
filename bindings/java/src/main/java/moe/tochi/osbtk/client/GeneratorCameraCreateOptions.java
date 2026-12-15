@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.SceneKind;
 import java.util.List;
 
 /**
- * A `Generator.createCamera` request.
+ * Create a 2D or 3D camera reference value for use in a scene.
  */
 public final class GeneratorCameraCreateOptions {
     /**
@@ -13,7 +13,7 @@ public final class GeneratorCameraCreateOptions {
      */
     public final SceneKind dimension;
     /**
-     * The `kind` value.
+     * The 3D projection kind (ignored for 2D cameras).
      */
     public final Camera3dKind kind;
 
@@ -47,7 +47,7 @@ public final class GeneratorCameraCreateOptions {
         }
 
         /**
-         * The `kind` value.
+         * The 3D projection kind (ignored for 2D cameras).
          */
         public Builder kind(Camera3dKind value) {
             this.kind = value;

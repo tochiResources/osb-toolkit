@@ -25,7 +25,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingBezierValueRequest(BaseModel):
     """
-    A `Easing.bezierValue` request.
+    Evaluate a cubic-bezier easing curve at normalized time t.
     """ # noqa: E501
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")
     x1: Union[StrictFloat, StrictInt] = Field(description="The cubic-bezier x1 control point.")

@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.smoothKeyframes` request.
+ * Smooth keyframe values with a moving-average window.
  * @export
  * @interface KeyframeSmoothKeyframesRequest
  */

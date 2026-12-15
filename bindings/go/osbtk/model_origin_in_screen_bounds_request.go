@@ -19,7 +19,7 @@ import (
 // checks if the OriginInScreenBoundsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OriginInScreenBoundsRequest{}
 
-// OriginInScreenBoundsRequest An `Origin.inScreenBounds` request.
+// OriginInScreenBoundsRequest Check whether a rotated sprite's bounds intersect the screen.
 type OriginInScreenBoundsRequest struct {
 	// The resolved origin offset.
 	Origin Vector2 `json:"origin"`

@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Command.quantizeCommands&#x60; request.
+    /// Round command times and scalar values to the requested steps.
     /// </summary>
     [DataContract(Name = "CommandQuantizeCommandsRequest")]
     public partial class CommandQuantizeCommandsRequest : IValidatableObject

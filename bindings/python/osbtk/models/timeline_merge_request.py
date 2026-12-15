@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineMergeRequest(BaseModel):
     """
-    A `Timeline.merge` request.
+    Overlay another timeline's clips and children onto a timeline.
     """ # noqa: E501
     other: TimelineTree = Field(description="The other timeline.")
     timeline: TimelineTree = Field(description="The timeline tree.")

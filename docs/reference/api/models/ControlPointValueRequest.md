@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **controlPoint** | [**ControlPoint**](ControlPoint.md) | The control point value. | [default to null] |
+| **controlPoint** | [**ControlPoint**](ControlPoint.md) | The control point whose properties are queried. | [default to null] |
 
 
 

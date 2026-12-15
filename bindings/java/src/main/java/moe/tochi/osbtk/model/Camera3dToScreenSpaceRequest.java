@@ -50,7 +50,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Camera3d.toScreenSpace&#x60; request.
+ * Project a 3D point through the camera into screen-space x, y, depth and w.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Camera3dToScreenSpaceRequest {

@@ -27,7 +27,7 @@ func IsLoop(value any) bool {
 // Detect: Detect a repeating loop period in a channel or sample sequence.
 //
 // ctx: The request context.
-// options: A `Loop.detect` request.
+// options: Detect a repeating loop period in a channel or sample sequence.
 //
 // returns: The detected loop period, if any
 func (c *Loop) Detect(ctx context.Context, options osbClient.LoopDetectOptions) (*osbtk.LoopDetectResult, *http.Response, error) {

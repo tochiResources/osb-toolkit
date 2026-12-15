@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.scale` request.
+ * Scale a timeline in time about an anchor by a factor.
  */
 public final class TimelineScaleOptions {
     /**

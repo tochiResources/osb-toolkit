@@ -22,7 +22,7 @@ import {
 } from './ColorStopInput';
 
 /**
- * A `Color.gradient` request.
+ * Sample a multi-stop gradient at a normalized time in the chosen color space.
  * @export
  * @interface ColorGradientRequest
  */

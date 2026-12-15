@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.OsbOrigin;
 import java.util.List;
 
 /**
- * A `Triangle2d.create` request.
+ * Create a 2D triangle node with optional texture, origin and bitmap size.
  */
 public final class Triangle2dCreateOptions {
     /**
@@ -12,7 +12,7 @@ public final class Triangle2dCreateOptions {
      */
     public final List<Double> bitmapSize;
     /**
-     * The `origin` value.
+     * The triangle anchor origin.
      */
     public final OsbOrigin origin;
     /**
@@ -52,7 +52,7 @@ public final class Triangle2dCreateOptions {
         }
 
         /**
-         * The `origin` value.
+         * The triangle anchor origin.
          */
         public Builder origin(OsbOrigin value) {
             this.origin = value;

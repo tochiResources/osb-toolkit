@@ -29,7 +29,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.selectCommands` request.
+ * Select commands matching a kind and/or time range without mutating the input.
  * @export
  * @interface CommandSelectCommandsRequest
  */

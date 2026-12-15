@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineShiftRequest : A `Timeline.shift` request.
+/// TimelineShiftRequest : Shift a timeline and its children by a delta in milliseconds.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineShiftRequest {
     /// The shift delta.
@@ -23,7 +23,7 @@ pub struct TimelineShiftRequest {
 }
 
 impl TimelineShiftRequest {
-    /// A `Timeline.shift` request.
+    /// Shift a timeline and its children by a delta in milliseconds.
     pub fn new(delta: f64, timeline: models::TimelineTree) -> TimelineShiftRequest {
         TimelineShiftRequest {
             delta,

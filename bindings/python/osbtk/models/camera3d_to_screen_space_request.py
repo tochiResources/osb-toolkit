@@ -28,7 +28,7 @@ from pydantic_core import to_jsonable_python
 
 class Camera3dToScreenSpaceRequest(BaseModel):
     """
-    A `Camera3d.toScreenSpace` request.
+    Project a 3D point through the camera into screen-space x, y, depth and w.
     """ # noqa: E501
     camera: Camera3dState = Field(description="The sampled camera state.")
     point: Vector3 = Field(description="The world-space point to project.")

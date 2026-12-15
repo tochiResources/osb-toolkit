@@ -65,7 +65,7 @@ public class BoolResult {
   }
 
   /**
-   * The value.
+   * The resulting boolean.
    * @return value
    */
   @javax.annotation.Nonnull

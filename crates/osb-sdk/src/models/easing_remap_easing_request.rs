@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingRemapEasingRequest : A `Easing.remapEasing` request.
+/// EasingRemapEasingRequest : Evaluate a piecewise easing remap defined by segments.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingRemapEasingRequest {
     /// The piecewise remap segments.
@@ -23,7 +23,7 @@ pub struct EasingRemapEasingRequest {
 }
 
 impl EasingRemapEasingRequest {
-    /// A `Easing.remapEasing` request.
+    /// Evaluate a piecewise easing remap defined by segments.
     pub fn new(segments: Vec<models::EasingSegmentInput>, t: f64) -> EasingRemapEasingRequest {
         EasingRemapEasingRequest { segments, t }
     }

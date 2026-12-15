@@ -58,7 +58,7 @@ public sealed class Scene2d
     /// <summary>
     /// Create a 2D group node for a scene with an optional layer and name.
     /// </summary>
-    /// <param name="Layer">The `layer` value.</param>
+    /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <returns>A new group node</returns>
     public Model.Node2dInput CreateNode(Model.OsbLayer? Layer) =>
         this.CreateNode(new Scene2dCreateNodeOptions { Layer = Layer });
@@ -66,7 +66,7 @@ public sealed class Scene2d
     /// <summary>
     /// Create a 2D group node for a scene with an optional layer and name.
     /// </summary>
-    /// <param name="Layer">The `layer` value.</param>
+    /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new group node</returns>
     public Model.Node2dInput CreateNode(Model.OsbLayer? Layer, string Name) =>

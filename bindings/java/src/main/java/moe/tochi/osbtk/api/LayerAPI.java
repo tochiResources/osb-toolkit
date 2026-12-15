@@ -99,7 +99,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The depth index was recorded on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call addIndexCall(@javax.annotation.Nonnull GroupAddIndexRequest groupAddIndexRequest, final ApiCallback _callback) throws ApiException {
@@ -168,7 +168,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The depth index was recorded on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public OkResult addIndex(@javax.annotation.Nonnull GroupAddIndexRequest groupAddIndexRequest) throws ApiException {
@@ -186,7 +186,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The depth index was recorded on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _addIndexWithHttpInfo(@javax.annotation.Nonnull GroupAddIndexRequest groupAddIndexRequest) throws ApiException {
@@ -206,7 +206,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The depth index was recorded on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call addIndexAsync(@javax.annotation.Nonnull GroupAddIndexRequest groupAddIndexRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -226,7 +226,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to the requested osu! layer </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call changePositionCall(@javax.annotation.Nonnull GroupChangePositionRequest groupChangePositionRequest, final ApiCallback _callback) throws ApiException {
@@ -295,7 +295,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to the requested osu! layer </td><td>  -  </td></tr>
      </table>
      */
     public OkResult changePosition(@javax.annotation.Nonnull GroupChangePositionRequest groupChangePositionRequest) throws ApiException {
@@ -313,7 +313,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to the requested osu! layer </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _changePositionWithHttpInfo(@javax.annotation.Nonnull GroupChangePositionRequest groupChangePositionRequest) throws ApiException {
@@ -333,7 +333,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to the requested osu! layer </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call changePositionAsync(@javax.annotation.Nonnull GroupChangePositionRequest groupChangePositionRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -353,7 +353,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new animation handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new animation handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createAnimationCall(@javax.annotation.Nonnull CreateAnimationRequest createAnimationRequest, final ApiCallback _callback) throws ApiException {
@@ -422,7 +422,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new animation handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new animation handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public Handle createAnimation(@javax.annotation.Nonnull CreateAnimationRequest createAnimationRequest) throws ApiException {
@@ -440,7 +440,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new animation handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new animation handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<Handle> _createAnimationWithHttpInfo(@javax.annotation.Nonnull CreateAnimationRequest createAnimationRequest) throws ApiException {
@@ -460,7 +460,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new animation handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new animation handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createAnimationAsync(@javax.annotation.Nonnull CreateAnimationRequest createAnimationRequest, final ApiCallback<Handle> _callback) throws ApiException {
@@ -480,7 +480,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created group handle inside the parent group </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createGroupCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
@@ -549,7 +549,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created group handle inside the parent group </td><td>  -  </td></tr>
      </table>
      */
     public LayerHandle createGroup(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
@@ -567,7 +567,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created group handle inside the parent group </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<LayerHandle> _createGroupWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
@@ -587,7 +587,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created group handle inside the parent group </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createGroupAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
@@ -607,7 +607,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createSampleCall(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest, final ApiCallback _callback) throws ApiException {
@@ -676,7 +676,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public SampleHandle createSample(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
@@ -694,7 +694,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<SampleHandle> _createSampleWithHttpInfo(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest) throws ApiException {
@@ -714,7 +714,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sample handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sample handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createSampleAsync(@javax.annotation.Nonnull CreateSampleRequest createSampleRequest, final ApiCallback<SampleHandle> _callback) throws ApiException {
@@ -734,7 +734,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sprite handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sprite handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createSpriteCall(@javax.annotation.Nonnull CreateSpriteRequest createSpriteRequest, final ApiCallback _callback) throws ApiException {
@@ -803,7 +803,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sprite handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sprite handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public Handle createSprite(@javax.annotation.Nonnull CreateSpriteRequest createSpriteRequest) throws ApiException {
@@ -821,7 +821,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sprite handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sprite handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<Handle> _createSpriteWithHttpInfo(@javax.annotation.Nonnull CreateSpriteRequest createSpriteRequest) throws ApiException {
@@ -841,7 +841,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new sprite handle </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The new sprite handle on the layer or group </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createSpriteAsync(@javax.annotation.Nonnull CreateSpriteRequest createSpriteRequest, final ApiCallback<Handle> _callback) throws ApiException {
@@ -1369,7 +1369,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to draw below its siblings </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call moveToBottomCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
@@ -1438,7 +1438,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to draw below its siblings </td><td>  -  </td></tr>
      </table>
      */
     public OkResult moveToBottom(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
@@ -1456,7 +1456,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to draw below its siblings </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _moveToBottomWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
@@ -1476,7 +1476,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to draw below its siblings </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call moveToBottomAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -1496,7 +1496,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to draw above its siblings </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call moveToTopCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
@@ -1565,7 +1565,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to draw above its siblings </td><td>  -  </td></tr>
      </table>
      */
     public OkResult moveToTop(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
@@ -1583,7 +1583,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to draw above its siblings </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _moveToTopWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
@@ -1603,7 +1603,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group was moved to draw above its siblings </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call moveToTopAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<OkResult> _callback) throws ApiException {
@@ -1623,7 +1623,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group reverse-depth flag was updated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call reverseDepthCall(@javax.annotation.Nonnull GroupReverseDepthRequest groupReverseDepthRequest, final ApiCallback _callback) throws ApiException {
@@ -1692,7 +1692,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group reverse-depth flag was updated </td><td>  -  </td></tr>
      </table>
      */
     public OkResult reverseDepth(@javax.annotation.Nonnull GroupReverseDepthRequest groupReverseDepthRequest) throws ApiException {
@@ -1710,7 +1710,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group reverse-depth flag was updated </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OkResult> _reverseDepthWithHttpInfo(@javax.annotation.Nonnull GroupReverseDepthRequest groupReverseDepthRequest) throws ApiException {
@@ -1730,7 +1730,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group reverse-depth flag was updated </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call reverseDepthAsync(@javax.annotation.Nonnull GroupReverseDepthRequest groupReverseDepthRequest, final ApiCallback<OkResult> _callback) throws ApiException {

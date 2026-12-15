@@ -38,7 +38,7 @@ public sealed class Orientation
     /// <summary>
     /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
     /// </summary>
-    /// <param name="options">An `Orientation.resolve` request.</param>
+    /// <param name="options">Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.</param>
     /// <returns>The resolved screen rotation and scale</returns>
     public Model.ResolvedSpriteOutput Resolve(OrientationResolveOptions options) => api.Resolve(new Model.OrientationResolveRequest(options.Context, options.Orientation));
 }

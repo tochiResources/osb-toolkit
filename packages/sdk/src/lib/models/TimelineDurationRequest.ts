@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.duration` request.
+ * Return a timeline tree's latest clip end time.
  * @export
  * @interface TimelineDurationRequest
  */

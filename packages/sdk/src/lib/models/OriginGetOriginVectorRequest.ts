@@ -22,7 +22,7 @@ import {
 } from './OsbOrigin';
 
 /**
- * An `Origin.getOriginVector` request.
+ * Return an anchor origin's offset vector for an image size.
  * @export
  * @interface OriginGetOriginVectorRequest
  */

@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.shift&#x60; request.
+    /// Shift a timeline and its children by a delta in milliseconds.
     /// </summary>
     [DataContract(Name = "TimelineShiftRequest")]
     public partial class TimelineShiftRequest : IValidatableObject

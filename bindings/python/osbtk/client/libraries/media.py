@@ -318,7 +318,7 @@ class Media:
             output: The output audio path (its extension selects the format).
 
         Returns:
-            Acknowledged
+            The audio track was extracted to the requested output path
         """
         ...
 
@@ -330,7 +330,7 @@ class Media:
             options: An audio-extraction request (media -> audio file).
 
         Returns:
-            Acknowledged
+            The audio track was extracted to the requested output path
         """
         ...
 
@@ -338,7 +338,7 @@ class Media:
         """Extract the audio track from a media file to the requested output path.
 
         Returns:
-            Acknowledged
+            The audio track was extracted to the requested output path
         """
         options = args[0] if args and isinstance(args[0], ExtractAudioOptions) else ExtractAudioOptions(*args, **kwargs)
         self._api.extract_audio(ExtractAudioRequest(**to_kwargs(options)))

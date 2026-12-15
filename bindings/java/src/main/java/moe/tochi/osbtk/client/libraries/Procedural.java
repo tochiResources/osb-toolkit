@@ -54,7 +54,7 @@ public final class Procedural {
     /**
      * Generate procedural sprite resources and return the manifest of written files.
      *
-     * @param options A `Procedural.generate` request.
+     * @param options Generate procedural sprite resources and return the manifest of written files.
      *
      * @return The generated sprite manifest
      */

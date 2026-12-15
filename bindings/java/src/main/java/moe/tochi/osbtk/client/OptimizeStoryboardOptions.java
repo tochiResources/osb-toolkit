@@ -10,7 +10,7 @@ import java.util.List;
  */
 public final class OptimizeStoryboardOptions {
     /**
-     * The `exportSettings` value.
+     * Optional writer/export settings for the optimized `.osb` text.
      */
     public final ExportSettingsInput exportSettings;
     /**
@@ -46,7 +46,7 @@ public final class OptimizeStoryboardOptions {
         private Storyboard storyboard;
 
         /**
-         * The `exportSettings` value.
+         * Optional writer/export settings for the optimized `.osb` text.
          */
         public Builder exportSettings(ExportSettingsInput value) {
             this.exportSettings = value;

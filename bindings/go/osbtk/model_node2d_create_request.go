@@ -17,7 +17,7 @@ import (
 // checks if the Node2dCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Node2dCreateRequest{}
 
-// Node2dCreateRequest A `Node2d.create` request.
+// Node2dCreateRequest Create an empty 2D group node with an optional name and layer.
 type Node2dCreateRequest struct {
 	// The osu! layer this node writes to.
 	Layer NullableOsbLayer `json:"layer,omitempty"`

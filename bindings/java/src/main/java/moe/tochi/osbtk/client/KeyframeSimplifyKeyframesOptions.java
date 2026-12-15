@@ -6,11 +6,11 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Keyframe.simplifyKeyframes` request.
+ * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
  */
 public final class KeyframeSimplifyKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     public final Channel2d channel;
     /**
@@ -22,7 +22,7 @@ public final class KeyframeSimplifyKeyframesOptions {
      */
     public final Integer decimals;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     public final StoryboardCommandKind kind;
     /**
@@ -58,7 +58,7 @@ public final class KeyframeSimplifyKeyframesOptions {
         private Double tolerance;
 
         /**
-         * The `channel` value.
+         * The keyframe channel to transform.
          */
         public Builder channel(Channel2d value) {
             this.channel = value;
@@ -82,7 +82,7 @@ public final class KeyframeSimplifyKeyframesOptions {
         }
 
         /**
-         * The `kind` value.
+         * The command kind for command-based transforms.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

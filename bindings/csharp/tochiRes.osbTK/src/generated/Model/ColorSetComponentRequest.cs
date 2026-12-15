@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.setComponent&#x60; request.
+    /// Replace one component of a color in the chosen color space.
     /// </summary>
     [DataContract(Name = "ColorSetComponentRequest")]
     public partial class ColorSetComponentRequest : IValidatableObject

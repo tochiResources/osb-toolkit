@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.scale` request.
+ * Multiply a color's components by a per-component factor in the chosen color space.
  */
 public final class ColorScaleOptions {
     /**

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Sprite3dCreateRequest : A `Sprite3d.create` request.
+/// Sprite3dCreateRequest : Create a 3D sprite node with a texture path, origin and optional additive flag.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Sprite3dCreateRequest {
     /// Whether the sprite composites additively.
@@ -36,7 +36,7 @@ pub struct Sprite3dCreateRequest {
 }
 
 impl Sprite3dCreateRequest {
-    /// A `Sprite3d.create` request.
+    /// Create a 3D sprite node with a texture path, origin and optional additive flag.
     pub fn new(texture_path: String) -> Sprite3dCreateRequest {
         Sprite3dCreateRequest {
             additive: None,

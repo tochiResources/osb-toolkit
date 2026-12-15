@@ -6,7 +6,7 @@ import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
 
 /**
- * A `Subdivision.sprite` request.
+ * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
  */
 public final class SubdivisionOptions {
     /**

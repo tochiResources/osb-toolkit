@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.repeat` request.
+ * Tile a timeline several times, optionally ping-ponging alternate copies.
  * @export
  * @interface TimelineRepeatRequest
  */

@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.loopKeyframes` request.
+ * Repeat a keyframe channel several times, optionally ping-ponging copies.
  * @export
  * @interface KeyframeLoopKeyframesRequest
  */

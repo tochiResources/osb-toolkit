@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// BoolResult : A single boolean value.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BoolResult {
-    /// The value.
+    /// The resulting boolean.
     #[serde(rename = "value")]
     pub value: bool,
 }

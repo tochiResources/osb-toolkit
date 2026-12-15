@@ -19,7 +19,7 @@ import (
 // checks if the TimelineSliceRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineSliceRequest{}
 
-// TimelineSliceRequest A `Timeline.slice` request.
+// TimelineSliceRequest Extract a sub-timeline over a time range and rebase it to zero.
 type TimelineSliceRequest struct {
 	// The slice end.
 	End NullableFloat64 `json:"end,omitempty"`

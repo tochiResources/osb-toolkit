@@ -38,7 +38,7 @@ func IsGroup(value any) bool {
 // ctx: The request context.
 // options: Record a depth index on a group.
 //
-// returns: Acknowledged
+// returns: The depth index was recorded on the group
 func (c *Group) AddIndex(ctx context.Context, options osbClient.GroupAddIndexOptions) (*http.Response, error) {
 	body := osbtk.NewGroupAddIndexRequest(options.Index, c.handle)
 	_, resp, err := c.api.AddIndex(ctx).GroupAddIndexRequest(*body).Execute()
@@ -50,7 +50,7 @@ func (c *Group) AddIndex(ctx context.Context, options osbClient.GroupAddIndexOpt
 // ctx: The request context.
 // options: Move a group to another osu! layer (`ChangePosition`).
 //
-// returns: Acknowledged
+// returns: The group was moved to the requested osu! layer
 func (c *Group) ChangePosition(ctx context.Context, options osbClient.GroupChangePositionOptions) (*http.Response, error) {
 	body := osbtk.NewGroupChangePositionRequest(c.handle, options.OsbLayer)
 	_, resp, err := c.api.ChangePosition(ctx).GroupChangePositionRequest(*body).Execute()
@@ -110,7 +110,7 @@ func (c *Group) ClearCommands(ctx context.Context, options osbClient.GroupClearC
 // ctx: The request context.
 // options: Append a transform command to a group.
 //
-// returns: Acknowledged
+// returns: The transform command was appended to the group
 func (c *Group) Command(ctx context.Context, options osbClient.GroupCommandOptions) (*http.Response, error) {
 	body := osbtk.NewGroupCommandRequest(options.Easing, options.EndTime, options.Kind, c.handle, options.StartTime)
 	if options.CubicBezier != nil {
@@ -160,7 +160,7 @@ func (c *Group) Commands(ctx context.Context) (*osbtk.SpriteCommandsResult, *htt
 // ctx: The request context.
 // options: Create an animation sprite.
 //
-// returns: The new animation handle
+// returns: The new animation handle inside the group
 func (c *Group) CreateAnimation(ctx context.Context, options osbClient.CreateAnimationOptions) (*Animation, *http.Response, error) {
 	body := osbtk.NewCreateAnimationRequest(options.FrameDelay, options.Frames, options.LoopType, options.Origin, options.Path, options.Position)
 	if options.Layer != nil {
@@ -178,7 +178,7 @@ func (c *Group) CreateAnimation(ctx context.Context, options osbClient.CreateAni
 //
 // ctx: The request context.
 //
-// returns: The new group handle
+// returns: The created nested group handle under the layer or group
 func (c *Group) CreateGroup(ctx context.Context) (*Group, *http.Response, error) {
 	body := osbtk.NewGroupRequest(c.handle)
 	handle, resp, err := c.api.CreateGroup(ctx).GroupRequest(*body).Execute()
@@ -193,7 +193,7 @@ func (c *Group) CreateGroup(ctx context.Context) (*Group, *http.Response, error)
 // ctx: The request context.
 // options: Create a sound sample on a layer.
 //
-// returns: The new sample handle
+// returns: The new sample handle inside the group
 func (c *Group) CreateSample(ctx context.Context, options osbClient.CreateSampleOptions) (*Sample, *http.Response, error) {
 	body := osbtk.NewCreateSampleRequest(options.Path, options.Time)
 	if options.Layer != nil {
@@ -215,7 +215,7 @@ func (c *Group) CreateSample(ctx context.Context, options osbClient.CreateSample
 // ctx: The request context.
 // options: Create a sprite.
 //
-// returns: The new sprite handle
+// returns: The new sprite handle inside the group
 func (c *Group) CreateSprite(ctx context.Context, options osbClient.CreateSpriteOptions) (*Sprite, *http.Response, error) {
 	body := osbtk.NewCreateSpriteRequest(options.Origin, options.Path)
 	if options.Layer != nil {
@@ -325,7 +325,7 @@ func (c *Group) IsActive(ctx context.Context, options osbClient.GroupTimeOptions
 //
 // ctx: The request context.
 //
-// returns: Acknowledged
+// returns: The group was moved to draw below its siblings
 func (c *Group) MoveToBottom(ctx context.Context) (*http.Response, error) {
 	body := osbtk.NewGroupRequest(c.handle)
 	_, resp, err := c.api.MoveToBottom(ctx).GroupRequest(*body).Execute()
@@ -336,7 +336,7 @@ func (c *Group) MoveToBottom(ctx context.Context) (*http.Response, error) {
 //
 // ctx: The request context.
 //
-// returns: Acknowledged
+// returns: The group was moved to draw above its siblings
 func (c *Group) MoveToTop(ctx context.Context) (*http.Response, error) {
 	body := osbtk.NewGroupRequest(c.handle)
 	_, resp, err := c.api.MoveToTop(ctx).GroupRequest(*body).Execute()
@@ -348,7 +348,7 @@ func (c *Group) MoveToTop(ctx context.Context) (*http.Response, error) {
 // ctx: The request context.
 // options: Set a group's reverse-depth flag.
 //
-// returns: Acknowledged
+// returns: The group reverse-depth flag was updated
 func (c *Group) ReverseDepth(ctx context.Context, options osbClient.GroupReverseDepthOptions) (*http.Response, error) {
 	body := osbtk.NewGroupReverseDepthRequest(c.handle, options.Value)
 	_, resp, err := c.api.ReverseDepth(ctx).GroupReverseDepthRequest(*body).Execute()

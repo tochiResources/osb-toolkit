@@ -316,7 +316,7 @@ public final class Group {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
+     * @param parameter The parameter kind for a `parameter` command.
      */
     public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter) throws ApiException {
         command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).build());
@@ -331,8 +331,8 @@ public final class Group {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
      */
     public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier) throws ApiException {
         command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).build());
@@ -347,9 +347,9 @@ public final class Group {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
-     * @param endValue The `endValue` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     * @param endValue A typed end value (preferred over the legacy raw `end` field).
      */
     public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue) throws ApiException {
         command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).build());
@@ -364,10 +364,10 @@ public final class Group {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
-     * @param cubicBezier The `cubicBezier` value.
-     * @param endValue The `endValue` value.
-     * @param startValue The `startValue` value.
+     * @param parameter The parameter kind for a `parameter` command.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
+     * @param endValue A typed end value (preferred over the legacy raw `end` field).
+     * @param startValue A typed start value (preferred over the legacy raw `start` field).
      */
     public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue, CommandValue startValue) throws ApiException {
         command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).startValue(startValue).build());
@@ -423,7 +423,7 @@ public final class Group {
      * @param origin The sprite anchor origin.
      * @param position The initial position.
      *
-     * @return The new animation handle
+     * @return The new animation handle inside the group
      */
     public Animation createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position) throws ApiException {
         return createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).build());
@@ -440,7 +440,7 @@ public final class Group {
      * @param position The initial position.
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @return The new animation handle
+     * @return The new animation handle inside the group
      */
     public Animation createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position, String layer) throws ApiException {
         return createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).layer(layer).build());
@@ -451,7 +451,7 @@ public final class Group {
      *
      * @param options Create an animation sprite.
      *
-     * @return The new animation handle
+     * @return The new animation handle inside the group
      */
     public Animation createAnimation(CreateAnimationOptions options) throws ApiException {
         Handle handle = api.createAnimation(new CreateAnimationRequest()
@@ -469,7 +469,7 @@ public final class Group {
     /**
      * Create a nested child group inside this group and return its handle.
      *
-     * @return The new group handle
+     * @return The created nested group handle under the layer or group
      */
     public Group createGroup() throws ApiException {
         LayerHandle handle = api.createGroup(new GroupRequest()
@@ -483,7 +483,7 @@ public final class Group {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      *
-     * @return The new sample handle
+     * @return The new sample handle inside the group
      */
     public Sample createSample(String path, Double time) throws ApiException {
         return createSample(CreateSampleOptions.builder().path(path).time(time).build());
@@ -496,7 +496,7 @@ public final class Group {
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
      *
-     * @return The new sample handle
+     * @return The new sample handle inside the group
      */
     public Sample createSample(String path, Double time, Double volume) throws ApiException {
         return createSample(CreateSampleOptions.builder().path(path).time(time).volume(volume).build());
@@ -510,7 +510,7 @@ public final class Group {
      * @param volume The sample volume (`0..=100`).
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @return The new sample handle
+     * @return The new sample handle inside the group
      */
     public Sample createSample(String path, Double time, Double volume, String layer) throws ApiException {
         return createSample(CreateSampleOptions.builder().path(path).time(time).volume(volume).layer(layer).build());
@@ -521,7 +521,7 @@ public final class Group {
      *
      * @param options Create a sound sample on a layer.
      *
-     * @return The new sample handle
+     * @return The new sample handle inside the group
      */
     public Sample createSample(CreateSampleOptions options) throws ApiException {
         SampleHandle handle = api.createSample(new CreateSampleRequest()
@@ -539,7 +539,7 @@ public final class Group {
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
      *
-     * @return The new sprite handle
+     * @return The new sprite handle inside the group
      */
     public Sprite createSprite(String path, OsbOrigin origin) throws ApiException {
         return createSprite(CreateSpriteOptions.builder().path(path).origin(origin).build());
@@ -550,9 +550,9 @@ public final class Group {
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
-     * @param position The `position` value.
+     * @param position The initial position; omitted means the sprite's default.
      *
-     * @return The new sprite handle
+     * @return The new sprite handle inside the group
      */
     public Sprite createSprite(String path, OsbOrigin origin, Vector2 position) throws ApiException {
         return createSprite(CreateSpriteOptions.builder().path(path).origin(origin).position(position).build());
@@ -563,10 +563,10 @@ public final class Group {
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
-     * @param position The `position` value.
+     * @param position The initial position; omitted means the sprite's default.
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
-     * @return The new sprite handle
+     * @return The new sprite handle inside the group
      */
     public Sprite createSprite(String path, OsbOrigin origin, Vector2 position, String layer) throws ApiException {
         return createSprite(CreateSpriteOptions.builder().path(path).origin(origin).position(position).layer(layer).build());
@@ -577,7 +577,7 @@ public final class Group {
      *
      * @param options Create a sprite.
      *
-     * @return The new sprite handle
+     * @return The new sprite handle inside the group
      */
     public Sprite createSprite(CreateSpriteOptions options) throws ApiException {
         Handle handle = api.createSprite(new CreateSpriteRequest()
@@ -639,7 +639,7 @@ public final class Group {
      *
      * @param size The group bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds The `bounds` value.
+     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
      *
      * @return Whether the group's bounds intersect the screen
      */
@@ -652,8 +652,8 @@ public final class Group {
      *
      * @param size The group bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds The `bounds` value.
-     * @param originOffset The `originOffset` value.
+     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
+     * @param originOffset An additional origin offset in texture pixels.
      *
      * @return Whether the group's bounds intersect the screen
      */
@@ -781,7 +781,7 @@ public final class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
+     * @param anchor The new initial origin anchor offset.
      *
      * @return The updated group state
      */
@@ -793,8 +793,8 @@ public final class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      *
      * @return The updated group state
      */
@@ -806,8 +806,8 @@ public final class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      *
      * @return The updated group state
@@ -820,8 +820,8 @@ public final class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      *
@@ -835,8 +835,8 @@ public final class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param opacity The new initial opacity in `0..=1`.
@@ -851,12 +851,12 @@ public final class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param position The `position` value.
+     * @param position The new initial position.
      *
      * @return The updated group state
      */
@@ -868,12 +868,12 @@ public final class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param position The `position` value.
+     * @param position The new initial position.
      * @param rotation The new initial rotation in radians.
      *
      * @return The updated group state
@@ -886,14 +886,14 @@ public final class Group {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The `anchor` value.
-     * @param color The `color` value.
+     * @param anchor The new initial origin anchor offset.
+     * @param color The new initial color tint.
      * @param flipH The new initial horizontal-flip flag.
      * @param flipV The new initial vertical-flip flag.
      * @param opacity The new initial opacity in `0..=1`.
-     * @param position The `position` value.
+     * @param position The new initial position.
      * @param rotation The new initial rotation in radians.
-     * @param scale The `scale` value.
+     * @param scale The new initial scale.
      *
      * @return The updated group state
      */

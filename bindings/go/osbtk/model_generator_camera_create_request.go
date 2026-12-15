@@ -19,7 +19,7 @@ import (
 // checks if the GeneratorCameraCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GeneratorCameraCreateRequest{}
 
-// GeneratorCameraCreateRequest A `Generator.createCamera` request.
+// GeneratorCameraCreateRequest Create a 2D or 3D camera reference value for use in a scene.
 type GeneratorCameraCreateRequest struct {
 	// The scene dimension.
 	Dimension SceneKind `json:"dimension"`

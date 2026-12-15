@@ -12,7 +12,7 @@ public final class FftOptions {
      */
     public final Double cutoff;
     /**
-     * The `easing` value.
+     * The easing applied across the bins.
      */
     public final Easing easing;
     /**
@@ -94,7 +94,7 @@ public final class FftOptions {
         }
 
         /**
-         * The `easing` value.
+         * The easing applied across the bins.
          */
         public Builder easing(Easing value) {
             this.easing = value;

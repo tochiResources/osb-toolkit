@@ -19,7 +19,7 @@ import (
 // checks if the TimelineReverseRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineReverseRequest{}
 
-// TimelineReverseRequest A `Timeline.reverse` request.
+// TimelineReverseRequest Reverse a timeline in time about a start and end time.
 type TimelineReverseRequest struct {
 	// The range end.
 	End NullableFloat64 `json:"end,omitempty"`

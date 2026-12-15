@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.mirror` request.
+ * Reflect keyframe values about a pivot value.
  * @export
  * @interface KeyframeMirrorRequest
  */

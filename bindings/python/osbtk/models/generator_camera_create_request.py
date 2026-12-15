@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class GeneratorCameraCreateRequest(BaseModel):
     """
-    A `Generator.createCamera` request.
+    Create a 2D or 3D camera reference value for use in a scene.
     """ # noqa: E501
     dimension: SceneKind = Field(description="The scene dimension.")
     kind: Optional[Camera3dKind] = Field(default=None, description="The 3D projection kind (ignored for 2D cameras).")

@@ -21,7 +21,7 @@ var _ MappedNullable = &MathResult{}
 
 // MathResult The result of a math operation (a number, boolean, vector, matrix, ...).
 type MathResult struct {
-	// The result value.
+	// The polymorphic math result (number, boolean, vector, matrix, quaternion, box, or curve); its shape depends on the requested function.
 	Value interface{} `json:"value"`
 }
 

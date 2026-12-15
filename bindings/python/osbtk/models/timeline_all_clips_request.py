@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineAllClipsRequest(BaseModel):
     """
-    A `Timeline.allClips` request.
+    Return every clip in a timeline tree in shared time coordinates.
     """ # noqa: E501
     timeline: TimelineTree = Field(description="The timeline tree.")
     __properties: ClassVar[List[str]] = ["timeline"]

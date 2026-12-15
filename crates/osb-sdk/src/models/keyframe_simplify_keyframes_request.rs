@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeSimplifyKeyframesRequest : A `Keyframe.simplifyKeyframes` request.
+/// KeyframeSimplifyKeyframesRequest : Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeSimplifyKeyframesRequest {
     /// The keyframe channel to transform.
@@ -57,7 +57,7 @@ pub struct KeyframeSimplifyKeyframesRequest {
 }
 
 impl KeyframeSimplifyKeyframesRequest {
-    /// A `Keyframe.simplifyKeyframes` request.
+    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
     pub fn new() -> KeyframeSimplifyKeyframesRequest {
         KeyframeSimplifyKeyframesRequest {
             channel: None,

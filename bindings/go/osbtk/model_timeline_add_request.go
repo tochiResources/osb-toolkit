@@ -19,7 +19,7 @@ import (
 // checks if the TimelineAddRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineAddRequest{}
 
-// TimelineAddRequest A `Timeline.add` request.
+// TimelineAddRequest Add a keyframe channel clip to a timeline at a start time.
 type TimelineAddRequest struct {
 	// The channel to add as a clip.
 	Channel Channel2d `json:"channel"`

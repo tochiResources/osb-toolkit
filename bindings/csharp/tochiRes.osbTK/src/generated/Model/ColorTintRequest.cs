@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.tint&#x60; request.
+    /// Mix a color toward white by the given weight.
     /// </summary>
     [DataContract(Name = "ColorTintRequest")]
     public partial class ColorTintRequest : IValidatableObject

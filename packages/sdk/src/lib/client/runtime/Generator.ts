@@ -47,7 +47,7 @@ export class Generator {
      *
      * @param path The input file path.
      *
-     * @returns Acknowledged
+     * @returns The dependency was registered for host watching
      */
     async addDependency(path: string): Promise<void>;
     /**
@@ -55,7 +55,7 @@ export class Generator {
      *
      * @param options A request carrying a single file path.
      *
-     * @returns Acknowledged
+     * @returns The dependency was registered for host watching
      */
     async addDependency(options: PathOptions): Promise<void>;
     /**
@@ -63,7 +63,7 @@ export class Generator {
      *
      * @param options A request carrying a single file path.
      *
-     * @returns Acknowledged
+     * @returns The dependency was registered for host watching
      */
     async addDependency(optionsOrPath?: PathOptions | string): Promise<void> {
         const options: PathOptions = isPathOptions(optionsOrPath)
@@ -111,7 +111,7 @@ export class Generator {
     /**
      * Snapshot the current storyboard so later changes can be rolled back.
      *
-     * @returns Acknowledged
+     * @returns The storyboard snapshot was recorded for rollback
      */
     async beginTransaction(): Promise<void> {
         await this.api.beginTransaction();
@@ -291,7 +291,7 @@ export class Generator {
      * Create a 2D or 3D camera reference value for use in a scene.
      *
      * @param dimension The scene dimension.
-     * @param kind The `kind` value.
+     * @param kind The 3D projection kind (ignored for 2D cameras).
      *
      * @returns A new 2D or 3D camera value
      */
@@ -299,7 +299,7 @@ export class Generator {
     /**
      * Create a 2D or 3D camera reference value for use in a scene.
      *
-     * @param options A `Generator.createCamera` request.
+     * @param options Create a 2D or 3D camera reference value for use in a scene.
      *
      * @returns A new 2D or 3D camera value
      */
@@ -307,7 +307,7 @@ export class Generator {
     /**
      * Create a 2D or 3D camera reference value for use in a scene.
      *
-     * @param options A `Generator.createCamera` request.
+     * @param options Create a 2D or 3D camera reference value for use in a scene.
      *
      * @returns A new 2D or 3D camera value
      */
@@ -323,23 +323,23 @@ export class Generator {
      *
      * @param parent The parent layer or group handle.
      *
-     * @returns The new group handle
+     * @returns The created group handle
      */
     async createGroup(parent: LayerHandle): Promise<number>;
     /**
      * Create an anonymous nested child group beneath the specified parent layer or group.
      *
-     * @param options A `Generator.createGroup` request.
+     * @param options Create an anonymous nested child group beneath the specified parent layer or group.
      *
-     * @returns The new group handle
+     * @returns The created group handle
      */
     async createGroup(options: GeneratorGroupOptions): Promise<number>;
     /**
      * Create an anonymous nested child group beneath the specified parent layer or group.
      *
-     * @param options A `Generator.createGroup` request.
+     * @param options Create an anonymous nested child group beneath the specified parent layer or group.
      *
-     * @returns The new group handle
+     * @returns The created group handle
      */
     async createGroup(optionsOrParent?: GeneratorGroupOptions | LayerHandle): Promise<number> {
         const options: GeneratorGroupOptions = isGeneratorGroupOptions(optionsOrParent)
@@ -353,16 +353,16 @@ export class Generator {
      *
      * @param name The layer name.
      *
-     * @returns The layer handle
+     * @returns The created layer handle
      */
     async createLayer(name: string): Promise<number>;
     /**
      * Create a named layer with an optional osu! layer assignment and reject duplicate names.
      *
      * @param name The layer name.
-     * @param osbLayer The `osbLayer` value.
+     * @param osbLayer The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
      *
-     * @returns The layer handle
+     * @returns The created layer handle
      */
     async createLayer(name: string, osbLayer: OsbLayer | null): Promise<number>;
     /**
@@ -370,7 +370,7 @@ export class Generator {
      *
      * @param options Create or resolve a layer by name.
      *
-     * @returns The layer handle
+     * @returns The created layer handle
      */
     async createLayer(options: LayerHandleOptions): Promise<number>;
     /**
@@ -378,7 +378,7 @@ export class Generator {
      *
      * @param options Create or resolve a layer by name.
      *
-     * @returns The layer handle
+     * @returns The created layer handle
      */
     async createLayer(optionsOrName?: LayerHandleOptions | string, osbLayer?: OsbLayer | null): Promise<number> {
         const options: LayerHandleOptions = isLayerHandleOptions(optionsOrName)
@@ -417,7 +417,7 @@ export class Generator {
     /**
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
-     * @param options A `Line3d.create` request.
+     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @returns A new 3D line node
      */
@@ -425,7 +425,7 @@ export class Generator {
     /**
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
-     * @param options A `Line3d.create` request.
+     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @returns A new 3D line node
      */
@@ -453,7 +453,7 @@ export class Generator {
     /**
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      *
-     * @param options A `Mesh3d.create` request.
+     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @returns A new 3D mesh node
      */
@@ -461,7 +461,7 @@ export class Generator {
     /**
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      *
-     * @param options A `Mesh3d.create` request.
+     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @returns A new 3D mesh node
      */
@@ -484,7 +484,7 @@ export class Generator {
      * Create a 2D or 3D scene node value of the requested dimension.
      *
      * @param dimension The scene dimension.
-     * @param layer The `layer` value.
+     * @param layer The osu! layer.
      *
      * @returns A new 2D or 3D node value
      */
@@ -493,7 +493,7 @@ export class Generator {
      * Create a 2D or 3D scene node value of the requested dimension.
      *
      * @param dimension The scene dimension.
-     * @param layer The `layer` value.
+     * @param layer The osu! layer.
      * @param name A label for debugging.
      *
      * @returns A new 2D or 3D node value
@@ -502,7 +502,7 @@ export class Generator {
     /**
      * Create a 2D or 3D scene node value of the requested dimension.
      *
-     * @param options A `Generator.createNode` request.
+     * @param options Create a 2D or 3D scene node value of the requested dimension.
      *
      * @returns A new 2D or 3D node value
      */
@@ -510,7 +510,7 @@ export class Generator {
     /**
      * Create a 2D or 3D scene node value of the requested dimension.
      *
-     * @param options A `Generator.createNode` request.
+     * @param options Create a 2D or 3D scene node value of the requested dimension.
      *
      * @returns A new 2D or 3D node value
      */
@@ -576,7 +576,7 @@ export class Generator {
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
-     * @param origin The `origin` value.
+     * @param origin The 2D anchor origin (used for `scene2d`).
      *
      * @returns A new 2D or 3D sprite node value
      */
@@ -587,7 +587,7 @@ export class Generator {
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
-     * @param origin The `origin` value.
+     * @param origin The 2D anchor origin (used for `scene2d`).
      * @param origin3d The 3D anchor origin id (used for `scene3d`).
      *
      * @returns A new 2D or 3D sprite node value
@@ -596,7 +596,7 @@ export class Generator {
     /**
      * Create a 2D or 3D sprite node value of the requested dimension.
      *
-     * @param options A `Generator.createSprite` request.
+     * @param options Create a 2D or 3D sprite node value of the requested dimension.
      *
      * @returns A new 2D or 3D sprite node value
      */
@@ -604,7 +604,7 @@ export class Generator {
     /**
      * Create a 2D or 3D sprite node value of the requested dimension.
      *
-     * @param options A `Generator.createSprite` request.
+     * @param options Create a 2D or 3D sprite node value of the requested dimension.
      *
      * @returns A new 2D or 3D sprite node value
      */
@@ -645,7 +645,7 @@ export class Generator {
     /**
      * Create a 3D triangle node referencing a triangle texture.
      *
-     * @param options A `Triangle3d.create` request.
+     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @returns A new 3D triangle node
      */
@@ -653,7 +653,7 @@ export class Generator {
     /**
      * Create a 3D triangle node referencing a triangle texture.
      *
-     * @param options A `Triangle3d.create` request.
+     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @returns A new 3D triangle node
      */
@@ -818,7 +818,7 @@ export class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      *
      * @returns The FFT magnitudes
      */
@@ -829,7 +829,7 @@ export class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      *
      * @returns The FFT magnitudes
@@ -841,7 +841,7 @@ export class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      *
@@ -854,7 +854,7 @@ export class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -868,7 +868,7 @@ export class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -883,7 +883,7 @@ export class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -899,7 +899,7 @@ export class Generator {
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The `easing` value.
+     * @param easing The easing applied across the bins.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -982,16 +982,16 @@ export class Generator {
      *
      * @param name The layer name.
      *
-     * @returns The layer handle
+     * @returns The resolved layer handle
      */
     async getLayer(name: string): Promise<number>;
     /**
      * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
      *
      * @param name The layer name.
-     * @param osbLayer The `osbLayer` value.
+     * @param osbLayer The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
      *
-     * @returns The layer handle
+     * @returns The resolved layer handle
      */
     async getLayer(name: string, osbLayer: OsbLayer | null): Promise<number>;
     /**
@@ -999,7 +999,7 @@ export class Generator {
      *
      * @param options Create or resolve a layer by name.
      *
-     * @returns The layer handle
+     * @returns The resolved layer handle
      */
     async getLayer(options: LayerHandleOptions): Promise<number>;
     /**
@@ -1007,7 +1007,7 @@ export class Generator {
      *
      * @param options Create or resolve a layer by name.
      *
-     * @returns The layer handle
+     * @returns The resolved layer handle
      */
     async getLayer(optionsOrName?: LayerHandleOptions | string, osbLayer?: OsbLayer | null): Promise<number> {
         const options: LayerHandleOptions = isLayerHandleOptions(optionsOrName)
@@ -1150,16 +1150,16 @@ export class Generator {
      *
      * @param name The layer name.
      *
-     * @returns The layer handle
+     * @returns The resolved layer handle
      */
     async layerHandle(name: string): Promise<number>;
     /**
      * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
      *
      * @param name The layer name.
-     * @param osbLayer The `osbLayer` value.
+     * @param osbLayer The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
      *
-     * @returns The layer handle
+     * @returns The resolved layer handle
      */
     async layerHandle(name: string, osbLayer: OsbLayer | null): Promise<number>;
     /**
@@ -1167,7 +1167,7 @@ export class Generator {
      *
      * @param options Create or resolve a layer by name.
      *
-     * @returns The layer handle
+     * @returns The resolved layer handle
      */
     async layerHandle(options: LayerHandleOptions): Promise<number>;
     /**
@@ -1175,7 +1175,7 @@ export class Generator {
      *
      * @param options Create or resolve a layer by name.
      *
-     * @returns The layer handle
+     * @returns The resolved layer handle
      */
     async layerHandle(optionsOrName?: LayerHandleOptions | string, osbLayer?: OsbLayer | null): Promise<number> {
         const options: LayerHandleOptions = isLayerHandleOptions(optionsOrName)
@@ -1309,7 +1309,7 @@ export class Generator {
      *
      * @param text The text payload.
      *
-     * @returns Acknowledged
+     * @returns The line was appended to the generator log
      */
     async log(text: string): Promise<void>;
     /**
@@ -1317,7 +1317,7 @@ export class Generator {
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
-     * @returns Acknowledged
+     * @returns The line was appended to the generator log
      */
     async log(options: TextOptions): Promise<void>;
     /**
@@ -1325,7 +1325,7 @@ export class Generator {
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
-     * @returns Acknowledged
+     * @returns The line was appended to the generator log
      */
     async log(optionsOrText?: TextOptions | string): Promise<void> {
         const options: TextOptions = isTextOptions(optionsOrText)
@@ -1548,7 +1548,7 @@ export class Generator {
      *
      * @param text The text payload.
      *
-     * @returns Acknowledged
+     * @returns The generator log text was replaced
      */
     async setLog(text: string): Promise<void>;
     /**
@@ -1556,7 +1556,7 @@ export class Generator {
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
-     * @returns Acknowledged
+     * @returns The generator log text was replaced
      */
     async setLog(options: TextOptions): Promise<void>;
     /**
@@ -1564,7 +1564,7 @@ export class Generator {
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
-     * @returns Acknowledged
+     * @returns The generator log text was replaced
      */
     async setLog(optionsOrText?: TextOptions | string): Promise<void> {
         const options: TextOptions = isTextOptions(optionsOrText)

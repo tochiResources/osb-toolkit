@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// An &#x60;Orientation.resolve&#x60; request.
+    /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
     /// </summary>
     [DataContract(Name = "OrientationResolveRequest")]
     public partial class OrientationResolveRequest : IValidatableObject

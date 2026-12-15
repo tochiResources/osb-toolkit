@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Camera3dState;
 import java.util.List;
 
 /**
- * A `Camera3d.opacityAt` request.
+ * Evaluate the camera's near/far distance fade opacity at a depth.
  */
 public final class Camera3dOpacityAtOptions {
     /**

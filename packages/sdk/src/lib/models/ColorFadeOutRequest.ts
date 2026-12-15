@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.fadeOut` request.
+ * Lower a color's alpha channel by the given amount.
  * @export
  * @interface ColorFadeOutRequest
  */

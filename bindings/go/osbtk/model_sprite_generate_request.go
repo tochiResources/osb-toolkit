@@ -19,7 +19,7 @@ import (
 // checks if the SpriteGenerateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SpriteGenerateRequest{}
 
-// SpriteGenerateRequest A `Procedural.generate` request.
+// SpriteGenerateRequest Generate procedural sprite resources and return the manifest of written files.
 type SpriteGenerateRequest struct {
 	// The sprite anchor in local `0..1` space.
 	Anchor []float64 `json:"anchor"`

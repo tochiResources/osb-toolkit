@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineChildCountRequest(BaseModel):
     """
-    A `Timeline.childCount` request.
+    Return the number of direct child timelines.
     """ # noqa: E501
     timeline: TimelineTree = Field(description="The timeline tree.")
     __properties: ClassVar[List[str]] = ["timeline"]

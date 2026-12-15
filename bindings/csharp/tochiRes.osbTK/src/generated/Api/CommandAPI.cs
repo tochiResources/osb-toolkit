@@ -97,8 +97,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Call(HelperRequest helperRequest);
+        /// <returns>CommandListResult</returns>
+        CommandListResult Call(HelperRequest helperRequest);
 
         /// <summary>
         /// Dispatch a raw storyboard command helper by name.
@@ -108,7 +108,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Clone a command set several times, shifting each copy by an offset in milliseconds.
         /// </summary>
@@ -473,8 +473,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Dispatch a raw storyboard command helper by name.
@@ -485,7 +485,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Clone a command set several times, shifting each copy by an offset in milliseconds.
         /// </summary>
@@ -1363,10 +1363,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Call(HelperRequest helperRequest)
+        /// <returns>CommandListResult</returns>
+        public CommandListResult Call(HelperRequest helperRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _CallWithHttpInfo(helperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _CallWithHttpInfo(helperRequest);
             return localVarResponse.Data;
         }
 
@@ -1375,8 +1375,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _CallWithHttpInfo(HelperRequest helperRequest)
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _CallWithHttpInfo(HelperRequest helperRequest)
         {
             // verify the required parameter 'helperRequest' is set
             if (helperRequest == null)
@@ -1403,7 +1403,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.call", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.call", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1420,10 +1420,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _CallWithHttpInfoAsync(helperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _CallWithHttpInfoAsync(helperRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1433,8 +1433,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _CallWithHttpInfoAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _CallWithHttpInfoAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'helperRequest' is set
             if (helperRequest == null)
@@ -1464,7 +1464,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.call", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.call", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

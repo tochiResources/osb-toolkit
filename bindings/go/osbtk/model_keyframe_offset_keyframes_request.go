@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeOffsetKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeOffsetKeyframesRequest{}
 
-// KeyframeOffsetKeyframesRequest A `Keyframe.offsetKeyframes` request.
+// KeyframeOffsetKeyframesRequest Offset keyframe values by a scalar delta or a delta channel.
 type KeyframeOffsetKeyframesRequest struct {
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`

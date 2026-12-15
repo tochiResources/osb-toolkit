@@ -27,7 +27,7 @@ class MathResult(BaseModel):
     """
     The result of a math operation (a number, boolean, vector, matrix, ...).
     """ # noqa: E501
-    value: Optional[Any] = Field(description="The result value.")
+    value: Optional[Any] = Field(description="The polymorphic math result (number, boolean, vector, matrix, quaternion, box, or curve); its shape depends on the requested function.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

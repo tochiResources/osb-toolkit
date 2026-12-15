@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// GeneratorCameraCreateRequest : A `Generator.createCamera` request.
+/// GeneratorCameraCreateRequest : Create a 2D or 3D camera reference value for use in a scene.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GeneratorCameraCreateRequest {
     /// The scene dimension.
@@ -28,7 +28,7 @@ pub struct GeneratorCameraCreateRequest {
 }
 
 impl GeneratorCameraCreateRequest {
-    /// A `Generator.createCamera` request.
+    /// Create a 2D or 3D camera reference value for use in a scene.
     pub fn new(dimension: models::SceneKind) -> GeneratorCameraCreateRequest {
         GeneratorCameraCreateRequest {
             dimension,

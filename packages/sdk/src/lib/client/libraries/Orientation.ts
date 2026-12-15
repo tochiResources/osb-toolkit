@@ -33,7 +33,7 @@ export class Orientation {
     /**
      * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
      *
-     * @param options An `Orientation.resolve` request.
+     * @param options Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
      *
      * @returns The resolved screen rotation and scale
      */
@@ -41,7 +41,7 @@ export class Orientation {
     /**
      * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
      *
-     * @param options An `Orientation.resolve` request.
+     * @param options Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
      *
      * @returns The resolved screen rotation and scale
      */

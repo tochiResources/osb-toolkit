@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorToSpaceRequest : A `Color.toSpace` request.
+/// ColorToSpaceRequest : Convert a color to an (x, y, z, w) tuple in the chosen color space.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorToSpaceRequest {
     /// The input color.
@@ -28,7 +28,7 @@ pub struct ColorToSpaceRequest {
 }
 
 impl ColorToSpaceRequest {
-    /// A `Color.toSpace` request.
+    /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
     pub fn new(color: models::Color4) -> ColorToSpaceRequest {
         ColorToSpaceRequest {
             color: Box::new(color),

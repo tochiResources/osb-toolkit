@@ -25,7 +25,7 @@ class ControlPoint:
         """Return the control point's effective beats per minute.
 
         Args:
-            controlPoint: The control point value.
+            controlPoint: The control point whose properties are queried.
 
         Returns:
             The BPM for the control point
@@ -37,7 +37,7 @@ class ControlPoint:
         """Return the control point's effective beats per minute.
 
         Args:
-            options: A `ControlPoint.*` value query.
+            options: A property query against a control point.
 
         Returns:
             The BPM for the control point
@@ -58,7 +58,7 @@ class ControlPoint:
         """Return whether the control point is inherited rather than a red timing point.
 
         Args:
-            controlPoint: The control point value.
+            controlPoint: The control point whose properties are queried.
 
         Returns:
             Whether the control point is inherited
@@ -70,7 +70,7 @@ class ControlPoint:
         """Return whether the control point is inherited rather than a red timing point.
 
         Args:
-            options: A `ControlPoint.*` value query.
+            options: A property query against a control point.
 
         Returns:
             Whether the control point is inherited

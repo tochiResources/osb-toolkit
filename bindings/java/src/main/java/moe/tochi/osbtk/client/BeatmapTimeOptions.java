@@ -4,11 +4,11 @@ import moe.tochi.osbtk.model.Beatmap;
 import java.util.List;
 
 /**
- * A `Beatmap.*` value query.
+ * A timing query against a beatmap model.
  */
 public final class BeatmapTimeOptions {
     /**
-     * The beatmap value.
+     * The beatmap model whose timing is queried.
      */
     public final Beatmap beatmap;
     /**
@@ -38,7 +38,7 @@ public final class BeatmapTimeOptions {
         private Double time;
 
         /**
-         * The beatmap value.
+         * The beatmap model whose timing is queried.
          */
         public Builder beatmap(Beatmap value) {
             this.beatmap = value;

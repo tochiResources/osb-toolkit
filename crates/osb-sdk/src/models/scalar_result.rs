@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// ScalarResult : A single scalar value.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ScalarResult {
-    /// The value.
+    /// The resulting scalar.
     #[serde(rename = "value")]
     pub value: f64,
 }

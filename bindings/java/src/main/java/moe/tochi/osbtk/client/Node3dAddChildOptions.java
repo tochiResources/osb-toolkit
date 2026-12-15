@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Node3dInput;
 import java.util.List;
 
 /**
- * A `Node3d.addChild` request.
+ * Append a child node to a 3D group node and return the updated node.
  */
 public final class Node3dAddChildOptions {
     /**

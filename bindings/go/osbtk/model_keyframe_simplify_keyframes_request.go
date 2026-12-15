@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeSimplifyKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeSimplifyKeyframesRequest{}
 
-// KeyframeSimplifyKeyframesRequest A `Keyframe.simplifyKeyframes` request.
+// KeyframeSimplifyKeyframesRequest Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 type KeyframeSimplifyKeyframesRequest struct {
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`

@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.allClips&#x60; request.
+    /// Return every clip in a timeline tree in shared time coordinates.
     /// </summary>
     [DataContract(Name = "TimelineAllClipsRequest")]
     public partial class TimelineAllClipsRequest : IValidatableObject

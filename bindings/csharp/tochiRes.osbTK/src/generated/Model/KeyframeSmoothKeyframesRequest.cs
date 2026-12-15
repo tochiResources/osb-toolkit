@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Keyframe.smoothKeyframes&#x60; request.
+    /// Smooth keyframe values with a moving-average window.
     /// </summary>
     [DataContract(Name = "KeyframeSmoothKeyframesRequest")]
     public partial class KeyframeSmoothKeyframesRequest : IValidatableObject

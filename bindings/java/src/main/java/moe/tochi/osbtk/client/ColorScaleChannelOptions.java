@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Channel2d;
 import java.util.List;
 
 /**
- * A `Color.scaleChannel` request.
+ * Multiply every keyframe of a color channel by a per-component factor.
  */
 public final class ColorScaleChannelOptions {
     /**

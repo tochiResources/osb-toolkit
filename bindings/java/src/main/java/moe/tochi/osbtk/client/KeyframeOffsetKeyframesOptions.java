@@ -6,11 +6,11 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Keyframe.offsetKeyframes` request.
+ * Offset keyframe values by a scalar delta or a delta channel.
  */
 public final class KeyframeOffsetKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     public final Channel2d channel;
     /**
@@ -22,11 +22,11 @@ public final class KeyframeOffsetKeyframesOptions {
      */
     public final Double delta;
     /**
-     * The `deltaChannel` value.
+     * A delta channel for offsetting.
      */
     public final Channel2d deltaChannel;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     public final StoryboardCommandKind kind;
 
@@ -58,7 +58,7 @@ public final class KeyframeOffsetKeyframesOptions {
         private StoryboardCommandKind kind;
 
         /**
-         * The `channel` value.
+         * The keyframe channel to transform.
          */
         public Builder channel(Channel2d value) {
             this.channel = value;
@@ -82,7 +82,7 @@ public final class KeyframeOffsetKeyframesOptions {
         }
 
         /**
-         * The `deltaChannel` value.
+         * A delta channel for offsetting.
          */
         public Builder deltaChannel(Channel2d value) {
             this.deltaChannel = value;
@@ -90,7 +90,7 @@ public final class KeyframeOffsetKeyframesOptions {
         }
 
         /**
-         * The `kind` value.
+         * The command kind for command-based transforms.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

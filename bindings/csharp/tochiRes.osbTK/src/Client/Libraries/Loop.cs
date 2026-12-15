@@ -40,7 +40,7 @@ public sealed class Loop
     /// <summary>
     /// Detect a repeating loop period in a channel or sample sequence.
     /// </summary>
-    /// <param name="options">A `Loop.detect` request.</param>
+    /// <param name="options">Detect a repeating loop period in a channel or sample sequence.</param>
     /// <returns>The detected loop period, if any</returns>
     public Model.LoopDetectResult Detect(LoopDetectOptions options) => api.Detect(new Model.LoopDetectRequest(options.MaxPeriod, options.MinPeriod, options.Samples, options.Tolerance));
 }

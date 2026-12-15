@@ -22,7 +22,7 @@ import {
 } from './Node3dInput';
 
 /**
- * A `Node3d.timeRange` request.
+ * Return the 3D node subtree's keyframed time span.
  * @export
  * @interface Node3dTimeRangeRequest
  */

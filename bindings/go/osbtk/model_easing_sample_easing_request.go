@@ -19,7 +19,7 @@ import (
 // checks if the EasingSampleEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingSampleEasingRequest{}
 
-// EasingSampleEasingRequest A `Easing.sampleEasing` request.
+// EasingSampleEasingRequest Sample a named easing function into a list of evenly spaced values.
 type EasingSampleEasingRequest struct {
 	// The sample count (default `8`).
 	Count NullableInt32 `json:"count,omitempty"`

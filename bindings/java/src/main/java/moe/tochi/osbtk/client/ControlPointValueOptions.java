@@ -4,11 +4,11 @@ import moe.tochi.osbtk.model.ControlPoint;
 import java.util.List;
 
 /**
- * A `ControlPoint.*` value query.
+ * A property query against a control point.
  */
 public final class ControlPointValueOptions {
     /**
-     * The control point value.
+     * The control point whose properties are queried.
      */
     public final ControlPoint controlPoint;
 
@@ -32,7 +32,7 @@ public final class ControlPointValueOptions {
         private ControlPoint controlPoint;
 
         /**
-         * The control point value.
+         * The control point whose properties are queried.
          */
         public Builder controlPoint(ControlPoint value) {
             this.controlPoint = value;

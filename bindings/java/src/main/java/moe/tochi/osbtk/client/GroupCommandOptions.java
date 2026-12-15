@@ -11,7 +11,7 @@ import java.util.List;
  */
 public final class GroupCommandOptions {
     /**
-     * The `cubicBezier` value.
+     * An optional CSS-style cubic-bezier custom easing.
      */
     public final CubicBezierEasing cubicBezier;
     /**
@@ -27,7 +27,7 @@ public final class GroupCommandOptions {
      */
     public final Double endTime;
     /**
-     * The `endValue` value.
+     * A typed end value (preferred over the legacy raw `end` field).
      */
     public final CommandValue endValue;
     /**
@@ -37,7 +37,7 @@ public final class GroupCommandOptions {
      */
     public final String kind;
     /**
-     * The `parameter` value.
+     * The parameter kind for a `parameter` command.
      */
     public final ParameterType parameter;
     /**
@@ -49,7 +49,7 @@ public final class GroupCommandOptions {
      */
     public final Double startTime;
     /**
-     * The `startValue` value.
+     * A typed start value (preferred over the legacy raw `start` field).
      */
     public final CommandValue startValue;
 
@@ -91,7 +91,7 @@ public final class GroupCommandOptions {
         private CommandValue startValue;
 
         /**
-         * The `cubicBezier` value.
+         * An optional CSS-style cubic-bezier custom easing.
          */
         public Builder cubicBezier(CubicBezierEasing value) {
             this.cubicBezier = value;
@@ -123,7 +123,7 @@ public final class GroupCommandOptions {
         }
 
         /**
-         * The `endValue` value.
+         * A typed end value (preferred over the legacy raw `end` field).
          */
         public Builder endValue(CommandValue value) {
             this.endValue = value;
@@ -141,7 +141,7 @@ public final class GroupCommandOptions {
         }
 
         /**
-         * The `parameter` value.
+         * The parameter kind for a `parameter` command.
          */
         public Builder parameter(ParameterType value) {
             this.parameter = value;
@@ -165,7 +165,7 @@ public final class GroupCommandOptions {
         }
 
         /**
-         * The `startValue` value.
+         * A typed start value (preferred over the legacy raw `start` field).
          */
         public Builder startValue(CommandValue value) {
             this.startValue = value;

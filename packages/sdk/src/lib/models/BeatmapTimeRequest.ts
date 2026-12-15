@@ -22,13 +22,13 @@ import {
 } from './Beatmap';
 
 /**
- * A `Beatmap.*` value query.
+ * A timing query against a beatmap model.
  * @export
  * @interface BeatmapTimeRequest
  */
 export interface BeatmapTimeRequest {
     /**
-     * The beatmap value.
+     * The beatmap model whose timing is queried.
      */
     beatmap: Beatmap;
     /**

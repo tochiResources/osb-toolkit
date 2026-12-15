@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ScalarResult {
     /**
-     * The value.
+     * The resulting scalar.
      */
     value: number;
 }

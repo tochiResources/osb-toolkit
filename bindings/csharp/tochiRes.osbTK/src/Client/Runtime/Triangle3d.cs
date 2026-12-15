@@ -56,7 +56,7 @@ public sealed class Triangle3d
     /// <summary>
     /// Create a 3D triangle node with optional texture, origin and bitmap size.
     /// </summary>
-    /// <param name="options">A `Triangle3d.create` request.</param>
+    /// <param name="options">Create a 3D triangle node with optional texture, origin and bitmap size.</param>
     /// <returns>A new 3D triangle node</returns>
     public Model.Node3dInput Create(Triangle3dCreateOptions options) => api.Create(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 }

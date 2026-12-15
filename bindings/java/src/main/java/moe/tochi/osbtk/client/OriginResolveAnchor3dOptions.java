@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.Vector3;
 import java.util.List;
 
 /**
- * An `Origin.resolveAnchor3d` request.
+ * Resolve a 3D anchor point relative to an image size and origin.
  */
 public final class OriginResolveAnchor3dOptions {
     /**

@@ -62,7 +62,7 @@ class Mesh2d:
         Args:
             bitmapSize: The texture size used for scale conversion.
             name: A label for debugging.
-            origin: The `origin` value.
+            origin: The texture anchor origin.
 
         Returns:
             A new 2D mesh node
@@ -76,7 +76,7 @@ class Mesh2d:
         Args:
             bitmapSize: The texture size used for scale conversion.
             name: A label for debugging.
-            origin: The `origin` value.
+            origin: The texture anchor origin.
             texturePath: The default texture path.
 
         Returns:
@@ -89,7 +89,7 @@ class Mesh2d:
         """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
-            options: A `Mesh2d.create` request.
+            options: Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Returns:
             A new 2D mesh node

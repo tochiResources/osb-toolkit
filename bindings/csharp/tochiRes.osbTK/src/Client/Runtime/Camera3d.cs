@@ -36,7 +36,7 @@ public sealed class Camera3d
     /// <summary>
     /// Create an empty 3D camera value of the requested kind.
     /// </summary>
-    /// <param name="Kind">The `kind` value.</param>
+    /// <param name="Kind">The camera projection (default perspective).</param>
     /// <returns>A new 3D camera value</returns>
     public Model.Camera3dInput Create(Model.Camera3dKind? Kind) =>
         this.Create(new Camera3dCreateOptions { Kind = Kind });
@@ -44,7 +44,7 @@ public sealed class Camera3d
     /// <summary>
     /// Create an empty 3D camera value of the requested kind.
     /// </summary>
-    /// <param name="options">A `Camera3d.create` request.</param>
+    /// <param name="options">Create an empty 3D camera value of the requested kind.</param>
     /// <returns>A new 3D camera value</returns>
     public Model.Camera3dInput Create(Camera3dCreateOptions options) => api.Create(new Model.Camera3dCreateRequest(options.Kind));
 
@@ -60,7 +60,7 @@ public sealed class Camera3d
     /// <summary>
     /// Linearize a normalized device depth value through the camera's clip planes.
     /// </summary>
-    /// <param name="options">A `Camera3d.linearizeZ` request.</param>
+    /// <param name="options">Linearize a normalized device depth value through the camera's clip planes.</param>
     /// <returns>The linearized depth</returns>
     public double LinearizeZ(Camera3dLinearizeZOptions options) => api.LinearizeZ(new Model.Camera3dLinearizeZRequest(options.Camera, options.Z)).Value;
 
@@ -76,7 +76,7 @@ public sealed class Camera3d
     /// <summary>
     /// Evaluate the camera's near/far distance fade opacity at a depth.
     /// </summary>
-    /// <param name="options">A `Camera3d.opacityAt` request.</param>
+    /// <param name="options">Evaluate the camera's near/far distance fade opacity at a depth.</param>
     /// <returns>The distance fade opacity</returns>
     public double OpacityAt(Camera3dOpacityAtOptions options) => api.OpacityAt(new Model.Camera3dOpacityAtRequest(options.Camera, options.Distance)).Value;
 
@@ -109,7 +109,7 @@ public sealed class Camera3d
     /// <summary>
     /// Project a 3D point through the camera into screen-space x, y, depth and w.
     /// </summary>
-    /// <param name="options">A `Camera3d.toScreenSpace` request.</param>
+    /// <param name="options">Project a 3D point through the camera into screen-space x, y, depth and w.</param>
     /// <returns>The projected screen-space point `(x, y, depth, w)`</returns>
     public Model.Vector4 ToScreenSpace(Camera3dToScreenSpaceOptions options) => api.ToScreenSpace(new Model.Camera3dToScreenSpaceRequest(options.Camera, options.Point, options.Transform));
 }

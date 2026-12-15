@@ -17,7 +17,7 @@ generate(options: SpriteGenerateOptions): SpriteManifestResult
 
 **Options — `SpriteGenerateOptions`**
 
-A `Procedural.generate` request.
+Generate procedural sprite resources and return the manifest of written files.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.invert` request.
+ * Invert RGB channels while keeping alpha unchanged.
  * @export
  * @interface ColorInvertRequest
  */

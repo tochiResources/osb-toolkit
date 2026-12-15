@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorFadeOutRequest : A `Color.fadeOut` request.
+/// ColorFadeOutRequest : Lower a color's alpha channel by the given amount.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorFadeOutRequest {
     /// The operation amount.
@@ -23,7 +23,7 @@ pub struct ColorFadeOutRequest {
 }
 
 impl ColorFadeOutRequest {
-    /// A `Color.fadeOut` request.
+    /// Lower a color's alpha channel by the given amount.
     pub fn new(amount: f64, color: models::Color4) -> ColorFadeOutRequest {
         ColorFadeOutRequest {
             amount,

@@ -4,11 +4,11 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.group` request.
+ * Add a child timeline group and return the updated timeline.
  */
 public final class TimelineGroupOptions {
     /**
-     * The `child` value.
+     * The child timeline to group.
      */
     public final TimelineTree child;
     /**
@@ -38,7 +38,7 @@ public final class TimelineGroupOptions {
         private TimelineTree timeline;
 
         /**
-         * The `child` value.
+         * The child timeline to group.
          */
         public Builder child(TimelineTree value) {
             this.child = value;

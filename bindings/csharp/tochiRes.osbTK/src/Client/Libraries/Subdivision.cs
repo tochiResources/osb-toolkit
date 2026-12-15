@@ -40,7 +40,7 @@ public sealed class Subdivision
     /// <summary>
     /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
     /// </summary>
-    /// <param name="options">A `Subdivision.sprite` request.</param>
+    /// <param name="options">Subdivide a sprite into cells across a grid for rendering or spatial indexing.</param>
     /// <returns>The subdivision cells</returns>
     public Model.SubdivisionResult Sprite(SubdivisionOptions options) => api.Sprite(new Model.SubdivisionRequest(options.Anchor, options.BitmapSize, options.Context, options.Projection));
 }

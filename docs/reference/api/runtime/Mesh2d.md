@@ -21,11 +21,11 @@ create(options: Mesh2dCreateOptions): Node2dInput
 
 **Options — `Mesh2dCreateOptions`**
 
-A `Mesh2d.create` request.
+Create a 2D mesh node with optional texture, origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
 | `name` | `string | null` | no | A label for debugging. |
-| `origin` | `OsbOrigin | null` | no | The `origin` value. |
+| `origin` | `OsbOrigin | null` | no | The texture anchor origin. |
 | `texturePath` | `string | null` | no | The default texture path. |

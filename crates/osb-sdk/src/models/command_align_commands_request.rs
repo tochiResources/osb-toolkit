@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandAlignCommandsRequest : A `Command.alignCommands` request.
+/// CommandAlignCommandsRequest : Snap command times to a beat grid and quantize scalar values to a step.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandAlignCommandsRequest {
     /// The beat duration.
@@ -52,7 +52,7 @@ pub struct CommandAlignCommandsRequest {
 }
 
 impl CommandAlignCommandsRequest {
-    /// A `Command.alignCommands` request.
+    /// Snap command times to a beat grid and quantize scalar values to a step.
     pub fn new(commands: Vec<models::StoryboardCommand>) -> CommandAlignCommandsRequest {
         CommandAlignCommandsRequest {
             beat: None,

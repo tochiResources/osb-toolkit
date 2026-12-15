@@ -42,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="StringResult" /> class.
         /// </summary>
-        /// <param name="value">The value. (required).</param>
+        /// <param name="value">The resulting string. (required).</param>
         public StringResult(string value = default)
         {
             // to ensure "value" is required (not null)
@@ -54,9 +54,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The value.
+        /// The resulting string.
         /// </summary>
-        /// <value>The value.</value>
+        /// <value>The resulting string.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public string Value { get; set; }
 

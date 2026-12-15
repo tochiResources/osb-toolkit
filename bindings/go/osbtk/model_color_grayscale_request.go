@@ -19,7 +19,7 @@ import (
 // checks if the ColorGrayscaleRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorGrayscaleRequest{}
 
-// ColorGrayscaleRequest A `Color.grayscale` request.
+// ColorGrayscaleRequest Drop HSL saturation to zero while preserving lightness and alpha.
 type ColorGrayscaleRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

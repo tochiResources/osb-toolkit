@@ -19,7 +19,7 @@ import (
 // checks if the TimelineGroupRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineGroupRequest{}
 
-// TimelineGroupRequest A `Timeline.group` request.
+// TimelineGroupRequest Add a child timeline group and return the updated timeline.
 type TimelineGroupRequest struct {
 	// The child timeline to group.
 	Child NullableTimelineTree `json:"child,omitempty"`

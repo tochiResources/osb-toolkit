@@ -34,7 +34,6 @@ from osbtk.models.command_set_easing_request import CommandSetEasingRequest
 from osbtk.models.command_shift_commands_request import CommandShiftCommandsRequest
 from osbtk.models.command_split_commands_request import CommandSplitCommandsRequest
 from osbtk.models.helper_request import HelperRequest
-from osbtk.models.helper_result import HelperResult
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse
@@ -889,7 +888,7 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Dispatch a raw storyboard command helper by name.
 
         Dispatch a raw storyboard command helper by name.
@@ -927,7 +926,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -956,7 +955,7 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Dispatch a raw storyboard command helper by name.
 
         Dispatch a raw storyboard command helper by name.
@@ -994,7 +993,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1061,7 +1060,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,

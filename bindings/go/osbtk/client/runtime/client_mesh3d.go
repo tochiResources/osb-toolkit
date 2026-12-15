@@ -27,7 +27,7 @@ func IsMesh3d(value any) bool {
 // Create: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 //
 // ctx: The request context.
-// options: A `Mesh3d.create` request.
+// options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 //
 // returns: A new 3D mesh node
 func (c *Mesh3d) Create(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {

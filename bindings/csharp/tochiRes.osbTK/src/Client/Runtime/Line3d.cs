@@ -56,7 +56,7 @@ public sealed class Line3d
     /// <summary>
     /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
     /// </summary>
-    /// <param name="options">A `Line3d.create` request.</param>
+    /// <param name="options">Create a 3D line node referencing a line texture with optional origin and bitmap size.</param>
     /// <returns>A new 3D line node</returns>
     public Model.Node3dInput Create(Line3dCreateOptions options) => api.Create(new Model.Line3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 

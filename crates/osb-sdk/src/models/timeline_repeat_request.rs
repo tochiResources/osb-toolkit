@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineRepeatRequest : A `Timeline.repeat` request.
+/// TimelineRepeatRequest : Tile a timeline several times, optionally ping-ponging alternate copies.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineRepeatRequest {
     /// The repeat count.
@@ -36,7 +36,7 @@ pub struct TimelineRepeatRequest {
 }
 
 impl TimelineRepeatRequest {
-    /// A `Timeline.repeat` request.
+    /// Tile a timeline several times, optionally ping-ponging alternate copies.
     pub fn new(timeline: models::TimelineTree) -> TimelineRepeatRequest {
         TimelineRepeatRequest {
             count: None,

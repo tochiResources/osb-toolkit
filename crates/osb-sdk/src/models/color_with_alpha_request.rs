@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorWithAlphaRequest : A `Color.withAlpha` request.
+/// ColorWithAlphaRequest : Return a color with its alpha channel set to the given value.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorWithAlphaRequest {
     /// The target alpha.
@@ -23,7 +23,7 @@ pub struct ColorWithAlphaRequest {
 }
 
 impl ColorWithAlphaRequest {
-    /// A `Color.withAlpha` request.
+    /// Return a color with its alpha channel set to the given value.
     pub fn new(alpha: f64, color: models::Color4) -> ColorWithAlphaRequest {
         ColorWithAlphaRequest {
             alpha,

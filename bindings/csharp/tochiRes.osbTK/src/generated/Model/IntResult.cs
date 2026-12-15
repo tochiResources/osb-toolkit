@@ -42,16 +42,16 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="IntResult" /> class.
         /// </summary>
-        /// <param name="value">The value. (required).</param>
+        /// <param name="value">The resulting integer. (required).</param>
         public IntResult(long value = default)
         {
             this.Value = value;
         }
 
         /// <summary>
-        /// The value.
+        /// The resulting integer.
         /// </summary>
-        /// <value>The value.</value>
+        /// <value>The resulting integer.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public long Value { get; set; }
 

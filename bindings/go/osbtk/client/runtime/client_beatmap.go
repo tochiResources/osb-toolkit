@@ -27,7 +27,7 @@ func IsBeatmap(value any) bool {
 // BeatDurationAt: Return the beat duration in milliseconds from the timing point active at a time.
 //
 // ctx: The request context.
-// options: A `Beatmap.*` value query.
+// options: A timing query against a beatmap model.
 //
 // returns: The beat duration at the time
 func (c *Beatmap) BeatDurationAt(ctx context.Context, options osbClient.BeatmapTimeOptions) (float64, *http.Response, error) {
@@ -42,7 +42,7 @@ func (c *Beatmap) BeatDurationAt(ctx context.Context, options osbClient.BeatmapT
 // BpmAt: Return the beats per minute from the timing point active at a time.
 //
 // ctx: The request context.
-// options: A `Beatmap.*` value query.
+// options: A timing query against a beatmap model.
 //
 // returns: The BPM at the time
 func (c *Beatmap) BpmAt(ctx context.Context, options osbClient.BeatmapTimeOptions) (float64, *http.Response, error) {
@@ -57,7 +57,7 @@ func (c *Beatmap) BpmAt(ctx context.Context, options osbClient.BeatmapTimeOption
 // ControlPointAt: Return the control point active at a time, or no result when none applies.
 //
 // ctx: The request context.
-// options: A `Beatmap.*` value query.
+// options: A timing query against a beatmap model.
 //
 // returns: The active control point, if any
 func (c *Beatmap) ControlPointAt(ctx context.Context, options osbClient.BeatmapTimeOptions) (*osbtk.OptionalControlPointResult, *http.Response, error) {
@@ -68,7 +68,7 @@ func (c *Beatmap) ControlPointAt(ctx context.Context, options osbClient.BeatmapT
 // ControlPoints: Return every timing and inherited control point in playback order.
 //
 // ctx: The request context.
-// options: A value request carrying a beatmap.
+// options: A request that carries a beatmap model for property inspection.
 //
 // returns: The beatmap's control points
 func (c *Beatmap) ControlPoints(ctx context.Context, options osbClient.BeatmapValueOptions) (*osbtk.ControlPointsResult, *http.Response, error) {
@@ -79,7 +79,7 @@ func (c *Beatmap) ControlPoints(ctx context.Context, options osbClient.BeatmapVa
 // DifficultyRange: Scale a difficulty setting between min, mid and max across difficulty 0..10.
 //
 // ctx: The request context.
-// options: A `Beatmap.difficultyRange` request.
+// options: Scale a difficulty setting between min, mid and max across difficulty 0..10.
 //
 // returns: The scaled difficulty value
 func (c *Beatmap) DifficultyRange(ctx context.Context, options osbClient.DifficultyRangeOptions) (float64, *http.Response, error) {
@@ -94,7 +94,7 @@ func (c *Beatmap) DifficultyRange(ctx context.Context, options osbClient.Difficu
 // HitObjectCount: Return the number of hit objects in the beatmap.
 //
 // ctx: The request context.
-// options: A value request carrying a beatmap.
+// options: A request that carries a beatmap model for property inspection.
 //
 // returns: The number of hit objects
 func (c *Beatmap) HitObjectCount(ctx context.Context, options osbClient.BeatmapValueOptions) (float64, *http.Response, error) {
@@ -109,7 +109,7 @@ func (c *Beatmap) HitObjectCount(ctx context.Context, options osbClient.BeatmapV
 // HitObjects: Return the beatmap's hit objects with their geometry, timing and sample data.
 //
 // ctx: The request context.
-// options: A value request carrying a beatmap.
+// options: A request that carries a beatmap model for property inspection.
 //
 // returns: The beatmap's hit objects
 func (c *Beatmap) HitObjects(ctx context.Context, options osbClient.BeatmapValueOptions) (*osbtk.HitObjectsResult, *http.Response, error) {
@@ -120,7 +120,7 @@ func (c *Beatmap) HitObjects(ctx context.Context, options osbClient.BeatmapValue
 // Info: Return the beatmap's metadata, timing points and hit objects.
 //
 // ctx: The request context.
-// options: A value request carrying a beatmap.
+// options: A request that carries a beatmap model for property inspection.
 //
 // returns: The beatmap model
 func (c *Beatmap) Info(ctx context.Context, options osbClient.BeatmapValueOptions) (*osbtk.Beatmap, *http.Response, error) {
@@ -131,7 +131,7 @@ func (c *Beatmap) Info(ctx context.Context, options osbClient.BeatmapValueOption
 // TimingPointAt: Return the red (uninherited) timing point active at a time.
 //
 // ctx: The request context.
-// options: A `Beatmap.*` value query.
+// options: A timing query against a beatmap model.
 //
 // returns: The active red timing point
 func (c *Beatmap) TimingPointAt(ctx context.Context, options osbClient.BeatmapTimeOptions) (*osbtk.ControlPoint, *http.Response, error) {
@@ -142,7 +142,7 @@ func (c *Beatmap) TimingPointAt(ctx context.Context, options osbClient.BeatmapTi
 // TimingPoints: Return all red timing points in the beatmap.
 //
 // ctx: The request context.
-// options: A value request carrying a beatmap.
+// options: A request that carries a beatmap model for property inspection.
 //
 // returns: The beatmap's red timing points
 func (c *Beatmap) TimingPoints(ctx context.Context, options osbClient.BeatmapValueOptions) (*osbtk.TimingPointsResult, *http.Response, error) {

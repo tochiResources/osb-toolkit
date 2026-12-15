@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Procedural.generate&#x60; request.
+    /// Generate procedural sprite resources and return the manifest of written files.
     /// </summary>
     [DataContract(Name = "SpriteGenerateRequest")]
     public partial class SpriteGenerateRequest : IValidatableObject

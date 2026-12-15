@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandRemoveCommandsRequest : A `Command.removeCommands` request.
+/// CommandRemoveCommandsRequest : Remove commands matching the kind or time range.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandRemoveCommandsRequest {
     /// The input commands.
@@ -44,7 +44,7 @@ pub struct CommandRemoveCommandsRequest {
 }
 
 impl CommandRemoveCommandsRequest {
-    /// A `Command.removeCommands` request.
+    /// Remove commands matching the kind or time range.
     pub fn new(commands: Vec<models::StoryboardCommand>) -> CommandRemoveCommandsRequest {
         CommandRemoveCommandsRequest {
             commands,

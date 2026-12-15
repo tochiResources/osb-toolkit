@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Keyframe.stagger` request.
+ * Return the stagger offset for an element index and step.
  */
 public final class KeyframeStaggerOptions {
     /**

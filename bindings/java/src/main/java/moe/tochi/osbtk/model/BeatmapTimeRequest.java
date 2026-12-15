@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Beatmap.*&#x60; value query.
+ * A timing query against a beatmap model.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class BeatmapTimeRequest {
@@ -71,7 +71,7 @@ public class BeatmapTimeRequest {
   }
 
   /**
-   * The beatmap value.
+   * The beatmap model whose timing is queried.
    * @return beatmap
    */
   @javax.annotation.Nonnull

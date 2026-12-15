@@ -19,7 +19,7 @@ import (
 // checks if the ColorScaleChannelRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorScaleChannelRequest{}
 
-// ColorScaleChannelRequest A `Color.scaleChannel` request.
+// ColorScaleChannelRequest Multiply every keyframe of a color channel by a per-component factor.
 type ColorScaleChannelRequest struct {
 	// The color keyframe channel.
 	Channel Channel2d `json:"channel"`

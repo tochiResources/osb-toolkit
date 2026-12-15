@@ -22,7 +22,7 @@ import {
 } from './Camera3dState';
 
 /**
- * A `Camera3d.linearizeZ` request.
+ * Linearize a normalized device depth value through the camera's clip planes.
  * @export
  * @interface Camera3dLinearizeZRequest
  */

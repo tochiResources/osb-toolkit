@@ -196,7 +196,7 @@ public sealed class Group
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    /// <param name="Parameter">The `parameter` value.</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
     public Group Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter });
 
@@ -209,8 +209,8 @@ public sealed class Group
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">The `cubicBezier` value.</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
+    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
     public Group Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier });
 
@@ -223,9 +223,9 @@ public sealed class Group
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">The `cubicBezier` value.</param>
-    /// <param name="EndValue">The `endValue` value.</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
+    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
+    /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
     public Group Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue });
 
@@ -238,10 +238,10 @@ public sealed class Group
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">The `cubicBezier` value.</param>
-    /// <param name="EndValue">The `endValue` value.</param>
-    /// <param name="StartValue">The `startValue` value.</param>
+    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
+    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
+    /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
+    /// <param name="StartValue">A typed start value (preferred over the legacy raw `start` field).</param>
     public Group Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue, StartValue = StartValue });
 
@@ -276,7 +276,7 @@ public sealed class Group
     /// <param name="LoopType">How the animation loops.</param>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position.</param>
-    /// <returns>The new animation handle</returns>
+    /// <returns>The new animation handle inside the group</returns>
     public Animation CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position) =>
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position });
 
@@ -290,7 +290,7 @@ public sealed class Group
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position.</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
-    /// <returns>The new animation handle</returns>
+    /// <returns>The new animation handle inside the group</returns>
     public Animation CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position, Layer = Layer });
 
@@ -298,7 +298,7 @@ public sealed class Group
     /// Create an animation sprite inside this group and return its layer/sprite handle.
     /// </summary>
     /// <param name="options">Create an animation sprite.</param>
-    /// <returns>The new animation handle</returns>
+    /// <returns>The new animation handle inside the group</returns>
     public Animation CreateAnimation(CreateAnimationOptions options)
     {
         var handle = api.CreateAnimation(new Model.CreateAnimationRequest(options.FrameDelay, options.Frames, options.Layer, this.handle, options.LoopType, options.Origin, options.Path, options.Position));
@@ -308,7 +308,7 @@ public sealed class Group
     /// <summary>
     /// Create a nested child group inside this group and return its handle.
     /// </summary>
-    /// <returns>The new group handle</returns>
+    /// <returns>The created nested group handle under the layer or group</returns>
     public Group CreateGroup()
     {
         var handle = api.CreateGroup(new Model.GroupRequest(this.handle));
@@ -320,7 +320,7 @@ public sealed class Group
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The new sample handle inside the group</returns>
     public Sample CreateSample(string Path, double Time) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time });
 
@@ -330,7 +330,7 @@ public sealed class Group
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The new sample handle inside the group</returns>
     public Sample CreateSample(string Path, double Time, double? Volume) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
@@ -341,7 +341,7 @@ public sealed class Group
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The new sample handle inside the group</returns>
     public Sample CreateSample(string Path, double Time, double? Volume, string Layer) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
@@ -349,7 +349,7 @@ public sealed class Group
     /// Create a sound sample inside this group and return its layer/sample handle.
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The new sample handle inside the group</returns>
     public Sample CreateSample(CreateSampleOptions options)
     {
         var handle = api.CreateSample(new Model.CreateSampleRequest(options.Layer, this.handle, options.Path, options.Time, options.Volume));
@@ -361,7 +361,7 @@ public sealed class Group
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
-    /// <returns>The new sprite handle</returns>
+    /// <returns>The new sprite handle inside the group</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin });
 
@@ -370,8 +370,8 @@ public sealed class Group
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Position">The `position` value.</param>
-    /// <returns>The new sprite handle</returns>
+    /// <param name="Position">The initial position; omitted means the sprite's default.</param>
+    /// <returns>The new sprite handle inside the group</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position });
 
@@ -380,9 +380,9 @@ public sealed class Group
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Position">The `position` value.</param>
+    /// <param name="Position">The initial position; omitted means the sprite's default.</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
-    /// <returns>The new sprite handle</returns>
+    /// <returns>The new sprite handle inside the group</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position, Layer = Layer });
 
@@ -390,7 +390,7 @@ public sealed class Group
     /// Create a sprite inside this group and return its layer/sprite handle.
     /// </summary>
     /// <param name="options">Create a sprite.</param>
-    /// <returns>The new sprite handle</returns>
+    /// <returns>The new sprite handle inside the group</returns>
     public Sprite CreateSprite(CreateSpriteOptions options)
     {
         var handle = api.CreateSprite(new Model.CreateSpriteRequest(options.Layer, this.handle, options.Origin, options.Path, options.Position));
@@ -430,7 +430,7 @@ public sealed class Group
     /// </summary>
     /// <param name="Size">The group bitmap size in pixels.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
-    /// <param name="Bounds">The `bounds` value.</param>
+    /// <param name="Bounds">A custom storyboard bounds rectangle (defaults to the widescreen area).</param>
     /// <returns>Whether the group's bounds intersect the screen</returns>
     public bool InScreenBounds(Model.Vector2 Size, double Time, Model.Box2 Bounds) =>
         this.InScreenBounds(new GroupBoundsOptions { Size = Size, Time = Time, Bounds = Bounds });
@@ -440,8 +440,8 @@ public sealed class Group
     /// </summary>
     /// <param name="Size">The group bitmap size in pixels.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
-    /// <param name="Bounds">The `bounds` value.</param>
-    /// <param name="OriginOffset">The `originOffset` value.</param>
+    /// <param name="Bounds">A custom storyboard bounds rectangle (defaults to the widescreen area).</param>
+    /// <param name="OriginOffset">An additional origin offset in texture pixels.</param>
     /// <returns>Whether the group's bounds intersect the screen</returns>
     public bool InScreenBounds(Model.Vector2 Size, double Time, Model.Box2 Bounds, Model.Vector2 OriginOffset) =>
         this.InScreenBounds(new GroupBoundsOptions { Size = Size, Time = Time, Bounds = Bounds, OriginOffset = OriginOffset });
@@ -534,7 +534,7 @@ public sealed class Group
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Anchor">The `anchor` value.</param>
+    /// <param name="Anchor">The new initial origin anchor offset.</param>
     /// <returns>The updated group state</returns>
     public Model.SpriteState SetInitialState(bool? Additive, Model.Vector2 Anchor) =>
         this.SetInitialState(new GroupInitialStateOptions { Additive = Additive, Anchor = Anchor });
@@ -543,8 +543,8 @@ public sealed class Group
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Anchor">The `anchor` value.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Anchor">The new initial origin anchor offset.</param>
+    /// <param name="Color">The new initial color tint.</param>
     /// <returns>The updated group state</returns>
     public Model.SpriteState SetInitialState(bool? Additive, Model.Vector2 Anchor, Model.Color4 Color) =>
         this.SetInitialState(new GroupInitialStateOptions { Additive = Additive, Anchor = Anchor, Color = Color });
@@ -553,8 +553,8 @@ public sealed class Group
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Anchor">The `anchor` value.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Anchor">The new initial origin anchor offset.</param>
+    /// <param name="Color">The new initial color tint.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <returns>The updated group state</returns>
     public Model.SpriteState SetInitialState(bool? Additive, Model.Vector2 Anchor, Model.Color4 Color, bool? FlipH) =>
@@ -564,8 +564,8 @@ public sealed class Group
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Anchor">The `anchor` value.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Anchor">The new initial origin anchor offset.</param>
+    /// <param name="Color">The new initial color tint.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <param name="FlipV">The new initial vertical-flip flag.</param>
     /// <returns>The updated group state</returns>
@@ -576,8 +576,8 @@ public sealed class Group
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Anchor">The `anchor` value.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Anchor">The new initial origin anchor offset.</param>
+    /// <param name="Color">The new initial color tint.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <param name="FlipV">The new initial vertical-flip flag.</param>
     /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
@@ -589,12 +589,12 @@ public sealed class Group
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Anchor">The `anchor` value.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Anchor">The new initial origin anchor offset.</param>
+    /// <param name="Color">The new initial color tint.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <param name="FlipV">The new initial vertical-flip flag.</param>
     /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
-    /// <param name="Position">The `position` value.</param>
+    /// <param name="Position">The new initial position.</param>
     /// <returns>The updated group state</returns>
     public Model.SpriteState SetInitialState(bool? Additive, Model.Vector2 Anchor, Model.Color4 Color, bool? FlipH, bool? FlipV, double? Opacity, Model.Vector2 Position) =>
         this.SetInitialState(new GroupInitialStateOptions { Additive = Additive, Anchor = Anchor, Color = Color, FlipH = FlipH, FlipV = FlipV, Opacity = Opacity, Position = Position });
@@ -603,12 +603,12 @@ public sealed class Group
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Anchor">The `anchor` value.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Anchor">The new initial origin anchor offset.</param>
+    /// <param name="Color">The new initial color tint.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <param name="FlipV">The new initial vertical-flip flag.</param>
     /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
-    /// <param name="Position">The `position` value.</param>
+    /// <param name="Position">The new initial position.</param>
     /// <param name="Rotation">The new initial rotation in radians.</param>
     /// <returns>The updated group state</returns>
     public Model.SpriteState SetInitialState(bool? Additive, Model.Vector2 Anchor, Model.Color4 Color, bool? FlipH, bool? FlipV, double? Opacity, Model.Vector2 Position, double? Rotation) =>
@@ -618,14 +618,14 @@ public sealed class Group
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     /// </summary>
     /// <param name="Additive">The new initial additive flag.</param>
-    /// <param name="Anchor">The `anchor` value.</param>
-    /// <param name="Color">The `color` value.</param>
+    /// <param name="Anchor">The new initial origin anchor offset.</param>
+    /// <param name="Color">The new initial color tint.</param>
     /// <param name="FlipH">The new initial horizontal-flip flag.</param>
     /// <param name="FlipV">The new initial vertical-flip flag.</param>
     /// <param name="Opacity">The new initial opacity in `0..=1`.</param>
-    /// <param name="Position">The `position` value.</param>
+    /// <param name="Position">The new initial position.</param>
     /// <param name="Rotation">The new initial rotation in radians.</param>
-    /// <param name="Scale">The `scale` value.</param>
+    /// <param name="Scale">The new initial scale.</param>
     /// <returns>The updated group state</returns>
     public Model.SpriteState SetInitialState(bool? Additive, Model.Vector2 Anchor, Model.Color4 Color, bool? FlipH, bool? FlipV, double? Opacity, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale) =>
         this.SetInitialState(new GroupInitialStateOptions { Additive = Additive, Anchor = Anchor, Color = Color, FlipH = FlipH, FlipV = FlipV, Opacity = Opacity, Position = Position, Rotation = Rotation, Scale = Scale });

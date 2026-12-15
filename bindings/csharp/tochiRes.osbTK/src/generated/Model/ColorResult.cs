@@ -42,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorResult" /> class.
         /// </summary>
-        /// <param name="value">The color value. (required).</param>
+        /// <param name="value">The evaluated RGBA color. (required).</param>
         public ColorResult(Color4 value = default)
         {
             // to ensure "value" is required (not null)
@@ -54,9 +54,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The color value.
+        /// The evaluated RGBA color.
         /// </summary>
-        /// <value>The color value.</value>
+        /// <value>The evaluated RGBA color.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public Color4 Value { get; set; }
 

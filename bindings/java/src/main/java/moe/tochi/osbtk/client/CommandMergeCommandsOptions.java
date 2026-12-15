@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.mergeCommands` request.
+ * Merge adjacent continuous commands of the same kind within a tolerance.
  */
 public final class CommandMergeCommandsOptions {
     /**

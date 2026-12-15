@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.repeat` request.
+ * Tile a timeline several times, optionally ping-ponging alternate copies.
  */
 public final class TimelineRepeatOptions {
     /**

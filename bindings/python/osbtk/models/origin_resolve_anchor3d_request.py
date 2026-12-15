@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class OriginResolveAnchor3dRequest(BaseModel):
     """
-    An `Origin.resolveAnchor3d` request.
+    Resolve a 3D anchor point relative to an image size and origin.
     """ # noqa: E501
     anchor: Vector3 = Field(description="The anchor offset in texture pixels.")
     height: Union[StrictFloat, StrictInt] = Field(description="The image height.")

@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.transparentize` request.
+ * Decrease a color's alpha channel by the given amount.
  */
 public final class ColorTransparentizeOptions {
     /**

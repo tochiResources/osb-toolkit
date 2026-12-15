@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandDuplicateCommandsRequest : A `Command.duplicateCommands` request.
+/// CommandDuplicateCommandsRequest : Clone a command set several times, shifting each copy by an offset in milliseconds.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandDuplicateCommandsRequest {
     /// The input commands.
@@ -36,7 +36,7 @@ pub struct CommandDuplicateCommandsRequest {
 }
 
 impl CommandDuplicateCommandsRequest {
-    /// A `Command.duplicateCommands` request.
+    /// Clone a command set several times, shifting each copy by an offset in milliseconds.
     pub fn new(commands: Vec<models::StoryboardCommand>) -> CommandDuplicateCommandsRequest {
         CommandDuplicateCommandsRequest {
             commands,

@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeAlignKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeAlignKeyframesRequest{}
 
-// KeyframeAlignKeyframesRequest A `Keyframe.alignKeyframes` request.
+// KeyframeAlignKeyframesRequest Snap keyframe times to a beat grid with optional offset and subdivision.
 type KeyframeAlignKeyframesRequest struct {
 	// The alignment beat duration.
 	Beat NullableFloat64 `json:"beat,omitempty"`

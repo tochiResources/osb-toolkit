@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.darken` request.
+ * Reduce a color's HSL lightness by the given amount.
  */
 public final class ColorDarkenOptions {
     /**

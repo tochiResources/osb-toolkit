@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Easing.amplifyEasing&#x60; request.
+ * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class EasingAmplifyEasingRequest {

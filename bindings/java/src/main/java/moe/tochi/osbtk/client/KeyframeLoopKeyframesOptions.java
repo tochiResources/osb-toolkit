@@ -6,11 +6,11 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Keyframe.loopKeyframes` request.
+ * Repeat a keyframe channel several times, optionally ping-ponging copies.
  */
 public final class KeyframeLoopKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     public final Channel2d channel;
     /**
@@ -26,7 +26,7 @@ public final class KeyframeLoopKeyframesOptions {
      */
     public final Double end;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     public final StoryboardCommandKind kind;
     /**
@@ -70,7 +70,7 @@ public final class KeyframeLoopKeyframesOptions {
         private Double start;
 
         /**
-         * The `channel` value.
+         * The keyframe channel to transform.
          */
         public Builder channel(Channel2d value) {
             this.channel = value;
@@ -102,7 +102,7 @@ public final class KeyframeLoopKeyframesOptions {
         }
 
         /**
-         * The `kind` value.
+         * The command kind for command-based transforms.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

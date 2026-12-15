@@ -35,7 +35,7 @@ export class Optimize {
      * Re-export .osb storyboard text using the requested writer settings.
      *
      * @param text The `.osb` storyboard text to re-export.
-     * @param exportSettings The `exportSettings` value.
+     * @param exportSettings Optional writer/export settings.
      *
      * @returns The exported `.osb` text
      */
@@ -74,7 +74,7 @@ export class Optimize {
      * Export a storyboard model to .osb text using the requested writer settings.
      *
      * @param storyboard The storyboard model to export.
-     * @param exportSettings The `exportSettings` value.
+     * @param exportSettings Optional writer/export settings.
      *
      * @returns The exported `.osb` text
      */
@@ -115,7 +115,7 @@ export class Optimize {
      *
      * @param options The optimization options.
      * @param text The `.osb` storyboard text.
-     * @param exportSettings The `exportSettings` value.
+     * @param exportSettings Optional writer/export settings for the optimized `.osb` text.
      *
      * @returns The optimized `.osb` text and stats
      */
@@ -186,7 +186,7 @@ export class Optimize {
      *
      * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
-     * @param exportSettings The `exportSettings` value.
+     * @param exportSettings Optional writer/export settings for the optimized `.osb` text.
      *
      * @returns The optimized `.osb` text and stats
      */

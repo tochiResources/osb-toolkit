@@ -28,7 +28,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandApplyBezierRequest(BaseModel):
     """
-    A `Command.applyBezier` request.
+    Re-ease command spans using a cubic-bezier control curve.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     kind: StoryboardCommandKind = Field(description="The command kind.")

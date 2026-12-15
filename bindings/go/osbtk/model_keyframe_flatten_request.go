@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeFlattenRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeFlattenRequest{}
 
-// KeyframeFlattenRequest A `Keyframe.flatten` request.
+// KeyframeFlattenRequest Collapse a keyframe channel to a constant value using the chosen mode.
 type KeyframeFlattenRequest struct {
 	// The channel axis.
 	Axis NullableString `json:"axis,omitempty"`

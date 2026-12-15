@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorRotateHueRequest(BaseModel):
     """
-    A `Color.rotateHue` request.
+    Rotate a color's HSL hue by the given angle in degrees.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     degrees: Union[StrictFloat, StrictInt] = Field(description="The hue rotation in degrees.")

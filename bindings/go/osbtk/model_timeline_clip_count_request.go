@@ -19,7 +19,7 @@ import (
 // checks if the TimelineClipCountRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineClipCountRequest{}
 
-// TimelineClipCountRequest A `Timeline.clipCount` request.
+// TimelineClipCountRequest Return the total number of clips across a timeline tree.
 type TimelineClipCountRequest struct {
 	// The timeline tree.
 	Timeline TimelineTree `json:"timeline"`

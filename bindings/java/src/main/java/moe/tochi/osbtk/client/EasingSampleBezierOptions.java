@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Easing.sampleBezier` request.
+ * Sample a cubic-bezier easing curve into a list of values.
  */
 public final class EasingSampleBezierOptions {
     /**

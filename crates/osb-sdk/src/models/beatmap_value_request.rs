@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// BeatmapValueRequest : A value request carrying a beatmap.
+/// BeatmapValueRequest : A request that carries a beatmap model for property inspection.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BeatmapValueRequest {
     /// The beatmap model.
@@ -20,7 +20,7 @@ pub struct BeatmapValueRequest {
 }
 
 impl BeatmapValueRequest {
-    /// A value request carrying a beatmap.
+    /// A request that carries a beatmap model for property inspection.
     pub fn new(beatmap: models::Beatmap) -> BeatmapValueRequest {
         BeatmapValueRequest {
             beatmap: Box::new(beatmap),

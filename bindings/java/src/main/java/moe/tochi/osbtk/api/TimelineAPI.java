@@ -102,7 +102,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.add helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the clip added </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call addCall(@javax.annotation.Nonnull TimelineAddRequest timelineAddRequest, final ApiCallback _callback) throws ApiException {
@@ -171,7 +171,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.add helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the clip added </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult add(@javax.annotation.Nonnull TimelineAddRequest timelineAddRequest) throws ApiException {
@@ -189,7 +189,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.add helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the clip added </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _addWithHttpInfo(@javax.annotation.Nonnull TimelineAddRequest timelineAddRequest) throws ApiException {
@@ -209,7 +209,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.add helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the clip added </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call addAsync(@javax.annotation.Nonnull TimelineAddRequest timelineAddRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -229,7 +229,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.allClips helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Every timeline clip in shared time coordinates </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call allClipsCall(@javax.annotation.Nonnull TimelineAllClipsRequest timelineAllClipsRequest, final ApiCallback _callback) throws ApiException {
@@ -298,7 +298,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.allClips helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Every timeline clip in shared time coordinates </td><td>  -  </td></tr>
      </table>
      */
     public TimelineClipListResult allClips(@javax.annotation.Nonnull TimelineAllClipsRequest timelineAllClipsRequest) throws ApiException {
@@ -316,7 +316,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.allClips helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Every timeline clip in shared time coordinates </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineClipListResult> _allClipsWithHttpInfo(@javax.annotation.Nonnull TimelineAllClipsRequest timelineAllClipsRequest) throws ApiException {
@@ -336,7 +336,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.allClips helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Every timeline clip in shared time coordinates </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call allClipsAsync(@javax.annotation.Nonnull TimelineAllClipsRequest timelineAllClipsRequest, final ApiCallback<TimelineClipListResult> _callback) throws ApiException {
@@ -356,7 +356,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The timeline helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline tree, duration, time range, or clip list returned by the invoked timeline helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callCall(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback _callback) throws ApiException {
@@ -425,7 +425,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The timeline helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline tree, duration, time range, or clip list returned by the invoked timeline helper </td><td>  -  </td></tr>
      </table>
      */
     public HelperResult call(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -443,7 +443,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The timeline helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline tree, duration, time range, or clip list returned by the invoked timeline helper </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<HelperResult> _callWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -463,7 +463,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The timeline helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline tree, duration, time range, or clip list returned by the invoked timeline helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
@@ -483,7 +483,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.new helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> An empty timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callNewCall(@javax.annotation.Nonnull Object body, final ApiCallback _callback) throws ApiException {
@@ -552,7 +552,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.new helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> An empty timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult callNew(@javax.annotation.Nonnull Object body) throws ApiException {
@@ -570,7 +570,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.new helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> An empty timeline tree </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _callNewWithHttpInfo(@javax.annotation.Nonnull Object body) throws ApiException {
@@ -590,7 +590,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.new helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> An empty timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callNewAsync(@javax.annotation.Nonnull Object body, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -610,7 +610,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.childCount helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The number of direct child timelines </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call childCountCall(@javax.annotation.Nonnull TimelineChildCountRequest timelineChildCountRequest, final ApiCallback _callback) throws ApiException {
@@ -679,7 +679,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.childCount helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The number of direct child timelines </td><td>  -  </td></tr>
      </table>
      */
     public ScalarResult childCount(@javax.annotation.Nonnull TimelineChildCountRequest timelineChildCountRequest) throws ApiException {
@@ -697,7 +697,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.childCount helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The number of direct child timelines </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ScalarResult> _childCountWithHttpInfo(@javax.annotation.Nonnull TimelineChildCountRequest timelineChildCountRequest) throws ApiException {
@@ -717,7 +717,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.childCount helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The number of direct child timelines </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call childCountAsync(@javax.annotation.Nonnull TimelineChildCountRequest timelineChildCountRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
@@ -737,7 +737,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.clipCount helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The total number of clips in the timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call clipCountCall(@javax.annotation.Nonnull TimelineClipCountRequest timelineClipCountRequest, final ApiCallback _callback) throws ApiException {
@@ -806,7 +806,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.clipCount helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The total number of clips in the timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public ScalarResult clipCount(@javax.annotation.Nonnull TimelineClipCountRequest timelineClipCountRequest) throws ApiException {
@@ -824,7 +824,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.clipCount helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The total number of clips in the timeline tree </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ScalarResult> _clipCountWithHttpInfo(@javax.annotation.Nonnull TimelineClipCountRequest timelineClipCountRequest) throws ApiException {
@@ -844,7 +844,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.clipCount helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The total number of clips in the timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call clipCountAsync(@javax.annotation.Nonnull TimelineClipCountRequest timelineClipCountRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
@@ -864,7 +864,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.duration helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The latest clip end time in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call durationCall(@javax.annotation.Nonnull TimelineDurationRequest timelineDurationRequest, final ApiCallback _callback) throws ApiException {
@@ -933,7 +933,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.duration helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The latest clip end time in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     public ScalarResult duration(@javax.annotation.Nonnull TimelineDurationRequest timelineDurationRequest) throws ApiException {
@@ -951,7 +951,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.duration helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The latest clip end time in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<ScalarResult> _durationWithHttpInfo(@javax.annotation.Nonnull TimelineDurationRequest timelineDurationRequest) throws ApiException {
@@ -971,7 +971,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.duration helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The latest clip end time in milliseconds </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call durationAsync(@javax.annotation.Nonnull TimelineDurationRequest timelineDurationRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
@@ -991,7 +991,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.flush helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The flattened timeline tree with absolute clip times </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call flushCall(@javax.annotation.Nonnull TimelineFlushRequest timelineFlushRequest, final ApiCallback _callback) throws ApiException {
@@ -1060,7 +1060,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.flush helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The flattened timeline tree with absolute clip times </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult flush(@javax.annotation.Nonnull TimelineFlushRequest timelineFlushRequest) throws ApiException {
@@ -1078,7 +1078,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.flush helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The flattened timeline tree with absolute clip times </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _flushWithHttpInfo(@javax.annotation.Nonnull TimelineFlushRequest timelineFlushRequest) throws ApiException {
@@ -1098,7 +1098,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.flush helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The flattened timeline tree with absolute clip times </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call flushAsync(@javax.annotation.Nonnull TimelineFlushRequest timelineFlushRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -1118,7 +1118,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.group helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the child group added </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call groupCall(@javax.annotation.Nonnull TimelineGroupRequest timelineGroupRequest, final ApiCallback _callback) throws ApiException {
@@ -1187,7 +1187,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.group helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the child group added </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult group(@javax.annotation.Nonnull TimelineGroupRequest timelineGroupRequest) throws ApiException {
@@ -1205,7 +1205,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.group helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the child group added </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _groupWithHttpInfo(@javax.annotation.Nonnull TimelineGroupRequest timelineGroupRequest) throws ApiException {
@@ -1225,7 +1225,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.group helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the child group added </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call groupAsync(@javax.annotation.Nonnull TimelineGroupRequest timelineGroupRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -1245,7 +1245,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.merge helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the other tree overlaid </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mergeCall(@javax.annotation.Nonnull TimelineMergeRequest timelineMergeRequest, final ApiCallback _callback) throws ApiException {
@@ -1314,7 +1314,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.merge helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the other tree overlaid </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult merge(@javax.annotation.Nonnull TimelineMergeRequest timelineMergeRequest) throws ApiException {
@@ -1332,7 +1332,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.merge helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the other tree overlaid </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _mergeWithHttpInfo(@javax.annotation.Nonnull TimelineMergeRequest timelineMergeRequest) throws ApiException {
@@ -1352,7 +1352,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.merge helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The timeline with the other tree overlaid </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call mergeAsync(@javax.annotation.Nonnull TimelineMergeRequest timelineMergeRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -1372,7 +1372,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.repeat helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call repeatCall(@javax.annotation.Nonnull TimelineRepeatRequest timelineRepeatRequest, final ApiCallback _callback) throws ApiException {
@@ -1441,7 +1441,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.repeat helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult repeat(@javax.annotation.Nonnull TimelineRepeatRequest timelineRepeatRequest) throws ApiException {
@@ -1459,7 +1459,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.repeat helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated timeline tree </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _repeatWithHttpInfo(@javax.annotation.Nonnull TimelineRepeatRequest timelineRepeatRequest) throws ApiException {
@@ -1479,7 +1479,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.repeat helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The repeated timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call repeatAsync(@javax.annotation.Nonnull TimelineRepeatRequest timelineRepeatRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -1499,7 +1499,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.reverse helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-reversed timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call reverseCall(@javax.annotation.Nonnull TimelineReverseRequest timelineReverseRequest, final ApiCallback _callback) throws ApiException {
@@ -1568,7 +1568,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.reverse helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-reversed timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult reverse(@javax.annotation.Nonnull TimelineReverseRequest timelineReverseRequest) throws ApiException {
@@ -1586,7 +1586,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.reverse helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-reversed timeline tree </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _reverseWithHttpInfo(@javax.annotation.Nonnull TimelineReverseRequest timelineReverseRequest) throws ApiException {
@@ -1606,7 +1606,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.reverse helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-reversed timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call reverseAsync(@javax.annotation.Nonnull TimelineReverseRequest timelineReverseRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -1626,7 +1626,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.scale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-scaled timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scaleCall(@javax.annotation.Nonnull TimelineScaleRequest timelineScaleRequest, final ApiCallback _callback) throws ApiException {
@@ -1695,7 +1695,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.scale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-scaled timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult scale(@javax.annotation.Nonnull TimelineScaleRequest timelineScaleRequest) throws ApiException {
@@ -1713,7 +1713,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.scale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-scaled timeline tree </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _scaleWithHttpInfo(@javax.annotation.Nonnull TimelineScaleRequest timelineScaleRequest) throws ApiException {
@@ -1733,7 +1733,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.scale helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The time-scaled timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call scaleAsync(@javax.annotation.Nonnull TimelineScaleRequest timelineScaleRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -1753,7 +1753,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.shift helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The shifted timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call shiftCall(@javax.annotation.Nonnull TimelineShiftRequest timelineShiftRequest, final ApiCallback _callback) throws ApiException {
@@ -1822,7 +1822,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.shift helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The shifted timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult shift(@javax.annotation.Nonnull TimelineShiftRequest timelineShiftRequest) throws ApiException {
@@ -1840,7 +1840,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.shift helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The shifted timeline tree </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _shiftWithHttpInfo(@javax.annotation.Nonnull TimelineShiftRequest timelineShiftRequest) throws ApiException {
@@ -1860,7 +1860,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.shift helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The shifted timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call shiftAsync(@javax.annotation.Nonnull TimelineShiftRequest timelineShiftRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -1880,7 +1880,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.slice helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sliced sub-timeline rebased to zero </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call sliceCall(@javax.annotation.Nonnull TimelineSliceRequest timelineSliceRequest, final ApiCallback _callback) throws ApiException {
@@ -1949,7 +1949,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.slice helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sliced sub-timeline rebased to zero </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult slice(@javax.annotation.Nonnull TimelineSliceRequest timelineSliceRequest) throws ApiException {
@@ -1967,7 +1967,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.slice helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sliced sub-timeline rebased to zero </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _sliceWithHttpInfo(@javax.annotation.Nonnull TimelineSliceRequest timelineSliceRequest) throws ApiException {
@@ -1987,7 +1987,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.slice helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The sliced sub-timeline rebased to zero </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call sliceAsync(@javax.annotation.Nonnull TimelineSliceRequest timelineSliceRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -2007,7 +2007,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.stagger helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The staggered timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call staggerCall(@javax.annotation.Nonnull TimelineStaggerRequest timelineStaggerRequest, final ApiCallback _callback) throws ApiException {
@@ -2076,7 +2076,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.stagger helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The staggered timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public TimelineResult stagger(@javax.annotation.Nonnull TimelineStaggerRequest timelineStaggerRequest) throws ApiException {
@@ -2094,7 +2094,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.stagger helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The staggered timeline tree </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<TimelineResult> _staggerWithHttpInfo(@javax.annotation.Nonnull TimelineStaggerRequest timelineStaggerRequest) throws ApiException {
@@ -2114,7 +2114,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.stagger helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The staggered timeline tree </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call staggerAsync(@javax.annotation.Nonnull TimelineStaggerRequest timelineStaggerRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
@@ -2134,7 +2134,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.timeRange helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The occupied start and end time, or &#x60;null&#x60; when empty </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call timeRangeCall(@javax.annotation.Nonnull TimelineTimeRangeRequest timelineTimeRangeRequest, final ApiCallback _callback) throws ApiException {
@@ -2203,7 +2203,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.timeRange helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The occupied start and end time, or &#x60;null&#x60; when empty </td><td>  -  </td></tr>
      </table>
      */
     public OptionalTimeRangeResult timeRange(@javax.annotation.Nonnull TimelineTimeRangeRequest timelineTimeRangeRequest) throws ApiException {
@@ -2221,7 +2221,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.timeRange helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The occupied start and end time, or &#x60;null&#x60; when empty </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<OptionalTimeRangeResult> _timeRangeWithHttpInfo(@javax.annotation.Nonnull TimelineTimeRangeRequest timelineTimeRangeRequest) throws ApiException {
@@ -2241,7 +2241,7 @@ public class TimelineAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Timeline.timeRange helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The occupied start and end time, or &#x60;null&#x60; when empty </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call timeRangeAsync(@javax.annotation.Nonnull TimelineTimeRangeRequest timelineTimeRangeRequest, final ApiCallback<OptionalTimeRangeResult> _callback) throws ApiException {

@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Camera3d.linearizeZ&#x60; request.
+ * Linearize a normalized device depth value through the camera&#39;s clip planes.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Camera3dLinearizeZRequest {

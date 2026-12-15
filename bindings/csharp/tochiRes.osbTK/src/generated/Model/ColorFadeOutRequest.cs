@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.fadeOut&#x60; request.
+    /// Lower a color&#39;s alpha channel by the given amount.
     /// </summary>
     [DataContract(Name = "ColorFadeOutRequest")]
     public partial class ColorFadeOutRequest : IValidatableObject

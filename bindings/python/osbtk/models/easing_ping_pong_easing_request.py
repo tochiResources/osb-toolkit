@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingPingPongEasingRequest(BaseModel):
     """
-    A `Easing.pingPongEasing` request.
+    Run an easing forward over the first half and backward over the second.
     """ # noqa: E501
     easing: Easing = Field(description="The easing function.")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")

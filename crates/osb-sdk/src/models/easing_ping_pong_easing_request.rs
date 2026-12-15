@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingPingPongEasingRequest : A `Easing.pingPongEasing` request.
+/// EasingPingPongEasingRequest : Run an easing forward over the first half and backward over the second.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingPingPongEasingRequest {
     /// The easing function.
@@ -23,7 +23,7 @@ pub struct EasingPingPongEasingRequest {
 }
 
 impl EasingPingPongEasingRequest {
-    /// A `Easing.pingPongEasing` request.
+    /// Run an easing forward over the first half and backward over the second.
     pub fn new(easing: models::Easing, t: f64) -> EasingPingPongEasingRequest {
         EasingPingPongEasingRequest { easing, t }
     }

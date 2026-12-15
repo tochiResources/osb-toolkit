@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Keyframe.scatter` request.
+ * Generate seeded scattered 3D points around a center with a spread.
  * @export
  * @interface KeyframeScatterRequest
  */

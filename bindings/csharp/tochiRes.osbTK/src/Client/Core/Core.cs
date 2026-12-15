@@ -31,7 +31,7 @@ public sealed class Core
     /// </summary>
     /// <param name="Easing">The easing function.</param>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
-    /// <returns>The eased value</returns>
+    /// <returns>The eased value at `t`</returns>
     public double ApplyEasing(Model.Easing Easing, double T) =>
         this.ApplyEasing(new ApplyEasingOptions { Easing = Easing, T = T });
 
@@ -39,14 +39,14 @@ public sealed class Core
     /// Evaluate a named easing function at a normalized time in 0..1.
     /// </summary>
     /// <param name="options">An easing evaluation request.</param>
-    /// <returns>The eased value</returns>
+    /// <returns>The eased value at `t`</returns>
     public double ApplyEasing(ApplyEasingOptions options) => api.ApplyEasing(new Model.ApplyEasingRequest(options.Easing, options.T)).Value;
 
     /// <summary>
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     /// </summary>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
-    /// <returns>The eased value (named easing or cubic-bezier)</returns>
+    /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
     public double EasingValue(double T) =>
         this.EasingValue(new EasingValueOptions { T = T });
 
@@ -54,8 +54,8 @@ public sealed class Core
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     /// </summary>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
-    /// <param name="Easing">The `easing` value.</param>
-    /// <returns>The eased value (named easing or cubic-bezier)</returns>
+    /// <param name="Easing">A named easing (used when `cubicBezier` is absent).</param>
+    /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
     public double EasingValue(double T, Model.Easing? Easing) =>
         this.EasingValue(new EasingValueOptions { T = T, Easing = Easing });
 
@@ -63,9 +63,9 @@ public sealed class Core
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     /// </summary>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
-    /// <param name="Easing">The `easing` value.</param>
-    /// <param name="CubicBezier">The `cubicBezier` value.</param>
-    /// <returns>The eased value (named easing or cubic-bezier)</returns>
+    /// <param name="Easing">A named easing (used when `cubicBezier` is absent).</param>
+    /// <param name="CubicBezier">A CSS-style cubic-bezier easing.</param>
+    /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
     public double EasingValue(double T, Model.Easing? Easing, Model.CubicBezierEasing CubicBezier) =>
         this.EasingValue(new EasingValueOptions { T = T, Easing = Easing, CubicBezier = CubicBezier });
 
@@ -73,7 +73,7 @@ public sealed class Core
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     /// </summary>
     /// <param name="options">A named-or-custom easing evaluation request.</param>
-    /// <returns>The eased value (named easing or cubic-bezier)</returns>
+    /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
     public double EasingValue(EasingValueOptions options) => api.EasingValue(new Model.EasingValueRequest(options.CubicBezier, options.Easing, options.T)).Value;
 
     /// <summary>

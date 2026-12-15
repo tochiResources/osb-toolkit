@@ -42,7 +42,7 @@ public sealed class Procedural
     /// <summary>
     /// Generate procedural sprite resources and return the manifest of written files.
     /// </summary>
-    /// <param name="options">A `Procedural.generate` request.</param>
+    /// <param name="options">Generate procedural sprite resources and return the manifest of written files.</param>
     /// <returns>The generated sprite manifest</returns>
     public Model.SpriteManifestResult Generate(SpriteGenerateOptions options) => api.Generate(new Model.SpriteGenerateRequest(options.Anchor, options.BitmapSize, options.Context, options.OutDir, options.Projection, options.SourcePath));
 }

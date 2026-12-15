@@ -22,7 +22,7 @@ import {
 } from './ColorStopInput';
 
 /**
- * A `Color.gradientChannel` request.
+ * Build a color keyframe channel by sampling a gradient across a time range.
  * @export
  * @interface ColorGradientChannelRequest
  */

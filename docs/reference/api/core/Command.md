@@ -21,7 +21,7 @@ alignCommands(options: CommandAlignCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandAlignCommandsOptions`**
 
-A `Command.alignCommands` request.
+Snap command times to a beat grid and quantize scalar values to a step.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ applyBezier(options: CommandApplyBezierOptions): StoryboardCommand[]
 
 **Options — `CommandApplyBezierOptions`**
 
-A `Command.applyBezier` request.
+Re-ease command spans using a cubic-bezier control curve.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ applyEasing(options: CommandApplyEasingOptions): StoryboardCommand[]
 
 **Options — `CommandApplyEasingOptions`**
 
-A `Command.applyEasing` request.
+Re-ease command spans using the requested easing function.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -81,9 +81,9 @@ A `Command.applyEasing` request.
 Dispatch a raw storyboard command helper by name.
 
 ```ts
-call(name: string): unknown
-call(name: string, input: unknown): unknown
-call(options: HelperOptions): unknown
+call(name: string): StoryboardCommand[]
+call(name: string, input: unknown): StoryboardCommand[]
+call(options: HelperOptions): StoryboardCommand[]
 ```
 
 **Options — `HelperOptions`**
@@ -108,7 +108,7 @@ duplicateCommands(options: CommandDuplicateCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandDuplicateCommandsOptions`**
 
-A `Command.duplicateCommands` request.
+Clone a command set several times, shifting each copy by an offset in milliseconds.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -130,13 +130,13 @@ filterCommands(options: CommandFilterCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandFilterCommandsOptions`**
 
-A `Command.filterCommands` request.
+Keep only commands matching the kind or time range.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
 | `end` | `number | null` | no | The range end. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | A command kind filter. |
 | `start` | `number | null` | no | The range start. |
 
 ### `flattenCommands`
@@ -153,12 +153,12 @@ flattenCommands(options: CommandFlattenCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandFlattenCommandsOptions`**
 
-A `Command.flattenCommands` request.
+Collapse commands to a single constant span using the chosen flatten mode.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | A command kind filter. |
 | `mode` | `string | null` | no | The flatten mode. |
 | `value` | `number | null` | no | The constant value when `mode` is `value`. |
 
@@ -175,7 +175,7 @@ mapCommands(options: CommandMapCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandMapCommandsOptions`**
 
-A `Command.mapCommands` request.
+Map scalar command values through a scale and offset transform.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -195,7 +195,7 @@ mergeCommands(options: CommandMergeCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandMergeCommandsOptions`**
 
-A `Command.mergeCommands` request.
+Merge adjacent continuous commands of the same kind within a tolerance.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -215,7 +215,7 @@ quantizeCommands(options: CommandQuantizeCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandQuantizeCommandsOptions`**
 
-A `Command.quantizeCommands` request.
+Round command times and scalar values to the requested steps.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -237,7 +237,7 @@ randomizeCommands(options: CommandRandomizeCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandRandomizeCommandsOptions`**
 
-A `Command.randomizeCommands` request.
+Add seeded jitter to command endpoint values within a range.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -260,13 +260,13 @@ removeCommands(options: CommandRemoveCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandRemoveCommandsOptions`**
 
-A `Command.removeCommands` request.
+Remove commands matching the kind or time range.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
 | `end` | `number | null` | no | The range end. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | A command kind filter. |
 | `start` | `number | null` | no | The range start. |
 
 ### `reverseCommands`
@@ -280,7 +280,7 @@ reverseCommands(options: CommandReverseCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandReverseCommandsOptions`**
 
-A `Command.reverseCommands` request.
+Reverse command order and values in time about a span.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -300,7 +300,7 @@ scaleCommands(options: CommandScaleCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandScaleCommandsOptions`**
 
-A `Command.scaleCommands` request.
+Scale command times about an anchor by a factor.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -322,13 +322,13 @@ selectCommands(options: CommandSelectCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandSelectCommandsOptions`**
 
-A `Command.selectCommands` request.
+Select commands matching a kind and/or time range without mutating the input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
 | `end` | `number | null` | no | The range end. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
+| `kind` | `StoryboardCommandKind | null` | no | A command kind filter. |
 | `start` | `number | null` | no | The range start. |
 
 ### `setEasing`
@@ -342,7 +342,7 @@ setEasing(options: CommandSetEasingOptions): StoryboardCommand[]
 
 **Options — `CommandSetEasingOptions`**
 
-A `Command.setEasing` request.
+Set the easing function on every command in the set.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -360,7 +360,7 @@ shiftCommands(options: CommandShiftCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandShiftCommandsOptions`**
 
-A `Command.shiftCommands` request.
+Shift every command's start and end time by a delta in milliseconds.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -378,7 +378,7 @@ splitCommands(options: CommandSplitCommandsOptions): StoryboardCommand[]
 
 **Options — `CommandSplitCommandsOptions`**
 
-A `Command.splitCommands` request.
+Split commands spanning a time into two linear pieces.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

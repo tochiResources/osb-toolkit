@@ -49,7 +49,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * An &#x60;Orientation.resolve&#x60; request.
+ * Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class OrientationResolveRequest {

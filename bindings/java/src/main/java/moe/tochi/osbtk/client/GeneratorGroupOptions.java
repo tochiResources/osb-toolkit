@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.LayerHandle;
 import java.util.List;
 
 /**
- * A `Generator.createGroup` request.
+ * Create an anonymous nested child group beneath the specified parent layer or group.
  */
 public final class GeneratorGroupOptions {
     /**

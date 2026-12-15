@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Command.removeCommands` request.
+ * Remove commands matching the kind or time range.
  */
 public final class CommandRemoveCommandsOptions {
     /**
@@ -17,7 +17,7 @@ public final class CommandRemoveCommandsOptions {
      */
     public final Double end;
     /**
-     * The `kind` value.
+     * A command kind filter.
      */
     public final StoryboardCommandKind kind;
     /**
@@ -67,7 +67,7 @@ public final class CommandRemoveCommandsOptions {
         }
 
         /**
-         * The `kind` value.
+         * A command kind filter.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

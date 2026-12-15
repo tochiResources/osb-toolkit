@@ -40,7 +40,7 @@ class Object2d:
         """Append a child to a 2D object node and return the updated node.
 
         Args:
-            options: A `Node2d.addChild` request.
+            options: Append a child node to a 2D group node and return the updated node.
 
         Returns:
             The updated 2D node

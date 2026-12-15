@@ -69,4 +69,4 @@ Write one sample to its `.osb` text line with writer settings.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `exportSettings` | `ExportSettingsInput | null` | no | The `exportSettings` value. |
+| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings. |

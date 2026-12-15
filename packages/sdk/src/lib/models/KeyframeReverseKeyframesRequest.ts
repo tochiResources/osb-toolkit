@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.reverseKeyframes` request.
+ * Reverse keyframe timing within a time range while preserving values.
  * @export
  * @interface KeyframeReverseKeyframesRequest
  */

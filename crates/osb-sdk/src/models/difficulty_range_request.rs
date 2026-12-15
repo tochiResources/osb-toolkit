@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// DifficultyRangeRequest : A `Beatmap.difficultyRange` request.
+/// DifficultyRangeRequest : Scale a difficulty setting between min, mid and max across difficulty 0..10.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DifficultyRangeRequest {
     /// The difficulty setting value in `0..=10`.
@@ -29,7 +29,7 @@ pub struct DifficultyRangeRequest {
 }
 
 impl DifficultyRangeRequest {
-    /// A `Beatmap.difficultyRange` request.
+    /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
     pub fn new(difficulty: f64, max: f64, mid: f64, min: f64) -> DifficultyRangeRequest {
         DifficultyRangeRequest {
             difficulty,

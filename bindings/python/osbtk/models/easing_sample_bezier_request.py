@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingSampleBezierRequest(BaseModel):
     """
-    A `Easing.sampleBezier` request.
+    Sample a cubic-bezier easing curve into a list of values.
     """ # noqa: E501
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sample count (default `8`).")
     x1: Union[StrictFloat, StrictInt] = Field(description="The cubic-bezier x1 control point.")

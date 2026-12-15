@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorOffsetRequest : A `Color.offset` request.
+/// ColorOffsetRequest : Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorOffsetRequest {
     /// The input color.
@@ -31,7 +31,7 @@ pub struct ColorOffsetRequest {
 }
 
 impl ColorOffsetRequest {
-    /// A `Color.offset` request.
+    /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
     pub fn new(color: models::Color4, delta: Vec<f64>) -> ColorOffsetRequest {
         ColorOffsetRequest {
             color: Box::new(color),

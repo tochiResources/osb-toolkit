@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Easing.amplifyBezier&#x60; request.
+    /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
     /// </summary>
     [DataContract(Name = "EasingAmplifyBezierRequest")]
     public partial class EasingAmplifyBezierRequest : IValidatableObject

@@ -65,7 +65,7 @@ export class Scene3d {
     /**
      * Create an empty 3D camera value of the requested kind.
      *
-     * @param kind The `kind` value.
+     * @param kind The camera projection (default perspective).
      *
      * @returns A new 3D camera value
      */
@@ -73,7 +73,7 @@ export class Scene3d {
     /**
      * Create an empty 3D camera value of the requested kind.
      *
-     * @param options A `Camera3d.create` request.
+     * @param options Create an empty 3D camera value of the requested kind.
      *
      * @returns A new 3D camera value
      */
@@ -81,7 +81,7 @@ export class Scene3d {
     /**
      * Create an empty 3D camera value of the requested kind.
      *
-     * @param options A `Camera3d.create` request.
+     * @param options Create an empty 3D camera value of the requested kind.
      *
      * @returns A new 3D camera value
      */
@@ -122,7 +122,7 @@ export class Scene3d {
     /**
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
-     * @param options A `Line3d.create` request.
+     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @returns A new 3D line node
      */
@@ -130,7 +130,7 @@ export class Scene3d {
     /**
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
-     * @param options A `Line3d.create` request.
+     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @returns A new 3D line node
      */
@@ -158,7 +158,7 @@ export class Scene3d {
     /**
      * Create a 3D mesh node for a scene with optional texture and bitmap size.
      *
-     * @param options A `Mesh3d.create` request.
+     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @returns A new 3D mesh node
      */
@@ -166,7 +166,7 @@ export class Scene3d {
     /**
      * Create a 3D mesh node for a scene with optional texture and bitmap size.
      *
-     * @param options A `Mesh3d.create` request.
+     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @returns A new 3D mesh node
      */
@@ -186,7 +186,7 @@ export class Scene3d {
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
-     * @param layer The `layer` value.
+     * @param layer The osu! layer this node writes to.
      *
      * @returns A new 3D node
      */
@@ -194,7 +194,7 @@ export class Scene3d {
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
-     * @param layer The `layer` value.
+     * @param layer The osu! layer this node writes to.
      * @param name A label for debugging.
      *
      * @returns A new 3D node
@@ -301,7 +301,7 @@ export class Scene3d {
     /**
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
-     * @param options A `Triangle3d.create` request.
+     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @returns A new 3D triangle node
      */
@@ -309,7 +309,7 @@ export class Scene3d {
     /**
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
-     * @param options A `Triangle3d.create` request.
+     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @returns A new 3D triangle node
      */

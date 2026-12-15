@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorTransparentizeRequest(BaseModel):
     """
-    A `Color.transparentize` request.
+    Decrease a color's alpha channel by the given amount.
     """ # noqa: E501
     amount: Union[StrictFloat, StrictInt] = Field(description="The operation amount.")
     color: Color4 = Field(description="The input color.")

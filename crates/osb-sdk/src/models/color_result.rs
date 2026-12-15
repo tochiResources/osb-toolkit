@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// ColorResult : A single color value.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorResult {
-    /// The color value.
+    /// The evaluated RGBA color.
     #[serde(rename = "value")]
     pub value: Box<models::Color4>,
 }

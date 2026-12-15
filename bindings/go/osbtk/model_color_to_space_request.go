@@ -19,7 +19,7 @@ import (
 // checks if the ColorToSpaceRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorToSpaceRequest{}
 
-// ColorToSpaceRequest A `Color.toSpace` request.
+// ColorToSpaceRequest Convert a color to an (x, y, z, w) tuple in the chosen color space.
 type ColorToSpaceRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

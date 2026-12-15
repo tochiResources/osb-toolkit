@@ -28,7 +28,7 @@ from pydantic_core import to_jsonable_python
 
 class GeneratorSpriteCreateRequest(BaseModel):
     """
-    A `Generator.createSprite` request.
+    Create a 2D or 3D sprite node value of the requested dimension.
     """ # noqa: E501
     additive: Optional[StrictBool] = Field(default=None, description="Whether the sprite composites additively.")
     dimension: SceneKind = Field(description="The scene dimension.")

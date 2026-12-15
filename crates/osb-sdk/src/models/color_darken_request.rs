@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorDarkenRequest : A `Color.darken` request.
+/// ColorDarkenRequest : Reduce a color's HSL lightness by the given amount.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorDarkenRequest {
     /// The operation amount.
@@ -23,7 +23,7 @@ pub struct ColorDarkenRequest {
 }
 
 impl ColorDarkenRequest {
-    /// A `Color.darken` request.
+    /// Reduce a color's HSL lightness by the given amount.
     pub fn new(amount: f64, color: models::Color4) -> ColorDarkenRequest {
         ColorDarkenRequest {
             amount,

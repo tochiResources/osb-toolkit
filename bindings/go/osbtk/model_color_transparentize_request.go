@@ -19,7 +19,7 @@ import (
 // checks if the ColorTransparentizeRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorTransparentizeRequest{}
 
-// ColorTransparentizeRequest A `Color.transparentize` request.
+// ColorTransparentizeRequest Decrease a color's alpha channel by the given amount.
 type ColorTransparentizeRequest struct {
 	// The operation amount.
 	Amount float64 `json:"amount"`

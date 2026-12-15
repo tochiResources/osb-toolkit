@@ -19,7 +19,7 @@ create(options: Line3dCreateOptions): Node3dInput
 
 **Options — `Line3dCreateOptions`**
 
-A `Line3d.create` request.
+Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

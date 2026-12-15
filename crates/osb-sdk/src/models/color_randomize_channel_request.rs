@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorRandomizeChannelRequest : A `Color.randomizeChannel` request.
+/// ColorRandomizeChannelRequest : Jitter every keyframe of a color channel within seeded per-component ranges.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorRandomizeChannelRequest {
     /// The color keyframe channel.
@@ -52,7 +52,7 @@ pub struct ColorRandomizeChannelRequest {
 }
 
 impl ColorRandomizeChannelRequest {
-    /// A `Color.randomizeChannel` request.
+    /// Jitter every keyframe of a color channel within seeded per-component ranges.
     pub fn new(channel: models::Channel2d) -> ColorRandomizeChannelRequest {
         ColorRandomizeChannelRequest {
             channel: Box::new(channel),

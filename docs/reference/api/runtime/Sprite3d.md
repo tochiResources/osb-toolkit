@@ -19,7 +19,7 @@ create(options: Sprite3dCreateOptions): Node3dInput
 
 **Options — `Sprite3dCreateOptions`**
 
-A `Sprite3d.create` request.
+Create a 3D sprite node with a texture path, origin and optional additive flag.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

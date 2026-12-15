@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Easing;
 import java.util.List;
 
 /**
- * A `Easing.amplifyEasing` request.
+ * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
  */
 public final class EasingAmplifyEasingOptions {
     /**

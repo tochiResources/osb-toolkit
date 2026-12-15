@@ -38,7 +38,7 @@ public sealed class Object2d
     /// <summary>
     /// Append a child to a 2D object node and return the updated node.
     /// </summary>
-    /// <param name="options">A `Node2d.addChild` request.</param>
+    /// <param name="options">Append a child node to a 2D group node and return the updated node.</param>
     /// <returns>The updated 2D node</returns>
     public Model.Node2dInput AddChild(Node2dAddChildOptions options) => api.AddChild(new Model.Node2dAddChildRequest(options.Child, options.Node));
 

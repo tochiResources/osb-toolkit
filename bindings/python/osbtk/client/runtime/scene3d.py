@@ -82,7 +82,7 @@ class Scene3d:
         """Create an empty 3D camera value of the requested kind.
 
         Args:
-            kind: The `kind` value.
+            kind: The camera projection (default perspective).
 
         Returns:
             A new 3D camera value
@@ -94,7 +94,7 @@ class Scene3d:
         """Create an empty 3D camera value of the requested kind.
 
         Args:
-            options: A `Camera3d.create` request.
+            options: Create an empty 3D camera value of the requested kind.
 
         Returns:
             A new 3D camera value
@@ -154,7 +154,7 @@ class Scene3d:
         """Create a 3D line node for a scene with optional thickness and bitmap size.
 
         Args:
-            options: A `Line3d.create` request.
+            options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Returns:
             A new 3D line node
@@ -196,7 +196,7 @@ class Scene3d:
         """Create a 3D mesh node for a scene with optional texture and bitmap size.
 
         Args:
-            options: A `Mesh3d.create` request.
+            options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Returns:
             A new 3D mesh node
@@ -226,7 +226,7 @@ class Scene3d:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Args:
-            layer: The `layer` value.
+            layer: The osu! layer this node writes to.
 
         Returns:
             A new 3D node
@@ -238,7 +238,7 @@ class Scene3d:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Args:
-            layer: The `layer` value.
+            layer: The osu! layer this node writes to.
             name: A label for debugging.
 
         Returns:
@@ -371,7 +371,7 @@ class Scene3d:
         """Create a 3D triangle node for a scene with a texture path and optional origin.
 
         Args:
-            options: A `Triangle3d.create` request.
+            options: Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Returns:
             A new 3D triangle node

@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// An &#x60;Origin.resolveAnchor&#x60; request.
+    /// Resolve a 2D anchor point relative to an image size and origin.
     /// </summary>
     [DataContract(Name = "OriginResolveAnchorRequest")]
     public partial class OriginResolveAnchorRequest : IValidatableObject

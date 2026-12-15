@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineClipCountRequest(BaseModel):
     """
-    A `Timeline.clipCount` request.
+    Return the total number of clips across a timeline tree.
     """ # noqa: E501
     timeline: TimelineTree = Field(description="The timeline tree.")
     __properties: ClassVar[List[str]] = ["timeline"]

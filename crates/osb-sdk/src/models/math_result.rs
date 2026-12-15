@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// MathResult : The result of a math operation (a number, boolean, vector, matrix, ...).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MathResult {
-    /// The result value.
+    /// The polymorphic math result (number, boolean, vector, matrix, quaternion, box, or curve); its shape depends on the requested function.
     #[serde(rename = "value", deserialize_with = "Option::deserialize")]
     pub value: Option<serde_json::Value>,
 }

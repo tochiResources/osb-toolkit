@@ -19,7 +19,7 @@ import (
 // checks if the BeatmapValueRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BeatmapValueRequest{}
 
-// BeatmapValueRequest A value request carrying a beatmap.
+// BeatmapValueRequest A request that carries a beatmap model for property inspection.
 type BeatmapValueRequest struct {
 	// The beatmap model.
 	Beatmap Beatmap `json:"beatmap"`

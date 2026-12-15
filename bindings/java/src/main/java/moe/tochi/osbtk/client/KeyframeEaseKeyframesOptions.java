@@ -7,11 +7,11 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Keyframe.easeKeyframes` request.
+ * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
  */
 public final class KeyframeEaseKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     public final Channel2d channel;
     /**
@@ -23,7 +23,7 @@ public final class KeyframeEaseKeyframesOptions {
      */
     public final Easing easing;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     public final StoryboardCommandKind kind;
     /**
@@ -59,7 +59,7 @@ public final class KeyframeEaseKeyframesOptions {
         private Integer samples;
 
         /**
-         * The `channel` value.
+         * The keyframe channel to transform.
          */
         public Builder channel(Channel2d value) {
             this.channel = value;
@@ -83,7 +83,7 @@ public final class KeyframeEaseKeyframesOptions {
         }
 
         /**
-         * The `kind` value.
+         * The command kind for command-based transforms.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

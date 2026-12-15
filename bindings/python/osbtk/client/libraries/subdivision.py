@@ -43,7 +43,7 @@ class Subdivision:
         """Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
         Args:
-            options: A `Subdivision.sprite` request.
+            options: Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
         Returns:
             The subdivision cells

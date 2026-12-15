@@ -19,7 +19,7 @@ import (
 // checks if the CommandReverseCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandReverseCommandsRequest{}
 
-// CommandReverseCommandsRequest A `Command.reverseCommands` request.
+// CommandReverseCommandsRequest Reverse command order and values in time about a span.
 type CommandReverseCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

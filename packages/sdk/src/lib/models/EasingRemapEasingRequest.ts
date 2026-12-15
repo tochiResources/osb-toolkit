@@ -22,7 +22,7 @@ import {
 } from './EasingSegmentInput';
 
 /**
- * A `Easing.remapEasing` request.
+ * Evaluate a piecewise easing remap defined by segments.
  * @export
  * @interface EasingRemapEasingRequest
  */

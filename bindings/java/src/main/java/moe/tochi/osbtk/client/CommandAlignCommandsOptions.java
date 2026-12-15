@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 
 /**
- * A `Command.alignCommands` request.
+ * Snap command times to a beat grid and quantize scalar values to a step.
  */
 public final class CommandAlignCommandsOptions {
     /**

@@ -14,13 +14,13 @@
 
 import { mapValues } from '../runtime';
 /**
- * The result of a generic motion-graphics helper call.
+ * A dynamic motion-graphics helper result whose shape depends on the invoked helper.
  * @export
  * @interface HelperResult
  */
 export interface HelperResult {
     /**
-     * The result value.
+     * The raw JSON result value returned by the invoked helper.
      */
     value: any | null;
 }

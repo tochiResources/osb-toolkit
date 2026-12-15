@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.fade` request.
+ * Set a color's alpha channel to the given alpha value.
  * @export
  * @interface ColorFadeRequest
  */

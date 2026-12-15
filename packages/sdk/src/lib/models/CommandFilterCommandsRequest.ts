@@ -29,7 +29,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.filterCommands` request.
+ * Keep only commands matching the kind or time range.
  * @export
  * @interface CommandFilterCommandsRequest
  */

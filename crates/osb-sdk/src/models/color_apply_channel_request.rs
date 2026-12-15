@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorApplyChannelRequest : A `Color.applyChannel` request.
+/// ColorApplyChannelRequest : Apply a named color operation to every keyframe in a color channel.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorApplyChannelRequest {
     /// The target alpha.
@@ -68,7 +68,7 @@ pub struct ColorApplyChannelRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub space: Option<Option<String>>,
-    /// The component value.
+    /// The numeric component operand applied to each channel keyframe.
     #[serde(
         rename = "value",
         default,
@@ -87,7 +87,7 @@ pub struct ColorApplyChannelRequest {
 }
 
 impl ColorApplyChannelRequest {
-    /// A `Color.applyChannel` request.
+    /// Apply a named color operation to every keyframe in a color channel.
     pub fn new(channel: models::Channel2d, op: String) -> ColorApplyChannelRequest {
         ColorApplyChannelRequest {
             alpha: None,

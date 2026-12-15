@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Line3d.create` request.
+ * Create a 3D line node referencing a line texture with optional origin and bitmap size.
  */
 public final class Line3dCreateOptions {
     /**

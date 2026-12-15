@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.grayscale` request.
+ * Drop HSL saturation to zero while preserving lightness and alpha.
  */
 public final class ColorGrayscaleOptions {
     /**

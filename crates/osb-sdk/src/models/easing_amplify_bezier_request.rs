@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingAmplifyBezierRequest : A `Easing.amplifyBezier` request.
+/// EasingAmplifyBezierRequest : Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingAmplifyBezierRequest {
     /// The amplification amount (default `2`).
@@ -40,7 +40,7 @@ pub struct EasingAmplifyBezierRequest {
 }
 
 impl EasingAmplifyBezierRequest {
-    /// A `Easing.amplifyBezier` request.
+    /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
     pub fn new(t: f64, x1: f64, x2: f64, y1: f64, y2: f64) -> EasingAmplifyBezierRequest {
         EasingAmplifyBezierRequest {
             amount: None,

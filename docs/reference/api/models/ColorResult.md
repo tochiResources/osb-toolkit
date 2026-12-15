@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **value** | [**Color4**](Color4.md) | The color value. | [default to null] |
+| **value** | [**Color4**](Color4.md) | The evaluated RGBA color. | [default to null] |
 
 
 

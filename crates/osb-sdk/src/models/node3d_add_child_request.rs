@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Node3dAddChildRequest : A `Node3d.addChild` request.
+/// Node3dAddChildRequest : Append a child node to a 3D group node and return the updated node.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node3dAddChildRequest {
     /// The child to append.
@@ -23,7 +23,7 @@ pub struct Node3dAddChildRequest {
 }
 
 impl Node3dAddChildRequest {
-    /// A `Node3d.addChild` request.
+    /// Append a child node to a 3D group node and return the updated node.
     pub fn new(child: models::Node3dInput, node: models::Node3dInput) -> Node3dAddChildRequest {
         Node3dAddChildRequest {
             child: Box::new(child),

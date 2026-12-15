@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Easing;
 import java.util.List;
 
 /**
- * A `Easing.blendEasing` request.
+ * Blend the outputs of two easing functions by an amount in 0..1.
  */
 public final class EasingBlendEasingOptions {
     /**

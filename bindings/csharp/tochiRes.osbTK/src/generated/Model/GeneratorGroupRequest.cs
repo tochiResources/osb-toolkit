@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Generator.createGroup&#x60; request.
+    /// Create an anonymous nested child group beneath the specified parent layer or group.
     /// </summary>
     [DataContract(Name = "GeneratorGroupRequest")]
     public partial class GeneratorGroupRequest : IValidatableObject

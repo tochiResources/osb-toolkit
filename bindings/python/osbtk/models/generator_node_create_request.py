@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class GeneratorNodeCreateRequest(BaseModel):
     """
-    A `Generator.createNode` request.
+    Create a 2D or 3D scene node value of the requested dimension.
     """ # noqa: E501
     dimension: SceneKind = Field(description="The scene dimension.")
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer.")

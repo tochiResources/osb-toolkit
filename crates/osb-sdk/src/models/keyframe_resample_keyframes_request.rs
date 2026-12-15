@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeResampleKeyframesRequest : A `Keyframe.resampleKeyframes` request.
+/// KeyframeResampleKeyframesRequest : Resample a keyframe channel to a fixed time step or sample count.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeResampleKeyframesRequest {
     /// The keyframe channel to transform.
@@ -57,7 +57,7 @@ pub struct KeyframeResampleKeyframesRequest {
 }
 
 impl KeyframeResampleKeyframesRequest {
-    /// A `Keyframe.resampleKeyframes` request.
+    /// Resample a keyframe channel to a fixed time step or sample count.
     pub fn new() -> KeyframeResampleKeyframesRequest {
         KeyframeResampleKeyframesRequest {
             channel: None,

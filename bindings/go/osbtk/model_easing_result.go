@@ -21,7 +21,7 @@ var _ MappedNullable = &EasingResult{}
 
 // EasingResult An easing function applied to a normalized time.
 type EasingResult struct {
-	// The eased value.
+	// The eased progress at the requested time.
 	Value float64 `json:"value"`
 }
 

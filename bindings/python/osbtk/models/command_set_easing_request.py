@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandSetEasingRequest(BaseModel):
     """
-    A `Command.setEasing` request.
+    Set the easing function on every command in the set.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     easing: Easing = Field(description="The easing function.")

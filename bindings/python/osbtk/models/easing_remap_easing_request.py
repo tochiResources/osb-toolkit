@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingRemapEasingRequest(BaseModel):
     """
-    A `Easing.remapEasing` request.
+    Evaluate a piecewise easing remap defined by segments.
     """ # noqa: E501
     segments: List[EasingSegmentInput] = Field(description="The piecewise remap segments.")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")

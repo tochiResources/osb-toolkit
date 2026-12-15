@@ -46,7 +46,7 @@ class Mesh3d:
         """Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Args:
-            options: A `Mesh3d.create` request.
+            options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Returns:
             A new 3D mesh node

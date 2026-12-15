@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.adjustHue&#x60; request.
+    /// Rotate a color&#39;s HSL hue by the given angle in degrees.
     /// </summary>
     [DataContract(Name = "ColorAdjustHueRequest")]
     public partial class ColorAdjustHueRequest : IValidatableObject

@@ -42,16 +42,16 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ScalarResult" /> class.
         /// </summary>
-        /// <param name="value">The value. (required).</param>
+        /// <param name="value">The resulting scalar. (required).</param>
         public ScalarResult(double value = default)
         {
             this.Value = value;
         }
 
         /// <summary>
-        /// The value.
+        /// The resulting scalar.
         /// </summary>
-        /// <value>The value.</value>
+        /// <value>The resulting scalar.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public double Value { get; set; }
 

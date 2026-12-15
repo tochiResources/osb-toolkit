@@ -21,7 +21,7 @@ var _ MappedNullable = &BoolResult{}
 
 // BoolResult A single boolean value.
 type BoolResult struct {
-	// The value.
+	// The resulting boolean.
 	Value bool `json:"value"`
 }
 

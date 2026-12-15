@@ -74,7 +74,7 @@ public final class Keyframe {
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
-     * @return The Keyframe.alignKeyframes helper result
+     * @return The aligned keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes() throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().build());
@@ -85,7 +85,7 @@ public final class Keyframe {
      *
      * @param beat The alignment beat duration.
      *
-     * @return The Keyframe.alignKeyframes helper result
+     * @return The aligned keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).build());
@@ -95,9 +95,9 @@ public final class Keyframe {
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param beat The alignment beat duration.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.alignKeyframes helper result
+     * @return The aligned keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).channel(channel).build());
@@ -107,10 +107,10 @@ public final class Keyframe {
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param beat The alignment beat duration.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.alignKeyframes helper result
+     * @return The aligned keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).channel(channel).commands(commands).build());
@@ -120,11 +120,11 @@ public final class Keyframe {
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param beat The alignment beat duration.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.alignKeyframes helper result
+     * @return The aligned keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).channel(channel).commands(commands).kind(kind).build());
@@ -134,12 +134,12 @@ public final class Keyframe {
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param beat The alignment beat duration.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param offset The alignment offset.
      *
-     * @return The Keyframe.alignKeyframes helper result
+     * @return The aligned keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double offset) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).channel(channel).commands(commands).kind(kind).offset(offset).build());
@@ -149,13 +149,13 @@ public final class Keyframe {
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param beat The alignment beat duration.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param offset The alignment offset.
      * @param subdivision The alignment subdivision.
      *
-     * @return The Keyframe.alignKeyframes helper result
+     * @return The aligned keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double offset, Integer subdivision) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).channel(channel).commands(commands).kind(kind).offset(offset).subdivision(subdivision).build());
@@ -164,9 +164,9 @@ public final class Keyframe {
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
-     * @param options A `Keyframe.alignKeyframes` request.
+     * @param options Snap keyframe times to a beat grid with optional offset and subdivision.
      *
-     * @return The Keyframe.alignKeyframes helper result
+     * @return The aligned keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(KeyframeAlignKeyframesOptions options) throws ApiException {
         return api.alignKeyframes(new KeyframeAlignKeyframesRequest()
@@ -183,7 +183,7 @@ public final class Keyframe {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @return The keyframe helper result
+     * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     public Object call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
@@ -195,7 +195,7 @@ public final class Keyframe {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @return The keyframe helper result
+     * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     public Object call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
@@ -206,7 +206,7 @@ public final class Keyframe {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @return The keyframe helper result
+     * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     public Object call(HelperOptions options) throws ApiException {
         return api.call(new HelperRequest()
@@ -219,7 +219,7 @@ public final class Keyframe {
      *
      * @param easing The easing function.
      *
-     * @return The Keyframe.easeKeyframes helper result
+     * @return The re-eased keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).build());
@@ -229,9 +229,9 @@ public final class Keyframe {
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param easing The easing function.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.easeKeyframes helper result
+     * @return The re-eased keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).build());
@@ -241,10 +241,10 @@ public final class Keyframe {
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param easing The easing function.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.easeKeyframes helper result
+     * @return The re-eased keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).build());
@@ -254,11 +254,11 @@ public final class Keyframe {
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param easing The easing function.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.easeKeyframes helper result
+     * @return The re-eased keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).kind(kind).build());
@@ -268,12 +268,12 @@ public final class Keyframe {
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param easing The easing function.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param samples The sample count.
      *
-     * @return The Keyframe.easeKeyframes helper result
+     * @return The re-eased keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer samples) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).kind(kind).samples(samples).build());
@@ -282,9 +282,9 @@ public final class Keyframe {
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
-     * @param options A `Keyframe.easeKeyframes` request.
+     * @param options Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
-     * @return The Keyframe.easeKeyframes helper result
+     * @return The re-eased keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(KeyframeEaseKeyframesOptions options) throws ApiException {
         return api.easeKeyframes(new KeyframeEaseKeyframesRequest()
@@ -298,7 +298,7 @@ public final class Keyframe {
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
-     * @return The Keyframe.flatten helper result
+     * @return The flattened keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue flatten() throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().build());
@@ -309,7 +309,7 @@ public final class Keyframe {
      *
      * @param axis The channel axis.
      *
-     * @return The Keyframe.flatten helper result
+     * @return The flattened keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).build());
@@ -319,9 +319,9 @@ public final class Keyframe {
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.flatten helper result
+     * @return The flattened keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).build());
@@ -331,10 +331,10 @@ public final class Keyframe {
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.flatten helper result
+     * @return The flattened keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).build());
@@ -344,11 +344,11 @@ public final class Keyframe {
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.flatten helper result
+     * @return The flattened keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).build());
@@ -358,12 +358,12 @@ public final class Keyframe {
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param mode The flatten mode.
      *
-     * @return The Keyframe.flatten helper result
+     * @return The flattened keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).mode(mode).build());
@@ -373,13 +373,13 @@ public final class Keyframe {
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param mode The flatten mode.
      * @param value The constant value when `mode` is `value`.
      *
-     * @return The Keyframe.flatten helper result
+     * @return The flattened keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).mode(mode).value(value).build());
@@ -388,9 +388,9 @@ public final class Keyframe {
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
-     * @param options A `Keyframe.flatten` request.
+     * @param options Collapse a keyframe channel to a constant value using the chosen mode.
      *
-     * @return The Keyframe.flatten helper result
+     * @return The flattened keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue flatten(KeyframeFlattenOptions options) throws ApiException {
         return api.flatten(new KeyframeFlattenRequest()
@@ -405,7 +405,7 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @return The Keyframe.loopKeyframes helper result
+     * @return The looped keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes() throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().build());
@@ -414,9 +414,9 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.loopKeyframes helper result
+     * @return The looped keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).build());
@@ -425,10 +425,10 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.loopKeyframes helper result
+     * @return The looped keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).build());
@@ -437,11 +437,11 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      *
-     * @return The Keyframe.loopKeyframes helper result
+     * @return The looped keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).count(count).build());
@@ -450,12 +450,12 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
      *
-     * @return The Keyframe.loopKeyframes helper result
+     * @return The looped keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).build());
@@ -464,13 +464,13 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.loopKeyframes helper result
+     * @return The looped keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).build());
@@ -479,14 +479,14 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param pingPong Whether repeats ping-pong.
      *
-     * @return The Keyframe.loopKeyframes helper result
+     * @return The looped keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).pingPong(pingPong).build());
@@ -495,15 +495,15 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param pingPong Whether repeats ping-pong.
      * @param start The range start time.
      *
-     * @return The Keyframe.loopKeyframes helper result
+     * @return The looped keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong, Double start) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).pingPong(pingPong).start(start).build());
@@ -512,9 +512,9 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @param options A `Keyframe.loopKeyframes` request.
+     * @param options Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
-     * @return The Keyframe.loopKeyframes helper result
+     * @return The looped keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(KeyframeLoopKeyframesOptions options) throws ApiException {
         return api.loopKeyframes(new KeyframeLoopKeyframesRequest()
@@ -532,7 +532,7 @@ public final class Keyframe {
      *
      * @param other The second keyframe channel.
      *
-     * @return The Keyframe.mergeKeyframes helper result
+     * @return The merged keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other) throws ApiException {
         return mergeKeyframes(KeyframeMergeKeyframesOptions.builder().other(other).build());
@@ -544,7 +544,7 @@ public final class Keyframe {
      * @param other The second keyframe channel.
      * @param amount The merge amount.
      *
-     * @return The Keyframe.mergeKeyframes helper result
+     * @return The merged keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount) throws ApiException {
         return mergeKeyframes(KeyframeMergeKeyframesOptions.builder().other(other).amount(amount).build());
@@ -555,9 +555,9 @@ public final class Keyframe {
      *
      * @param other The second keyframe channel.
      * @param amount The merge amount.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.mergeKeyframes helper result
+     * @return The merged keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount, Channel2d channel) throws ApiException {
         return mergeKeyframes(KeyframeMergeKeyframesOptions.builder().other(other).amount(amount).channel(channel).build());
@@ -568,10 +568,10 @@ public final class Keyframe {
      *
      * @param other The second keyframe channel.
      * @param amount The merge amount.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.mergeKeyframes helper result
+     * @return The merged keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return mergeKeyframes(KeyframeMergeKeyframesOptions.builder().other(other).amount(amount).channel(channel).commands(commands).build());
@@ -582,11 +582,11 @@ public final class Keyframe {
      *
      * @param other The second keyframe channel.
      * @param amount The merge amount.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.mergeKeyframes helper result
+     * @return The merged keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return mergeKeyframes(KeyframeMergeKeyframesOptions.builder().other(other).amount(amount).channel(channel).commands(commands).kind(kind).build());
@@ -595,9 +595,9 @@ public final class Keyframe {
     /**
      * Blend a second keyframe channel into the first by the requested amount.
      *
-     * @param options A `Keyframe.mergeKeyframes` request.
+     * @param options Blend a second keyframe channel into the first by the requested amount.
      *
-     * @return The Keyframe.mergeKeyframes helper result
+     * @return The merged keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(KeyframeMergeKeyframesOptions options) throws ApiException {
         return api.mergeKeyframes(new KeyframeMergeKeyframesRequest()
@@ -611,7 +611,7 @@ public final class Keyframe {
     /**
      * Reflect keyframe values about a pivot value.
      *
-     * @return The Keyframe.mirror helper result
+     * @return The mirrored keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mirror() throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().build());
@@ -622,7 +622,7 @@ public final class Keyframe {
      *
      * @param axis The channel axis.
      *
-     * @return The Keyframe.mirror helper result
+     * @return The mirrored keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).build());
@@ -632,9 +632,9 @@ public final class Keyframe {
      * Reflect keyframe values about a pivot value.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.mirror helper result
+     * @return The mirrored keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).build());
@@ -644,10 +644,10 @@ public final class Keyframe {
      * Reflect keyframe values about a pivot value.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.mirror helper result
+     * @return The mirrored keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).commands(commands).build());
@@ -657,11 +657,11 @@ public final class Keyframe {
      * Reflect keyframe values about a pivot value.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.mirror helper result
+     * @return The mirrored keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).build());
@@ -671,12 +671,12 @@ public final class Keyframe {
      * Reflect keyframe values about a pivot value.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param pivot The mirror pivot value.
      *
-     * @return The Keyframe.mirror helper result
+     * @return The mirrored keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double pivot) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).pivot(pivot).build());
@@ -685,9 +685,9 @@ public final class Keyframe {
     /**
      * Reflect keyframe values about a pivot value.
      *
-     * @param options A `Keyframe.mirror` request.
+     * @param options Reflect keyframe values about a pivot value.
      *
-     * @return The Keyframe.mirror helper result
+     * @return The mirrored keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue mirror(KeyframeMirrorOptions options) throws ApiException {
         return api.mirror(new KeyframeMirrorRequest()
@@ -701,7 +701,7 @@ public final class Keyframe {
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @return The Keyframe.offsetKeyframes helper result
+     * @return The offset keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes() throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().build());
@@ -710,9 +710,9 @@ public final class Keyframe {
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.offsetKeyframes helper result
+     * @return The offset keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel) throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().channel(channel).build());
@@ -721,10 +721,10 @@ public final class Keyframe {
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.offsetKeyframes helper result
+     * @return The offset keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().channel(channel).commands(commands).build());
@@ -733,11 +733,11 @@ public final class Keyframe {
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param delta The offset delta.
      *
-     * @return The Keyframe.offsetKeyframes helper result
+     * @return The offset keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double delta) throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().channel(channel).commands(commands).delta(delta).build());
@@ -746,12 +746,12 @@ public final class Keyframe {
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param delta The offset delta.
-     * @param deltaChannel The `deltaChannel` value.
+     * @param deltaChannel A delta channel for offsetting.
      *
-     * @return The Keyframe.offsetKeyframes helper result
+     * @return The offset keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double delta, Channel2d deltaChannel) throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().channel(channel).commands(commands).delta(delta).deltaChannel(deltaChannel).build());
@@ -760,13 +760,13 @@ public final class Keyframe {
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param delta The offset delta.
-     * @param deltaChannel The `deltaChannel` value.
-     * @param kind The `kind` value.
+     * @param deltaChannel A delta channel for offsetting.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.offsetKeyframes helper result
+     * @return The offset keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double delta, Channel2d deltaChannel, StoryboardCommandKind kind) throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().channel(channel).commands(commands).delta(delta).deltaChannel(deltaChannel).kind(kind).build());
@@ -775,9 +775,9 @@ public final class Keyframe {
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @param options A `Keyframe.offsetKeyframes` request.
+     * @param options Offset keyframe values by a scalar delta or a delta channel.
      *
-     * @return The Keyframe.offsetKeyframes helper result
+     * @return The offset keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(KeyframeOffsetKeyframesOptions options) throws ApiException {
         return api.offsetKeyframes(new KeyframeOffsetKeyframesRequest()
@@ -791,7 +791,7 @@ public final class Keyframe {
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
-     * @return The Keyframe.pulse helper result
+     * @return The generated pulse channel
      */
     public moe.tochi.osbtk.model.Channel2d pulse() throws ApiException {
         return pulse(KeyframePulseOptions.builder().build());
@@ -802,7 +802,7 @@ public final class Keyframe {
      *
      * @param amplitude The pulse amplitude.
      *
-     * @return The Keyframe.pulse helper result
+     * @return The generated pulse channel
      */
     public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).build());
@@ -814,7 +814,7 @@ public final class Keyframe {
      * @param amplitude The pulse amplitude.
      * @param base The pulse base value.
      *
-     * @return The Keyframe.pulse helper result
+     * @return The generated pulse channel
      */
     public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).base(base).build());
@@ -827,7 +827,7 @@ public final class Keyframe {
      * @param base The pulse base value.
      * @param duration The pulse duration.
      *
-     * @return The Keyframe.pulse helper result
+     * @return The generated pulse channel
      */
     public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).base(base).duration(duration).build());
@@ -841,7 +841,7 @@ public final class Keyframe {
      * @param duration The pulse duration.
      * @param frequency The pulse frequency.
      *
-     * @return The Keyframe.pulse helper result
+     * @return The generated pulse channel
      */
     public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration, Double frequency) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).base(base).duration(duration).frequency(frequency).build());
@@ -856,7 +856,7 @@ public final class Keyframe {
      * @param frequency The pulse frequency.
      * @param phase The pulse phase.
      *
-     * @return The Keyframe.pulse helper result
+     * @return The generated pulse channel
      */
     public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration, Double frequency, Double phase) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).base(base).duration(duration).frequency(frequency).phase(phase).build());
@@ -872,7 +872,7 @@ public final class Keyframe {
      * @param phase The pulse phase.
      * @param step The sample step.
      *
-     * @return The Keyframe.pulse helper result
+     * @return The generated pulse channel
      */
     public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration, Double frequency, Double phase, Double step) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).base(base).duration(duration).frequency(frequency).phase(phase).step(step).build());
@@ -881,9 +881,9 @@ public final class Keyframe {
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
-     * @param options A `Keyframe.pulse` request.
+     * @param options Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
-     * @return The Keyframe.pulse helper result
+     * @return The generated pulse channel
      */
     public moe.tochi.osbtk.model.Channel2d pulse(KeyframePulseOptions options) throws ApiException {
         return api.pulse(new KeyframePulseRequest()
@@ -898,7 +898,7 @@ public final class Keyframe {
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
-     * @return The Keyframe.randomize helper result
+     * @return The randomized keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue randomize() throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().build());
@@ -909,7 +909,7 @@ public final class Keyframe {
      *
      * @param axis The channel axis.
      *
-     * @return The Keyframe.randomize helper result
+     * @return The randomized keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).build());
@@ -919,9 +919,9 @@ public final class Keyframe {
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.randomize helper result
+     * @return The randomized keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).build());
@@ -931,10 +931,10 @@ public final class Keyframe {
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.randomize helper result
+     * @return The randomized keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).build());
@@ -944,11 +944,11 @@ public final class Keyframe {
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.randomize helper result
+     * @return The randomized keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).build());
@@ -958,12 +958,12 @@ public final class Keyframe {
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param max The randomization maximum.
      *
-     * @return The Keyframe.randomize helper result
+     * @return The randomized keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).build());
@@ -973,13 +973,13 @@ public final class Keyframe {
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
-     * @return The Keyframe.randomize helper result
+     * @return The randomized keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).min(min).build());
@@ -989,14 +989,14 @@ public final class Keyframe {
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param seed The deterministic randomization seed.
      *
-     * @return The Keyframe.randomize helper result
+     * @return The randomized keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).min(min).seed(seed).build());
@@ -1006,15 +1006,15 @@ public final class Keyframe {
      * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param axis The channel axis.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param seed The deterministic randomization seed.
      * @param step The sample step.
      *
-     * @return The Keyframe.randomize helper result
+     * @return The randomized keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed, Double step) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).min(min).seed(seed).step(step).build());
@@ -1023,9 +1023,9 @@ public final class Keyframe {
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
-     * @param options A `Keyframe.randomize` request.
+     * @param options Add seeded jitter to keyframe values within the requested range and step.
      *
-     * @return The Keyframe.randomize helper result
+     * @return The randomized keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue randomize(KeyframeRandomizeOptions options) throws ApiException {
         return api.randomize(new KeyframeRandomizeRequest()
@@ -1042,7 +1042,7 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @return The Keyframe.repeatKeyframes helper result
+     * @return The repeated keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes() throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().build());
@@ -1051,9 +1051,9 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.repeatKeyframes helper result
+     * @return The repeated keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).build());
@@ -1062,10 +1062,10 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.repeatKeyframes helper result
+     * @return The repeated keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).build());
@@ -1074,11 +1074,11 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      *
-     * @return The Keyframe.repeatKeyframes helper result
+     * @return The repeated keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).count(count).build());
@@ -1087,12 +1087,12 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
      *
-     * @return The Keyframe.repeatKeyframes helper result
+     * @return The repeated keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).build());
@@ -1101,13 +1101,13 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.repeatKeyframes helper result
+     * @return The repeated keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).build());
@@ -1116,14 +1116,14 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param pingPong Whether repeats ping-pong.
      *
-     * @return The Keyframe.repeatKeyframes helper result
+     * @return The repeated keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).pingPong(pingPong).build());
@@ -1132,15 +1132,15 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The repeat count.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param pingPong Whether repeats ping-pong.
      * @param start The range start time.
      *
-     * @return The Keyframe.repeatKeyframes helper result
+     * @return The repeated keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong, Double start) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).pingPong(pingPong).start(start).build());
@@ -1149,9 +1149,9 @@ public final class Keyframe {
     /**
      * Repeat a keyframe channel several times across a time span.
      *
-     * @param options A `Keyframe.repeatKeyframes` request.
+     * @param options Repeat a keyframe channel several times across a time span.
      *
-     * @return The Keyframe.repeatKeyframes helper result
+     * @return The repeated keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(KeyframeRepeatKeyframesOptions options) throws ApiException {
         return api.repeatKeyframes(new KeyframeRepeatKeyframesRequest()
@@ -1167,7 +1167,7 @@ public final class Keyframe {
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @return The Keyframe.resampleKeyframes helper result
+     * @return The resampled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes() throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().build());
@@ -1176,9 +1176,9 @@ public final class Keyframe {
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.resampleKeyframes helper result
+     * @return The resampled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel) throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().channel(channel).build());
@@ -1187,10 +1187,10 @@ public final class Keyframe {
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.resampleKeyframes helper result
+     * @return The resampled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().channel(channel).commands(commands).build());
@@ -1199,11 +1199,11 @@ public final class Keyframe {
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The sample count.
      *
-     * @return The Keyframe.resampleKeyframes helper result
+     * @return The resampled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count) throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().channel(channel).commands(commands).count(count).build());
@@ -1212,12 +1212,12 @@ public final class Keyframe {
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The sample count.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.resampleKeyframes helper result
+     * @return The resampled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, StoryboardCommandKind kind) throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().channel(channel).commands(commands).count(count).kind(kind).build());
@@ -1226,13 +1226,13 @@ public final class Keyframe {
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param count The sample count.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param step The sample step.
      *
-     * @return The Keyframe.resampleKeyframes helper result
+     * @return The resampled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, StoryboardCommandKind kind, Double step) throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().channel(channel).commands(commands).count(count).kind(kind).step(step).build());
@@ -1241,9 +1241,9 @@ public final class Keyframe {
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @param options A `Keyframe.resampleKeyframes` request.
+     * @param options Resample a keyframe channel to a fixed time step or sample count.
      *
-     * @return The Keyframe.resampleKeyframes helper result
+     * @return The resampled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(KeyframeResampleKeyframesOptions options) throws ApiException {
         return api.resampleKeyframes(new KeyframeResampleKeyframesRequest()
@@ -1257,7 +1257,7 @@ public final class Keyframe {
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @return The Keyframe.reverseKeyframes helper result
+     * @return The reversed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes() throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().build());
@@ -1266,9 +1266,9 @@ public final class Keyframe {
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.reverseKeyframes helper result
+     * @return The reversed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel) throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().channel(channel).build());
@@ -1277,10 +1277,10 @@ public final class Keyframe {
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.reverseKeyframes helper result
+     * @return The reversed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().channel(channel).commands(commands).build());
@@ -1289,11 +1289,11 @@ public final class Keyframe {
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param end The range end time.
      *
-     * @return The Keyframe.reverseKeyframes helper result
+     * @return The reversed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double end) throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().channel(channel).commands(commands).end(end).build());
@@ -1302,12 +1302,12 @@ public final class Keyframe {
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.reverseKeyframes helper result
+     * @return The reversed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().channel(channel).commands(commands).end(end).kind(kind).build());
@@ -1316,13 +1316,13 @@ public final class Keyframe {
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param end The range end time.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param start The range start time.
      *
-     * @return The Keyframe.reverseKeyframes helper result
+     * @return The reversed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().channel(channel).commands(commands).end(end).kind(kind).start(start).build());
@@ -1331,9 +1331,9 @@ public final class Keyframe {
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
-     * @param options A `Keyframe.reverseKeyframes` request.
+     * @param options Reverse keyframe timing within a time range while preserving values.
      *
-     * @return The Keyframe.reverseKeyframes helper result
+     * @return The reversed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(KeyframeReverseKeyframesOptions options) throws ApiException {
         return api.reverseKeyframes(new KeyframeReverseKeyframesRequest()
@@ -1349,7 +1349,7 @@ public final class Keyframe {
      *
      * @param factor The scaling factor.
      *
-     * @return The Keyframe.scaleKeyframes helper result
+     * @return The scaled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor) throws ApiException {
         return scaleKeyframes(KeyframeScaleKeyframesOptions.builder().factor(factor).build());
@@ -1359,9 +1359,9 @@ public final class Keyframe {
      * Multiply keyframe values by a scaling factor.
      *
      * @param factor The scaling factor.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.scaleKeyframes helper result
+     * @return The scaled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor, Channel2d channel) throws ApiException {
         return scaleKeyframes(KeyframeScaleKeyframesOptions.builder().factor(factor).channel(channel).build());
@@ -1371,10 +1371,10 @@ public final class Keyframe {
      * Multiply keyframe values by a scaling factor.
      *
      * @param factor The scaling factor.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.scaleKeyframes helper result
+     * @return The scaled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return scaleKeyframes(KeyframeScaleKeyframesOptions.builder().factor(factor).channel(channel).commands(commands).build());
@@ -1384,11 +1384,11 @@ public final class Keyframe {
      * Multiply keyframe values by a scaling factor.
      *
      * @param factor The scaling factor.
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.scaleKeyframes helper result
+     * @return The scaled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return scaleKeyframes(KeyframeScaleKeyframesOptions.builder().factor(factor).channel(channel).commands(commands).kind(kind).build());
@@ -1397,9 +1397,9 @@ public final class Keyframe {
     /**
      * Multiply keyframe values by a scaling factor.
      *
-     * @param options A `Keyframe.scaleKeyframes` request.
+     * @param options Multiply keyframe values by a scaling factor.
      *
-     * @return The Keyframe.scaleKeyframes helper result
+     * @return The scaled keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(KeyframeScaleKeyframesOptions options) throws ApiException {
         return api.scaleKeyframes(new KeyframeScaleKeyframesRequest()
@@ -1412,7 +1412,7 @@ public final class Keyframe {
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
-     * @return The Keyframe.scatter helper result
+     * @return The seeded scattered 3D points
      */
     public List<moe.tochi.osbtk.model.Vector3> scatter() throws ApiException {
         return scatter(KeyframeScatterOptions.builder().build());
@@ -1423,7 +1423,7 @@ public final class Keyframe {
      *
      * @param count The point count.
      *
-     * @return The Keyframe.scatter helper result
+     * @return The seeded scattered 3D points
      */
     public List<moe.tochi.osbtk.model.Vector3> scatter(Integer count) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).build());
@@ -1435,7 +1435,7 @@ public final class Keyframe {
      * @param count The point count.
      * @param max The maximum corner.
      *
-     * @return The Keyframe.scatter helper result
+     * @return The seeded scattered 3D points
      */
     public List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).build());
@@ -1448,7 +1448,7 @@ public final class Keyframe {
      * @param max The maximum corner.
      * @param min The minimum corner.
      *
-     * @return The Keyframe.scatter helper result
+     * @return The seeded scattered 3D points
      */
     public List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).min(min).build());
@@ -1462,7 +1462,7 @@ public final class Keyframe {
      * @param min The minimum corner.
      * @param seed The deterministic randomization seed.
      *
-     * @return The Keyframe.scatter helper result
+     * @return The seeded scattered 3D points
      */
     public List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min, Long seed) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).min(min).seed(seed).build());
@@ -1477,7 +1477,7 @@ public final class Keyframe {
      * @param seed The deterministic randomization seed.
      * @param spread The scatter spread.
      *
-     * @return The Keyframe.scatter helper result
+     * @return The seeded scattered 3D points
      */
     public List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min, Long seed, Double spread) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).min(min).seed(seed).spread(spread).build());
@@ -1486,9 +1486,9 @@ public final class Keyframe {
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
-     * @param options A `Keyframe.scatter` request.
+     * @param options Generate seeded scattered 3D points around a center with a spread.
      *
-     * @return The Keyframe.scatter helper result
+     * @return The seeded scattered 3D points
      */
     public List<moe.tochi.osbtk.model.Vector3> scatter(KeyframeScatterOptions options) throws ApiException {
         return api.scatter(new KeyframeScatterRequest()
@@ -1502,7 +1502,7 @@ public final class Keyframe {
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @return The Keyframe.simplifyKeyframes helper result
+     * @return The simplified keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes() throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().build());
@@ -1511,9 +1511,9 @@ public final class Keyframe {
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.simplifyKeyframes helper result
+     * @return The simplified keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel) throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().channel(channel).build());
@@ -1522,10 +1522,10 @@ public final class Keyframe {
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.simplifyKeyframes helper result
+     * @return The simplified keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().channel(channel).commands(commands).build());
@@ -1534,11 +1534,11 @@ public final class Keyframe {
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param decimals The decimal precision.
      *
-     * @return The Keyframe.simplifyKeyframes helper result
+     * @return The simplified keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer decimals) throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().channel(channel).commands(commands).decimals(decimals).build());
@@ -1547,12 +1547,12 @@ public final class Keyframe {
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param decimals The decimal precision.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.simplifyKeyframes helper result
+     * @return The simplified keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer decimals, StoryboardCommandKind kind) throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().channel(channel).commands(commands).decimals(decimals).kind(kind).build());
@@ -1561,13 +1561,13 @@ public final class Keyframe {
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      * @param decimals The decimal precision.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param tolerance The simplification tolerance.
      *
-     * @return The Keyframe.simplifyKeyframes helper result
+     * @return The simplified keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer decimals, StoryboardCommandKind kind, Double tolerance) throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().channel(channel).commands(commands).decimals(decimals).kind(kind).tolerance(tolerance).build());
@@ -1576,9 +1576,9 @@ public final class Keyframe {
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @param options A `Keyframe.simplifyKeyframes` request.
+     * @param options Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
-     * @return The Keyframe.simplifyKeyframes helper result
+     * @return The simplified keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(KeyframeSimplifyKeyframesOptions options) throws ApiException {
         return api.simplifyKeyframes(new KeyframeSimplifyKeyframesRequest()
@@ -1592,7 +1592,7 @@ public final class Keyframe {
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @return The Keyframe.smoothKeyframes helper result
+     * @return The smoothed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes() throws ApiException {
         return smoothKeyframes(KeyframeSmoothKeyframesOptions.builder().build());
@@ -1601,9 +1601,9 @@ public final class Keyframe {
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      *
-     * @return The Keyframe.smoothKeyframes helper result
+     * @return The smoothed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel) throws ApiException {
         return smoothKeyframes(KeyframeSmoothKeyframesOptions.builder().channel(channel).build());
@@ -1612,10 +1612,10 @@ public final class Keyframe {
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
      *
-     * @return The Keyframe.smoothKeyframes helper result
+     * @return The smoothed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return smoothKeyframes(KeyframeSmoothKeyframesOptions.builder().channel(channel).commands(commands).build());
@@ -1624,11 +1624,11 @@ public final class Keyframe {
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      *
-     * @return The Keyframe.smoothKeyframes helper result
+     * @return The smoothed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return smoothKeyframes(KeyframeSmoothKeyframesOptions.builder().channel(channel).commands(commands).kind(kind).build());
@@ -1637,12 +1637,12 @@ public final class Keyframe {
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param channel The `channel` value.
+     * @param channel The keyframe channel to transform.
      * @param commands A command list to transform through its keyframe channel.
-     * @param kind The `kind` value.
+     * @param kind The command kind for command-based transforms.
      * @param window The smoothing window size.
      *
-     * @return The Keyframe.smoothKeyframes helper result
+     * @return The smoothed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer window) throws ApiException {
         return smoothKeyframes(KeyframeSmoothKeyframesOptions.builder().channel(channel).commands(commands).kind(kind).window(window).build());
@@ -1651,9 +1651,9 @@ public final class Keyframe {
     /**
      * Smooth keyframe values with a moving-average window.
      *
-     * @param options A `Keyframe.smoothKeyframes` request.
+     * @param options Smooth keyframe values with a moving-average window.
      *
-     * @return The Keyframe.smoothKeyframes helper result
+     * @return The smoothed keyframe channel or command list
      */
     public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(KeyframeSmoothKeyframesOptions options) throws ApiException {
         return api.smoothKeyframes(new KeyframeSmoothKeyframesRequest()
@@ -1669,7 +1669,7 @@ public final class Keyframe {
      * @param index The stagger index.
      * @param step The stagger step.
      *
-     * @return The Keyframe.stagger helper result
+     * @return The stagger offset in milliseconds
      */
     public double stagger(Integer index, Double step) throws ApiException {
         return stagger(KeyframeStaggerOptions.builder().index(index).step(step).build());
@@ -1678,9 +1678,9 @@ public final class Keyframe {
     /**
      * Return the stagger offset for an element index and step.
      *
-     * @param options A `Keyframe.stagger` request.
+     * @param options Return the stagger offset for an element index and step.
      *
-     * @return The Keyframe.stagger helper result
+     * @return The stagger offset in milliseconds
      */
     public double stagger(KeyframeStaggerOptions options) throws ApiException {
         return api.stagger(new KeyframeStaggerRequest()

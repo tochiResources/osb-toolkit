@@ -17,7 +17,7 @@ sprite(options: SubdivisionOptions): SubdivisionResult
 
 **Options — `SubdivisionOptions`**
 
-A `Subdivision.sprite` request.
+Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

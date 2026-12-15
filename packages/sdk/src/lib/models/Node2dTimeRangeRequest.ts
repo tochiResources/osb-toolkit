@@ -22,7 +22,7 @@ import {
 } from './Node2dInput';
 
 /**
- * A `Node2d.timeRange` request.
+ * Return the 2D node subtree's keyframed time span.
  * @export
  * @interface Node2dTimeRangeRequest
  */

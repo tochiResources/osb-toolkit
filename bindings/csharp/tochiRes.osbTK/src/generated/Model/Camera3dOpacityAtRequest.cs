@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Camera3d.opacityAt&#x60; request.
+    /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
     /// </summary>
     [DataContract(Name = "Camera3dOpacityAtRequest")]
     public partial class Camera3dOpacityAtRequest : IValidatableObject

@@ -19,7 +19,7 @@ import (
 // checks if the EasingBlendEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingBlendEasingRequest{}
 
-// EasingBlendEasingRequest A `Easing.blendEasing` request.
+// EasingBlendEasingRequest Blend the outputs of two easing functions by an amount in 0..1.
 type EasingBlendEasingRequest struct {
 	// The first easing.
 	A Easing `json:"a"`

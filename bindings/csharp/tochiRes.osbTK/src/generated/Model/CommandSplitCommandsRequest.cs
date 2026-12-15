@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Command.splitCommands&#x60; request.
+    /// Split commands spanning a time into two linear pieces.
     /// </summary>
     [DataContract(Name = "CommandSplitCommandsRequest")]
     public partial class CommandSplitCommandsRequest : IValidatableObject

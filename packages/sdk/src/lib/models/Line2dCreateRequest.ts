@@ -22,7 +22,7 @@ import {
 } from './OsbOrigin';
 
 /**
- * A `Line2d.create` request.
+ * Create a 2D line node referencing a line texture with optional origin and bitmap size.
  * @export
  * @interface Line2dCreateRequest
  */

@@ -73,7 +73,7 @@ public final class Command {
      *
      * @param commands The input commands.
      *
-     * @return The Command.alignCommands helper result
+     * @return The command list aligned to the beat grid and value step
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands) throws ApiException {
         return alignCommands(CommandAlignCommandsOptions.builder().commands(commands).build());
@@ -85,7 +85,7 @@ public final class Command {
      * @param commands The input commands.
      * @param beat The beat duration.
      *
-     * @return The Command.alignCommands helper result
+     * @return The command list aligned to the beat grid and value step
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat) throws ApiException {
         return alignCommands(CommandAlignCommandsOptions.builder().commands(commands).beat(beat).build());
@@ -98,7 +98,7 @@ public final class Command {
      * @param beat The beat duration.
      * @param offset The alignment offset.
      *
-     * @return The Command.alignCommands helper result
+     * @return The command list aligned to the beat grid and value step
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat, Double offset) throws ApiException {
         return alignCommands(CommandAlignCommandsOptions.builder().commands(commands).beat(beat).offset(offset).build());
@@ -112,7 +112,7 @@ public final class Command {
      * @param offset The alignment offset.
      * @param subdivision The alignment subdivision.
      *
-     * @return The Command.alignCommands helper result
+     * @return The command list aligned to the beat grid and value step
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat, Double offset, Integer subdivision) throws ApiException {
         return alignCommands(CommandAlignCommandsOptions.builder().commands(commands).beat(beat).offset(offset).subdivision(subdivision).build());
@@ -127,7 +127,7 @@ public final class Command {
      * @param subdivision The alignment subdivision.
      * @param valueStep The value quantization step.
      *
-     * @return The Command.alignCommands helper result
+     * @return The command list aligned to the beat grid and value step
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat, Double offset, Integer subdivision, Double valueStep) throws ApiException {
         return alignCommands(CommandAlignCommandsOptions.builder().commands(commands).beat(beat).offset(offset).subdivision(subdivision).valueStep(valueStep).build());
@@ -136,9 +136,9 @@ public final class Command {
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
-     * @param options A `Command.alignCommands` request.
+     * @param options Snap command times to a beat grid and quantize scalar values to a step.
      *
-     * @return The Command.alignCommands helper result
+     * @return The command list aligned to the beat grid and value step
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(CommandAlignCommandsOptions options) throws ApiException {
         return api.alignCommands(new CommandAlignCommandsRequest()
@@ -159,7 +159,7 @@ public final class Command {
      * @param y1 The cubic-bezier y1 control point.
      * @param y2 The cubic-bezier y2 control point.
      *
-     * @return The Command.applyBezier helper result
+     * @return The command list re-eased with the cubic-bezier curve
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> applyBezier(List<StoryboardCommand> commands, StoryboardCommandKind kind, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return applyBezier(CommandApplyBezierOptions.builder().commands(commands).kind(kind).x1(x1).x2(x2).y1(y1).y2(y2).build());
@@ -176,7 +176,7 @@ public final class Command {
      * @param y2 The cubic-bezier y2 control point.
      * @param samples The sample count.
      *
-     * @return The Command.applyBezier helper result
+     * @return The command list re-eased with the cubic-bezier curve
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> applyBezier(List<StoryboardCommand> commands, StoryboardCommandKind kind, Double x1, Double x2, Double y1, Double y2, Integer samples) throws ApiException {
         return applyBezier(CommandApplyBezierOptions.builder().commands(commands).kind(kind).x1(x1).x2(x2).y1(y1).y2(y2).samples(samples).build());
@@ -185,9 +185,9 @@ public final class Command {
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      *
-     * @param options A `Command.applyBezier` request.
+     * @param options Re-ease command spans using a cubic-bezier control curve.
      *
-     * @return The Command.applyBezier helper result
+     * @return The command list re-eased with the cubic-bezier curve
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> applyBezier(CommandApplyBezierOptions options) throws ApiException {
         return api.applyBezier(new CommandApplyBezierRequest()
@@ -207,7 +207,7 @@ public final class Command {
      * @param easing The easing function.
      * @param kind The command kind.
      *
-     * @return The Command.applyEasing helper result
+     * @return The command list re-eased across the requested spans
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind) throws ApiException {
         return applyEasing(CommandApplyEasingOptions.builder().commands(commands).easing(easing).kind(kind).build());
@@ -221,7 +221,7 @@ public final class Command {
      * @param kind The command kind.
      * @param samples The sample count.
      *
-     * @return The Command.applyEasing helper result
+     * @return The command list re-eased across the requested spans
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind, Integer samples) throws ApiException {
         return applyEasing(CommandApplyEasingOptions.builder().commands(commands).easing(easing).kind(kind).samples(samples).build());
@@ -230,9 +230,9 @@ public final class Command {
     /**
      * Re-ease command spans using the requested easing function.
      *
-     * @param options A `Command.applyEasing` request.
+     * @param options Re-ease command spans using the requested easing function.
      *
-     * @return The Command.applyEasing helper result
+     * @return The command list re-eased across the requested spans
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(CommandApplyEasingOptions options) throws ApiException {
         return api.applyEasing(new CommandApplyEasingRequest()
@@ -247,9 +247,9 @@ public final class Command {
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
-     * @return The command helper result
+     * @return The transformed command list
      */
-    public Object call(String name) throws ApiException {
+    public List<moe.tochi.osbtk.model.StoryboardCommand> call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
     }
 
@@ -259,9 +259,9 @@ public final class Command {
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
      *
-     * @return The command helper result
+     * @return The transformed command list
      */
-    public Object call(String name, Object input) throws ApiException {
+    public List<moe.tochi.osbtk.model.StoryboardCommand> call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
     }
 
@@ -270,9 +270,9 @@ public final class Command {
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
-     * @return The command helper result
+     * @return The transformed command list
      */
-    public Object call(HelperOptions options) throws ApiException {
+    public List<moe.tochi.osbtk.model.StoryboardCommand> call(HelperOptions options) throws ApiException {
         return api.call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
@@ -283,7 +283,7 @@ public final class Command {
      *
      * @param commands The input commands.
      *
-     * @return The Command.duplicateCommands helper result
+     * @return The command list with duplicated copies appended
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(List<StoryboardCommand> commands) throws ApiException {
         return duplicateCommands(CommandDuplicateCommandsOptions.builder().commands(commands).build());
@@ -295,7 +295,7 @@ public final class Command {
      * @param commands The input commands.
      * @param count The duplication count.
      *
-     * @return The Command.duplicateCommands helper result
+     * @return The command list with duplicated copies appended
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(List<StoryboardCommand> commands, Integer count) throws ApiException {
         return duplicateCommands(CommandDuplicateCommandsOptions.builder().commands(commands).count(count).build());
@@ -308,7 +308,7 @@ public final class Command {
      * @param count The duplication count.
      * @param offset The duplication time offset.
      *
-     * @return The Command.duplicateCommands helper result
+     * @return The command list with duplicated copies appended
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(List<StoryboardCommand> commands, Integer count, Double offset) throws ApiException {
         return duplicateCommands(CommandDuplicateCommandsOptions.builder().commands(commands).count(count).offset(offset).build());
@@ -317,9 +317,9 @@ public final class Command {
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
-     * @param options A `Command.duplicateCommands` request.
+     * @param options Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
-     * @return The Command.duplicateCommands helper result
+     * @return The command list with duplicated copies appended
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(CommandDuplicateCommandsOptions options) throws ApiException {
         return api.duplicateCommands(new CommandDuplicateCommandsRequest()
@@ -333,7 +333,7 @@ public final class Command {
      *
      * @param commands The input commands.
      *
-     * @return The Command.filterCommands helper result
+     * @return The command list after filtering matches
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands) throws ApiException {
         return filterCommands(CommandFilterCommandsOptions.builder().commands(commands).build());
@@ -345,7 +345,7 @@ public final class Command {
      * @param commands The input commands.
      * @param end The range end.
      *
-     * @return The Command.filterCommands helper result
+     * @return The command list after filtering matches
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands, Double end) throws ApiException {
         return filterCommands(CommandFilterCommandsOptions.builder().commands(commands).end(end).build());
@@ -356,9 +356,9 @@ public final class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      *
-     * @return The Command.filterCommands helper result
+     * @return The command list after filtering matches
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
         return filterCommands(CommandFilterCommandsOptions.builder().commands(commands).end(end).kind(kind).build());
@@ -369,10 +369,10 @@ public final class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      * @param start The range start.
      *
-     * @return The Command.filterCommands helper result
+     * @return The command list after filtering matches
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
         return filterCommands(CommandFilterCommandsOptions.builder().commands(commands).end(end).kind(kind).start(start).build());
@@ -381,9 +381,9 @@ public final class Command {
     /**
      * Keep only commands matching the kind or time range.
      *
-     * @param options A `Command.filterCommands` request.
+     * @param options Keep only commands matching the kind or time range.
      *
-     * @return The Command.filterCommands helper result
+     * @return The command list after filtering matches
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(CommandFilterCommandsOptions options) throws ApiException {
         return api.filterCommands(new CommandFilterCommandsRequest()
@@ -398,7 +398,7 @@ public final class Command {
      *
      * @param commands The input commands.
      *
-     * @return The Command.flattenCommands helper result
+     * @return The commands flattened to a constant value or mode
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands) throws ApiException {
         return flattenCommands(CommandFlattenCommandsOptions.builder().commands(commands).build());
@@ -408,9 +408,9 @@ public final class Command {
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      *
-     * @return The Command.flattenCommands helper result
+     * @return The commands flattened to a constant value or mode
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return flattenCommands(CommandFlattenCommandsOptions.builder().commands(commands).kind(kind).build());
@@ -420,10 +420,10 @@ public final class Command {
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      * @param mode The flatten mode.
      *
-     * @return The Command.flattenCommands helper result
+     * @return The commands flattened to a constant value or mode
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) throws ApiException {
         return flattenCommands(CommandFlattenCommandsOptions.builder().commands(commands).kind(kind).mode(mode).build());
@@ -433,11 +433,11 @@ public final class Command {
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      * @param mode The flatten mode.
      * @param value The constant value when `mode` is `value`.
      *
-     * @return The Command.flattenCommands helper result
+     * @return The commands flattened to a constant value or mode
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) throws ApiException {
         return flattenCommands(CommandFlattenCommandsOptions.builder().commands(commands).kind(kind).mode(mode).value(value).build());
@@ -446,9 +446,9 @@ public final class Command {
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
-     * @param options A `Command.flattenCommands` request.
+     * @param options Collapse commands to a single constant span using the chosen flatten mode.
      *
-     * @return The Command.flattenCommands helper result
+     * @return The commands flattened to a constant value or mode
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(CommandFlattenCommandsOptions options) throws ApiException {
         return api.flattenCommands(new CommandFlattenCommandsRequest()
@@ -463,7 +463,7 @@ public final class Command {
      *
      * @param commands The input commands.
      *
-     * @return The Command.mapCommands helper result
+     * @return The command list with scalar values mapped
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(List<StoryboardCommand> commands) throws ApiException {
         return mapCommands(CommandMapCommandsOptions.builder().commands(commands).build());
@@ -475,7 +475,7 @@ public final class Command {
      * @param commands The input commands.
      * @param valueOffset The value offset.
      *
-     * @return The Command.mapCommands helper result
+     * @return The command list with scalar values mapped
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(List<StoryboardCommand> commands, Double valueOffset) throws ApiException {
         return mapCommands(CommandMapCommandsOptions.builder().commands(commands).valueOffset(valueOffset).build());
@@ -488,7 +488,7 @@ public final class Command {
      * @param valueOffset The value offset.
      * @param valueScale The value scale.
      *
-     * @return The Command.mapCommands helper result
+     * @return The command list with scalar values mapped
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(List<StoryboardCommand> commands, Double valueOffset, Double valueScale) throws ApiException {
         return mapCommands(CommandMapCommandsOptions.builder().commands(commands).valueOffset(valueOffset).valueScale(valueScale).build());
@@ -497,9 +497,9 @@ public final class Command {
     /**
      * Map scalar command values through a scale and offset transform.
      *
-     * @param options A `Command.mapCommands` request.
+     * @param options Map scalar command values through a scale and offset transform.
      *
-     * @return The Command.mapCommands helper result
+     * @return The command list with scalar values mapped
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(CommandMapCommandsOptions options) throws ApiException {
         return api.mapCommands(new CommandMapCommandsRequest()
@@ -513,7 +513,7 @@ public final class Command {
      *
      * @param commands The input commands.
      *
-     * @return The Command.mergeCommands helper result
+     * @return The command list with adjacent compatible commands merged
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> mergeCommands(List<StoryboardCommand> commands) throws ApiException {
         return mergeCommands(CommandMergeCommandsOptions.builder().commands(commands).build());
@@ -525,7 +525,7 @@ public final class Command {
      * @param commands The input commands.
      * @param tolerance The merge tolerance.
      *
-     * @return The Command.mergeCommands helper result
+     * @return The command list with adjacent compatible commands merged
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> mergeCommands(List<StoryboardCommand> commands, Double tolerance) throws ApiException {
         return mergeCommands(CommandMergeCommandsOptions.builder().commands(commands).tolerance(tolerance).build());
@@ -534,9 +534,9 @@ public final class Command {
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      *
-     * @param options A `Command.mergeCommands` request.
+     * @param options Merge adjacent continuous commands of the same kind within a tolerance.
      *
-     * @return The Command.mergeCommands helper result
+     * @return The command list with adjacent compatible commands merged
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> mergeCommands(CommandMergeCommandsOptions options) throws ApiException {
         return api.mergeCommands(new CommandMergeCommandsRequest()
@@ -549,7 +549,7 @@ public final class Command {
      *
      * @param commands The input commands.
      *
-     * @return The Command.quantizeCommands helper result
+     * @return The command list quantized in time and value
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(List<StoryboardCommand> commands) throws ApiException {
         return quantizeCommands(CommandQuantizeCommandsOptions.builder().commands(commands).build());
@@ -561,7 +561,7 @@ public final class Command {
      * @param commands The input commands.
      * @param timeStep The time quantization step.
      *
-     * @return The Command.quantizeCommands helper result
+     * @return The command list quantized in time and value
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(List<StoryboardCommand> commands, Double timeStep) throws ApiException {
         return quantizeCommands(CommandQuantizeCommandsOptions.builder().commands(commands).timeStep(timeStep).build());
@@ -574,7 +574,7 @@ public final class Command {
      * @param timeStep The time quantization step.
      * @param valueStep The value quantization step.
      *
-     * @return The Command.quantizeCommands helper result
+     * @return The command list quantized in time and value
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(List<StoryboardCommand> commands, Double timeStep, Double valueStep) throws ApiException {
         return quantizeCommands(CommandQuantizeCommandsOptions.builder().commands(commands).timeStep(timeStep).valueStep(valueStep).build());
@@ -583,9 +583,9 @@ public final class Command {
     /**
      * Round command times and scalar values to the requested steps.
      *
-     * @param options A `Command.quantizeCommands` request.
+     * @param options Round command times and scalar values to the requested steps.
      *
-     * @return The Command.quantizeCommands helper result
+     * @return The command list quantized in time and value
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(CommandQuantizeCommandsOptions options) throws ApiException {
         return api.quantizeCommands(new CommandQuantizeCommandsRequest()
@@ -599,7 +599,7 @@ public final class Command {
      *
      * @param commands The input commands.
      *
-     * @return The Command.randomizeCommands helper result
+     * @return The command list with seeded value jitter applied
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands) throws ApiException {
         return randomizeCommands(CommandRandomizeCommandsOptions.builder().commands(commands).build());
@@ -611,7 +611,7 @@ public final class Command {
      * @param commands The input commands.
      * @param max The randomization maximum.
      *
-     * @return The Command.randomizeCommands helper result
+     * @return The command list with seeded value jitter applied
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands, Double max) throws ApiException {
         return randomizeCommands(CommandRandomizeCommandsOptions.builder().commands(commands).max(max).build());
@@ -624,7 +624,7 @@ public final class Command {
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
-     * @return The Command.randomizeCommands helper result
+     * @return The command list with seeded value jitter applied
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands, Double max, Double min) throws ApiException {
         return randomizeCommands(CommandRandomizeCommandsOptions.builder().commands(commands).max(max).min(min).build());
@@ -638,7 +638,7 @@ public final class Command {
      * @param min The randomization minimum.
      * @param seed The deterministic randomization seed.
      *
-     * @return The Command.randomizeCommands helper result
+     * @return The command list with seeded value jitter applied
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands, Double max, Double min, Long seed) throws ApiException {
         return randomizeCommands(CommandRandomizeCommandsOptions.builder().commands(commands).max(max).min(min).seed(seed).build());
@@ -647,9 +647,9 @@ public final class Command {
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
-     * @param options A `Command.randomizeCommands` request.
+     * @param options Add seeded jitter to command endpoint values within a range.
      *
-     * @return The Command.randomizeCommands helper result
+     * @return The command list with seeded value jitter applied
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(CommandRandomizeCommandsOptions options) throws ApiException {
         return api.randomizeCommands(new CommandRandomizeCommandsRequest()
@@ -664,7 +664,7 @@ public final class Command {
      *
      * @param commands The input commands.
      *
-     * @return The Command.removeCommands helper result
+     * @return The command list with matching commands removed
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands) throws ApiException {
         return removeCommands(CommandRemoveCommandsOptions.builder().commands(commands).build());
@@ -676,7 +676,7 @@ public final class Command {
      * @param commands The input commands.
      * @param end The range end.
      *
-     * @return The Command.removeCommands helper result
+     * @return The command list with matching commands removed
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands, Double end) throws ApiException {
         return removeCommands(CommandRemoveCommandsOptions.builder().commands(commands).end(end).build());
@@ -687,9 +687,9 @@ public final class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      *
-     * @return The Command.removeCommands helper result
+     * @return The command list with matching commands removed
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
         return removeCommands(CommandRemoveCommandsOptions.builder().commands(commands).end(end).kind(kind).build());
@@ -700,10 +700,10 @@ public final class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      * @param start The range start.
      *
-     * @return The Command.removeCommands helper result
+     * @return The command list with matching commands removed
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
         return removeCommands(CommandRemoveCommandsOptions.builder().commands(commands).end(end).kind(kind).start(start).build());
@@ -712,9 +712,9 @@ public final class Command {
     /**
      * Remove commands matching the kind or time range.
      *
-     * @param options A `Command.removeCommands` request.
+     * @param options Remove commands matching the kind or time range.
      *
-     * @return The Command.removeCommands helper result
+     * @return The command list with matching commands removed
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(CommandRemoveCommandsOptions options) throws ApiException {
         return api.removeCommands(new CommandRemoveCommandsRequest()
@@ -731,7 +731,7 @@ public final class Command {
      * @param end The range end.
      * @param start The range start.
      *
-     * @return The Command.reverseCommands helper result
+     * @return The reversed command list
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> reverseCommands(List<StoryboardCommand> commands, Double end, Double start) throws ApiException {
         return reverseCommands(CommandReverseCommandsOptions.builder().commands(commands).end(end).start(start).build());
@@ -740,9 +740,9 @@ public final class Command {
     /**
      * Reverse command order and values in time about a span.
      *
-     * @param options A `Command.reverseCommands` request.
+     * @param options Reverse command order and values in time about a span.
      *
-     * @return The Command.reverseCommands helper result
+     * @return The reversed command list
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> reverseCommands(CommandReverseCommandsOptions options) throws ApiException {
         return api.reverseCommands(new CommandReverseCommandsRequest()
@@ -757,7 +757,7 @@ public final class Command {
      * @param commands The input commands.
      * @param factor The scaling factor.
      *
-     * @return The Command.scaleCommands helper result
+     * @return The commands with times scaled around the anchor
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> scaleCommands(List<StoryboardCommand> commands, Double factor) throws ApiException {
         return scaleCommands(CommandScaleCommandsOptions.builder().commands(commands).factor(factor).build());
@@ -770,7 +770,7 @@ public final class Command {
      * @param factor The scaling factor.
      * @param anchor The scaling anchor time.
      *
-     * @return The Command.scaleCommands helper result
+     * @return The commands with times scaled around the anchor
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> scaleCommands(List<StoryboardCommand> commands, Double factor, Double anchor) throws ApiException {
         return scaleCommands(CommandScaleCommandsOptions.builder().commands(commands).factor(factor).anchor(anchor).build());
@@ -779,9 +779,9 @@ public final class Command {
     /**
      * Scale command times about an anchor by a factor.
      *
-     * @param options A `Command.scaleCommands` request.
+     * @param options Scale command times about an anchor by a factor.
      *
-     * @return The Command.scaleCommands helper result
+     * @return The commands with times scaled around the anchor
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> scaleCommands(CommandScaleCommandsOptions options) throws ApiException {
         return api.scaleCommands(new CommandScaleCommandsRequest()
@@ -795,7 +795,7 @@ public final class Command {
      *
      * @param commands The input commands.
      *
-     * @return The Command.selectCommands helper result
+     * @return The commands matching the kind and time filter
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands) throws ApiException {
         return selectCommands(CommandSelectCommandsOptions.builder().commands(commands).build());
@@ -807,7 +807,7 @@ public final class Command {
      * @param commands The input commands.
      * @param end The range end.
      *
-     * @return The Command.selectCommands helper result
+     * @return The commands matching the kind and time filter
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands, Double end) throws ApiException {
         return selectCommands(CommandSelectCommandsOptions.builder().commands(commands).end(end).build());
@@ -818,9 +818,9 @@ public final class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      *
-     * @return The Command.selectCommands helper result
+     * @return The commands matching the kind and time filter
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
         return selectCommands(CommandSelectCommandsOptions.builder().commands(commands).end(end).kind(kind).build());
@@ -831,10 +831,10 @@ public final class Command {
      *
      * @param commands The input commands.
      * @param end The range end.
-     * @param kind The `kind` value.
+     * @param kind A command kind filter.
      * @param start The range start.
      *
-     * @return The Command.selectCommands helper result
+     * @return The commands matching the kind and time filter
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
         return selectCommands(CommandSelectCommandsOptions.builder().commands(commands).end(end).kind(kind).start(start).build());
@@ -843,9 +843,9 @@ public final class Command {
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
-     * @param options A `Command.selectCommands` request.
+     * @param options Select commands matching a kind and/or time range without mutating the input.
      *
-     * @return The Command.selectCommands helper result
+     * @return The commands matching the kind and time filter
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(CommandSelectCommandsOptions options) throws ApiException {
         return api.selectCommands(new CommandSelectCommandsRequest()
@@ -861,7 +861,7 @@ public final class Command {
      * @param commands The input commands.
      * @param easing The easing function.
      *
-     * @return The Command.setEasing helper result
+     * @return The command list with the easing updated
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(List<StoryboardCommand> commands, Easing easing) throws ApiException {
         return setEasing(CommandSetEasingOptions.builder().commands(commands).easing(easing).build());
@@ -870,9 +870,9 @@ public final class Command {
     /**
      * Set the easing function on every command in the set.
      *
-     * @param options A `Command.setEasing` request.
+     * @param options Set the easing function on every command in the set.
      *
-     * @return The Command.setEasing helper result
+     * @return The command list with the easing updated
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(CommandSetEasingOptions options) throws ApiException {
         return api.setEasing(new CommandSetEasingRequest()
@@ -886,7 +886,7 @@ public final class Command {
      * @param commands The input commands.
      * @param delta The shift delta.
      *
-     * @return The Command.shiftCommands helper result
+     * @return The commands with start and end times shifted
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> shiftCommands(List<StoryboardCommand> commands, Double delta) throws ApiException {
         return shiftCommands(CommandShiftCommandsOptions.builder().commands(commands).delta(delta).build());
@@ -895,9 +895,9 @@ public final class Command {
     /**
      * Shift every command's start and end time by a delta in milliseconds.
      *
-     * @param options A `Command.shiftCommands` request.
+     * @param options Shift every command's start and end time by a delta in milliseconds.
      *
-     * @return The Command.shiftCommands helper result
+     * @return The commands with start and end times shifted
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> shiftCommands(CommandShiftCommandsOptions options) throws ApiException {
         return api.shiftCommands(new CommandShiftCommandsRequest()
@@ -911,7 +911,7 @@ public final class Command {
      * @param at The split time.
      * @param commands The input commands.
      *
-     * @return The Command.splitCommands helper result
+     * @return The command list split at the requested time
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> splitCommands(Double at, List<StoryboardCommand> commands) throws ApiException {
         return splitCommands(CommandSplitCommandsOptions.builder().at(at).commands(commands).build());
@@ -920,9 +920,9 @@ public final class Command {
     /**
      * Split commands spanning a time into two linear pieces.
      *
-     * @param options A `Command.splitCommands` request.
+     * @param options Split commands spanning a time into two linear pieces.
      *
-     * @return The Command.splitCommands helper result
+     * @return The command list split at the requested time
      */
     public List<moe.tochi.osbtk.model.StoryboardCommand> splitCommands(CommandSplitCommandsOptions options) throws ApiException {
         return api.splitCommands(new CommandSplitCommandsRequest()

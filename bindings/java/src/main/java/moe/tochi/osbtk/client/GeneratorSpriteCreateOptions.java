@@ -5,7 +5,7 @@ import moe.tochi.osbtk.model.SceneKind;
 import java.util.List;
 
 /**
- * A `Generator.createSprite` request.
+ * Create a 2D or 3D sprite node value of the requested dimension.
  */
 public final class GeneratorSpriteCreateOptions {
     /**
@@ -17,7 +17,7 @@ public final class GeneratorSpriteCreateOptions {
      */
     public final SceneKind dimension;
     /**
-     * The `origin` value.
+     * The 2D anchor origin (used for `scene2d`).
      */
     public final OsbOrigin origin;
     /**
@@ -73,7 +73,7 @@ public final class GeneratorSpriteCreateOptions {
         }
 
         /**
-         * The `origin` value.
+         * The 2D anchor origin (used for `scene2d`).
          */
         public Builder origin(OsbOrigin value) {
             this.origin = value;

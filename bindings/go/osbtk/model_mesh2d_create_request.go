@@ -17,7 +17,7 @@ import (
 // checks if the Mesh2dCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Mesh2dCreateRequest{}
 
-// Mesh2dCreateRequest A `Mesh2d.create` request.
+// Mesh2dCreateRequest Create a 2D mesh node with optional texture, origin and bitmap size.
 type Mesh2dCreateRequest struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64 `json:"bitmapSize,omitempty"`

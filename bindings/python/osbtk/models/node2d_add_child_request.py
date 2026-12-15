@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class Node2dAddChildRequest(BaseModel):
     """
-    A `Node2d.addChild` request.
+    Append a child node to a 2D group node and return the updated node.
     """ # noqa: E501
     child: Node2dInput = Field(description="The child to append.")
     node: Node2dInput = Field(description="The node to update.")

@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Command.shiftCommands&#x60; request.
+    /// Shift every command&#39;s start and end time by a delta in milliseconds.
     /// </summary>
     [DataContract(Name = "CommandShiftCommandsRequest")]
     public partial class CommandShiftCommandsRequest : IValidatableObject

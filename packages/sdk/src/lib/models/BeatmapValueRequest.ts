@@ -22,7 +22,7 @@ import {
 } from './Beatmap';
 
 /**
- * A value request carrying a beatmap.
+ * A request that carries a beatmap model for property inspection.
  * @export
  * @interface BeatmapValueRequest
  */

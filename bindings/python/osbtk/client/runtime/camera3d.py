@@ -43,7 +43,7 @@ class Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Args:
-            kind: The `kind` value.
+            kind: The camera projection (default perspective).
 
         Returns:
             A new 3D camera value
@@ -55,7 +55,7 @@ class Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Args:
-            options: A `Camera3d.create` request.
+            options: Create an empty 3D camera value of the requested kind.
 
         Returns:
             A new 3D camera value
@@ -89,7 +89,7 @@ class Camera3d:
         """Linearize a normalized device depth value through the camera's clip planes.
 
         Args:
-            options: A `Camera3d.linearizeZ` request.
+            options: Linearize a normalized device depth value through the camera's clip planes.
 
         Returns:
             The linearized depth
@@ -123,7 +123,7 @@ class Camera3d:
         """Evaluate the camera's near/far distance fade opacity at a depth.
 
         Args:
-            options: A `Camera3d.opacityAt` request.
+            options: Evaluate the camera's near/far distance fade opacity at a depth.
 
         Returns:
             The distance fade opacity
@@ -192,7 +192,7 @@ class Camera3d:
         """Project a 3D point through the camera into screen-space x, y, depth and w.
 
         Args:
-            options: A `Camera3d.toScreenSpace` request.
+            options: Project a 3D point through the camera into screen-space x, y, depth and w.
 
         Returns:
             The projected screen-space point `(x, y, depth, w)`

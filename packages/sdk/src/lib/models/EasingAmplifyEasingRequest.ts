@@ -22,7 +22,7 @@ import {
 } from './Easing';
 
 /**
- * A `Easing.amplifyEasing` request.
+ * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
  * @export
  * @interface EasingAmplifyEasingRequest
  */

@@ -29,7 +29,7 @@ import {
 } from './OsbLayer';
 
 /**
- * A `Generator.createNode` request.
+ * Create a 2D or 3D scene node value of the requested dimension.
  * @export
  * @interface GeneratorNodeCreateRequest
  */

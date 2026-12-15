@@ -65,7 +65,7 @@ public class StringResult {
   }
 
   /**
-   * The value.
+   * The resulting string.
    * @return value
    */
   @javax.annotation.Nonnull

@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface IntResult {
     /**
-     * The value.
+     * The resulting integer.
      */
     value: number;
 }

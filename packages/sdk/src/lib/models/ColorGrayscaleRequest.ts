@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.grayscale` request.
+ * Drop HSL saturation to zero while preserving lightness and alpha.
  * @export
  * @interface ColorGrayscaleRequest
  */

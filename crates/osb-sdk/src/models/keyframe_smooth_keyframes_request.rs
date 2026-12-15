@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeSmoothKeyframesRequest : A `Keyframe.smoothKeyframes` request.
+/// KeyframeSmoothKeyframesRequest : Smooth keyframe values with a moving-average window.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeSmoothKeyframesRequest {
     /// The keyframe channel to transform.
@@ -49,7 +49,7 @@ pub struct KeyframeSmoothKeyframesRequest {
 }
 
 impl KeyframeSmoothKeyframesRequest {
-    /// A `Keyframe.smoothKeyframes` request.
+    /// Smooth keyframe values with a moving-average window.
     pub fn new() -> KeyframeSmoothKeyframesRequest {
         KeyframeSmoothKeyframesRequest {
             channel: None,

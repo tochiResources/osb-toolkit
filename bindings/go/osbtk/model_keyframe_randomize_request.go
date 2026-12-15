@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeRandomizeRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeRandomizeRequest{}
 
-// KeyframeRandomizeRequest A `Keyframe.randomize` request.
+// KeyframeRandomizeRequest Add seeded jitter to keyframe values within the requested range and step.
 type KeyframeRandomizeRequest struct {
 	// The channel axis.
 	Axis NullableString `json:"axis,omitempty"`

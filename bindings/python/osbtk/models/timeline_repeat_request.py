@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineRepeatRequest(BaseModel):
     """
-    A `Timeline.repeat` request.
+    Tile a timeline several times, optionally ping-ponging alternate copies.
     """ # noqa: E501
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The repeat count.")
     ping_pong: Optional[StrictBool] = Field(default=None, description="Whether alternating copies ping-pong.", alias="pingPong")

@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorFadeRequest(BaseModel):
     """
-    A `Color.fade` request.
+    Set a color's alpha channel to the given alpha value.
     """ # noqa: E501
     alpha: Union[StrictFloat, StrictInt] = Field(description="The target alpha.")
     color: Color4 = Field(description="The input color.")

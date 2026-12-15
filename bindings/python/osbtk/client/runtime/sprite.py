@@ -202,7 +202,7 @@ class Sprite:
             easing: The easing function.
 
         Returns:
-            Acknowledged
+            The command was appended to the sprite
         """
         ...
 
@@ -218,7 +218,7 @@ class Sprite:
             start: The start value (scalar, point or color).
 
         Returns:
-            Acknowledged
+            The command was appended to the sprite
         """
         ...
 
@@ -235,7 +235,7 @@ class Sprite:
             end: The end value (scalar, point or color).
 
         Returns:
-            Acknowledged
+            The command was appended to the sprite
         """
         ...
 
@@ -250,10 +250,10 @@ class Sprite:
             easing: The easing function.
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
-            parameter: The `parameter` value.
+            parameter: The parameter kind for a `parameter` command.
 
         Returns:
-            Acknowledged
+            The command was appended to the sprite
         """
         ...
 
@@ -268,11 +268,11 @@ class Sprite:
             easing: The easing function.
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
-            parameter: The `parameter` value.
-            cubicBezier: The `cubicBezier` value.
+            parameter: The parameter kind for a `parameter` command.
+            cubicBezier: An optional CSS-style cubic-bezier custom easing.
 
         Returns:
-            Acknowledged
+            The command was appended to the sprite
         """
         ...
 
@@ -287,12 +287,12 @@ class Sprite:
             easing: The easing function.
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
-            parameter: The `parameter` value.
-            cubicBezier: The `cubicBezier` value.
-            endValue: The `endValue` value.
+            parameter: The parameter kind for a `parameter` command.
+            cubicBezier: An optional CSS-style cubic-bezier custom easing.
+            endValue: A typed end value (preferred over the legacy raw `end` field).
 
         Returns:
-            Acknowledged
+            The command was appended to the sprite
         """
         ...
 
@@ -307,13 +307,13 @@ class Sprite:
             easing: The easing function.
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
-            parameter: The `parameter` value.
-            cubicBezier: The `cubicBezier` value.
-            endValue: The `endValue` value.
-            startValue: The `startValue` value.
+            parameter: The parameter kind for a `parameter` command.
+            cubicBezier: An optional CSS-style cubic-bezier custom easing.
+            endValue: A typed end value (preferred over the legacy raw `end` field).
+            startValue: A typed start value (preferred over the legacy raw `start` field).
 
         Returns:
-            Acknowledged
+            The command was appended to the sprite
         """
         ...
 
@@ -325,7 +325,7 @@ class Sprite:
             options: A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 
         Returns:
-            Acknowledged
+            The command was appended to the sprite
         """
         ...
 
@@ -333,7 +333,7 @@ class Sprite:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Returns:
-            Acknowledged
+            The command was appended to the sprite
         """
         options = args[0] if args and isinstance(args[0], CommandOptions) else CommandOptions(*args, **kwargs)
         options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)
@@ -359,7 +359,7 @@ class Sprite:
         """Close the most recent loop or trigger command group on the sprite.
 
         Returns:
-            Acknowledged
+            The active loop or trigger group was closed
         """
         self._api.end_group(HandleRequest(layer=self._layer, sprite=self._sprite))
 
@@ -383,7 +383,7 @@ class Sprite:
         Args:
             size: The sprite's bitmap size in pixels.
             time: The sample time in milliseconds.
-            bounds: The `bounds` value.
+            bounds: A custom storyboard bounds rectangle (defaults to the widescreen area).
 
         Returns:
             Whether the sprite's sampled bounds intersect the screen
@@ -397,8 +397,8 @@ class Sprite:
         Args:
             size: The sprite's bitmap size in pixels.
             time: The sample time in milliseconds.
-            bounds: The `bounds` value.
-            originOffset: The `originOffset` value.
+            bounds: A custom storyboard bounds rectangle (defaults to the widescreen area).
+            originOffset: An additional origin offset in texture pixels.
 
         Returns:
             Whether the sprite's sampled bounds intersect the screen
@@ -475,7 +475,7 @@ class Sprite:
             exclude: Whether the sprite is excluded from output.
 
         Returns:
-            Acknowledged
+            The sprite excluded flag was updated
         """
         ...
 
@@ -487,7 +487,7 @@ class Sprite:
             options: Set a sprite's excluded flag.
 
         Returns:
-            Acknowledged
+            The sprite excluded flag was updated
         """
         ...
 
@@ -495,7 +495,7 @@ class Sprite:
         """Set whether the sprite is excluded from storyboard output.
 
         Returns:
-            Acknowledged
+            The sprite excluded flag was updated
         """
         options = args[0] if args and isinstance(args[0], SpriteExcludeOptions) else SpriteExcludeOptions(*args, **kwargs)
         self._api.set_exclude(SpriteExcludeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
@@ -527,7 +527,7 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
 
         Returns:
             The updated sprite state
@@ -540,7 +540,7 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
 
         Returns:
@@ -554,7 +554,7 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
             exclude: The new excluded flag.
 
@@ -569,7 +569,7 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
             exclude: The new excluded flag.
             flipH: The new initial horizontal-flip flag.
@@ -585,7 +585,7 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
             exclude: The new excluded flag.
             flipH: The new initial horizontal-flip flag.
@@ -602,7 +602,7 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
             exclude: The new excluded flag.
             flipH: The new initial horizontal-flip flag.
@@ -620,7 +620,7 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
             exclude: The new excluded flag.
             flipH: The new initial horizontal-flip flag.
@@ -639,14 +639,14 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
             exclude: The new excluded flag.
             flipH: The new initial horizontal-flip flag.
             flipV: The new initial vertical-flip flag.
             name: The new sprite name.
             opacity: The new initial opacity in `0..=1`.
-            origin: The `origin` value.
+            origin: The new anchor origin.
 
         Returns:
             The updated sprite state
@@ -659,15 +659,15 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
             exclude: The new excluded flag.
             flipH: The new initial horizontal-flip flag.
             flipV: The new initial vertical-flip flag.
             name: The new sprite name.
             opacity: The new initial opacity in `0..=1`.
-            origin: The `origin` value.
-            position: The `position` value.
+            origin: The new anchor origin.
+            position: The new initial position.
 
         Returns:
             The updated sprite state
@@ -680,15 +680,15 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
             exclude: The new excluded flag.
             flipH: The new initial horizontal-flip flag.
             flipV: The new initial vertical-flip flag.
             name: The new sprite name.
             opacity: The new initial opacity in `0..=1`.
-            origin: The `origin` value.
-            position: The `position` value.
+            origin: The new anchor origin.
+            position: The new initial position.
             rotation: The new initial rotation in radians.
 
         Returns:
@@ -702,17 +702,17 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
             exclude: The new excluded flag.
             flipH: The new initial horizontal-flip flag.
             flipV: The new initial vertical-flip flag.
             name: The new sprite name.
             opacity: The new initial opacity in `0..=1`.
-            origin: The `origin` value.
-            position: The `position` value.
+            origin: The new anchor origin.
+            position: The new initial position.
             rotation: The new initial rotation in radians.
-            scale: The `scale` value.
+            scale: The new initial scale.
 
         Returns:
             The updated sprite state
@@ -725,17 +725,17 @@ class Sprite:
 
         Args:
             additive: The new initial additive flag.
-            color: The `color` value.
+            color: The new initial color.
             commandSplitThreshold: The new command split threshold.
             exclude: The new excluded flag.
             flipH: The new initial horizontal-flip flag.
             flipV: The new initial vertical-flip flag.
             name: The new sprite name.
             opacity: The new initial opacity in `0..=1`.
-            origin: The `origin` value.
-            position: The `position` value.
+            origin: The new anchor origin.
+            position: The new initial position.
             rotation: The new initial rotation in radians.
-            scale: The `scale` value.
+            scale: The new initial scale.
             texturePath: The new texture path.
 
         Returns:
@@ -772,7 +772,7 @@ class Sprite:
             name: The new sprite name.
 
         Returns:
-            Acknowledged
+            The sprite display name was updated
         """
         ...
 
@@ -784,7 +784,7 @@ class Sprite:
             options: Set a sprite's name.
 
         Returns:
-            Acknowledged
+            The sprite display name was updated
         """
         ...
 
@@ -792,7 +792,7 @@ class Sprite:
         """Set the sprite's display name.
 
         Returns:
-            Acknowledged
+            The sprite display name was updated
         """
         options = args[0] if args and isinstance(args[0], SpriteNameOptions) else SpriteNameOptions(*args, **kwargs)
         self._api.set_name(SpriteNameRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
@@ -806,7 +806,7 @@ class Sprite:
             count: The number of iterations.
 
         Returns:
-            Acknowledged
+            The loop group was started on the sprite
         """
         ...
 
@@ -818,7 +818,7 @@ class Sprite:
             options: Start a loop group.
 
         Returns:
-            Acknowledged
+            The loop group was started on the sprite
         """
         ...
 
@@ -826,7 +826,7 @@ class Sprite:
         """Start a loop command group on the sprite with a count and start time.
 
         Returns:
-            Acknowledged
+            The loop group was started on the sprite
         """
         options = args[0] if args and isinstance(args[0], StartLoopGroupOptions) else StartLoopGroupOptions(*args, **kwargs)
         self._api.start_loop_group(StartLoopGroupRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
@@ -842,7 +842,7 @@ class Sprite:
             group: The trigger group index.
 
         Returns:
-            Acknowledged
+            The trigger group was started on the sprite
         """
         ...
 
@@ -854,7 +854,7 @@ class Sprite:
             options: Start a trigger group.
 
         Returns:
-            Acknowledged
+            The trigger group was started on the sprite
         """
         ...
 
@@ -862,7 +862,7 @@ class Sprite:
         """Start a trigger command group on the sprite with a name, time span and group id.
 
         Returns:
-            Acknowledged
+            The trigger group was started on the sprite
         """
         options = args[0] if args and isinstance(args[0], StartTriggerGroupOptions) else StartTriggerGroupOptions(*args, **kwargs)
         self._api.start_trigger_group(StartTriggerGroupRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
@@ -922,7 +922,7 @@ class Sprite:
         """Write the sprite as .osb text using optional writer settings.
 
         Args:
-            exportSettings: The `exportSettings` value.
+            exportSettings: Optional writer/export settings.
 
         Returns:
             The sprite's `.osb` text

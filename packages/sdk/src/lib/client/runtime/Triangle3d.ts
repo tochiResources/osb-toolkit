@@ -49,7 +49,7 @@ export class Triangle3d {
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
-     * @param options A `Triangle3d.create` request.
+     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @returns A new 3D triangle node
      */
@@ -57,7 +57,7 @@ export class Triangle3d {
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
-     * @param options A `Triangle3d.create` request.
+     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @returns A new 3D triangle node
      */

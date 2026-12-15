@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Camera3d.toScreenSpace&#x60; request.
+    /// Project a 3D point through the camera into screen-space x, y, depth and w.
     /// </summary>
     [DataContract(Name = "Camera3dToScreenSpaceRequest")]
     public partial class Camera3dToScreenSpaceRequest : IValidatableObject

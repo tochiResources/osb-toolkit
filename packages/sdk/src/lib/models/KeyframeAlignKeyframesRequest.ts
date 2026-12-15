@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.alignKeyframes` request.
+ * Snap keyframe times to a beat grid with optional offset and subdivision.
  * @export
  * @interface KeyframeAlignKeyframesRequest
  */

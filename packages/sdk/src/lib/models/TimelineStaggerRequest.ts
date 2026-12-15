@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.stagger` request.
+ * Offset each clip in a timeline by an index times a step.
  * @export
  * @interface TimelineStaggerRequest
  */

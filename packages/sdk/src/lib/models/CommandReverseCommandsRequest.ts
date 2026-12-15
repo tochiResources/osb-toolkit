@@ -22,7 +22,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.reverseCommands` request.
+ * Reverse command order and values in time about a span.
  * @export
  * @interface CommandReverseCommandsRequest
  */

@@ -22,7 +22,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.quantizeCommands` request.
+ * Round command times and scalar values to the requested steps.
  * @export
  * @interface CommandQuantizeCommandsRequest
  */

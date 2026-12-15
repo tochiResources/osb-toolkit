@@ -18,6 +18,6 @@ pub struct MathRequest {
 /// The result of a math operation (a number, boolean, vector, matrix, ...).
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 pub struct MathResult {
-    /// The result value.
+    /// The polymorphic math result (number, boolean, vector, matrix, quaternion, box, or curve); its shape depends on the requested function.
     pub value: serde_json::Value,
 }

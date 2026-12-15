@@ -25,9 +25,9 @@ from pydantic_core import to_jsonable_python
 
 class HelperResult(BaseModel):
     """
-    The result of a generic motion-graphics helper call.
+    A dynamic motion-graphics helper result whose shape depends on the invoked helper.
     """ # noqa: E501
-    value: Optional[Any] = Field(description="The result value.")
+    value: Optional[Any] = Field(description="The raw JSON result value returned by the invoked helper.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

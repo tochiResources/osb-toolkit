@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Channel2d;
 import java.util.List;
 
 /**
- * A `Color.randomizeChannel` request.
+ * Jitter every keyframe of a color channel within seeded per-component ranges.
  */
 public final class ColorRandomizeChannelOptions {
     /**

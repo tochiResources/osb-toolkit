@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.reverse` request.
+ * Reverse a timeline in time about a start and end time.
  * @export
  * @interface TimelineReverseRequest
  */

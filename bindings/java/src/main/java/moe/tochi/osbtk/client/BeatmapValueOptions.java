@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Beatmap;
 import java.util.List;
 
 /**
- * A value request carrying a beatmap.
+ * A request that carries a beatmap model for property inspection.
  */
 public final class BeatmapValueOptions {
     /**

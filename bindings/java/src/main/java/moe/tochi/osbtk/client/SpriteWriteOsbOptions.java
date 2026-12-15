@@ -8,7 +8,7 @@ import java.util.List;
  */
 public final class SpriteWriteOsbOptions {
     /**
-     * The `exportSettings` value.
+     * Optional writer/export settings.
      */
     public final ExportSettingsInput exportSettings;
 
@@ -32,7 +32,7 @@ public final class SpriteWriteOsbOptions {
         private ExportSettingsInput exportSettings;
 
         /**
-         * The `exportSettings` value.
+         * Optional writer/export settings.
          */
         public Builder exportSettings(ExportSettingsInput value) {
             this.exportSettings = value;

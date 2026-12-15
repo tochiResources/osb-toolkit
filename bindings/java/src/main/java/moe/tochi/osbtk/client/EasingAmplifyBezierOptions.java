@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Easing.amplifyBezier` request.
+ * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
  */
 public final class EasingAmplifyBezierOptions {
     /**

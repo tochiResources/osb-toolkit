@@ -37,7 +37,7 @@ class Core:
             t: The normalized time in `0.0..=1.0`.
 
         Returns:
-            The eased value
+            The eased value at `t`
         """
         ...
 
@@ -49,7 +49,7 @@ class Core:
             options: An easing evaluation request.
 
         Returns:
-            The eased value
+            The eased value at `t`
         """
         ...
 
@@ -57,7 +57,7 @@ class Core:
         """Evaluate a named easing function at a normalized time in 0..1.
 
         Returns:
-            The eased value
+            The eased value at `t`
         """
         options = args[0] if args and isinstance(args[0], ApplyEasingOptions) else ApplyEasingOptions(*args, **kwargs)
         return self._api.apply_easing(ApplyEasingRequest(**to_kwargs(options))).value
@@ -70,7 +70,7 @@ class Core:
             t: The normalized time in `0.0..=1.0`.
 
         Returns:
-            The eased value (named easing or cubic-bezier)
+            The eased value at `t` for the named or cubic-bezier easing
         """
         ...
 
@@ -80,10 +80,10 @@ class Core:
 
         Args:
             t: The normalized time in `0.0..=1.0`.
-            easing: The `easing` value.
+            easing: A named easing (used when `cubicBezier` is absent).
 
         Returns:
-            The eased value (named easing or cubic-bezier)
+            The eased value at `t` for the named or cubic-bezier easing
         """
         ...
 
@@ -93,11 +93,11 @@ class Core:
 
         Args:
             t: The normalized time in `0.0..=1.0`.
-            easing: The `easing` value.
-            cubicBezier: The `cubicBezier` value.
+            easing: A named easing (used when `cubicBezier` is absent).
+            cubicBezier: A CSS-style cubic-bezier easing.
 
         Returns:
-            The eased value (named easing or cubic-bezier)
+            The eased value at `t` for the named or cubic-bezier easing
         """
         ...
 
@@ -109,7 +109,7 @@ class Core:
             options: A named-or-custom easing evaluation request.
 
         Returns:
-            The eased value (named easing or cubic-bezier)
+            The eased value at `t` for the named or cubic-bezier easing
         """
         ...
 
@@ -117,7 +117,7 @@ class Core:
         """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Returns:
-            The eased value (named easing or cubic-bezier)
+            The eased value at `t` for the named or cubic-bezier easing
         """
         options = args[0] if args and isinstance(args[0], EasingValueOptions) else EasingValueOptions(*args, **kwargs)
         return self._api.easing_value(EasingValueRequest(**to_kwargs(options))).value

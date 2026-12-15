@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// OriginGetOriginVectorRequest : An `Origin.getOriginVector` request.
+/// OriginGetOriginVectorRequest : Return an anchor origin's offset vector for an image size.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OriginGetOriginVectorRequest {
     /// The image height.
@@ -26,7 +26,7 @@ pub struct OriginGetOriginVectorRequest {
 }
 
 impl OriginGetOriginVectorRequest {
-    /// An `Origin.getOriginVector` request.
+    /// Return an anchor origin's offset vector for an image size.
     pub fn new(height: f64, origin: models::OsbOrigin, width: f64) -> OriginGetOriginVectorRequest {
         OriginGetOriginVectorRequest {
             height,

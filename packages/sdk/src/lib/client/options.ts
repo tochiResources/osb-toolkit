@@ -139,11 +139,11 @@ export function isBeatmapNameOptions(value: unknown): value is BeatmapNameOption
 }
 
 /**
- * A `Beatmap.*` value query.
+ * A timing query against a beatmap model.
  */
 export interface BeatmapTimeOptions {
     /**
-     * The beatmap value.
+     * The beatmap model whose timing is queried.
      */
     beatmap: Beatmap;
     /**
@@ -158,7 +158,7 @@ export function isBeatmapTimeOptions(value: unknown): value is BeatmapTimeOption
 }
 
 /**
- * A value request carrying a beatmap.
+ * A request that carries a beatmap model for property inspection.
  */
 export interface BeatmapValueOptions {
     /**
@@ -215,11 +215,11 @@ export function isCamera2dStateOptions(value: unknown): value is Camera2dStateOp
 }
 
 /**
- * A `Camera3d.create` request.
+ * Create an empty 3D camera value of the requested kind.
  */
 export interface Camera3dCreateOptions {
     /**
-     * The `kind` value.
+     * The camera projection (default perspective).
      */
     kind?: Camera3dKind | null;
 }
@@ -230,7 +230,7 @@ export function isCamera3dCreateOptions(value: unknown): value is Camera3dCreate
 }
 
 /**
- * A `Camera3d.linearizeZ` request.
+ * Linearize a normalized device depth value through the camera's clip planes.
  */
 export interface Camera3dLinearizeZOptions {
     /**
@@ -249,7 +249,7 @@ export function isCamera3dLinearizeZOptions(value: unknown): value is Camera3dLi
 }
 
 /**
- * A `Camera3d.opacityAt` request.
+ * Evaluate the camera's near/far distance fade opacity at a depth.
  */
 export interface Camera3dOpacityAtOptions {
     /**
@@ -287,7 +287,7 @@ export function isCamera3dStateOptions(value: unknown): value is Camera3dStateOp
 }
 
 /**
- * A `Camera3d.toScreenSpace` request.
+ * Project a 3D point through the camera into screen-space x, y, depth and w.
  */
 export interface Camera3dToScreenSpaceOptions {
     /**
@@ -310,7 +310,7 @@ export function isCamera3dToScreenSpaceOptions(value: unknown): value is Camera3
 }
 
 /**
- * A `Color.adjustHue` request.
+ * Rotate a color's HSL hue by the given angle in degrees.
  */
 export interface ColorAdjustHueOptions {
     /**
@@ -329,7 +329,7 @@ export function isColorAdjustHueOptions(value: unknown): value is ColorAdjustHue
 }
 
 /**
- * A `Color.applyChannel` request.
+ * Apply a named color operation to every keyframe in a color channel.
  */
 export interface ColorApplyChannelOptions {
     /**
@@ -357,7 +357,7 @@ export interface ColorApplyChannelOptions {
      */
     op: string;
     /**
-     * The `other` value.
+     * The second color for `mix`.
      */
     other?: Color4 | null;
     /**
@@ -365,7 +365,7 @@ export interface ColorApplyChannelOptions {
      */
     space?: string | null;
     /**
-     * The component value.
+     * The numeric component operand applied to each channel keyframe.
      */
     value?: number | null;
     /**
@@ -380,7 +380,7 @@ export function isColorApplyChannelOptions(value: unknown): value is ColorApplyC
 }
 
 /**
- * A `Color.apply` request.
+ * Apply a named color operation to a single color.
  */
 export interface ColorApplyOptions {
     /**
@@ -408,7 +408,7 @@ export interface ColorApplyOptions {
      */
     op: string;
     /**
-     * The `other` value.
+     * The second color for `mix`.
      */
     other?: Color4 | null;
     /**
@@ -416,7 +416,7 @@ export interface ColorApplyOptions {
      */
     space?: string | null;
     /**
-     * The component value.
+     * The numeric component operand for the color operation.
      */
     value?: number | null;
     /**
@@ -431,7 +431,7 @@ export function isColorApplyOptions(value: unknown): value is ColorApplyOptions 
 }
 
 /**
- * A `Color.complement` request.
+ * Return the color with its HSL hue rotated by 180 degrees.
  */
 export interface ColorComplementOptions {
     /**
@@ -446,7 +446,7 @@ export function isColorComplementOptions(value: unknown): value is ColorCompleme
 }
 
 /**
- * A `Color.darken` request.
+ * Reduce a color's HSL lightness by the given amount.
  */
 export interface ColorDarkenOptions {
     /**
@@ -465,7 +465,7 @@ export function isColorDarkenOptions(value: unknown): value is ColorDarkenOption
 }
 
 /**
- * A `Color.desaturate` request.
+ * Reduce a color's HSL saturation by the given amount.
  */
 export interface ColorDesaturateOptions {
     /**
@@ -484,7 +484,7 @@ export function isColorDesaturateOptions(value: unknown): value is ColorDesatura
 }
 
 /**
- * A `Color.fadeIn` request.
+ * Raise a color's alpha channel by the given amount.
  */
 export interface ColorFadeInOptions {
     /**
@@ -503,7 +503,7 @@ export function isColorFadeInOptions(value: unknown): value is ColorFadeInOption
 }
 
 /**
- * A `Color.fadeOut` request.
+ * Lower a color's alpha channel by the given amount.
  */
 export interface ColorFadeOutOptions {
     /**
@@ -522,7 +522,7 @@ export function isColorFadeOutOptions(value: unknown): value is ColorFadeOutOpti
 }
 
 /**
- * A `Color.fade` request.
+ * Set a color's alpha channel to the given alpha value.
  */
 export interface ColorFadeOptions {
     /**
@@ -541,7 +541,7 @@ export function isColorFadeOptions(value: unknown): value is ColorFadeOptions {
 }
 
 /**
- * A `Color.fromSpace` request.
+ * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
  */
 export interface ColorFromSpaceOptions {
     /**
@@ -560,7 +560,7 @@ export function isColorFromSpaceOptions(value: unknown): value is ColorFromSpace
 }
 
 /**
- * A `Color.gradientChannel` request.
+ * Build a color keyframe channel by sampling a gradient across a time range.
  */
 export interface ColorGradientChannelOptions {
     /**
@@ -595,7 +595,7 @@ export function isColorGradientChannelOptions(value: unknown): value is ColorGra
 }
 
 /**
- * A `Color.gradient` request.
+ * Sample a multi-stop gradient at a normalized time in the chosen color space.
  */
 export interface ColorGradientOptions {
     /**
@@ -622,7 +622,7 @@ export function isColorGradientOptions(value: unknown): value is ColorGradientOp
 }
 
 /**
- * A `Color.grayscale` request.
+ * Drop HSL saturation to zero while preserving lightness and alpha.
  */
 export interface ColorGrayscaleOptions {
     /**
@@ -637,7 +637,7 @@ export function isColorGrayscaleOptions(value: unknown): value is ColorGrayscale
 }
 
 /**
- * A `Color.invert` request.
+ * Invert RGB channels while keeping alpha unchanged.
  */
 export interface ColorInvertOptions {
     /**
@@ -652,7 +652,7 @@ export function isColorInvertOptions(value: unknown): value is ColorInvertOption
 }
 
 /**
- * A `Color.lighten` request.
+ * Raise a color's HSL lightness by the given amount.
  */
 export interface ColorLightenOptions {
     /**
@@ -671,7 +671,7 @@ export function isColorLightenOptions(value: unknown): value is ColorLightenOpti
 }
 
 /**
- * A `Color.mix` request.
+ * Blend two colors using a weighted mix that accounts for alpha.
  */
 export interface ColorMixOptions {
     /**
@@ -698,7 +698,7 @@ export function isColorMixOptions(value: unknown): value is ColorMixOptions {
 }
 
 /**
- * A `Color.offsetChannel` request.
+ * Offset every keyframe in a color channel by a per-component delta.
  */
 export interface ColorOffsetChannelOptions {
     /**
@@ -721,7 +721,7 @@ export function isColorOffsetChannelOptions(value: unknown): value is ColorOffse
 }
 
 /**
- * A `Color.offset` request.
+ * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
  */
 export interface ColorOffsetOptions {
     /**
@@ -744,7 +744,7 @@ export function isColorOffsetOptions(value: unknown): value is ColorOffsetOption
 }
 
 /**
- * A `Color.opacify` request.
+ * Increase a color's alpha channel by the given amount.
  */
 export interface ColorOpacifyOptions {
     /**
@@ -763,7 +763,7 @@ export function isColorOpacifyOptions(value: unknown): value is ColorOpacifyOpti
 }
 
 /**
- * A `Color.randomizeChannel` request.
+ * Jitter every keyframe of a color channel within seeded per-component ranges.
  */
 export interface ColorRandomizeChannelOptions {
     /**
@@ -794,7 +794,7 @@ export function isColorRandomizeChannelOptions(value: unknown): value is ColorRa
 }
 
 /**
- * A `Color.randomize` request.
+ * Jitter a color's components within seeded per-component ranges in the chosen space.
  */
 export interface ColorRandomizeOptions {
     /**
@@ -825,7 +825,7 @@ export function isColorRandomizeOptions(value: unknown): value is ColorRandomize
 }
 
 /**
- * A `Color.rotateHue` request.
+ * Rotate a color's HSL hue by the given angle in degrees.
  */
 export interface ColorRotateHueOptions {
     /**
@@ -844,7 +844,7 @@ export function isColorRotateHueOptions(value: unknown): value is ColorRotateHue
 }
 
 /**
- * A `Color.saturate` request.
+ * Raise a color's HSL saturation by the given amount.
  */
 export interface ColorSaturateOptions {
     /**
@@ -863,7 +863,7 @@ export function isColorSaturateOptions(value: unknown): value is ColorSaturateOp
 }
 
 /**
- * A `Color.scaleChannel` request.
+ * Multiply every keyframe of a color channel by a per-component factor.
  */
 export interface ColorScaleChannelOptions {
     /**
@@ -886,7 +886,7 @@ export function isColorScaleChannelOptions(value: unknown): value is ColorScaleC
 }
 
 /**
- * A `Color.scale` request.
+ * Multiply a color's components by a per-component factor in the chosen color space.
  */
 export interface ColorScaleOptions {
     /**
@@ -909,7 +909,7 @@ export function isColorScaleOptions(value: unknown): value is ColorScaleOptions 
 }
 
 /**
- * A `Color.setComponent` request.
+ * Replace one component of a color in the chosen color space.
  */
 export interface ColorSetComponentOptions {
     /**
@@ -936,7 +936,7 @@ export function isColorSetComponentOptions(value: unknown): value is ColorSetCom
 }
 
 /**
- * A `Color.shade` request.
+ * Mix a color toward black by the given weight.
  */
 export interface ColorShadeOptions {
     /**
@@ -959,7 +959,7 @@ export function isColorShadeOptions(value: unknown): value is ColorShadeOptions 
 }
 
 /**
- * A `Color.tint` request.
+ * Mix a color toward white by the given weight.
  */
 export interface ColorTintOptions {
     /**
@@ -982,7 +982,7 @@ export function isColorTintOptions(value: unknown): value is ColorTintOptions {
 }
 
 /**
- * A `Color.toSpace` request.
+ * Convert a color to an (x, y, z, w) tuple in the chosen color space.
  */
 export interface ColorToSpaceOptions {
     /**
@@ -1001,7 +1001,7 @@ export function isColorToSpaceOptions(value: unknown): value is ColorToSpaceOpti
 }
 
 /**
- * A `Color.transparentize` request.
+ * Decrease a color's alpha channel by the given amount.
  */
 export interface ColorTransparentizeOptions {
     /**
@@ -1020,7 +1020,7 @@ export function isColorTransparentizeOptions(value: unknown): value is ColorTran
 }
 
 /**
- * A `Color.withAlpha` request.
+ * Return a color with its alpha channel set to the given value.
  */
 export interface ColorWithAlphaOptions {
     /**
@@ -1039,7 +1039,7 @@ export function isColorWithAlphaOptions(value: unknown): value is ColorWithAlpha
 }
 
 /**
- * A `Command.alignCommands` request.
+ * Snap command times to a beat grid and quantize scalar values to a step.
  */
 export interface CommandAlignCommandsOptions {
     /**
@@ -1070,7 +1070,7 @@ export function isCommandAlignCommandsOptions(value: unknown): value is CommandA
 }
 
 /**
- * A `Command.applyBezier` request.
+ * Re-ease command spans using a cubic-bezier control curve.
  */
 export interface CommandApplyBezierOptions {
     /**
@@ -1109,7 +1109,7 @@ export function isCommandApplyBezierOptions(value: unknown): value is CommandApp
 }
 
 /**
- * A `Command.applyEasing` request.
+ * Re-ease command spans using the requested easing function.
  */
 export interface CommandApplyEasingOptions {
     /**
@@ -1136,7 +1136,7 @@ export function isCommandApplyEasingOptions(value: unknown): value is CommandApp
 }
 
 /**
- * A `Command.duplicateCommands` request.
+ * Clone a command set several times, shifting each copy by an offset in milliseconds.
  */
 export interface CommandDuplicateCommandsOptions {
     /**
@@ -1159,7 +1159,7 @@ export function isCommandDuplicateCommandsOptions(value: unknown): value is Comm
 }
 
 /**
- * A `Command.filterCommands` request.
+ * Keep only commands matching the kind or time range.
  */
 export interface CommandFilterCommandsOptions {
     /**
@@ -1171,7 +1171,7 @@ export interface CommandFilterCommandsOptions {
      */
     end?: number | null;
     /**
-     * The `kind` value.
+     * A command kind filter.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -1186,7 +1186,7 @@ export function isCommandFilterCommandsOptions(value: unknown): value is Command
 }
 
 /**
- * A `Command.flattenCommands` request.
+ * Collapse commands to a single constant span using the chosen flatten mode.
  */
 export interface CommandFlattenCommandsOptions {
     /**
@@ -1194,7 +1194,7 @@ export interface CommandFlattenCommandsOptions {
      */
     commands: StoryboardCommand[];
     /**
-     * The `kind` value.
+     * A command kind filter.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -1213,7 +1213,7 @@ export function isCommandFlattenCommandsOptions(value: unknown): value is Comman
 }
 
 /**
- * A `Command.mapCommands` request.
+ * Map scalar command values through a scale and offset transform.
  */
 export interface CommandMapCommandsOptions {
     /**
@@ -1236,7 +1236,7 @@ export function isCommandMapCommandsOptions(value: unknown): value is CommandMap
 }
 
 /**
- * A `Command.mergeCommands` request.
+ * Merge adjacent continuous commands of the same kind within a tolerance.
  */
 export interface CommandMergeCommandsOptions {
     /**
@@ -1255,7 +1255,7 @@ export function isCommandMergeCommandsOptions(value: unknown): value is CommandM
 }
 
 /**
- * A `Command.quantizeCommands` request.
+ * Round command times and scalar values to the requested steps.
  */
 export interface CommandQuantizeCommandsOptions {
     /**
@@ -1278,7 +1278,7 @@ export function isCommandQuantizeCommandsOptions(value: unknown): value is Comma
 }
 
 /**
- * A `Command.randomizeCommands` request.
+ * Add seeded jitter to command endpoint values within a range.
  */
 export interface CommandRandomizeCommandsOptions {
     /**
@@ -1305,7 +1305,7 @@ export function isCommandRandomizeCommandsOptions(value: unknown): value is Comm
 }
 
 /**
- * A `Command.removeCommands` request.
+ * Remove commands matching the kind or time range.
  */
 export interface CommandRemoveCommandsOptions {
     /**
@@ -1317,7 +1317,7 @@ export interface CommandRemoveCommandsOptions {
      */
     end?: number | null;
     /**
-     * The `kind` value.
+     * A command kind filter.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -1337,7 +1337,7 @@ export function isCommandRemoveCommandsOptions(value: unknown): value is Command
  */
 export interface CommandOptions {
     /**
-     * The `cubicBezier` value.
+     * An optional CSS-style cubic-bezier custom easing.
      */
     cubicBezier?: CubicBezierEasingInput | null;
     /**
@@ -1353,7 +1353,7 @@ export interface CommandOptions {
      */
     endTime: number;
     /**
-     * The `endValue` value.
+     * A typed end value (preferred over the legacy raw `end` field).
      */
     endValue?: CommandValue | null;
     /**
@@ -1363,7 +1363,7 @@ export interface CommandOptions {
      */
     kind: string;
     /**
-     * The `parameter` value.
+     * The parameter kind for a `parameter` command.
      */
     parameter?: ParameterType | null;
     /**
@@ -1375,7 +1375,7 @@ export interface CommandOptions {
      */
     startTime: number;
     /**
-     * The `startValue` value.
+     * A typed start value (preferred over the legacy raw `start` field).
      */
     startValue?: CommandValue | null;
 }
@@ -1386,7 +1386,7 @@ export function isCommandOptions(value: unknown): value is CommandOptions {
 }
 
 /**
- * A `Command.reverseCommands` request.
+ * Reverse command order and values in time about a span.
  */
 export interface CommandReverseCommandsOptions {
     /**
@@ -1409,7 +1409,7 @@ export function isCommandReverseCommandsOptions(value: unknown): value is Comman
 }
 
 /**
- * A `Command.scaleCommands` request.
+ * Scale command times about an anchor by a factor.
  */
 export interface CommandScaleCommandsOptions {
     /**
@@ -1432,7 +1432,7 @@ export function isCommandScaleCommandsOptions(value: unknown): value is CommandS
 }
 
 /**
- * A `Command.selectCommands` request.
+ * Select commands matching a kind and/or time range without mutating the input.
  */
 export interface CommandSelectCommandsOptions {
     /**
@@ -1444,7 +1444,7 @@ export interface CommandSelectCommandsOptions {
      */
     end?: number | null;
     /**
-     * The `kind` value.
+     * A command kind filter.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -1459,7 +1459,7 @@ export function isCommandSelectCommandsOptions(value: unknown): value is Command
 }
 
 /**
- * A `Command.setEasing` request.
+ * Set the easing function on every command in the set.
  */
 export interface CommandSetEasingOptions {
     /**
@@ -1478,7 +1478,7 @@ export function isCommandSetEasingOptions(value: unknown): value is CommandSetEa
 }
 
 /**
- * A `Command.shiftCommands` request.
+ * Shift every command's start and end time by a delta in milliseconds.
  */
 export interface CommandShiftCommandsOptions {
     /**
@@ -1497,7 +1497,7 @@ export function isCommandShiftCommandsOptions(value: unknown): value is CommandS
 }
 
 /**
- * A `Command.splitCommands` request.
+ * Split commands spanning a time into two linear pieces.
  */
 export interface CommandSplitCommandsOptions {
     /**
@@ -1516,11 +1516,11 @@ export function isCommandSplitCommandsOptions(value: unknown): value is CommandS
 }
 
 /**
- * A `ControlPoint.*` value query.
+ * A property query against a control point.
  */
 export interface ControlPointValueOptions {
     /**
-     * The control point value.
+     * The control point whose properties are queried.
      */
     controlPoint: ControlPoint;
 }
@@ -1613,7 +1613,7 @@ export interface CreateSpriteOptions {
      */
     path: string;
     /**
-     * The `position` value.
+     * The initial position; omitted means the sprite's default.
      */
     position?: Vector2 | null;
 }
@@ -1753,7 +1753,7 @@ export function isDiagnoseStoryboardOptions(value: unknown): value is DiagnoseSt
 }
 
 /**
- * A `Beatmap.difficultyRange` request.
+ * Scale a difficulty setting between min, mid and max across difficulty 0..10.
  */
 export interface DifficultyRangeOptions {
     /**
@@ -1780,7 +1780,7 @@ export function isDifficultyRangeOptions(value: unknown): value is DifficultyRan
 }
 
 /**
- * A `Easing.amplifyBezier` request.
+ * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
  */
 export interface EasingAmplifyBezierOptions {
     /**
@@ -1815,7 +1815,7 @@ export function isEasingAmplifyBezierOptions(value: unknown): value is EasingAmp
 }
 
 /**
- * A `Easing.amplifyEasing` request.
+ * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
  */
 export interface EasingAmplifyEasingOptions {
     /**
@@ -1838,7 +1838,7 @@ export function isEasingAmplifyEasingOptions(value: unknown): value is EasingAmp
 }
 
 /**
- * A `Easing.bezierValue` request.
+ * Evaluate a cubic-bezier easing curve at normalized time t.
  */
 export interface EasingBezierValueOptions {
     /**
@@ -1869,7 +1869,7 @@ export function isEasingBezierValueOptions(value: unknown): value is EasingBezie
 }
 
 /**
- * A `Easing.blendEasing` request.
+ * Blend the outputs of two easing functions by an amount in 0..1.
  */
 export interface EasingBlendEasingOptions {
     /**
@@ -1896,7 +1896,7 @@ export function isEasingBlendEasingOptions(value: unknown): value is EasingBlend
 }
 
 /**
- * A `Easing.composeEasing` request.
+ * Compose two easing functions as outer(inner(t)).
  */
 export interface EasingComposeEasingOptions {
     /**
@@ -1919,7 +1919,7 @@ export function isEasingComposeEasingOptions(value: unknown): value is EasingCom
 }
 
 /**
- * A `Easing.mirrorEasing` request.
+ * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
  */
 export interface EasingMirrorEasingOptions {
     /**
@@ -1938,7 +1938,7 @@ export function isEasingMirrorEasingOptions(value: unknown): value is EasingMirr
 }
 
 /**
- * A `Easing.pingPongEasing` request.
+ * Run an easing forward over the first half and backward over the second.
  */
 export interface EasingPingPongEasingOptions {
     /**
@@ -1957,7 +1957,7 @@ export function isEasingPingPongEasingOptions(value: unknown): value is EasingPi
 }
 
 /**
- * A `Easing.remapEasing` request.
+ * Evaluate a piecewise easing remap defined by segments.
  */
 export interface EasingRemapEasingOptions {
     /**
@@ -1976,7 +1976,7 @@ export function isEasingRemapEasingOptions(value: unknown): value is EasingRemap
 }
 
 /**
- * A `Easing.repeatEasing` request.
+ * Tile an easing function a number of times across normalized time.
  */
 export interface EasingRepeatEasingOptions {
     /**
@@ -1999,7 +1999,7 @@ export function isEasingRepeatEasingOptions(value: unknown): value is EasingRepe
 }
 
 /**
- * A `Easing.reverseEasing` request.
+ * Time-reverse an easing function while keeping the endpoints fixed.
  */
 export interface EasingReverseEasingOptions {
     /**
@@ -2018,7 +2018,7 @@ export function isEasingReverseEasingOptions(value: unknown): value is EasingRev
 }
 
 /**
- * A `Easing.sampleBezier` request.
+ * Sample a cubic-bezier easing curve into a list of values.
  */
 export interface EasingSampleBezierOptions {
     /**
@@ -2049,7 +2049,7 @@ export function isEasingSampleBezierOptions(value: unknown): value is EasingSamp
 }
 
 /**
- * A `Easing.sampleEasing` request.
+ * Sample a named easing function into a list of evenly spaced values.
  */
 export interface EasingSampleEasingOptions {
     /**
@@ -2068,7 +2068,7 @@ export function isEasingSampleEasingOptions(value: unknown): value is EasingSamp
 }
 
 /**
- * A `Easing.staggerEasing` request.
+ * Return the stagger offset for an element index and step.
  */
 export interface EasingStaggerEasingOptions {
     /**
@@ -2087,7 +2087,7 @@ export function isEasingStaggerEasingOptions(value: unknown): value is EasingSta
 }
 
 /**
- * A `Easing.stretchEasing` request.
+ * Evaluate an easing over a subrange by remapping normalized time before applying it.
  */
 export interface EasingStretchEasingOptions {
     /**
@@ -2118,11 +2118,11 @@ export function isEasingStretchEasingOptions(value: unknown): value is EasingStr
  */
 export interface EasingValueOptions {
     /**
-     * The `cubicBezier` value.
+     * A CSS-style cubic-bezier easing.
      */
     cubicBezier?: CubicBezierEasing | null;
     /**
-     * The `easing` value.
+     * A named easing (used when `cubicBezier` is absent).
      */
     easing?: Easing | null;
     /**
@@ -2203,7 +2203,7 @@ export function isEncodeVideoOptions(value: unknown): value is EncodeVideoOption
  */
 export interface ExportOsbOptions {
     /**
-     * The `exportSettings` value.
+     * Optional writer/export settings.
      */
     exportSettings?: ExportSettingsInput | null;
     /**
@@ -2237,7 +2237,7 @@ export function isExportOsuOptions(value: unknown): value is ExportOsuOptions {
  */
 export interface ExportStoryboardOptions {
     /**
-     * The `exportSettings` value.
+     * Optional writer/export settings.
      */
     exportSettings?: ExportSettingsInput | null;
     /**
@@ -2345,7 +2345,7 @@ export interface FftOptions {
      */
     cutoff?: number | null;
     /**
-     * The `easing` value.
+     * The easing applied across the bins.
      */
     easing?: Easing | null;
     /**
@@ -2407,7 +2407,7 @@ export function isFitOptions(value: unknown): value is FitOptions {
 }
 
 /**
- * A `Generator.createCamera` request.
+ * Create a 2D or 3D camera reference value for use in a scene.
  */
 export interface GeneratorCameraCreateOptions {
     /**
@@ -2415,7 +2415,7 @@ export interface GeneratorCameraCreateOptions {
      */
     dimension: SceneKind;
     /**
-     * The `kind` value.
+     * The 3D projection kind (ignored for 2D cameras).
      */
     kind?: Camera3dKind | null;
 }
@@ -2465,7 +2465,7 @@ export function isGeneratorContextOptions(value: unknown): value is GeneratorCon
 }
 
 /**
- * A `Generator.createGroup` request.
+ * Create an anonymous nested child group beneath the specified parent layer or group.
  */
 export interface GeneratorGroupOptions {
     /**
@@ -2480,7 +2480,7 @@ export function isGeneratorGroupOptions(value: unknown): value is GeneratorGroup
 }
 
 /**
- * A `Generator.createNode` request.
+ * Create a 2D or 3D scene node value of the requested dimension.
  */
 export interface GeneratorNodeCreateOptions {
     /**
@@ -2488,7 +2488,7 @@ export interface GeneratorNodeCreateOptions {
      */
     dimension: SceneKind;
     /**
-     * The `layer` value.
+     * The osu! layer.
      */
     layer?: OsbLayer | null;
     /**
@@ -2503,7 +2503,7 @@ export function isGeneratorNodeCreateOptions(value: unknown): value is Generator
 }
 
 /**
- * A `Generator.createSprite` request.
+ * Create a 2D or 3D sprite node value of the requested dimension.
  */
 export interface GeneratorSpriteCreateOptions {
     /**
@@ -2515,7 +2515,7 @@ export interface GeneratorSpriteCreateOptions {
      */
     dimension: SceneKind;
     /**
-     * The `origin` value.
+     * The 2D anchor origin (used for `scene2d`).
      */
     origin?: OsbOrigin | null;
     /**
@@ -2542,7 +2542,7 @@ export interface GetFftOptions {
      */
     cutoff?: number | null;
     /**
-     * The `easing` value.
+     * The easing applied across the bins.
      */
     easing?: Easing | null;
     /**
@@ -2628,11 +2628,11 @@ export function isGroupAddIndexOptions(value: unknown): value is GroupAddIndexOp
  */
 export interface GroupBoundsOptions {
     /**
-     * The `bounds` value.
+     * A custom storyboard bounds rectangle (defaults to the widescreen area).
      */
     bounds?: Box2 | null;
     /**
-     * The `originOffset` value.
+     * An additional origin offset in texture pixels.
      */
     originOffset?: Vector2 | null;
     /**
@@ -2720,7 +2720,7 @@ export function isGroupClearOptions(value: unknown): value is GroupClearOptions 
  */
 export interface GroupCommandOptions {
     /**
-     * The `cubicBezier` value.
+     * An optional CSS-style cubic-bezier custom easing.
      */
     cubicBezier?: CubicBezierEasingInput | null;
     /**
@@ -2736,7 +2736,7 @@ export interface GroupCommandOptions {
      */
     endTime: number;
     /**
-     * The `endValue` value.
+     * A typed end value (preferred over the legacy raw `end` field).
      */
     endValue?: CommandValue | null;
     /**
@@ -2746,7 +2746,7 @@ export interface GroupCommandOptions {
      */
     kind: string;
     /**
-     * The `parameter` value.
+     * The parameter kind for a `parameter` command.
      */
     parameter?: ParameterType | null;
     /**
@@ -2758,7 +2758,7 @@ export interface GroupCommandOptions {
      */
     startTime: number;
     /**
-     * The `startValue` value.
+     * A typed start value (preferred over the legacy raw `start` field).
      */
     startValue?: CommandValue | null;
 }
@@ -2777,11 +2777,11 @@ export interface GroupInitialStateOptions {
      */
     additive?: boolean | null;
     /**
-     * The `anchor` value.
+     * The new initial origin anchor offset.
      */
     anchor?: Vector2 | null;
     /**
-     * The `color` value.
+     * The new initial color tint.
      */
     color?: Color4 | null;
     /**
@@ -2797,7 +2797,7 @@ export interface GroupInitialStateOptions {
      */
     opacity?: number | null;
     /**
-     * The `position` value.
+     * The new initial position.
      */
     position?: Vector2 | null;
     /**
@@ -2805,7 +2805,7 @@ export interface GroupInitialStateOptions {
      */
     rotation?: number | null;
     /**
-     * The `scale` value.
+     * The new initial scale.
      */
     scale?: Vector2 | null;
 }
@@ -2916,7 +2916,7 @@ export function isInScreenBoundsOptions(value: unknown): value is InScreenBounds
 }
 
 /**
- * A `Keyframe.alignKeyframes` request.
+ * Snap keyframe times to a beat grid with optional offset and subdivision.
  */
 export interface KeyframeAlignKeyframesOptions {
     /**
@@ -2924,7 +2924,7 @@ export interface KeyframeAlignKeyframesOptions {
      */
     beat?: number | null;
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -2932,7 +2932,7 @@ export interface KeyframeAlignKeyframesOptions {
      */
     commands?: StoryboardCommand[] | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -2951,11 +2951,11 @@ export function isKeyframeAlignKeyframesOptions(value: unknown): value is Keyfra
 }
 
 /**
- * A `Keyframe.easeKeyframes` request.
+ * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
  */
 export interface KeyframeEaseKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -2967,7 +2967,7 @@ export interface KeyframeEaseKeyframesOptions {
      */
     easing: Easing;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -2982,7 +2982,7 @@ export function isKeyframeEaseKeyframesOptions(value: unknown): value is Keyfram
 }
 
 /**
- * A `Keyframe.flatten` request.
+ * Collapse a keyframe channel to a constant value using the chosen mode.
  */
 export interface KeyframeFlattenOptions {
     /**
@@ -2990,7 +2990,7 @@ export interface KeyframeFlattenOptions {
      */
     axis?: string | null;
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -2998,7 +2998,7 @@ export interface KeyframeFlattenOptions {
      */
     commands?: StoryboardCommand[] | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -3017,11 +3017,11 @@ export function isKeyframeFlattenOptions(value: unknown): value is KeyframeFlatt
 }
 
 /**
- * A `Keyframe.loopKeyframes` request.
+ * Repeat a keyframe channel several times, optionally ping-ponging copies.
  */
 export interface KeyframeLoopKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3037,7 +3037,7 @@ export interface KeyframeLoopKeyframesOptions {
      */
     end?: number | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -3056,7 +3056,7 @@ export function isKeyframeLoopKeyframesOptions(value: unknown): value is Keyfram
 }
 
 /**
- * A `Keyframe.mergeKeyframes` request.
+ * Blend a second keyframe channel into the first by the requested amount.
  */
 export interface KeyframeMergeKeyframesOptions {
     /**
@@ -3064,7 +3064,7 @@ export interface KeyframeMergeKeyframesOptions {
      */
     amount?: number | null;
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3072,7 +3072,7 @@ export interface KeyframeMergeKeyframesOptions {
      */
     commands?: StoryboardCommand[] | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -3087,7 +3087,7 @@ export function isKeyframeMergeKeyframesOptions(value: unknown): value is Keyfra
 }
 
 /**
- * A `Keyframe.mirror` request.
+ * Reflect keyframe values about a pivot value.
  */
 export interface KeyframeMirrorOptions {
     /**
@@ -3095,7 +3095,7 @@ export interface KeyframeMirrorOptions {
      */
     axis?: string | null;
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3103,7 +3103,7 @@ export interface KeyframeMirrorOptions {
      */
     commands?: StoryboardCommand[] | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -3118,11 +3118,11 @@ export function isKeyframeMirrorOptions(value: unknown): value is KeyframeMirror
 }
 
 /**
- * A `Keyframe.offsetKeyframes` request.
+ * Offset keyframe values by a scalar delta or a delta channel.
  */
 export interface KeyframeOffsetKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3134,11 +3134,11 @@ export interface KeyframeOffsetKeyframesOptions {
      */
     delta?: number | null;
     /**
-     * The `deltaChannel` value.
+     * A delta channel for offsetting.
      */
     deltaChannel?: Channel2d | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
 }
@@ -3149,7 +3149,7 @@ export function isKeyframeOffsetKeyframesOptions(value: unknown): value is Keyfr
 }
 
 /**
- * A `Keyframe.pulse` request.
+ * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
  */
 export interface KeyframePulseOptions {
     /**
@@ -3184,7 +3184,7 @@ export function isKeyframePulseOptions(value: unknown): value is KeyframePulseOp
 }
 
 /**
- * A `Keyframe.randomize` request.
+ * Add seeded jitter to keyframe values within the requested range and step.
  */
 export interface KeyframeRandomizeOptions {
     /**
@@ -3192,7 +3192,7 @@ export interface KeyframeRandomizeOptions {
      */
     axis?: string | null;
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3200,7 +3200,7 @@ export interface KeyframeRandomizeOptions {
      */
     commands?: StoryboardCommand[] | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -3227,11 +3227,11 @@ export function isKeyframeRandomizeOptions(value: unknown): value is KeyframeRan
 }
 
 /**
- * A `Keyframe.repeatKeyframes` request.
+ * Repeat a keyframe channel several times across a time span.
  */
 export interface KeyframeRepeatKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3247,7 +3247,7 @@ export interface KeyframeRepeatKeyframesOptions {
      */
     end?: number | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -3266,11 +3266,11 @@ export function isKeyframeRepeatKeyframesOptions(value: unknown): value is Keyfr
 }
 
 /**
- * A `Keyframe.resampleKeyframes` request.
+ * Resample a keyframe channel to a fixed time step or sample count.
  */
 export interface KeyframeResampleKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3282,7 +3282,7 @@ export interface KeyframeResampleKeyframesOptions {
      */
     count?: number | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -3297,11 +3297,11 @@ export function isKeyframeResampleKeyframesOptions(value: unknown): value is Key
 }
 
 /**
- * A `Keyframe.reverseKeyframes` request.
+ * Reverse keyframe timing within a time range while preserving values.
  */
 export interface KeyframeReverseKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3313,7 +3313,7 @@ export interface KeyframeReverseKeyframesOptions {
      */
     end?: number | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -3328,11 +3328,11 @@ export function isKeyframeReverseKeyframesOptions(value: unknown): value is Keyf
 }
 
 /**
- * A `Keyframe.scaleKeyframes` request.
+ * Multiply keyframe values by a scaling factor.
  */
 export interface KeyframeScaleKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3344,7 +3344,7 @@ export interface KeyframeScaleKeyframesOptions {
      */
     factor: number;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
 }
@@ -3355,7 +3355,7 @@ export function isKeyframeScaleKeyframesOptions(value: unknown): value is Keyfra
 }
 
 /**
- * A `Keyframe.scatter` request.
+ * Generate seeded scattered 3D points around a center with a spread.
  */
 export interface KeyframeScatterOptions {
     /**
@@ -3386,11 +3386,11 @@ export function isKeyframeScatterOptions(value: unknown): value is KeyframeScatt
 }
 
 /**
- * A `Keyframe.simplifyKeyframes` request.
+ * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
  */
 export interface KeyframeSimplifyKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3402,7 +3402,7 @@ export interface KeyframeSimplifyKeyframesOptions {
      */
     decimals?: number | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -3417,11 +3417,11 @@ export function isKeyframeSimplifyKeyframesOptions(value: unknown): value is Key
 }
 
 /**
- * A `Keyframe.smoothKeyframes` request.
+ * Smooth keyframe values with a moving-average window.
  */
 export interface KeyframeSmoothKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     channel?: Channel2d | null;
     /**
@@ -3429,7 +3429,7 @@ export interface KeyframeSmoothKeyframesOptions {
      */
     commands?: StoryboardCommand[] | null;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -3444,7 +3444,7 @@ export function isKeyframeSmoothKeyframesOptions(value: unknown): value is Keyfr
 }
 
 /**
- * A `Keyframe.stagger` request.
+ * Return the stagger offset for an element index and step.
  */
 export interface KeyframeStaggerOptions {
     /**
@@ -3471,7 +3471,9 @@ export interface LayerHandleOptions {
      */
     name: string;
     /**
-     * The `osbLayer` value.
+     * The standard osu! layer to assign when creating a custom layer. When
+     * omitted, standard layer names keep their matching layer and custom
+     * names default to `Foreground`.
      */
     osbLayer?: OsbLayer | null;
 }
@@ -3482,7 +3484,7 @@ export function isLayerHandleOptions(value: unknown): value is LayerHandleOption
 }
 
 /**
- * A `Line2d.create` request.
+ * Create a 2D line node referencing a line texture with optional origin and bitmap size.
  */
 export interface Line2dCreateOptions {
     /**
@@ -3490,7 +3492,7 @@ export interface Line2dCreateOptions {
      */
     bitmapSize?: number[] | null;
     /**
-     * The `origin` value.
+     * The line anchor origin.
      */
     origin?: OsbOrigin | null;
     /**
@@ -3505,7 +3507,7 @@ export function isLine2dCreateOptions(value: unknown): value is Line2dCreateOpti
 }
 
 /**
- * A `Line3d.create` request.
+ * Create a 3D line node referencing a line texture with optional origin and bitmap size.
  */
 export interface Line3dCreateOptions {
     /**
@@ -3614,7 +3616,7 @@ export function isLineIntersectOptions(value: unknown): value is LineIntersectOp
 }
 
 /**
- * A `Loop.detect` request.
+ * Detect a repeating loop period in a channel or sample sequence.
  */
 export interface LoopDetectOptions {
     /**
@@ -3660,7 +3662,7 @@ export function isMathOptions(value: unknown): value is MathOptions {
 }
 
 /**
- * A `Mesh2d.create` request.
+ * Create a 2D mesh node with optional texture, origin and bitmap size.
  */
 export interface Mesh2dCreateOptions {
     /**
@@ -3672,7 +3674,7 @@ export interface Mesh2dCreateOptions {
      */
     name?: string | null;
     /**
-     * The `origin` value.
+     * The texture anchor origin.
      */
     origin?: OsbOrigin | null;
     /**
@@ -3687,7 +3689,7 @@ export function isMesh2dCreateOptions(value: unknown): value is Mesh2dCreateOpti
 }
 
 /**
- * A `Mesh3d.create` request.
+ * Create a 3D mesh node with optional name, texture, origin and bitmap size.
  */
 export interface Mesh3dCreateOptions {
     /**
@@ -3702,7 +3704,7 @@ export function isMesh3dCreateOptions(value: unknown): value is Mesh3dCreateOpti
 }
 
 /**
- * A `Node2d.addChild` request.
+ * Append a child node to a 2D group node and return the updated node.
  */
 export interface Node2dAddChildOptions {
     /**
@@ -3721,11 +3723,11 @@ export function isNode2dAddChildOptions(value: unknown): value is Node2dAddChild
 }
 
 /**
- * A `Node2d.create` request.
+ * Create an empty 2D group node with an optional name and layer.
  */
 export interface Node2dCreateOptions {
     /**
-     * The `layer` value.
+     * The osu! layer this node writes to.
      */
     layer?: OsbLayer | null;
     /**
@@ -3740,7 +3742,7 @@ export function isNode2dCreateOptions(value: unknown): value is Node2dCreateOpti
 }
 
 /**
- * A `Node2d.timeRange` request.
+ * Return the 2D node subtree's keyframed time span.
  */
 export interface Node2dTimeRangeOptions {
     /**
@@ -3755,7 +3757,7 @@ export function isNode2dTimeRangeOptions(value: unknown): value is Node2dTimeRan
 }
 
 /**
- * A `Node3d.addChild` request.
+ * Append a child node to a 3D group node and return the updated node.
  */
 export interface Node3dAddChildOptions {
     /**
@@ -3778,7 +3780,7 @@ export function isNode3dAddChildOptions(value: unknown): value is Node3dAddChild
  */
 export interface Node3dCreateOptions {
     /**
-     * The `layer` value.
+     * The osu! layer this node writes to.
      */
     layer?: OsbLayer | null;
     /**
@@ -3793,7 +3795,7 @@ export function isNode3dCreateOptions(value: unknown): value is Node3dCreateOpti
 }
 
 /**
- * A `Node3d.timeRange` request.
+ * Return the 3D node subtree's keyframed time span.
  */
 export interface Node3dTimeRangeOptions {
     /**
@@ -3884,7 +3886,7 @@ export function isOptimizeOsuOptions(value: unknown): value is OptimizeOsuOption
  */
 export interface OptimizeOptions {
     /**
-     * The `exportSettings` value.
+     * Optional writer/export settings for the optimized `.osb` text.
      */
     exportSettings?: ExportSettingsInput | null;
     /**
@@ -3907,7 +3909,7 @@ export function isOptimizeOptions(value: unknown): value is OptimizeOptions {
  */
 export interface OptimizeStoryboardOptions {
     /**
-     * The `exportSettings` value.
+     * Optional writer/export settings for the optimized `.osb` text.
      */
     exportSettings?: ExportSettingsInput | null;
     /**
@@ -3926,7 +3928,7 @@ export function isOptimizeStoryboardOptions(value: unknown): value is OptimizeSt
 }
 
 /**
- * An `Orientation.resolve` request.
+ * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
  */
 export interface OrientationResolveOptions {
     /**
@@ -3945,7 +3947,7 @@ export function isOrientationResolveOptions(value: unknown): value is Orientatio
 }
 
 /**
- * An `Origin.getOriginVector` request.
+ * Return an anchor origin's offset vector for an image size.
  */
 export interface OriginGetOriginVectorOptions {
     /**
@@ -3968,7 +3970,7 @@ export function isOriginGetOriginVectorOptions(value: unknown): value is OriginG
 }
 
 /**
- * An `Origin.inScreenBounds` request.
+ * Check whether a rotated sprite's bounds intersect the screen.
  */
 export interface OriginInScreenBoundsOptions {
     /**
@@ -3995,7 +3997,7 @@ export function isOriginInScreenBoundsOptions(value: unknown): value is OriginIn
 }
 
 /**
- * An `Origin.resolveAnchor3d` request.
+ * Resolve a 3D anchor point relative to an image size and origin.
  */
 export interface OriginResolveAnchor3dOptions {
     /**
@@ -4022,7 +4024,7 @@ export function isOriginResolveAnchor3dOptions(value: unknown): value is OriginR
 }
 
 /**
- * An `Origin.resolveAnchor` request.
+ * Resolve a 2D anchor point relative to an image size and origin.
  */
 export interface OriginResolveAnchorOptions {
     /**
@@ -4197,7 +4199,7 @@ export function isRandomSeedOptions(value: unknown): value is RandomSeedOptions 
  */
 export interface RenderShapesOptions {
     /**
-     * The `background` value.
+     * The background colour (default transparent).
      */
     background?: RgbaColor | null;
     /**
@@ -4247,7 +4249,7 @@ export function isSampleExcludeOptions(value: unknown): value is SampleExcludeOp
  */
 export interface SampleWriteOsbOptions {
     /**
-     * The `exportSettings` value.
+     * Optional writer/export settings.
      */
     exportSettings?: ExportSettingsInput | null;
 }
@@ -4281,7 +4283,7 @@ export function isScene2dAddChildOptions(value: unknown): value is Scene2dAddChi
  */
 export interface Scene2dCreateNodeOptions {
     /**
-     * The `layer` value.
+     * The osu! layer this node writes to.
      */
     layer?: OsbLayer | null;
     /**
@@ -4470,7 +4472,7 @@ export function isSimplifyOptions(value: unknown): value is SimplifyOptions {
 }
 
 /**
- * A `Sprite3d.create` request.
+ * Create a 3D sprite node with a texture path, origin and optional additive flag.
  */
 export interface Sprite3dCreateOptions {
     /**
@@ -4497,11 +4499,11 @@ export function isSprite3dCreateOptions(value: unknown): value is Sprite3dCreate
  */
 export interface SpriteBoundsOptions {
     /**
-     * The `bounds` value.
+     * A custom storyboard bounds rectangle (defaults to the widescreen area).
      */
     bounds?: Box2 | null;
     /**
-     * The `originOffset` value.
+     * An additional origin offset in texture pixels.
      */
     originOffset?: Vector2 | null;
     /**
@@ -4585,7 +4587,7 @@ export function isSpriteExcludeOptions(value: unknown): value is SpriteExcludeOp
 }
 
 /**
- * A `Procedural.generate` request.
+ * Generate procedural sprite resources and return the manifest of written files.
  */
 export interface SpriteGenerateOptions {
     /**
@@ -4628,7 +4630,7 @@ export interface SpriteInitialStateOptions {
      */
     additive?: boolean | null;
     /**
-     * The `color` value.
+     * The new initial color.
      */
     color?: Color4 | null;
     /**
@@ -4656,11 +4658,11 @@ export interface SpriteInitialStateOptions {
      */
     opacity?: number | null;
     /**
-     * The `origin` value.
+     * The new anchor origin.
      */
     origin?: OsbOrigin | null;
     /**
-     * The `position` value.
+     * The new initial position.
      */
     position?: Vector2 | null;
     /**
@@ -4668,7 +4670,7 @@ export interface SpriteInitialStateOptions {
      */
     rotation?: number | null;
     /**
-     * The `scale` value.
+     * The new initial scale.
      */
     scale?: Vector2 | null;
     /**
@@ -4717,7 +4719,7 @@ export function isSpriteTimeOptions(value: unknown): value is SpriteTimeOptions 
  */
 export interface SpriteWriteOsbOptions {
     /**
-     * The `exportSettings` value.
+     * Optional writer/export settings.
      */
     exportSettings?: ExportSettingsInput | null;
 }
@@ -4860,7 +4862,7 @@ export function isStrokeOptions(value: unknown): value is StrokeOptions {
 }
 
 /**
- * A `Subdivision.sprite` request.
+ * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
  */
 export interface SubdivisionOptions {
     /**
@@ -4940,7 +4942,7 @@ export function isTimeOptions(value: unknown): value is TimeOptions {
 }
 
 /**
- * A `Timeline.add` request.
+ * Add a keyframe channel clip to a timeline at a start time.
  */
 export interface TimelineAddOptions {
     /**
@@ -4963,7 +4965,7 @@ export function isTimelineAddOptions(value: unknown): value is TimelineAddOption
 }
 
 /**
- * A `Timeline.allClips` request.
+ * Return every clip in a timeline tree in shared time coordinates.
  */
 export interface TimelineAllClipsOptions {
     /**
@@ -4978,7 +4980,7 @@ export function isTimelineAllClipsOptions(value: unknown): value is TimelineAllC
 }
 
 /**
- * A `Timeline.childCount` request.
+ * Return the number of direct child timelines.
  */
 export interface TimelineChildCountOptions {
     /**
@@ -4993,7 +4995,7 @@ export function isTimelineChildCountOptions(value: unknown): value is TimelineCh
 }
 
 /**
- * A `Timeline.clipCount` request.
+ * Return the total number of clips across a timeline tree.
  */
 export interface TimelineClipCountOptions {
     /**
@@ -5008,7 +5010,7 @@ export function isTimelineClipCountOptions(value: unknown): value is TimelineCli
 }
 
 /**
- * A `Timeline.duration` request.
+ * Return a timeline tree's latest clip end time.
  */
 export interface TimelineDurationOptions {
     /**
@@ -5023,7 +5025,7 @@ export function isTimelineDurationOptions(value: unknown): value is TimelineDura
 }
 
 /**
- * A `Timeline.flush` request.
+ * Flatten a timeline tree and resolve every clip to absolute time.
  */
 export interface TimelineFlushOptions {
     /**
@@ -5038,11 +5040,11 @@ export function isTimelineFlushOptions(value: unknown): value is TimelineFlushOp
 }
 
 /**
- * A `Timeline.group` request.
+ * Add a child timeline group and return the updated timeline.
  */
 export interface TimelineGroupOptions {
     /**
-     * The `child` value.
+     * The child timeline to group.
      */
     child?: TimelineTree | null;
     /**
@@ -5057,7 +5059,7 @@ export function isTimelineGroupOptions(value: unknown): value is TimelineGroupOp
 }
 
 /**
- * A `Timeline.merge` request.
+ * Overlay another timeline's clips and children onto a timeline.
  */
 export interface TimelineMergeOptions {
     /**
@@ -5076,7 +5078,7 @@ export function isTimelineMergeOptions(value: unknown): value is TimelineMergeOp
 }
 
 /**
- * A `Timeline.repeat` request.
+ * Tile a timeline several times, optionally ping-ponging alternate copies.
  */
 export interface TimelineRepeatOptions {
     /**
@@ -5099,7 +5101,7 @@ export function isTimelineRepeatOptions(value: unknown): value is TimelineRepeat
 }
 
 /**
- * A `Timeline.reverse` request.
+ * Reverse a timeline in time about a start and end time.
  */
 export interface TimelineReverseOptions {
     /**
@@ -5122,7 +5124,7 @@ export function isTimelineReverseOptions(value: unknown): value is TimelineRever
 }
 
 /**
- * A `Timeline.scale` request.
+ * Scale a timeline in time about an anchor by a factor.
  */
 export interface TimelineScaleOptions {
     /**
@@ -5145,7 +5147,7 @@ export function isTimelineScaleOptions(value: unknown): value is TimelineScaleOp
 }
 
 /**
- * A `Timeline.shift` request.
+ * Shift a timeline and its children by a delta in milliseconds.
  */
 export interface TimelineShiftOptions {
     /**
@@ -5164,7 +5166,7 @@ export function isTimelineShiftOptions(value: unknown): value is TimelineShiftOp
 }
 
 /**
- * A `Timeline.slice` request.
+ * Extract a sub-timeline over a time range and rebase it to zero.
  */
 export interface TimelineSliceOptions {
     /**
@@ -5187,7 +5189,7 @@ export function isTimelineSliceOptions(value: unknown): value is TimelineSliceOp
 }
 
 /**
- * A `Timeline.stagger` request.
+ * Offset each clip in a timeline by an index times a step.
  */
 export interface TimelineStaggerOptions {
     /**
@@ -5206,7 +5208,7 @@ export function isTimelineStaggerOptions(value: unknown): value is TimelineStagg
 }
 
 /**
- * A `Timeline.timeRange` request.
+ * Return a timeline's occupied start and end time, or null when empty.
  */
 export interface TimelineTimeRangeOptions {
     /**
@@ -5271,7 +5273,7 @@ export function isTimingTickSpanOptions(value: unknown): value is TimingTickSpan
 }
 
 /**
- * A `Triangle2d.create` request.
+ * Create a 2D triangle node with optional texture, origin and bitmap size.
  */
 export interface Triangle2dCreateOptions {
     /**
@@ -5279,7 +5281,7 @@ export interface Triangle2dCreateOptions {
      */
     bitmapSize?: number[] | null;
     /**
-     * The `origin` value.
+     * The triangle anchor origin.
      */
     origin?: OsbOrigin | null;
     /**
@@ -5294,7 +5296,7 @@ export function isTriangle2dCreateOptions(value: unknown): value is Triangle2dCr
 }
 
 /**
- * A `Triangle3d.create` request.
+ * Create a 3D triangle node with optional texture, origin and bitmap size.
  */
 export interface Triangle3dCreateOptions {
     /**

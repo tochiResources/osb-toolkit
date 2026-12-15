@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.offset` request.
+ * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
  */
 public final class ColorOffsetOptions {
     /**

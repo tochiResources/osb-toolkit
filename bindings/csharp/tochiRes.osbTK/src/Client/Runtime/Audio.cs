@@ -54,7 +54,7 @@ public sealed class Audio
     /// </summary>
     /// <param name="Path">Path to the audio file.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <returns>The FFT magnitudes</returns>
     public Model.FftResult Fft(string Path, double? Cutoff, Model.Easing? Easing) =>
         this.Fft(new FftOptions { Path = Path, Cutoff = Cutoff, Easing = Easing });
@@ -64,7 +64,7 @@ public sealed class Audio
     /// </summary>
     /// <param name="Path">Path to the audio file.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <returns>The FFT magnitudes</returns>
     public Model.FftResult Fft(string Path, double? Cutoff, Model.Easing? Easing, int? FloatingPointValues) =>
@@ -75,7 +75,7 @@ public sealed class Audio
     /// </summary>
     /// <param name="Path">Path to the audio file.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz.</param>
     /// <returns>The FFT magnitudes</returns>
@@ -87,7 +87,7 @@ public sealed class Audio
     /// </summary>
     /// <param name="Path">Path to the audio file.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz.</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -100,7 +100,7 @@ public sealed class Audio
     /// </summary>
     /// <param name="Path">Path to the audio file.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz.</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -114,7 +114,7 @@ public sealed class Audio
     /// </summary>
     /// <param name="Path">Path to the audio file.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz.</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -129,7 +129,7 @@ public sealed class Audio
     /// </summary>
     /// <param name="Path">Path to the audio file.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz.</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -145,7 +145,7 @@ public sealed class Audio
     /// </summary>
     /// <param name="Path">Path to the audio file.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz.</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -189,7 +189,7 @@ public sealed class Audio
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <returns>The FFT magnitudes</returns>
     public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing) =>
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing });
@@ -200,7 +200,7 @@ public sealed class Audio
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <returns>The FFT magnitudes</returns>
     public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing, int? FloatingPointValues) =>
@@ -212,7 +212,7 @@ public sealed class Audio
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <returns>The FFT magnitudes</returns>
@@ -225,7 +225,7 @@ public sealed class Audio
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -239,7 +239,7 @@ public sealed class Audio
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -254,7 +254,7 @@ public sealed class Audio
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
@@ -270,7 +270,7 @@ public sealed class Audio
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
-    /// <param name="Easing">The `easing` value.</param>
+    /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>

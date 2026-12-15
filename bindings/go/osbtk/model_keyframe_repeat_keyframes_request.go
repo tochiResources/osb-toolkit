@@ -17,7 +17,7 @@ import (
 // checks if the KeyframeRepeatKeyframesRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KeyframeRepeatKeyframesRequest{}
 
-// KeyframeRepeatKeyframesRequest A `Keyframe.repeatKeyframes` request.
+// KeyframeRepeatKeyframesRequest Repeat a keyframe channel several times across a time span.
 type KeyframeRepeatKeyframesRequest struct {
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`

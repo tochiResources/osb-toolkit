@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Keyframe.scatter&#x60; request.
+    /// Generate seeded scattered 3D points around a center with a spread.
     /// </summary>
     [DataContract(Name = "KeyframeScatterRequest")]
     public partial class KeyframeScatterRequest : IValidatableObject

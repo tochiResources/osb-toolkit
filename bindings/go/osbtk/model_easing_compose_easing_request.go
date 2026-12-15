@@ -19,7 +19,7 @@ import (
 // checks if the EasingComposeEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingComposeEasingRequest{}
 
-// EasingComposeEasingRequest A `Easing.composeEasing` request.
+// EasingComposeEasingRequest Compose two easing functions as outer(inner(t)).
 type EasingComposeEasingRequest struct {
 	// The inner easing.
 	Inner Easing `json:"inner"`

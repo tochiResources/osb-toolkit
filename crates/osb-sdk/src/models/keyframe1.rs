@@ -17,7 +17,7 @@ pub struct Keyframe1 {
     /// The keyframe time in milliseconds.
     #[serde(rename = "time")]
     pub time: f64,
-    /// The value.
+    /// The scalar keyframe value.
     #[serde(rename = "value")]
     pub value: f64,
 }

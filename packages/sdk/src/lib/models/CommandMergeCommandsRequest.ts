@@ -22,7 +22,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.mergeCommands` request.
+ * Merge adjacent continuous commands of the same kind within a tolerance.
  * @export
  * @interface CommandMergeCommandsRequest
  */

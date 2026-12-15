@@ -8,7 +8,7 @@ import java.util.List;
  */
 public final class Scene2dCreateNodeOptions {
     /**
-     * The `layer` value.
+     * The osu! layer this node writes to.
      */
     public final OsbLayer layer;
     /**
@@ -38,7 +38,7 @@ public final class Scene2dCreateNodeOptions {
         private String name;
 
         /**
-         * The `layer` value.
+         * The osu! layer this node writes to.
          */
         public Builder layer(OsbLayer value) {
             this.layer = value;

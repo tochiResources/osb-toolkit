@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Timeline.duration&#x60; request.
+    /// Return a timeline tree&#39;s latest clip end time.
     /// </summary>
     [DataContract(Name = "TimelineDurationRequest")]
     public partial class TimelineDurationRequest : IValidatableObject

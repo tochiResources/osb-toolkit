@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandReverseCommandsRequest(BaseModel):
     """
-    A `Command.reverseCommands` request.
+    Reverse command order and values in time about a span.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     end: Union[StrictFloat, StrictInt] = Field(description="The range end.")

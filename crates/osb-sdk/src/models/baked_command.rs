@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// BakedCommand : A linear command span produced by the bake.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BakedCommand {
-    /// The end value.
+    /// The value at the span end time.
     #[serde(rename = "end")]
     pub end: Box<models::BakedValue>,
     /// The span end time.
@@ -23,7 +23,7 @@ pub struct BakedCommand {
     /// The command kind.
     #[serde(rename = "kind")]
     pub kind: models::CommandKind,
-    /// The start value.
+    /// The value at the span start time.
     #[serde(rename = "start")]
     pub start: Box<models::BakedValue>,
     /// The span start time.

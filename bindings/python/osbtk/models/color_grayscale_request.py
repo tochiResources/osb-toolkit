@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorGrayscaleRequest(BaseModel):
     """
-    A `Color.grayscale` request.
+    Drop HSL saturation to zero while preserving lightness and alpha.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     __properties: ClassVar[List[str]] = ["color"]

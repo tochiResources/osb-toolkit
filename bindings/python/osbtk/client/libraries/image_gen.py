@@ -98,7 +98,7 @@ class ImageGen:
             height: The canvas height in pixels.
             shapes: The shapes to draw, in order.
             output: The output file path (its extension selects the format).
-            background: The `background` value.
+            background: The background colour (default transparent).
 
         Returns:
             The rendered image's metadata
@@ -114,7 +114,7 @@ class ImageGen:
             height: The canvas height in pixels.
             shapes: The shapes to draw, in order.
             output: The output file path (its extension selects the format).
-            background: The `background` value.
+            background: The background colour (default transparent).
             supersample: Render at `n`x and downsample for anti-aliasing (default `1`).
 
         Returns:

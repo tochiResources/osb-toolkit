@@ -22,7 +22,7 @@ import {
 } from './TimelineTree';
 
 /**
- * A `Timeline.flush` request.
+ * Flatten a timeline tree and resolve every clip to absolute time.
  * @export
  * @interface TimelineFlushRequest
  */

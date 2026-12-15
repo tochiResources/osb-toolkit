@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.ColorStopInput;
 import java.util.List;
 
 /**
- * A `Color.gradient` request.
+ * Sample a multi-stop gradient at a normalized time in the chosen color space.
  */
 public final class ColorGradientOptions {
     /**

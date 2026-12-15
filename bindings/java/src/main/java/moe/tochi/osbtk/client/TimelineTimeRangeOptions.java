@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.timeRange` request.
+ * Return a timeline's occupied start and end time, or null when empty.
  */
 public final class TimelineTimeRangeOptions {
     /**

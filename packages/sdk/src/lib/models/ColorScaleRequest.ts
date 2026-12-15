@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.scale` request.
+ * Multiply a color's components by a per-component factor in the chosen color space.
  * @export
  * @interface ColorScaleRequest
  */

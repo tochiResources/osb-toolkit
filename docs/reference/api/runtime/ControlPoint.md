@@ -17,11 +17,11 @@ bpm(options: ControlPointValueOptions): number
 
 **Options — `ControlPointValueOptions`**
 
-A `ControlPoint.*` value query.
+A property query against a control point.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `controlPoint` | `ControlPoint` | yes | The control point value. |
+| `controlPoint` | `ControlPoint` | yes | The control point whose properties are queried. |
 
 ### `isInherited`
 
@@ -34,8 +34,8 @@ isInherited(options: ControlPointValueOptions): boolean
 
 **Options — `ControlPointValueOptions`**
 
-A `ControlPoint.*` value query.
+A property query against a control point.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `controlPoint` | `ControlPoint` | yes | The control point value. |
+| `controlPoint` | `ControlPoint` | yes | The control point whose properties are queried. |

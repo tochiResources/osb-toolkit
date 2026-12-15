@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.darken` request.
+ * Reduce a color's HSL lightness by the given amount.
  * @export
  * @interface ColorDarkenRequest
  */

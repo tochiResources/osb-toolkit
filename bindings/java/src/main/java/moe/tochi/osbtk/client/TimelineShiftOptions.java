@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.shift` request.
+ * Shift a timeline and its children by a delta in milliseconds.
  */
 public final class TimelineShiftOptions {
     /**

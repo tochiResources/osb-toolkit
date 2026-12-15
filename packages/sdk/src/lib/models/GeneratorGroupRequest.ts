@@ -22,7 +22,7 @@ import {
 } from './LayerHandle';
 
 /**
- * A `Generator.createGroup` request.
+ * Create an anonymous nested child group beneath the specified parent layer or group.
  * @export
  * @interface GeneratorGroupRequest
  */

@@ -6,11 +6,11 @@ import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
 
 /**
- * A `Keyframe.reverseKeyframes` request.
+ * Reverse keyframe timing within a time range while preserving values.
  */
 public final class KeyframeReverseKeyframesOptions {
     /**
-     * The `channel` value.
+     * The keyframe channel to transform.
      */
     public final Channel2d channel;
     /**
@@ -22,7 +22,7 @@ public final class KeyframeReverseKeyframesOptions {
      */
     public final Double end;
     /**
-     * The `kind` value.
+     * The command kind for command-based transforms.
      */
     public final StoryboardCommandKind kind;
     /**
@@ -58,7 +58,7 @@ public final class KeyframeReverseKeyframesOptions {
         private Double start;
 
         /**
-         * The `channel` value.
+         * The keyframe channel to transform.
          */
         public Builder channel(Channel2d value) {
             this.channel = value;
@@ -82,7 +82,7 @@ public final class KeyframeReverseKeyframesOptions {
         }
 
         /**
-         * The `kind` value.
+         * The command kind for command-based transforms.
          */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;

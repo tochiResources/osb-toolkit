@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Keyframe.offsetKeyframes&#x60; request.
+    /// Offset keyframe values by a scalar delta or a delta channel.
     /// </summary>
     [DataContract(Name = "KeyframeOffsetKeyframesRequest")]
     public partial class KeyframeOffsetKeyframesRequest : IValidatableObject

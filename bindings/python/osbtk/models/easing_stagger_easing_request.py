@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingStaggerEasingRequest(BaseModel):
     """
-    A `Easing.staggerEasing` request.
+    Return the stagger offset for an element index and step.
     """ # noqa: E501
     index: Annotated[int, Field(strict=True, ge=0)] = Field(description="The stagger index.")
     step: Union[StrictFloat, StrictInt] = Field(description="The stagger step.")

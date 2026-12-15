@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.OsbOrigin;
 import java.util.List;
 
 /**
- * An `Origin.getOriginVector` request.
+ * Return an anchor origin's offset vector for an image size.
  */
 public final class OriginGetOriginVectorOptions {
     /**

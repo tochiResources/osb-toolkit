@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
 
 /**
- * A `Timeline.slice` request.
+ * Extract a sub-timeline over a time range and rebase it to zero.
  */
 public final class TimelineSliceOptions {
     /**

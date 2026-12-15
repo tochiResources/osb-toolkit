@@ -19,7 +19,7 @@ import (
 // checks if the ColorApplyRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorApplyRequest{}
 
-// ColorApplyRequest A `Color.apply` request.
+// ColorApplyRequest Apply a named color operation to a single color.
 type ColorApplyRequest struct {
 	// The target alpha.
 	Alpha NullableFloat64 `json:"alpha,omitempty"`
@@ -37,7 +37,7 @@ type ColorApplyRequest struct {
 	Other NullableColor4 `json:"other,omitempty"`
 	// The color space.
 	Space NullableString `json:"space,omitempty"`
-	// The component value.
+	// The numeric component operand for the color operation.
 	Value NullableFloat64 `json:"value,omitempty"`
 	// The mixing weight.
 	Weight NullableFloat64 `json:"weight,omitempty"`

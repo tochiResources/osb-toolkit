@@ -27,9 +27,9 @@ func IsEasing(value any) bool {
 // AmplifyBezier: Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 //
 // ctx: The request context.
-// options: A `Easing.amplifyBezier` request.
+// options: Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 //
-// returns: The Easing.amplifyBezier helper result
+// returns: The amplified cubic-bezier easing value at `t`
 func (c *Easing) AmplifyBezier(ctx context.Context, options osbClient.EasingAmplifyBezierOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingAmplifyBezierRequest(options.T, options.X1, options.X2, options.Y1, options.Y2)
 	if options.Amount != nil {
@@ -45,9 +45,9 @@ func (c *Easing) AmplifyBezier(ctx context.Context, options osbClient.EasingAmpl
 // AmplifyEasing: Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 //
 // ctx: The request context.
-// options: A `Easing.amplifyEasing` request.
+// options: Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 //
-// returns: The Easing.amplifyEasing helper result
+// returns: The amplified easing value
 func (c *Easing) AmplifyEasing(ctx context.Context, options osbClient.EasingAmplifyEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingAmplifyEasingRequest(options.Amount, options.Easing, options.T)
 	value, resp, err := c.api.AmplifyEasing(ctx).EasingAmplifyEasingRequest(*body).Execute()
@@ -60,9 +60,9 @@ func (c *Easing) AmplifyEasing(ctx context.Context, options osbClient.EasingAmpl
 // BezierValue: Evaluate a cubic-bezier easing curve at normalized time t.
 //
 // ctx: The request context.
-// options: A `Easing.bezierValue` request.
+// options: Evaluate a cubic-bezier easing curve at normalized time t.
 //
-// returns: The Easing.bezierValue helper result
+// returns: The cubic-bezier easing value at `t`
 func (c *Easing) BezierValue(ctx context.Context, options osbClient.EasingBezierValueOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingBezierValueRequest(options.T, options.X1, options.X2, options.Y1, options.Y2)
 	value, resp, err := c.api.BezierValue(ctx).EasingBezierValueRequest(*body).Execute()
@@ -75,9 +75,9 @@ func (c *Easing) BezierValue(ctx context.Context, options osbClient.EasingBezier
 // BlendEasing: Blend the outputs of two easing functions by an amount in 0..1.
 //
 // ctx: The request context.
-// options: A `Easing.blendEasing` request.
+// options: Blend the outputs of two easing functions by an amount in 0..1.
 //
-// returns: The Easing.blendEasing helper result
+// returns: The blended easing value
 func (c *Easing) BlendEasing(ctx context.Context, options osbClient.EasingBlendEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingBlendEasingRequest(options.A, options.B, options.T)
 	if options.Amount != nil {
@@ -95,7 +95,7 @@ func (c *Easing) BlendEasing(ctx context.Context, options osbClient.EasingBlendE
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
-// returns: The easing helper result
+// returns: The scalar easing value or sample list returned by the invoked easing helper
 func (c *Easing) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
@@ -111,9 +111,9 @@ func (c *Easing) Call(ctx context.Context, options osbClient.HelperOptions) (any
 // ComposeEasing: Compose two easing functions as outer(inner(t)).
 //
 // ctx: The request context.
-// options: A `Easing.composeEasing` request.
+// options: Compose two easing functions as outer(inner(t)).
 //
-// returns: The Easing.composeEasing helper result
+// returns: The composed easing value
 func (c *Easing) ComposeEasing(ctx context.Context, options osbClient.EasingComposeEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingComposeEasingRequest(options.Inner, options.Outer, options.T)
 	value, resp, err := c.api.ComposeEasing(ctx).EasingComposeEasingRequest(*body).Execute()
@@ -126,9 +126,9 @@ func (c *Easing) ComposeEasing(ctx context.Context, options osbClient.EasingComp
 // MirrorEasing: Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 //
 // ctx: The request context.
-// options: A `Easing.mirrorEasing` request.
+// options: Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 //
-// returns: The Easing.mirrorEasing helper result
+// returns: The mirrored easing value
 func (c *Easing) MirrorEasing(ctx context.Context, options osbClient.EasingMirrorEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingMirrorEasingRequest(options.Easing, options.T)
 	value, resp, err := c.api.MirrorEasing(ctx).EasingMirrorEasingRequest(*body).Execute()
@@ -141,9 +141,9 @@ func (c *Easing) MirrorEasing(ctx context.Context, options osbClient.EasingMirro
 // PingPongEasing: Run an easing forward over the first half and backward over the second.
 //
 // ctx: The request context.
-// options: A `Easing.pingPongEasing` request.
+// options: Run an easing forward over the first half and backward over the second.
 //
-// returns: The Easing.pingPongEasing helper result
+// returns: The ping-ponged easing value
 func (c *Easing) PingPongEasing(ctx context.Context, options osbClient.EasingPingPongEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingPingPongEasingRequest(options.Easing, options.T)
 	value, resp, err := c.api.PingPongEasing(ctx).EasingPingPongEasingRequest(*body).Execute()
@@ -156,9 +156,9 @@ func (c *Easing) PingPongEasing(ctx context.Context, options osbClient.EasingPin
 // RemapEasing: Evaluate a piecewise easing remap defined by segments.
 //
 // ctx: The request context.
-// options: A `Easing.remapEasing` request.
+// options: Evaluate a piecewise easing remap defined by segments.
 //
-// returns: The Easing.remapEasing helper result
+// returns: The remapped easing value
 func (c *Easing) RemapEasing(ctx context.Context, options osbClient.EasingRemapEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingRemapEasingRequest(options.Segments, options.T)
 	value, resp, err := c.api.RemapEasing(ctx).EasingRemapEasingRequest(*body).Execute()
@@ -171,9 +171,9 @@ func (c *Easing) RemapEasing(ctx context.Context, options osbClient.EasingRemapE
 // RepeatEasing: Tile an easing function a number of times across normalized time.
 //
 // ctx: The request context.
-// options: A `Easing.repeatEasing` request.
+// options: Tile an easing function a number of times across normalized time.
 //
-// returns: The Easing.repeatEasing helper result
+// returns: The repeated easing value
 func (c *Easing) RepeatEasing(ctx context.Context, options osbClient.EasingRepeatEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingRepeatEasingRequest(options.Easing, options.T)
 	if options.Count != nil {
@@ -189,9 +189,9 @@ func (c *Easing) RepeatEasing(ctx context.Context, options osbClient.EasingRepea
 // ReverseEasing: Time-reverse an easing function while keeping the endpoints fixed.
 //
 // ctx: The request context.
-// options: A `Easing.reverseEasing` request.
+// options: Time-reverse an easing function while keeping the endpoints fixed.
 //
-// returns: The Easing.reverseEasing helper result
+// returns: The time-reversed easing value
 func (c *Easing) ReverseEasing(ctx context.Context, options osbClient.EasingReverseEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingReverseEasingRequest(options.Easing, options.T)
 	value, resp, err := c.api.ReverseEasing(ctx).EasingReverseEasingRequest(*body).Execute()
@@ -204,9 +204,9 @@ func (c *Easing) ReverseEasing(ctx context.Context, options osbClient.EasingReve
 // SampleBezier: Sample a cubic-bezier easing curve into a list of values.
 //
 // ctx: The request context.
-// options: A `Easing.sampleBezier` request.
+// options: Sample a cubic-bezier easing curve into a list of values.
 //
-// returns: The Easing.sampleBezier helper result
+// returns: The evenly spaced cubic-bezier samples
 func (c *Easing) SampleBezier(ctx context.Context, options osbClient.EasingSampleBezierOptions) ([]float64, *http.Response, error) {
 	body := osbtk.NewEasingSampleBezierRequest(options.X1, options.X2, options.Y1, options.Y2)
 	if options.Count != nil {
@@ -222,9 +222,9 @@ func (c *Easing) SampleBezier(ctx context.Context, options osbClient.EasingSampl
 // SampleEasing: Sample a named easing function into a list of evenly spaced values.
 //
 // ctx: The request context.
-// options: A `Easing.sampleEasing` request.
+// options: Sample a named easing function into a list of evenly spaced values.
 //
-// returns: The Easing.sampleEasing helper result
+// returns: The evenly spaced easing samples
 func (c *Easing) SampleEasing(ctx context.Context, options osbClient.EasingSampleEasingOptions) ([]float64, *http.Response, error) {
 	body := osbtk.NewEasingSampleEasingRequest(options.Easing)
 	if options.Count != nil {
@@ -240,9 +240,9 @@ func (c *Easing) SampleEasing(ctx context.Context, options osbClient.EasingSampl
 // StaggerEasing: Return the stagger offset for an element index and step.
 //
 // ctx: The request context.
-// options: A `Easing.staggerEasing` request.
+// options: Return the stagger offset for an element index and step.
 //
-// returns: The Easing.staggerEasing helper result
+// returns: The stagger offset in milliseconds
 func (c *Easing) StaggerEasing(ctx context.Context, options osbClient.EasingStaggerEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingStaggerEasingRequest(options.Index, options.Step)
 	value, resp, err := c.api.StaggerEasing(ctx).EasingStaggerEasingRequest(*body).Execute()
@@ -255,9 +255,9 @@ func (c *Easing) StaggerEasing(ctx context.Context, options osbClient.EasingStag
 // StretchEasing: Evaluate an easing over a subrange by remapping normalized time before applying it.
 //
 // ctx: The request context.
-// options: A `Easing.stretchEasing` request.
+// options: Evaluate an easing over a subrange by remapping normalized time before applying it.
 //
-// returns: The Easing.stretchEasing helper result
+// returns: The eased value over the remapped subrange
 func (c *Easing) StretchEasing(ctx context.Context, options osbClient.EasingStretchEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingStretchEasingRequest(options.Easing, options.From, options.T, options.To)
 	value, resp, err := c.api.StretchEasing(ctx).EasingStretchEasingRequest(*body).Execute()

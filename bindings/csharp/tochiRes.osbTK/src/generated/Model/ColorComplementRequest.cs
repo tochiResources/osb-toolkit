@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.complement&#x60; request.
+    /// Return the color with its HSL hue rotated by 180 degrees.
     /// </summary>
     [DataContract(Name = "ColorComplementRequest")]
     public partial class ColorComplementRequest : IValidatableObject

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineAddRequest : A `Timeline.add` request.
+/// TimelineAddRequest : Add a keyframe channel clip to a timeline at a start time.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineAddRequest {
     /// The channel to add as a clip.
@@ -31,7 +31,7 @@ pub struct TimelineAddRequest {
 }
 
 impl TimelineAddRequest {
-    /// A `Timeline.add` request.
+    /// Add a keyframe channel clip to a timeline at a start time.
     pub fn new(channel: models::Channel2d, timeline: models::TimelineTree) -> TimelineAddRequest {
         TimelineAddRequest {
             channel: Box::new(channel),

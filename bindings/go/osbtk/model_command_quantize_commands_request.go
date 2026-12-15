@@ -19,7 +19,7 @@ import (
 // checks if the CommandQuantizeCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandQuantizeCommandsRequest{}
 
-// CommandQuantizeCommandsRequest A `Command.quantizeCommands` request.
+// CommandQuantizeCommandsRequest Round command times and scalar values to the requested steps.
 type CommandQuantizeCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

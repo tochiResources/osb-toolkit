@@ -3,7 +3,7 @@ package moe.tochi.osbtk.client;
 import java.util.List;
 
 /**
- * A `Keyframe.pulse` request.
+ * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
  */
 public final class KeyframePulseOptions {
     /**

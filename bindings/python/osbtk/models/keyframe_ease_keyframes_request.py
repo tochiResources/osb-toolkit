@@ -30,7 +30,7 @@ from pydantic_core import to_jsonable_python
 
 class KeyframeEaseKeyframesRequest(BaseModel):
     """
-    A `Keyframe.easeKeyframes` request.
+    Re-ease keyframe spans by inserting intermediate samples for the requested easing.
     """ # noqa: E501
     channel: Optional[Channel2d] = Field(default=None, description="The keyframe channel to transform.")
     commands: Optional[List[StoryboardCommand]] = Field(default=None, description="A command list to transform through its keyframe channel.")

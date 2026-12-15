@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// SpriteGenerateRequest : A `Procedural.generate` request.
+/// SpriteGenerateRequest : Generate procedural sprite resources and return the manifest of written files.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SpriteGenerateRequest {
     /// The sprite anchor in local `0..1` space.
@@ -35,7 +35,7 @@ pub struct SpriteGenerateRequest {
 }
 
 impl SpriteGenerateRequest {
-    /// A `Procedural.generate` request.
+    /// Generate procedural sprite resources and return the manifest of written files.
     pub fn new(
         anchor: Vec<f64>,
         bitmap_size: models::Vector2,

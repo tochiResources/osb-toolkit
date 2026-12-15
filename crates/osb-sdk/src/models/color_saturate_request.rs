@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorSaturateRequest : A `Color.saturate` request.
+/// ColorSaturateRequest : Raise a color's HSL saturation by the given amount.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorSaturateRequest {
     /// The operation amount.
@@ -23,7 +23,7 @@ pub struct ColorSaturateRequest {
 }
 
 impl ColorSaturateRequest {
-    /// A `Color.saturate` request.
+    /// Raise a color's HSL saturation by the given amount.
     pub fn new(amount: f64, color: models::Color4) -> ColorSaturateRequest {
         ColorSaturateRequest {
             amount,

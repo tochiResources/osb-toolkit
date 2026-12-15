@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandSelectCommandsRequest : A `Command.selectCommands` request.
+/// CommandSelectCommandsRequest : Select commands matching a kind and/or time range without mutating the input.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandSelectCommandsRequest {
     /// The input commands.
@@ -44,7 +44,7 @@ pub struct CommandSelectCommandsRequest {
 }
 
 impl CommandSelectCommandsRequest {
-    /// A `Command.selectCommands` request.
+    /// Select commands matching a kind and/or time range without mutating the input.
     pub fn new(commands: Vec<models::StoryboardCommand>) -> CommandSelectCommandsRequest {
         CommandSelectCommandsRequest {
             commands,

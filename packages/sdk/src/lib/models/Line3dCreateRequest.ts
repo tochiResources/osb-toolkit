@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Line3d.create` request.
+ * Create a 3D line node referencing a line texture with optional origin and bitmap size.
  * @export
  * @interface Line3dCreateRequest
  */

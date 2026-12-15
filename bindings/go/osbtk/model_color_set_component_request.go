@@ -19,7 +19,7 @@ import (
 // checks if the ColorSetComponentRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorSetComponentRequest{}
 
-// ColorSetComponentRequest A `Color.setComponent` request.
+// ColorSetComponentRequest Replace one component of a color in the chosen color space.
 type ColorSetComponentRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`

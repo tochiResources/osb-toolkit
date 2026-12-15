@@ -55,7 +55,7 @@ public final class Mesh3d {
     /**
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
-     * @param options A `Mesh3d.create` request.
+     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @return A new 3D mesh node
      */

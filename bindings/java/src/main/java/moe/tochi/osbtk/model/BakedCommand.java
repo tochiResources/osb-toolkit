@@ -87,7 +87,7 @@ public class BakedCommand {
   }
 
   /**
-   * The end value.
+   * The value at the span end time.
    * @return end
    */
   @javax.annotation.Nonnull
@@ -144,7 +144,7 @@ public class BakedCommand {
   }
 
   /**
-   * The start value.
+   * The value at the span start time.
    * @return start
    */
   @javax.annotation.Nonnull

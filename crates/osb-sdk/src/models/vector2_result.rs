@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// Vector2Result : A single 2D vector value.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Vector2Result {
-    /// The vector value.
+    /// The evaluated 2D vector.
     #[serde(rename = "value")]
     pub value: Box<models::Vector2>,
 }

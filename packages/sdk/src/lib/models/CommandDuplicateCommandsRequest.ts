@@ -22,7 +22,7 @@ import {
 } from './StoryboardCommand';
 
 /**
- * A `Command.duplicateCommands` request.
+ * Clone a command set several times, shifting each copy by an offset in milliseconds.
  * @export
  * @interface CommandDuplicateCommandsRequest
  */

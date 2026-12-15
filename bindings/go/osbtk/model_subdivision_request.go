@@ -19,7 +19,7 @@ import (
 // checks if the SubdivisionRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SubdivisionRequest{}
 
-// SubdivisionRequest A `Subdivision.sprite` request.
+// SubdivisionRequest Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 type SubdivisionRequest struct {
 	// The sprite anchor in local `0..1` space.
 	Anchor []float64 `json:"anchor"`

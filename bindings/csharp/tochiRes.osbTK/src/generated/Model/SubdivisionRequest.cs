@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Subdivision.sprite&#x60; request.
+    /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
     /// </summary>
     [DataContract(Name = "SubdivisionRequest")]
     public partial class SubdivisionRequest : IValidatableObject

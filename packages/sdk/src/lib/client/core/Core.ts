@@ -29,7 +29,7 @@ export class Core {
      * @param easing The easing function.
      * @param t The normalized time in `0.0..=1.0`.
      *
-     * @returns The eased value
+     * @returns The eased value at `t`
      */
     async applyEasing(easing: Easing, t: number): Promise<number>;
     /**
@@ -37,7 +37,7 @@ export class Core {
      *
      * @param options An easing evaluation request.
      *
-     * @returns The eased value
+     * @returns The eased value at `t`
      */
     async applyEasing(options: ApplyEasingOptions): Promise<number>;
     /**
@@ -45,7 +45,7 @@ export class Core {
      *
      * @param options An easing evaluation request.
      *
-     * @returns The eased value
+     * @returns The eased value at `t`
      */
     async applyEasing(optionsOrEasing?: ApplyEasingOptions | Easing, t?: number): Promise<number> {
         const options: ApplyEasingOptions = isApplyEasingOptions(optionsOrEasing)
@@ -59,26 +59,26 @@ export class Core {
      *
      * @param t The normalized time in `0.0..=1.0`.
      *
-     * @returns The eased value (named easing or cubic-bezier)
+     * @returns The eased value at `t` for the named or cubic-bezier easing
      */
     async easingValue(t: number): Promise<number>;
     /**
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param t The normalized time in `0.0..=1.0`.
-     * @param easing The `easing` value.
+     * @param easing A named easing (used when `cubicBezier` is absent).
      *
-     * @returns The eased value (named easing or cubic-bezier)
+     * @returns The eased value at `t` for the named or cubic-bezier easing
      */
     async easingValue(t: number, easing: Easing | null): Promise<number>;
     /**
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param t The normalized time in `0.0..=1.0`.
-     * @param easing The `easing` value.
-     * @param cubicBezier The `cubicBezier` value.
+     * @param easing A named easing (used when `cubicBezier` is absent).
+     * @param cubicBezier A CSS-style cubic-bezier easing.
      *
-     * @returns The eased value (named easing or cubic-bezier)
+     * @returns The eased value at `t` for the named or cubic-bezier easing
      */
     async easingValue(t: number, easing: Easing | null, cubicBezier: CubicBezierEasing | null): Promise<number>;
     /**
@@ -86,7 +86,7 @@ export class Core {
      *
      * @param options A named-or-custom easing evaluation request.
      *
-     * @returns The eased value (named easing or cubic-bezier)
+     * @returns The eased value at `t` for the named or cubic-bezier easing
      */
     async easingValue(options: EasingValueOptions): Promise<number>;
     /**
@@ -94,7 +94,7 @@ export class Core {
      *
      * @param options A named-or-custom easing evaluation request.
      *
-     * @returns The eased value (named easing or cubic-bezier)
+     * @returns The eased value at `t` for the named or cubic-bezier easing
      */
     async easingValue(optionsOrT?: EasingValueOptions | number, easing?: Easing | null, cubicBezier?: CubicBezierEasing | null): Promise<number> {
         const options: EasingValueOptions = isEasingValueOptions(optionsOrT)

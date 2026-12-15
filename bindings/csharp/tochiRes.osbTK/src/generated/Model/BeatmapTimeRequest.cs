@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Beatmap.*&#x60; value query.
+    /// A timing query against a beatmap model.
     /// </summary>
     [DataContract(Name = "BeatmapTimeRequest")]
     public partial class BeatmapTimeRequest : IValidatableObject
@@ -42,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BeatmapTimeRequest" /> class.
         /// </summary>
-        /// <param name="beatmap">The beatmap value. (required).</param>
+        /// <param name="beatmap">The beatmap model whose timing is queried. (required).</param>
         /// <param name="time">The query time in milliseconds. (required).</param>
         public BeatmapTimeRequest(Beatmap beatmap = default, double time = default)
         {
@@ -56,9 +56,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The beatmap value.
+        /// The beatmap model whose timing is queried.
         /// </summary>
-        /// <value>The beatmap value.</value>
+        /// <value>The beatmap model whose timing is queried.</value>
         [DataMember(Name = "beatmap", IsRequired = true, EmitDefaultValue = true)]
         public Beatmap Beatmap { get; set; }
 

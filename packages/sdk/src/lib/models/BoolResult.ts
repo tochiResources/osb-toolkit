@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface BoolResult {
     /**
-     * The value.
+     * The resulting boolean.
      */
     value: boolean;
 }

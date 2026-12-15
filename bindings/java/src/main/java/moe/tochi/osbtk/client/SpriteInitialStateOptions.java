@@ -14,7 +14,7 @@ public final class SpriteInitialStateOptions {
      */
     public final Boolean additive;
     /**
-     * The `color` value.
+     * The new initial color.
      */
     public final Color4 color;
     /**
@@ -42,11 +42,11 @@ public final class SpriteInitialStateOptions {
      */
     public final Double opacity;
     /**
-     * The `origin` value.
+     * The new anchor origin.
      */
     public final OsbOrigin origin;
     /**
-     * The `position` value.
+     * The new initial position.
      */
     public final Vector2 position;
     /**
@@ -54,7 +54,7 @@ public final class SpriteInitialStateOptions {
      */
     public final Double rotation;
     /**
-     * The `scale` value.
+     * The new initial scale.
      */
     public final Vector2 scale;
     /**
@@ -114,7 +114,7 @@ public final class SpriteInitialStateOptions {
         }
 
         /**
-         * The `color` value.
+         * The new initial color.
          */
         public Builder color(Color4 value) {
             this.color = value;
@@ -170,7 +170,7 @@ public final class SpriteInitialStateOptions {
         }
 
         /**
-         * The `origin` value.
+         * The new anchor origin.
          */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
@@ -178,7 +178,7 @@ public final class SpriteInitialStateOptions {
         }
 
         /**
-         * The `position` value.
+         * The new initial position.
          */
         public Builder position(Vector2 value) {
             this.position = value;
@@ -194,7 +194,7 @@ public final class SpriteInitialStateOptions {
         }
 
         /**
-         * The `scale` value.
+         * The new initial scale.
          */
         public Builder scale(Vector2 value) {
             this.scale = value;

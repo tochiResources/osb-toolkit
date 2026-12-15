@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class KeyframeScatterRequest(BaseModel):
     """
-    A `Keyframe.scatter` request.
+    Generate seeded scattered 3D points around a center with a spread.
     """ # noqa: E501
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The point count.")
     max: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The maximum corner.")

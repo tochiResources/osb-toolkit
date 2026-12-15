@@ -97,6 +97,8 @@ function rustResultType(tag: string, op: Operation): string {
       return 'models::OptionalPointResult';
     case 'unknown':
       return 'serde_json::Value';
+    case 'modelArray':
+      return `Vec<models::${info.raw}>`;
     default:
       return info.array ? `Vec<models::${info.raw}>` : `models::${info.raw ?? 'serde_json::Value'}`;
   }
@@ -251,7 +253,9 @@ function rustBody(tag: string, op: Operation): string {
     case 'Helpers.call':
       return 'helper("Helpers.call", options)';
     case 'Helpers.commands':
-      return 'helper("Helpers.commands", options)';
+      return 'helper_command_list("Helpers.commands", options)';
+    case 'Command.call':
+      return 'helper_command_list("Command.call", options)';
     case 'Helpers.keyframes':
       return 'helper("Helpers.keyframes", options)';
     default:
@@ -843,6 +847,18 @@ fn helper(op: &str, options: HelperOptions) -> Result<Value, Error> {
         "input": options.input.unwrap_or(Value::Object(Default::default())),
     }))?;
     Ok(result.value.unwrap_or(Value::Null))
+}
+
+fn helper_command_list(
+    op: &str,
+    options: HelperOptions,
+) -> Result<Vec<models::StoryboardCommand>, Error> {
+    let result: models::CommandListResult = crate::client::call(json!({
+        "op": op,
+        "name": options.name,
+        "input": options.input.unwrap_or(Value::Object(Default::default())),
+    }))?;
+    Ok(result.value)
 }
 
 /// The composed stateless osb_client, mirroring the other SDKs' entry points.

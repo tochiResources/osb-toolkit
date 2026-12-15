@@ -166,7 +166,7 @@ struct HitObject {
     std::string sample_path = "";
     /// The sample set used by the object.
     std::string sample_set = "None";
-    /// The `slider` value.
+    /// Slider geometry, when the object is a slider.
     std::optional<SliderData> slider;
     /// The stacking height used for visual offsets.
     int stack_height = 0;
@@ -295,7 +295,7 @@ struct BeatmapModel {
 
 /// A keyframe with a scalar, vector or color value.
 struct Keyframe2d {
-    /// The `easing` value.
+    /// The easing applied from this keyframe to the next.
     std::optional<std::string> easing;
     /// The keyframe time in milliseconds.
     double time = 0.0;
@@ -311,13 +311,13 @@ struct Channel2d {
 
 /// A 2D camera: pan, zoom, roll and anchor channels.
 struct Camera2dInput {
-    /// The `anchor` value.
+    /// Camera anchor.
     std::optional<Channel2d> anchor;
-    /// The `position` value.
+    /// Camera translation.
     std::optional<Channel2d> position;
-    /// The `rotation` value.
+    /// Camera roll in radians.
     std::optional<Channel2d> rotation;
-    /// The `zoom` value.
+    /// Camera zoom.
     std::optional<Channel2d> zoom;
 };
 
@@ -357,7 +357,7 @@ struct Camera3dState {
 struct Keyframe1 {
     /// The keyframe time in milliseconds.
     double time = 0.0;
-    /// The value.
+    /// The scalar keyframe value.
     double value = 0.0;
 };
 
@@ -383,7 +383,7 @@ struct Camera3dInput {
     std::optional<std::vector<Keyframe1>> far_fade;
     /// Horizontal FOV keyframes (degrees).
     std::optional<std::vector<Keyframe1>> horizontal_fov;
-    /// The `kind` value.
+    /// The projection kind (default perspective).
     std::optional<std::string> kind;
     /// Near-clip keyframes.
     std::optional<std::vector<Keyframe1>> near_clip;
@@ -429,17 +429,17 @@ struct CubicBezierEasing {
 
 /// A single time-based command on a sprite timeline.
 struct StoryboardCommand {
-    /// The `cubicBezier` value.
+    /// An optional CSS-style cubic-bezier custom easing.
     std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
     std::string easing = "None";
-    /// The end value.
+    /// The value at the command end time.
     std::string end = "";
     /// The end time in milliseconds.
     double end_time = 0.0;
     /// The command kind.
     std::string kind = "move";
-    /// The start value.
+    /// The value at the command start time.
     std::string start = "";
     /// The start time in milliseconds.
     double start_time = 0.0;
@@ -501,7 +501,7 @@ struct StoryboardSprite {
     bool additive = false;
     /// The initial origin offset in texture pixels.
     sdk::Vector2 anchor = {};
-    /// The `animation` value.
+    /// Animation metadata, or `null` for a plain sprite.
     std::optional<AnimationMeta> animation;
     /// The initial color.
     sdk::Color4 color = {};
@@ -557,7 +557,7 @@ struct Storyboard {
 
 /// A piecewise easing remap segment.
 struct EasingSegmentInput {
-    /// The `easing` value.
+    /// The easing applied inside the segment.
     std::optional<std::string> easing;
     /// The segment end in normalized time.
     double end = 0.0;
@@ -681,7 +681,7 @@ struct ImagePattern {
 
 /// Fine-grained image processing options (all optional; applied in order).
 struct ImageOptions {
-    /// The `bevel` value.
+    /// Apply an inner bevel to the alpha edges.
     std::optional<ImageBevel> bevel;
     /// Gaussian blur sigma.
     std::optional<double> blur;
@@ -689,11 +689,11 @@ struct ImageOptions {
     std::optional<double> brightness;
     /// Contrast in `-1.0..=1.0`.
     std::optional<double> contrast;
-    /// The `crop` value.
+    /// Crop to a rectangle.
     std::optional<ImageCrop> crop;
     /// Morphological dilation radius.
     std::optional<int> dilate;
-    /// The `dropShadow` value.
+    /// Draw a drop shadow behind the image.
     std::optional<ImageDropShadow> drop_shadow;
     /// Apply a Sobel edge filter.
     std::optional<bool> edge;
@@ -705,9 +705,9 @@ struct ImageOptions {
     std::optional<bool> flip_vertical;
     /// Gamma adjustment (`>1` darkens, `<1` lightens).
     std::optional<double> gamma;
-    /// The `glow` value.
+    /// Draw a glow behind the image.
     std::optional<ImageGlow> glow;
-    /// The `gradientMap` value.
+    /// Remap luminance between two colours.
     std::optional<ImageGradientMap> gradient_map;
     /// Convert to grayscale.
     std::optional<bool> grayscale;
@@ -717,9 +717,9 @@ struct ImageOptions {
     std::optional<int> median;
     /// Deterministic monochrome noise amount in `0.0..=1.0`.
     std::optional<double> noise;
-    /// The `outline` value.
+    /// Draw an outline behind the image.
     std::optional<ImageOutline> outline;
-    /// The `pattern` value.
+    /// Overlay a repeating pattern.
     std::optional<ImagePattern> pattern;
     /// Pixelate block size.
     std::optional<int> pixelate;
@@ -749,15 +749,15 @@ struct LoopSampleInput {
 struct Line2dInput {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
-    /// The `end` value.
+    /// The line end point in local coordinates.
     std::optional<Channel2d> end;
     /// The texture anchor origin.
     sdk::OsbOrigin origin = {};
-    /// The `start` value.
+    /// The line start point in local coordinates.
     std::optional<Channel2d> start;
     /// The line texture path (relative to the mapset).
     std::string texture_path = "";
-    /// The `thickness` value.
+    /// The line thickness in pixels.
     std::optional<Channel2d> thickness;
 };
 
@@ -841,17 +841,17 @@ struct TransformTimeline2dInput {
 
 /// A node's static transform channels.
 struct Transform2dInput {
-    /// The `anchor` value.
+    /// The rotation/scale pivot.
     std::optional<Channel2d> anchor;
-    /// The `color` value.
+    /// Tint color.
     std::optional<Channel2d> color;
-    /// The `opacity` value.
+    /// Opacity in `0..=1`.
     std::optional<Channel2d> opacity;
-    /// The `position` value.
+    /// Translation in storyboard pixels.
     std::optional<Channel2d> position;
-    /// The `rotation` value.
+    /// Rotation in radians.
     std::optional<Channel2d> rotation;
-    /// The `scale` value.
+    /// Per-axis scale.
     std::optional<Channel2d> scale;
 };
 
@@ -877,21 +877,21 @@ struct Node2dInput {
     std::optional<bool> inherits_opacity;
     /// Whether children inherit this node's transform.
     std::optional<bool> inherits_transform;
-    /// The `layer` value.
+    /// The osu! layer this node's sprites are written to.
     std::optional<sdk::OsbLayer> layer;
-    /// The `line` value.
+    /// A line leaf; absent for other node kinds.
     std::optional<Line2dInput> line;
-    /// The `mesh` value.
+    /// A mesh leaf; absent for other node kinds.
     std::optional<Mesh2dInput> mesh;
     /// A label for debugging.
     std::optional<std::string> name;
-    /// The `sprite` value.
+    /// A sprite leaf; absent for a group node.
     std::optional<Sprite2dInput> sprite;
-    /// The `timeline` value.
+    /// The node's per-field transform timeline.
     std::optional<TransformTimeline2dInput> timeline;
-    /// The `transform` value.
+    /// The node's static transform channels.
     std::optional<Transform2dInput> transform;
-    /// The `triangle` value.
+    /// A triangle leaf; absent for other node kinds.
     std::optional<Triangle2dInput> triangle;
 };
 
@@ -905,7 +905,7 @@ struct Keyframe4 {
 
 /// A plain 2D scene: a node tree, a camera and a time range.
 struct Scene2dInput {
-    /// The `camera` value.
+    /// The camera.
     std::optional<Camera2dInput> camera;
     /// The bake end time in milliseconds.
     std::optional<double> end_time;
@@ -1003,9 +1003,9 @@ struct Node3dInput {
     std::optional<bool> is_camera;
     /// Whether this node is a scene root (not itself drawn).
     std::optional<bool> is_scene;
-    /// The `kind` value.
+    /// The object kind; omitted inputs are inferred from their fields.
     std::optional<std::string> kind;
-    /// The `layer` value.
+    /// The osu! layer this object's sprites are written to.
     std::optional<sdk::OsbLayer> layer;
     /// Material name -> sprite path.
     std::optional<std::string> materials;
@@ -1037,9 +1037,9 @@ struct Node3dInput {
     std::optional<std::vector<Keyframe1>> rotation_z;
     /// World scale keyframes.
     std::optional<std::vector<Keyframe3>> scale;
-    /// The `scene2d` value.
+    /// A 2D scene drawn in this node's local space.
     std::optional<Scene2dInput> scene2d;
-    /// The `sorter` value.
+    /// The child ordering strategy used during traversal.
     std::optional<std::string> sorter;
     /// The sprite texture path (required for a sprite, optional otherwise).
     std::optional<std::string> sprite;
@@ -1053,7 +1053,7 @@ struct Node3dInput {
     std::optional<std::vector<Keyframe1>> start_thickness;
     /// The line thickness.
     std::optional<std::vector<Keyframe1>> thickness;
-    /// The `timeline` value.
+    /// The node's per-field transform timeline.
     std::optional<TransformTimeline3dInput> timeline;
     /// Whether distance fade applies to the node's sprite leaves.
     std::optional<bool> use_distance_fade;
@@ -1113,7 +1113,7 @@ struct ObjParseOptionsInput {
     std::optional<double> scale;
     /// The sprite path used by untextured faces.
     std::optional<std::string> sprite_path;
-    /// The `upAxis` value.
+    /// Source up-axis.
     std::optional<std::string> up_axis;
 };
 
@@ -1153,9 +1153,9 @@ struct PatternFill {
 
 /// A shape to draw.
 struct Shape {
-    /// The `booleanOperation` value.
+    /// The operation used to combine `points` with `clip`.
     std::optional<sdk::BooleanOperation> boolean_operation;
-    /// The `cap` value.
+    /// The stroke end cap (default `butt`).
     std::optional<std::string> cap;
     /// The centre (rect/rounded-rect/ellipse/circle/text).
     sdk::Vector2 center = {};
@@ -1163,17 +1163,17 @@ struct Shape {
     std::optional<std::vector<sdk::Vector2>> clip;
     /// The corner radius for a rounded rectangle.
     std::optional<double> corner_radius;
-    /// The `curveKind` value.
+    /// How a `Path`'s points are joined (default `catmullRom`).
     std::optional<sdk::CurveKind> curve_kind;
     /// A dash pattern as `[dash, gap]` lengths.
     std::optional<std::vector<double>> dash;
-    /// The `fill` value.
+    /// The fill colour.
     std::optional<RgbaColor> fill;
-    /// The `fillGradient` value.
+    /// A linear-gradient fill; overrides `fill`.
     std::optional<LinearGradient> fill_gradient;
-    /// The `fillPattern` value.
+    /// A pattern fill; overrides `fill`.
     std::optional<PatternFill> fill_pattern;
-    /// The `join` value.
+    /// The stroke corner join (default `miter`).
     std::optional<std::string> join;
     /// The shape kind.
     std::string kind = "Rect";
@@ -1181,7 +1181,7 @@ struct Shape {
     std::optional<std::vector<sdk::Vector2>> points;
     /// The size (width and height; a circle's diameter is `size.x`).
     sdk::Vector2 size = {};
-    /// The `stroke` value.
+    /// The stroke colour.
     std::optional<RgbaColor> stroke;
     /// The stroke width in pixels (default `1`).
     std::optional<double> stroke_width;
@@ -1227,9 +1227,9 @@ struct Scene3dInput {
 
 /// A 2D-or-3D scene value. Exactly one field is expected.
 struct SceneInput {
-    /// The `scene2d` value.
+    /// A 2D scene.
     std::optional<Scene2dInput> scene2d;
-    /// The `scene3d` value.
+    /// A 3D scene.
     std::optional<Scene3dInput> scene3d;
 };
 
@@ -1243,7 +1243,7 @@ struct GlyphAtlasInput {
 
 /// Text layout options.
 struct TextOptionsInput {
-    /// The `color` value.
+    /// The tint.
     std::optional<sdk::Color4> color;
     /// The fallback advance.
     std::optional<double> fallback_advance;
@@ -1313,15 +1313,15 @@ struct BeatmapNameOptions {
     std::string name = "";
 };
 
-/// A `Beatmap.*` value query.
+/// A timing query against a beatmap model.
 struct BeatmapTimeOptions {
-    /// The beatmap value.
+    /// The beatmap model whose timing is queried.
     BeatmapModel beatmap = {};
     /// The query time in milliseconds.
     double time = 0.0;
 };
 
-/// A value request carrying a beatmap.
+/// A request that carries a beatmap model for property inspection.
 struct BeatmapValueOptions {
     /// The beatmap model.
     BeatmapModel beatmap = {};
@@ -1345,13 +1345,13 @@ struct Camera2dStateOptions {
     double time = 0.0;
 };
 
-/// A `Camera3d.create` request.
+/// Create an empty 3D camera value of the requested kind.
 struct Camera3dCreateOptions {
-    /// The `kind` value.
+    /// The camera projection (default perspective).
     std::optional<std::string> kind;
 };
 
-/// A `Camera3d.linearizeZ` request.
+/// Linearize a normalized device depth value through the camera's clip planes.
 struct Camera3dLinearizeZOptions {
     /// The sampled camera state.
     Camera3dState camera = {};
@@ -1359,7 +1359,7 @@ struct Camera3dLinearizeZOptions {
     double z = 0.0;
 };
 
-/// A `Camera3d.opacityAt` request.
+/// Evaluate the camera's near/far distance fade opacity at a depth.
 struct Camera3dOpacityAtOptions {
     /// The sampled camera state.
     Camera3dState camera = {};
@@ -1375,7 +1375,7 @@ struct Camera3dStateOptions {
     double time = 0.0;
 };
 
-/// A `Camera3d.toScreenSpace` request.
+/// Project a 3D point through the camera into screen-space x, y, depth and w.
 struct Camera3dToScreenSpaceOptions {
     /// The sampled camera state.
     Camera3dState camera = {};
@@ -1385,7 +1385,7 @@ struct Camera3dToScreenSpaceOptions {
     Matrix4 transform = {};
 };
 
-/// A `Color.adjustHue` request.
+/// Rotate a color's HSL hue by the given angle in degrees.
 struct ColorAdjustHueOptions {
     /// The input color.
     sdk::Color4 color = {};
@@ -1393,7 +1393,7 @@ struct ColorAdjustHueOptions {
     double degrees = 0.0;
 };
 
-/// A `Color.applyChannel` request.
+/// Apply a named color operation to every keyframe in a color channel.
 struct ColorApplyChannelOptions {
     /// The target alpha.
     std::optional<double> alpha;
@@ -1407,17 +1407,17 @@ struct ColorApplyChannelOptions {
     std::optional<double> degrees;
     /// The named color operation.
     std::string op = "";
-    /// The `other` value.
+    /// The second color for `mix`.
     std::optional<sdk::Color4> other;
     /// The color space.
     std::optional<std::string> space;
-    /// The component value.
+    /// The numeric component operand applied to each channel keyframe.
     std::optional<double> value;
     /// The mixing weight.
     std::optional<double> weight;
 };
 
-/// A `Color.apply` request.
+/// Apply a named color operation to a single color.
 struct ColorApplyOptions {
     /// The target alpha.
     std::optional<double> alpha;
@@ -1431,23 +1431,23 @@ struct ColorApplyOptions {
     std::optional<double> degrees;
     /// The named color operation.
     std::string op = "";
-    /// The `other` value.
+    /// The second color for `mix`.
     std::optional<sdk::Color4> other;
     /// The color space.
     std::optional<std::string> space;
-    /// The component value.
+    /// The numeric component operand for the color operation.
     std::optional<double> value;
     /// The mixing weight.
     std::optional<double> weight;
 };
 
-/// A `Color.complement` request.
+/// Return the color with its HSL hue rotated by 180 degrees.
 struct ColorComplementOptions {
     /// The input color.
     sdk::Color4 color = {};
 };
 
-/// A `Color.darken` request.
+/// Reduce a color's HSL lightness by the given amount.
 struct ColorDarkenOptions {
     /// The operation amount.
     double amount = 0.0;
@@ -1455,7 +1455,7 @@ struct ColorDarkenOptions {
     sdk::Color4 color = {};
 };
 
-/// A `Color.desaturate` request.
+/// Reduce a color's HSL saturation by the given amount.
 struct ColorDesaturateOptions {
     /// The operation amount.
     double amount = 0.0;
@@ -1463,7 +1463,7 @@ struct ColorDesaturateOptions {
     sdk::Color4 color = {};
 };
 
-/// A `Color.fadeIn` request.
+/// Raise a color's alpha channel by the given amount.
 struct ColorFadeInOptions {
     /// The operation amount.
     double amount = 0.0;
@@ -1471,7 +1471,7 @@ struct ColorFadeInOptions {
     sdk::Color4 color = {};
 };
 
-/// A `Color.fade` request.
+/// Set a color's alpha channel to the given alpha value.
 struct ColorFadeOptions {
     /// The target alpha.
     double alpha = 0.0;
@@ -1479,7 +1479,7 @@ struct ColorFadeOptions {
     sdk::Color4 color = {};
 };
 
-/// A `Color.fadeOut` request.
+/// Lower a color's alpha channel by the given amount.
 struct ColorFadeOutOptions {
     /// The operation amount.
     double amount = 0.0;
@@ -1487,7 +1487,7 @@ struct ColorFadeOutOptions {
     sdk::Color4 color = {};
 };
 
-/// A `Color.fromSpace` request.
+/// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 struct ColorFromSpaceOptions {
     /// The color space (default `rgb`).
     std::optional<std::string> space;
@@ -1495,7 +1495,7 @@ struct ColorFromSpaceOptions {
     std::vector<double> value = {};
 };
 
-/// A `Color.gradientChannel` request.
+/// Build a color keyframe channel by sampling a gradient across a time range.
 struct ColorGradientChannelOptions {
     /// The sample count (default `16`).
     std::optional<int> count;
@@ -1511,7 +1511,7 @@ struct ColorGradientChannelOptions {
     std::vector<ColorStopInput> stops = {};
 };
 
-/// A `Color.gradient` request.
+/// Sample a multi-stop gradient at a normalized time in the chosen color space.
 struct ColorGradientOptions {
     /// Whether the gradient repeats.
     std::optional<bool> repeat;
@@ -1523,19 +1523,19 @@ struct ColorGradientOptions {
     double t = 0.0;
 };
 
-/// A `Color.grayscale` request.
+/// Drop HSL saturation to zero while preserving lightness and alpha.
 struct ColorGrayscaleOptions {
     /// The input color.
     sdk::Color4 color = {};
 };
 
-/// A `Color.invert` request.
+/// Invert RGB channels while keeping alpha unchanged.
 struct ColorInvertOptions {
     /// The input color.
     sdk::Color4 color = {};
 };
 
-/// A `Color.lighten` request.
+/// Raise a color's HSL lightness by the given amount.
 struct ColorLightenOptions {
     /// The operation amount.
     double amount = 0.0;
@@ -1543,7 +1543,7 @@ struct ColorLightenOptions {
     sdk::Color4 color = {};
 };
 
-/// A `Color.mix` request.
+/// Blend two colors using a weighted mix that accounts for alpha.
 struct ColorMixOptions {
     /// The input color.
     sdk::Color4 color = {};
@@ -1555,7 +1555,7 @@ struct ColorMixOptions {
     std::optional<double> weight;
 };
 
-/// A `Color.offsetChannel` request.
+/// Offset every keyframe in a color channel by a per-component delta.
 struct ColorOffsetChannelOptions {
     /// The color keyframe channel.
     Channel2d channel = {};
@@ -1565,7 +1565,7 @@ struct ColorOffsetChannelOptions {
     std::optional<std::string> space;
 };
 
-/// A `Color.offset` request.
+/// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 struct ColorOffsetOptions {
     /// The input color.
     sdk::Color4 color = {};
@@ -1575,7 +1575,7 @@ struct ColorOffsetOptions {
     std::optional<std::string> space;
 };
 
-/// A `Color.opacify` request.
+/// Increase a color's alpha channel by the given amount.
 struct ColorOpacifyOptions {
     /// The operation amount.
     double amount = 0.0;
@@ -1583,7 +1583,7 @@ struct ColorOpacifyOptions {
     sdk::Color4 color = {};
 };
 
-/// A `Color.randomizeChannel` request.
+/// Jitter every keyframe of a color channel within seeded per-component ranges.
 struct ColorRandomizeChannelOptions {
     /// The color keyframe channel.
     Channel2d channel = {};
@@ -1597,7 +1597,7 @@ struct ColorRandomizeChannelOptions {
     std::optional<std::string> space;
 };
 
-/// A `Color.randomize` request.
+/// Jitter a color's components within seeded per-component ranges in the chosen space.
 struct ColorRandomizeOptions {
     /// The input color.
     sdk::Color4 color = {};
@@ -1611,7 +1611,7 @@ struct ColorRandomizeOptions {
     std::optional<std::string> space;
 };
 
-/// A `Color.rotateHue` request.
+/// Rotate a color's HSL hue by the given angle in degrees.
 struct ColorRotateHueOptions {
     /// The input color.
     sdk::Color4 color = {};
@@ -1619,7 +1619,7 @@ struct ColorRotateHueOptions {
     double degrees = 0.0;
 };
 
-/// A `Color.saturate` request.
+/// Raise a color's HSL saturation by the given amount.
 struct ColorSaturateOptions {
     /// The operation amount.
     double amount = 0.0;
@@ -1627,7 +1627,7 @@ struct ColorSaturateOptions {
     sdk::Color4 color = {};
 };
 
-/// A `Color.scaleChannel` request.
+/// Multiply every keyframe of a color channel by a per-component factor.
 struct ColorScaleChannelOptions {
     /// The color keyframe channel.
     Channel2d channel = {};
@@ -1637,7 +1637,7 @@ struct ColorScaleChannelOptions {
     std::optional<std::string> space;
 };
 
-/// A `Color.scale` request.
+/// Multiply a color's components by a per-component factor in the chosen color space.
 struct ColorScaleOptions {
     /// The input color.
     sdk::Color4 color = {};
@@ -1647,7 +1647,7 @@ struct ColorScaleOptions {
     std::optional<std::string> space;
 };
 
-/// A `Color.setComponent` request.
+/// Replace one component of a color in the chosen color space.
 struct ColorSetComponentOptions {
     /// The input color.
     sdk::Color4 color = {};
@@ -1659,7 +1659,7 @@ struct ColorSetComponentOptions {
     double value = 0.0;
 };
 
-/// A `Color.shade` request.
+/// Mix a color toward black by the given weight.
 struct ColorShadeOptions {
     /// The input color.
     sdk::Color4 color = {};
@@ -1669,7 +1669,7 @@ struct ColorShadeOptions {
     std::optional<double> weight;
 };
 
-/// A `Color.tint` request.
+/// Mix a color toward white by the given weight.
 struct ColorTintOptions {
     /// The input color.
     sdk::Color4 color = {};
@@ -1679,7 +1679,7 @@ struct ColorTintOptions {
     std::optional<double> weight;
 };
 
-/// A `Color.toSpace` request.
+/// Convert a color to an (x, y, z, w) tuple in the chosen color space.
 struct ColorToSpaceOptions {
     /// The input color.
     sdk::Color4 color = {};
@@ -1687,7 +1687,7 @@ struct ColorToSpaceOptions {
     std::optional<std::string> space;
 };
 
-/// A `Color.transparentize` request.
+/// Decrease a color's alpha channel by the given amount.
 struct ColorTransparentizeOptions {
     /// The operation amount.
     double amount = 0.0;
@@ -1695,7 +1695,7 @@ struct ColorTransparentizeOptions {
     sdk::Color4 color = {};
 };
 
-/// A `Color.withAlpha` request.
+/// Return a color with its alpha channel set to the given value.
 struct ColorWithAlphaOptions {
     /// The target alpha.
     double alpha = 0.0;
@@ -1703,7 +1703,7 @@ struct ColorWithAlphaOptions {
     sdk::Color4 color = {};
 };
 
-/// A `Command.alignCommands` request.
+/// Snap command times to a beat grid and quantize scalar values to a step.
 struct CommandAlignCommandsOptions {
     /// The beat duration.
     std::optional<double> beat;
@@ -1717,7 +1717,7 @@ struct CommandAlignCommandsOptions {
     std::optional<double> value_step;
 };
 
-/// A `Command.applyBezier` request.
+/// Re-ease command spans using a cubic-bezier control curve.
 struct CommandApplyBezierOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
@@ -1735,7 +1735,7 @@ struct CommandApplyBezierOptions {
     double y2 = 0.0;
 };
 
-/// A `Command.applyEasing` request.
+/// Re-ease command spans using the requested easing function.
 struct CommandApplyEasingOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
@@ -1747,7 +1747,7 @@ struct CommandApplyEasingOptions {
     std::optional<int> samples;
 };
 
-/// A `Command.duplicateCommands` request.
+/// Clone a command set several times, shifting each copy by an offset in milliseconds.
 struct CommandDuplicateCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
@@ -1757,23 +1757,23 @@ struct CommandDuplicateCommandsOptions {
     std::optional<double> offset;
 };
 
-/// A `Command.filterCommands` request.
+/// Keep only commands matching the kind or time range.
 struct CommandFilterCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
     /// The range end.
     std::optional<double> end;
-    /// The `kind` value.
+    /// A command kind filter.
     std::optional<std::string> kind;
     /// The range start.
     std::optional<double> start;
 };
 
-/// A `Command.flattenCommands` request.
+/// Collapse commands to a single constant span using the chosen flatten mode.
 struct CommandFlattenCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
-    /// The `kind` value.
+    /// A command kind filter.
     std::optional<std::string> kind;
     /// The flatten mode.
     std::optional<std::string> mode;
@@ -1781,7 +1781,7 @@ struct CommandFlattenCommandsOptions {
     std::optional<double> value;
 };
 
-/// A `Command.mapCommands` request.
+/// Map scalar command values through a scale and offset transform.
 struct CommandMapCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
@@ -1791,7 +1791,7 @@ struct CommandMapCommandsOptions {
     std::optional<double> value_scale;
 };
 
-/// A `Command.mergeCommands` request.
+/// Merge adjacent continuous commands of the same kind within a tolerance.
 struct CommandMergeCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
@@ -1819,7 +1819,7 @@ struct CommandOptions {
     std::string parameter = "";
 };
 
-/// A `Command.quantizeCommands` request.
+/// Round command times and scalar values to the requested steps.
 struct CommandQuantizeCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
@@ -1829,7 +1829,7 @@ struct CommandQuantizeCommandsOptions {
     std::optional<double> value_step;
 };
 
-/// A `Command.randomizeCommands` request.
+/// Add seeded jitter to command endpoint values within a range.
 struct CommandRandomizeCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
@@ -1841,19 +1841,19 @@ struct CommandRandomizeCommandsOptions {
     std::optional<int> seed;
 };
 
-/// A `Command.removeCommands` request.
+/// Remove commands matching the kind or time range.
 struct CommandRemoveCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
     /// The range end.
     std::optional<double> end;
-    /// The `kind` value.
+    /// A command kind filter.
     std::optional<std::string> kind;
     /// The range start.
     std::optional<double> start;
 };
 
-/// A `Command.reverseCommands` request.
+/// Reverse command order and values in time about a span.
 struct CommandReverseCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
@@ -1863,7 +1863,7 @@ struct CommandReverseCommandsOptions {
     double start = 0.0;
 };
 
-/// A `Command.scaleCommands` request.
+/// Scale command times about an anchor by a factor.
 struct CommandScaleCommandsOptions {
     /// The scaling anchor time.
     std::optional<double> anchor;
@@ -1873,19 +1873,19 @@ struct CommandScaleCommandsOptions {
     double factor = 0.0;
 };
 
-/// A `Command.selectCommands` request.
+/// Select commands matching a kind and/or time range without mutating the input.
 struct CommandSelectCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
     /// The range end.
     std::optional<double> end;
-    /// The `kind` value.
+    /// A command kind filter.
     std::optional<std::string> kind;
     /// The range start.
     std::optional<double> start;
 };
 
-/// A `Command.setEasing` request.
+/// Set the easing function on every command in the set.
 struct CommandSetEasingOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
@@ -1893,7 +1893,7 @@ struct CommandSetEasingOptions {
     std::string easing = "None";
 };
 
-/// A `Command.shiftCommands` request.
+/// Shift every command's start and end time by a delta in milliseconds.
 struct CommandShiftCommandsOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
@@ -1901,7 +1901,7 @@ struct CommandShiftCommandsOptions {
     double delta = 0.0;
 };
 
-/// A `Command.splitCommands` request.
+/// Split commands spanning a time into two linear pieces.
 struct CommandSplitCommandsOptions {
     /// The split time.
     double at = 0.0;
@@ -1909,9 +1909,9 @@ struct CommandSplitCommandsOptions {
     std::vector<StoryboardCommand> commands = {};
 };
 
-/// A `ControlPoint.*` value query.
+/// A property query against a control point.
 struct ControlPointValueOptions {
-    /// The control point value.
+    /// The control point whose properties are queried.
     ControlPointModel control_point = {};
 };
 
@@ -2011,7 +2011,7 @@ struct DiagnoseStoryboardOptions {
     Storyboard storyboard = {};
 };
 
-/// A `Beatmap.difficultyRange` request.
+/// Scale a difficulty setting between min, mid and max across difficulty 0..10.
 struct DifficultyRangeOptions {
     /// The difficulty setting value in `0..=10`.
     double difficulty = 0.0;
@@ -2023,7 +2023,7 @@ struct DifficultyRangeOptions {
     double min = 0.0;
 };
 
-/// A `Easing.amplifyBezier` request.
+/// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 struct EasingAmplifyBezierOptions {
     /// The amplification amount (default `2`).
     std::optional<double> amount;
@@ -2039,7 +2039,7 @@ struct EasingAmplifyBezierOptions {
     double y2 = 0.0;
 };
 
-/// A `Easing.amplifyEasing` request.
+/// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 struct EasingAmplifyEasingOptions {
     /// The amplification amount.
     double amount = 0.0;
@@ -2049,7 +2049,7 @@ struct EasingAmplifyEasingOptions {
     double t = 0.0;
 };
 
-/// A `Easing.bezierValue` request.
+/// Evaluate a cubic-bezier easing curve at normalized time t.
 struct EasingBezierValueOptions {
     /// The normalized time.
     double t = 0.0;
@@ -2063,7 +2063,7 @@ struct EasingBezierValueOptions {
     double y2 = 0.0;
 };
 
-/// A `Easing.blendEasing` request.
+/// Blend the outputs of two easing functions by an amount in 0..1.
 struct EasingBlendEasingOptions {
     /// The first easing.
     std::string a = "None";
@@ -2075,7 +2075,7 @@ struct EasingBlendEasingOptions {
     double t = 0.0;
 };
 
-/// A `Easing.composeEasing` request.
+/// Compose two easing functions as outer(inner(t)).
 struct EasingComposeEasingOptions {
     /// The inner easing.
     std::string inner = "None";
@@ -2085,7 +2085,7 @@ struct EasingComposeEasingOptions {
     double t = 0.0;
 };
 
-/// A `Easing.mirrorEasing` request.
+/// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 struct EasingMirrorEasingOptions {
     /// The easing function.
     std::string easing = "None";
@@ -2093,7 +2093,7 @@ struct EasingMirrorEasingOptions {
     double t = 0.0;
 };
 
-/// A `Easing.pingPongEasing` request.
+/// Run an easing forward over the first half and backward over the second.
 struct EasingPingPongEasingOptions {
     /// The easing function.
     std::string easing = "None";
@@ -2101,7 +2101,7 @@ struct EasingPingPongEasingOptions {
     double t = 0.0;
 };
 
-/// A `Easing.remapEasing` request.
+/// Evaluate a piecewise easing remap defined by segments.
 struct EasingRemapEasingOptions {
     /// The piecewise remap segments.
     std::vector<EasingSegmentInput> segments = {};
@@ -2109,7 +2109,7 @@ struct EasingRemapEasingOptions {
     double t = 0.0;
 };
 
-/// A `Easing.repeatEasing` request.
+/// Tile an easing function a number of times across normalized time.
 struct EasingRepeatEasingOptions {
     /// The repeat count (default `2`).
     std::optional<int> count;
@@ -2119,7 +2119,7 @@ struct EasingRepeatEasingOptions {
     double t = 0.0;
 };
 
-/// A `Easing.reverseEasing` request.
+/// Time-reverse an easing function while keeping the endpoints fixed.
 struct EasingReverseEasingOptions {
     /// The easing function.
     std::string easing = "None";
@@ -2127,7 +2127,7 @@ struct EasingReverseEasingOptions {
     double t = 0.0;
 };
 
-/// A `Easing.sampleBezier` request.
+/// Sample a cubic-bezier easing curve into a list of values.
 struct EasingSampleBezierOptions {
     /// The sample count (default `8`).
     std::optional<int> count;
@@ -2141,7 +2141,7 @@ struct EasingSampleBezierOptions {
     double y2 = 0.0;
 };
 
-/// A `Easing.sampleEasing` request.
+/// Sample a named easing function into a list of evenly spaced values.
 struct EasingSampleEasingOptions {
     /// The sample count (default `8`).
     std::optional<int> count;
@@ -2149,7 +2149,7 @@ struct EasingSampleEasingOptions {
     std::string easing = "None";
 };
 
-/// A `Easing.staggerEasing` request.
+/// Return the stagger offset for an element index and step.
 struct EasingStaggerEasingOptions {
     /// The stagger index.
     int index = 0;
@@ -2157,7 +2157,7 @@ struct EasingStaggerEasingOptions {
     double step = 0.0;
 };
 
-/// A `Easing.stretchEasing` request.
+/// Evaluate an easing over a subrange by remapping normalized time before applying it.
 struct EasingStretchEasingOptions {
     /// The easing function.
     std::string easing = "None";
@@ -2209,7 +2209,7 @@ struct EncodeVideoOptions {
 
 /// A direct `.osb` export request from raw text.
 struct ExportOsbOptions {
-    /// The `exportSettings` value.
+    /// Optional writer/export settings.
     std::optional<ExportSettingsInput> export_settings;
     /// The `.osb` storyboard text to re-export.
     std::string text = "";
@@ -2223,7 +2223,7 @@ struct ExportOsuOptions {
 
 /// A direct `.osb` export request from a storyboard model.
 struct ExportStoryboardOptions {
-    /// The `exportSettings` value.
+    /// Optional writer/export settings.
     std::optional<ExportSettingsInput> export_settings;
     /// The storyboard model to export.
     Storyboard storyboard = {};
@@ -2285,11 +2285,11 @@ struct FitOptions {
     double tolerance = 0.0;
 };
 
-/// A `Generator.createCamera` request.
+/// Create a 2D or 3D camera reference value for use in a scene.
 struct GeneratorCameraCreateOptions {
     /// The scene dimension.
     std::string dimension = "scene2d";
-    /// The `kind` value.
+    /// The 3D projection kind (ignored for 2D cameras).
     std::optional<std::string> kind;
 };
 
@@ -2311,29 +2311,29 @@ struct GeneratorContextOptions {
     std::optional<std::string> storyboard_folder;
 };
 
-/// A `Generator.createGroup` request.
+/// Create an anonymous nested child group beneath the specified parent layer or group.
 struct GeneratorGroupOptions {
     /// The parent layer or group handle.
     LayerHandle parent = {};
 };
 
-/// A `Generator.createNode` request.
+/// Create a 2D or 3D scene node value of the requested dimension.
 struct GeneratorNodeCreateOptions {
     /// The scene dimension.
     std::string dimension = "scene2d";
-    /// The `layer` value.
+    /// The osu! layer.
     std::optional<sdk::OsbLayer> layer;
     /// A label for debugging.
     std::optional<std::string> name;
 };
 
-/// A `Generator.createSprite` request.
+/// Create a 2D or 3D sprite node value of the requested dimension.
 struct GeneratorSpriteCreateOptions {
     /// Whether the sprite composites additively.
     std::optional<bool> additive;
     /// The scene dimension.
     std::string dimension = "scene2d";
-    /// The `origin` value.
+    /// The 2D anchor origin (used for `scene2d`).
     std::optional<sdk::OsbOrigin> origin;
     /// The 3D anchor origin id (used for `scene3d`).
     std::optional<int> origin3d;
@@ -2371,9 +2371,9 @@ struct GroupAddIndexOptions {
 
 /// Check whether a group's sampled bounds intersect the screen.
 struct GroupBoundsOptions {
-    /// The `bounds` value.
+    /// A custom storyboard bounds rectangle (defaults to the widescreen area).
     std::optional<Box2> bounds;
-    /// The `originOffset` value.
+    /// An additional origin offset in texture pixels.
     std::optional<sdk::Vector2> origin_offset;
     /// The group bitmap size in pixels.
     sdk::Vector2 size = {};
@@ -2433,9 +2433,9 @@ struct GroupCommandOptions {
 struct GroupInitialStateOptions {
     /// The new initial additive flag.
     std::optional<bool> additive;
-    /// The `anchor` value.
+    /// The new initial origin anchor offset.
     std::optional<sdk::Vector2> anchor;
-    /// The `color` value.
+    /// The new initial color tint.
     std::optional<sdk::Color4> color;
     /// The new initial horizontal-flip flag.
     std::optional<bool> flip_h;
@@ -2443,11 +2443,11 @@ struct GroupInitialStateOptions {
     std::optional<bool> flip_v;
     /// The new initial opacity in `0..=1`.
     std::optional<double> opacity;
-    /// The `position` value.
+    /// The new initial position.
     std::optional<sdk::Vector2> position;
     /// The new initial rotation in radians.
     std::optional<double> rotation;
-    /// The `scale` value.
+    /// The new initial scale.
     std::optional<sdk::Vector2> scale;
 };
 
@@ -2493,15 +2493,15 @@ struct InScreenBoundsOptions {
     sdk::Vector2 origin = {};
 };
 
-/// A `Keyframe.alignKeyframes` request.
+/// Snap keyframe times to a beat grid with optional offset and subdivision.
 struct KeyframeAlignKeyframesOptions {
     /// The alignment beat duration.
     std::optional<double> beat;
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The alignment offset.
     std::optional<double> offset;
@@ -2509,29 +2509,29 @@ struct KeyframeAlignKeyframesOptions {
     std::optional<int> subdivision;
 };
 
-/// A `Keyframe.easeKeyframes` request.
+/// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 struct KeyframeEaseKeyframesOptions {
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
     /// The easing function.
     std::string easing = "None";
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The sample count.
     std::optional<int> samples;
 };
 
-/// A `Keyframe.flatten` request.
+/// Collapse a keyframe channel to a constant value using the chosen mode.
 struct KeyframeFlattenOptions {
     /// The channel axis.
     std::optional<std::string> axis;
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The flatten mode.
     std::optional<std::string> mode;
@@ -2539,9 +2539,9 @@ struct KeyframeFlattenOptions {
     std::optional<double> value;
 };
 
-/// A `Keyframe.loopKeyframes` request.
+/// Repeat a keyframe channel several times, optionally ping-ponging copies.
 struct KeyframeLoopKeyframesOptions {
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
@@ -2549,7 +2549,7 @@ struct KeyframeLoopKeyframesOptions {
     std::optional<int> count;
     /// The range end time.
     std::optional<double> end;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// Whether repeats ping-pong.
     std::optional<bool> ping_pong;
@@ -2557,49 +2557,49 @@ struct KeyframeLoopKeyframesOptions {
     std::optional<double> start;
 };
 
-/// A `Keyframe.mergeKeyframes` request.
+/// Blend a second keyframe channel into the first by the requested amount.
 struct KeyframeMergeKeyframesOptions {
     /// The merge amount.
     std::optional<double> amount;
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The second keyframe channel.
     Channel2d other = {};
 };
 
-/// A `Keyframe.mirror` request.
+/// Reflect keyframe values about a pivot value.
 struct KeyframeMirrorOptions {
     /// The channel axis.
     std::optional<std::string> axis;
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The mirror pivot value.
     std::optional<double> pivot;
 };
 
-/// A `Keyframe.offsetKeyframes` request.
+/// Offset keyframe values by a scalar delta or a delta channel.
 struct KeyframeOffsetKeyframesOptions {
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
     /// The offset delta.
     std::optional<double> delta;
-    /// The `deltaChannel` value.
+    /// A delta channel for offsetting.
     std::optional<Channel2d> delta_channel;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
 };
 
-/// A `Keyframe.pulse` request.
+/// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 struct KeyframePulseOptions {
     /// The pulse amplitude.
     std::optional<double> amplitude;
@@ -2615,15 +2615,15 @@ struct KeyframePulseOptions {
     std::optional<double> step;
 };
 
-/// A `Keyframe.randomize` request.
+/// Add seeded jitter to keyframe values within the requested range and step.
 struct KeyframeRandomizeOptions {
     /// The channel axis.
     std::optional<std::string> axis;
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The randomization maximum.
     std::optional<double> max;
@@ -2635,9 +2635,9 @@ struct KeyframeRandomizeOptions {
     std::optional<double> step;
 };
 
-/// A `Keyframe.repeatKeyframes` request.
+/// Repeat a keyframe channel several times across a time span.
 struct KeyframeRepeatKeyframesOptions {
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
@@ -2645,7 +2645,7 @@ struct KeyframeRepeatKeyframesOptions {
     std::optional<int> count;
     /// The range end time.
     std::optional<double> end;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// Whether repeats ping-pong.
     std::optional<bool> ping_pong;
@@ -2653,47 +2653,47 @@ struct KeyframeRepeatKeyframesOptions {
     std::optional<double> start;
 };
 
-/// A `Keyframe.resampleKeyframes` request.
+/// Resample a keyframe channel to a fixed time step or sample count.
 struct KeyframeResampleKeyframesOptions {
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
     /// The sample count.
     std::optional<int> count;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The sample step.
     std::optional<double> step;
 };
 
-/// A `Keyframe.reverseKeyframes` request.
+/// Reverse keyframe timing within a time range while preserving values.
 struct KeyframeReverseKeyframesOptions {
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
     /// The range end time.
     std::optional<double> end;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The range start time.
     std::optional<double> start;
 };
 
-/// A `Keyframe.scaleKeyframes` request.
+/// Multiply keyframe values by a scaling factor.
 struct KeyframeScaleKeyframesOptions {
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
     /// The scaling factor.
     double factor = 0.0;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
 };
 
-/// A `Keyframe.scatter` request.
+/// Generate seeded scattered 3D points around a center with a spread.
 struct KeyframeScatterOptions {
     /// The point count.
     std::optional<int> count;
@@ -2707,33 +2707,33 @@ struct KeyframeScatterOptions {
     std::optional<double> spread;
 };
 
-/// A `Keyframe.simplifyKeyframes` request.
+/// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 struct KeyframeSimplifyKeyframesOptions {
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
     /// The decimal precision.
     std::optional<int> decimals;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The simplification tolerance.
     std::optional<double> tolerance;
 };
 
-/// A `Keyframe.smoothKeyframes` request.
+/// Smooth keyframe values with a moving-average window.
 struct KeyframeSmoothKeyframesOptions {
-    /// The `channel` value.
+    /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
-    /// The `kind` value.
+    /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The smoothing window size.
     std::optional<int> window;
 };
 
-/// A `Keyframe.stagger` request.
+/// Return the stagger offset for an element index and step.
 struct KeyframeStaggerOptions {
     /// The stagger index.
     int index = 0;
@@ -2749,17 +2749,17 @@ struct LayerHandleOptions {
     std::optional<sdk::OsbLayer> osb_layer;
 };
 
-/// A `Line2d.create` request.
+/// Create a 2D line node referencing a line texture with optional origin and bitmap size.
 struct Line2dCreateOptions {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
-    /// The `origin` value.
+    /// The line anchor origin.
     std::optional<sdk::OsbOrigin> origin;
     /// The line texture path.
     std::string texture_path = "";
 };
 
-/// A `Line3d.create` request.
+/// Create a 3D line node referencing a line texture with optional origin and bitmap size.
 struct Line3dCreateOptions {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
@@ -2809,7 +2809,7 @@ struct LineIntersectOptions {
     sdk::Vector2 b2 = {};
 };
 
-/// A `Loop.detect` request.
+/// Detect a repeating loop period in a channel or sample sequence.
 struct LoopDetectOptions {
     /// Maximum candidate period.
     double max_period = 0.0;
@@ -2829,25 +2829,25 @@ struct MathOptions {
     std::string name = "";
 };
 
-/// A `Mesh2d.create` request.
+/// Create a 2D mesh node with optional texture, origin and bitmap size.
 struct Mesh2dCreateOptions {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// A label for debugging.
     std::optional<std::string> name;
-    /// The `origin` value.
+    /// The texture anchor origin.
     std::optional<sdk::OsbOrigin> origin;
     /// The default texture path.
     std::optional<std::string> texture_path;
 };
 
-/// A `Mesh3d.create` request.
+/// Create a 3D mesh node with optional name, texture, origin and bitmap size.
 struct Mesh3dCreateOptions {
     /// A label for debugging.
     std::optional<std::string> name;
 };
 
-/// A `Node2d.addChild` request.
+/// Append a child node to a 2D group node and return the updated node.
 struct Node2dAddChildOptions {
     /// The child to append.
     Node2dInput child = {};
@@ -2855,21 +2855,21 @@ struct Node2dAddChildOptions {
     Node2dInput node = {};
 };
 
-/// A `Node2d.create` request.
+/// Create an empty 2D group node with an optional name and layer.
 struct Node2dCreateOptions {
-    /// The `layer` value.
+    /// The osu! layer this node writes to.
     std::optional<sdk::OsbLayer> layer;
     /// A label for debugging.
     std::optional<std::string> name;
 };
 
-/// A `Node2d.timeRange` request.
+/// Return the 2D node subtree's keyframed time span.
 struct Node2dTimeRangeOptions {
     /// The node to inspect.
     Node2dInput node = {};
 };
 
-/// A `Node3d.addChild` request.
+/// Append a child node to a 3D group node and return the updated node.
 struct Node3dAddChildOptions {
     /// The child to append.
     Node3dInput child = {};
@@ -2879,13 +2879,13 @@ struct Node3dAddChildOptions {
 
 /// A `Node3d.create` request: an empty group node.
 struct Node3dCreateOptions {
-    /// The `layer` value.
+    /// The osu! layer this node writes to.
     sdk::OsbLayer layer = {};
     /// A label for debugging.
     std::string name = "";
 };
 
-/// A `Node3d.timeRange` request.
+/// Return the 3D node subtree's keyframed time span.
 struct Node3dTimeRangeOptions {
     /// The node to inspect.
     Node3dInput node = {};
@@ -2951,7 +2951,7 @@ struct OptimizeStoryboardOptions {
     std::string options_json = "{}";
 };
 
-/// An `Orientation.resolve` request.
+/// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 struct OrientationResolveOptions {
     /// The projected sprite context.
     ProjectionContextInput context = {};
@@ -2959,7 +2959,7 @@ struct OrientationResolveOptions {
     std::string orientation = "";
 };
 
-/// An `Origin.getOriginVector` request.
+/// Return an anchor origin's offset vector for an image size.
 struct OriginGetOriginVectorOptions {
     /// The image height.
     double height = 0.0;
@@ -2969,7 +2969,7 @@ struct OriginGetOriginVectorOptions {
     double width = 0.0;
 };
 
-/// An `Origin.inScreenBounds` request.
+/// Check whether a rotated sprite's bounds intersect the screen.
 struct OriginInScreenBoundsOptions {
     /// The resolved origin offset.
     sdk::Vector2 origin = {};
@@ -2981,7 +2981,7 @@ struct OriginInScreenBoundsOptions {
     sdk::Vector2 size = {};
 };
 
-/// An `Origin.resolveAnchor3d` request.
+/// Resolve a 3D anchor point relative to an image size and origin.
 struct OriginResolveAnchor3dOptions {
     /// The anchor offset in texture pixels.
     sdk::Vector3 anchor = {};
@@ -2993,7 +2993,7 @@ struct OriginResolveAnchor3dOptions {
     double width = 0.0;
 };
 
-/// An `Origin.resolveAnchor` request.
+/// Resolve a 2D anchor point relative to an image size and origin.
 struct OriginResolveAnchorOptions {
     /// The anchor offset in texture pixels.
     sdk::Vector2 anchor = {};
@@ -3075,7 +3075,7 @@ struct RenderShapesOptions {
     std::string output = "";
     /// The shapes to draw, in order.
     std::vector<Shape> shapes = {};
-    /// The `background` value.
+    /// The background colour (default transparent).
     std::optional<RgbaColor> background;
     /// Render at `n`x and downsample for anti-aliasing (default `1`).
     std::optional<int> supersample;
@@ -3089,7 +3089,7 @@ struct SampleExcludeOptions {
 
 /// Write one sample to its `.osb` text line with writer settings.
 struct SampleWriteOsbOptions {
-    /// The `exportSettings` value.
+    /// Optional writer/export settings.
     std::optional<ExportSettingsInput> export_settings;
 };
 
@@ -3103,7 +3103,7 @@ struct Scene2dAddChildOptions {
 
 /// A `Scene2d.createNode` request: an empty group node.
 struct Scene2dCreateNodeOptions {
-    /// The `layer` value.
+    /// The osu! layer this node writes to.
     sdk::OsbLayer layer = {};
     /// A label for debugging.
     std::string name = "";
@@ -3181,7 +3181,7 @@ struct SimplifyOptions {
     double tolerance = 0.0;
 };
 
-/// A `Sprite3d.create` request.
+/// Create a 3D sprite node with a texture path, origin and optional additive flag.
 struct Sprite3dCreateOptions {
     /// Whether the sprite composites additively.
     std::optional<bool> additive;
@@ -3193,9 +3193,9 @@ struct Sprite3dCreateOptions {
 
 /// An instance screen-bounds query.
 struct SpriteBoundsOptions {
-    /// The `bounds` value.
+    /// A custom storyboard bounds rectangle (defaults to the widescreen area).
     std::optional<Box2> bounds;
-    /// The `originOffset` value.
+    /// An additional origin offset in texture pixels.
     std::optional<sdk::Vector2> origin_offset;
     /// The sprite's bitmap size in pixels.
     sdk::Vector2 size = {};
@@ -3231,7 +3231,7 @@ struct SpriteExcludeOptions {
     bool exclude = false;
 };
 
-/// A `Procedural.generate` request.
+/// Generate procedural sprite resources and return the manifest of written files.
 struct SpriteGenerateOptions {
     /// The sprite anchor in local `0..1` space.
     std::vector<double> anchor = {};
@@ -3251,7 +3251,7 @@ struct SpriteGenerateOptions {
 struct SpriteInitialStateOptions {
     /// The new initial additive flag.
     std::optional<bool> additive;
-    /// The `color` value.
+    /// The new initial color.
     std::optional<sdk::Color4> color;
     /// The new command split threshold.
     std::optional<double> command_split_threshold;
@@ -3265,13 +3265,13 @@ struct SpriteInitialStateOptions {
     std::optional<std::string> name;
     /// The new initial opacity in `0..=1`.
     std::optional<double> opacity;
-    /// The `origin` value.
+    /// The new anchor origin.
     std::optional<sdk::OsbOrigin> origin;
-    /// The `position` value.
+    /// The new initial position.
     std::optional<sdk::Vector2> position;
     /// The new initial rotation in radians.
     std::optional<double> rotation;
-    /// The `scale` value.
+    /// The new initial scale.
     std::optional<sdk::Vector2> scale;
     /// The new texture path.
     std::optional<std::string> texture_path;
@@ -3291,7 +3291,7 @@ struct SpriteTimeOptions {
 
 /// Write one sprite to its `.osb` text form with writer settings.
 struct SpriteWriteOsbOptions {
-    /// The `exportSettings` value.
+    /// Optional writer/export settings.
     std::optional<ExportSettingsInput> export_settings;
 };
 
@@ -3355,7 +3355,7 @@ struct StrokeOptions {
     double width = 0.0;
 };
 
-/// A `Subdivision.sprite` request.
+/// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 struct SubdivisionOptions {
     /// The sprite anchor in local `0..1` space.
     std::vector<double> anchor = {};
@@ -3383,7 +3383,7 @@ struct TextOptions {
     std::string text = "";
 };
 
-/// A `Timeline.add` request.
+/// Add a keyframe channel clip to a timeline at a start time.
 struct TimelineAddOptions {
     /// The channel to add as a clip.
     Channel2d channel = {};
@@ -3393,45 +3393,45 @@ struct TimelineAddOptions {
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.allClips` request.
+/// Return every clip in a timeline tree in shared time coordinates.
 struct TimelineAllClipsOptions {
     /// The timeline tree.
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.childCount` request.
+/// Return the number of direct child timelines.
 struct TimelineChildCountOptions {
     /// The timeline tree.
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.clipCount` request.
+/// Return the total number of clips across a timeline tree.
 struct TimelineClipCountOptions {
     /// The timeline tree.
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.duration` request.
+/// Return a timeline tree's latest clip end time.
 struct TimelineDurationOptions {
     /// The timeline tree.
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.flush` request.
+/// Flatten a timeline tree and resolve every clip to absolute time.
 struct TimelineFlushOptions {
     /// The timeline tree.
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.group` request.
+/// Add a child timeline group and return the updated timeline.
 struct TimelineGroupOptions {
-    /// The `child` value.
+    /// The child timeline to group.
     std::optional<TimelineTree> child;
     /// The timeline tree.
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.merge` request.
+/// Overlay another timeline's clips and children onto a timeline.
 struct TimelineMergeOptions {
     /// The other timeline.
     TimelineTree other = {};
@@ -3439,7 +3439,7 @@ struct TimelineMergeOptions {
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.repeat` request.
+/// Tile a timeline several times, optionally ping-ponging alternate copies.
 struct TimelineRepeatOptions {
     /// The repeat count.
     std::optional<int> count;
@@ -3449,7 +3449,7 @@ struct TimelineRepeatOptions {
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.reverse` request.
+/// Reverse a timeline in time about a start and end time.
 struct TimelineReverseOptions {
     /// The range end.
     std::optional<double> end;
@@ -3459,7 +3459,7 @@ struct TimelineReverseOptions {
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.scale` request.
+/// Scale a timeline in time about an anchor by a factor.
 struct TimelineScaleOptions {
     /// The scaling anchor time.
     std::optional<double> anchor;
@@ -3469,7 +3469,7 @@ struct TimelineScaleOptions {
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.shift` request.
+/// Shift a timeline and its children by a delta in milliseconds.
 struct TimelineShiftOptions {
     /// The shift delta.
     double delta = 0.0;
@@ -3477,7 +3477,7 @@ struct TimelineShiftOptions {
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.slice` request.
+/// Extract a sub-timeline over a time range and rebase it to zero.
 struct TimelineSliceOptions {
     /// The slice end.
     std::optional<double> end;
@@ -3487,7 +3487,7 @@ struct TimelineSliceOptions {
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.stagger` request.
+/// Offset each clip in a timeline by an index times a step.
 struct TimelineStaggerOptions {
     /// The stagger step.
     double step = 0.0;
@@ -3495,7 +3495,7 @@ struct TimelineStaggerOptions {
     TimelineTree timeline = {};
 };
 
-/// A `Timeline.timeRange` request.
+/// Return a timeline's occupied start and end time, or null when empty.
 struct TimelineTimeRangeOptions {
     /// The timeline tree.
     TimelineTree timeline = {};
@@ -3529,17 +3529,17 @@ struct TimingTickSpanOptions {
     double start_time = 0.0;
 };
 
-/// A `Triangle2d.create` request.
+/// Create a 2D triangle node with optional texture, origin and bitmap size.
 struct Triangle2dCreateOptions {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
-    /// The `origin` value.
+    /// The triangle anchor origin.
     std::optional<sdk::OsbOrigin> origin;
     /// The triangle texture path.
     std::string texture_path = "";
 };
 
-/// A `Triangle3d.create` request.
+/// Create a 3D triangle node with optional texture, origin and bitmap size.
 struct Triangle3dCreateOptions {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;

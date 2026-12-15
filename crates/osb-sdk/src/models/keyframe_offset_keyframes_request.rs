@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KeyframeOffsetKeyframesRequest : A `Keyframe.offsetKeyframes` request.
+/// KeyframeOffsetKeyframesRequest : Offset keyframe values by a scalar delta or a delta channel.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KeyframeOffsetKeyframesRequest {
     /// The keyframe channel to transform.
@@ -57,7 +57,7 @@ pub struct KeyframeOffsetKeyframesRequest {
 }
 
 impl KeyframeOffsetKeyframesRequest {
-    /// A `Keyframe.offsetKeyframes` request.
+    /// Offset keyframe values by a scalar delta or a delta channel.
     pub fn new() -> KeyframeOffsetKeyframesRequest {
         KeyframeOffsetKeyframesRequest {
             channel: None,

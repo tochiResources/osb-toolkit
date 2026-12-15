@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class Camera3dLinearizeZRequest(BaseModel):
     """
-    A `Camera3d.linearizeZ` request.
+    Linearize a normalized device depth value through the camera's clip planes.
     """ # noqa: E501
     camera: Camera3dState = Field(description="The sampled camera state.")
     z: Union[StrictFloat, StrictInt] = Field(description="The normalized device depth.")

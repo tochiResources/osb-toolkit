@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import java.util.List;
 
 /**
- * A `Color.randomize` request.
+ * Jitter a color's components within seeded per-component ranges in the chosen space.
  */
 public final class ColorRandomizeOptions {
     /**

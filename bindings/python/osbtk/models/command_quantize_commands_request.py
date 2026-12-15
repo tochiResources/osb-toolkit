@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandQuantizeCommandsRequest(BaseModel):
     """
-    A `Command.quantizeCommands` request.
+    Round command times and scalar values to the requested steps.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The time quantization step.", alias="timeStep")

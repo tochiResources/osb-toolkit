@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandShiftCommandsRequest : A `Command.shiftCommands` request.
+/// CommandShiftCommandsRequest : Shift every command's start and end time by a delta in milliseconds.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandShiftCommandsRequest {
     /// The input commands.
@@ -23,7 +23,7 @@ pub struct CommandShiftCommandsRequest {
 }
 
 impl CommandShiftCommandsRequest {
-    /// A `Command.shiftCommands` request.
+    /// Shift every command's start and end time by a delta in milliseconds.
     pub fn new(
         commands: Vec<models::StoryboardCommand>,
         delta: f64,

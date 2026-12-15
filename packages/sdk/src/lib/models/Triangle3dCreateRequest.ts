@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Triangle3d.create` request.
+ * Create a 3D triangle node with optional texture, origin and bitmap size.
  * @export
  * @interface Triangle3dCreateRequest
  */

@@ -64,7 +64,7 @@ class Sprite3d:
         """Create a 3D sprite node with a texture path, origin and optional additive flag.
 
         Args:
-            options: A `Sprite3d.create` request.
+            options: Create a 3D sprite node with a texture path, origin and optional additive flag.
 
         Returns:
             A new 3D sprite node

@@ -36,7 +36,7 @@ func IsSample(value any) bool {
 // ctx: The request context.
 // options: Create a sound sample on a layer.
 //
-// returns: The new sample handle
+// returns: The created sample handle
 func (c *Sample) Create(ctx context.Context, options osbClient.CreateSampleOptions) (*Sample, *http.Response, error) {
 	body := osbtk.NewCreateSampleRequest(options.Path, options.Time)
 	if options.Layer != nil {
@@ -67,7 +67,7 @@ func (c *Sample) Info(ctx context.Context) (*osbtk.SampleInfo, *http.Response, e
 // ctx: The request context.
 // options: Set a sample's excluded flag.
 //
-// returns: Acknowledged
+// returns: The sample excluded flag was updated
 func (c *Sample) SetExclude(ctx context.Context, options osbClient.SampleExcludeOptions) (*http.Response, error) {
 	body := osbtk.NewSampleExcludeRequest(options.Exclude, c.layer, c.sample)
 	_, resp, err := c.api.SetExclude(ctx).SampleExcludeRequest(*body).Execute()

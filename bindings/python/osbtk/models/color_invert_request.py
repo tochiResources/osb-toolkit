@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorInvertRequest(BaseModel):
     """
-    A `Color.invert` request.
+    Invert RGB channels while keeping alpha unchanged.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     __properties: ClassVar[List[str]] = ["color"]

@@ -19,7 +19,7 @@ import (
 // checks if the ColorOpacifyRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorOpacifyRequest{}
 
-// ColorOpacifyRequest A `Color.opacify` request.
+// ColorOpacifyRequest Increase a color's alpha channel by the given amount.
 type ColorOpacifyRequest struct {
 	// The operation amount.
 	Amount float64 `json:"amount"`

@@ -18,7 +18,7 @@ amplifyBezier(options: EasingAmplifyBezierOptions): number
 
 **Options — `EasingAmplifyBezierOptions`**
 
-A `Easing.amplifyBezier` request.
+Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ amplifyEasing(options: EasingAmplifyEasingOptions): number
 
 **Options — `EasingAmplifyEasingOptions`**
 
-A `Easing.amplifyEasing` request.
+Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ bezierValue(options: EasingBezierValueOptions): number
 
 **Options — `EasingBezierValueOptions`**
 
-A `Easing.bezierValue` request.
+Evaluate a cubic-bezier easing curve at normalized time t.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ blendEasing(options: EasingBlendEasingOptions): number
 
 **Options — `EasingBlendEasingOptions`**
 
-A `Easing.blendEasing` request.
+Blend the outputs of two easing functions by an amount in 0..1.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ composeEasing(options: EasingComposeEasingOptions): number
 
 **Options — `EasingComposeEasingOptions`**
 
-A `Easing.composeEasing` request.
+Compose two easing functions as outer(inner(t)).
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -139,7 +139,7 @@ mirrorEasing(options: EasingMirrorEasingOptions): number
 
 **Options — `EasingMirrorEasingOptions`**
 
-A `Easing.mirrorEasing` request.
+Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -157,7 +157,7 @@ pingPongEasing(options: EasingPingPongEasingOptions): number
 
 **Options — `EasingPingPongEasingOptions`**
 
-A `Easing.pingPongEasing` request.
+Run an easing forward over the first half and backward over the second.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -175,7 +175,7 @@ remapEasing(options: EasingRemapEasingOptions): number
 
 **Options — `EasingRemapEasingOptions`**
 
-A `Easing.remapEasing` request.
+Evaluate a piecewise easing remap defined by segments.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -194,7 +194,7 @@ repeatEasing(options: EasingRepeatEasingOptions): number
 
 **Options — `EasingRepeatEasingOptions`**
 
-A `Easing.repeatEasing` request.
+Tile an easing function a number of times across normalized time.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -213,7 +213,7 @@ reverseEasing(options: EasingReverseEasingOptions): number
 
 **Options — `EasingReverseEasingOptions`**
 
-A `Easing.reverseEasing` request.
+Time-reverse an easing function while keeping the endpoints fixed.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -232,7 +232,7 @@ sampleBezier(options: EasingSampleBezierOptions): number[]
 
 **Options — `EasingSampleBezierOptions`**
 
-A `Easing.sampleBezier` request.
+Sample a cubic-bezier easing curve into a list of values.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -254,7 +254,7 @@ sampleEasing(options: EasingSampleEasingOptions): number[]
 
 **Options — `EasingSampleEasingOptions`**
 
-A `Easing.sampleEasing` request.
+Sample a named easing function into a list of evenly spaced values.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -272,7 +272,7 @@ staggerEasing(options: EasingStaggerEasingOptions): number
 
 **Options — `EasingStaggerEasingOptions`**
 
-A `Easing.staggerEasing` request.
+Return the stagger offset for an element index and step.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -290,7 +290,7 @@ stretchEasing(options: EasingStretchEasingOptions): number
 
 **Options — `EasingStretchEasingOptions`**
 
-A `Easing.stretchEasing` request.
+Evaluate an easing over a subrange by remapping normalized time before applying it.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |

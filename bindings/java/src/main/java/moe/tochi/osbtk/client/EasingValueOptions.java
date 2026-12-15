@@ -9,11 +9,11 @@ import java.util.List;
  */
 public final class EasingValueOptions {
     /**
-     * The `cubicBezier` value.
+     * A CSS-style cubic-bezier easing.
      */
     public final CubicBezierEasing cubicBezier;
     /**
-     * The `easing` value.
+     * A named easing (used when `cubicBezier` is absent).
      */
     public final Easing easing;
     /**
@@ -45,7 +45,7 @@ public final class EasingValueOptions {
         private Double t;
 
         /**
-         * The `cubicBezier` value.
+         * A CSS-style cubic-bezier easing.
          */
         public Builder cubicBezier(CubicBezierEasing value) {
             this.cubicBezier = value;
@@ -53,7 +53,7 @@ public final class EasingValueOptions {
         }
 
         /**
-         * The `easing` value.
+         * A named easing (used when `cubicBezier` is absent).
          */
         public Builder easing(Easing value) {
             this.easing = value;

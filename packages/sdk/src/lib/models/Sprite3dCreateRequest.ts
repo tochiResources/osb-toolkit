@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Sprite3d.create` request.
+ * Create a 3D sprite node with a texture path, origin and optional additive flag.
  * @export
  * @interface Sprite3dCreateRequest
  */

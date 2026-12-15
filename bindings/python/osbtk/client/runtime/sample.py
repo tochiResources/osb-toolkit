@@ -35,7 +35,7 @@ class Sample:
             time: The sample time in milliseconds.
 
         Returns:
-            The new sample handle
+            The created sample handle
         """
         ...
 
@@ -49,7 +49,7 @@ class Sample:
             volume: The sample volume (`0..=100`).
 
         Returns:
-            The new sample handle
+            The created sample handle
         """
         ...
 
@@ -64,7 +64,7 @@ class Sample:
             layer: The target layer name (omitted when `layerHandle` is set).
 
         Returns:
-            The new sample handle
+            The created sample handle
         """
         ...
 
@@ -76,7 +76,7 @@ class Sample:
             options: Create a sound sample on a layer.
 
         Returns:
-            The new sample handle
+            The created sample handle
         """
         ...
 
@@ -84,7 +84,7 @@ class Sample:
         """Create a sound sample on a target layer and return its handle.
 
         Returns:
-            The new sample handle
+            The created sample handle
         """
         options = args[0] if args and isinstance(args[0], CreateSampleOptions) else CreateSampleOptions(*args, **kwargs)
         handle = self._api.create(CreateSampleRequest(**to_kwargs(options)))
@@ -106,7 +106,7 @@ class Sample:
             exclude: Whether the sample is excluded from output.
 
         Returns:
-            Acknowledged
+            The sample excluded flag was updated
         """
         ...
 
@@ -118,7 +118,7 @@ class Sample:
             options: Set a sample's excluded flag.
 
         Returns:
-            Acknowledged
+            The sample excluded flag was updated
         """
         ...
 
@@ -126,7 +126,7 @@ class Sample:
         """Set whether a sample is excluded from storyboard output.
 
         Returns:
-            Acknowledged
+            The sample excluded flag was updated
         """
         options = args[0] if args and isinstance(args[0], SampleExcludeOptions) else SampleExcludeOptions(*args, **kwargs)
         self._api.set_exclude(SampleExcludeRequest(layer=self._layer, sample=self._sample, **to_kwargs(options)))
@@ -145,7 +145,7 @@ class Sample:
         """Write a sample as its .osb line with optional export settings.
 
         Args:
-            exportSettings: The `exportSettings` value.
+            exportSettings: Optional writer/export settings.
 
         Returns:
             The sample's `.osb` line

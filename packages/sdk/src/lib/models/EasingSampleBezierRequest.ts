@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * A `Easing.sampleBezier` request.
+ * Sample a cubic-bezier easing curve into a list of values.
  * @export
  * @interface EasingSampleBezierRequest
  */

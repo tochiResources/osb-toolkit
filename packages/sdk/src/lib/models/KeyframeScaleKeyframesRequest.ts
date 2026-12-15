@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.scaleKeyframes` request.
+ * Multiply keyframe values by a scaling factor.
  * @export
  * @interface KeyframeScaleKeyframesRequest
  */

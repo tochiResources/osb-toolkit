@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Node2dInput;
 import java.util.List;
 
 /**
- * A `Node2d.addChild` request.
+ * Append a child node to a 2D group node and return the updated node.
  */
 public final class Node2dAddChildOptions {
     /**

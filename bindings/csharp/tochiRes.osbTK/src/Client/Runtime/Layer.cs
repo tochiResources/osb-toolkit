@@ -77,7 +77,7 @@ public sealed class Layer
     /// <param name="LoopType">How the animation loops.</param>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position.</param>
-    /// <returns>The new animation handle</returns>
+    /// <returns>The new animation handle on the layer or group</returns>
     public Animation CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position) =>
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position });
 
@@ -91,7 +91,7 @@ public sealed class Layer
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position.</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
-    /// <returns>The new animation handle</returns>
+    /// <returns>The new animation handle on the layer or group</returns>
     public Animation CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position, Layer = Layer });
 
@@ -99,7 +99,7 @@ public sealed class Layer
     /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="options">Create an animation sprite.</param>
-    /// <returns>The new animation handle</returns>
+    /// <returns>The new animation handle on the layer or group</returns>
     public Animation CreateAnimation(CreateAnimationOptions options)
     {
         var handle = api.CreateAnimation(new Model.CreateAnimationRequest(options.FrameDelay, options.Frames, options.Layer, this.handle, options.LoopType, options.Origin, options.Path, options.Position));
@@ -109,7 +109,7 @@ public sealed class Layer
     /// <summary>
     /// Create a nested child group under this layer or group and return its handle.
     /// </summary>
-    /// <returns>The new group handle</returns>
+    /// <returns>The created group handle inside the parent group</returns>
     public Group CreateGroup()
     {
         var handle = api.CreateGroup(new Model.GroupRequest(this.handle));
@@ -121,7 +121,7 @@ public sealed class Layer
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The new sample handle on the layer or group</returns>
     public Sample CreateSample(string Path, double Time) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time });
 
@@ -131,7 +131,7 @@ public sealed class Layer
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The new sample handle on the layer or group</returns>
     public Sample CreateSample(string Path, double Time, double? Volume) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
@@ -142,7 +142,7 @@ public sealed class Layer
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The new sample handle on the layer or group</returns>
     public Sample CreateSample(string Path, double Time, double? Volume, string Layer) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
@@ -150,7 +150,7 @@ public sealed class Layer
     /// Create a sound sample on a layer or group and return its layer/sample handle.
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
-    /// <returns>The new sample handle</returns>
+    /// <returns>The new sample handle on the layer or group</returns>
     public Sample CreateSample(CreateSampleOptions options)
     {
         var handle = api.CreateSample(new Model.CreateSampleRequest(options.Layer, this.handle, options.Path, options.Time, options.Volume));
@@ -162,7 +162,7 @@ public sealed class Layer
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
-    /// <returns>The new sprite handle</returns>
+    /// <returns>The new sprite handle on the layer or group</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin });
 
@@ -171,8 +171,8 @@ public sealed class Layer
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Position">The `position` value.</param>
-    /// <returns>The new sprite handle</returns>
+    /// <param name="Position">The initial position; omitted means the sprite's default.</param>
+    /// <returns>The new sprite handle on the layer or group</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position });
 
@@ -181,9 +181,9 @@ public sealed class Layer
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Position">The `position` value.</param>
+    /// <param name="Position">The initial position; omitted means the sprite's default.</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
-    /// <returns>The new sprite handle</returns>
+    /// <returns>The new sprite handle on the layer or group</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position, Layer = Layer });
 
@@ -191,7 +191,7 @@ public sealed class Layer
     /// Create a sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="options">Create a sprite.</param>
-    /// <returns>The new sprite handle</returns>
+    /// <returns>The new sprite handle on the layer or group</returns>
     public Sprite CreateSprite(CreateSpriteOptions options)
     {
         var handle = api.CreateSprite(new Model.CreateSpriteRequest(options.Layer, this.handle, options.Origin, options.Path, options.Position));

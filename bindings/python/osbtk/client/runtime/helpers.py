@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from ...api.helpers_api import HelpersAPI
 from ...models.helper_request import HelperRequest
+from ...models.storyboard_command import StoryboardCommand
 from ..options import HelperOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
@@ -27,7 +28,7 @@ class Helpers:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
 
         Returns:
-            The shared motion-graphics helper's result
+            The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
         """
         ...
 
@@ -40,7 +41,7 @@ class Helpers:
             input: The helper's input (a keyframe channel, a command list, or its parameters).
 
         Returns:
-            The shared motion-graphics helper's result
+            The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
         """
         ...
 
@@ -52,7 +53,7 @@ class Helpers:
             options: A motion-graphics helper call: a helper `name` plus its input.
 
         Returns:
-            The shared motion-graphics helper's result
+            The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
         """
         ...
 
@@ -60,25 +61,25 @@ class Helpers:
         """Dispatch a shared motion-graphics helper by name with a raw input object.
 
         Returns:
-            The shared motion-graphics helper's result
+            The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
         return self._api.call(HelperRequest(**to_kwargs(options))).value
 
     @overload
-    def commands(self, name: str) -> Any:
+    def commands(self, name: str) -> List[StoryboardCommand]:
         """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
 
         Returns:
-            The helper's result (a command list or scalar)
+            The transformed command list
         """
         ...
 
     @overload
-    def commands(self, name: str, input: Optional[Any]) -> Any:
+    def commands(self, name: str, input: Optional[Any]) -> List[StoryboardCommand]:
         """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Args:
@@ -86,27 +87,27 @@ class Helpers:
             input: The helper's input (a keyframe channel, a command list, or its parameters).
 
         Returns:
-            The helper's result (a command list or scalar)
+            The transformed command list
         """
         ...
 
     @overload
-    def commands(self, options: HelperOptions) -> Any:
+    def commands(self, options: HelperOptions) -> List[StoryboardCommand]:
         """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
 
         Returns:
-            The helper's result (a command list or scalar)
+            The transformed command list
         """
         ...
 
-    def commands(self, *args: object, **kwargs: object) -> Any:
+    def commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Returns:
-            The helper's result (a command list or scalar)
+            The transformed command list
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
         return self._api.commands(HelperRequest(**to_kwargs(options))).value
@@ -119,7 +120,7 @@ class Helpers:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
 
         Returns:
-            The helper's result (a keyframe channel or vectors)
+            The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         ...
 
@@ -132,7 +133,7 @@ class Helpers:
             input: The helper's input (a keyframe channel, a command list, or its parameters).
 
         Returns:
-            The helper's result (a keyframe channel or vectors)
+            The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         ...
 
@@ -144,7 +145,7 @@ class Helpers:
             options: A motion-graphics helper call: a helper `name` plus its input.
 
         Returns:
-            The helper's result (a keyframe channel or vectors)
+            The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         ...
 
@@ -152,7 +153,7 @@ class Helpers:
         """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         Returns:
-            The helper's result (a keyframe channel or vectors)
+            The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
         return self._api.keyframes(HelperRequest(**to_kwargs(options))).value

@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorComplementRequest(BaseModel):
     """
-    A `Color.complement` request.
+    Return the color with its HSL hue rotated by 180 degrees.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     __properties: ClassVar[List[str]] = ["color"]

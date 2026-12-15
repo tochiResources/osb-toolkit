@@ -65,7 +65,7 @@ public class IntResult {
   }
 
   /**
-   * The value.
+   * The resulting integer.
    * @return value
    */
   @javax.annotation.Nonnull

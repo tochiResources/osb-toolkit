@@ -19,7 +19,7 @@ import (
 // checks if the CommandFilterCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandFilterCommandsRequest{}
 
-// CommandFilterCommandsRequest A `Command.filterCommands` request.
+// CommandFilterCommandsRequest Keep only commands matching the kind or time range.
 type CommandFilterCommandsRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

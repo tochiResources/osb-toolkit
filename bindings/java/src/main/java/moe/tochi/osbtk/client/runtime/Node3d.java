@@ -53,7 +53,7 @@ public final class Node3d {
     /**
      * Append a child node to a 3D group node and return the updated node.
      *
-     * @param options A `Node3d.addChild` request.
+     * @param options Append a child node to a 3D group node and return the updated node.
      *
      * @return The updated 3D node
      */
@@ -75,7 +75,7 @@ public final class Node3d {
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
-     * @param layer The `layer` value.
+     * @param layer The osu! layer this node writes to.
      *
      * @return An empty 3D group node
      */
@@ -86,7 +86,7 @@ public final class Node3d {
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
-     * @param layer The `layer` value.
+     * @param layer The osu! layer this node writes to.
      * @param name A label for debugging.
      *
      * @return An empty 3D group node
@@ -122,7 +122,7 @@ public final class Node3d {
     /**
      * Return the 3D node subtree's keyframed time span.
      *
-     * @param options A `Node3d.timeRange` request.
+     * @param options Return the 3D node subtree's keyframed time span.
      *
      * @return The node's keyframed span
      */

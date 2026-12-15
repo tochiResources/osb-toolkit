@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorSaturateRequest(BaseModel):
     """
-    A `Color.saturate` request.
+    Raise a color's HSL saturation by the given amount.
     """ # noqa: E501
     amount: Union[StrictFloat, StrictInt] = Field(description="The operation amount.")
     color: Color4 = Field(description="The input color.")

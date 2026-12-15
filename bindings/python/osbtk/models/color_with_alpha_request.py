@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorWithAlphaRequest(BaseModel):
     """
-    A `Color.withAlpha` request.
+    Return a color with its alpha channel set to the given value.
     """ # noqa: E501
     alpha: Union[StrictFloat, StrictInt] = Field(description="The target alpha.")
     color: Color4 = Field(description="The input color.")

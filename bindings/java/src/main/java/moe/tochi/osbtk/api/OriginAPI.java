@@ -90,7 +90,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The origin helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The vector or boolean returned by the invoked origin helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callCall(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback _callback) throws ApiException {
@@ -159,7 +159,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The origin helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The vector or boolean returned by the invoked origin helper </td><td>  -  </td></tr>
      </table>
      */
     public HelperResult call(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -177,7 +177,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The origin helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The vector or boolean returned by the invoked origin helper </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<HelperResult> _callWithHttpInfo(@javax.annotation.Nonnull HelperRequest helperRequest) throws ApiException {
@@ -197,7 +197,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The origin helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The vector or boolean returned by the invoked origin helper </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call callAsync(@javax.annotation.Nonnull HelperRequest helperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
@@ -217,7 +217,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The anchor offset vector for the origin </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getOriginVectorCall(@javax.annotation.Nonnull OriginGetOriginVectorRequest originGetOriginVectorRequest, final ApiCallback _callback) throws ApiException {
@@ -286,7 +286,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The anchor offset vector for the origin </td><td>  -  </td></tr>
      </table>
      */
     public Vector2Result getOriginVector(@javax.annotation.Nonnull OriginGetOriginVectorRequest originGetOriginVectorRequest) throws ApiException {
@@ -304,7 +304,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The anchor offset vector for the origin </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<Vector2Result> _getOriginVectorWithHttpInfo(@javax.annotation.Nonnull OriginGetOriginVectorRequest originGetOriginVectorRequest) throws ApiException {
@@ -324,7 +324,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The anchor offset vector for the origin </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getOriginVectorAsync(@javax.annotation.Nonnull OriginGetOriginVectorRequest originGetOriginVectorRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
@@ -344,7 +344,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Whether the sampled sprite bounds intersect the screen </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call inScreenBoundsCall(@javax.annotation.Nonnull OriginInScreenBoundsRequest originInScreenBoundsRequest, final ApiCallback _callback) throws ApiException {
@@ -413,7 +413,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Whether the sampled sprite bounds intersect the screen </td><td>  -  </td></tr>
      </table>
      */
     public BoolResult inScreenBounds(@javax.annotation.Nonnull OriginInScreenBoundsRequest originInScreenBoundsRequest) throws ApiException {
@@ -431,7 +431,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Whether the sampled sprite bounds intersect the screen </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<BoolResult> _inScreenBoundsWithHttpInfo(@javax.annotation.Nonnull OriginInScreenBoundsRequest originInScreenBoundsRequest) throws ApiException {
@@ -451,7 +451,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Whether the sampled sprite bounds intersect the screen </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call inScreenBoundsAsync(@javax.annotation.Nonnull OriginInScreenBoundsRequest originInScreenBoundsRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
@@ -471,7 +471,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved 2D anchor point </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call resolveAnchorCall(@javax.annotation.Nonnull OriginResolveAnchorRequest originResolveAnchorRequest, final ApiCallback _callback) throws ApiException {
@@ -540,7 +540,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved 2D anchor point </td><td>  -  </td></tr>
      </table>
      */
     public Vector2Result resolveAnchor(@javax.annotation.Nonnull OriginResolveAnchorRequest originResolveAnchorRequest) throws ApiException {
@@ -558,7 +558,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved 2D anchor point </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<Vector2Result> _resolveAnchorWithHttpInfo(@javax.annotation.Nonnull OriginResolveAnchorRequest originResolveAnchorRequest) throws ApiException {
@@ -578,7 +578,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved 2D anchor point </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call resolveAnchorAsync(@javax.annotation.Nonnull OriginResolveAnchorRequest originResolveAnchorRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
@@ -598,7 +598,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved 3D anchor point </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call resolveAnchor3dCall(@javax.annotation.Nonnull OriginResolveAnchor3dRequest originResolveAnchor3dRequest, final ApiCallback _callback) throws ApiException {
@@ -667,7 +667,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved 3D anchor point </td><td>  -  </td></tr>
      </table>
      */
     public Vector3Result resolveAnchor3d(@javax.annotation.Nonnull OriginResolveAnchor3dRequest originResolveAnchor3dRequest) throws ApiException {
@@ -685,7 +685,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved 3D anchor point </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<Vector3Result> _resolveAnchor3dWithHttpInfo(@javax.annotation.Nonnull OriginResolveAnchor3dRequest originResolveAnchor3dRequest) throws ApiException {
@@ -705,7 +705,7 @@ public class OriginAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The resolved 3D anchor point </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call resolveAnchor3dAsync(@javax.annotation.Nonnull OriginResolveAnchor3dRequest originResolveAnchor3dRequest, final ApiCallback<Vector3Result> _callback) throws ApiException {

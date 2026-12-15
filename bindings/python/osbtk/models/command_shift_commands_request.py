@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class CommandShiftCommandsRequest(BaseModel):
     """
-    A `Command.shiftCommands` request.
+    Shift every command's start and end time by a delta in milliseconds.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     delta: Union[StrictFloat, StrictInt] = Field(description="The shift delta.")

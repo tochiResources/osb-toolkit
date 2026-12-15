@@ -36,7 +36,7 @@ import {
 } from './Channel2d';
 
 /**
- * A `Keyframe.flatten` request.
+ * Collapse a keyframe channel to a constant value using the chosen mode.
  * @export
  * @interface KeyframeFlattenRequest
  */

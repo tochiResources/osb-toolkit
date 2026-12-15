@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Camera3d.create&#x60; request.
+    /// Create an empty 3D camera value of the requested kind.
     /// </summary>
     [DataContract(Name = "Camera3dCreateRequest")]
     public partial class Camera3dCreateRequest : IValidatableObject

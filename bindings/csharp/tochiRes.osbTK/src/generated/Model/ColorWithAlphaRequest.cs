@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Color.withAlpha&#x60; request.
+    /// Return a color with its alpha channel set to the given value.
     /// </summary>
     [DataContract(Name = "ColorWithAlphaRequest")]
     public partial class ColorWithAlphaRequest : IValidatableObject

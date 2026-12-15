@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class TimelineDurationRequest(BaseModel):
     """
-    A `Timeline.duration` request.
+    Return a timeline tree's latest clip end time.
     """ # noqa: E501
     timeline: TimelineTree = Field(description="The timeline tree.")
     __properties: ClassVar[List[str]] = ["timeline"]

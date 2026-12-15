@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class EasingRepeatEasingRequest(BaseModel):
     """
-    A `Easing.repeatEasing` request.
+    Tile an easing function a number of times across normalized time.
     """ # noqa: E501
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The repeat count (default `2`).")
     easing: Easing = Field(description="The easing function.")

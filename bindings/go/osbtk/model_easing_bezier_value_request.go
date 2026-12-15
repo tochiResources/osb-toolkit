@@ -19,7 +19,7 @@ import (
 // checks if the EasingBezierValueRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EasingBezierValueRequest{}
 
-// EasingBezierValueRequest A `Easing.bezierValue` request.
+// EasingBezierValueRequest Evaluate a cubic-bezier easing curve at normalized time t.
 type EasingBezierValueRequest struct {
 	// The normalized time.
 	T float64 `json:"t"`

@@ -49,7 +49,7 @@ export class Sprite3d {
     /**
      * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
-     * @param options A `Sprite3d.create` request.
+     * @param options Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @returns A new 3D sprite node
      */
@@ -57,7 +57,7 @@ export class Sprite3d {
     /**
      * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
-     * @param options A `Sprite3d.create` request.
+     * @param options Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @returns A new 3D sprite node
      */

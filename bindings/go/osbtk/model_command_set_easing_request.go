@@ -19,7 +19,7 @@ import (
 // checks if the CommandSetEasingRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandSetEasingRequest{}
 
-// CommandSetEasingRequest A `Command.setEasing` request.
+// CommandSetEasingRequest Set the easing function on every command in the set.
 type CommandSetEasingRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`

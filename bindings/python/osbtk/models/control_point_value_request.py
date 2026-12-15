@@ -26,9 +26,9 @@ from pydantic_core import to_jsonable_python
 
 class ControlPointValueRequest(BaseModel):
     """
-    A `ControlPoint.*` value query.
+    A property query against a control point.
     """ # noqa: E501
-    control_point: ControlPoint = Field(description="The control point value.", alias="controlPoint")
+    control_point: ControlPoint = Field(description="The control point whose properties are queried.", alias="controlPoint")
     __properties: ClassVar[List[str]] = ["controlPoint"]
 
     model_config = ConfigDict(

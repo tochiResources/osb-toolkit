@@ -66,7 +66,7 @@ public class ColorResult {
   }
 
   /**
-   * The color value.
+   * The evaluated RGBA color.
    * @return value
    */
   @javax.annotation.Nonnull

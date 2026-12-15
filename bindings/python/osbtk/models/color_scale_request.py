@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorScaleRequest(BaseModel):
     """
-    A `Color.scale` request.
+    Multiply a color's components by a per-component factor in the chosen color space.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     factor: List[Union[StrictFloat, StrictInt]] = Field(description="The per-component factor.")

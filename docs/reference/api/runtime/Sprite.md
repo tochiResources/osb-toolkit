@@ -81,10 +81,10 @@ depending on `kind`.
 | `easing` | `Easing` | yes | The easing function. |
 | `start` | `unknown` | no | The start value (scalar, point or color). |
 | `end` | `unknown` | no | The end value (scalar, point or color). |
-| `parameter` | `ParameterType | null` | no | The `parameter` value. |
-| `cubicBezier` | `CubicBezierEasing | null` | no | The `cubicBezier` value. |
-| `endValue` | `CommandValue | null` | no | The `endValue` value. |
-| `startValue` | `CommandValue | null` | no | The `startValue` value. |
+| `parameter` | `ParameterType | null` | no | The parameter kind for a `parameter` command. |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional CSS-style cubic-bezier custom easing. |
+| `endValue` | `CommandValue | null` | no | A typed end value (preferred over the legacy raw `end` field). |
+| `startValue` | `CommandValue | null` | no | A typed start value (preferred over the legacy raw `start` field). |
 
 ### `commandStats`
 
@@ -129,8 +129,8 @@ An instance screen-bounds query.
 | --- | --- | --- | --- |
 | `size` | `Vector2` | yes | The sprite's bitmap size in pixels. |
 | `time` | `number` | yes | The sample time in milliseconds. |
-| `bounds` | `Box2 | null` | no | The `bounds` value. |
-| `originOffset` | `Vector2 | null` | no | The `originOffset` value. |
+| `bounds` | `Box2 | null` | no | A custom storyboard bounds rectangle (defaults to the widescreen area). |
+| `originOffset` | `Vector2 | null` | no | An additional origin offset in texture pixels. |
 
 ### `info`
 
@@ -203,17 +203,17 @@ Update a sprite's initial state, name or exclusion flag.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `additive` | `boolean | null` | no | The new initial additive flag. |
-| `color` | `Color4 | null` | no | The `color` value. |
+| `color` | `Color4 | null` | no | The new initial color. |
 | `commandSplitThreshold` | `number | null` | no | The new command split threshold. |
 | `exclude` | `boolean | null` | no | The new excluded flag. |
 | `flipH` | `boolean | null` | no | The new initial horizontal-flip flag. |
 | `flipV` | `boolean | null` | no | The new initial vertical-flip flag. |
 | `name` | `string | null` | no | The new sprite name. |
 | `opacity` | `number | null` | no | The new initial opacity in `0..=1`. |
-| `origin` | `OsbOrigin | null` | no | The `origin` value. |
-| `position` | `Vector2 | null` | no | The `position` value. |
+| `origin` | `OsbOrigin | null` | no | The new anchor origin. |
+| `position` | `Vector2 | null` | no | The new initial position. |
 | `rotation` | `number | null` | no | The new initial rotation in radians. |
-| `scale` | `Vector2 | null` | no | The `scale` value. |
+| `scale` | `Vector2 | null` | no | The new initial scale. |
 | `texturePath` | `string | null` | no | The new texture path. |
 
 ### `setName`
@@ -312,4 +312,4 @@ Write one sprite to its `.osb` text form with writer settings.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `exportSettings` | `ExportSettingsInput | null` | no | The `exportSettings` value. |
+| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings. |

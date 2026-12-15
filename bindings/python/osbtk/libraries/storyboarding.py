@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional
 from osbtk.api.helpers_api import HelpersAPI as HelpersApi
 from osbtk.libraries._client import STATELESS
 from osbtk.models.helper_request import HelperRequest
+from osbtk.models.storyboard_command import StoryboardCommand
 
 _helpers = HelpersApi(STATELESS)
 
@@ -20,7 +21,7 @@ class Storyboarding:
         ``osb_runtime::storyboarding::helpers``."""
 
         @staticmethod
-        def call(name: str, input: Optional[Dict[str, Any]] = None) -> Any:
+        def call(name: str, input: Optional[Dict[str, Any]] = None) -> List[StoryboardCommand]:
             """Calls any helper by name with a raw input object."""
             return _helpers.commands(
                 HelperRequest(input=input if input is not None else {}, name=name)
@@ -32,42 +33,42 @@ class Storyboarding:
             kind: Optional[str] = None,
             start: Optional[float] = None,
             end: Optional[float] = None,
-        ) -> Any:
+        ) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "selectCommands",
                 {"commands": commands, "kind": kind, "start": start, "end": end},
             )
 
         @staticmethod
-        def shift_commands(commands: List[Any], delta: float) -> Any:
+        def shift_commands(commands: List[Any], delta: float) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call("shiftCommands", {"commands": commands, "delta": delta})
 
         @staticmethod
-        def scale_commands(commands: List[Any], factor: float, anchor: float = 0.0) -> Any:
+        def scale_commands(commands: List[Any], factor: float, anchor: float = 0.0) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "scaleCommands", {"commands": commands, "factor": factor, "anchor": anchor}
             )
 
         @staticmethod
-        def reverse_commands(commands: List[Any], start: float, end: float) -> Any:
+        def reverse_commands(commands: List[Any], start: float, end: float) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "reverseCommands", {"commands": commands, "start": start, "end": end}
             )
 
         @staticmethod
-        def merge_commands(commands: List[Any], tolerance: float = 0.0) -> Any:
+        def merge_commands(commands: List[Any], tolerance: float = 0.0) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "mergeCommands", {"commands": commands, "tolerance": tolerance}
             )
 
         @staticmethod
-        def split_commands(commands: List[Any], at: float) -> Any:
+        def split_commands(commands: List[Any], at: float) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call("splitCommands", {"commands": commands, "at": at})
 
         @staticmethod
         def flatten_commands(
             commands: List[Any], kind: Optional[str] = None, mode: str = "mean"
-        ) -> Any:
+        ) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "flattenCommands", {"commands": commands, "kind": kind, "mode": mode}
             )
@@ -75,7 +76,7 @@ class Storyboarding:
         @staticmethod
         def randomize_commands(
             commands: List[Any], min: float = -1.0, max: float = 1.0, seed: int = 0
-        ) -> Any:
+        ) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "randomizeCommands",
                 {"commands": commands, "min": min, "max": max, "seed": seed},
@@ -87,7 +88,7 @@ class Storyboarding:
             kind: Optional[str] = None,
             start: Optional[float] = None,
             end: Optional[float] = None,
-        ) -> Any:
+        ) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "filterCommands",
                 {"commands": commands, "kind": kind, "start": start, "end": end},
@@ -99,7 +100,7 @@ class Storyboarding:
             kind: Optional[str] = None,
             start: Optional[float] = None,
             end: Optional[float] = None,
-        ) -> Any:
+        ) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "removeCommands",
                 {"commands": commands, "kind": kind, "start": start, "end": end},
@@ -108,14 +109,14 @@ class Storyboarding:
         @staticmethod
         def map_commands(
             commands: List[Any], value_scale: float = 1.0, value_offset: float = 0.0
-        ) -> Any:
+        ) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "mapCommands",
                 {"commands": commands, "valueScale": value_scale, "valueOffset": value_offset},
             )
 
         @staticmethod
-        def duplicate_commands(commands: List[Any], offset: float = 0.0, count: int = 1) -> Any:
+        def duplicate_commands(commands: List[Any], offset: float = 0.0, count: int = 1) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "duplicateCommands", {"commands": commands, "offset": offset, "count": count}
             )
@@ -127,7 +128,7 @@ class Storyboarding:
             offset: float = 0.0,
             subdivision: int = 1,
             value_step: float = 0.0,
-        ) -> Any:
+        ) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "alignCommands",
                 {
@@ -140,7 +141,7 @@ class Storyboarding:
             )
 
         @staticmethod
-        def quantize_commands(commands: List[Any], time_step: float = 0.0, value_step: float = 0.0) -> Any:
+        def quantize_commands(commands: List[Any], time_step: float = 0.0, value_step: float = 0.0) -> List[StoryboardCommand]:
             return Storyboarding.Commands.call(
                 "quantizeCommands",
                 {"commands": commands, "timeStep": time_step, "valueStep": value_step},

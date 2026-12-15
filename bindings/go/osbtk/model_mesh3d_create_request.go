@@ -17,7 +17,7 @@ import (
 // checks if the Mesh3dCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Mesh3dCreateRequest{}
 
-// Mesh3dCreateRequest A `Mesh3d.create` request.
+// Mesh3dCreateRequest Create a 3D mesh node with optional name, texture, origin and bitmap size.
 type Mesh3dCreateRequest struct {
 	// A label for debugging.
 	Name NullableString `json:"name,omitempty"`

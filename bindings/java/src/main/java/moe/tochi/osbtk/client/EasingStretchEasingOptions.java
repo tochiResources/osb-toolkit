@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Easing;
 import java.util.List;
 
 /**
- * A `Easing.stretchEasing` request.
+ * Evaluate an easing over a subrange by remapping normalized time before applying it.
  */
 public final class EasingStretchEasingOptions {
     /**

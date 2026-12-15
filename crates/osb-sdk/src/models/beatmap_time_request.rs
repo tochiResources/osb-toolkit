@@ -11,10 +11,10 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// BeatmapTimeRequest : A `Beatmap.*` value query.
+/// BeatmapTimeRequest : A timing query against a beatmap model.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BeatmapTimeRequest {
-    /// The beatmap value.
+    /// The beatmap model whose timing is queried.
     #[serde(rename = "beatmap")]
     pub beatmap: Box<models::Beatmap>,
     /// The query time in milliseconds.
@@ -23,7 +23,7 @@ pub struct BeatmapTimeRequest {
 }
 
 impl BeatmapTimeRequest {
-    /// A `Beatmap.*` value query.
+    /// A timing query against a beatmap model.
     pub fn new(beatmap: models::Beatmap, time: f64) -> BeatmapTimeRequest {
         BeatmapTimeRequest {
             beatmap: Box::new(beatmap),

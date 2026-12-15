@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorScaleRequest : A `Color.scale` request.
+/// ColorScaleRequest : Multiply a color's components by a per-component factor in the chosen color space.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorScaleRequest {
     /// The input color.
@@ -31,7 +31,7 @@ pub struct ColorScaleRequest {
 }
 
 impl ColorScaleRequest {
-    /// A `Color.scale` request.
+    /// Multiply a color's components by a per-component factor in the chosen color space.
     pub fn new(color: models::Color4, factor: Vec<f64>) -> ColorScaleRequest {
         ColorScaleRequest {
             color: Box::new(color),

@@ -47,7 +47,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.alignCommands helper result
+            The command list aligned to the beat grid and value step
         """
         ...
 
@@ -60,7 +60,7 @@ class Command:
             beat: The beat duration.
 
         Returns:
-            The Command.alignCommands helper result
+            The command list aligned to the beat grid and value step
         """
         ...
 
@@ -74,7 +74,7 @@ class Command:
             offset: The alignment offset.
 
         Returns:
-            The Command.alignCommands helper result
+            The command list aligned to the beat grid and value step
         """
         ...
 
@@ -89,7 +89,7 @@ class Command:
             subdivision: The alignment subdivision.
 
         Returns:
-            The Command.alignCommands helper result
+            The command list aligned to the beat grid and value step
         """
         ...
 
@@ -105,7 +105,7 @@ class Command:
             valueStep: The value quantization step.
 
         Returns:
-            The Command.alignCommands helper result
+            The command list aligned to the beat grid and value step
         """
         ...
 
@@ -114,10 +114,10 @@ class Command:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
-            options: A `Command.alignCommands` request.
+            options: Snap command times to a beat grid and quantize scalar values to a step.
 
         Returns:
-            The Command.alignCommands helper result
+            The command list aligned to the beat grid and value step
         """
         ...
 
@@ -125,7 +125,7 @@ class Command:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Returns:
-            The Command.alignCommands helper result
+            The command list aligned to the beat grid and value step
         """
         options = args[0] if args and isinstance(args[0], CommandAlignCommandsOptions) else CommandAlignCommandsOptions(*args, **kwargs)
         return self._api.align_commands(CommandAlignCommandsRequest(**to_kwargs(options))).value
@@ -143,7 +143,7 @@ class Command:
             y2: The cubic-bezier y2 control point.
 
         Returns:
-            The Command.applyBezier helper result
+            The command list re-eased with the cubic-bezier curve
         """
         ...
 
@@ -161,7 +161,7 @@ class Command:
             samples: The sample count.
 
         Returns:
-            The Command.applyBezier helper result
+            The command list re-eased with the cubic-bezier curve
         """
         ...
 
@@ -170,10 +170,10 @@ class Command:
         """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
-            options: A `Command.applyBezier` request.
+            options: Re-ease command spans using a cubic-bezier control curve.
 
         Returns:
-            The Command.applyBezier helper result
+            The command list re-eased with the cubic-bezier curve
         """
         ...
 
@@ -181,7 +181,7 @@ class Command:
         """Re-ease command spans using a cubic-bezier control curve.
 
         Returns:
-            The Command.applyBezier helper result
+            The command list re-eased with the cubic-bezier curve
         """
         options = args[0] if args and isinstance(args[0], CommandApplyBezierOptions) else CommandApplyBezierOptions(*args, **kwargs)
         return self._api.apply_bezier(CommandApplyBezierRequest(**to_kwargs(options))).value
@@ -196,7 +196,7 @@ class Command:
             kind: The command kind.
 
         Returns:
-            The Command.applyEasing helper result
+            The command list re-eased across the requested spans
         """
         ...
 
@@ -211,7 +211,7 @@ class Command:
             samples: The sample count.
 
         Returns:
-            The Command.applyEasing helper result
+            The command list re-eased across the requested spans
         """
         ...
 
@@ -220,10 +220,10 @@ class Command:
         """Re-ease command spans using the requested easing function.
 
         Args:
-            options: A `Command.applyEasing` request.
+            options: Re-ease command spans using the requested easing function.
 
         Returns:
-            The Command.applyEasing helper result
+            The command list re-eased across the requested spans
         """
         ...
 
@@ -231,25 +231,25 @@ class Command:
         """Re-ease command spans using the requested easing function.
 
         Returns:
-            The Command.applyEasing helper result
+            The command list re-eased across the requested spans
         """
         options = args[0] if args and isinstance(args[0], CommandApplyEasingOptions) else CommandApplyEasingOptions(*args, **kwargs)
         return self._api.apply_easing(CommandApplyEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def call(self, name: str) -> Any:
+    def call(self, name: str) -> List[StoryboardCommand]:
         """Dispatch a raw storyboard command helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
 
         Returns:
-            The command helper result
+            The transformed command list
         """
         ...
 
     @overload
-    def call(self, name: str, input: Optional[Any]) -> Any:
+    def call(self, name: str, input: Optional[Any]) -> List[StoryboardCommand]:
         """Dispatch a raw storyboard command helper by name.
 
         Args:
@@ -257,27 +257,27 @@ class Command:
             input: The helper's input (a keyframe channel, a command list, or its parameters).
 
         Returns:
-            The command helper result
+            The transformed command list
         """
         ...
 
     @overload
-    def call(self, options: HelperOptions) -> Any:
+    def call(self, options: HelperOptions) -> List[StoryboardCommand]:
         """Dispatch a raw storyboard command helper by name.
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
 
         Returns:
-            The command helper result
+            The transformed command list
         """
         ...
 
-    def call(self, *args: object, **kwargs: object) -> Any:
+    def call(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Dispatch a raw storyboard command helper by name.
 
         Returns:
-            The command helper result
+            The transformed command list
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
         return self._api.call(HelperRequest(**to_kwargs(options))).value
@@ -290,7 +290,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.duplicateCommands helper result
+            The command list with duplicated copies appended
         """
         ...
 
@@ -303,7 +303,7 @@ class Command:
             count: The duplication count.
 
         Returns:
-            The Command.duplicateCommands helper result
+            The command list with duplicated copies appended
         """
         ...
 
@@ -317,7 +317,7 @@ class Command:
             offset: The duplication time offset.
 
         Returns:
-            The Command.duplicateCommands helper result
+            The command list with duplicated copies appended
         """
         ...
 
@@ -326,10 +326,10 @@ class Command:
         """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
-            options: A `Command.duplicateCommands` request.
+            options: Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Returns:
-            The Command.duplicateCommands helper result
+            The command list with duplicated copies appended
         """
         ...
 
@@ -337,7 +337,7 @@ class Command:
         """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Returns:
-            The Command.duplicateCommands helper result
+            The command list with duplicated copies appended
         """
         options = args[0] if args and isinstance(args[0], CommandDuplicateCommandsOptions) else CommandDuplicateCommandsOptions(*args, **kwargs)
         return self._api.duplicate_commands(CommandDuplicateCommandsRequest(**to_kwargs(options))).value
@@ -350,7 +350,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.filterCommands helper result
+            The command list after filtering matches
         """
         ...
 
@@ -363,7 +363,7 @@ class Command:
             end: The range end.
 
         Returns:
-            The Command.filterCommands helper result
+            The command list after filtering matches
         """
         ...
 
@@ -374,10 +374,10 @@ class Command:
         Args:
             commands: The input commands.
             end: The range end.
-            kind: The `kind` value.
+            kind: A command kind filter.
 
         Returns:
-            The Command.filterCommands helper result
+            The command list after filtering matches
         """
         ...
 
@@ -388,11 +388,11 @@ class Command:
         Args:
             commands: The input commands.
             end: The range end.
-            kind: The `kind` value.
+            kind: A command kind filter.
             start: The range start.
 
         Returns:
-            The Command.filterCommands helper result
+            The command list after filtering matches
         """
         ...
 
@@ -401,10 +401,10 @@ class Command:
         """Keep only commands matching the kind or time range.
 
         Args:
-            options: A `Command.filterCommands` request.
+            options: Keep only commands matching the kind or time range.
 
         Returns:
-            The Command.filterCommands helper result
+            The command list after filtering matches
         """
         ...
 
@@ -412,7 +412,7 @@ class Command:
         """Keep only commands matching the kind or time range.
 
         Returns:
-            The Command.filterCommands helper result
+            The command list after filtering matches
         """
         options = args[0] if args and isinstance(args[0], CommandFilterCommandsOptions) else CommandFilterCommandsOptions(*args, **kwargs)
         return self._api.filter_commands(CommandFilterCommandsRequest(**to_kwargs(options))).value
@@ -425,7 +425,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.flattenCommands helper result
+            The commands flattened to a constant value or mode
         """
         ...
 
@@ -435,10 +435,10 @@ class Command:
 
         Args:
             commands: The input commands.
-            kind: The `kind` value.
+            kind: A command kind filter.
 
         Returns:
-            The Command.flattenCommands helper result
+            The commands flattened to a constant value or mode
         """
         ...
 
@@ -448,11 +448,11 @@ class Command:
 
         Args:
             commands: The input commands.
-            kind: The `kind` value.
+            kind: A command kind filter.
             mode: The flatten mode.
 
         Returns:
-            The Command.flattenCommands helper result
+            The commands flattened to a constant value or mode
         """
         ...
 
@@ -462,12 +462,12 @@ class Command:
 
         Args:
             commands: The input commands.
-            kind: The `kind` value.
+            kind: A command kind filter.
             mode: The flatten mode.
             value: The constant value when `mode` is `value`.
 
         Returns:
-            The Command.flattenCommands helper result
+            The commands flattened to a constant value or mode
         """
         ...
 
@@ -476,10 +476,10 @@ class Command:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
-            options: A `Command.flattenCommands` request.
+            options: Collapse commands to a single constant span using the chosen flatten mode.
 
         Returns:
-            The Command.flattenCommands helper result
+            The commands flattened to a constant value or mode
         """
         ...
 
@@ -487,7 +487,7 @@ class Command:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Returns:
-            The Command.flattenCommands helper result
+            The commands flattened to a constant value or mode
         """
         options = args[0] if args and isinstance(args[0], CommandFlattenCommandsOptions) else CommandFlattenCommandsOptions(*args, **kwargs)
         return self._api.flatten_commands(CommandFlattenCommandsRequest(**to_kwargs(options))).value
@@ -500,7 +500,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.mapCommands helper result
+            The command list with scalar values mapped
         """
         ...
 
@@ -513,7 +513,7 @@ class Command:
             valueOffset: The value offset.
 
         Returns:
-            The Command.mapCommands helper result
+            The command list with scalar values mapped
         """
         ...
 
@@ -527,7 +527,7 @@ class Command:
             valueScale: The value scale.
 
         Returns:
-            The Command.mapCommands helper result
+            The command list with scalar values mapped
         """
         ...
 
@@ -536,10 +536,10 @@ class Command:
         """Map scalar command values through a scale and offset transform.
 
         Args:
-            options: A `Command.mapCommands` request.
+            options: Map scalar command values through a scale and offset transform.
 
         Returns:
-            The Command.mapCommands helper result
+            The command list with scalar values mapped
         """
         ...
 
@@ -547,7 +547,7 @@ class Command:
         """Map scalar command values through a scale and offset transform.
 
         Returns:
-            The Command.mapCommands helper result
+            The command list with scalar values mapped
         """
         options = args[0] if args and isinstance(args[0], CommandMapCommandsOptions) else CommandMapCommandsOptions(*args, **kwargs)
         return self._api.map_commands(CommandMapCommandsRequest(**to_kwargs(options))).value
@@ -560,7 +560,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.mergeCommands helper result
+            The command list with adjacent compatible commands merged
         """
         ...
 
@@ -573,7 +573,7 @@ class Command:
             tolerance: The merge tolerance.
 
         Returns:
-            The Command.mergeCommands helper result
+            The command list with adjacent compatible commands merged
         """
         ...
 
@@ -582,10 +582,10 @@ class Command:
         """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
-            options: A `Command.mergeCommands` request.
+            options: Merge adjacent continuous commands of the same kind within a tolerance.
 
         Returns:
-            The Command.mergeCommands helper result
+            The command list with adjacent compatible commands merged
         """
         ...
 
@@ -593,7 +593,7 @@ class Command:
         """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Returns:
-            The Command.mergeCommands helper result
+            The command list with adjacent compatible commands merged
         """
         options = args[0] if args and isinstance(args[0], CommandMergeCommandsOptions) else CommandMergeCommandsOptions(*args, **kwargs)
         return self._api.merge_commands(CommandMergeCommandsRequest(**to_kwargs(options))).value
@@ -606,7 +606,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.quantizeCommands helper result
+            The command list quantized in time and value
         """
         ...
 
@@ -619,7 +619,7 @@ class Command:
             timeStep: The time quantization step.
 
         Returns:
-            The Command.quantizeCommands helper result
+            The command list quantized in time and value
         """
         ...
 
@@ -633,7 +633,7 @@ class Command:
             valueStep: The value quantization step.
 
         Returns:
-            The Command.quantizeCommands helper result
+            The command list quantized in time and value
         """
         ...
 
@@ -642,10 +642,10 @@ class Command:
         """Round command times and scalar values to the requested steps.
 
         Args:
-            options: A `Command.quantizeCommands` request.
+            options: Round command times and scalar values to the requested steps.
 
         Returns:
-            The Command.quantizeCommands helper result
+            The command list quantized in time and value
         """
         ...
 
@@ -653,7 +653,7 @@ class Command:
         """Round command times and scalar values to the requested steps.
 
         Returns:
-            The Command.quantizeCommands helper result
+            The command list quantized in time and value
         """
         options = args[0] if args and isinstance(args[0], CommandQuantizeCommandsOptions) else CommandQuantizeCommandsOptions(*args, **kwargs)
         return self._api.quantize_commands(CommandQuantizeCommandsRequest(**to_kwargs(options))).value
@@ -666,7 +666,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.randomizeCommands helper result
+            The command list with seeded value jitter applied
         """
         ...
 
@@ -679,7 +679,7 @@ class Command:
             max: The randomization maximum.
 
         Returns:
-            The Command.randomizeCommands helper result
+            The command list with seeded value jitter applied
         """
         ...
 
@@ -693,7 +693,7 @@ class Command:
             min: The randomization minimum.
 
         Returns:
-            The Command.randomizeCommands helper result
+            The command list with seeded value jitter applied
         """
         ...
 
@@ -708,7 +708,7 @@ class Command:
             seed: The deterministic randomization seed.
 
         Returns:
-            The Command.randomizeCommands helper result
+            The command list with seeded value jitter applied
         """
         ...
 
@@ -717,10 +717,10 @@ class Command:
         """Add seeded jitter to command endpoint values within a range.
 
         Args:
-            options: A `Command.randomizeCommands` request.
+            options: Add seeded jitter to command endpoint values within a range.
 
         Returns:
-            The Command.randomizeCommands helper result
+            The command list with seeded value jitter applied
         """
         ...
 
@@ -728,7 +728,7 @@ class Command:
         """Add seeded jitter to command endpoint values within a range.
 
         Returns:
-            The Command.randomizeCommands helper result
+            The command list with seeded value jitter applied
         """
         options = args[0] if args and isinstance(args[0], CommandRandomizeCommandsOptions) else CommandRandomizeCommandsOptions(*args, **kwargs)
         return self._api.randomize_commands(CommandRandomizeCommandsRequest(**to_kwargs(options))).value
@@ -741,7 +741,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.removeCommands helper result
+            The command list with matching commands removed
         """
         ...
 
@@ -754,7 +754,7 @@ class Command:
             end: The range end.
 
         Returns:
-            The Command.removeCommands helper result
+            The command list with matching commands removed
         """
         ...
 
@@ -765,10 +765,10 @@ class Command:
         Args:
             commands: The input commands.
             end: The range end.
-            kind: The `kind` value.
+            kind: A command kind filter.
 
         Returns:
-            The Command.removeCommands helper result
+            The command list with matching commands removed
         """
         ...
 
@@ -779,11 +779,11 @@ class Command:
         Args:
             commands: The input commands.
             end: The range end.
-            kind: The `kind` value.
+            kind: A command kind filter.
             start: The range start.
 
         Returns:
-            The Command.removeCommands helper result
+            The command list with matching commands removed
         """
         ...
 
@@ -792,10 +792,10 @@ class Command:
         """Remove commands matching the kind or time range.
 
         Args:
-            options: A `Command.removeCommands` request.
+            options: Remove commands matching the kind or time range.
 
         Returns:
-            The Command.removeCommands helper result
+            The command list with matching commands removed
         """
         ...
 
@@ -803,7 +803,7 @@ class Command:
         """Remove commands matching the kind or time range.
 
         Returns:
-            The Command.removeCommands helper result
+            The command list with matching commands removed
         """
         options = args[0] if args and isinstance(args[0], CommandRemoveCommandsOptions) else CommandRemoveCommandsOptions(*args, **kwargs)
         return self._api.remove_commands(CommandRemoveCommandsRequest(**to_kwargs(options))).value
@@ -818,7 +818,7 @@ class Command:
             start: The range start.
 
         Returns:
-            The Command.reverseCommands helper result
+            The reversed command list
         """
         ...
 
@@ -827,10 +827,10 @@ class Command:
         """Reverse command order and values in time about a span.
 
         Args:
-            options: A `Command.reverseCommands` request.
+            options: Reverse command order and values in time about a span.
 
         Returns:
-            The Command.reverseCommands helper result
+            The reversed command list
         """
         ...
 
@@ -838,7 +838,7 @@ class Command:
         """Reverse command order and values in time about a span.
 
         Returns:
-            The Command.reverseCommands helper result
+            The reversed command list
         """
         options = args[0] if args and isinstance(args[0], CommandReverseCommandsOptions) else CommandReverseCommandsOptions(*args, **kwargs)
         return self._api.reverse_commands(CommandReverseCommandsRequest(**to_kwargs(options))).value
@@ -852,7 +852,7 @@ class Command:
             factor: The scaling factor.
 
         Returns:
-            The Command.scaleCommands helper result
+            The commands with times scaled around the anchor
         """
         ...
 
@@ -866,7 +866,7 @@ class Command:
             anchor: The scaling anchor time.
 
         Returns:
-            The Command.scaleCommands helper result
+            The commands with times scaled around the anchor
         """
         ...
 
@@ -875,10 +875,10 @@ class Command:
         """Scale command times about an anchor by a factor.
 
         Args:
-            options: A `Command.scaleCommands` request.
+            options: Scale command times about an anchor by a factor.
 
         Returns:
-            The Command.scaleCommands helper result
+            The commands with times scaled around the anchor
         """
         ...
 
@@ -886,7 +886,7 @@ class Command:
         """Scale command times about an anchor by a factor.
 
         Returns:
-            The Command.scaleCommands helper result
+            The commands with times scaled around the anchor
         """
         options = args[0] if args and isinstance(args[0], CommandScaleCommandsOptions) else CommandScaleCommandsOptions(*args, **kwargs)
         return self._api.scale_commands(CommandScaleCommandsRequest(**to_kwargs(options))).value
@@ -899,7 +899,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.selectCommands helper result
+            The commands matching the kind and time filter
         """
         ...
 
@@ -912,7 +912,7 @@ class Command:
             end: The range end.
 
         Returns:
-            The Command.selectCommands helper result
+            The commands matching the kind and time filter
         """
         ...
 
@@ -923,10 +923,10 @@ class Command:
         Args:
             commands: The input commands.
             end: The range end.
-            kind: The `kind` value.
+            kind: A command kind filter.
 
         Returns:
-            The Command.selectCommands helper result
+            The commands matching the kind and time filter
         """
         ...
 
@@ -937,11 +937,11 @@ class Command:
         Args:
             commands: The input commands.
             end: The range end.
-            kind: The `kind` value.
+            kind: A command kind filter.
             start: The range start.
 
         Returns:
-            The Command.selectCommands helper result
+            The commands matching the kind and time filter
         """
         ...
 
@@ -950,10 +950,10 @@ class Command:
         """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
-            options: A `Command.selectCommands` request.
+            options: Select commands matching a kind and/or time range without mutating the input.
 
         Returns:
-            The Command.selectCommands helper result
+            The commands matching the kind and time filter
         """
         ...
 
@@ -961,7 +961,7 @@ class Command:
         """Select commands matching a kind and/or time range without mutating the input.
 
         Returns:
-            The Command.selectCommands helper result
+            The commands matching the kind and time filter
         """
         options = args[0] if args and isinstance(args[0], CommandSelectCommandsOptions) else CommandSelectCommandsOptions(*args, **kwargs)
         return self._api.select_commands(CommandSelectCommandsRequest(**to_kwargs(options))).value
@@ -975,7 +975,7 @@ class Command:
             easing: The easing function.
 
         Returns:
-            The Command.setEasing helper result
+            The command list with the easing updated
         """
         ...
 
@@ -984,10 +984,10 @@ class Command:
         """Set the easing function on every command in the set.
 
         Args:
-            options: A `Command.setEasing` request.
+            options: Set the easing function on every command in the set.
 
         Returns:
-            The Command.setEasing helper result
+            The command list with the easing updated
         """
         ...
 
@@ -995,7 +995,7 @@ class Command:
         """Set the easing function on every command in the set.
 
         Returns:
-            The Command.setEasing helper result
+            The command list with the easing updated
         """
         options = args[0] if args and isinstance(args[0], CommandSetEasingOptions) else CommandSetEasingOptions(*args, **kwargs)
         return self._api.set_easing(CommandSetEasingRequest(**to_kwargs(options))).value
@@ -1009,7 +1009,7 @@ class Command:
             delta: The shift delta.
 
         Returns:
-            The Command.shiftCommands helper result
+            The commands with start and end times shifted
         """
         ...
 
@@ -1018,10 +1018,10 @@ class Command:
         """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
-            options: A `Command.shiftCommands` request.
+            options: Shift every command's start and end time by a delta in milliseconds.
 
         Returns:
-            The Command.shiftCommands helper result
+            The commands with start and end times shifted
         """
         ...
 
@@ -1029,7 +1029,7 @@ class Command:
         """Shift every command's start and end time by a delta in milliseconds.
 
         Returns:
-            The Command.shiftCommands helper result
+            The commands with start and end times shifted
         """
         options = args[0] if args and isinstance(args[0], CommandShiftCommandsOptions) else CommandShiftCommandsOptions(*args, **kwargs)
         return self._api.shift_commands(CommandShiftCommandsRequest(**to_kwargs(options))).value
@@ -1043,7 +1043,7 @@ class Command:
             commands: The input commands.
 
         Returns:
-            The Command.splitCommands helper result
+            The command list split at the requested time
         """
         ...
 
@@ -1052,10 +1052,10 @@ class Command:
         """Split commands spanning a time into two linear pieces.
 
         Args:
-            options: A `Command.splitCommands` request.
+            options: Split commands spanning a time into two linear pieces.
 
         Returns:
-            The Command.splitCommands helper result
+            The command list split at the requested time
         """
         ...
 
@@ -1063,7 +1063,7 @@ class Command:
         """Split commands spanning a time into two linear pieces.
 
         Returns:
-            The Command.splitCommands helper result
+            The command list split at the requested time
         """
         options = args[0] if args and isinstance(args[0], CommandSplitCommandsOptions) else CommandSplitCommandsOptions(*args, **kwargs)
         return self._api.split_commands(CommandSplitCommandsRequest(**to_kwargs(options))).value

@@ -19,7 +19,7 @@ import (
 // checks if the ColorSaturateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorSaturateRequest{}
 
-// ColorSaturateRequest A `Color.saturate` request.
+// ColorSaturateRequest Raise a color's HSL saturation by the given amount.
 type ColorSaturateRequest struct {
 	// The operation amount.
 	Amount float64 `json:"amount"`

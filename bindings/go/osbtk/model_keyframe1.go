@@ -23,7 +23,7 @@ var _ MappedNullable = &Keyframe1{}
 type Keyframe1 struct {
 	// The keyframe time in milliseconds.
 	Time float64 `json:"time"`
-	// The value.
+	// The scalar keyframe value.
 	Value float64 `json:"value"`
 }
 

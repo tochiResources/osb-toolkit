@@ -4,7 +4,7 @@ import moe.tochi.osbtk.model.Camera3dState;
 import java.util.List;
 
 /**
- * A `Camera3d.linearizeZ` request.
+ * Linearize a normalized device depth value through the camera's clip planes.
  */
 public final class Camera3dLinearizeZOptions {
     /**

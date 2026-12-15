@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandMapCommandsRequest : A `Command.mapCommands` request.
+/// CommandMapCommandsRequest : Map scalar command values through a scale and offset transform.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandMapCommandsRequest {
     /// The input commands.
@@ -36,7 +36,7 @@ pub struct CommandMapCommandsRequest {
 }
 
 impl CommandMapCommandsRequest {
-    /// A `Command.mapCommands` request.
+    /// Map scalar command values through a scale and offset transform.
     pub fn new(commands: Vec<models::StoryboardCommand>) -> CommandMapCommandsRequest {
         CommandMapCommandsRequest {
             commands,

@@ -49,7 +49,7 @@ export class Line3d {
     /**
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
-     * @param options A `Line3d.create` request.
+     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @returns A new 3D line node
      */
@@ -57,7 +57,7 @@ export class Line3d {
     /**
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
-     * @param options A `Line3d.create` request.
+     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @returns A new 3D line node
      */

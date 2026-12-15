@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ColorScaleChannelRequest : A `Color.scaleChannel` request.
+/// ColorScaleChannelRequest : Multiply every keyframe of a color channel by a per-component factor.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ColorScaleChannelRequest {
     /// The color keyframe channel.
@@ -31,7 +31,7 @@ pub struct ColorScaleChannelRequest {
 }
 
 impl ColorScaleChannelRequest {
-    /// A `Color.scaleChannel` request.
+    /// Multiply every keyframe of a color channel by a per-component factor.
     pub fn new(channel: models::Channel2d, factor: Vec<f64>) -> ColorScaleChannelRequest {
         ColorScaleChannelRequest {
             channel: Box::new(channel),

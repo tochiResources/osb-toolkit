@@ -19,10 +19,10 @@ create(options: Line2dCreateOptions): Node2dInput
 
 **Options — `Line2dCreateOptions`**
 
-A `Line2d.create` request.
+Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `texturePath` | `string` | yes | The line texture path. |
 | `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `origin` | `OsbOrigin | null` | no | The `origin` value. |
+| `origin` | `OsbOrigin | null` | no | The line anchor origin. |

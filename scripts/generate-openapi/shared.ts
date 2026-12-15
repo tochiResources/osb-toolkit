@@ -73,9 +73,13 @@ export function writeSpec(): void {
     if (!schema || typeof schema !== 'object') continue;
     if (!schema.description) schema.description = `The \`${name}\` model.`;
     for (const [property, definition] of Object.entries<any>(schema.properties ?? {})) {
-      if (definition && typeof definition === 'object' && !definition.description) {
-        definition.description = `The \`${property}\` value.`;
-      }
+      if (!definition || typeof definition !== 'object' || definition.description) continue;
+      const branch = [
+        ...(definition.oneOf ?? []),
+        ...(definition.anyOf ?? []),
+        ...(definition.allOf ?? []),
+      ].find((part: any) => part && part.type !== 'null' && part.description);
+      definition.description = branch?.description ?? `The ${property} field of ${name}.`;
     }
   }
   const spec = `${JSON.stringify(document, null, 2)}\n`;

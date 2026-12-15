@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ColorOffsetChannelRequest(BaseModel):
     """
-    A `Color.offsetChannel` request.
+    Offset every keyframe in a color channel by a per-component delta.
     """ # noqa: E501
     channel: Channel2d = Field(description="The color keyframe channel.")
     delta: List[Union[StrictFloat, StrictInt]] = Field(description="The per-component delta.")

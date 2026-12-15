@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Line3d.create&#x60; request.
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
     /// </summary>
     [DataContract(Name = "Line3dCreateRequest")]
     public partial class Line3dCreateRequest : IValidatableObject

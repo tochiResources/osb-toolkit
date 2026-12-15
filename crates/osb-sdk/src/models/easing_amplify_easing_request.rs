@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EasingAmplifyEasingRequest : A `Easing.amplifyEasing` request.
+/// EasingAmplifyEasingRequest : Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingAmplifyEasingRequest {
     /// The amplification amount.
@@ -26,7 +26,7 @@ pub struct EasingAmplifyEasingRequest {
 }
 
 impl EasingAmplifyEasingRequest {
-    /// A `Easing.amplifyEasing` request.
+    /// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
     pub fn new(amount: f64, easing: models::Easing, t: f64) -> EasingAmplifyEasingRequest {
         EasingAmplifyEasingRequest { amount, easing, t }
     }

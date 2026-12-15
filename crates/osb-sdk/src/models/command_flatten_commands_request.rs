@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandFlattenCommandsRequest : A `Command.flattenCommands` request.
+/// CommandFlattenCommandsRequest : Collapse commands to a single constant span using the chosen flatten mode.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandFlattenCommandsRequest {
     /// The input commands.
@@ -44,7 +44,7 @@ pub struct CommandFlattenCommandsRequest {
 }
 
 impl CommandFlattenCommandsRequest {
-    /// A `Command.flattenCommands` request.
+    /// Collapse commands to a single constant span using the chosen flatten mode.
     pub fn new(commands: Vec<models::StoryboardCommand>) -> CommandFlattenCommandsRequest {
         CommandFlattenCommandsRequest {
             commands,

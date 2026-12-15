@@ -19,7 +19,7 @@ import (
 // checks if the ColorGradientChannelRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ColorGradientChannelRequest{}
 
-// ColorGradientChannelRequest A `Color.gradientChannel` request.
+// ColorGradientChannelRequest Build a color keyframe channel by sampling a gradient across a time range.
 type ColorGradientChannelRequest struct {
 	// The sample count (default `16`).
 	Count NullableInt32 `json:"count,omitempty"`

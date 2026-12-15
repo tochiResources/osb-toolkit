@@ -146,12 +146,12 @@ createCamera(options: GeneratorCameraCreateOptions): SceneCameraValue
 
 **Options — `GeneratorCameraCreateOptions`**
 
-A `Generator.createCamera` request.
+Create a 2D or 3D camera reference value for use in a scene.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `dimension` | `SceneKind` | yes | The scene dimension. |
-| `kind` | `Camera3dKind | null` | no | The `kind` value. |
+| `kind` | `Camera3dKind | null` | no | The 3D projection kind (ignored for 2D cameras). |
 
 ### `createGroup`
 
@@ -164,7 +164,7 @@ createGroup(options: GeneratorGroupOptions): number
 
 **Options — `GeneratorGroupOptions`**
 
-A `Generator.createGroup` request.
+Create an anonymous nested child group beneath the specified parent layer or group.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -187,7 +187,9 @@ Create or resolve a layer by name.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | yes | The layer name. |
-| `osbLayer` | `OsbLayer | null` | no | The `osbLayer` value. |
+| `osbLayer` | `OsbLayer | null` | no | The standard osu! layer to assign when creating a custom layer. When
+omitted, standard layer names keep their matching layer and custom
+names default to `Foreground`. |
 
 ### `createLine`
 
@@ -202,7 +204,7 @@ createLine(options: Line3dCreateOptions): Node3dInput
 
 **Options — `Line3dCreateOptions`**
 
-A `Line3d.create` request.
+Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -222,7 +224,7 @@ createMesh(options: Mesh3dCreateOptions): Node3dInput
 
 **Options — `Mesh3dCreateOptions`**
 
-A `Mesh3d.create` request.
+Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -241,12 +243,12 @@ createNode(options: GeneratorNodeCreateOptions): SceneNodeValue
 
 **Options — `GeneratorNodeCreateOptions`**
 
-A `Generator.createNode` request.
+Create a 2D or 3D scene node value of the requested dimension.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `dimension` | `SceneKind` | yes | The scene dimension. |
-| `layer` | `OsbLayer | null` | no | The `layer` value. |
+| `layer` | `OsbLayer | null` | no | The osu! layer. |
 | `name` | `string | null` | no | A label for debugging. |
 
 ### `createScene`
@@ -280,14 +282,14 @@ createSprite(options: GeneratorSpriteCreateOptions): SceneNodeValue
 
 **Options — `GeneratorSpriteCreateOptions`**
 
-A `Generator.createSprite` request.
+Create a 2D or 3D sprite node value of the requested dimension.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `dimension` | `SceneKind` | yes | The scene dimension. |
 | `texturePath` | `string` | yes | The sprite texture path. |
 | `additive` | `boolean | null` | no | Whether the sprite composites additively. |
-| `origin` | `OsbOrigin | null` | no | The `origin` value. |
+| `origin` | `OsbOrigin | null` | no | The 2D anchor origin (used for `scene2d`). |
 | `origin3d` | `number | null` | no | The 3D anchor origin id (used for `scene3d`). |
 
 ### `createTriangle`
@@ -303,7 +305,7 @@ createTriangle(options: Triangle3dCreateOptions): Node3dInput
 
 **Options — `Triangle3dCreateOptions`**
 
-A `Triangle3d.create` request.
+Create a 3D triangle node with optional texture, origin and bitmap size.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -413,7 +415,7 @@ An FFT request against the runtime's loaded audio.
 | `time` | `number` | yes | Sample time in milliseconds. |
 | `magnitudes` | `number` | yes | Number of frequency bins. |
 | `cutoff` | `number | null` | no | A normalization cut-off fraction in `0..=1`. |
-| `easing` | `Easing | null` | no | The `easing` value. |
+| `easing` | `Easing | null` | no | The easing applied across the bins. |
 | `floatingPointValues` | `number | null` | no | Number of raw FFT floating-point values (default 1024). |
 | `frequencyCutoff` | `number | null` | no | A frequency cut-off in hertz (enables advanced spectrum sampling). |
 | `lengthMultiplier` | `number | null` | no | Output length multiplier (source default 10 for advanced sampling). |
@@ -459,7 +461,9 @@ Create or resolve a layer by name.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | yes | The layer name. |
-| `osbLayer` | `OsbLayer | null` | no | The `osbLayer` value. |
+| `osbLayer` | `OsbLayer | null` | no | The standard osu! layer to assign when creating a custom layer. When
+omitted, standard layer names keep their matching layer and custom
+names default to `Foreground`. |
 
 ### `getMapsetBitmap`
 
@@ -554,7 +558,9 @@ Create or resolve a layer by name.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | yes | The layer name. |
-| `osbLayer` | `OsbLayer | null` | no | The `osbLayer` value. |
+| `osbLayer` | `OsbLayer | null` | no | The standard osu! layer to assign when creating a custom layer. When
+omitted, standard layer names keep their matching layer and custom
+names default to `Foreground`. |
 
 ### `loadAudio`
 

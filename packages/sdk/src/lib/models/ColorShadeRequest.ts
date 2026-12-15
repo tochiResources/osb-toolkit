@@ -22,7 +22,7 @@ import {
 } from './Color4';
 
 /**
- * A `Color.shade` request.
+ * Mix a color toward black by the given weight.
  * @export
  * @interface ColorShadeRequest
  */

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineTimeRangeRequest : A `Timeline.timeRange` request.
+/// TimelineTimeRangeRequest : Return a timeline's occupied start and end time, or null when empty.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineTimeRangeRequest {
     /// The timeline tree.
@@ -20,7 +20,7 @@ pub struct TimelineTimeRangeRequest {
 }
 
 impl TimelineTimeRangeRequest {
-    /// A `Timeline.timeRange` request.
+    /// Return a timeline's occupied start and end time, or null when empty.
     pub fn new(timeline: models::TimelineTree) -> TimelineTimeRangeRequest {
         TimelineTimeRangeRequest {
             timeline: Box::new(timeline),

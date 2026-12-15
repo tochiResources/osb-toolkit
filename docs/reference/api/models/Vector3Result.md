@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **value** | [**Vector3**](Vector3.md) | The vector value. | [default to null] |
+| **value** | [**Vector3**](Vector3.md) | The evaluated 3D vector. | [default to null] |
 
 
 

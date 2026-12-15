@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class OriginGetOriginVectorRequest(BaseModel):
     """
-    An `Origin.getOriginVector` request.
+    Return an anchor origin's offset vector for an image size.
     """ # noqa: E501
     height: Union[StrictFloat, StrictInt] = Field(description="The image height.")
     origin: OsbOrigin = Field(description="The anchor origin.")

@@ -652,16 +652,14 @@ public final class osb {
             private Commands() {}
 
             /** Calls any helper by name with a raw input object. */
-            public static Object call(String name, Map<String, Object> input) throws ApiException {
+            public static List<StoryboardCommand> call(String name, Map<String, Object> input)
+                    throws ApiException {
                 return Helpers.commands(new HelperRequest().name(name).input(input)).getValue();
             }
 
             private static List<StoryboardCommand> commands(String name, Map<String, Object> input)
                     throws ApiException {
-                return JSON.getGson()
-                        .fromJson(
-                                JSON.getGson().toJson(call(name, input)),
-                                new TypeToken<List<StoryboardCommand>>() {}.getType());
+                return call(name, input);
             }
 
             private static String kind(StoryboardCommandKind kind) {

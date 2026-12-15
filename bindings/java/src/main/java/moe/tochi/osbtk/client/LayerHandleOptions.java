@@ -12,7 +12,9 @@ public final class LayerHandleOptions {
      */
     public final String name;
     /**
-     * The `osbLayer` value.
+     * The standard osu! layer to assign when creating a custom layer. When
+     * omitted, standard layer names keep their matching layer and custom
+     * names default to `Foreground`.
      */
     public final OsbLayer osbLayer;
 
@@ -46,7 +48,9 @@ public final class LayerHandleOptions {
         }
 
         /**
-         * The `osbLayer` value.
+         * The standard osu! layer to assign when creating a custom layer. When
+         * omitted, standard layer names keep their matching layer and custom
+         * names default to `Foreground`.
          */
         public Builder osbLayer(OsbLayer value) {
             this.osbLayer = value;

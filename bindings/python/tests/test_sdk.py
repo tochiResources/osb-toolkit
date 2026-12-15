@@ -588,11 +588,11 @@ class SdkTests(unittest.TestCase):
             },
         ]
         shifted = osb.storyboarding.Commands.shift_commands(commands, 50.0)
-        self.assertEqual(shifted[0]["startTime"], 50.0)
+        self.assertEqual(shifted[0].start_time, 50.0)
 
         selected = osb.storyboarding.Commands.select_commands(commands, start=150.0)
         self.assertEqual(len(selected), 1)
-        self.assertEqual(selected[0]["startTime"], 200.0)
+        self.assertEqual(selected[0].start_time, 200.0)
 
         merged = osb.storyboarding.Commands.merge_commands(commands)
         self.assertEqual(len(merged), 2)

@@ -19,7 +19,7 @@ import (
 // checks if the CommandAlignCommandsRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommandAlignCommandsRequest{}
 
-// CommandAlignCommandsRequest A `Command.alignCommands` request.
+// CommandAlignCommandsRequest Snap command times to a beat grid and quantize scalar values to a step.
 type CommandAlignCommandsRequest struct {
 	// The beat duration.
 	Beat NullableFloat64 `json:"beat,omitempty"`

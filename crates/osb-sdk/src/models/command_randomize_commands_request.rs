@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// CommandRandomizeCommandsRequest : A `Command.randomizeCommands` request.
+/// CommandRandomizeCommandsRequest : Add seeded jitter to command endpoint values within a range.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandRandomizeCommandsRequest {
     /// The input commands.
@@ -44,7 +44,7 @@ pub struct CommandRandomizeCommandsRequest {
 }
 
 impl CommandRandomizeCommandsRequest {
-    /// A `Command.randomizeCommands` request.
+    /// Add seeded jitter to command endpoint values within a range.
     pub fn new(commands: Vec<models::StoryboardCommand>) -> CommandRandomizeCommandsRequest {
         CommandRandomizeCommandsRequest {
             commands,
