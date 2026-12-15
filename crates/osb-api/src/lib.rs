@@ -74,8 +74,9 @@ pub use object3d::{
     UpAxis,
 };
 pub use optimize::{
-    OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
-    OptimizeResult, OptimizeStats, OptimizeStoryboardRequest,
+    ExportOsbRequest, ExportSettingsInput, ExportStoryboardRequest, OptimizeOptionsInput,
+    OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult,
+    OptimizeStats, OptimizeStoryboardRequest,
 };
 pub use osb_runtime::mapset::OszManifest;
 pub use request::{
@@ -84,11 +85,12 @@ pub use request::{
     CurveSampleRequest, EasingValueRequest, FftFrequencyRequest, FftRequest,
     GeneratorContextRequest, GetFftRequest, GetOriginVectorRequest, HandleRequest,
     InScreenBoundsRequest, LayerHandleRequest, RandomIntRequest, RandomRequest, RandomSeedRequest,
-    SampleExcludeRequest, SampleHandleRequest, Scene3dGenerateRequest, SegmentAddIndexRequest,
-    SegmentChangePositionRequest, SegmentRequest, SegmentReverseDepthRequest, SimplifyRequest,
-    SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
-    SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, StartLoopGroupRequest,
-    StartTriggerGroupRequest, TextRequest, TimeRequest,
+    SampleExcludeRequest, SampleHandleRequest, SampleWriteOsbRequest, Scene3dGenerateRequest,
+    SegmentAddIndexRequest, SegmentChangePositionRequest, SegmentRequest,
+    SegmentReverseDepthRequest, SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest,
+    SpriteClearRequest, SpriteExcludeRequest, SpriteInitialStateRequest, SpriteNameRequest,
+    SpriteTimeRequest, SpriteWriteOsbRequest, StartLoopGroupRequest, StartTriggerGroupRequest,
+    TextRequest, TimeRequest,
 };
 pub use response::{
     AudioDurationResult, BitmapInfo, BoolResult, EasingResult, ErrorResult, FftResult,

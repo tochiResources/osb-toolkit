@@ -1,0 +1,47 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.ExportSettingsInput;
+import java.util.List;
+
+/**
+ * A direct `.osb` export request from raw text.
+ */
+public final class ExportOsbOptions {
+    /**
+     * Optional writer/export settings.
+     */
+    public final ExportSettingsInput export;
+    /**
+     * The `.osb` storyboard text to re-export.
+     */
+    public final String text;
+
+    private ExportOsbOptions(Builder builder) {
+        this.export = builder.export;
+        this.text = builder.text;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private ExportSettingsInput export;
+        private String text;
+
+        public Builder export(ExportSettingsInput value) {
+            this.export = value;
+            return this;
+        }
+
+        public Builder text(String value) {
+            this.text = value;
+            return this;
+        }
+
+        public ExportOsbOptions build() {
+            java.util.Objects.requireNonNull(text, "text");
+            return new ExportOsbOptions(this);
+        }
+    }
+}

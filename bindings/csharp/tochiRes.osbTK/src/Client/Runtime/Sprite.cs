@@ -579,6 +579,28 @@ public class Sprite
     /// <returns>The sprite's command time span</returns>
     public Model.TimeRangeResult TimeRange() => api.TimeRange(new Model.HandleRequest(this.layer, this.sprite));
 
+    /// <summary>
+    /// Write one sprite to its `.osb` text form with writer settings.
+    /// </summary>
+    /// <returns>The sprite's `.osb` text</returns>
+    public string WriteOsb() =>
+        this.WriteOsb(new SpriteWriteOsbOptions {  });
+
+    /// <summary>
+    /// Write one sprite to its `.osb` text form with writer settings.
+    /// </summary>
+    /// <param name="Export">Optional writer/export settings.</param>
+    /// <returns>The sprite's `.osb` text</returns>
+    public string WriteOsb(Model.ExportSettingsInput Export) =>
+        this.WriteOsb(new SpriteWriteOsbOptions { Export = Export });
+
+    /// <summary>
+    /// Write one sprite to its `.osb` text form with writer settings.
+    /// </summary>
+    /// <param name="options">Write one sprite to its `.osb` text form with writer settings.</param>
+    /// <returns>The sprite's `.osb` text</returns>
+    public string WriteOsb(SpriteWriteOsbOptions options) => api.WriteOsb(new Model.SpriteWriteOsbRequest(options.Export, this.layer, this.sprite)).Value;
+
     public Sprite MoveX(Easing easing, double startTime, double endTime, double start, double end)
     {
         Command("moveX", startTime, endTime, easing, start, end);

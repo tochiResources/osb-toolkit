@@ -263,3 +263,19 @@ A sprite handle pair plus a sample time.
 ```ts
 timeRange(): TimeRangeResult
 ```
+
+### `writeOsb`
+
+```ts
+writeOsb(): string
+writeOsb(export: ExportSettingsInput | null): string
+writeOsb(options: SpriteWriteOsbOptions): string
+```
+
+**Options — `SpriteWriteOsbOptions`**
+
+Write one sprite to its `.osb` text form with writer settings.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `export` | `ExportSettingsInput | null` | no | Optional writer/export settings. |

@@ -427,6 +427,8 @@ pub struct OptimizeOptions {
     pub options: models::OptimizeOptionsInput,
     /// The `.osb` storyboard text.
     pub text: String,
+    /// Optional writer/export settings for the optimized `.osb` text.
+    pub export: Option<models::ExportSettingsInput>,
 }
 
 /// An `.osu` optimization request.
@@ -443,6 +445,8 @@ pub struct OptimizeStoryboardOptions {
     pub options: models::OptimizeOptionsInput,
     /// The storyboard model (`Generator.storyboard` shape).
     pub storyboard: models::Storyboard,
+    /// Optional writer/export settings for the optimized `.osb` text.
+    pub export: Option<models::ExportSettingsInput>,
 }
 
 /// An `.osz` export request.

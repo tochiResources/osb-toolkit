@@ -42,9 +42,10 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="OptimizeStoryboardRequest" /> class.
         /// </summary>
+        /// <param name="export">Optional writer/export settings for the optimized &#x60;.osb&#x60; text..</param>
         /// <param name="options">The optimization options. (required).</param>
         /// <param name="storyboard">The storyboard model (&#x60;Generator.storyboard&#x60; shape). (required).</param>
-        public OptimizeStoryboardRequest(OptimizeOptionsInput options = default, Storyboard storyboard = default)
+        public OptimizeStoryboardRequest(ExportSettingsInput export = default, OptimizeOptionsInput options = default, Storyboard storyboard = default)
         {
             // to ensure "options" is required (not null)
             if (options == null)
@@ -58,7 +59,15 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("storyboard is a required property for OptimizeStoryboardRequest and cannot be null");
             }
             this.Storyboard = storyboard;
+            this.Export = export;
         }
+
+        /// <summary>
+        /// Optional writer/export settings for the optimized &#x60;.osb&#x60; text.
+        /// </summary>
+        /// <value>Optional writer/export settings for the optimized &#x60;.osb&#x60; text.</value>
+        [DataMember(Name = "export", EmitDefaultValue = true)]
+        public ExportSettingsInput Export { get; set; }
 
         /// <summary>
         /// The optimization options.
@@ -82,6 +91,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptimizeStoryboardRequest {\n");
+            sb.Append("  Export: ").Append(Export).Append("\n");
             sb.Append("  Options: ").Append(Options).Append("\n");
             sb.Append("  Storyboard: ").Append(Storyboard).Append("\n");
             sb.Append("}\n");

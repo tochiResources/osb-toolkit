@@ -22,6 +22,42 @@ func IsOptimize(value any) bool {
 	return ok
 }
 
+// ExportOsb: A direct `.osb` export request from raw text.
+//
+// ctx: The request context.
+// options: A direct `.osb` export request from raw text.
+//
+// returns: The exported `.osb` text
+func (c *Optimize) ExportOsb(ctx context.Context, options clean.ExportOsbOptions) (string, *http.Response, error) {
+	body := osbtk.NewExportOsbRequest(options.Text)
+	if options.Export != nil {
+		body.SetExport(*options.Export)
+	}
+	value, resp, err := c.api.ExportOsb(ctx).ExportOsbRequest(*body).Execute()
+	if err != nil {
+		return "", resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ExportStoryboard: A direct `.osb` export request from a storyboard model.
+//
+// ctx: The request context.
+// options: A direct `.osb` export request from a storyboard model.
+//
+// returns: The exported `.osb` text
+func (c *Optimize) ExportStoryboard(ctx context.Context, options clean.ExportStoryboardOptions) (string, *http.Response, error) {
+	body := osbtk.NewExportStoryboardRequest(options.Storyboard)
+	if options.Export != nil {
+		body.SetExport(*options.Export)
+	}
+	value, resp, err := c.api.ExportStoryboard(ctx).ExportStoryboardRequest(*body).Execute()
+	if err != nil {
+		return "", resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // OptimizeOsb: An `.osb` optimization request.
 //
 // ctx: The request context.
@@ -30,6 +66,9 @@ func IsOptimize(value any) bool {
 // returns: The optimized `.osb` text and stats
 func (c *Optimize) OptimizeOsb(ctx context.Context, options clean.OptimizeOptions) (*osbtk.OptimizeResult, *http.Response, error) {
 	body := osbtk.NewOptimizeRequest(options.Options, options.Text)
+	if options.Export != nil {
+		body.SetExport(*options.Export)
+	}
 	return c.api.OptimizeOsb(ctx).OptimizeRequest(*body).Execute()
 }
 
@@ -52,5 +91,8 @@ func (c *Optimize) OptimizeOsu(ctx context.Context, options clean.OptimizeOsuOpt
 // returns: The optimized `.osb` text and stats
 func (c *Optimize) OptimizeStoryboard(ctx context.Context, options clean.OptimizeStoryboardOptions) (*osbtk.OptimizeResult, *http.Response, error) {
 	body := osbtk.NewOptimizeStoryboardRequest(options.Options, options.Storyboard)
+	if options.Export != nil {
+		body.SetExport(*options.Export)
+	}
 	return c.api.OptimizeStoryboard(ctx).OptimizeStoryboardRequest(*body).Execute()
 }

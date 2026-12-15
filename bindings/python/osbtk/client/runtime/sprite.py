@@ -6,6 +6,7 @@ from ...models.color4 import Color4
 from ...models.command_request import CommandRequest
 from ...models.command_value import CommandValue
 from ...models.easing import Easing
+from ...models.export_settings_input import ExportSettingsInput
 from ...models.handle_request import HandleRequest
 from ...models.osb_origin import OsbOrigin
 from ...models.parameter_type import ParameterType
@@ -20,12 +21,13 @@ from ...models.sprite_initial_state_request import SpriteInitialStateRequest
 from ...models.sprite_name_request import SpriteNameRequest
 from ...models.sprite_state import SpriteState
 from ...models.sprite_time_request import SpriteTimeRequest
+from ...models.sprite_write_osb_request import SpriteWriteOsbRequest
 from ...models.start_loop_group_request import StartLoopGroupRequest
 from ...models.start_trigger_group_request import StartTriggerGroupRequest
 from ...models.storyboard_command_kind import StoryboardCommandKind
 from ...models.time_range_result import TimeRangeResult
 from ...models.vector2 import Vector2
-from ..options import CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteTimeOptions, StartLoopGroupOptions, StartTriggerGroupOptions, to_kwargs
+from ..options import CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -901,6 +903,48 @@ class Sprite:
             The sprite's command time span
         """
         return self._api.time_range(HandleRequest(layer=self._layer, sprite=self._sprite))
+
+    @overload
+    def write_osb(self) -> str:
+        """Write one sprite to its `.osb` text form with writer settings.
+
+        Returns:
+            The sprite's `.osb` text
+        """
+        ...
+
+    @overload
+    def write_osb(self, export: Optional[ExportSettingsInput]) -> str:
+        """Write one sprite to its `.osb` text form with writer settings.
+
+        Args:
+            export: Optional writer/export settings.
+
+        Returns:
+            The sprite's `.osb` text
+        """
+        ...
+
+    @overload
+    def write_osb(self, options: SpriteWriteOsbOptions) -> str:
+        """Write one sprite to its `.osb` text form with writer settings.
+
+        Args:
+            options: Write one sprite to its `.osb` text form with writer settings.
+
+        Returns:
+            The sprite's `.osb` text
+        """
+        ...
+
+    def write_osb(self, *args: object, **kwargs: object) -> str:
+        """Write one sprite to its `.osb` text form with writer settings.
+
+        Returns:
+            The sprite's `.osb` text
+        """
+        options = args[0] if args and isinstance(args[0], SpriteWriteOsbOptions) else SpriteWriteOsbOptions(*args, **kwargs)
+        return self._api.write_osb(SpriteWriteOsbRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
 
     def move_x(self, *args: object) -> None:
         if isinstance(args[0], Easing):

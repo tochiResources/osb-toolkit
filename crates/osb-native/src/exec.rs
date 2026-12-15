@@ -8,15 +8,16 @@ use osb_api::{
     ArcRequest, Beatmap, BeatmapTimeRequest, BoolResult, BooleanRequest, ContourListResult,
     ControlPoint, ControlPointValueRequest, ControlPointsResult, CurveDistanceRequest, CurveKind,
     CurveOffsetRequest, CurvePointRequest, CurveRequest, CurveSampleRequest, CurveSpec,
-    DifficultyRangeRequest, EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsuRequest,
-    ExportOsuResult, ExtractAudioRequest, ExtractFramesRequest, FftResult, FitRequest, FitResult,
-    GetOriginVectorRequest, HitObjectsResult, ImageProcessRequest, InScreenBoundsRequest,
-    LineIntersectRequest, OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult,
-    OptimizeOsuStats, OptimizeRequest, OptimizeResult, OptimizeStoryboardRequest,
-    OptionalControlPointResult, OptionalPointResult, OszExportRequest, OszImportRequest,
-    ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest, ScalarResult,
-    SimplifyRequest, StoryboardVideoRequest, StrokeRequest, TimingPointsResult, TimingTick,
-    TimingTickRequest, TimingTicksResult, VersionResult,
+    DifficultyRangeRequest, EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsbRequest,
+    ExportOsuRequest, ExportOsuResult, ExportStoryboardRequest, ExtractAudioRequest,
+    ExtractFramesRequest, FftResult, FitRequest, FitResult, GetOriginVectorRequest,
+    HitObjectsResult, ImageProcessRequest, InScreenBoundsRequest, LineIntersectRequest,
+    OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
+    OptimizeResult, OptimizeStoryboardRequest, OptionalControlPointResult, OptionalPointResult,
+    OszExportRequest, OszImportRequest, ParseOsbResult, PathRequest, PointListResult,
+    RenderShapesRequest, ScalarResult, SimplifyRequest, StoryboardVideoRequest, StringResult,
+    StrokeRequest, TimingPointsResult, TimingTick, TimingTickRequest, TimingTicksResult,
+    VersionResult,
 };
 use osb_core::curve::{Curve, Vec2};
 use osb_runtime::audio::AudioBuffer;
@@ -144,6 +145,8 @@ pub fn exec(request: &str) -> String {
         "ControlPoint.isInherited" => control_point_is_inherited(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
         "Optimize.optimizeStoryboard" => optimize_storyboard_op(&value),
+        "Optimize.exportOsb" => export_osb_op(&value),
+        "Optimize.exportStoryboard" => export_storyboard_model_op(&value),
         "Optimize.optimizeOsu" => optimize_osu_op(&value),
         "Image.info" => image_info_op(&value),
         "Image.process" => image_process_op(&value),
@@ -786,11 +789,16 @@ fn optimize_osb_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
+    let export = request
+        .export
+        .as_ref()
+        .map(|settings| settings.to_runtime())
+        .unwrap_or_default();
     let mut storyboard = Storyboard::new();
     osb_runtime::storyboarding::import_osb(&mut storyboard, &request.text);
     let options = optimize_options(&request.options);
     let stats = osb_runtime::optimize::optimize_storyboard(&mut storyboard, &options);
-    let osb = osb_runtime::optimize::export_osb(&storyboard);
+    let osb = osb_runtime::optimize::export_osb_with_settings(&storyboard, &export);
     to_json(&OptimizeResult { osb, stats })
 }
 
@@ -799,11 +807,49 @@ fn optimize_storyboard_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
+    let export = request
+        .export
+        .as_ref()
+        .map(|settings| settings.to_runtime())
+        .unwrap_or_default();
     let mut storyboard = request.storyboard.to_runtime();
     let options = optimize_options(&request.options);
     let stats = osb_runtime::optimize::optimize_storyboard(&mut storyboard, &options);
-    let osb = osb_runtime::optimize::export_osb(&storyboard);
+    let osb = osb_runtime::optimize::export_osb_with_settings(&storyboard, &export);
     to_json(&OptimizeResult { osb, stats })
+}
+
+fn export_osb_op(value: &Value) -> String {
+    let request: ExportOsbRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let export = request
+        .export
+        .as_ref()
+        .map(|settings| settings.to_runtime())
+        .unwrap_or_default();
+    let mut storyboard = Storyboard::new();
+    osb_runtime::storyboarding::import_osb(&mut storyboard, &request.text);
+    to_json(&StringResult {
+        value: osb_runtime::optimize::export_osb_with_settings(&storyboard, &export),
+    })
+}
+
+fn export_storyboard_model_op(value: &Value) -> String {
+    let request: ExportStoryboardRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let export = request
+        .export
+        .as_ref()
+        .map(|settings| settings.to_runtime())
+        .unwrap_or_default();
+    let storyboard = request.storyboard.to_runtime();
+    to_json(&StringResult {
+        value: osb_runtime::optimize::export_osb_with_settings(&storyboard, &export),
+    })
 }
 
 fn optimize_options(options: &OptimizeOptionsInput) -> osb_runtime::optimize::OptimizeOptions {
@@ -1667,5 +1713,39 @@ mod tests {
         );
         let opacity: Value = serde_json::from_str(&opacity).unwrap();
         assert!((opacity["value"].as_f64().unwrap() - 1.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn exports_osb_with_writer_settings_and_direct_model_ops() {
+        let text = "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",10.26,40.74\n M,0,0,100.4,10.55,20.45,30.25,40.75\n";
+        let request = serde_json::json!({
+            "op": "Optimize.exportOsb",
+            "text": text,
+            "export": {
+                "useFloatForMove": false,
+                "useFloatForTime": false,
+                "numberPrecision": 1
+            }
+        })
+        .to_string();
+        let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+        let osb = value["value"].as_str().unwrap();
+        assert!(
+            osb.contains("Sprite,Foreground,Centre,\"sb/dot.png\",10.3,40.7"),
+            "{osb}"
+        );
+        assert!(osb.contains("M,0,0,100,11,20,30,41"), "{osb}");
+
+        let optimized = serde_json::json!({
+            "op": "Optimize.optimizeOsb",
+            "text": text,
+            "options": { "deduplicate": true },
+            "export": { "numberFormat": "F2", "useFloatForTime": false }
+        })
+        .to_string();
+        let value: Value = serde_json::from_str(&exec(&optimized)).unwrap();
+        let osb = value["osb"].as_str().unwrap();
+        assert!(osb.contains("10.26,40.74"), "{osb}");
+        assert!(osb.contains("M,0,0,100,10.55,20.45,30.25,40.75"), "{osb}");
     }
 }

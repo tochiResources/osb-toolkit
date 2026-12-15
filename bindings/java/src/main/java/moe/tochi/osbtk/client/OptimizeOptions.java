@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.ExportSettingsInput;
 import moe.tochi.osbtk.model.OptimizeOptionsInput;
 import java.util.List;
 
@@ -7,6 +8,10 @@ import java.util.List;
  * An `.osb` optimization request.
  */
 public final class OptimizeOptions {
+    /**
+     * Optional writer/export settings for the optimized `.osb` text.
+     */
+    public final ExportSettingsInput export;
     /**
      * The optimization options.
      */
@@ -17,6 +22,7 @@ public final class OptimizeOptions {
     public final String text;
 
     private OptimizeOptions(Builder builder) {
+        this.export = builder.export;
         this.options = builder.options;
         this.text = builder.text;
     }
@@ -26,8 +32,14 @@ public final class OptimizeOptions {
     }
 
     public static final class Builder {
+        private ExportSettingsInput export;
         private OptimizeOptionsInput options;
         private String text;
+
+        public Builder export(ExportSettingsInput value) {
+            this.export = value;
+            return this;
+        }
 
         public Builder options(OptimizeOptionsInput value) {
             this.options = value;

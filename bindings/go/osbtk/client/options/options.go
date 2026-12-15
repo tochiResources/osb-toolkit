@@ -439,10 +439,26 @@ type EncodeVideoOptions struct {
 	PixelFormat *string
 }
 
+// A direct `.osb` export request from raw text.
+type ExportOsbOptions struct {
+	// Optional writer/export settings.
+	Export *osbtk.ExportSettingsInput
+	// The `.osb` storyboard text to re-export.
+	Text string
+}
+
 // A request to export a beatmap as `.osu` text.
 type ExportOsuOptions struct {
 	// The beatmap to serialize.
 	Beatmap osbtk.Beatmap
+}
+
+// A direct `.osb` export request from a storyboard model.
+type ExportStoryboardOptions struct {
+	// Optional writer/export settings.
+	Export *osbtk.ExportSettingsInput
+	// The storyboard model to export.
+	Storyboard osbtk.Storyboard
 }
 
 // An audio-extraction request (media -> audio file).
@@ -891,6 +907,8 @@ type OptimizeOsuOptions struct {
 
 // An `.osb` optimization request.
 type OptimizeOptions struct {
+	// Optional writer/export settings for the optimized `.osb` text.
+	Export *osbtk.ExportSettingsInput
 	// The optimization options.
 	Options osbtk.OptimizeOptionsInput
 	// The `.osb` storyboard text.
@@ -899,6 +917,8 @@ type OptimizeOptions struct {
 
 // A live-model optimization/export request.
 type OptimizeStoryboardOptions struct {
+	// Optional writer/export settings for the optimized `.osb` text.
+	Export *osbtk.ExportSettingsInput
 	// The optimization options.
 	Options osbtk.OptimizeOptionsInput
 	// The storyboard model (`Generator.storyboard` shape).
@@ -1013,6 +1033,12 @@ type RenderShapesOptions struct {
 type SampleExcludeOptions struct {
 	// Whether the sample is excluded from output.
 	Exclude bool
+}
+
+// Write one sample to its `.osb` text line with writer settings.
+type SampleWriteOsbOptions struct {
+	// Optional writer/export settings.
+	Export *osbtk.ExportSettingsInput
 }
 
 // A `Scene2d.addChild` request: append a node to a scene's root.
@@ -1227,6 +1253,12 @@ type SpriteNameOptions struct {
 type SpriteTimeOptions struct {
 	// The sample time in milliseconds.
 	Time float64
+}
+
+// Write one sprite to its `.osb` text form with writer settings.
+type SpriteWriteOsbOptions struct {
+	// Optional writer/export settings.
+	Export *osbtk.ExportSettingsInput
 }
 
 // Start a loop group.

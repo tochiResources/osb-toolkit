@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from ...api.sample_api import SampleAPI
 from ...models.create_sample_request import CreateSampleRequest
+from ...models.export_settings_input import ExportSettingsInput
 from ...models.sample_exclude_request import SampleExcludeRequest
 from ...models.sample_handle_request import SampleHandleRequest
 from ...models.sample_info import SampleInfo
-from ..options import CreateSampleOptions, SampleExcludeOptions, to_kwargs
+from ...models.sample_write_osb_request import SampleWriteOsbRequest
+from ..options import CreateSampleOptions, SampleExcludeOptions, SampleWriteOsbOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -123,3 +125,45 @@ class Sample:
         """
         options = args[0] if args and isinstance(args[0], SampleExcludeOptions) else SampleExcludeOptions(*args, **kwargs)
         self._api.set_exclude(SampleExcludeRequest(**to_kwargs(options)))
+
+    @overload
+    def write_osb(self) -> str:
+        """Write one sample to its `.osb` text line with writer settings.
+
+        Returns:
+            The sample's `.osb` line
+        """
+        ...
+
+    @overload
+    def write_osb(self, export: Optional[ExportSettingsInput]) -> str:
+        """Write one sample to its `.osb` text line with writer settings.
+
+        Args:
+            export: Optional writer/export settings.
+
+        Returns:
+            The sample's `.osb` line
+        """
+        ...
+
+    @overload
+    def write_osb(self, options: SampleWriteOsbOptions) -> str:
+        """Write one sample to its `.osb` text line with writer settings.
+
+        Args:
+            options: Write one sample to its `.osb` text line with writer settings.
+
+        Returns:
+            The sample's `.osb` line
+        """
+        ...
+
+    def write_osb(self, *args: object, **kwargs: object) -> str:
+        """Write one sample to its `.osb` text line with writer settings.
+
+        Returns:
+            The sample's `.osb` line
+        """
+        options = args[0] if args and isinstance(args[0], SampleWriteOsbOptions) else SampleWriteOsbOptions(*args, **kwargs)
+        return self._api.write_osb(SampleWriteOsbRequest(**to_kwargs(options))).value

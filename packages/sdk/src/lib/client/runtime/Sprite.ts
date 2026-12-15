@@ -3,6 +3,7 @@ import type { Box2 } from '../../models/Box2';
 import type { Color4 } from '../../models/Color4';
 import type { CommandValue } from '../../models/CommandValue';
 import type { Easing } from '../../models/Easing';
+import type { ExportSettingsInput } from '../../models/ExportSettingsInput';
 import type { OsbOrigin } from '../../models/OsbOrigin';
 import type { ParameterType } from '../../models/ParameterType';
 import type { SpriteCommandStats } from '../../models/SpriteCommandStats';
@@ -12,8 +13,8 @@ import type { SpriteState } from '../../models/SpriteState';
 import type { StoryboardCommandKind } from '../../models/StoryboardCommandKind';
 import type { TimeRangeResult } from '../../models/TimeRangeResult';
 import type { Vector2 } from '../../models/Vector2';
-import type { CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteTimeOptions, StartLoopGroupOptions, StartTriggerGroupOptions } from '../options';
-import { isCommandOptions, isSpriteBoundsOptions, isSpriteClearCommandsOptions, isSpriteClearOptions, isSpriteExcludeOptions, isSpriteInitialStateOptions, isSpriteNameOptions, isSpriteTimeOptions, isStartLoopGroupOptions, isStartTriggerGroupOptions } from '../options';
+import type { CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions } from '../options';
+import { isCommandOptions, isSpriteBoundsOptions, isSpriteClearCommandsOptions, isSpriteClearOptions, isSpriteExcludeOptions, isSpriteInitialStateOptions, isSpriteNameOptions, isSpriteTimeOptions, isSpriteWriteOsbOptions, isStartLoopGroupOptions, isStartTriggerGroupOptions } from '../options';
 
 /**
  * The clean `Sprite` client.
@@ -676,6 +677,35 @@ export class Sprite {
      */
     async timeRange(): Promise<TimeRangeResult> {
         return this.api.timeRange({ layer: this.layer, sprite: this.sprite });
+    }
+
+    /**
+     * Write one sprite to its `.osb` text form with writer settings.
+     *
+     * @returns The sprite's `.osb` text
+     */
+    async writeOsb(): Promise<string>;
+    /**
+     * Write one sprite to its `.osb` text form with writer settings.
+     *
+     * @param _export Optional writer/export settings.
+     *
+     * @returns The sprite's `.osb` text
+     */
+    async writeOsb(_export: ExportSettingsInput | null): Promise<string>;
+    /**
+     * Write one sprite to its `.osb` text form with writer settings.
+     *
+     * @param options Write one sprite to its `.osb` text form with writer settings.
+     *
+     * @returns The sprite's `.osb` text
+     */
+    async writeOsb(options: SpriteWriteOsbOptions): Promise<string>;
+    async writeOsb(optionsOrExport?: SpriteWriteOsbOptions | ExportSettingsInput | null): Promise<string> {
+        const options: SpriteWriteOsbOptions = isSpriteWriteOsbOptions(optionsOrExport)
+            ? optionsOrExport
+            : ({ export: optionsOrExport } as SpriteWriteOsbOptions);
+        return (await this.api.writeOsb({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 
     async moveX(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;

@@ -960,6 +960,22 @@ public sealed class EncodeVideoOptions
 }
 
 /// <summary>
+/// A direct `.osb` export request from raw text.
+/// </summary>
+public sealed class ExportOsbOptions
+{
+    /// <summary>
+    /// Optional writer/export settings.
+    /// </summary>
+    public ExportSettingsInput Export { get; set; }
+
+    /// <summary>
+    /// The `.osb` storyboard text to re-export.
+    /// </summary>
+    public string Text { get; set; }
+}
+
+/// <summary>
 /// A request to export a beatmap as `.osu` text.
 /// </summary>
 public sealed class ExportOsuOptions
@@ -968,6 +984,22 @@ public sealed class ExportOsuOptions
     /// The beatmap to serialize.
     /// </summary>
     public Beatmap Beatmap { get; set; }
+}
+
+/// <summary>
+/// A direct `.osb` export request from a storyboard model.
+/// </summary>
+public sealed class ExportStoryboardOptions
+{
+    /// <summary>
+    /// Optional writer/export settings.
+    /// </summary>
+    public ExportSettingsInput Export { get; set; }
+
+    /// <summary>
+    /// The storyboard model to export.
+    /// </summary>
+    public Storyboard Storyboard { get; set; }
 }
 
 /// <summary>
@@ -1943,6 +1975,11 @@ public sealed class OptimizeOsuOptions
 public sealed class OptimizeOptions
 {
     /// <summary>
+    /// Optional writer/export settings for the optimized `.osb` text.
+    /// </summary>
+    public ExportSettingsInput Export { get; set; }
+
+    /// <summary>
     /// The optimization options.
     /// </summary>
     public OptimizeOptionsInput Options { get; set; }
@@ -1958,6 +1995,11 @@ public sealed class OptimizeOptions
 /// </summary>
 public sealed class OptimizeStoryboardOptions
 {
+    /// <summary>
+    /// Optional writer/export settings for the optimized `.osb` text.
+    /// </summary>
+    public ExportSettingsInput Export { get; set; }
+
     /// <summary>
     /// The optimization options.
     /// </summary>
@@ -2194,6 +2236,17 @@ public sealed class SampleExcludeOptions
     /// Whether the sample is excluded from output.
     /// </summary>
     public bool Exclude { get; set; }
+}
+
+/// <summary>
+/// Write one sample to its `.osb` text line with writer settings.
+/// </summary>
+public sealed class SampleWriteOsbOptions
+{
+    /// <summary>
+    /// Optional writer/export settings.
+    /// </summary>
+    public ExportSettingsInput Export { get; set; }
 }
 
 /// <summary>
@@ -2633,6 +2686,17 @@ public sealed class SpriteTimeOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+}
+
+/// <summary>
+/// Write one sprite to its `.osb` text form with writer settings.
+/// </summary>
+public sealed class SpriteWriteOsbOptions
+{
+    /// <summary>
+    /// Optional writer/export settings.
+    /// </summary>
+    public ExportSettingsInput Export { get; set; }
 }
 
 /// <summary>

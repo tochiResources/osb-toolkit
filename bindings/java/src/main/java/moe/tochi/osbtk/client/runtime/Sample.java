@@ -3,11 +3,14 @@ package moe.tochi.osbtk.client.runtime;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.SampleAPI;
 import moe.tochi.osbtk.model.CreateSampleRequest;
+import moe.tochi.osbtk.model.ExportSettingsInput;
 import moe.tochi.osbtk.model.SampleExcludeRequest;
 import moe.tochi.osbtk.model.SampleHandleRequest;
 import moe.tochi.osbtk.model.SampleInfo;
+import moe.tochi.osbtk.model.SampleWriteOsbRequest;
 import moe.tochi.osbtk.client.CreateSampleOptions;
 import moe.tochi.osbtk.client.SampleExcludeOptions;
+import moe.tochi.osbtk.client.SampleWriteOsbOptions;
 import java.util.List;
 
 /**
@@ -101,5 +104,39 @@ public final class Sample {
             .exclude(options.exclude)
             .layer(this.handle)
             .sample(this.handle));
+    }
+
+    /**
+     * Write one sample to its `.osb` text line with writer settings.
+     *
+     * @return The sample's `.osb` line
+     */
+    public String writeOsb() throws ApiException {
+        return writeOsb(SampleWriteOsbOptions.builder().build());
+    }
+
+    /**
+     * Write one sample to its `.osb` text line with writer settings.
+     *
+     * @param export Optional writer/export settings.
+     *
+     * @return The sample's `.osb` line
+     */
+    public String writeOsb(ExportSettingsInput export) throws ApiException {
+        return writeOsb(SampleWriteOsbOptions.builder().export(export).build());
+    }
+
+    /**
+     * Write one sample to its `.osb` text line with writer settings.
+     *
+     * @param options Write one sample to its `.osb` text line with writer settings.
+     *
+     * @return The sample's `.osb` line
+     */
+    public String writeOsb(SampleWriteOsbOptions options) throws ApiException {
+        return api.writeOsb(new SampleWriteOsbRequest()
+            .export(options.export)
+            .layer(this.handle)
+            .sample(this.handle)).getValue();
     }
 }

@@ -4903,6 +4903,66 @@
         }
       }
     },
+    "/bridge/Optimize.exportOsb": {
+      "post": {
+        "tags": [
+          "Optimize"
+        ],
+        "operationId": "Optimize.exportOsb",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportOsbRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The exported `.osb` text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Optimize.exportStoryboard": {
+      "post": {
+        "tags": [
+          "Optimize"
+        ],
+        "operationId": "Optimize.exportStoryboard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportStoryboardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The exported `.osb` text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Optimize.optimizeOsb": {
       "post": {
         "tags": [
@@ -8753,6 +8813,36 @@
         }
       }
     },
+    "/runtime/Sample.writeOsb": {
+      "post": {
+        "tags": [
+          "Sample"
+        ],
+        "operationId": "Sample.writeOsb",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SampleWriteOsbRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sample's `.osb` line",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/runtime/Sprite.clearAllCommands": {
       "post": {
         "tags": [
@@ -9226,6 +9316,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TimeRangeResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runtime/Sprite.writeOsb": {
+      "post": {
+        "tags": [
+          "Sprite"
+        ],
+        "operationId": "Sprite.writeOsb",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteWriteOsbRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sprite's `.osb` text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
                 }
               }
             }
@@ -12136,6 +12256,30 @@
           }
         }
       },
+      "ExportOsbRequest": {
+        "type": "object",
+        "description": "A direct `.osb` export request from raw text.",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "export": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExportSettingsInput",
+                "description": "Optional writer/export settings."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "type": "string",
+            "description": "The `.osb` storyboard text to re-export."
+          }
+        }
+      },
       "ExportOsuRequest": {
         "type": "object",
         "description": "A request to export a beatmap as `.osu` text.",
@@ -12159,6 +12303,73 @@
           "text": {
             "type": "string",
             "description": "The serialized `.osu` text."
+          }
+        }
+      },
+      "ExportSettingsInput": {
+        "type": "object",
+        "description": "Writer/export controls for `.osb` text output.",
+        "properties": {
+          "numberFormat": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional number format pattern (`F2` or `0.###`-style)."
+          },
+          "numberPrecision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Maximum decimal places for formatted numbers.",
+            "minimum": 0
+          },
+          "optimiseSprites": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Split sprites whose command count exceeds `commandSplitThreshold`\n(default `true`)."
+          },
+          "useFloatForMove": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Emit move coordinates as floats (`false` rounds them to integers)."
+          },
+          "useFloatForTime": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Emit command/sample times as floats (`false` truncates to whole ms)."
+          }
+        }
+      },
+      "ExportStoryboardRequest": {
+        "type": "object",
+        "description": "A direct `.osb` export request from a storyboard model.",
+        "required": [
+          "storyboard"
+        ],
+        "properties": {
+          "export": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExportSettingsInput",
+                "description": "Optional writer/export settings."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The storyboard model to export."
           }
         }
       },
@@ -15836,6 +16047,17 @@
           "options"
         ],
         "properties": {
+          "export": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExportSettingsInput",
+                "description": "Optional writer/export settings for the optimized `.osb` text."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "options": {
             "$ref": "#/components/schemas/OptimizeOptionsInput",
             "description": "The optimization options."
@@ -15940,6 +16162,17 @@
           "options"
         ],
         "properties": {
+          "export": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExportSettingsInput",
+                "description": "Optional writer/export settings for the optimized `.osb` text."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "options": {
             "$ref": "#/components/schemas/OptimizeOptionsInput",
             "description": "The optimization options."
@@ -16733,6 +16966,37 @@
           "Soft",
           "Drum"
         ]
+      },
+      "SampleWriteOsbRequest": {
+        "type": "object",
+        "description": "Write one sample to its `.osb` text line with writer settings.",
+        "required": [
+          "layer",
+          "sample"
+        ],
+        "properties": {
+          "export": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExportSettingsInput",
+                "description": "Optional writer/export settings."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "layer": {
+            "type": "integer",
+            "description": "The layer handle.",
+            "minimum": 0
+          },
+          "sample": {
+            "type": "integer",
+            "description": "The sample handle.",
+            "minimum": 0
+          }
+        }
       },
       "SamplesResult": {
         "type": "object",
@@ -18627,6 +18891,37 @@
             "type": "number",
             "format": "double",
             "description": "The sample time in milliseconds."
+          }
+        }
+      },
+      "SpriteWriteOsbRequest": {
+        "type": "object",
+        "description": "Write one sprite to its `.osb` text form with writer settings.",
+        "required": [
+          "layer",
+          "sprite"
+        ],
+        "properties": {
+          "export": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExportSettingsInput",
+                "description": "Optional writer/export settings."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "layer": {
+            "type": "integer",
+            "description": "The layer handle.",
+            "minimum": 0
+          },
+          "sprite": {
+            "type": "integer",
+            "description": "The sprite handle.",
+            "minimum": 0
           }
         }
       },

@@ -14,6 +14,16 @@
 
 import * as runtime from '../runtime';
 import {
+    type ExportOsbRequest,
+    ExportOsbRequestFromJSON,
+    ExportOsbRequestToJSON,
+} from '../models/ExportOsbRequest';
+import {
+    type ExportStoryboardRequest,
+    ExportStoryboardRequestFromJSON,
+    ExportStoryboardRequestToJSON,
+} from '../models/ExportStoryboardRequest';
+import {
     type OptimizeOsuRequest,
     OptimizeOsuRequestFromJSON,
     OptimizeOsuRequestToJSON,
@@ -38,6 +48,25 @@ import {
     OptimizeStoryboardRequestFromJSON,
     OptimizeStoryboardRequestToJSON,
 } from '../models/OptimizeStoryboardRequest';
+import {
+    type StringResult,
+    StringResultFromJSON,
+    StringResultToJSON,
+} from '../models/StringResult';
+
+export interface ApiOptimizeAPIExportOsbOperationRequest {
+    /**
+     * 
+     */
+    exportOsbRequest: ExportOsbRequest;
+}
+
+export interface ApiOptimizeAPIExportStoryboardOperationRequest {
+    /**
+     * 
+     */
+    exportStoryboardRequest: ExportStoryboardRequest;
+}
 
 export interface ApiOptimizeAPIOptimizeOsbRequest {
     /**
@@ -64,6 +93,96 @@ export interface ApiOptimizeAPIOptimizeStoryboardOperationRequest {
  * 
  */
 export class OptimizeAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for exportOsb without sending the request
+     */
+    protected async _exportOsbRequestOpts(requestParameters: ApiOptimizeAPIExportOsbOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['exportOsbRequest'] == null) {
+            throw new runtime.RequiredError(
+                'exportOsbRequest',
+                'Required parameter "exportOsbRequest" was null or undefined when calling exportOsb().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Optimize.exportOsb`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ExportOsbRequestToJSON(requestParameters['exportOsbRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _exportOsbRaw(requestParameters: ApiOptimizeAPIExportOsbOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
+        const requestOptions = await this._exportOsbRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async exportOsb(exportOsbRequest: ExportOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
+        const response = await this._exportOsbRaw({ exportOsbRequest: exportOsbRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for exportStoryboard without sending the request
+     */
+    protected async _exportStoryboardRequestOpts(requestParameters: ApiOptimizeAPIExportStoryboardOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['exportStoryboardRequest'] == null) {
+            throw new runtime.RequiredError(
+                'exportStoryboardRequest',
+                'Required parameter "exportStoryboardRequest" was null or undefined when calling exportStoryboard().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Optimize.exportStoryboard`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ExportStoryboardRequestToJSON(requestParameters['exportStoryboardRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _exportStoryboardRaw(requestParameters: ApiOptimizeAPIExportStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
+        const requestOptions = await this._exportStoryboardRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async exportStoryboard(exportStoryboardRequest: ExportStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
+        const response = await this._exportStoryboardRaw({ exportStoryboardRequest: exportStoryboardRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for optimizeOsb without sending the request

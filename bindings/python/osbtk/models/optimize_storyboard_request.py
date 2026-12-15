@@ -18,7 +18,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from osbtk.models.export_settings_input import ExportSettingsInput
 from osbtk.models.optimize_options_input import OptimizeOptionsInput
 from osbtk.models.storyboard import Storyboard
 from typing import Optional, Set
@@ -29,9 +30,10 @@ class OptimizeStoryboardRequest(BaseModel):
     """
     A live-model optimization/export request.
     """ # noqa: E501
+    export: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings for the optimized `.osb` text.")
     options: OptimizeOptionsInput = Field(description="The optimization options.")
     storyboard: Storyboard = Field(description="The storyboard model (`Generator.storyboard` shape).")
-    __properties: ClassVar[List[str]] = ["options", "storyboard"]
+    __properties: ClassVar[List[str]] = ["export", "options", "storyboard"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,12 +74,20 @@ class OptimizeStoryboardRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of export
+        if self.export:
+            _dict['export'] = self.export.to_dict()
         # override the default output from pydantic by calling `to_dict()` of options
         if self.options:
             _dict['options'] = self.options.to_dict()
         # override the default output from pydantic by calling `to_dict()` of storyboard
         if self.storyboard:
             _dict['storyboard'] = self.storyboard.to_dict()
+        # set to None if export (nullable) is None
+        # and model_fields_set contains the field
+        if self.export is None and "export" in self.model_fields_set:
+            _dict['export'] = None
+
         return _dict
 
     @classmethod
@@ -90,6 +100,7 @@ class OptimizeStoryboardRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "export": ExportSettingsInput.from_dict(obj["export"]) if obj.get("export") is not None else None,
             "options": OptimizeOptionsInput.from_dict(obj["options"]) if obj.get("options") is not None else None,
             "storyboard": Storyboard.from_dict(obj["storyboard"]) if obj.get("storyboard") is not None else None
         })

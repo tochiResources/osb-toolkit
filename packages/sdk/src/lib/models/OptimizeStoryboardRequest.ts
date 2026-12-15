@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ExportSettingsInput } from './ExportSettingsInput';
+import {
+    ExportSettingsInputFromJSON,
+    ExportSettingsInputFromJSONTyped,
+    ExportSettingsInputToJSON,
+    ExportSettingsInputToJSONTyped,
+} from './ExportSettingsInput';
 import type { OptimizeOptionsInput } from './OptimizeOptionsInput';
 import {
     OptimizeOptionsInputFromJSON,
@@ -34,6 +41,10 @@ import {
  * @interface OptimizeStoryboardRequest
  */
 export interface OptimizeStoryboardRequest {
+    /**
+     * Optional writer/export settings for the optimized `.osb` text.
+     */
+    _export?: ExportSettingsInput | null;
     /**
      * The optimization options.
      */
@@ -63,6 +74,7 @@ export function OptimizeStoryboardRequestFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
+        '_export': json['export'] === undefined ? undefined : json['export'] === null ? null : ExportSettingsInputFromJSON(json['export']),
         'options': OptimizeOptionsInputFromJSON(json['options']),
         'storyboard': StoryboardFromJSON(json['storyboard']),
     };
@@ -79,6 +91,7 @@ export function OptimizeStoryboardRequestToJSONTyped(value?: OptimizeStoryboardR
 
     return {
         
+        'export': ExportSettingsInputToJSON(value['_export']),
         'options': OptimizeOptionsInputToJSON(value['options']),
         'storyboard': StoryboardToJSON(value['storyboard']),
     };

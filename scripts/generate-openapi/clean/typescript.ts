@@ -124,6 +124,59 @@ function tsDoc(
   return `${lines.join('\n')}\n`;
 }
 
+const tsReserved = new Set([
+  'break',
+  'case',
+  'catch',
+  'class',
+  'const',
+  'continue',
+  'debugger',
+  'default',
+  'delete',
+  'do',
+  'else',
+  'enum',
+  'export',
+  'extends',
+  'false',
+  'finally',
+  'for',
+  'function',
+  'if',
+  'import',
+  'in',
+  'instanceof',
+  'new',
+  'null',
+  'return',
+  'super',
+  'switch',
+  'this',
+  'throw',
+  'true',
+  'try',
+  'typeof',
+  'var',
+  'void',
+  'while',
+  'with',
+  'yield',
+  'let',
+  'static',
+  'implements',
+  'interface',
+  'package',
+  'private',
+  'protected',
+  'public',
+  'await',
+]);
+
+function tsParamName(name: string): string {
+  return tsReserved.has(name) ? `_${name}` : name;
+}
+
 function tsApiMethodName(name: string): string {
   // OpenAPI Generator escapes the `boolean` operation method with a leading
   // underscore because it collides with the TypeScript primitive type.
@@ -223,10 +276,14 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   const firstVar = `optionsOr${pascal(first.name)}`;
   const implementation = [
     `${firstVar}?: ${option.name} | ${tsPropertyType(first)}`,
-    ...overload.slice(1).map(property => `${property.name}?: ${tsPropertyType(property)}`),
+    ...overload
+      .slice(1)
+      .map(property => `${tsParamName(property.name)}?: ${tsPropertyType(property)}`),
   ].join(', ');
   const fields = overload
-    .map(property => `${property.name}: ${property === first ? firstVar : property.name}`)
+    .map(
+      property => `${property.name}: ${property === first ? firstVar : tsParamName(property.name)}`
+    )
     .join(', ');
   const prelude = `        const options: ${option.name} = ${tsGuardName(option)}(${firstVar})\n            ? ${firstVar}\n            : ({ ${fields} } as ${option.name});`;
   const requiredCount = overload.filter(property => property.required).length;
@@ -235,14 +292,14 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   for (let arity = start; arity <= overload.length; arity++) {
     const subset = overload.slice(0, arity);
     const parameters = subset
-      .map(property => `${property.name}: ${tsPropertyType(property)}`)
+      .map(property => `${tsParamName(property.name)}: ${tsPropertyType(property)}`)
       .join(', ');
     const doc = tsDoc(
       tag,
       op,
       option,
       subset.map(property => ({
-        name: property.name,
+        name: tsParamName(property.name),
         description: parameterDescription(property),
       }))
     );

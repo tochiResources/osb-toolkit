@@ -33,6 +33,40 @@ namespace tochiRes.osbTK.Api
         /// 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportOsbRequest"></param>
+        /// <returns>StringResult</returns>
+        StringResult ExportOsb(ExportOsbRequest exportOsbRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportOsbRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportStoryboardRequest"></param>
+        /// <returns>StringResult</returns>
+        StringResult ExportStoryboard(ExportStoryboardRequest exportStoryboardRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportStoryboardRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeRequest"></param>
         /// <returns>OptimizeResult</returns>
         OptimizeResult OptimizeOsb(OptimizeRequest optimizeRequest);
@@ -89,6 +123,50 @@ namespace tochiRes.osbTK.Api
     public interface IOptimizeAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportOsbRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> ExportOsbAsync(ExportOsbRequest exportOsbRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportOsbRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> ExportStoryboardAsync(ExportStoryboardRequest exportStoryboardRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
         /// <summary>
         /// 
         /// </summary>
@@ -366,6 +444,240 @@ namespace tochiRes.osbTK.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportOsbRequest"></param>
+        /// <returns>StringResult</returns>
+        public StringResult ExportOsb(ExportOsbRequest exportOsbRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _ExportOsbWithHttpInfo(exportOsbRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportOsbRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _ExportOsbWithHttpInfo(ExportOsbRequest exportOsbRequest)
+        {
+            // verify the required parameter 'exportOsbRequest' is set
+            if (exportOsbRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'exportOsbRequest' when calling OptimizeAPI->ExportOsb");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = exportOsbRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/Optimize.exportOsb", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportOsb", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportOsbRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> ExportOsbAsync(ExportOsbRequest exportOsbRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _ExportOsbWithHttpInfoAsync(exportOsbRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportOsbRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _ExportOsbWithHttpInfoAsync(ExportOsbRequest exportOsbRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'exportOsbRequest' is set
+            if (exportOsbRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'exportOsbRequest' when calling OptimizeAPI->ExportOsb");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = exportOsbRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/Optimize.exportOsb", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportOsb", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportStoryboardRequest"></param>
+        /// <returns>StringResult</returns>
+        public StringResult ExportStoryboard(ExportStoryboardRequest exportStoryboardRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _ExportStoryboardWithHttpInfo(exportStoryboardRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportStoryboardRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _ExportStoryboardWithHttpInfo(ExportStoryboardRequest exportStoryboardRequest)
+        {
+            // verify the required parameter 'exportStoryboardRequest' is set
+            if (exportStoryboardRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'exportStoryboardRequest' when calling OptimizeAPI->ExportStoryboard");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = exportStoryboardRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/Optimize.exportStoryboard", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportStoryboard", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> ExportStoryboardAsync(ExportStoryboardRequest exportStoryboardRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _ExportStoryboardWithHttpInfoAsync(exportStoryboardRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="exportStoryboardRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _ExportStoryboardWithHttpInfoAsync(ExportStoryboardRequest exportStoryboardRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'exportStoryboardRequest' is set
+            if (exportStoryboardRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'exportStoryboardRequest' when calling OptimizeAPI->ExportStoryboard");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = exportStoryboardRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/Optimize.exportStoryboard", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExportStoryboard", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

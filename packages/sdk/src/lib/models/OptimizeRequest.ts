@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ExportSettingsInput } from './ExportSettingsInput';
+import {
+    ExportSettingsInputFromJSON,
+    ExportSettingsInputFromJSONTyped,
+    ExportSettingsInputToJSON,
+    ExportSettingsInputToJSONTyped,
+} from './ExportSettingsInput';
 import type { OptimizeOptionsInput } from './OptimizeOptionsInput';
 import {
     OptimizeOptionsInputFromJSON,
@@ -27,6 +34,10 @@ import {
  * @interface OptimizeRequest
  */
 export interface OptimizeRequest {
+    /**
+     * Optional writer/export settings for the optimized `.osb` text.
+     */
+    _export?: ExportSettingsInput | null;
     /**
      * The optimization options.
      */
@@ -56,6 +67,7 @@ export function OptimizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
+        '_export': json['export'] === undefined ? undefined : json['export'] === null ? null : ExportSettingsInputFromJSON(json['export']),
         'options': OptimizeOptionsInputFromJSON(json['options']),
         'text': json['text'],
     };
@@ -72,6 +84,7 @@ export function OptimizeRequestToJSONTyped(value?: OptimizeRequest | null, ignor
 
     return {
         
+        'export': ExportSettingsInputToJSON(value['_export']),
         'options': OptimizeOptionsInputToJSON(value['options']),
         'text': value['text'],
     };

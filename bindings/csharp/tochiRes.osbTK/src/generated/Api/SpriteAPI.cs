@@ -301,6 +301,23 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of TimeRangeResult</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteWriteOsbRequest"></param>
+        /// <returns>StringResult</returns>
+        StringResult WriteOsb(SpriteWriteOsbRequest spriteWriteOsbRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteWriteOsbRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -662,6 +679,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TimeRangeResult)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteWriteOsbRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> WriteOsbAsync(SpriteWriteOsbRequest spriteWriteOsbRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteWriteOsbRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -2741,6 +2780,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("TimeRange", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteWriteOsbRequest"></param>
+        /// <returns>StringResult</returns>
+        public StringResult WriteOsb(SpriteWriteOsbRequest spriteWriteOsbRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _WriteOsbWithHttpInfo(spriteWriteOsbRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteWriteOsbRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _WriteOsbWithHttpInfo(SpriteWriteOsbRequest spriteWriteOsbRequest)
+        {
+            // verify the required parameter 'spriteWriteOsbRequest' is set
+            if (spriteWriteOsbRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteWriteOsbRequest' when calling SpriteAPI->WriteOsb");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteWriteOsbRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/runtime/Sprite.writeOsb", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteOsb", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteWriteOsbRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> WriteOsbAsync(SpriteWriteOsbRequest spriteWriteOsbRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _WriteOsbWithHttpInfoAsync(spriteWriteOsbRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteWriteOsbRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _WriteOsbWithHttpInfoAsync(SpriteWriteOsbRequest spriteWriteOsbRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteWriteOsbRequest' is set
+            if (spriteWriteOsbRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteWriteOsbRequest' when calling SpriteAPI->WriteOsb");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteWriteOsbRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/runtime/Sprite.writeOsb", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteOsb", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

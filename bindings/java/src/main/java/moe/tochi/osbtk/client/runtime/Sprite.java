@@ -7,6 +7,7 @@ import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.CommandRequest;
 import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.ExportSettingsInput;
 import moe.tochi.osbtk.model.HandleRequest;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.ParameterType;
@@ -21,6 +22,7 @@ import moe.tochi.osbtk.model.SpriteInitialStateRequest;
 import moe.tochi.osbtk.model.SpriteNameRequest;
 import moe.tochi.osbtk.model.SpriteState;
 import moe.tochi.osbtk.model.SpriteTimeRequest;
+import moe.tochi.osbtk.model.SpriteWriteOsbRequest;
 import moe.tochi.osbtk.model.StartLoopGroupRequest;
 import moe.tochi.osbtk.model.StartTriggerGroupRequest;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
@@ -34,6 +36,7 @@ import moe.tochi.osbtk.client.SpriteExcludeOptions;
 import moe.tochi.osbtk.client.SpriteInitialStateOptions;
 import moe.tochi.osbtk.client.SpriteNameOptions;
 import moe.tochi.osbtk.client.SpriteTimeOptions;
+import moe.tochi.osbtk.client.SpriteWriteOsbOptions;
 import moe.tochi.osbtk.client.StartLoopGroupOptions;
 import moe.tochi.osbtk.client.StartTriggerGroupOptions;
 import moe.tochi.osbtk.model.Color4;
@@ -817,6 +820,40 @@ public final class Sprite {
         return api.timeRange(new HandleRequest()
             .layer(this.layer)
             .sprite(this.sprite));
+    }
+
+    /**
+     * Write one sprite to its `.osb` text form with writer settings.
+     *
+     * @return The sprite's `.osb` text
+     */
+    public String writeOsb() throws ApiException {
+        return writeOsb(SpriteWriteOsbOptions.builder().build());
+    }
+
+    /**
+     * Write one sprite to its `.osb` text form with writer settings.
+     *
+     * @param export Optional writer/export settings.
+     *
+     * @return The sprite's `.osb` text
+     */
+    public String writeOsb(ExportSettingsInput export) throws ApiException {
+        return writeOsb(SpriteWriteOsbOptions.builder().export(export).build());
+    }
+
+    /**
+     * Write one sprite to its `.osb` text form with writer settings.
+     *
+     * @param options Write one sprite to its `.osb` text form with writer settings.
+     *
+     * @return The sprite's `.osb` text
+     */
+    public String writeOsb(SpriteWriteOsbOptions options) throws ApiException {
+        return api.writeOsb(new SpriteWriteOsbRequest()
+            .export(options.export)
+            .layer(this.layer)
+            .sprite(this.sprite)).getValue();
     }
 
     public void moveX(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {

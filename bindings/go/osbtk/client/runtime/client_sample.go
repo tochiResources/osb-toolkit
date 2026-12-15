@@ -61,3 +61,21 @@ func (c *Sample) SetExclude(ctx context.Context, options clean.SampleExcludeOpti
 	_, resp, err := c.api.SetExclude(ctx).SampleExcludeRequest(*body).Execute()
 	return resp, err
 }
+
+// WriteOsb: Write one sample to its `.osb` text line with writer settings.
+//
+// ctx: The request context.
+// options: Write one sample to its `.osb` text line with writer settings.
+//
+// returns: The sample's `.osb` line
+func (c *Sample) WriteOsb(ctx context.Context, options clean.SampleWriteOsbOptions) (string, *http.Response, error) {
+	body := osbtk.NewSampleWriteOsbRequest(c.handle, c.handle)
+	if options.Export != nil {
+		body.SetExport(*options.Export)
+	}
+	value, resp, err := c.api.WriteOsb(ctx).SampleWriteOsbRequest(*body).Execute()
+	if err != nil {
+		return "", resp, err
+	}
+	return value.Value, resp, nil
+}

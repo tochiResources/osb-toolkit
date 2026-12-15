@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// OptimizeStoryboardRequest : A live-model optimization/export request.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OptimizeStoryboardRequest {
+    /// Optional writer/export settings for the optimized `.osb` text.
+    #[serde(
+        rename = "export",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub export: Option<Option<Box<models::ExportSettingsInput>>>,
     /// The optimization options.
     #[serde(rename = "options")]
     pub options: Box<models::OptimizeOptionsInput>,
@@ -29,6 +37,7 @@ impl OptimizeStoryboardRequest {
         storyboard: models::Storyboard,
     ) -> OptimizeStoryboardRequest {
         OptimizeStoryboardRequest {
+            export: None,
             options: Box::new(options),
             storyboard: Box::new(storyboard),
         }

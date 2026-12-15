@@ -86,4 +86,26 @@ public sealed class Sample
     {
         api.SetExclude(new Model.SampleExcludeRequest(options.Exclude, this.layer, this.sample));
     }
+
+    /// <summary>
+    /// Write one sample to its `.osb` text line with writer settings.
+    /// </summary>
+    /// <returns>The sample's `.osb` line</returns>
+    public string WriteOsb() =>
+        this.WriteOsb(new SampleWriteOsbOptions {  });
+
+    /// <summary>
+    /// Write one sample to its `.osb` text line with writer settings.
+    /// </summary>
+    /// <param name="Export">Optional writer/export settings.</param>
+    /// <returns>The sample's `.osb` line</returns>
+    public string WriteOsb(Model.ExportSettingsInput Export) =>
+        this.WriteOsb(new SampleWriteOsbOptions { Export = Export });
+
+    /// <summary>
+    /// Write one sample to its `.osb` text line with writer settings.
+    /// </summary>
+    /// <param name="options">Write one sample to its `.osb` text line with writer settings.</param>
+    /// <returns>The sample's `.osb` line</returns>
+    public string WriteOsb(SampleWriteOsbOptions options) => api.WriteOsb(new Model.SampleWriteOsbRequest(options.Export, this.layer, this.sample)).Value;
 }

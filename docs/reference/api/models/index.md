@@ -81,8 +81,11 @@
 - [EllipseRequest](./EllipseRequest.md)
 - [EncodeVideoRequest](./EncodeVideoRequest.md)
 - [ErrorResult](./ErrorResult.md)
+- [ExportOsbRequest](./ExportOsbRequest.md)
 - [ExportOsuRequest](./ExportOsuRequest.md)
 - [ExportOsuResult](./ExportOsuResult.md)
+- [ExportSettingsInput](./ExportSettingsInput.md)
+- [ExportStoryboardRequest](./ExportStoryboardRequest.md)
 - [ExtractAudioRequest](./ExtractAudioRequest.md)
 - [ExtractFramesRequest](./ExtractFramesRequest.md)
 - [FftFrequencyRequest](./FftFrequencyRequest.md)
@@ -214,6 +217,7 @@
 - [SampleHandle](./SampleHandle.md)
 - [SampleInfo](./SampleInfo.md)
 - [SampleSet](./SampleSet.md)
+- [SampleWriteOsbRequest](./SampleWriteOsbRequest.md)
 - [SamplesResult](./SamplesResult.md)
 - [ScalarResult](./ScalarResult.md)
 - [Scene2dAddChildRequest](./Scene2dAddChildRequest.md)
@@ -277,6 +281,7 @@
 - [SpriteProjectionInput_oneOf_3](./SpriteProjectionInput_oneOf_3.md)
 - [SpriteState](./SpriteState.md)
 - [SpriteTimeRequest](./SpriteTimeRequest.md)
+- [SpriteWriteOsbRequest](./SpriteWriteOsbRequest.md)
 - [SpritesResult](./SpritesResult.md)
 - [StartLoopGroupRequest](./StartLoopGroupRequest.md)
 - [StartTriggerGroupRequest](./StartTriggerGroupRequest.md)
@@ -363,7 +368,9 @@ directly (shown as `—`).
 | [`EasingValueRequest`](./EasingValueRequest.md) | `EasingValueOptions` | [`Core`](../core/Core.md) |
 | [`EllipseRequest`](./EllipseRequest.md) | `EllipseOptions` | [`Curve`](../core/Curve.md) |
 | [`EncodeVideoRequest`](./EncodeVideoRequest.md) | `EncodeVideoOptions` | [`Media`](../libraries/Media.md) |
+| [`ExportOsbRequest`](./ExportOsbRequest.md) | `ExportOsbOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`ExportOsuRequest`](./ExportOsuRequest.md) | `ExportOsuOptions` | [`Parsing`](../core/Parsing.md) |
+| [`ExportStoryboardRequest`](./ExportStoryboardRequest.md) | `ExportStoryboardOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`ExtractAudioRequest`](./ExtractAudioRequest.md) | `ExtractAudioOptions` | [`Media`](../libraries/Media.md) |
 | [`ExtractFramesRequest`](./ExtractFramesRequest.md) | `ExtractFramesOptions` | [`Media`](../libraries/Media.md) |
 | [`FftFrequencyRequest`](./FftFrequencyRequest.md) | `FftFrequencyOptions` | [`Audio`](../runtime/Audio.md), [`Generator`](../runtime/Generator.md) |
@@ -415,6 +422,7 @@ directly (shown as `—`).
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
 | [`SampleExcludeRequest`](./SampleExcludeRequest.md) | `SampleExcludeOptions` | [`Sample`](../runtime/Sample.md) |
 | [`SampleHandleRequest`](./SampleHandleRequest.md) | — | [`Sample`](../runtime/Sample.md) |
+| [`SampleWriteOsbRequest`](./SampleWriteOsbRequest.md) | `SampleWriteOsbOptions` | [`Sample`](../runtime/Sample.md) |
 | [`Scene2dAddChildRequest`](./Scene2dAddChildRequest.md) | `Scene2dAddChildOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dCreateNodeRequest`](./Scene2dCreateNodeRequest.md) | `Scene2dCreateNodeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dCreateSpriteRequest`](./Scene2dCreateSpriteRequest.md) | `Scene2dCreateSpriteOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Sprite2d`](../runtime/Sprite2d.md) |
@@ -440,6 +448,7 @@ directly (shown as `—`).
 | [`SpriteInitialStateRequest`](./SpriteInitialStateRequest.md) | `SpriteInitialStateOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`SpriteNameRequest`](./SpriteNameRequest.md) | `SpriteNameOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`SpriteTimeRequest`](./SpriteTimeRequest.md) | `SpriteTimeOptions` | [`Animation`](../runtime/Animation.md), [`Sprite`](../runtime/Sprite.md) |
+| [`SpriteWriteOsbRequest`](./SpriteWriteOsbRequest.md) | `SpriteWriteOsbOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`StartLoopGroupRequest`](./StartLoopGroupRequest.md) | `StartLoopGroupOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`StartTriggerGroupRequest`](./StartTriggerGroupRequest.md) | `StartTriggerGroupOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`StoryboardVideoRequest`](./StoryboardVideoRequest.md) | `StoryboardVideoOptions` | [`Media`](../libraries/Media.md) |

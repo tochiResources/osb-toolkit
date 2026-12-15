@@ -94,8 +94,11 @@ from osbtk.models.easing_value_request import EasingValueRequest
 from osbtk.models.ellipse_request import EllipseRequest
 from osbtk.models.encode_video_request import EncodeVideoRequest
 from osbtk.models.error_result import ErrorResult
+from osbtk.models.export_osb_request import ExportOsbRequest
 from osbtk.models.export_osu_request import ExportOsuRequest
 from osbtk.models.export_osu_result import ExportOsuResult
+from osbtk.models.export_settings_input import ExportSettingsInput
+from osbtk.models.export_storyboard_request import ExportStoryboardRequest
 from osbtk.models.extract_audio_request import ExtractAudioRequest
 from osbtk.models.extract_frames_request import ExtractFramesRequest
 from osbtk.models.fft_frequency_request import FftFrequencyRequest
@@ -227,6 +230,7 @@ from osbtk.models.sample_handle import SampleHandle
 from osbtk.models.sample_handle_request import SampleHandleRequest
 from osbtk.models.sample_info import SampleInfo
 from osbtk.models.sample_set import SampleSet
+from osbtk.models.sample_write_osb_request import SampleWriteOsbRequest
 from osbtk.models.samples_result import SamplesResult
 from osbtk.models.scalar_result import ScalarResult
 from osbtk.models.scene2d_add_child_request import Scene2dAddChildRequest
@@ -290,6 +294,7 @@ from osbtk.models.sprite_projection_input_one_of2 import SpriteProjectionInputOn
 from osbtk.models.sprite_projection_input_one_of3 import SpriteProjectionInputOneOf3
 from osbtk.models.sprite_state import SpriteState
 from osbtk.models.sprite_time_request import SpriteTimeRequest
+from osbtk.models.sprite_write_osb_request import SpriteWriteOsbRequest
 from osbtk.models.sprites_result import SpritesResult
 from osbtk.models.start_loop_group_request import StartLoopGroupRequest
 from osbtk.models.start_trigger_group_request import StartTriggerGroupRequest

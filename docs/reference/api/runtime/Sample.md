@@ -46,3 +46,19 @@ Set a sample's excluded flag.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `exclude` | `boolean` | yes | Whether the sample is excluded from output. |
+
+### `writeOsb`
+
+```ts
+writeOsb(): string
+writeOsb(export: ExportSettingsInput | null): string
+writeOsb(options: SampleWriteOsbOptions): string
+```
+
+**Options — `SampleWriteOsbOptions`**
+
+Write one sample to its `.osb` text line with writer settings.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `export` | `ExportSettingsInput | null` | no | Optional writer/export settings. |

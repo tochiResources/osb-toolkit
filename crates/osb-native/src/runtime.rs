@@ -89,6 +89,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Sample.create" => create_sample(runtime, &value),
         "Sample.info" => sample_info(runtime, &value),
         "Sample.setExclude" => sample_set_exclude(runtime, &value),
+        "Sample.writeOsb" => sample_write_osb(runtime, &value),
         "Generator.beginTransaction" => {
             runtime.begin_transaction();
             to_json(&OkResult { ok: true })
@@ -168,6 +169,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Sprite.setInitialState" => sprite_set_initial_state(runtime, &value),
         "Sprite.setName" => sprite_set_name(runtime, &value),
         "Sprite.setExclude" => sprite_set_exclude(runtime, &value),
+        "Sprite.writeOsb" => sprite_write_osb(runtime, &value),
         "Generator.random" => random(runtime, &value),
         "Core.applyEasing" => apply_easing(&value),
         "Generator.spriteCount" => to_json(&SpriteCountResult {
@@ -880,6 +882,56 @@ fn sample_set_exclude(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     };
     sample.exclude = exclude;
     to_json(&OkResult { ok: true })
+}
+
+fn sprite_write_osb(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SpriteWriteOsbRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.writeOsb requires `layer`/`sprite`");
+    };
+    let sprite = runtime.storyboard.sprite(handle);
+    let layer = runtime
+        .storyboard
+        .segment(RuntimeLayerHandle(handle.layer))
+        .osb_layer()
+        .name();
+    let settings = request
+        .export
+        .as_ref()
+        .map(|settings| settings.to_runtime())
+        .unwrap_or_default();
+    to_json(&StringResult {
+        value: osb_runtime::optimize::export_sprite_osb(layer, sprite, &settings),
+    })
+}
+
+fn sample_write_osb(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SampleWriteOsbRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = sample_handle(value) else {
+        return error_json("Sample.writeOsb requires `layer`/`sample`");
+    };
+    let Some(sample) = runtime.storyboard.sample(handle) else {
+        return error_json("Sample.writeOsb: unknown sample handle");
+    };
+    let layer = runtime
+        .storyboard
+        .segment(RuntimeLayerHandle(handle.layer))
+        .osb_layer()
+        .name();
+    let settings = request
+        .export
+        .as_ref()
+        .map(|settings| settings.to_runtime())
+        .unwrap_or_default();
+    to_json(&StringResult {
+        value: osb_runtime::optimize::export_sample_osb(layer, sample, &settings),
+    })
 }
 
 fn generator_create_segment(runtime: &mut OsbTKRuntime, value: &Value) -> String {
@@ -2510,5 +2562,67 @@ mod transaction_tests {
         assert_eq!(context["audioSampleRate"], 8000.0);
         assert_eq!(context["randomSeed"], 1234);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn writes_sprites_and_samples_as_osb_with_settings() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let layer = runtime
+            .storyboard
+            .ensure_layer(osb_runtime::storyboarding::OsbLayer::Foreground);
+        let sprite = runtime
+            .storyboard
+            .layer(osb_runtime::storyboarding::OsbLayer::Foreground)
+            .create_sprite("sb/dot.png", OsbOrigin::Centre);
+        sprite.initial_position = Vec2::new(10.26, 40.74);
+        sprite.command_split_threshold = 2.0;
+        for index in 0..3 {
+            let start = index as f64 * 100.0;
+            sprite.fade(
+                start,
+                start + 100.0,
+                0.0,
+                1.0,
+                osb_runtime::animations::Easing::None,
+            );
+        }
+        let sample_layer = runtime
+            .storyboard
+            .layer(osb_runtime::storyboarding::OsbLayer::Foreground);
+        sample_layer.create_sample("audio/hit.wav", 100.4, 80.0);
+
+        let written = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sprite.writeOsb",
+                "layer": layer,
+                "sprite": 0,
+                "export": {
+                    "useFloatForTime": false,
+                    "numberPrecision": 1
+                }
+            }),
+        );
+        let text = written["value"].as_str().unwrap();
+        assert_eq!(text.matches("Sprite,Foreground").count(), 2, "{text}");
+        assert!(
+            text.contains("Sprite,Foreground,Centre,\"sb/dot.png\",10.3,40.7"),
+            "{text}"
+        );
+        assert!(text.contains("F,0,0,100,0,1"), "{text}");
+
+        let sample = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sample.writeOsb",
+                "layer": layer,
+                "sample": 0,
+                "export": { "useFloatForTime": false }
+            }),
+        );
+        assert_eq!(
+            sample["value"].as_str().unwrap(),
+            "Sample,100,Foreground,\"audio/hit.wav\",80\n"
+        );
     }
 }

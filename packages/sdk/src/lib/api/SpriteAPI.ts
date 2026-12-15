@@ -89,6 +89,11 @@ import {
     SpriteTimeRequestToJSON,
 } from '../models/SpriteTimeRequest';
 import {
+    type SpriteWriteOsbRequest,
+    SpriteWriteOsbRequestFromJSON,
+    SpriteWriteOsbRequestToJSON,
+} from '../models/SpriteWriteOsbRequest';
+import {
     type StartLoopGroupRequest,
     StartLoopGroupRequestFromJSON,
     StartLoopGroupRequestToJSON,
@@ -98,6 +103,11 @@ import {
     StartTriggerGroupRequestFromJSON,
     StartTriggerGroupRequestToJSON,
 } from '../models/StartTriggerGroupRequest';
+import {
+    type StringResult,
+    StringResultFromJSON,
+    StringResultToJSON,
+} from '../models/StringResult';
 import {
     type TimeRangeResult,
     TimeRangeResultFromJSON,
@@ -214,6 +224,13 @@ export interface ApiSpriteAPITimeRangeRequest {
      * 
      */
     handleRequest: HandleRequest;
+}
+
+export interface ApiSpriteAPIWriteOsbRequest {
+    /**
+     * 
+     */
+    spriteWriteOsbRequest: SpriteWriteOsbRequest;
 }
 
 /**
@@ -938,6 +955,51 @@ export class SpriteAPI extends runtime.BaseAPI {
      */
     async timeRange(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimeRangeResult> {
         const response = await this._timeRangeRaw({ handleRequest: handleRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for writeOsb without sending the request
+     */
+    protected async _writeOsbRequestOpts(requestParameters: ApiSpriteAPIWriteOsbRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteWriteOsbRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteWriteOsbRequest',
+                'Required parameter "spriteWriteOsbRequest" was null or undefined when calling writeOsb().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sprite.writeOsb`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteWriteOsbRequestToJSON(requestParameters['spriteWriteOsbRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _writeOsbRaw(requestParameters: ApiSpriteAPIWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
+        const requestOptions = await this._writeOsbRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async writeOsb(spriteWriteOsbRequest: SpriteWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
+        const response = await this._writeOsbRaw({ spriteWriteOsbRequest: spriteWriteOsbRequest }, initOverrides);
         return await response.value();
     }
 

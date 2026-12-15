@@ -21,7 +21,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.ExportSettingsInput;
 import moe.tochi.osbtk.model.OptimizeOptionsInput;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -52,6 +54,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class OptimizeRequest {
+  public static final String SERIALIZED_NAME_EXPORT = "export";
+  @SerializedName(SERIALIZED_NAME_EXPORT)
+  @javax.annotation.Nullable
+  private ExportSettingsInput export;
+
   public static final String SERIALIZED_NAME_OPTIONS = "options";
   @SerializedName(SERIALIZED_NAME_OPTIONS)
   @javax.annotation.Nonnull
@@ -64,6 +71,25 @@ public class OptimizeRequest {
 
   public OptimizeRequest() {
   }
+
+  public OptimizeRequest export(@javax.annotation.Nullable ExportSettingsInput export) {
+    this.export = export;
+    return this;
+  }
+
+  /**
+   * Optional writer/export settings for the optimized &#x60;.osb&#x60; text.
+   * @return export
+   */
+  @javax.annotation.Nullable
+  public ExportSettingsInput getExport() {
+    return export;
+  }
+
+  public void setExport(@javax.annotation.Nullable ExportSettingsInput export) {
+    this.export = export;
+  }
+
 
   public OptimizeRequest options(@javax.annotation.Nonnull OptimizeOptionsInput options) {
     this.options = options;
@@ -113,19 +139,32 @@ public class OptimizeRequest {
       return false;
     }
     OptimizeRequest optimizeRequest = (OptimizeRequest) o;
-    return Objects.equals(this.options, optimizeRequest.options) &&
+    return Objects.equals(this.export, optimizeRequest.export) &&
+        Objects.equals(this.options, optimizeRequest.options) &&
         Objects.equals(this.text, optimizeRequest.text);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(options, text);
+    return Objects.hash(export, options, text);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OptimizeRequest {\n");
+    sb.append("    export: ").append(toIndentedString(export)).append("\n");
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("}");
@@ -146,7 +185,7 @@ public class OptimizeRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("options", "text"));
+    openapiFields = new HashSet<String>(Arrays.asList("export", "options", "text"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("options", "text"));
@@ -180,6 +219,10 @@ public class OptimizeRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `export`
+      if (jsonObj.get("export") != null && !jsonObj.get("export").isJsonNull()) {
+        ExportSettingsInput.validateJsonElement(jsonObj.get("export"));
+      }
       // validate the required field `options`
       OptimizeOptionsInput.validateJsonElement(jsonObj.get("options"));
       if (!jsonObj.get("text").isJsonPrimitive()) {

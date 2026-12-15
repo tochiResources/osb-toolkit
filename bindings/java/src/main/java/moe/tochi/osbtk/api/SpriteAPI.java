@@ -42,8 +42,10 @@ import moe.tochi.osbtk.model.SpriteInitialStateRequest;
 import moe.tochi.osbtk.model.SpriteNameRequest;
 import moe.tochi.osbtk.model.SpriteState;
 import moe.tochi.osbtk.model.SpriteTimeRequest;
+import moe.tochi.osbtk.model.SpriteWriteOsbRequest;
 import moe.tochi.osbtk.model.StartLoopGroupRequest;
 import moe.tochi.osbtk.model.StartTriggerGroupRequest;
+import moe.tochi.osbtk.model.StringResult;
 import moe.tochi.osbtk.model.TimeRangeResult;
 
 import java.lang.reflect.Type;
@@ -2118,6 +2120,133 @@ public class SpriteAPI {
 
         okhttp3.Call localVarCall = timeRangeValidateBeforeCall(handleRequest, _callback);
         Type localVarReturnType = new TypeToken<TimeRangeResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for writeOsb
+     * @param spriteWriteOsbRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s &#x60;.osb&#x60; text </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeOsbCall(@javax.annotation.Nonnull SpriteWriteOsbRequest spriteWriteOsbRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteWriteOsbRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Sprite.writeOsb";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call writeOsbValidateBeforeCall(@javax.annotation.Nonnull SpriteWriteOsbRequest spriteWriteOsbRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteWriteOsbRequest' is set
+        if (spriteWriteOsbRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteWriteOsbRequest' when calling writeOsb(Async)");
+        }
+
+        return writeOsbCall(spriteWriteOsbRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteWriteOsbRequest  (required)
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s &#x60;.osb&#x60; text </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult writeOsb(@javax.annotation.Nonnull SpriteWriteOsbRequest spriteWriteOsbRequest) throws ApiException {
+        ApiResponse<StringResult> localVarResp = _writeOsbWithHttpInfo(spriteWriteOsbRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param spriteWriteOsbRequest  (required)
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s &#x60;.osb&#x60; text </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _writeOsbWithHttpInfo(@javax.annotation.Nonnull SpriteWriteOsbRequest spriteWriteOsbRequest) throws ApiException {
+        okhttp3.Call localVarCall = writeOsbValidateBeforeCall(spriteWriteOsbRequest, null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param spriteWriteOsbRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sprite&#39;s &#x60;.osb&#x60; text </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeOsbAsync(@javax.annotation.Nonnull SpriteWriteOsbRequest spriteWriteOsbRequest, final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = writeOsbValidateBeforeCall(spriteWriteOsbRequest, _callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

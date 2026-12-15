@@ -17,6 +17,7 @@ from ..models.control_point import ControlPoint
 from ..models.curve_spec import CurveSpec
 from ..models.easing import Easing
 from ..models.easing_segment_input import EasingSegmentInput
+from ..models.export_settings_input import ExportSettingsInput
 from ..models.glyph_atlas_input import GlyphAtlasInput
 from ..models.image_options import ImageOptions
 from ..models.layer_handle import LayerHandle
@@ -483,10 +484,26 @@ class EncodeVideoOptions:
     pixelFormat: Optional[str] = None
 
 @dataclass
+class ExportOsbOptions:
+    """A direct `.osb` export request from raw text."""
+    # The `.osb` storyboard text to re-export.
+    text: str
+    # Optional writer/export settings.
+    export: Optional[ExportSettingsInput] = None
+
+@dataclass
 class ExportOsuOptions:
     """A request to export a beatmap as `.osu` text."""
     # The beatmap to serialize.
     beatmap: Beatmap
+
+@dataclass
+class ExportStoryboardOptions:
+    """A direct `.osb` export request from a storyboard model."""
+    # The storyboard model to export.
+    storyboard: Storyboard
+    # Optional writer/export settings.
+    export: Optional[ExportSettingsInput] = None
 
 @dataclass
 class ExtractAudioOptions:
@@ -939,6 +956,8 @@ class OptimizeOptions:
     options: OptimizeOptionsInput
     # The `.osb` storyboard text.
     text: str
+    # Optional writer/export settings for the optimized `.osb` text.
+    export: Optional[ExportSettingsInput] = None
 
 @dataclass
 class OptimizeStoryboardOptions:
@@ -947,6 +966,8 @@ class OptimizeStoryboardOptions:
     options: OptimizeOptionsInput
     # The storyboard model (`Generator.storyboard` shape).
     storyboard: Storyboard
+    # Optional writer/export settings for the optimized `.osb` text.
+    export: Optional[ExportSettingsInput] = None
 
 @dataclass
 class OrientationResolveOptions:
@@ -1057,6 +1078,12 @@ class SampleExcludeOptions:
     """Set a sample's excluded flag."""
     # Whether the sample is excluded from output.
     exclude: bool
+
+@dataclass
+class SampleWriteOsbOptions:
+    """Write one sample to its `.osb` text line with writer settings."""
+    # Optional writer/export settings.
+    export: Optional[ExportSettingsInput] = None
 
 @dataclass
 class Scene2dAddChildOptions:
@@ -1271,6 +1298,12 @@ class SpriteTimeOptions:
     """A sprite handle pair plus a sample time."""
     # The sample time in milliseconds.
     time: float
+
+@dataclass
+class SpriteWriteOsbOptions:
+    """Write one sprite to its `.osb` text form with writer settings."""
+    # Optional writer/export settings.
+    export: Optional[ExportSettingsInput] = None
 
 @dataclass
 class StartLoopGroupOptions:

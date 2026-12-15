@@ -21,6 +21,8 @@ var _ MappedNullable = &OptimizeRequest{}
 
 // OptimizeRequest An `.osb` optimization request.
 type OptimizeRequest struct {
+	// Optional writer/export settings for the optimized `.osb` text.
+	Export NullableExportSettingsInput `json:"export,omitempty"`
 	// The optimization options.
 	Options OptimizeOptionsInput `json:"options"`
 	// The `.osb` storyboard text.
@@ -46,6 +48,49 @@ func NewOptimizeRequest(options OptimizeOptionsInput, text string) *OptimizeRequ
 func NewOptimizeRequestWithDefaults() *OptimizeRequest {
 	this := OptimizeRequest{}
 	return &this
+}
+
+// GetExport returns the Export field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeRequest) GetExport() ExportSettingsInput {
+	if o == nil || IsNil(o.Export.Get()) {
+		var ret ExportSettingsInput
+		return ret
+	}
+	return *o.Export.Get()
+}
+
+// GetExportOk returns a tuple with the Export field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeRequest) GetExportOk() (*ExportSettingsInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Export.Get(), o.Export.IsSet()
+}
+
+// HasExport returns a boolean if a field has been set.
+func (o *OptimizeRequest) HasExport() bool {
+	if o != nil && o.Export.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExport gets a reference to the given NullableExportSettingsInput and assigns it to the Export field.
+func (o *OptimizeRequest) SetExport(v ExportSettingsInput) {
+	o.Export.Set(&v)
+}
+
+// SetExportNil sets the value for Export to be an explicit nil
+func (o *OptimizeRequest) SetExportNil() {
+	o.Export.Set(nil)
+}
+
+// UnsetExport ensures that no value is present for Export, not even an explicit nil
+func (o *OptimizeRequest) UnsetExport() {
+	o.Export.Unset()
 }
 
 // GetOptions returns the Options field value
@@ -106,6 +151,9 @@ func (o OptimizeRequest) MarshalJSON() ([]byte, error) {
 
 func (o OptimizeRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Export.IsSet() {
+		toSerialize["export"] = o.Export.Get()
+	}
 	toSerialize["options"] = o.Options
 	toSerialize["text"] = o.Text
 	return toSerialize, nil

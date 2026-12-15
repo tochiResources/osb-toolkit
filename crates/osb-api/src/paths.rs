@@ -39,8 +39,8 @@ use crate::object3d::{
     TextLayoutResult,
 };
 use crate::optimize::{
-    OptimizeOsuRequest, OptimizeOsuResult, OptimizeRequest, OptimizeResult,
-    OptimizeStoryboardRequest,
+    ExportOsbRequest, ExportStoryboardRequest, OptimizeOsuRequest, OptimizeOsuResult,
+    OptimizeRequest, OptimizeResult, OptimizeStoryboardRequest,
 };
 use crate::request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
@@ -48,11 +48,12 @@ use crate::request::{
     CurveSampleRequest, EasingValueRequest, FftFrequencyRequest, FftRequest,
     GeneratorContextRequest, GetFftRequest, GetOriginVectorRequest, HandleRequest,
     InScreenBoundsRequest, LayerHandleRequest, RandomIntRequest, RandomRequest, RandomSeedRequest,
-    SampleExcludeRequest, SampleHandleRequest, Scene3dGenerateRequest, SegmentAddIndexRequest,
-    SegmentChangePositionRequest, SegmentRequest, SegmentReverseDepthRequest, SimplifyRequest,
-    SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
-    SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, StartLoopGroupRequest,
-    StartTriggerGroupRequest, TextRequest, TimeRequest,
+    SampleExcludeRequest, SampleHandleRequest, SampleWriteOsbRequest, Scene3dGenerateRequest,
+    SegmentAddIndexRequest, SegmentChangePositionRequest, SegmentRequest,
+    SegmentReverseDepthRequest, SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest,
+    SpriteClearRequest, SpriteExcludeRequest, SpriteInitialStateRequest, SpriteNameRequest,
+    SpriteTimeRequest, SpriteWriteOsbRequest, StartLoopGroupRequest, StartTriggerGroupRequest,
+    TextRequest, TimeRequest,
 };
 use crate::response::{
     AudioDurationResult, BitmapInfo, BoolResult, EasingResult, FftResult, ImportOsbResult,
@@ -529,6 +530,17 @@ pub(crate) fn sprite_time_range() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn sprite_set_initial_state() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.writeOsb",
+    tag = "Sprite",
+    operation_id = "Sprite.writeOsb",
+    request_body = SpriteWriteOsbRequest,
+    responses((status = 200, description = "The sprite's `.osb` text", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_write_osb() {}
 
 #[utoipa::path(
     post,
@@ -1202,6 +1214,28 @@ pub(crate) fn optimize_osb() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn optimize_storyboard() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Optimize.exportOsb",
+    tag = "Optimize",
+    operation_id = "Optimize.exportOsb",
+    request_body = ExportOsbRequest,
+    responses((status = 200, description = "The exported `.osb` text", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn export_osb() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Optimize.exportStoryboard",
+    tag = "Optimize",
+    operation_id = "Optimize.exportStoryboard",
+    request_body = ExportStoryboardRequest,
+    responses((status = 200, description = "The exported `.osb` text", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn export_storyboard_model() {}
 
 #[utoipa::path(
     post,
@@ -2238,6 +2272,17 @@ pub(crate) fn sample_info() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn sample_set_exclude() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sample.writeOsb",
+    tag = "Sample",
+    operation_id = "Sample.writeOsb",
+    request_body = SampleWriteOsbRequest,
+    responses((status = 200, description = "The sample's `.osb` line", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn sample_write_osb() {}
 
 #[utoipa::path(
     post,

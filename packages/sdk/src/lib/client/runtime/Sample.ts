@@ -1,7 +1,8 @@
 import { SampleAPI } from '../../api/SampleAPI';
+import type { ExportSettingsInput } from '../../models/ExportSettingsInput';
 import type { SampleInfo } from '../../models/SampleInfo';
-import type { CreateSampleOptions, SampleExcludeOptions } from '../options';
-import { isCreateSampleOptions, isSampleExcludeOptions } from '../options';
+import type { CreateSampleOptions, SampleExcludeOptions, SampleWriteOsbOptions } from '../options';
+import { isCreateSampleOptions, isSampleExcludeOptions, isSampleWriteOsbOptions } from '../options';
 
 /**
  * The clean `Sample` client.
@@ -93,5 +94,34 @@ export class Sample {
             ? optionsOrExclude
             : ({ exclude: optionsOrExclude } as SampleExcludeOptions);
         await this.api.setExclude({ layer: this.layer, sample: this.sample, ...options });
+    }
+
+    /**
+     * Write one sample to its `.osb` text line with writer settings.
+     *
+     * @returns The sample's `.osb` line
+     */
+    async writeOsb(): Promise<string>;
+    /**
+     * Write one sample to its `.osb` text line with writer settings.
+     *
+     * @param _export Optional writer/export settings.
+     *
+     * @returns The sample's `.osb` line
+     */
+    async writeOsb(_export: ExportSettingsInput | null): Promise<string>;
+    /**
+     * Write one sample to its `.osb` text line with writer settings.
+     *
+     * @param options Write one sample to its `.osb` text line with writer settings.
+     *
+     * @returns The sample's `.osb` line
+     */
+    async writeOsb(options: SampleWriteOsbOptions): Promise<string>;
+    async writeOsb(optionsOrExport?: SampleWriteOsbOptions | ExportSettingsInput | null): Promise<string> {
+        const options: SampleWriteOsbOptions = isSampleWriteOsbOptions(optionsOrExport)
+            ? optionsOrExport
+            : ({ export: optionsOrExport } as SampleWriteOsbOptions);
+        return (await this.api.writeOsb({ layer: this.layer, sample: this.sample, ...options })).value;
     }
 }

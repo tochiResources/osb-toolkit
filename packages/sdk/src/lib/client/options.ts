@@ -12,6 +12,7 @@ import type { ControlPoint } from '../models/ControlPoint';
 import type { CurveSpec } from '../models/CurveSpec';
 import type { Easing } from '../models/Easing';
 import type { EasingSegmentInput } from '../models/EasingSegmentInput';
+import type { ExportSettingsInput } from '../models/ExportSettingsInput';
 import type { GlyphAtlasInput } from '../models/GlyphAtlasInput';
 import type { ImageOptions } from '../models/ImageOptions';
 import type { LayerHandle } from '../models/LayerHandle';
@@ -974,6 +975,24 @@ export function isEncodeVideoOptions(value: unknown): value is EncodeVideoOption
 }
 
 /**
+ * A direct `.osb` export request from raw text.
+ */
+export interface ExportOsbOptions {
+    /**
+     * Optional writer/export settings.
+     */
+    export?: ExportSettingsInput | null;
+    /**
+     * The `.osb` storyboard text to re-export.
+     */
+    text: string;
+}
+
+export function isExportOsbOptions(value: unknown): value is ExportOsbOptions {
+    return typeof value === 'object' && value !== null && ('text' in value);
+}
+
+/**
  * A request to export a beatmap as `.osu` text.
  */
 export interface ExportOsuOptions {
@@ -985,6 +1004,24 @@ export interface ExportOsuOptions {
 
 export function isExportOsuOptions(value: unknown): value is ExportOsuOptions {
     return typeof value === 'object' && value !== null && ('beatmap' in value);
+}
+
+/**
+ * A direct `.osb` export request from a storyboard model.
+ */
+export interface ExportStoryboardOptions {
+    /**
+     * Optional writer/export settings.
+     */
+    export?: ExportSettingsInput | null;
+    /**
+     * The storyboard model to export.
+     */
+    storyboard: Storyboard;
+}
+
+export function isExportStoryboardOptions(value: unknown): value is ExportStoryboardOptions {
+    return typeof value === 'object' && value !== null && ('storyboard' in value);
 }
 
 /**
@@ -1948,6 +1985,10 @@ export function isOptimizeOsuOptions(value: unknown): value is OptimizeOsuOption
  */
 export interface OptimizeOptions {
     /**
+     * Optional writer/export settings for the optimized `.osb` text.
+     */
+    export?: ExportSettingsInput | null;
+    /**
      * The optimization options.
      */
     options: OptimizeOptionsInput;
@@ -1965,6 +2006,10 @@ export function isOptimizeOptions(value: unknown): value is OptimizeOptions {
  * A live-model optimization/export request.
  */
 export interface OptimizeStoryboardOptions {
+    /**
+     * Optional writer/export settings for the optimized `.osb` text.
+     */
+    export?: ExportSettingsInput | null;
     /**
      * The optimization options.
      */
@@ -2221,6 +2266,20 @@ export interface SampleExcludeOptions {
 
 export function isSampleExcludeOptions(value: unknown): value is SampleExcludeOptions {
     return typeof value === 'object' && value !== null && ('exclude' in value);
+}
+
+/**
+ * Write one sample to its `.osb` text line with writer settings.
+ */
+export interface SampleWriteOsbOptions {
+    /**
+     * Optional writer/export settings.
+     */
+    export?: ExportSettingsInput | null;
+}
+
+export function isSampleWriteOsbOptions(value: unknown): value is SampleWriteOsbOptions {
+    return typeof value === 'object' && value !== null && ('export' in value);
 }
 
 /**
@@ -2697,6 +2756,20 @@ export interface SpriteTimeOptions {
 
 export function isSpriteTimeOptions(value: unknown): value is SpriteTimeOptions {
     return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * Write one sprite to its `.osb` text form with writer settings.
+ */
+export interface SpriteWriteOsbOptions {
+    /**
+     * Optional writer/export settings.
+     */
+    export?: ExportSettingsInput | null;
+}
+
+export function isSpriteWriteOsbOptions(value: unknown): value is SpriteWriteOsbOptions {
+    return typeof value === 'object' && value !== null && ('export' in value);
 }
 
 /**

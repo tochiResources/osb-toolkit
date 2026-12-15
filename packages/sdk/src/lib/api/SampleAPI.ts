@@ -43,6 +43,16 @@ import {
     SampleInfoFromJSON,
     SampleInfoToJSON,
 } from '../models/SampleInfo';
+import {
+    type SampleWriteOsbRequest,
+    SampleWriteOsbRequestFromJSON,
+    SampleWriteOsbRequestToJSON,
+} from '../models/SampleWriteOsbRequest';
+import {
+    type StringResult,
+    StringResultFromJSON,
+    StringResultToJSON,
+} from '../models/StringResult';
 
 export interface ApiSampleAPICreateRequest {
     /**
@@ -63,6 +73,13 @@ export interface ApiSampleAPISetExcludeRequest {
      * 
      */
     sampleExcludeRequest: SampleExcludeRequest;
+}
+
+export interface ApiSampleAPIWriteOsbRequest {
+    /**
+     * 
+     */
+    sampleWriteOsbRequest: SampleWriteOsbRequest;
 }
 
 /**
@@ -202,6 +219,51 @@ export class SampleAPI extends runtime.BaseAPI {
      */
     async setExclude(sampleExcludeRequest: SampleExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._setExcludeRaw({ sampleExcludeRequest: sampleExcludeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for writeOsb without sending the request
+     */
+    protected async _writeOsbRequestOpts(requestParameters: ApiSampleAPIWriteOsbRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sampleWriteOsbRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sampleWriteOsbRequest',
+                'Required parameter "sampleWriteOsbRequest" was null or undefined when calling writeOsb().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Sample.writeOsb`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SampleWriteOsbRequestToJSON(requestParameters['sampleWriteOsbRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _writeOsbRaw(requestParameters: ApiSampleAPIWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
+        const requestOptions = await this._writeOsbRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async writeOsb(sampleWriteOsbRequest: SampleWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
+        const response = await this._writeOsbRaw({ sampleWriteOsbRequest: sampleWriteOsbRequest }, initOverrides);
         return await response.value();
     }
 

@@ -212,6 +212,19 @@ pub struct SpriteNameRequest {
     pub name: String,
 }
 
+/// Write one sprite to its `.osb` text form with writer settings.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteWriteOsbRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sprite handle.
+    pub sprite: usize,
+    /// Optional writer/export settings.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub export: Option<crate::optimize::ExportSettingsInput>,
+}
+
 /// Set a sprite's excluded flag.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
@@ -438,6 +451,19 @@ pub struct SampleHandleRequest {
     pub layer: usize,
     /// The sample handle.
     pub sample: usize,
+}
+
+/// Write one sample to its `.osb` text line with writer settings.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SampleWriteOsbRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sample handle.
+    pub sample: usize,
+    /// Optional writer/export settings.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub export: Option<crate::optimize::ExportSettingsInput>,
 }
 
 /// Set a sample's excluded flag.
