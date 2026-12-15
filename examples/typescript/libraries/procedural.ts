@@ -1,0 +1,49 @@
+// Procedural library: generating projected sprite cells from a source bitmap.
+//
+// Run from the repository root:
+//   yarn tsx examples/typescript/libraries/procedural.ts
+
+import { join } from 'node:path';
+
+import { ShapeKind, osb } from '@tochii/osb-sdk-js';
+
+import { attempt, cameraContext, createTempRoot } from '../shared/helpers';
+
+async function main(): Promise<void> {
+  const root = createTempRoot('libraries-procedural');
+  const shapeOutput = join(root, 'shape.png');
+
+  try {
+    const procedural = await attempt('Procedural.generate', async () => {
+      await osb.imageGen.renderShapes({
+        width: 32,
+        height: 32,
+        output: shapeOutput,
+        shapes: [
+          {
+            kind: ShapeKind.Rect,
+            center: { x: 16, y: 16 },
+            size: { x: 16, y: 16 },
+            fill: { r: 255, g: 80, b: 40, a: 255 },
+          },
+        ],
+      });
+      return osb.procedural.generate({
+        anchor: [0.5, 0.5],
+        bitmapSize: { x: 100, y: 100 },
+        context: cameraContext,
+        projection: { mode: 'grid', slicesX: 2, slicesY: 2 },
+        sourcePath: shapeOutput,
+        outDir: join(root, 'procedural'),
+      });
+    });
+
+    console.log({
+      procedural: 'unavailable' in procedural ? procedural.unavailable : procedural.cells.length,
+    });
+  } finally {
+    osb.io.removeDirAll(root);
+  }
+}
+
+await main();

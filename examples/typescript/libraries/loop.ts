@@ -1,0 +1,25 @@
+// Loop library: detecting periodic signals in sampled values.
+//
+// Run from the repository root:
+//   yarn tsx examples/typescript/libraries/loop.ts
+
+import { osb } from '@tochii/osb-sdk-js';
+
+async function main(): Promise<void> {
+  const loop = await osb.loop.detect({
+    samples: [
+      { time: 0, value: 0 },
+      { time: 10, value: 0.5 },
+      { time: 20, value: 0 },
+      { time: 30, value: 0.5 },
+      { time: 40, value: 0 },
+    ],
+    minPeriod: 10,
+    maxPeriod: 40,
+    tolerance: 0.01,
+  });
+
+  console.log(loop);
+}
+
+await main();

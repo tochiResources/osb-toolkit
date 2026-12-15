@@ -4,7 +4,7 @@
 // round-tripped through the parser.
 //
 // Run from the repository root:
-//   yarn tsx examples/typescript/simple-storyboard.ts
+//   yarn tsx examples/typescript/storyboard/simple-storyboard.ts
 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
